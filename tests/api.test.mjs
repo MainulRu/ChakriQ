@@ -10,7 +10,7 @@ test("health endpoint reports the ChakriQ service", async () => {
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), {
     success: true,
-    service: "chakriq-api",
+    service: "chakriq-auth-otp",
     environment: "test",
     status: "running",
     passwordReset: "email-otp"
