@@ -4,3 +4,8 @@ compatibility_date = "2026-12-20"
 
 [vars]
 APP_ENV = "production"
+
+[[d1_databases]]
+binding = "OTP_DB"
+database_name = "chakriq-auth-otp-db"
+database_id = "84cdcc63-22a7-4906-b83e-8f2d9282f8b7"
