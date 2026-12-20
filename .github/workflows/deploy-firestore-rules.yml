@@ -7,7 +7,6 @@ on:
       - "firebase/firestore.rules"
       - "firebase.json"
       - ".firebaserc"
-      - ".github/workflows/deploy-firestore-rules.yml"
   workflow_dispatch:
 
 permissions:
