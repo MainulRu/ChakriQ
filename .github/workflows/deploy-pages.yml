@@ -26,7 +26,7 @@ jobs:
         with:
           enablement: true
       - name: Validate JavaScript
-        run: node --check student/web/app.js
+        run: node --check student/web/js/app.js
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

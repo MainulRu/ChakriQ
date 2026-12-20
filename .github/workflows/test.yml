@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: "22"
       - name: Check student web JavaScript
-        run: node --check student/web/app.js
+        run: node --check student/web/js/app.js
       - name: Bundle-check API TypeScript
         run: npx --yes esbuild services/api/src/index.ts --bundle --platform=browser --format=esm --outfile=/tmp/chakriq-worker-check.js
       - name: Run API tests
