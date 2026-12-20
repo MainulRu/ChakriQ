@@ -6,14 +6,101 @@
 @media(max-width:700px){.view-shell{padding:22px 16px}.bank-grid{grid-template-columns:repeat(2,1fr);gap:9px}.bank-tile{padding:12px;gap:9px}.tile-symbol{width:35px;height:35px;flex-basis:35px}.chapter-list{grid-template-columns:1fr}.mcq-card{padding:16px}.question-text{font-size:18px}.view-head h1{font-size:21px}}
 
 
-/* Soft gradient surfaces for dashboard and question-bank cards */
-.stat-card{background:linear-gradient(135deg,#ffffff 0%,#eef6ff 100%)}
-.feature-card{background:linear-gradient(135deg,#ffffff 0%,#edf5ff 100%)}
-.subject-card{background:linear-gradient(135deg,#ffffff 0%,#f0f7ff 100%)}
-.panel{background:linear-gradient(135deg,#ffffff 0%,#f3f7ff 100%)}
-.job-placeholder{background:linear-gradient(135deg,#ffffff 0%,#fff5eb 100%)}
-.bank-tile{background:linear-gradient(135deg,#ffffff 0%,#eef6ff 100%)}
-.chapter-tile{background:linear-gradient(135deg,#ffffff 0%,#f1f5ff 100%)}
-.mcq-card{background:linear-gradient(135deg,#ffffff 0%,#f4f8ff 100%)}
-.history-box{background:linear-gradient(135deg,#f8fafd 0%,#edf4ff 100%)}
-.empty-bank{background:linear-gradient(135deg,#ffffff 0%,#f3f7ff 100%)}
+
+/* ChakriQ visual refinement: clean, calm and consistent */
+:root{
+  color:#172b4d;
+  background:#f5f7fb;
+  --navy:#102a56;
+  --blue:#1677c8;
+  --muted:#718096;
+  --line:#e6ebf2;
+  --surface:#ffffff;
+  --shadow-card:0 5px 18px rgba(16,42,86,.055);
+  --shadow-hover:0 12px 28px rgba(16,42,86,.11);
+}
+body{background:#f5f7fb;color:#243754}
+.topbar{background:#102a56;box-shadow:0 3px 14px rgba(16,42,86,.14)}
+.brand{letter-spacing:-.35px}
+.brand-mark{background:#d9efff;color:#102a56;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.dashboard{padding-top:38px}
+.welcome h1{letter-spacing:-.45px}
+.welcome p{font-size:14px;line-height:1.7}
+.eyebrow{letter-spacing:1.35px}
+.date-chip{border-color:#e5ebf3;box-shadow:0 2px 8px rgba(16,42,86,.035)}
+.search-wrap{border-color:#e4eaf2;box-shadow:0 5px 18px rgba(16,42,86,.045);transition:border-color .18s,box-shadow .18s}
+.search-wrap:focus-within{border-color:#8fc4ed;box-shadow:0 0 0 3px rgba(22,119,200,.09)}
+.search-wrap input::placeholder{color:#9aa6b6}
+.stat-card,.feature-card,.subject-card,.panel,.job-placeholder,.bank-tile,.chapter-tile,.mcq-card,.history-box,.empty-bank{
+  background:#fff;
+  border:1px solid #e6ebf2;
+  box-shadow:var(--shadow-card);
+}
+.stat-card{min-height:76px;padding:17px 19px}
+.stat-icon{border-radius:12px}
+.stat-card strong{letter-spacing:-.3px}
+.section-block{margin-bottom:39px}
+.section-heading{margin-bottom:17px}
+.section-heading h2{letter-spacing:-.25px}
+.feature-grid{gap:15px}
+.feature-card{
+  min-height:132px;
+  border-radius:16px;
+  padding:21px;
+  box-shadow:0 4px 16px rgba(16,42,86,.045);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.feature-card:hover,.subject-card:hover,.bank-tile:hover,.chapter-tile:hover{
+  transform:translateY(-3px);
+  border-color:#c8dced;
+  box-shadow:var(--shadow-hover);
+}
+.feature-card:active,.subject-card:active,.bank-tile:active,.chapter-tile:active{transform:translateY(-1px)}
+.feature-icon{border-radius:14px}
+.feature-copy b{font-size:16px;letter-spacing:-.15px}
+.feature-copy small{line-height:1.7}
+.feature-copy em{margin-top:11px}
+.card-arrow{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#f3f7fb;color:#6d819b}
+.subject-grid{gap:13px}
+.subject-card{min-height:68px;border-radius:14px;padding:13px 14px;box-shadow:0 3px 12px rgba(16,42,86,.035)}
+.subject-icon{border-radius:12px}
+.subject-card b{font-size:14px}
+.lower-grid{gap:16px}
+.panel{border-radius:16px;padding:21px}
+.pill{background:#f1f5f9;color:#64748b;font-weight:600}
+.empty-state{padding:23px 10px 15px}
+.job-placeholder{border-radius:15px;padding:19px}
+.view-shell{padding-top:31px}
+.view-head{margin-bottom:24px}
+.back-btn,.bank-toolbar input{border-color:#e2e9f1;box-shadow:0 2px 8px rgba(16,42,86,.03)}
+.bank-tile,.chapter-tile{border-radius:15px;padding:18px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.tile-symbol{border-radius:13px}
+.mcq-card{border-radius:17px;padding:24px}
+.question-text{font-weight:600;letter-spacing:-.2px}
+.answer-option{border-color:#e5eaf1;border-radius:12px;transition:background .16s,border-color .16s,box-shadow .16s}
+.answer-option:hover{border-color:#b8d6ee;background:#f8fbff}
+.answer-option.selected{box-shadow:0 0 0 2px rgba(22,119,200,.08)}
+.answer-option .option-key{border-radius:9px}
+.primary-btn,.secondary-btn,.back-btn{min-height:40px;border-radius:11px;transition:transform .16s,box-shadow .16s,background .16s}
+.primary-btn{background:#1677c8;box-shadow:0 4px 10px rgba(22,119,200,.16)}
+.primary-btn:hover{background:#1269b2;box-shadow:0 6px 14px rgba(22,119,200,.22)}
+.secondary-btn:hover,.back-btn:hover{background:#f5f9fd;border-color:#bcd8ed}
+:where(button,a,input):focus-visible{outline:3px solid rgba(22,119,200,.3);outline-offset:2px}
+.bottom-nav{border-top-color:#e8edf3;box-shadow:0 -5px 20px rgba(16,42,86,.055);backdrop-filter:blur(12px)}
+.bottom-nav a{transition:color .16s,transform .16s}
+.bottom-nav a.active{color:#1677c8}
+.bottom-nav a.active span{transform:translateY(-1px)}
+.toast{box-shadow:0 8px 24px rgba(16,42,86,.2)}
+@media(max-width:700px){
+  .dashboard{padding-top:27px}
+  .stats-grid{margin-bottom:32px}
+  .feature-card{min-height:124px;padding:16px;border-radius:14px}
+  .feature-copy b{font-size:14px}
+  .subject-card{min-height:62px}
+  .panel{padding:17px}
+  .view-shell{padding-top:23px}
+  .mcq-card{padding:17px;border-radius:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
