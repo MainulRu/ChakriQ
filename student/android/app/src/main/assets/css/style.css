@@ -141,3 +141,80 @@ body{background:#f3f7fc}
 @media(prefers-reduced-motion:no-preference){
  .feature-card,.subject-card{transition:transform .2s ease,box-shadow .2s ease}
 }
+
+
+/* ChakriQ Dark Mode */
+html[data-theme="dark"]{
+ color-scheme:dark;
+ --navy:#e5efff;
+ --blue:#67b8ff;
+ --muted:#9aacc3;
+ --line:#293b50;
+ background:#0b1420;
+}
+html[data-theme="dark"] body{background:#0b1420;color:#e5edf8}
+html[data-theme="dark"] .dashboard,
+html[data-theme="dark"] .view-shell{color:#e5edf8}
+html[data-theme="dark"] .welcome h1,
+html[data-theme="dark"] .section-heading h2,
+html[data-theme="dark"] .view-head h1,
+html[data-theme="dark"] .subject-card b,
+html[data-theme="dark"] .history-box h3{color:#e5efff}
+html[data-theme="dark"] .welcome p,
+html[data-theme="dark"] .view-head p,
+html[data-theme="dark"] .muted-label,
+html[data-theme="dark"] .subject-card small{color:#9aacc3}
+html[data-theme="dark"] .date-chip,
+html[data-theme="dark"] .search-wrap,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .job-placeholder,
+html[data-theme="dark"] .subject-card,
+html[data-theme="dark"] .bank-toolbar input,
+html[data-theme="dark"] .bank-tile,
+html[data-theme="dark"] .chapter-tile,
+html[data-theme="dark"] .mcq-card,
+html[data-theme="dark"] .answer-option,
+html[data-theme="dark"] .secondary-btn,
+html[data-theme="dark"] .history-box,
+html[data-theme="dark"] .empty-bank,
+html[data-theme="dark"] .no-results{
+ background:#152335;
+ color:#e5edf8;
+ border-color:#2b4058;
+}
+html[data-theme="dark"] .subject-card:nth-child(n),
+html[data-theme="dark"] .bank-tile,
+html[data-theme="dark"] .chapter-tile{
+ background:linear-gradient(135deg,#172d3c,#152335);
+ border-color:#294b56;
+}
+html[data-theme="dark"] .tile-symbol{background:#1d4550;color:#73ddc7}
+html[data-theme="dark"] .meta-chip{background:#1d3948;color:#9ce8d9}
+html[data-theme="dark"] .question-text,
+html[data-theme="dark"] .answer-option{color:#e5edf8}
+html[data-theme="dark"] .answer-option .option-key{background:#26394e;color:#dceaff}
+html[data-theme="dark"] .answer-option.selected{background:#17394b;border-color:#38a9c5}
+html[data-theme="dark"] .answer-option.correct{background:#173b32;border-color:#299b72}
+html[data-theme="dark"] .answer-option.wrong{background:#452a32;border-color:#c66b79}
+html[data-theme="dark"] .answer-feedback.good{background:#173b32;color:#a9efd0}
+html[data-theme="dark"] .answer-feedback.bad{background:#452f25;color:#ffd0a5}
+html[data-theme="dark"] .pill{background:#26384c;color:#b7c6d8}
+html[data-theme="dark"] .bottom-nav{background:#111e2d;border-color:#293b50;box-shadow:0 -4px 18px #0005}
+html[data-theme="dark"] .bottom-nav a{color:#91a4bb}
+html[data-theme="dark"] .bottom-nav a.active{color:#65cfc2}
+html[data-theme="dark"] .back-btn{background:#1b2d41;color:#e5edf8;border-color:#344b64}
+html[data-theme="dark"] .bank-toolbar input,
+html[data-theme="dark"] .search-wrap input{color:#e5edf8}
+html[data-theme="dark"] .search-wrap input::placeholder,
+html[data-theme="dark"] .bank-toolbar input::placeholder{color:#8195ad}
+html[data-theme="dark"] .empty-state b,
+html[data-theme="dark"] .job-placeholder b{color:#dce9f8}
+html[data-theme="dark"] .empty-state p,
+html[data-theme="dark"] .job-placeholder p{color:#9aacc3}
+html[data-theme="dark"] .date-chip{color:#b9c9db}
+.theme-toggle{
+ width:38px;height:38px;border:1px solid #ffffff2b;border-radius:11px;
+ background:#ffffff16;color:#fff;display:grid;place-items:center;
+ font-size:19px;cursor:pointer;line-height:1;
+}
+.theme-toggle:focus-visible{outline:2px solid #b8f36b;outline-offset:3px}
