@@ -5,144 +5,6 @@
 .view-shell{max-width:1120px;margin:0 auto;padding:28px 24px 34px}.view-head{display:flex;align-items:center;gap:12px;margin-bottom:22px}.back-btn{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:9px 13px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}.view-head h1{font-size:24px;color:var(--navy);margin:0}.view-head p{margin:2px 0 0;color:var(--muted);font-size:12px}.crumbs{font-size:12px;color:#7c8ba1;margin:0 0 14px}.crumbs button{border:0;background:none;color:#168bd8;font:inherit;cursor:pointer;padding:0}.bank-toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:17px}.bank-toolbar input{width:min(100%,380px);height:43px;border:1px solid var(--line);border-radius:10px;padding:0 13px;font:inherit;background:#fff}.bank-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.bank-tile,.chapter-tile{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;text-align:left;color:var(--navy);cursor:pointer;font:inherit;display:flex;align-items:center;gap:12px}.bank-tile:hover,.chapter-tile:hover{border-color:#9bcdf1;box-shadow:0 7px 18px #18345d0b}.tile-symbol{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#eaf4ff;color:#168bd8;font-weight:700;font-size:18px}.bank-tile b,.bank-tile small,.chapter-tile b,.chapter-tile small{display:block}.bank-tile small,.chapter-tile small{color:var(--muted);font-size:11px;margin-top:3px}.chapter-list{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.chapter-tile{justify-content:space-between}.chapter-tile .chapter-meta{flex:1}.chapter-tile .arrow{color:#168bd8}.mcq-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;max-width:820px}.question-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}.meta-chip{font-size:11px;background:#eef5fc;color:#496783;padding:5px 9px;border-radius:20px}.question-text{font-size:20px;line-height:1.65;color:var(--navy);margin:0 0 18px}.answer-list{display:grid;gap:10px}.answer-option{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:11px;padding:12px 14px;cursor:pointer;background:#fff;color:#334a68;font:inherit;text-align:left}.answer-option .option-key{width:28px;height:28px;border-radius:8px;background:#f0f4f9;display:grid;place-items:center;font-weight:700;font-size:12px}.answer-option.selected{border-color:#168bd8;background:#eff8ff}.answer-option.correct{border-color:#27a66b;background:#edfbf3}.answer-option.wrong{border-color:#dc6b6b;background:#fff3f3}.answer-feedback{display:none;margin-top:15px;padding:14px;border-radius:11px;font-size:13px;line-height:1.7}.answer-feedback.show{display:block}.answer-feedback.good{background:#edfbf3;color:#176b46}.answer-feedback.bad{background:#fff5ed;color:#87501f}.explanation{margin-top:8px}.history-box{margin-top:16px;background:#f8fafd;border:1px solid var(--line);border-radius:12px;padding:15px}.history-box h3{font-size:14px;margin:0 0 6px;color:var(--navy)}.history-box p{font-size:12px;color:var(--muted);margin:0;line-height:1.7}.question-actions{display:flex;justify-content:space-between;gap:10px;margin-top:17px}.primary-btn{background:#168bd8;color:#fff;border:0;border-radius:10px;padding:10px 17px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}.secondary-btn{background:#fff;color:#168bd8;border:1px solid #cfe4f6;border-radius:10px;padding:10px 15px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}.empty-bank{padding:30px;text-align:center;background:#fff;border:1px dashed #d5deea;border-radius:13px;color:var(--muted);font-size:13px;grid-column:1/-1}.view-hidden{display:none!important}
 @media(max-width:700px){.view-shell{padding:22px 16px}.bank-grid{grid-template-columns:repeat(2,1fr);gap:9px}.bank-tile{padding:12px;gap:9px}.tile-symbol{width:35px;height:35px;flex-basis:35px}.chapter-list{grid-template-columns:1fr}.mcq-card{padding:16px}.question-text{font-size:18px}.view-head h1{font-size:21px}}
 
-/* Screenshot-inspired colorful ChakriQ cards */
-:root{
-  --navy:#182b55;
-  --blue:#2676d2;
-  --muted:#687b95;
-  --line:#e7edf5;
-  background:#f3f7fc;
-}
-body{background:#f3f7fc}
-.topbar{background:linear-gradient(110deg,#182d59 0%,#254d82 100%)}
-.brand-mark{background:linear-gradient(135deg,#ffe27a,#ffb45e);color:#17345f}
-.stat-card{
-  border:0;
-  color:#fff;
-  box-shadow:0 9px 22px rgba(34,70,120,.12);
-}
-.stat-card:nth-child(1){background:linear-gradient(120deg,#397fe0,#55b5f5)}
-.stat-card:nth-child(2){background:linear-gradient(120deg,#08a99c,#42c9a8)}
-.stat-card:nth-child(3){background:linear-gradient(120deg,#7758d9,#a27ae9)}
-.stat-card strong,.stat-card small{color:#fff}
-.stat-icon.blue,.stat-icon.cyan,.stat-icon.violet{
-  color:#fff;background:#ffffff28;border:1px solid #ffffff30;
-}
-.feature-card{
-  overflow:hidden;
-  border:0;
-  color:#fff;
-  box-shadow:0 10px 24px rgba(35,65,115,.15);
-  min-height:136px;
-  border-radius:18px;
-}
-.feature-card::after{
-  content:"";
-  position:absolute;
-  width:130px;height:130px;
-  right:-38px;bottom:-66px;
-  border-radius:50%;
-  background:#ffffff18;
-  pointer-events:none;
-}
-.feature-card:hover,.subject-card:hover{
-  transform:translateY(-4px);
-  box-shadow:0 15px 28px rgba(35,65,115,.2);
-}
-.question-card{background:linear-gradient(125deg,#6355d9 0%,#9270ed 100%)}
-.model-card{background:linear-gradient(125deg,#f07842 0%,#ffb34d 100%)}
-.previous-card{background:linear-gradient(125deg,#078f91 0%,#32c5ad 100%)}
-.jobs-card{background:linear-gradient(125deg,#2879d5 0%,#55b8e8 100%)}
-.feature-icon,.model-card .feature-icon,.previous-card .feature-icon,.jobs-card .feature-icon{
-  background:#ffffff28;color:#fff;
-  border:1px solid #ffffff35;
-  border-radius:14px;
-  box-shadow:inset 0 1px 0 #ffffff24;
-}
-.feature-copy{position:relative;z-index:1}
-.feature-copy b,.feature-copy small,.feature-copy em{color:#fff}
-.feature-copy b{font-size:17px}
-.feature-copy small{color:#ffffffdf}
-.feature-copy em{color:#fff;font-weight:700}
-.card-arrow{
-  z-index:1;background:#ffffff25;color:#fff;
-  border:1px solid #ffffff28;
-}
-.subject-card{
-  border:1px solid #e6edf5;
-  background:linear-gradient(145deg,#fff 0%,#f4f9ff 100%);
-  box-shadow:0 5px 14px rgba(35,65,115,.06);
-  border-radius:15px;
-}
-.subject-card:nth-child(6n+1){background:linear-gradient(135deg,#fff5f5,#fff)}
-.subject-card:nth-child(6n+2){background:linear-gradient(135deg,#eff6ff,#fff)}
-.subject-card:nth-child(6n+3){background:linear-gradient(135deg,#fff8e9,#fff)}
-.subject-card:nth-child(6n+4){background:linear-gradient(135deg,#edfbf3,#fff)}
-.subject-card:nth-child(6n+5){background:linear-gradient(135deg,#f4f0ff,#fff)}
-.subject-card:nth-child(6n){background:linear-gradient(135deg,#eafaff,#fff)}
-.panel,.job-placeholder{
-  border:1px solid #e5edf4;
-  border-radius:17px;
-  box-shadow:0 6px 18px rgba(35,65,115,.06);
-}
-.bank-tile,.chapter-tile{
-  background:linear-gradient(135deg,#f0fbf5,#fff);
-  border:1px solid #dcefe4;
-  border-left:4px solid #35ad78;
-  border-radius:14px;
-  box-shadow:0 5px 14px rgba(28,112,78,.06);
-}
-.tile-symbol{background:linear-gradient(135deg,#dff7e9,#effcf4);color:#168451}
-.meta-chip{background:#eaf8ef;color:#28734d}
-.mcq-card{border-radius:17px;box-shadow:0 8px 22px rgba(35,65,115,.07)}
-.bottom-nav a.active{color:#2676d2}
-.primary-btn{background:linear-gradient(110deg,#2676d2,#48a9e9)}
-@media(max-width:700px){
-  .feature-card{min-height:126px;padding:15px;border-radius:16px}
-  .feature-copy b{font-size:14px}
-  .feature-copy small{font-size:10px}
-}
-
-
-/* ChakriQ signature palette — distinct from the Parbei reference */
-:root{
-  --navy:#102b4e;
-  --blue:#1769c2;
-  --muted:#647b91;
-  --line:#e3edf4;
-}
-.topbar{background:linear-gradient(115deg,#102b4e 0%,#174f79 58%,#087f86 100%)}
-.brand-mark{background:linear-gradient(135deg,#b8f36b,#45d6c2);color:#103b50}
-.stat-card:nth-child(1){background:linear-gradient(125deg,#1456a0,#258bd4)}
-.stat-card:nth-child(2){background:linear-gradient(125deg,#087e83,#16b7a4)}
-.stat-card:nth-child(3){background:linear-gradient(125deg,#315d91,#4a9ab0)}
-.question-card{background:linear-gradient(125deg,#124c91 0%,#167fc2 100%)}
-.model-card{background:linear-gradient(125deg,#087c83 0%,#19b6a3 100%)}
-.previous-card{background:linear-gradient(125deg,#245b78 0%,#368fa0 100%)}
-.jobs-card{background:linear-gradient(125deg,#397b32 0%,#83b83c 100%)}
-.feature-card{box-shadow:0 10px 24px rgba(16,57,87,.16)}
-.feature-card:hover,.subject-card:hover{box-shadow:0 15px 28px rgba(16,57,87,.22)}
-.feature-icon,.model-card .feature-icon,.previous-card .feature-icon,.jobs-card .feature-icon{
-  background:#ffffff20;color:#fff;border:1px solid #ffffff38;
-}
-.subject-card:nth-child(6n+1){background:linear-gradient(135deg,#e9f4ff,#fff)}
-.subject-card:nth-child(6n+2){background:linear-gradient(135deg,#e7faf7,#fff)}
-.subject-card:nth-child(6n+3){background:linear-gradient(135deg,#f0f8e7,#fff)}
-.subject-card:nth-child(6n+4){background:linear-gradient(135deg,#eaf1fb,#fff)}
-.subject-card:nth-child(6n+5){background:linear-gradient(135deg,#e4f7fb,#fff)}
-.subject-card:nth-child(6n){background:linear-gradient(135deg,#eef8f1,#fff)}
-.bank-tile,.chapter-tile{background:linear-gradient(135deg,#e9f8f5,#fff);border-color:#ccece4;border-left-color:#16a58e}
-.tile-symbol{background:linear-gradient(135deg,#c9f3e7,#e7fbf4);color:#087d70}
-.meta-chip{background:#e4f6f2;color:#126e68}
-.bottom-nav a.active{color:#087f86}
-.primary-btn{background:linear-gradient(110deg,#1769c2,#078f9c)}
-.secondary-btn{color:#1769a0;border-color:#c8e4ee}
-.answer-option.selected{border-color:#1685b3;background:#edf9fc}
-@media(prefers-reduced-motion:no-preference){
- .feature-card,.subject-card{transition:transform .2s ease,box-shadow .2s ease}
-}
-
-
 /* ChakriQ Dark Mode */
 html[data-theme="dark"]{
  color-scheme:dark;
@@ -220,87 +82,62 @@ html[data-theme="dark"] .date-chip{color:#b9c9db}
 .theme-toggle:focus-visible{outline:2px solid #b8f36b;outline-offset:3px}
 
 
-/* Six subject cards — individual ChakriQ category accents */
+
+/* ChakriQ: exact user-provided six accent colors; preserve card surfaces and layout */
 .subject-grid .subject-card:nth-child(6n+1),
-.bank-grid .bank-tile:nth-child(6n+1){--subject-accent:#269b62;--subject-soft:#eaf8f0;--subject-wash:#f4fcf7}
+.bank-grid .bank-tile:nth-child(6n+1),
+.chapter-list .chapter-tile:nth-child(6n+1){--cq-accent:#9F1239}
 .subject-grid .subject-card:nth-child(6n+2),
-.bank-grid .bank-tile:nth-child(6n+2){--subject-accent:#e58a2f;--subject-soft:#fff1e2;--subject-wash:#fff9f2}
+.bank-grid .bank-tile:nth-child(6n+2),
+.chapter-list .chapter-tile:nth-child(6n+2){--cq-accent:#0F766E}
 .subject-grid .subject-card:nth-child(6n+3),
-.bank-grid .bank-tile:nth-child(6n+3){--subject-accent:#347bc7;--subject-soft:#eaf3ff;--subject-wash:#f5f9ff}
+.bank-grid .bank-tile:nth-child(6n+3),
+.chapter-list .chapter-tile:nth-child(6n+3){--cq-accent:#0D5D2E}
 .subject-grid .subject-card:nth-child(6n+4),
-.bank-grid .bank-tile:nth-child(6n+4){--subject-accent:#159b91;--subject-soft:#e5f7f4;--subject-wash:#f2fbf9}
+.bank-grid .bank-tile:nth-child(6n+4),
+.chapter-list .chapter-tile:nth-child(6n+4){--cq-accent:#C2410C}
 .subject-grid .subject-card:nth-child(6n+5),
-.bank-grid .bank-tile:nth-child(6n+5){--subject-accent:#963f58;--subject-soft:#faedf1;--subject-wash:#fff6f8}
+.bank-grid .bank-tile:nth-child(6n+5),
+.chapter-list .chapter-tile:nth-child(6n+5){--cq-accent:#1D4ED8}
 .subject-grid .subject-card:nth-child(6n),
-.bank-grid .bank-tile:nth-child(6n){--subject-accent:#7954bd;--subject-soft:#f1ebfc;--subject-wash:#f8f5ff}
+.bank-grid .bank-tile:nth-child(6n),
+.chapter-list .chapter-tile:nth-child(6n){--cq-accent:#6D28D9}
+
+.feature-grid .feature-card:nth-child(4n+1){--cq-accent:#9F1239}
+.feature-grid .feature-card:nth-child(4n+2){--cq-accent:#0F766E}
+.feature-grid .feature-card:nth-child(4n+3){--cq-accent:#0D5D2E}
+.feature-grid .feature-card:nth-child(4n){--cq-accent:#C2410C}
+
 .subject-grid .subject-card,
-.bank-grid .bank-tile{
- background:linear-gradient(135deg,var(--subject-soft),var(--subject-wash) 72%);
- border:1px solid color-mix(in srgb,var(--subject-accent) 24%,white);
- border-top:3px solid var(--subject-accent);
- box-shadow:0 5px 15px color-mix(in srgb,var(--subject-accent) 9%,transparent);
+.bank-grid .bank-tile,
+.chapter-list .chapter-tile,
+.feature-grid .feature-card{
+  border-top:3px solid var(--cq-accent);
 }
 .subject-grid .subject-icon,
-.bank-grid .tile-symbol{
- background:var(--subject-soft);color:var(--subject-accent);
- border:1px solid color-mix(in srgb,var(--subject-accent) 18%,white);
+.bank-grid .tile-symbol,
+.feature-grid .feature-icon{
+  background:var(--cq-accent);
+  color:#fff;
+  border:0;
 }
-.subject-grid .subject-count,
-.bank-grid .bank-tile b{color:var(--subject-accent)}
-html[data-theme="dark"] .subject-grid .subject-card,
-html[data-theme="dark"] .bank-grid .bank-tile{
- background:linear-gradient(135deg,color-mix(in srgb,var(--subject-accent) 17%,#152335),#152335 78%);
- border:1px solid color-mix(in srgb,var(--subject-accent) 38%,#293b50);
- border-top:3px solid var(--subject-accent);
- box-shadow:0 6px 17px #0002;
+.subject-grid .subject-card b,
+.bank-grid .bank-tile b,
+.feature-grid .feature-copy em,
+.chapter-list .chapter-tile .arrow,
+.subject-grid .subject-count{
+  color:var(--cq-accent);
 }
 html[data-theme="dark"] .subject-grid .subject-icon,
-html[data-theme="dark"] .bank-grid .tile-symbol{
- background:color-mix(in srgb,var(--subject-accent) 22%,#152335);
- color:color-mix(in srgb,var(--subject-accent) 65%,white);
- border-color:color-mix(in srgb,var(--subject-accent) 38%,#293b50);
+html[data-theme="dark"] .bank-grid .tile-symbol,
+html[data-theme="dark"] .feature-grid .feature-icon{
+  background:var(--cq-accent);
+  color:#fff;
 }
-html[data-theme="dark"] .subject-grid .subject-count,
-html[data-theme="dark"] .bank-grid .bank-tile b{color:color-mix(in srgb,var(--subject-accent) 68%,white)}
-
-
-/* Preparation cards — match the six-color subject card model */
-.feature-grid .feature-card{--prep-accent:#347bc7;--prep-soft:#eaf3ff;--prep-wash:#f5f9ff;background:linear-gradient(135deg,var(--prep-soft),var(--prep-wash) 76%);border:1px solid color-mix(in srgb,var(--prep-accent) 24%,white);border-top:3px solid var(--prep-accent);box-shadow:0 5px 15px color-mix(in srgb,var(--prep-accent) 9%,transparent);color:#182b55}
-.feature-grid .question-card{--prep-accent:#7954bd;--prep-soft:#f1ebfc;--prep-wash:#f8f5ff}
-.feature-grid .model-card{--prep-accent:#e58a2f;--prep-soft:#fff1e2;--prep-wash:#fff9f2}
-.feature-grid .previous-card{--prep-accent:#159b91;--prep-soft:#e5f7f4;--prep-wash:#f2fbf9}
-.feature-grid .jobs-card{--prep-accent:#269b62;--prep-soft:#eaf8f0;--prep-wash:#f4fcf7}
-.feature-grid .feature-icon,.feature-grid .model-card .feature-icon,.feature-grid .previous-card .feature-icon,.feature-grid .jobs-card .feature-icon{background:var(--prep-soft);color:var(--prep-accent);border:1px solid color-mix(in srgb,var(--prep-accent) 18%,white);box-shadow:none}
-.feature-grid .feature-copy b,.feature-grid .feature-copy small,.feature-grid .feature-copy em{color:inherit}
-.feature-grid .feature-copy b{color:#182b55}
-.feature-grid .feature-copy small{color:#687b95}
-.feature-grid .feature-copy em,.feature-grid .card-arrow{color:var(--prep-accent)}
-.feature-grid .card-arrow{background:var(--prep-soft);border:1px solid color-mix(in srgb,var(--prep-accent) 18%,white)}
-html[data-theme="dark"] .feature-grid .feature-card{background:linear-gradient(135deg,color-mix(in srgb,var(--prep-accent) 17%,#152335),#152335 78%);border:1px solid color-mix(in srgb,var(--prep-accent) 38%,#293b50);border-top:3px solid var(--prep-accent);color:#e5edf8;box-shadow:0 6px 17px #0002}
-html[data-theme="dark"] .feature-grid .feature-icon,html[data-theme="dark"] .feature-grid .card-arrow{background:color-mix(in srgb,var(--prep-accent) 22%,#152335);color:color-mix(in srgb,var(--prep-accent) 68%,white);border-color:color-mix(in srgb,var(--prep-accent) 38%,#293b50)}
-html[data-theme="dark"] .feature-grid .feature-copy b{color:#e5efff}
-html[data-theme="dark"] .feature-grid .feature-copy small{color:#b5c5d8}
-html[data-theme="dark"] .feature-grid .feature-copy em{color:color-mix(in srgb,var(--prep-accent) 68%,white)}
-
-
-
-/* ChakriQ six-color accents only — preserve every existing card background/layout */
-.subject-grid .subject-card:nth-child(6n+1),.bank-grid .bank-tile:nth-child(6n+1),.chapter-list .chapter-tile:nth-child(6n+1),.feature-grid .feature-card:nth-child(4n+1){--cq-accent:#9f1239}
-.subject-grid .subject-card:nth-child(6n+2),.bank-grid .bank-tile:nth-child(6n+2),.chapter-list .chapter-tile:nth-child(6n+2),.feature-grid .feature-card:nth-child(4n+2){--cq-accent:#0f766e}
-.subject-grid .subject-card:nth-child(6n+3),.bank-grid .bank-tile:nth-child(6n+3),.chapter-list .chapter-tile:nth-child(6n+3),.feature-grid .feature-card:nth-child(4n+3){--cq-accent:#0d5d2e}
-.subject-grid .subject-card:nth-child(6n+4),.bank-grid .bank-tile:nth-child(6n+4),.chapter-list .chapter-tile:nth-child(6n+4),.feature-grid .feature-card:nth-child(4n+4){--cq-accent:#c2410c}
-.subject-grid .subject-card:nth-child(6n+5),.bank-grid .bank-tile:nth-child(6n+5),.chapter-list .chapter-tile:nth-child(6n+5){--cq-accent:#1d4ed8}
-.subject-grid .subject-card:nth-child(6n),.bank-grid .bank-tile:nth-child(6n),.chapter-list .chapter-tile:nth-child(6n){--cq-accent:#6d28d9}
-
-.subject-grid .subject-card,.bank-grid .bank-tile,.chapter-list .chapter-tile,.feature-grid .feature-card{
-  border-top:3px solid var(--cq-accent)!important;
-}
-.subject-grid .subject-icon,.bank-grid .tile-symbol,.feature-grid .feature-icon{
-  background:var(--cq-accent)!important;
-  color:#fff!important;
-}
-.subject-grid .subject-card b,.bank-grid .bank-tile b{color:var(--cq-accent)!important}
-.subject-grid .subject-count,.chapter-list .chapter-tile .arrow,
-.feature-grid .feature-copy em,.feature-grid .card-arrow{color:var(--cq-accent)!important}
 html[data-theme="dark"] .subject-grid .subject-card b,
-html[data-theme="dark"] .bank-grid .bank-tile b{color:var(--cq-accent)!important}
+html[data-theme="dark"] .bank-grid .bank-tile b,
+html[data-theme="dark"] .feature-grid .feature-copy em,
+html[data-theme="dark"] .chapter-list .chapter-tile .arrow,
+html[data-theme="dark"] .subject-grid .subject-count{
+  color:var(--cq-accent);
+}
