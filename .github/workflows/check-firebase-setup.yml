@@ -23,11 +23,24 @@ jobs:
       - name: Set up gcloud
         uses: google-github-actions/setup-gcloud@v2
 
-      - name: Check Firestore databases
-        id: firestore
+      - name: Ensure default Firestore database exists
+        shell: bash
         run: |
-          echo "Checking existing Firestore databases..."
-          gcloud firestore databases list --project=chakriq --format='table(name,locationId,type,deleteProtectionState)'
+          set -euo pipefail
+          DATABASES="$(gcloud firestore databases list --project=chakriq --format=json)"
+          COUNT="$(printf '%s' "$DATABASES" | jq 'length')"
+          if [ "$COUNT" -eq 0 ]; then
+            echo "No Firestore database exists. Creating the default Native-mode database in asia-south1."
+            gcloud firestore databases create \
+              --database="(default)" \
+              --location=asia-south1 \
+              --type=firestore-native \
+              --project=chakriq \
+              --quiet
+          else
+            echo "Existing Firestore database(s) found; no database will be created."
+            printf '%s' "$DATABASES" | jq '[.[] | {name,locationId,type}]'
+          fi
 
       - name: Check Firebase Authentication configuration
         id: auth
