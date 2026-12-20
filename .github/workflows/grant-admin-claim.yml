@@ -1,0 +1,43 @@
+name: Grant ChakriQ Admin Claim
+
+on:
+  workflow_dispatch:
+    inputs:
+      admin_email:
+        description: Firebase Authentication email to grant Admin access
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  grant-admin:
+    if: github.actor == 'MainulRu'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Authenticate with Firebase service account
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          create_credentials_file: true
+      - name: Install Firebase Admin SDK
+        run: npm install --no-save firebase-admin
+      - name: Grant admin custom claim
+        env:
+          ADMIN_EMAIL: ${{ inputs.admin_email }}
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ steps.auth.outputs.credentials_file_path }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { initializeApp, applicationDefault } from 'firebase-admin/app';
+          import { getAuth } from 'firebase-admin/auth';
+          initializeApp({ credential: applicationDefault(), projectId: 'chakriq' });
+          const auth = getAuth();
+          const user = await auth.getUserByEmail(process.env.ADMIN_EMAIL);
+          await auth.setCustomUserClaims(user.uid, { ...user.customClaims, admin: true });
+          console.log('Granted admin claim to Firebase UID:', user.uid);
+          NODE
