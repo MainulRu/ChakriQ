@@ -1,8 +1,38 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Secure baseline: no browser access is granted until each collection has
-    // an explicit, reviewed ownership and validation policy.
+    function signedInAs(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /users/{uid}/practiceAttempts/{attemptId} {
+      allow read: if signedInAs(uid);
+      allow create: if signedInAs(uid)
+        && request.resource.data.keys().hasOnly([
+          'questionId', 'subjectId', 'chapter', 'selectedOption',
+          'correctOption', 'isCorrect', 'attemptedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'questionId', 'subjectId', 'chapter', 'selectedOption',
+          'correctOption', 'isCorrect', 'attemptedAt'
+        ])
+        && request.resource.data.questionId is string
+        && request.resource.data.questionId.size() > 0
+        && request.resource.data.questionId.size() <= 120
+        && request.resource.data.subjectId is string
+        && request.resource.data.subjectId.size() <= 40
+        && request.resource.data.chapter is string
+        && request.resource.data.chapter.size() <= 120
+        && request.resource.data.selectedOption in ['A', 'B', 'C', 'D']
+        && request.resource.data.correctOption in ['A', 'B', 'C', 'D']
+        && request.resource.data.isCorrect is bool
+        && request.resource.data.isCorrect ==
+          (request.resource.data.selectedOption == request.resource.data.correctOption)
+        && request.resource.data.attemptedAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // All other collections remain closed until separately reviewed.
     match /{document=**} {
       allow read, write: if false;
     }
