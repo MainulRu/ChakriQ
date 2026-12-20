@@ -102,3 +102,42 @@ body{background:#f3f7fc}
   .feature-copy b{font-size:14px}
   .feature-copy small{font-size:10px}
 }
+
+
+/* ChakriQ signature palette — distinct from the Parbei reference */
+:root{
+  --navy:#102b4e;
+  --blue:#1769c2;
+  --muted:#647b91;
+  --line:#e3edf4;
+}
+.topbar{background:linear-gradient(115deg,#102b4e 0%,#174f79 58%,#087f86 100%)}
+.brand-mark{background:linear-gradient(135deg,#b8f36b,#45d6c2);color:#103b50}
+.stat-card:nth-child(1){background:linear-gradient(125deg,#1456a0,#258bd4)}
+.stat-card:nth-child(2){background:linear-gradient(125deg,#087e83,#16b7a4)}
+.stat-card:nth-child(3){background:linear-gradient(125deg,#315d91,#4a9ab0)}
+.question-card{background:linear-gradient(125deg,#124c91 0%,#167fc2 100%)}
+.model-card{background:linear-gradient(125deg,#087c83 0%,#19b6a3 100%)}
+.previous-card{background:linear-gradient(125deg,#245b78 0%,#368fa0 100%)}
+.jobs-card{background:linear-gradient(125deg,#397b32 0%,#83b83c 100%)}
+.feature-card{box-shadow:0 10px 24px rgba(16,57,87,.16)}
+.feature-card:hover,.subject-card:hover{box-shadow:0 15px 28px rgba(16,57,87,.22)}
+.feature-icon,.model-card .feature-icon,.previous-card .feature-icon,.jobs-card .feature-icon{
+  background:#ffffff20;color:#fff;border:1px solid #ffffff38;
+}
+.subject-card:nth-child(6n+1){background:linear-gradient(135deg,#e9f4ff,#fff)}
+.subject-card:nth-child(6n+2){background:linear-gradient(135deg,#e7faf7,#fff)}
+.subject-card:nth-child(6n+3){background:linear-gradient(135deg,#f0f8e7,#fff)}
+.subject-card:nth-child(6n+4){background:linear-gradient(135deg,#eaf1fb,#fff)}
+.subject-card:nth-child(6n+5){background:linear-gradient(135deg,#e4f7fb,#fff)}
+.subject-card:nth-child(6n){background:linear-gradient(135deg,#eef8f1,#fff)}
+.bank-tile,.chapter-tile{background:linear-gradient(135deg,#e9f8f5,#fff);border-color:#ccece4;border-left-color:#16a58e}
+.tile-symbol{background:linear-gradient(135deg,#c9f3e7,#e7fbf4);color:#087d70}
+.meta-chip{background:#e4f6f2;color:#126e68}
+.bottom-nav a.active{color:#087f86}
+.primary-btn{background:linear-gradient(110deg,#1769c2,#078f9c)}
+.secondary-btn{color:#1769a0;border-color:#c8e4ee}
+.answer-option.selected{border-color:#1685b3;background:#edf9fc}
+@media(prefers-reduced-motion:no-preference){
+ .feature-card,.subject-card{transition:transform .2s ease,box-shadow .2s ease}
+}
