@@ -351,3 +351,80 @@ html[data-theme="dark"] .bank-grid .bank-tile,
 html[data-theme="dark"] .chapter-list .chapter-tile{
  color:#fff!important;
 }
+
+
+/* Reference-matched card layout: white surface, colored top edge and icon */
+.subject-grid .subject-card,
+.feature-grid .feature-card,
+.bank-grid .bank-tile,
+.chapter-list .chapter-tile{
+  background:#fff!important;
+  color:#182b55!important;
+  border:1px solid #e5eaf1!important;
+  border-top:4px solid var(--card-accent)!important;
+  border-radius:14px!important;
+  box-shadow:0 6px 16px rgba(20,35,55,.08)!important;
+}
+.subject-grid .subject-card:nth-child(6n+1),
+.bank-grid .bank-tile:nth-child(6n+1),
+.chapter-list .chapter-tile:nth-child(6n+1),
+.feature-grid .feature-card:nth-child(4n+1){--card-accent:#9f1239}
+.subject-grid .subject-card:nth-child(6n+2),
+.bank-grid .bank-tile:nth-child(6n+2),
+.chapter-list .chapter-tile:nth-child(6n+2),
+.feature-grid .feature-card:nth-child(4n+2){--card-accent:#0f766e}
+.subject-grid .subject-card:nth-child(6n+3),
+.bank-grid .bank-tile:nth-child(6n+3),
+.chapter-list .chapter-tile:nth-child(6n+3),
+.feature-grid .feature-card:nth-child(4n+3){--card-accent:#0d5d2e}
+.subject-grid .subject-card:nth-child(6n+4),
+.bank-grid .bank-tile:nth-child(6n+4),
+.chapter-list .chapter-tile:nth-child(6n+4),
+.feature-grid .feature-card:nth-child(4n+4){--card-accent:#c2410c}
+.subject-grid .subject-card:nth-child(6n+5),
+.bank-grid .bank-tile:nth-child(6n+5),
+.chapter-list .chapter-tile:nth-child(6n+5){--card-accent:#1d4ed8}
+.subject-grid .subject-card:nth-child(6n),
+.bank-grid .bank-tile:nth-child(6n),
+.chapter-list .chapter-tile:nth-child(6n){--card-accent:#6d28d9}
+
+.subject-grid .subject-icon,
+.bank-grid .tile-symbol,
+.feature-grid .feature-icon{
+  background:color-mix(in srgb,var(--card-accent) 11%,white)!important;
+  color:var(--card-accent)!important;
+  border:0!important;
+  border-radius:11px!important;
+}
+.subject-grid .subject-card b,
+.bank-grid .bank-tile b,
+.chapter-list .chapter-tile b,
+.feature-grid .feature-copy b{color:#202d40!important}
+.subject-grid .subject-card small,
+.bank-grid .bank-tile small,
+.chapter-list .chapter-tile small,
+.feature-grid .feature-copy small{color:#748094!important}
+.subject-grid .subject-count,
+.bank-grid .bank-tile .tile-symbol,
+.chapter-list .chapter-tile .arrow,
+.feature-grid .feature-copy em,
+.feature-grid .card-arrow{color:var(--card-accent)!important}
+.feature-grid .card-arrow{background:transparent!important;border:0!important}
+.feature-grid .feature-copy em{font-style:normal;font-weight:700}
+html[data-theme="dark"] .subject-grid .subject-card,
+html[data-theme="dark"] .feature-grid .feature-card,
+html[data-theme="dark"] .bank-grid .bank-tile,
+html[data-theme="dark"] .chapter-list .chapter-tile{
+  background:#152335!important;
+  color:#e5edf8!important;
+  border-color:#2b4058!important;
+  border-top:4px solid var(--card-accent)!important;
+}
+html[data-theme="dark"] .subject-grid .subject-card b,
+html[data-theme="dark"] .bank-grid .bank-tile b,
+html[data-theme="dark"] .chapter-list .chapter-tile b,
+html[data-theme="dark"] .feature-grid .feature-copy b{color:#e5efff!important}
+html[data-theme="dark"] .subject-grid .subject-card small,
+html[data-theme="dark"] .bank-grid .bank-tile small,
+html[data-theme="dark"] .chapter-list .chapter-tile small,
+html[data-theme="dark"] .feature-grid .feature-copy small{color:#aebed0!important}
