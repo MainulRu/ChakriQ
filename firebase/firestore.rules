@@ -32,6 +32,13 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // Students may read only questions explicitly published by an administrator.
+    // Writes remain blocked until a separately authenticated admin workflow is deployed.
+    match /questions/{questionId} {
+      allow read: if resource.data.status == 'published';
+      allow create, update, delete: if false;
+    }
+
     // All other collections remain closed until separately reviewed.
     match /{document=**} {
       allow read, write: if false;
