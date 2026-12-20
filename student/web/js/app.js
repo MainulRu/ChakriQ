@@ -22,3 +22,28 @@ function renderQuestion(chapter){const q=sampleQuestion;bank.innerHTML='<div cla
 $("#openBank").onclick=showBank;$("#notificationBtn").onclick=()=>notify("এখনো কোনো নতুন নোটিফিকেশন নেই।");$("#profileBtn").onclick=()=>notify("প্রোফাইল সুবিধা পরে যুক্ত হবে।");document.querySelector('[data-nav="home"]').onclick=e=>{e.preventDefault();showHome()};document.querySelector('[data-nav="bank"]').onclick=e=>{e.preventDefault();showBank()};document.querySelectorAll('.bottom-nav a:not([data-nav="home"]):not([data-nav="bank"])').forEach(a=>a.onclick=e=>{e.preventDefault();notify("এই সুবিধাটি পরবর্তী ধাপে যুক্ত হবে।")});
 $("#globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){const term=e.target.value.trim().toLocaleLowerCase();const found=subjects.find(s=>(s.name+" "+s.sub+" "+s.chapters.join(" ")).toLocaleLowerCase().includes(term));if(found){showBank();openSubject(found.id)}else notify("মিল পাওয়া যায়নি। বিষয় বা অধ্যায়ের নাম লিখুন।")}});
 renderHomeSubjects();
+
+
+/* Persistent light/dark theme toggle */
+(function(){
+ const root=document.documentElement;
+ const toggle=document.getElementById("themeToggle");
+ const meta=document.querySelector('meta[name="theme-color"]');
+ if(!toggle)return;
+ let saved="light";
+ try{saved=localStorage.getItem("chakriq-theme")||"light"}catch(_){}
+ function applyTheme(theme){
+   const dark=theme==="dark";
+   root.setAttribute("data-theme",dark?"dark":"light");
+   toggle.textContent=dark?"☀":"☾";
+   toggle.setAttribute("aria-label",dark?"লাইট মোড চালু করুন":"ডার্ক মোড চালু করুন");
+   toggle.setAttribute("title",dark?"লাইট মোড":"ডার্ক মোড");
+   if(meta)meta.setAttribute("content",dark?"#0b1420":"#102a56");
+ }
+ applyTheme(saved);
+ toggle.addEventListener("click",function(){
+   const next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+   applyTheme(next);
+   try{localStorage.setItem("chakriq-theme",next)}catch(_){}
+ });
+})();
