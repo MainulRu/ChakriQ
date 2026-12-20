@@ -307,3 +307,76 @@ html[data-theme="dark"] .subject-grid .subject-count,html[data-theme="dark"] .ba
 html[data-theme="dark"] .feature-grid .feature-card{background:linear-gradient(135deg,color-mix(in srgb,var(--prep-accent) 19%,#152335),#152335 78%);border:1px solid color-mix(in srgb,var(--prep-accent) 42%,#293b50);border-top:3px solid var(--prep-accent);color:#e5edf8}
 html[data-theme="dark"] .feature-grid .feature-icon,html[data-theme="dark"] .feature-grid .card-arrow{background:color-mix(in srgb,var(--prep-accent) 24%,#152335);color:color-mix(in srgb,var(--prep-accent) 72%,white);border-color:color-mix(in srgb,var(--prep-accent) 42%,#293b50)}
 html[data-theme="dark"] .feature-grid .feature-copy b{color:#e5efff}html[data-theme="dark"] .feature-grid .feature-copy small{color:#b5c5d8}html[data-theme="dark"] .feature-grid .feature-copy em{color:color-mix(in srgb,var(--prep-accent) 72%,white)}
+
+
+/* ChakriQ final six-color gradient cards */
+:root{
+ --cq-rose:#9f1239;--cq-teal:#0f766e;--cq-green:#0d5d2e;
+ --cq-orange:#c2410c;--cq-blue:#1d4ed8;--cq-purple:#6d28d9;
+}
+.subject-grid .subject-card,
+.feature-grid .feature-card,
+.bank-grid .bank-tile,
+.chapter-list .chapter-tile{
+ color:#fff!important;
+ border:1px solid transparent!important;
+ border-top:0!important;
+ box-shadow:0 7px 18px rgba(15,35,65,.13)!important;
+}
+.subject-grid .subject-card:nth-child(6n+1),
+.bank-grid .bank-tile:nth-child(6n+1),
+.chapter-list .chapter-tile:nth-child(6n+1),
+.feature-grid .feature-card:nth-child(6n+1){
+ background:linear-gradient(135deg,#9f1239 0%,#c02655 100%)!important;
+}
+.subject-grid .subject-card:nth-child(6n+2),
+.bank-grid .bank-tile:nth-child(6n+2),
+.chapter-list .chapter-tile:nth-child(6n+2),
+.feature-grid .feature-card:nth-child(6n+2){
+ background:linear-gradient(135deg,#0f766e 0%,#159b8e 100%)!important;
+}
+.subject-grid .subject-card:nth-child(6n+3),
+.bank-grid .bank-tile:nth-child(6n+3),
+.chapter-list .chapter-tile:nth-child(6n+3),
+.feature-grid .feature-card:nth-child(6n+3){
+ background:linear-gradient(135deg,#0d5d2e 0%,#238447 100%)!important;
+}
+.subject-grid .subject-card:nth-child(6n+4),
+.bank-grid .bank-tile:nth-child(6n+4),
+.chapter-list .chapter-tile:nth-child(6n+4),
+.feature-grid .feature-card:nth-child(6n+4){
+ background:linear-gradient(135deg,#c2410c 0%,#e36a2d 100%)!important;
+}
+.subject-grid .subject-card:nth-child(6n+5),
+.bank-grid .bank-tile:nth-child(6n+5),
+.chapter-list .chapter-tile:nth-child(6n+5),
+.feature-grid .feature-card:nth-child(6n+5){
+ background:linear-gradient(135deg,#1d4ed8 0%,#3975ef 100%)!important;
+}
+.subject-grid .subject-card:nth-child(6n),
+.bank-grid .bank-tile:nth-child(6n),
+.chapter-list .chapter-tile:nth-child(6n),
+.feature-grid .feature-card:nth-child(6n){
+ background:linear-gradient(135deg,#6d28d9 0%,#8b50ed 100%)!important;
+}
+.subject-grid .subject-card b,.subject-grid .subject-card small,
+.subject-grid .subject-count,.subject-grid .subject-icon,
+.feature-grid .feature-copy b,.feature-grid .feature-copy small,
+.feature-grid .feature-copy em,.feature-grid .card-arrow,
+.feature-grid .feature-icon,.bank-grid .bank-tile b,
+.bank-grid .bank-tile small,.bank-grid .tile-symbol,
+.chapter-list .chapter-tile b,.chapter-list .chapter-tile small,
+.chapter-list .chapter-tile .arrow{
+ color:#fff!important;
+}
+.subject-grid .subject-icon,.feature-grid .feature-icon,
+.feature-grid .card-arrow,.bank-grid .tile-symbol{
+ background:#ffffff24!important;border:1px solid #ffffff45!important;
+ box-shadow:none!important;
+}
+html[data-theme="dark"] .subject-grid .subject-card,
+html[data-theme="dark"] .feature-grid .feature-card,
+html[data-theme="dark"] .bank-grid .bank-tile,
+html[data-theme="dark"] .chapter-list .chapter-tile{
+ color:#fff!important;
+}
