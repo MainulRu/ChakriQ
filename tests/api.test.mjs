@@ -12,7 +12,8 @@ test("health endpoint reports the ChakriQ service", async () => {
     success: true,
     service: "chakriq-api",
     environment: "test",
-    status: "foundation"
+    status: "running",
+    passwordReset: "email-otp"
   });
 });
 
