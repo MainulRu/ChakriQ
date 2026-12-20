@@ -34,3 +34,32 @@ select:focus-visible {
   .overview-card p { overflow-wrap: anywhere; }
   .account { max-width: 100%; }
 }
+
+/* Mobile navigation: vertical sidebar with independent vertical scrolling */
+@media (max-width: 680px) {
+  .sidebar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-height: 42vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    align-content: start;
+  }
+  .side-label {
+    display: block;
+  }
+  .side-link {
+    width: 100%;
+    min-height: 42px;
+    flex: initial;
+    white-space: normal;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .side-link.active {
+    box-shadow: inset 3px 0 #60a5fa;
+  }
+}
