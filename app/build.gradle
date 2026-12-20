@@ -25,21 +25,8 @@ android {
     }
 }
 
-// Keep one source of truth for the student web experience. The Android WebView
-// packages the same HTML, CSS, and JavaScript from apps/student-web.
-def generatedChakriqAssets = layout.buildDirectory.dir('generated/chakriqAssets')
-
-tasks.register('syncChakriqWebAssets', Sync) {
-    from('../apps/student-web')
-    into(generatedChakriqAssets)
-    include('**/*')
-}
-
-android.sourceSets.main.assets.setSrcDirs([generatedChakriqAssets])
-tasks.named('preBuild').configure {
-    dependsOn('syncChakriqWebAssets')
-}
-
+// Android WebView assets are maintained independently in app/src/main/assets.
+// They are never copied from the Student Web source.
 dependencies {
     implementation 'androidx.webkit:webkit:1.12.1'
     implementation 'androidx.core:core:1.15.0'
