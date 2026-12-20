@@ -23,6 +23,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Validate JavaScript
         run: node --check apps/student-web/app.js
       - name: Upload Pages artifact
