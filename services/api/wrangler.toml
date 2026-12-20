@@ -4,6 +4,7 @@ compatibility_date = "2026-12-20"
 
 [vars]
 APP_ENV = "production"
+BREVO_SENDER_EMAIL = "mainul.ru.ac.bd@gmail.com"
 
 [[d1_databases]]
 binding = "OTP_DB"
