@@ -4,6 +4,9 @@ service cloud.firestore {
     function signedInAs(uid) {
       return request.auth != null && request.auth.uid == uid;
     }
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
 
     match /users/{uid}/practiceAttempts/{attemptId} {
       allow read: if signedInAs(uid);
@@ -32,14 +35,32 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // Students may read only questions explicitly published by an administrator.
-    // Writes remain blocked until a separately authenticated admin workflow is deployed.
+    // Published questions are readable by students; only trusted custom-claim admins may write.
     match /questions/{questionId} {
-      allow read: if resource.data.status == 'published';
-      allow create, update, delete: if false;
+      allow read: if resource.data.status == 'published' || isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.status in ['draft', 'review', 'published']
+        && request.resource.data.questionText is string
+        && request.resource.data.questionText.size() > 0
+        && request.resource.data.questionText.size() <= 2000
+        && request.resource.data.subjectId is string
+        && request.resource.data.chapter is string
+        && request.resource.data.options is map
+        && request.resource.data.options.keys().hasAll(['A', 'B', 'C', 'D'])
+        && request.resource.data.correctOptionKey in ['A', 'B', 'C', 'D'];
+      allow update: if isAdmin()
+        && request.resource.data.status in ['draft', 'review', 'published']
+        && request.resource.data.questionText is string
+        && request.resource.data.questionText.size() > 0
+        && request.resource.data.questionText.size() <= 2000
+        && request.resource.data.subjectId is string
+        && request.resource.data.chapter is string
+        && request.resource.data.options is map
+        && request.resource.data.options.keys().hasAll(['A', 'B', 'C', 'D'])
+        && request.resource.data.correctOptionKey in ['A', 'B', 'C', 'D'];
+      allow delete: if isAdmin();
     }
 
-    // All other collections remain closed until separately reviewed.
     match /{document=**} {
       allow read, write: if false;
     }

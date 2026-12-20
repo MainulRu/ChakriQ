@@ -1,22 +1,19 @@
-name: Deploy ChakriQ Student Web
-
+name: Deploy ChakriQ Student Web and Admin
 on:
   push:
     branches: [main]
     paths:
       - "student/web/**"
+      - "admin/web/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
   group: chakriq-pages
   cancel-in-progress: true
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,11 +23,18 @@ jobs:
         with:
           enablement: true
       - name: Validate JavaScript
-        run: node --check student/web/js/app.js
+        run: |
+          node --check student/web/js/app.js
+          node --check admin/web/app.js
+      - name: Assemble Pages site
+        run: |
+          mkdir -p public/admin
+          cp -R student/web/. public/
+          cp -R admin/web/. public/admin/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: student/web
+          path: public
   deploy:
     if: github.ref == 'refs/heads/main'
     environment:

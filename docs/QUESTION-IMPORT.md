@@ -1,25 +1,28 @@
-# Question Import Workflow
+# ChakriQ Question Import & Publishing
 
-## Fastest safe workflow
+## Four input paths
+1. Quick manual entry.
+2. Excel/CSV bulk import (XLSX/XLS/CSV supported in the admin web panel).
+3. PDF/Image text extraction. Text PDFs use PDF.js; scanned pages and images use Tesseract.js OCR. OCR output is untrusted and must be checked manually.
+4. Exam-wise import metadata (exam, year, stage, set, date, source and notes) attached to questions imported while that exam context is active.
 
-1. Choose exam metadata once: exam name, year, stage, set, date.
-2. Upload a CSV/XLSX file containing many questions.
-3. Validate required fields and Bengali Unicode.
-4. Detect likely duplicates and show side-by-side comparison.
-5. For matched questions, link a verified exam-history record to the existing question.
-6. Send uncertain rows to review; never auto-publish OCR/AI output.
-7. Bulk approve and publish reviewed questions.
+## Question schema
+`questions/{id}`: subjectId, subject, chapter, questionText, options {A,B,C,D}, correctOptionKey, explanation, difficulty, status, exam, source, createdAt, createdBy, updatedAt.
 
-## Import columns
+## Review workflow
+All new imports default to draft. Admins can keep a question in review or publish after checking the answer, options, source, subject, chapter and exam metadata. Students can read only published questions.
 
-`subject,chapter,question,option_a,option_b,option_c,option_d,correct_option,explanation,difficulty,question_number`
+## Admin authorization
+The admin panel requires Firebase Authentication custom claim `admin: true`. Do not use a client-side email allowlist or a Firestore document that users can create themselves. Set the claim only with a trusted Firebase Admin SDK environment, for example:
+```js
+await getAuth().setCustomUserClaims(uid, { admin: true });
+```
+Preserve any existing custom claims when setting this claim in a real deployment. After changing claims, the user must sign out and sign in again (or refresh their ID token).
 
-Keep exam metadata in the import batch so it does not need to be repeated on every row.
+## Import template
+Columns: `subject,chapter,question,option_a,option_b,option_c,option_d,correct_option,explanation,difficulty,question_number`.
 
-## Review safeguards
-
-- Validate exactly one correct option.
-- Preserve original source and page/image reference.
-- Detect duplicate rows inside the same upload.
-- Report row-level errors with downloadable error output.
-- Do not invent exam names, years, or historical frequency.
+## Limitations
+- OCR extraction produces editable text, not guaranteed structured MCQ records. An administrator must map and verify each question before saving.
+- Duplicate detection is a best-effort normalized text comparison within the same subject.
+- Exam-wise context is attached to subsequent imports in the current admin session.
