@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+.wrangler/
+.firebase/
+.gradle/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
