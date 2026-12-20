@@ -1,17 +1,20 @@
 # ChakriQ API
 
-Cloudflare Workers API foundation. This service will be the trusted boundary for role checks, test sessions, answer evaluation, imports, and result calculation.
+Cloudflare Worker API foundation. The Worker is the trusted boundary for authentication checks, question delivery, answer validation, test submissions, admin permissions, imports, and audit logging.
 
-## Local setup
+## Local development
 
-Install Wrangler in the workspace, then run the Worker in local development. Bind Firebase configuration through environment variables/secrets; do not put service-account JSON or private keys in source control.
+Install Node.js 22+ and Wrangler 4, then run:
 
-## Planned API areas
+```sh
+cd services/api
+npx wrangler dev --config wrangler.toml
+```
 
-- `/health` — public liveness check
-- `/v1/questions` — authorized question-bank access
-- `/v1/imports` — admin-only import and validation
-- `/v1/tests` — test sessions and server-side submission
-- `/v1/results` — authorized result access
+Health check: `GET /health`.
 
-Routes are placeholders until authentication and persistence are implemented.
+## Deployment
+
+The GitHub Actions workflow deploys from `main` when `services/api/**` changes. Configure repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` before enabling deployment.
+
+No production routes or Firebase credentials are configured yet.

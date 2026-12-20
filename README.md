@@ -2,43 +2,64 @@
 
 **Prepare Smart. Achieve More.**
 
-ChakriQ is a job-exam preparation platform for Bangladesh. The project is organized as a monorepo so the student experience, admin tools, backend services, and Android client can evolve independently while sharing one secure data layer.
+ChakriQ is a Bangladesh job-exam preparation platform. Student Web, Android, Admin Web, and backend services are maintained in one repository with a shared security and data architecture.
 
-## Project areas
+## Repository structure
 
-- `apps/student-web` — student-facing web app
-- `apps/admin-web` — admin and content-management panel
-- `apps/android` — Android app planning and integration notes
-- `services/api` — Cloudflare Workers API foundation
-- `docs` — architecture, data model, security, and content workflows
-- `data/templates` — question-import templates
+- `apps/student-web` — student-facing web experience and shared WebView UI source.
+- `apps/admin-web` — administration and question-content management.
+- `app` — native Android WebView shell; packages the student-web source during build.
+- `services/api` — Cloudflare Workers API.
+- `firebase` — Firestore rules and index configuration.
+- `shared` — reusable client utilities.
+- `tests` — API and security regression tests.
+- `docs` — architecture, data model, and development notes.
+- `.github/workflows` — CI, Android APK build, Pages deployment, and Worker deployment.
 
-## Planned capabilities
+## Current implementation status
 
-Question bank, subject/chapter practice, timed model tests, previous exam papers, bookmarks, exam-frequency history, results and analytics, job circulars, notifications, and subscription-ready architecture.
+The repository now has the same core engineering layout pattern used by the E24-Hisab-Move project: Android Gradle build, GitHub Actions, GitHub Pages deployment, Cloudflare Worker deployment, Firebase rules, and test structure.
 
-## Important content rule
+ChakriQ remains a separate product. E24 Hisab business code, Firebase credentials, package IDs, Workers, database IDs, backups, and user data are not copied.
 
-A question is stored once. Its appearances in exams are stored as separate exam-history records. The displayed "কতটি পরীক্ষায় এসেছে" count is derived from those records, not manually typed. Imported content stays in draft/review until verified by an editor.
+The Android shell and Worker health endpoint are starter implementations. Production authentication, Firestore integration, question delivery, timed exams, result calculation, and admin operations are not live yet.
 
-## Technology direction
+## Main capabilities planned
 
-- Web clients: HTML, CSS, JavaScript (initial lightweight foundation)
-- Backend: Cloudflare Workers API
-- Identity and data: Firebase Authentication, Cloud Firestore, Firebase Storage
-- Notifications: Firebase Cloud Messaging
-- Android: separate Android client consuming the same API
+Question bank, subject/chapter practice, timed model tests, previous exam papers, bookmarks, verified exam-frequency history, result analytics, job circulars, notifications, and subscription-ready architecture.
 
-Provider credentials and secrets must be configured as environment secrets; never commit them to this repository.
+## Question data integrity
 
-## Status
+A canonical question is stored once. Each verified exam appearance is stored separately in `question_exam_history`. The displayed exam-frequency count is derived from verified records, never manually entered. Imports remain in draft/review until verified. Duplicate questions should link to the existing canonical record rather than create copies.
 
-Foundation stage. No production authentication, database connection, payment integration, or live exam engine is enabled yet.
+## Technology
 
-## Development principles
+- Student and Admin Web: HTML, CSS, JavaScript
+- Android: Java + Android WebView
+- API: Cloudflare Workers
+- Identity/data: Firebase Authentication and Cloud Firestore (to be connected)
+- File storage: Firebase Storage (to be connected)
+- Notifications: Firebase Cloud Messaging (to be connected)
 
-1. Keep student, admin, and backend concerns separated.
-2. Validate permissions and exam submissions on the server.
-3. Never expose correct answers before a test is submitted or an answer is intentionally revealed.
-4. Detect duplicate questions during import and attach verified exam history to the canonical question.
-5. Preserve Bengali Unicode in all content workflows.
+## GitHub Actions setup
+
+- **ChakriQ Checks** validates web/API code and runs API tests.
+- **Build ChakriQ Android APK** creates a debug APK artifact.
+- **Deploy ChakriQ Student Web** publishes `apps/student-web` to GitHub Pages.
+- **Deploy ChakriQ API Worker** deploys the Worker from `main`.
+
+Configure `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository Actions secrets before enabling Worker deployment. Do not commit API keys, Firebase service-account files, signing keys, or private credentials.
+
+## Local commands
+
+```sh
+# Worker local development
+cd services/api
+npx wrangler dev --config wrangler.toml
+
+# Android debug APK (with Gradle 8.9 and JDK 17)
+gradle assembleDebug
+
+# API checks (Node.js 22+)
+node --experimental-strip-types --test tests/*.test.mjs
+```

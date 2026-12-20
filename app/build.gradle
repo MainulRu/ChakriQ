@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'bd.chakriq.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'bd.chakriq.app'
+        minSdk 23
+        targetSdk 35
+        versionCode providers.gradleProperty('chakriqVersionCode').getOrElse('1').toInteger()
+        versionName providers.gradleProperty('chakriqVersionName').getOrElse('1.0.0')
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-debug'
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+}
+
+// Keep one source of truth for the student web experience. The Android WebView
+// packages the same HTML, CSS, and JavaScript from apps/student-web.
+def generatedChakriqAssets = layout.buildDirectory.dir('generated/chakriqAssets')
+
+tasks.register('syncChakriqWebAssets', Sync) {
+    from('../apps/student-web')
+    into(generatedChakriqAssets)
+    include('**/*')
+}
+
+android.sourceSets.main.assets.setSrcDirs([generatedChakriqAssets])
+tasks.named('preBuild').configure {
+    dependsOn('syncChakriqWebAssets')
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'androidx.core:core:1.15.0'
+}

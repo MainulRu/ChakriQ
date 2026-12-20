@@ -12,3 +12,7 @@ coverage/
 *.iml
 .DS_Store
 Thumbs.db
+local.properties
+*.jks
+*.keystore
+app/google-services.json

@@ -1,0 +1,25 @@
+name: ChakriQ Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check student web JavaScript
+        run: node --check apps/student-web/app.js
+      - name: Bundle-check API TypeScript
+        run: npx --yes esbuild services/api/src/index.ts --bundle --platform=browser --format=esm --outfile=/tmp/chakriq-worker-check.js
+      - name: Run API tests
+        run: node --test tests/*.test.mjs

@@ -1,12 +1,13 @@
 # Firebase Setup
 
-Firebase is planned for Authentication, Firestore, and Storage. Create a separate Firebase project for ChakriQ; do not reuse the E24 Hisab Firebase project.
+Create a **separate Firebase project for ChakriQ**. Do not reuse the E24 Hisab Firebase project.
 
-Before enabling clients:
-1. Create Firebase project and register web/Android apps.
-2. Configure Authentication providers.
-3. Add Firestore rules and Storage rules with deny-by-default access.
-4. Keep privileged service credentials only in server-side secrets.
-5. Test rules with the Firebase Emulator Suite.
+Planned services:
+- Firebase Authentication
+- Cloud Firestore
+- Firebase Storage
+- Firebase Cloud Messaging
 
-No Firebase project identifiers or secrets are committed here.
+The checked-in `firestore.rules` is a deny-by-default baseline. It intentionally blocks browser reads and writes until collection-specific ownership, validation, and server-authority rules are reviewed and added.
+
+Never commit service-account JSON, private keys, or production credentials. Keep privileged operations behind the Cloudflare API Worker.

@@ -1,11 +1,12 @@
 # ChakriQ Android App
 
-The Android client will be a separate app that consumes the same authenticated API as the student web app.
+The Android project now lives in the repository-root `app/` module, following the same Gradle project layout used by E24-Hisab-Move.
 
-Planned milestones:
-1. Choose native Android or a WebView shell after the student web/API contracts stabilize.
-2. Implement secure sign-in and session handling.
-3. Add question practice, timed tests, bookmarks, result sync, and notifications.
-4. Test low-end Android devices and Bengali font rendering.
+- Java package: `bd.chakriq.app`
+- App ID: `bd.chakriq.app`
+- UI source: `apps/student-web/`
+- Build: GitHub Actions workflow `Build ChakriQ Android APK`
 
-No Android project/build configuration exists yet.
+The Gradle build copies the student web files into Android assets so the web and Android clients start from one shared UI source. The current Android shell is a minimal WebView wrapper; authentication, push notifications, native integrations, and production API connection remain future work.
+
+No E24 package identifiers, Firebase config, signing files, or app data are used.

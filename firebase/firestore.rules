@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Secure baseline: no browser access is granted until each collection has
+    // an explicit, reviewed ownership and validation policy.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
