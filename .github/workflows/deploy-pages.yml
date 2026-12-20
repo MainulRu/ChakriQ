@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "apps/student-web/**"
+      - "student/web/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -26,11 +26,11 @@ jobs:
         with:
           enablement: true
       - name: Validate JavaScript
-        run: node --check apps/student-web/app.js
+        run: node --check student/web/app.js
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: apps/student-web
+          path: student/web
   deploy:
     if: github.ref == 'refs/heads/main'
     environment:
