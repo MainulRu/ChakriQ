@@ -1,0 +1,50 @@
+name: Check ChakriQ Firebase Setup
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/check-firebase-setup.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          create_credentials_file: true
+
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Check Firestore databases
+        id: firestore
+        continue-on-error: true
+        run: |
+          echo "Checking existing Firestore databases..."
+          gcloud firestore databases list --project=chakriq --format='table(name,locationId,type,deleteProtectionState)' 
+
+      - name: Check Firebase Authentication configuration
+        id: auth
+        continue-on-error: true
+        shell: bash
+        run: |
+          set +x
+          TOKEN="$(gcloud auth print-access-token)"
+          HTTP_CODE="$(curl -sS -o auth-config.json -w '%{http_code}' \
+            -H "Authorization: Bearer $TOKEN" \
+            "https://identitytoolkit.googleapis.com/admin/v2/projects/chakriq/config")"
+          unset TOKEN
+          echo "Authentication config API HTTP status: $HTTP_CODE"
+          if [ "$HTTP_CODE" = "200" ]; then
+            jq '{signIn: .signIn, authorizedDomains: .authorizedDomains}' auth-config.json
+          else
+            jq '{error: .error.message}' auth-config.json
+            exit 1
+          fi
