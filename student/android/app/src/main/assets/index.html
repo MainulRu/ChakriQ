@@ -1,73 +1,27 @@
 <!doctype html>
 <html lang="bn">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102a56">
-  <meta name="description" content="ChakriQ Student Dashboard — চাকরির পরীক্ষার প্রস্তুতি।">
-  <title>ড্যাশবোর্ড | ChakriQ</title>
-  <link rel="stylesheet" href="./css/style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a56"><meta name="description" content="ChakriQ — চাকরির পরীক্ষার প্রস্তুতি">
+<title>ChakriQ | Student App</title>
+<link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="ChakriQ"><span class="brand-mark">Q</span><span>ChakriQ</span></a>
-    <div class="top-actions"><button class="icon-button" id="notificationBtn" aria-label="নোটিফিকেশন">♧<i></i></button><button class="profile-avatar" id="profileBtn" aria-label="প্রোফাইল">শি</button></div>
-  </header>
-
-  <main class="dashboard" id="home">
-    <section class="welcome">
-      <div><div class="eyebrow">STUDENT DASHBOARD</div><h1>স্বাগতম, শিক্ষার্থী! <span>👋</span></h1><p>আজকের প্রস্তুতি শুরু হোক আপনার লক্ষ্যের পথে।</p></div>
-      <div class="date-chip" id="todayDate"></div>
-    </section>
-
-    <section class="search-wrap" aria-label="প্রশ্ন খুঁজুন">
-      <span class="search-icon">⌕</span><input id="globalSearch" type="search" placeholder="বিষয়, অধ্যায় বা প্রশ্ন খুঁজুন..." autocomplete="off"><kbd>⌘ K</kbd>
-    </section>
-
-    <section class="stats-grid" aria-label="আপনার অগ্রগতি">
-      <article class="stat-card"><span class="stat-icon blue">▤</span><div><strong>০</strong><small>অনুশীলন করা প্রশ্ন</small></div></article>
-      <article class="stat-card"><span class="stat-icon cyan">◷</span><div><strong>০ ঘণ্টা</strong><small>মোট পড়ার সময়</small></div></article>
-      <article class="stat-card"><span class="stat-icon violet">◎</span><div><strong>০%</strong><small>সাপ্তাহিক অগ্রগতি</small></div></article>
-    </section>
-
-    <section class="section-block" id="practice">
-      <div class="section-heading"><div><span class="eyebrow">LEARN & PRACTICE</span><h2>আপনার প্রস্তুতি</h2></div><a href="#subjects" class="text-link">সব দেখুন <span>→</span></a></div>
-      <div class="feature-grid">
-        <a class="feature-card question-card searchable-card" href="#subjects"><span class="feature-icon">📚</span><span class="feature-copy"><b>প্রশ্ন ব্যাংক</b><small>বিষয় ও অধ্যায়ভিত্তিক MCQ অনুশীলন</small><em>অনুশীলন শুরু করুন →</em></span><span class="card-arrow">↗</span></a>
-        <a class="feature-card model-card searchable-card" href="#model-test"><span class="feature-icon">⏱️</span><span class="feature-copy"><b>মডেল টেস্ট</b><small>সময় ধরে পূর্ণাঙ্গ পরীক্ষার প্রস্তুতি</small><em>টেস্ট দিন →</em></span><span class="card-arrow">↗</span></a>
-        <a class="feature-card previous-card searchable-card" href="#previous"><span class="feature-icon">📋</span><span class="feature-copy"><b>বিগত প্রশ্ন</b><small>বিভিন্ন নিয়োগ পরীক্ষার প্রশ্ন ও সমাধান</small><em>প্রশ্ন দেখুন →</em></span><span class="card-arrow">↗</span></a>
-        <a class="feature-card jobs-card searchable-card" href="#jobs"><span class="feature-icon">💼</span><span class="feature-copy"><b>চাকরির সার্কুলার</b><small>নতুন নিয়োগ বিজ্ঞপ্তি এক জায়গায়</small><em>সার্কুলার দেখুন →</em></span><span class="card-arrow">↗</span></a>
-      </div>
-    </section>
-
-    <section class="section-block" id="subjects">
-      <div class="section-heading"><div><span class="eyebrow">QUESTION BANK</span><h2>বিষয়ভিত্তিক অনুশীলন</h2></div><span class="muted-label">শিখুন নিজের গতিতে</span></div>
-      <div class="subject-grid">
-        <button class="subject-card searchable-card" data-subject="বাংলা"><span class="subject-icon rose">অ</span><span><b>বাংলা</b><small>ব্যাকরণ ও সাহিত্য</small></span><span class="subject-count">MCQ →</span></button>
-        <button class="subject-card searchable-card" data-subject="English"><span class="subject-icon blue">A</span><span><b>English</b><small>Grammar & Vocabulary</small></span><span class="subject-count">MCQ →</span></button>
-        <button class="subject-card searchable-card" data-subject="গণিত"><span class="subject-icon amber">∑</span><span><b>গণিত</b><small>পাটিগণিত ও বীজগণিত</small></span><span class="subject-count">MCQ →</span></button>
-        <button class="subject-card searchable-card" data-subject="সাধারণ জ্ঞান"><span class="subject-icon green">🌐</span><span><b>সাধারণ জ্ঞান</b><small>বাংলাদেশ ও আন্তর্জাতিক</small></span><span class="subject-count">MCQ →</span></button>
-        <button class="subject-card searchable-card" data-subject="বিজ্ঞান"><span class="subject-icon violet">⚛</span><span><b>সাধারণ বিজ্ঞান</b><small>পদার্থ, রসায়ন ও জীববিজ্ঞান</small></span><span class="subject-count">MCQ →</span></button>
-        <button class="subject-card searchable-card" data-subject="কম্পিউটার"><span class="subject-icon cyan">⌘</span><span><b>কম্পিউটার</b><small>ICT ও প্রযুক্তি</small></span><span class="subject-count">MCQ →</span></button>
-      </div>
-    </section>
-
-    <section class="lower-grid">
-      <article class="panel" id="model-test"><div class="section-heading compact"><div><span class="eyebrow">MOCK EXAM</span><h2>মডেল টেস্ট</h2></div><span class="pill">শীঘ্রই</span></div><div class="empty-state"><span>🎯</span><b>নিজেকে যাচাই করার প্রস্তুতি নিন</b><p>মডেল টেস্ট চালু হলে এখানে সময়ভিত্তিক পরীক্ষা দিতে পারবেন।</p></div></article>
-      <article class="panel" id="previous"><div class="section-heading compact"><div><span class="eyebrow">PAST PAPERS</span><h2>বিগত পরীক্ষার প্রশ্ন</h2></div><span class="pill">শীঘ্রই</span></div><div class="empty-state"><span>📑</span><b>পরীক্ষাভিত্তিক প্রশ্ন সংগ্রহ</b><p>পরীক্ষা, পদ ও বছর অনুযায়ী প্রশ্ন সাজানো হবে।</p></div></article>
-    </section>
-
-    <section class="section-block jobs-panel" id="jobs"><div class="section-heading"><div><span class="eyebrow">CAREER UPDATES</span><h2>চাকরির সার্কুলার</h2></div><span class="pill">শীঘ্রই</span></div><div class="job-placeholder"><span>💼</span><div><b>নতুন চাকরির খবর এখানে পাবেন</b><p>বিশ্বস্ত নিয়োগ বিজ্ঞপ্তি যুক্ত হলে এই অংশে দেখা যাবে।</p></div></div></section>
-    <p class="demo-note">এটি ChakriQ-এর প্রাথমিক Student Dashboard UI। অ্যাকাউন্ট, প্রশ্নের ডেটাবেস, পরীক্ষা ও সার্কুলার এখনো সংযুক্ত হয়নি।</p>
-  </main>
-
-  <nav class="bottom-nav" aria-label="প্রধান নেভিগেশন">
-    <a class="active" href="#home"><span>⌂</span><small>হোম</small></a>
-    <a href="#practice"><span>▤</span><small>অনুশীলন</small></a>
-    <a href="#model-test"><span>◷</span><small>পরীক্ষা</small></a>
-    <a href="#jobs"><span>▣</span><small>চাকরি</small></a>
-  </nav>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./js/app.js"></script>
-</body>
-</html>
+<header class="topbar"><a class="brand" href="#home" aria-label="ChakriQ"><span class="brand-mark">Q</span><span>ChakriQ</span></a><div class="top-actions"><button class="icon-button" id="notificationBtn" aria-label="নোটিফিকেশন">♧<i></i></button><button class="profile-avatar" id="profileBtn" aria-label="প্রোফাইল">শি</button></div></header>
+<main id="homeView" class="dashboard">
+<section class="welcome"><div><div class="eyebrow">STUDENT DASHBOARD</div><h1>স্বাগতম, শিক্ষার্থী! 👋</h1><p>আজকের প্রস্তুতি শুরু হোক আপনার লক্ষ্যের পথে।</p></div><div class="date-chip" id="todayDate"></div></section>
+<section class="search-wrap"><span class="search-icon">⌕</span><input id="globalSearch" type="search" placeholder="বিষয়, অধ্যায় বা প্রশ্ন খুঁজুন..." autocomplete="off"></section>
+<section class="stats-grid"><article class="stat-card"><span class="stat-icon blue">▤</span><div><strong>০</strong><small>অনুশীলন করা প্রশ্ন</small></div></article><article class="stat-card"><span class="stat-icon cyan">◷</span><div><strong>০ ঘণ্টা</strong><small>মোট পড়ার সময়</small></div></article><article class="stat-card"><span class="stat-icon violet">◎</span><div><strong>০%</strong><small>সাপ্তাহিক অগ্রগতি</small></div></article></section>
+<section class="section-block"><div class="section-heading"><div><span class="eyebrow">LEARN & PRACTICE</span><h2>আপনার প্রস্তুতি</h2></div></div><div class="feature-grid">
+<button class="feature-card question-card searchable-card" id="openBank"><span class="feature-icon">📚</span><span class="feature-copy"><b>প্রশ্ন ব্যাংক</b><small>বিষয়, অধ্যায় ও পরীক্ষাভিত্তিক MCQ</small><em>অনুশীলন শুরু করুন →</em></span><span class="card-arrow">↗</span></button>
+<a class="feature-card model-card" href="#model-test"><span class="feature-icon">⏱️</span><span class="feature-copy"><b>মডেল টেস্ট</b><small>সময় ধরে পূর্ণাঙ্গ পরীক্ষার প্রস্তুতি</small><em>টেস্ট দিন →</em></span></a>
+<a class="feature-card previous-card" href="#previous"><span class="feature-icon">📋</span><span class="feature-copy"><b>বিগত প্রশ্ন</b><small>নিয়োগ পরীক্ষার প্রশ্ন ও সমাধান</small><em>প্রশ্ন দেখুন →</em></span></a>
+<a class="feature-card jobs-card" href="#jobs"><span class="feature-icon">💼</span><span class="feature-copy"><b>চাকরির সার্কুলার</b><small>নতুন নিয়োগ বিজ্ঞপ্তি</small><em>সার্কুলার দেখুন →</em></span></a></div></section>
+<section class="section-block"><div class="section-heading"><div><span class="eyebrow">QUESTION BANK</span><h2>বিষয়ভিত্তিক অনুশীলন</h2></div><span class="muted-label">বিষয় নির্বাচন করুন</span></div><div class="subject-grid" id="homeSubjects"></div></section>
+<section class="lower-grid"><article class="panel" id="model-test"><div class="section-heading compact"><h2>মডেল টেস্ট</h2><span class="pill">শীঘ্রই</span></div><div class="empty-state"><span>🎯</span><b>সময়ভিত্তিক পরীক্ষা</b><p>মডেল টেস্ট মডিউল পরবর্তী ধাপে যুক্ত হবে।</p></div></article><article class="panel" id="previous"><div class="section-heading compact"><h2>বিগত পরীক্ষার প্রশ্ন</h2><span class="pill">শীঘ্রই</span></div><div class="empty-state"><span>📑</span><b>পরীক্ষাভিত্তিক প্রশ্ন</b><p>যাচাইকৃত পরীক্ষার প্রশ্ন যুক্ত হলে এখানে দেখা যাবে।</p></div></article></section>
+<section class="section-block" id="jobs"><div class="section-heading"><h2>চাকরির সার্কুলার</h2><span class="pill">শীঘ্রই</span></div><div class="job-placeholder"><span>💼</span><div><b>নতুন চাকরির খবর এখানে পাবেন</b><p>নিয়োগ বিজ্ঞপ্তি মডিউল পরবর্তী ধাপে যুক্ত হবে।</p></div></div></section>
+</main>
+<main id="bankView" class="view-shell view-hidden" aria-live="polite"></main>
+<nav class="bottom-nav" aria-label="প্রধান নেভিগেশন"><a class="active" href="#home" data-nav="home"><span>⌂</span><small>হোম</small></a><a href="#question-bank" data-nav="bank"><span>▤</span><small>প্রশ্ন ব্যাংক</small></a><a href="#model-test" data-nav="test"><span>◷</span><small>পরীক্ষা</small></a><a href="#jobs" data-nav="jobs"><span>▣</span><small>চাকরি</small></a></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><script src="./js/app.js"></script>
+</body></html>
