@@ -218,3 +218,47 @@ html[data-theme="dark"] .date-chip{color:#b9c9db}
  font-size:19px;cursor:pointer;line-height:1;
 }
 .theme-toggle:focus-visible{outline:2px solid #b8f36b;outline-offset:3px}
+
+
+/* Six subject cards — individual ChakriQ category accents */
+.subject-grid .subject-card:nth-child(6n+1),
+.bank-grid .bank-tile:nth-child(6n+1){--subject-accent:#269b62;--subject-soft:#eaf8f0;--subject-wash:#f4fcf7}
+.subject-grid .subject-card:nth-child(6n+2),
+.bank-grid .bank-tile:nth-child(6n+2){--subject-accent:#e58a2f;--subject-soft:#fff1e2;--subject-wash:#fff9f2}
+.subject-grid .subject-card:nth-child(6n+3),
+.bank-grid .bank-tile:nth-child(6n+3){--subject-accent:#347bc7;--subject-soft:#eaf3ff;--subject-wash:#f5f9ff}
+.subject-grid .subject-card:nth-child(6n+4),
+.bank-grid .bank-tile:nth-child(6n+4){--subject-accent:#159b91;--subject-soft:#e5f7f4;--subject-wash:#f2fbf9}
+.subject-grid .subject-card:nth-child(6n+5),
+.bank-grid .bank-tile:nth-child(6n+5){--subject-accent:#963f58;--subject-soft:#faedf1;--subject-wash:#fff6f8}
+.subject-grid .subject-card:nth-child(6n),
+.bank-grid .bank-tile:nth-child(6n){--subject-accent:#7954bd;--subject-soft:#f1ebfc;--subject-wash:#f8f5ff}
+.subject-grid .subject-card,
+.bank-grid .bank-tile{
+ background:linear-gradient(135deg,var(--subject-soft),var(--subject-wash) 72%);
+ border:1px solid color-mix(in srgb,var(--subject-accent) 24%,white);
+ border-top:3px solid var(--subject-accent);
+ box-shadow:0 5px 15px color-mix(in srgb,var(--subject-accent) 9%,transparent);
+}
+.subject-grid .subject-icon,
+.bank-grid .tile-symbol{
+ background:var(--subject-soft);color:var(--subject-accent);
+ border:1px solid color-mix(in srgb,var(--subject-accent) 18%,white);
+}
+.subject-grid .subject-count,
+.bank-grid .bank-tile b{color:var(--subject-accent)}
+html[data-theme="dark"] .subject-grid .subject-card,
+html[data-theme="dark"] .bank-grid .bank-tile{
+ background:linear-gradient(135deg,color-mix(in srgb,var(--subject-accent) 17%,#152335),#152335 78%);
+ border:1px solid color-mix(in srgb,var(--subject-accent) 38%,#293b50);
+ border-top:3px solid var(--subject-accent);
+ box-shadow:0 6px 17px #0002;
+}
+html[data-theme="dark"] .subject-grid .subject-icon,
+html[data-theme="dark"] .bank-grid .tile-symbol{
+ background:color-mix(in srgb,var(--subject-accent) 22%,#152335);
+ color:color-mix(in srgb,var(--subject-accent) 65%,white);
+ border-color:color-mix(in srgb,var(--subject-accent) 38%,#293b50);
+}
+html[data-theme="dark"] .subject-grid .subject-count,
+html[data-theme="dark"] .bank-grid .bank-tile b{color:color-mix(in srgb,var(--subject-accent) 68%,white)}
