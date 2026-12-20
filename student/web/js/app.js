@@ -63,21 +63,54 @@ try{
  if(window.firebase&&firebase.apps.length===0)firebase.initializeApp(CHAKRIQ_FIREBASE_CONFIG);
  if(window.firebase){cqAuth=firebase.auth();cqDb=firebase.firestore();cqAuth.onAuthStateChanged(user=>{cqUser=user||null;const profile=$("#profileBtn");if(profile)profile.textContent=user?(user.email||"").slice(0,2).toUpperCase():"শি";});}
 }catch(error){console.error("ChakriQ Firebase initialization failed:",error);notify("Firebase সংযোগ স্থাপন করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।")}
-async function handleAccount(){
- if(!cqAuth){notify("Firebase SDK পাওয়া যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।");return}
- if(cqUser){if(confirm("আপনি "+cqUser.email+" হিসেবে লগইন আছেন। সাইন আউট করবেন?")){try{await cqAuth.signOut();notify("সাইন আউট সম্পন্ন হয়েছে।")}catch(e){notify("সাইন আউট করা যায়নি: "+e.message)}}return}
- const email=prompt("আপনার ইমেইল ঠিকানা লিখুন:");if(!email)return;
- const password=prompt("পাসওয়ার্ড লিখুন (কমপক্ষে ৬ অক্ষর):");if(!password)return;
- try{
-  if(confirm("নতুন অ্যাকাউন্ট তৈরি করতে OK চাপুন। আগে অ্যাকাউন্ট থাকলে Cancel চাপুন।")){
-   await cqAuth.createUserWithEmailAndPassword(email.trim(),password);
-   notify("অ্যাকাউন্ট তৈরি হয়েছে এবং লগইন সম্পন্ন।");
-  }else{
-   await cqAuth.signInWithEmailAndPassword(email.trim(),password);
-   notify("লগইন সফল হয়েছে।");
-  }
- }catch(e){console.error("ChakriQ authentication error:",e);notify("অ্যাকাউন্টে প্রবেশ করা যায়নি: "+(e.code||e.message))}
+let authMode="login";
+function authErrorMessage(error){
+ const messages={"auth/invalid-email":"সঠিক ইমেইল ঠিকানা লিখুন।","auth/user-not-found":"এই ইমেইলে কোনো অ্যাকাউন্ট পাওয়া যায়নি।","auth/wrong-password":"পাসওয়ার্ড সঠিক নয়।","auth/invalid-credential":"ইমেইল অথবা পাসওয়ার্ড সঠিক নয়।","auth/email-already-in-use":"এই ইমেইলে আগে থেকেই অ্যাকাউন্ট আছে। লগইন করুন।","auth/weak-password":"পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।","auth/too-many-requests":"অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।","auth/network-request-failed":"ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।","auth/operation-not-allowed":"Firebase Console-এ Email/Password sign-in চালু নেই।"};
+ return messages[error.code]||"অনুরোধটি সম্পন্ন হয়নি। ("+(error.code||"unknown")+")";
 }
+function setAuthMode(mode){
+ authMode=mode;
+ const signup=mode==="signup";
+ $("#authTitle").textContent=signup?"নতুন অ্যাকাউন্ট তৈরি করুন":"ChakriQ-তে লগইন";
+ $("#authSubtitle").textContent=signup?"ইমেইল ও পাসওয়ার্ড দিয়ে আপনার অ্যাকাউন্ট খুলুন।":"আপনার প্রস্তুতির অগ্রগতি সংরক্ষণ করতে লগইন করুন।";
+ $("#authPassword").autocomplete=signup?"new-password":"current-password";
+ $("#authSubmit").textContent=signup?"অ্যাকাউন্ট তৈরি করুন":"লগইন";
+ $("#authForgot").hidden=signup;
+ $("#authSwitchText").textContent=signup?"আগে থেকেই অ্যাকাউন্ট আছে?":"নতুন ব্যবহারকারী?";
+ $("#authSwitch").textContent=signup?"লগইন করুন":"অ্যাকাউন্ট তৈরি করুন";
+ $("#authError").textContent="";
+}
+function openAuth(){
+ if(!cqAuth){notify("Firebase SDK পাওয়া যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।");return}
+ $("#authOverlay").hidden=false;$("#authOverlay").setAttribute("aria-hidden","false");setAuthMode("login");$("#authEmail").focus();
+}
+function closeAuth(){$("#authOverlay").hidden=true;$("#authOverlay").setAttribute("aria-hidden","true");$("#authForm").reset();$("#authError").textContent=""}
+async function handleAccount(){
+ if(cqUser){if(confirm("আপনি "+cqUser.email+" হিসেবে লগইন আছেন। সাইন আউট করবেন?")){try{await cqAuth.signOut();notify("সাইন আউট সম্পন্ন হয়েছে।")}catch(e){notify(authErrorMessage(e))}}return}
+ openAuth();
+}
+$("#authClose").addEventListener("click",closeAuth);
+$("#authOverlay").addEventListener("click",e=>{if(e.target===$("#authOverlay"))closeAuth()});
+$("#authSwitch").addEventListener("click",()=>setAuthMode(authMode==="login"?"signup":"login"));
+$("#authForm").addEventListener("submit",async e=>{
+ e.preventDefault();const email=$("#authEmail").value.trim(),password=$("#authPassword").value;
+ const error=$("#authError"),submit=$("#authSubmit");error.textContent="";
+ if(!email||!password){error.textContent="ইমেইল ও পাসওয়ার্ড লিখুন।";return}
+ if(password.length<6){error.textContent="পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।";return}
+ submit.disabled=true;submit.textContent="অপেক্ষা করুন…";
+ try{
+  if(authMode==="signup"){await cqAuth.createUserWithEmailAndPassword(email,password);notify("অ্যাকাউন্ট তৈরি হয়েছে। স্বাগতম!");closeAuth()}
+  else{await cqAuth.signInWithEmailAndPassword(email,password);notify("লগইন সফল হয়েছে।");closeAuth()}
+ }catch(err){console.error("ChakriQ authentication error:",err);error.textContent=authErrorMessage(err)}
+ finally{submit.disabled=false;submit.textContent=authMode==="signup"?"অ্যাকাউন্ট তৈরি করুন":"লগইন"}
+});
+$("#authForgot").addEventListener("click",async()=>{
+ const email=$("#authEmail").value.trim(),error=$("#authError");
+ if(!email){error.textContent="পাসওয়ার্ড রিসেট লিংক পেতে আগে ইমেইল লিখুন।";$("#authEmail").focus();return}
+ error.textContent="";
+ try{await cqAuth.sendPasswordResetEmail(email);error.textContent="পাসওয়ার্ড রিসেট লিংক ইমেইলে পাঠানো হয়েছে।"}
+ catch(err){error.textContent=authErrorMessage(err)}
+});
 async function savePracticeAttempt(q,selectedKey){
  if(!cqUser||!cqDb)return;
  try{
