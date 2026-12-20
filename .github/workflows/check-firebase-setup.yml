@@ -25,14 +25,12 @@ jobs:
 
       - name: Check Firestore databases
         id: firestore
-        continue-on-error: true
         run: |
           echo "Checking existing Firestore databases..."
-          gcloud firestore databases list --project=chakriq --format='table(name,locationId,type,deleteProtectionState)' 
+          gcloud firestore databases list --project=chakriq --format='table(name,locationId,type,deleteProtectionState)'
 
       - name: Check Firebase Authentication configuration
         id: auth
-        continue-on-error: true
         shell: bash
         run: |
           set +x
