@@ -79,3 +79,42 @@
     padding: 5px;
   }
 }
+
+
+/* Hard override: mobile Question Studio tabs must never be a horizontal scroller. */
+@media screen and (max-width: 760px) {
+  #questionStudio nav.tabs,
+  #questionStudio .tabs {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    flex-wrap: initial !important;
+    overflow: visible !important;
+    overflow-x: clip !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    gap: 10px !important;
+    padding: 2px 0 12px !important;
+    white-space: normal !important;
+    scroll-behavior: auto !important;
+  }
+  #questionStudio nav.tabs > button,
+  #questionStudio .tabs > button {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 68px !important;
+    flex: initial !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+  #questionStudio nav.tabs > button:last-child,
+  #questionStudio .tabs > button:last-child {
+    grid-column: 1 / -1 !important;
+    width: calc(50% - 5px) !important;
+    justify-self: center !important;
+  }
+}
