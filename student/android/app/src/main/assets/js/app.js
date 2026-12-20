@@ -82,7 +82,7 @@ function setAuthMode(mode){
 }
 function openAuth(){
  if(!cqAuth){notify("Firebase SDK পাওয়া যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।");return}
- $("#authOverlay").hidden=false;$("#authOverlay").setAttribute("aria-hidden","false");setAuthMode("login");$("#authEmail").focus();
+ $("#authOverlay").hidden=false;$("#authOverlay").setAttribute("aria-hidden","false");closePasswordReset();setAuthMode("login");$("#authEmail").focus();
 }
 function closeAuth(){$("#authOverlay").hidden=true;$("#authOverlay").setAttribute("aria-hidden","true");$("#authForm").reset();$("#authError").textContent=""}
 async function handleAccount(){
@@ -104,12 +104,38 @@ $("#authForm").addEventListener("submit",async e=>{
  }catch(err){console.error("ChakriQ authentication error:",err);error.textContent=authErrorMessage(err)}
  finally{submit.disabled=false;submit.textContent=authMode==="signup"?"অ্যাকাউন্ট তৈরি করুন":"লগইন"}
 });
-$("#authForgot").addEventListener("click",async()=>{
- const email=$("#authEmail").value.trim(),error=$("#authError");
- if(!email){error.textContent="পাসওয়ার্ড রিসেট লিংক পেতে আগে ইমেইল লিখুন।";$("#authEmail").focus();return}
- error.textContent="";
- try{await cqAuth.sendPasswordResetEmail(email);error.textContent="পাসওয়ার্ড রিসেট লিংক ইমেইলে পাঠানো হয়েছে।"}
- catch(err){error.textContent=authErrorMessage(err)}
+const CHAKRIQ_AUTH_API_BASE_URL="https://chakriq-api.mainul-ru-ac-bd.workers.dev";
+let passwordResetToken=null;
+function openPasswordReset(){
+ $("#authForm").hidden=true;$("#authForgot").hidden=true;$("#authSwitch").parentElement.hidden=true;$("#authFootnote").hidden=true;$("#authResetPanel").hidden=false;
+ $("#authTitle").textContent="পাসওয়ার্ড রিসেট";$("#authSubtitle").textContent="ইমেইলে পাঠানো OTP যাচাই করে নতুন পাসওয়ার্ড সেট করুন।";
+ $("#resetEmail").value=$("#authEmail").value.trim();$("#resetStatus").textContent="";$("#resetVerifyStep").hidden=true;$("#resetPasswordStep").hidden=true;$("#resetOtp").value="";passwordResetToken=null;
+}
+function closePasswordReset(){
+ $("#authResetPanel").hidden=true;$("#authForm").hidden=false;$("#authForgot").hidden=false;$("#authSwitch").parentElement.hidden=false;$("#authFootnote").hidden=false;
+ $("#authTitle").textContent="ChakriQ-তে লগইন";$("#authSubtitle").textContent="আপনার প্রস্তুতির অগ্রগতি সংরক্ষণ করতে লগইন করুন।";$("#resetStatus").textContent="";passwordResetToken=null;
+}
+async function passwordResetRequest(path,payload){
+ const r=await fetch(CHAKRIQ_AUTH_API_BASE_URL+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}),d=await r.json().catch(()=>({}));
+ if(!r.ok||!d.success)throw Error(d.message||"অনুরোধটি সম্পন্ন হয়নি।");return d;
+}
+$("#authForgot").addEventListener("click",openPasswordReset);
+$("#resetBackToLogin").addEventListener("click",closePasswordReset);
+$("#resetSendOtp").addEventListener("click",async()=>{
+ const email=$("#resetEmail").value.trim(),status=$("#resetStatus"),button=$("#resetSendOtp");if(!email){status.textContent="আগে ইমেইল ঠিকানা লিখুন।";return}
+ status.textContent="OTP পাঠানো হচ্ছে…";button.disabled=true;
+ try{await passwordResetRequest("/auth/password-reset/send-otp",{email});$("#resetVerifyStep").hidden=false;status.textContent="অ্যাকাউন্ট থাকলে ৫ মিনিটের মধ্যে ইমেইলে OTP পৌঁছে যাবে।"}catch(e){status.textContent=e.message}finally{button.disabled=false}
+});
+$("#resetVerifyOtp").addEventListener("click",async()=>{
+ const email=$("#resetEmail").value.trim(),otp=$("#resetOtp").value.trim(),status=$("#resetStatus"),button=$("#resetVerifyOtp");if(!/^\d{6}$/.test(otp)){status.textContent="৬ সংখ্যার OTP লিখুন।";return}
+ status.textContent="OTP যাচাই হচ্ছে…";button.disabled=true;
+ try{const d=await passwordResetRequest("/auth/password-reset/verify-otp",{email,otp});passwordResetToken=d.resetToken;$("#resetPasswordStep").hidden=false;status.textContent="OTP সঠিক। এখন নতুন পাসওয়ার্ড দিন।"}catch(e){status.textContent=e.message}finally{button.disabled=false}
+});
+$("#resetComplete").addEventListener("click",async()=>{
+ const email=$("#resetEmail").value.trim(),password=$("#resetNewPassword").value,confirm=$("#resetConfirmPassword").value,status=$("#resetStatus"),button=$("#resetComplete");
+ if(!passwordResetToken){status.textContent="আগে OTP যাচাই করুন।";return}if(password.length<6){status.textContent="পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।";return}if(password!==confirm){status.textContent="দুটি পাসওয়ার্ড মিলছে না।";return}
+ status.textContent="পাসওয়ার্ড পরিবর্তন হচ্ছে…";button.disabled=true;
+ try{await passwordResetRequest("/auth/password-reset/complete",{email,resetToken:passwordResetToken,newPassword:password});closePasswordReset();closeAuth();notify("পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে। নতুন পাসওয়ার্ড দিয়ে লগইন করুন।")}catch(e){status.textContent=e.message}finally{button.disabled=false}
 });
 async function savePracticeAttempt(q,selectedKey){
  if(!cqUser||!cqDb)return;
