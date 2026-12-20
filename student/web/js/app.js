@@ -104,7 +104,7 @@ $("#authForm").addEventListener("submit",async e=>{
  }catch(err){console.error("ChakriQ authentication error:",err);error.textContent=authErrorMessage(err)}
  finally{submit.disabled=false;submit.textContent=authMode==="signup"?"অ্যাকাউন্ট তৈরি করুন":"লগইন"}
 });
-const CHAKRIQ_AUTH_API_BASE_URL="https://chakriq-api.mainul-ru-ac-bd.workers.dev";
+const CHAKRIQ_AUTH_API_BASE_URL="https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev";
 let passwordResetToken=null;
 function openPasswordReset(){
  $("#authForm").hidden=true;$("#authForgot").hidden=true;$("#authSwitch").parentElement.hidden=true;$("#authFootnote").hidden=true;$("#authResetPanel").hidden=false;
