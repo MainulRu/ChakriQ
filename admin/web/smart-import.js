@@ -67,18 +67,18 @@
     const sid=subjectId(q.subject),key=norm(q.questionText),identity=sid+":"+key;
     if(seen.has(identity)){duplicates++;continue}seen.add(identity);
     const prior=bySubject.get(sid).get(key);
-    if(prior){if(exam.name){updates.push({ref:prior.ref,exam})}duplicates++;continue}
+    if(prior){const old=prior.data(),legacyKey=["A","B","C","D"].includes(old.correctOptionKey)?old.correctOptionKey:"";if(exam.name||legacyKey){updates.push({ref:prior.ref,id:prior.id,exam,legacyKey})}duplicates++;continue}
     newRows.push(q);
    }
    for(let i=0;i<updates.length;i+=400){
-    const batch=db.batch();updates.slice(i,i+400).forEach(x=>batch.update(x.ref,{examAppearances:firebase.firestore.FieldValue.arrayUnion(x.exam),updatedAt:firebase.firestore.FieldValue.serverTimestamp()}));
+    const batch=db.batch();updates.slice(i,i+400).forEach(x=>{const patch={updatedAt:firebase.firestore.FieldValue.serverTimestamp()};if(x.exam.name){patch.exam=x.exam;patch.examAppearances=firebase.firestore.FieldValue.arrayUnion(x.exam)}if(x.legacyKey){patch.correctOptionKey=firebase.firestore.FieldValue.delete();patch.answerKeySeparated=true;batch.set(db.collection("questionAnswers").doc(x.id),{correctOptionKey:x.legacyKey,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:user.uid},{merge:true})}batch.update(x.ref,patch)});
     await batch.commit();
    }
    for(let i=0;i<newRows.length;i+=200){
     const batch=db.batch(),chunk=newRows.slice(i,i+200);
     for(const q of chunk){
      const ref=db.collection("questions").doc(),data=docData({...q,question:q.questionText,source:"ai-smart-import"},"draft");
-     data.examAppearances=exam.name?[exam]:[];data.examCount=exam.name?1:0;data.answerSource=q.answerSource||"unknown";data.aiConfidence=q.confidence||0;
+     data.examAppearances=exam.name?[exam]:[];data.answerSource=q.answerSource||"unknown";data.aiConfidence=q.confidence||0;
      batch.set(ref,data);batch.set(db.collection("questionAnswers").doc(ref.id),answerData(q));
     }
     try{await batch.commit();saved+=chunk.length}catch(e){failed+=chunk.length;console.error("Smart Import batch failed",e)}
