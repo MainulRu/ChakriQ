@@ -78,7 +78,7 @@
   const answers=answerMap(answerKey),out=[];
   for(let i=0;i<starts.length;i++){
    const start=starts[i].index+(starts[i][0].startsWith("\n")?1:0),end=i+1<starts.length?starts[i+1].index:text.length;
-   const block=text.slice(start,end).trim(),num=Number(bnDigits(starts[i][1]));
+   const block=text.slice(start,end).trim().replace(/^\\s*(?:প্রশ্ন\\s*)?[০-৯0-9]{1,3}\\s*[).।:]\\s*/,""),num=Number(bnDigits(starts[i][1]));
    const lines=block.split("\n").map(x=>x.trim()).filter(Boolean);
    let stem=[],options={A:"",B:"",C:"",D:""},current="";
    for(const line of lines){
