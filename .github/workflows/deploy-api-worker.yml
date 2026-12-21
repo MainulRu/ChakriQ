@@ -47,6 +47,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: 4e3e9fe56687ae49a72da1d92f83bfe7
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           if [ -n "$FIREBASE_SERVICE_ACCOUNT" ]; then
             printf '%s' "$FIREBASE_SERVICE_ACCOUNT" | wrangler secret put FIREBASE_SERVICE_ACCOUNT --config wrangler.toml
@@ -57,4 +58,10 @@ jobs:
             printf '%s' "$BREVO_API_KEY" | wrangler secret put BREVO_API_KEY --config wrangler.toml
           else
             echo "::warning::Add the BREVO_API_KEY GitHub Actions secret to enable email delivery."
+          fi
+
+          if [ -n "$OPENAI_API_KEY" ]; then
+            printf '%s' "$OPENAI_API_KEY" | wrangler secret put OPENAI_API_KEY --config wrangler.toml
+          else
+            echo "::warning::Add the OPENAI_API_KEY GitHub Actions secret to enable AI Smart Import."
           fi
