@@ -313,7 +313,55 @@ $("#refreshStudents")?.addEventListener("click",()=>loadStudents(true));
 $("#loadMoreStudents")?.addEventListener("click",()=>loadStudents(false));
 $("#studentSearch")?.addEventListener("input",renderStudents);
 
+
+async function firestoreCount(query){
+ const result=await query.count().get();
+ return Number(result.data().count||0);
+}
+function reportCard(label,value,description){
+ return '<article class="overview-card"><div><small>'+esc(label)+'</small><h3>'+Number(value).toLocaleString("bn-BD")+'</h3><p>'+esc(description)+'</p></div></article>';
+}
+async function loadAdminReports(){
+ const status=$("#reportStatus"),cards=$("#reportCards"),questions=$("#questionReport");
+ if(!status||!cards||!questions)return;
+ status.textContent="প্রকৃত তথ্য গণনা করা হচ্ছে…";cards.innerHTML="";questions.innerHTML="";
+ try{
+  const [students,draftQuestions,reviewQuestions,publishedQuestions,publishedTests,draftTests,publishedCirculars,draftCirculars,publishedNotices,draftNotices,subjects,chapters]=await Promise.all([
+   studentApi({action:"list"}).then(x=>x.students.length),
+   firestoreCount(db.collection("questions").where("status","==","draft")),
+   firestoreCount(db.collection("questions").where("status","==","review")),
+   firestoreCount(db.collection("questions").where("status","==","published")),
+   firestoreCount(db.collection("modelTests").where("status","==","published")),
+   firestoreCount(db.collection("modelTests").where("status","==","draft")),
+   firestoreCount(db.collection("jobCirculars").where("status","==","published")),
+   firestoreCount(db.collection("jobCirculars").where("status","==","draft")),
+   firestoreCount(db.collection("notices").where("status","==","published")),
+   firestoreCount(db.collection("notices").where("status","==","draft")),
+   firestoreCount(db.collection("subjects")),
+   firestoreCount(db.collectionGroup("chapters"))
+  ]);
+  cards.innerHTML=reportCard("শিক্ষার্থী অ্যাকাউন্ট",students,"Firebase Authentication")+
+   reportCard("প্রকাশিত মডেল টেস্ট",publishedTests,"শিক্ষার্থীদের জন্য দৃশ্যমান")+
+   reportCard("খসড়া মডেল টেস্ট",draftTests,"প্রকাশের অপেক্ষায়")+
+   reportCard("প্রকাশিত চাকরির বিজ্ঞপ্তি",publishedCirculars,"শিক্ষার্থী পোর্টালে দৃশ্যমান")+
+   reportCard("খসড়া চাকরির বিজ্ঞপ্তি",draftCirculars,"সম্পাদনা বা প্রকাশের অপেক্ষায়")+
+   reportCard("প্রকাশিত নোটিশ",publishedNotices,"শিক্ষার্থী পোর্টালে দৃশ্যমান")+
+   reportCard("খসড়া নোটিশ",draftNotices,"প্রকাশের অপেক্ষায়")+
+   reportCard("মোট বিষয়",subjects,"বিষয় মাস্টার তালিকা")+
+   reportCard("মোট অধ্যায়",chapters,"সব বিষয়ের অধ্যায়");
+  questions.innerHTML=reportCard("প্রকাশিত প্রশ্ন",publishedQuestions,"Question Bank-এ প্রকাশিত")+
+   reportCard("খসড়া প্রশ্ন",draftQuestions,"এখনো প্রকাশিত নয়")+
+   reportCard("পর্যালোচনাধীন প্রশ্ন",reviewQuestions,"Admin review প্রয়োজন");
+  status.textContent="রিপোর্ট আপডেট: "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date());
+ }catch(e){
+  console.error("Admin reports failed",e);
+  status.textContent="রিপোর্ট লোড করা যায়নি: "+e.message;
+  cards.innerHTML='<div class="empty">Firebase Authentication ও Firestore read permission যাচাই করুন।</div>';
+ }
+}
+$("#refreshReports")?.addEventListener("click",loadAdminReports);
+
 const adminPages={"students":["শিক্ষার্থী ব্যবস্থাপনা","শিক্ষার্থীর তালিকা, অ্যাকাউন্ট অবস্থা ও Block/Unblock পরিচালনার জন্য নিরাপদ student API ও Firestore rules প্রয়োজন।"],"exams":["পরীক্ষা ও মডেল টেস্ট","পরীক্ষা তৈরি, সময়সীমা, প্রশ্ন বণ্টন ও ফলাফল প্রকাশের backend এখনো যুক্ত হয়নি।"],"subjects":["বিষয় ও অধ্যায়","বিষয় ও অধ্যায়ের master data তৈরি করে Question Bank-এর সঙ্গে সংযুক্ত করা হবে।"],"previous":["বিগত বছরের প্রশ্ন","বিগত বছরের প্রশ্ন আলাদা করে পরীক্ষা, সাল ও সেট অনুযায়ী সাজানো হবে।"],"notices":["নোটিশ ও বিজ্ঞপ্তি","নোটিশ তৈরি এবং শিক্ষার্থীদের কাছে notification পাঠানোর ব্যবস্থা যুক্ত হবে।"],"subscription":["সাবস্ক্রিপশন","Premium plan, subscription status ও payment verification যুক্ত করা হবে।"],"reports":["প্রতিবেদন ও বিশ্লেষণ","শিক্ষার্থীর প্রস্তুতি, পরীক্ষা ও ব্যবহারের বাস্তব তথ্য থেকে রিপোর্ট তৈরি হবে।"],"admins":["প্রশাসক ও দায়িত্ব","Super Admin, Full Admin ও Limited Admin-এর role-based permission যুক্ত করা হবে।"],"logs":["কার্যক্রমের নথি","কে কখন কোন তথ্য তৈরি, পরিবর্তন বা মুছে ফেলেছে তার audit log সংরক্ষণ করা হবে।"],"settings":["সেটিংস","অ্যাপের সাধারণ কনফিগারেশন ও প্রশাসনিক সেটিংস এখানে থাকবে।"]};
-function showAdminPage(page){document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.querySelectorAll(".page-view").forEach(s=>s.hidden=true);if(page==="overview"){$("#page-overview").hidden=false;return}if(page==="questions"){$("#questionStudio").hidden=false;activate("manual");return}if(page==="students"){$("#page-students").hidden=false;loadStudents();return}if(page==="circulars"){$("#page-circulars").hidden=false;loadCirculars();return}if(page==="subjects"){$("#page-subjects").hidden=false;loadSubjects();return}if(page==="exams"){$("#page-exams").hidden=false;loadModelQuestionPicker();loadModelTests();return}if(page==="previous"){$("#page-previous").hidden=false;loadAdminPreviousQuestions();return}if(page==="notices"){$("#page-notices").hidden=false;loadNotices();return}const info=adminPages[page];if(info){$("#placeholderTitle").textContent=info[0];$("#placeholderDescription").textContent=info[1];$("#page-placeholder").hidden=false}}
+function showAdminPage(page){document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.querySelectorAll(".page-view").forEach(s=>s.hidden=true);if(page==="overview"){$("#page-overview").hidden=false;return}if(page==="questions"){$("#questionStudio").hidden=false;activate("manual");return}if(page==="reports"){$("#page-reports").hidden=false;loadAdminReports();return}if(page==="students"){$("#page-students").hidden=false;loadStudents();return}if(page==="circulars"){$("#page-circulars").hidden=false;loadCirculars();return}if(page==="subjects"){$("#page-subjects").hidden=false;loadSubjects();return}if(page==="exams"){$("#page-exams").hidden=false;loadModelQuestionPicker();loadModelTests();return}if(page==="previous"){$("#page-previous").hidden=false;loadAdminPreviousQuestions();return}if(page==="notices"){$("#page-notices").hidden=false;loadNotices();return}const info=adminPages[page];if(info){$("#placeholderTitle").textContent=info[0];$("#placeholderDescription").textContent=info[1];$("#page-placeholder").hidden=false}}
 document.querySelectorAll(".side-link").forEach(b=>b.addEventListener("click",()=>showAdminPage(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showAdminPage(b.dataset.go)));
