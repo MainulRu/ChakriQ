@@ -32,88 +32,60 @@ async function loadExamMetadata(){try{const snap=await db.collection("examMetada
 $("#saveExamMeta").onclick=async()=>{const next={categoryId:clean($("#examCategory").value)||"bcs",name:clean($("#examName").value),year:Number($("#examYear").value)||null,stage:clean($("#examStage").value),set:clean($("#examSet").value),date:clean($("#examDate").value),source:clean($("#examSource").value),sourceTitle:clean($("#examSourceTitle").value),sourceUrl:clean($("#examSourceUrl").value),rightsStatus:clean($("#examRightsStatus").value)||"pending",rightsReference:clean($("#examRightsReference").value),notes:clean($("#examNotes").value)};if(!next.name){msg("#examMsg","পরীক্ষার নাম দিন।",true);return}try{await db.collection("examMetadata").add({...next,createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid});examMeta=next;msg("#examMsg","পরীক্ষার তথ্য স্থায়ীভাবে সংরক্ষণ হয়েছে।");await loadExamMetadata()}catch(err){msg("#examMsg","সংরক্ষণ করা যায়নি: "+err.message,true)}};
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 function repairBanglaOcrText(value){
- const source=String(value||"").normalize("NFC").replace(/\r/g,"\n");
- return source.split("\n").map(line=>{
-  let text=line.replace(/[\u00a0\t]+/g," ").trim();
-  // Repair known, high-confidence OCR substitutions from Bengali exam PDFs.
-  const fixes=[
-   [/কােনা একটি িত্রভু\s*েজর দুইটি কােণর পিরমাণ/g,"কোনো একটি ত্রিভুজের দুইটি কোণের পরিমাণ"],
-   [/িত্র\s*ভুজটি কান ধরেনর/g,"ত্রিভুজটি কোন ধরনের"],
-   [/ক\)\s*সমেকাণী/g,"ক) সমকোণী"],
-   [/খ\)\s*সূক্ষ্ম\s*েকাণী/g,"খ) সূক্ষ্মকোণী"],
-   [/গ\)\s*ূলেকাণী/g,"গ) স্থূলকোণী"],
-   [/ঘ\)\s*সমিদ্ব\s*বাহু\s*সমেকাণী/g,"ঘ) সমদ্বিবাহু সমকোণী"],
-   [/4\s*সিম\s*বাহু\s*িবিশষ্ট\s*বগেক্ষ\s*েত্র/g,"4 সেমি বাহুবিশিষ্ট বর্গক্ষেত্রে"],
-   [/পিরিলিখত\s*বৃেত্ত\s*র\s*ক্ষ\s*ত্র\s*ফল/g,"পরিলিখিত বৃত্তের ক্ষেত্রফল"],
-   [/বগেসিম/g,"বর্গসেমি"],
-   [/িবিশষ্ট/g,"বিশিষ্ট"],
-   [/কােণর/g,"কোণের"],
-   [/পিরমাণ/g,"পরিমাণ"],
-   [/িত্রভু/g,"ত্রিভু"],
-   [/সমেকাণী/g,"সমকোণী"],
-   [/ূলেকাণী/g,"স্থূলকোণী"],
-   [/সমিদ্ব/g,"সমদ্বি"],
-   [/বাহু\s*সমকোণী/g,"বাহু সমকোণী"],
-   [/সিম\b/g,"সেমি"],
-   [/বগেক্ষ/g,"বর্গক্ষ"],
-   [/বৃেত্ত/g,"বৃত্তে"],
-   [/ক্ষ\s*ত্র\s*ফল/g,"ক্ষেত্রফল"],
-   [/ব[িী]ি?সএস/g,"বিসিএস"],
-   [/বি\s*ি\s*স\s*এস/g,"বিসিএস"],
-   [/বাখা\s*সহ/g,"ব্যাখ্যাসহ"],
-   [/বাখা\s+আেছ/g,"ব্যাখ্যা আছে"],
-   [/সবেশষ/g,"সর্বশেষ"],
-   [/নেভ\s*ম্ব\s*র/g,"নভেম্বর"],
-   [/নেভম্বর/g,"নভেম্বর"],
-   [/পি্র\s*লিিমনাির/g,"প্রিলিমিনারি"],
-   [/পি্র\s*লিি?মনা\s*রি/g,"প্রিলিমিনারি"],
-   [/এিপ্র\s*ল/g,"এপ্রিল"],
-   [/তািরেখ/g,"তারিখে"],
-   [/অনুষ্ঠি\s*ত/g,"অনুষ্ঠিত"],
-   [/দওয়া\s*আেছ/g,"দেওয়া আছে"],
-   [/সঠিক\s*উত্ত\s*র/g,"সঠিক উত্তর"],
-   [/পূণমান/g,"পূর্ণমান"],
-   [/এর\s+মেধ(?=\s)/g,"এর মধ্যে"],
-   [/পরীক্ষা(?=[০-৯0-9])/g,"পরীক্ষা "]
-  ];
-  for(const [pattern,replacement] of fixes)text=text.replace(pattern,replacement);
-  // Join detached Bengali vowel signs only when they are clearly separated.
-  const tokens=text.split(/\s+/),out=[];
-  const matras=/^[\u0981-\u0983\u09BC\u09BE-\u09CC\u09D7]/;
-  const bangla=/[\u0980-\u09FF]/;
-  for(let i=0;i<tokens.length;){
-   let token=tokens[i];
-   if(!bangla.test(token)){out.push(token);i++;continue}
-   let j=i+1,run=[token],hasDetached=matras.test(tokens[i]);
-   while(j<tokens.length&&bangla.test(tokens[j])&&([...tokens[j]].length<=2||([...tokens[j]].length<=4&&matras.test(tokens[j])))){
-    hasDetached=hasDetached||matras.test(tokens[j]);run.push(tokens[j]);j++;
-   }
-   if(run.length>=3&&hasDetached)out.push(run.join("").normalize("NFC"));
-   else out.push(...run);
-   i=j;
-  }
-  return out.join(" ");
- }).join("\n");
+ // Do not guess Bengali words with a growing list of PDF-specific regexes.
+ // Preserve the OCR result; only apply Unicode and whitespace normalization.
+ return String(value||"").normalize("NFC")
+  .replace(/\\r\\n?/g,"\\n")
+  .replace(/[\\u00a0\\u2007\\u202f\\t]+/g," ")
+  .replace(/[\\u200b-\\u200f\\uFEFF]/g,"")
+  .split("\\n").map(line=>line.replace(/ {2,}/g," ").trim()).join("\\n");
 }
 window.repairBanglaOcrText=repairBanglaOcrText;
-function banglaTextQuality(value){
- const text=String(value||"");
- const compact=text.replace(/\s/g,"");
+function banglaTextQuality(value,confidence=0){
+ const text=String(value||"").normalize("NFC"),compact=text.replace(/\\s/g,"");
  if(!compact)return -100;
- const bangla=(text.match(/[\u0980-\u09FF]/g)||[]).length;
- const words=text.split(/\s+/).filter(Boolean);
- const tiny=words.filter(w=>/^[\u0980-\u09FF]{1,2}$/.test(w)).length;
- const suspicious=(text.match(/(?:বিিসএস|পি্র|লিিম|এিপ্র|নেভম্ব|তািরখ|অনুষ্ঠি|দওয়া|আেছ|বাখা|উত্ত\s*র)/g)||[]).length;
+ const chars=[...text],bangla=(text.match(/[\\u0980-\\u09FF]/g)||[]).length;
+ const latin=(text.match(/[A-Za-z]/g)||[]).length;
+ const words=text.split(/\\s+/).filter(Boolean);
+ const tiny=words.filter(w=>/^[\\u0980-\\u09FF]{1,2}$/.test(w)).length;
+ const fragments=words.filter(w=>/^[িীুূেৈোৌৃৗ্]+$/u.test(w)).length;
  const invalid=(text.match(/[�□]/g)||[]).length;
- return bangla/compact.length*4-(tiny/Math.max(1,words.length))*.8-suspicious*1.5-invalid*10;
+ const replacementPenalty=invalid*12+fragments*2;
+ const languageRatio=bangla/Math.max(1,chars.length);
+ const scriptBalance=Math.min(1,languageRatio*2.2);
+ const wordPenalty=(tiny/Math.max(1,words.length))*1.4;
+ const latinPenalty=(latin/Math.max(1,chars.length))*0.35;
+ return scriptBalance*3.2-wordPenalty-latinPenalty-replacementPenalty+Math.max(0,Math.min(100,confidence))*.018+Math.min(compact.length,1200)/1200*.25;
 }
 function shouldUseBanglaOcr(value){
  const text=String(value||"");
- const compact=text.replace(/\s/g,"");
- if(compact.length<80)return true;
- const bangla=(text.match(/[\u0980-\u09FF]/g)||[]).length;
- const suspicious=(text.match(/(?:বিিসএস|পি্র|লিিম|এিপ্র|নেভম্ব|তািরখ|অনুষ্ঠি|দওয়া|আেছ|বাখা|উত্ত\s*র)/g)||[]).length;
- return /[�□]/.test(text)||(bangla>35&&suspicious>=2);
+ const compact=text.replace(/\\s/g,"");
+ const bangla=(text.match(/[\\u0980-\\u09FF]/g)||[]).length;
+ // Any meaningful Bengali PDF text is checked against a rendered-page OCR.
+ // This catches plausible-looking but wrongly mapped embedded font text.
+ return compact.length<80||bangla>=20||/[�□]/.test(text);
+}
+async function recognizeBanglaPage(page,worker){
+ const viewport=page.getViewport({scale:2.5}); // about 180 DPI at PDF.js's 72-DPI base
+ const canvas=document.createElement("canvas");
+ try{
+  canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+  const context=canvas.getContext("2d",{willReadFrequently:true});
+  if(!context)throw Error("OCR canvas তৈরি করা যায়নি");
+  context.fillStyle="#fff";context.fillRect(0,0,canvas.width,canvas.height);
+  await page.render({canvasContext:context,viewport}).promise;
+  // Mild grayscale/contrast enhancement; avoid hard thresholding that destroys Bengali matras.
+  const frame=context.getImageData(0,0,canvas.width,canvas.height),pixels=frame.data;
+  for(let i=0;i<pixels.length;i+=4){
+   const gray=.299*pixels[i]+.587*pixels[i+1]+.114*pixels[i+2];
+   const enhanced=Math.max(0,Math.min(255,(gray-128)*1.28+128));
+   pixels[i]=pixels[i+1]=pixels[i+2]=enhanced;
+  }
+  context.putImageData(frame,0,0);
+  const result=await worker.recognize(canvas);
+  const recognized=repairBanglaOcrText(result.data?.text||"");
+  return{text:recognized,confidence:Number(result.data?.confidence)||0};
+ }finally{canvas.width=0;canvas.height=0}
 }
 function pdfItemsToText(items){
  const lines=[];
@@ -155,16 +127,14 @@ $("#extractBtn").onclick=async()=>{
      if(pages+pdf.numPages>300)throw Error("সব PDF মিলিয়ে সর্বোচ্চ ৩০০ পৃষ্ঠা দেওয়া যাবে।");
      for(let n=1;n<=pdf.numPages;n++){
       pages++;msg("#extractMsg",file.name+" · পৃষ্ঠা "+n+"/"+pdf.numPages+" পড়া হচ্ছে…");
-      const page=await pdf.getPage(n),content=await page.getTextContent();let text=pdfItemsToText(content.items);
+      const page=await pdf.getPage(n),content=await page.getTextContent();let text=repairBanglaOcrText(pdfItemsToText(content.items));
       if(shouldUseBanglaOcr(text)){
-       const vp=page.getViewport({scale:1.8}),canvas=document.createElement("canvas");
-       try{
-        canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);
-        const context=canvas.getContext("2d",{willReadFrequently:true});
-        await page.render({canvasContext:context,viewport:vp}).promise;
-        if(!worker)worker=await Tesseract.createWorker("eng+ben");
-        const result=await worker.recognize(canvas);const ocrText=repairBanglaOcrText(result.data.text||"");if(banglaTextQuality(ocrText)>banglaTextQuality(repairBanglaOcrText(text))+0.15)text=ocrText;
-       }finally{canvas.width=0;canvas.height=0}
+       msg("#extractMsg",file.name+" · পৃষ্ঠা "+n+"/"+pdf.numPages+" · Text Layer ও বাংলা OCR মিলিয়ে দেখা হচ্ছে…");
+       if(!worker)worker=await Tesseract.createWorker("eng+ben");
+       const ocr=await recognizeBanglaPage(page,worker);
+       const embeddedScore=banglaTextQuality(text,0),ocrScore=banglaTextQuality(ocr.text,ocr.confidence);
+       // Prefer OCR only when it has usable confidence and materially better Bengali text quality.
+       if(ocr.confidence>=48&&(ocrScore>embeddedScore+0.12||embeddedScore<0.35))text=ocr.text;
       }
       out.value+="\n[ফাইল: "+file.name+" · পৃষ্ঠা "+n+"]\n"+repairBanglaOcrText(text);
       completed++;await page.cleanup();
