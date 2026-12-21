@@ -8,7 +8,7 @@ service cloud.firestore {
       return request.auth != null && request.auth.token.admin == true;
     }
 
-    match /users/{uid}/practiceAttempts/{attemptId} {
+    match /users/{uid}/profile/{profileId} {\n      allow read: if signedInAs(uid);\n      allow create, update: if signedInAs(uid) && profileId == "main"\n        && request.resource.data.keys().hasOnly(["displayName", "phone", "photoURL", "education", "targetJob", "updatedAt"])\n        && request.resource.data.displayName is string && request.resource.data.displayName.size() >= 2 && request.resource.data.displayName.size() <= 80\n        && request.resource.data.phone is string && request.resource.data.phone.size() <= 20\n        && request.resource.data.photoURL is string && request.resource.data.photoURL.size() <= 1000\n        && request.resource.data.education is string && request.resource.data.education.size() <= 120\n        && request.resource.data.targetJob is string && request.resource.data.targetJob.size() <= 120;\n      allow delete: if false;\n    }\n\n    match /users/{uid}/bookmarks/{questionId} {\n      allow read: if signedInAs(uid);\n      allow create: if signedInAs(uid) && request.resource.data.keys().hasOnly(["questionId", "questionText", "subjectId", "chapter", "createdAt"])\n        && request.resource.data.questionId == questionId && request.resource.data.questionText is string\n        && request.resource.data.questionText.size() <= 2000;\n      allow delete: if signedInAs(uid);\n      allow update: if false;\n    }\n\n    match /users/{uid}/practiceAttempts/{attemptId} {
       // Practice attempts are written only by the trusted answer-check Worker.
       allow read: if signedInAs(uid);
       allow create, update, delete: if false;
