@@ -300,10 +300,4 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
 @media(max-width:680px){#app .admin-layout>.sidebar>.side-link.active{background:#6542d8!important;border-color:#6542d8!important;box-shadow:0 5px 14px #6542d82b!important}}
 
 /* Rebuild OCR page from word coordinates, preserving original columns and placement */
-.ocr-visual-preview{display:grid;gap:18px;margin:16px 0;min-width:0}
-.ocr-preview-empty{padding:24px 14px;text-align:center;color:#77718a;background:#f8f6fc;border:1px dashed #cfc5e6;border-radius:12px}
-.ocr-page-sheet{width:100%;max-width:820px;margin:0 auto;padding:0;box-sizing:border-box;background:#fff;border:1px solid #e5e1ec;box-shadow:0 5px 22px #2d204012;color:#191622;position:relative;overflow:hidden}
-.ocr-positioned-page .ocr-page-meta{position:absolute;left:4%;top:1.5%;z-index:2;max-width:92%;padding:0;margin:0;border:0;color:#8a8493;font-size:9px;line-height:1.2;background:#ffffffc9}
-.ocr-position-layer{position:absolute;inset:0;overflow:hidden}
-.ocr-layout-word{position:absolute;display:block;white-space:pre;overflow:visible;line-height:1.12;font-family:"Noto Serif Bengali","Noto Sans Bengali",serif;font-weight:400;color:#191622;transform-origin:left top}
-@media(max-width:600px){.ocr-page-sheet{max-width:100%}.ocr-positioned-page .ocr-page-meta{font-size:7px}}
+@media(max-width:600px){}
