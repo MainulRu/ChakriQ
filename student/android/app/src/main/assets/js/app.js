@@ -10,12 +10,13 @@ let publishedQuestionsCache=null;
 const $=s=>document.querySelector(s),home=$("#homeView"),bank=$("#bankView"),toast=$("#toast");let activeSubject=null,toastTimer;
 function notify(t){toast.textContent=t;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2200)}
 $("#todayDate").textContent=new Intl.DateTimeFormat("bn-BD",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
-function hideOtherViews(){["historyView","jobsView","previousView"].forEach(id=>$("#"+id)?.classList.add("view-hidden"))}
+function hideOtherViews(){["historyView","jobsView","previousView","testsView"].forEach(id=>$("#"+id)?.classList.add("view-hidden"))}
 function showHome(){home.classList.remove("view-hidden");bank.classList.add("view-hidden");hideOtherViews();setNav("home");window.scrollTo(0,0)}
 function showBank(){home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();renderSubjects();setNav("bank");window.scrollTo(0,0)}
 function showHistory(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#historyView").classList.remove("view-hidden");setNav("history");loadPracticeHistory();window.scrollTo(0,0)}
 function showJobs(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#jobsView").classList.remove("view-hidden");setNav("jobs");loadStudentJobs();window.scrollTo(0,0)}
 function showPrevious(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#previousView").classList.remove("view-hidden");setNav("previous");loadPreviousQuestions();window.scrollTo(0,0)}
+function showTests(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#testsView").classList.remove("view-hidden");setNav("test");loadModelTests();window.scrollTo(0,0)}
 function setNav(key){document.querySelectorAll(".bottom-nav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===key))}
 function renderHomeSubjects(){ $("#homeSubjects").innerHTML=subjects.map((s,i)=>'<button class="subject-card tone-card tone-'+i+'" data-home-sub="'+s.id+'"><span class="subject-icon">'+s.icon+'</span><span><b>'+s.name+'</b><small>'+s.sub+'</small></span><span class="subject-count">খুলুন →</span></button>').join("");document.querySelectorAll("[data-home-sub]").forEach(b=>b.onclick=()=>{showBank();openSubject(b.dataset.homeSub)})}
 function head(title,desc,back=true){return '<div class="view-head">'+(back?'<button class="back-btn" id="goBack">← ফিরে যান</button>':'')+'<div><h1>'+title+'</h1><p>'+desc+'</p></div></div>'}
@@ -45,7 +46,7 @@ function renderQuestion(chapter,items,index){
  $("#goBack").onclick=()=>openSubject(activeSubject.id);$("#crumbBank").onclick=renderSubjects;$("#crumbSubject").onclick=()=>openSubject(activeSubject.id);$("#backChapter").onclick=()=>openSubject(activeSubject.id);$("#nextQuestion").onclick=()=>{if(index+1<items.length)renderQuestion(chapter,items,index+1);else openSubject(activeSubject.id)};
  bank.querySelectorAll("[data-answer]").forEach(b=>b.onclick=async()=>{const f=$("#feedback");if(!cqUser){f.className="answer-feedback show bad";f.textContent="উত্তর যাচাই ও ইতিহাস সংরক্ষণ করতে আগে লগইন করুন।";openAuth();return}bank.querySelectorAll("[data-answer]").forEach(x=>x.disabled=true);f.className="answer-feedback show";f.textContent="উত্তর যাচাই হচ্ছে…";try{const idToken=await cqUser.getIdToken(),r=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/check-answer",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({questionId:q.id,selectedOption:b.dataset.answer})}),data=await r.json().catch(()=>({}));if(!r.ok||!data.success)throw Error(data.message||"উত্তর যাচাই করা যায়নি।");const right=!!data.isCorrect,correct=data.correctOption||"";b.classList.add(right?"correct":"wrong");if(!right&&correct)bank.querySelector('[data-answer="'+correct+'"]')?.classList.add("correct");f.className="answer-feedback show "+(right?"good":"bad");f.innerHTML=(right?"সঠিক উত্তর!":correct?"সঠিক উত্তর: "+escapeHTML(correct)+" — "+escapeHTML(q.options[correct]||""):"উত্তরটি সঠিক হয়নি। সঠিক উত্তর দেখতে লগইন করুন।")+'<div class="explanation"><b>ব্যাখ্যা:</b> '+escapeHTML(q.explanation||"এই প্রশ্নের ব্যাখ্যা এখনো যোগ করা হয়নি।")+'</div>';$("#nextQuestion").hidden=false}catch(error){console.error("Answer check failed:",error);f.className="answer-feedback show bad";f.textContent=error.message;bank.querySelectorAll("[data-answer]").forEach(x=>x.disabled=false)}});
 }
-$("#openBank").onclick=showBank;$("#openJobs")?.addEventListener("click",showJobs);document.querySelector(".jobs-card")?.addEventListener("click",e=>{e.preventDefault();showJobs()});document.querySelector(".previous-card")?.addEventListener("click",e=>{e.preventDefault();showPrevious()});document.querySelector("#model-test")?.addEventListener("click",()=>notify("মডেল টেস্ট মডিউল প্রস্তুত করা হচ্ছে।"));document.querySelector("#jobs")?.querySelector(".job-placeholder")?.addEventListener("click",showJobs);$("#notificationBtn").onclick=()=>notify("এখনো কোনো নতুন নোটিফিকেশন নেই।");$("#profileBtn").onclick=handleAccount;document.querySelector('[data-nav="home"]').onclick=e=>{e.preventDefault();showHome()};document.querySelector('[data-nav="bank"]').onclick=e=>{e.preventDefault();showBank()};document.querySelector('[data-nav="jobs"]').onclick=e=>{e.preventDefault();showJobs()};document.querySelector('[data-nav="previous"]').onclick=e=>{e.preventDefault();showPrevious()};document.querySelector('[data-nav="history"]').onclick=e=>{e.preventDefault();showHistory()};document.querySelectorAll('.bottom-nav a:not([data-nav="home"]):not([data-nav="bank"]):not([data-nav="history"]):not([data-nav="jobs"]):not([data-nav="previous"])').forEach(a=>a.onclick=e=>{e.preventDefault();notify("এই সুবিধাটি পরবর্তী ধাপে যুক্ত হবে।")});
+$("#openBank").onclick=showBank;$("#openModelTests")?.addEventListener("click",showTests);document.querySelector('[data-nav="test"]').onclick=e=>{e.preventDefault();showTests()};document.querySelector(".model-card")?.addEventListener("click",e=>{e.preventDefault();showTests()});$("#openJobs")?.addEventListener("click",showJobs);document.querySelector(".jobs-card")?.addEventListener("click",e=>{e.preventDefault();showJobs()});document.querySelector(".previous-card")?.addEventListener("click",e=>{e.preventDefault();showPrevious()});document.querySelector("#model-test")?.addEventListener("click",()=>notify("মডেল টেস্ট মডিউল প্রস্তুত করা হচ্ছে।"));document.querySelector("#jobs")?.querySelector(".job-placeholder")?.addEventListener("click",showJobs);$("#notificationBtn").onclick=()=>notify("এখনো কোনো নতুন নোটিফিকেশন নেই।");$("#profileBtn").onclick=handleAccount;document.querySelector('[data-nav="home"]').onclick=e=>{e.preventDefault();showHome()};document.querySelector('[data-nav="bank"]').onclick=e=>{e.preventDefault();showBank()};document.querySelector('[data-nav="jobs"]').onclick=e=>{e.preventDefault();showJobs()};document.querySelector('[data-nav="previous"]').onclick=e=>{e.preventDefault();showPrevious()};document.querySelector('[data-nav="history"]').onclick=e=>{e.preventDefault();showHistory()};document.querySelectorAll('.bottom-nav a:not([data-nav="home"]):not([data-nav="bank"]):not([data-nav="history"]):not([data-nav="jobs"]):not([data-nav="previous"]):not([data-nav="test"])').forEach(a=>a.onclick=e=>{e.preventDefault();notify("এই সুবিধাটি পরবর্তী ধাপে যুক্ত হবে।")});
 $("#globalSearch").addEventListener("keydown",async e=>{if(e.key!=="Enter")return;const term=e.target.value.trim().toLocaleLowerCase().replace(/\s+/g," ");if(!term){notify("খোঁজার জন্য বিষয়, অধ্যায় বা প্রশ্ন লিখুন।");return}for(const subject of subjects){const chapterIndex=subject.chapters.findIndex(ch=>ch.toLocaleLowerCase().includes(term));if(chapterIndex>=0){showBank();openSubject(subject.id);openChapter(chapterIndex);return}}const found=subjects.find(s=>(s.name+" "+s.sub).toLocaleLowerCase().includes(term));if(found){showBank();openSubject(found.id);return}try{const questions=await loadPublishedQuestions(),q=questions.find(x=>(x.question+" "+Object.values(x.options).join(" ")+" "+x.explanation).toLocaleLowerCase().includes(term));if(q){showBank();activeSubject=subjects.find(s=>s.id===q.subjectId);if(activeSubject)renderQuestion(q.chapter,questions.filter(x=>x.subjectId===q.subjectId&&x.chapter===q.chapter),questions.filter(x=>x.subjectId===q.subjectId&&x.chapter===q.chapter).findIndex(x=>x.id===q.id));return}}catch(error){console.error("Question search failed:",error)}notify("মিল পাওয়া যায়নি। বিষয়, অধ্যায় বা প্রকাশিত প্রশ্নের শব্দ লিখুন।")});
 renderHomeSubjects();
 
@@ -85,6 +86,51 @@ const CHAKRIQ_FIREBASE_CONFIG={
  measurementId:"G-6RXR4WPWRY"
 };
 let cqAuth=null,cqDb=null,cqUser=null;
+
+
+let activeModelTest=null,modelTestTimer=null,modelTestAnswers={};
+function formatRemaining(seconds){const m=Math.floor(seconds/60),s=seconds%60;return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+async function loadModelTests(){
+ const view=$("#testsView");view.innerHTML=head("মডেল টেস্ট","সময় ধরে পরীক্ষা দিন এবং শেষে ফলাফল দেখুন",false)+'<div class="empty-bank">মডেল টেস্ট লোড হচ্ছে…</div>';
+ if(!cqDb){view.innerHTML=head("মডেল টেস্ট","",false)+'<div class="empty-bank">ডেটাবেস সংযোগ পাওয়া যায়নি।</div>';return}
+ try{
+  const snap=await cqDb.collection("modelTests").where("status","==","published").limit(50).get(),items=snap.docs.map(d=>({id:d.id,...d.data()}));
+  view.innerHTML=head("মডেল টেস্ট",items.length+"টি প্রকাশিত পরীক্ষা",false)+(items.length?'<div class="model-test-list">'+items.map(x=>'<article class="model-test-card"><h3>'+escapeHTML(x.title)+'</h3><p>'+escapeHTML(x.description||"")+'</p><div class="test-meta">'+Number(x.questionIds?.length||0)+'টি প্রশ্ন · '+Number(x.durationMinutes||0)+' মিনিট</div><button class="primary-btn" data-start-test="'+x.id+'">পরীক্ষা শুরু করুন</button></article>').join("")+'</div>':'<div class="empty-bank">এখনো কোনো মডেল টেস্ট প্রকাশ করা হয়নি।</div>');
+  view.querySelectorAll("[data-start-test]").forEach((b,i)=>b.onclick=()=>startModelTest(items[i]));
+ }catch(e){console.error(e);view.innerHTML=head("মডেল টেস্ট","লোড করা যায়নি",false)+'<div class="empty-bank">মডেল টেস্ট আনতে সমস্যা হয়েছে।</div>'}
+}
+async function startModelTest(test){
+ if(!cqUser){notify("মডেল টেস্ট দিতে আগে লগইন করুন।");openAuth();return}
+ const view=$("#testsView"),ids=Array.isArray(test.questionIds)?test.questionIds:[];
+ if(!ids.length||ids.length>100){notify("এই পরীক্ষার প্রশ্ন তালিকা সঠিক নয়।");return}
+ view.innerHTML=head(escapeHTML(test.title),"প্রশ্ন লোড হচ্ছে…",false)+'<div class="empty-bank">পরীক্ষা প্রস্তুত হচ্ছে…</div>';
+ try{
+  const docs=await Promise.all(ids.map(id=>cqDb.collection("questions").doc(id).get()));
+  const questions=docs.filter(d=>d.exists&&d.data().status==="published"&&d.data().answerKeySeparated===true).map(d=>{const x=d.data();return{id:d.id,question:x.questionText,options:x.options||{},explanation:x.explanation||""}});
+  if(questions.length!==ids.length)throw Error("পরীক্ষার কিছু প্রশ্ন আর প্রকাশিত নেই।");
+  activeModelTest={...test,questions};modelTestAnswers={};renderActiveModelTest();
+ }catch(e){console.error(e);view.innerHTML=head(escapeHTML(test.title),"",false)+'<div class="empty-bank">'+escapeHTML(e.message||"প্রশ্ন লোড করা যায়নি।")+'<br><br><button class="primary-btn" id="retryTests">ফিরে যান</button></div>';$("#retryTests").onclick=loadModelTests}
+}
+function renderActiveModelTest(){
+ const t=activeModelTest,view=$("#testsView"),blocks=t.questions.map((q,i)=>'<article class="test-question"><h3>'+(i+1)+'. '+escapeHTML(q.question)+'</h3><div class="test-options">'+["A","B","C","D"].map(k=>'<label><input type="radio" name="test-'+i+'" value="'+k+'" '+(modelTestAnswers[q.id]===k?"checked":"")+'><span><b>'+k+'.</b> '+escapeHTML(q.options[k]||"")+'</span></label>').join("")+'</div></article>').join("");
+ view.innerHTML=head(escapeHTML(t.title),"প্রতিটি প্রশ্নের একটি উত্তর নির্বাচন করুন",false)+'<div class="test-toolbar"><b>সময় বাকি: <span id="testTimer">'+formatRemaining(Number(t.durationMinutes)*60)+'</span></b><span>'+t.questions.length+'টি প্রশ্ন</span></div>'+blocks+'<button class="primary-btn" id="submitModelTest">পরীক্ষা জমা দিন</button><p id="testSubmitMsg" class="msg"></p>';
+ view.querySelectorAll('.test-options input').forEach(input=>input.onchange=()=>{const i=Number(input.name.split("-")[1]);modelTestAnswers[t.questions[i].id]=input.value});
+ if(modelTestTimer)clearInterval(modelTestTimer);
+ let remaining=Math.max(60,Number(t.durationMinutes)||30)*60;
+ modelTestTimer=setInterval(()=>{remaining--;const timer=$("#testTimer");if(timer)timer.textContent=formatRemaining(Math.max(0,remaining));if(remaining<=0){clearInterval(modelTestTimer);modelTestTimer=null;submitActiveModelTest(true)}},1000);
+ $("#submitModelTest").onclick=()=>submitActiveModelTest(false);
+}
+async function submitActiveModelTest(auto=false){
+ if(!activeModelTest)return;if(modelTestTimer){clearInterval(modelTestTimer);modelTestTimer=null}
+ const button=$("#submitModelTest"),status=$("#testSubmitMsg");if(button)button.disabled=true;if(status)status.textContent=auto?"সময় শেষ—ফল জমা হচ্ছে…":"ফল যাচাই ও জমা হচ্ছে…";
+ try{
+  const idToken=await cqUser.getIdToken(),r=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/tests/submit",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({testId:activeModelTest.id,answers:modelTestAnswers})}),d=await r.json().catch(()=>({}));
+  if(!r.ok||!d.success)throw Error(d.message||"ফলাফল জমা দেওয়া যায়নি।");
+  const detail=d.details||{},review=activeModelTest.questions.map((q,i)=>{const x=detail[q.id]||{};return '<article class="test-question"><h3>'+(i+1)+'. '+escapeHTML(q.question)+'</h3><p class="'+(x.isCorrect?"test-correct":"test-wrong")+'">আপনার উত্তর: '+escapeHTML(x.selectedOption||"দেওয়া হয়নি")+' · সঠিক উত্তর: '+escapeHTML(x.correctOption||"—")+'</p><p>'+escapeHTML(q.explanation||"")+'</p></article>'}).join("");
+  $("#testsView").innerHTML=head("পরীক্ষার ফলাফল",escapeHTML(activeModelTest.title),false)+'<div class="test-result"><strong>'+Number(d.correctAnswers||0)+' / '+Number(d.totalQuestions||0)+'</strong><span>সঠিক উত্তর</span><b>'+Number(d.scorePercent||0)+'%</b><small>উত্তর দেওয়া হয়েছে '+Number(d.answeredQuestions||0)+'টি</small></div><h2>উত্তর পর্যালোচনা</h2>'+review+'<button class="primary-btn" id="backModelTests">অন্যান্য পরীক্ষা দেখুন</button>';
+  $("#backModelTests").onclick=()=>{activeModelTest=null;loadModelTests()};
+ }catch(e){console.error(e);if(status)status.textContent=e.message;if(button)button.disabled=false}
+}
 
 async function loadStudentJobs(){
  const view=$("#jobsView");view.innerHTML=head("চাকরির সার্কুলার","সর্বশেষ প্রকাশিত নিয়োগ বিজ্ঞপ্তি",false)+'<div class="empty-bank">বিজ্ঞপ্তি লোড হচ্ছে…</div>';
