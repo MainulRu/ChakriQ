@@ -75,9 +75,11 @@
    {subject:"আন্তর্জাতিক বিষয়াবলি",subjectWords:["জাতিসংঘ","সার্ক","আসিয়ান","ইউরোপীয় ইউনিয়ন","বিশ্বব্যাংক","আইএমএফ","নোবেল পুরস্কার","বিশ্বের রাজধানী","আন্তর্জাতিক সংস্থা","বিশ্বযুদ্ধ"],chapters:[["আন্তর্জাতিক সংস্থা",["জাতিসংঘ","সার্ক","আসিয়ান","ইউরোপীয় ইউনিয়ন","বিশ্বব্যাংক","আইএমএফ"]],["বিশ্ব ইতিহাস ও ভূগোল",["বিশ্বযুদ্ধ","বিশ্বের রাজধানী"]]]}
   ];
   const scored=rules.map(r=>({...r,score:r.subjectWords.reduce((n,w)=>n+(t.includes(w)?(w.length>=8?2:1):0),0)})).sort((a,b)=>b.score-a.score);
-  if(!scored[0]||scored[0].score<2||scored[0].score===(scored[1]?.score||0))return{subject:"",chapter:""};
+  // A single unambiguous subject keyword is enough; short Bengali topic words
+  // such as "সমাস" and "সন্ধি" must not be discarded by a score>=2 threshold.
+  if(!scored[0]||scored[0].score<1||scored[0].score===(scored[1]?.score||0))return{subject:"",chapter:""};
   const winner=scored[0],chapterScores=winner.chapters.map(([name,words])=>({name,score:words.reduce((n,w)=>n+(t.includes(w)?(w.length>=8?2:1):0),0)})).sort((a,b)=>b.score-a.score);
-  return{subject:winner.subject,chapter:chapterScores[0]?.score>0&&chapterScores[0].score!==(chapterScores[1]?.score||0)?chapterScores[0].name:""};
+  return{subject:winner.subject,chapter:chapterScores[0]?.score>0?chapterScores[0].name:""};
  }
  function isPdfNoiseLine(line){
   const s=String(line||"").trim();
@@ -93,8 +95,14 @@
    : String(line||"").normalize("NFC").replace(/[\u00a0\t]+/g," ").trim();
  }
  function parseLocally(raw,subjectHint,chapterHint,answerKey){
+  // Read explicit subject/chapter labels printed in the PDF header before
+  // falling back to deterministic keyword classification of each question.
+  const sourceText=String(raw||"").normalize("NFC");
+  const headerValue=(patterns)=>{for(const re of patterns){const m=sourceText.match(re);if(m&&clean(m[1]))return clean(m[1]).replace(/\s{2,}/g," ").replace(/[|;,].*$/,"").trim()}return""};
+  subjectHint=clean(subjectHint)||headerValue([/(?:বিষয়|বিষয়|subject)\s*[:：=\-]\s*([^\n]+)/i]);
+  chapterHint=clean(chapterHint)||headerValue([/(?:অধ্যায়|অধ্যায়|chapter|topic)\s*[:：=\-]\s*([^\n]+)/i]);
   // Normalize OCR variants without changing the question's meaning.
-  let text=String(raw||"").normalize("NFC").replace(/\r/g,"\n")
+  let text=sourceText.replace(/\r/g,"\n")
    .replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d))
    .replace(/[：﹕]/g,":").replace(/[．。]/g,".").replace(/[、，]/g,",")
    .replace(/[‐‑‒–—]/g,"-").replace(/[（]/g,"(").replace(/[）]/g,")")
