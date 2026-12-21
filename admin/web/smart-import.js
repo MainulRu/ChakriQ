@@ -136,20 +136,26 @@
   if(!availableExams.length)await loadExamOptions();
   const selectedExam=examSnapshot();
   if(!selectedExam.name||!selectedExam.year){msg("#smartMsg","প্রতিষ্ঠানভিত্তিক তথ্য থেকে পরীক্ষার নাম ও সালসহ একটি পরীক্ষা নির্বাচন করুন।",true);return}
-  // Script-first: parse regular question papers locally before calling AI providers.
-  // Clear structured papers no longer consume AI tokens or hit provider TPM limits.
-  const localQuestions=parseLocally(text,clean($("#smartSubject").value),clean($("#smartChapter").value),clean($("#smartAnswerKey").value));
-  if(localQuestions.length){
-   rows=localQuestions;warnings=["স্ক্রিপ্ট দিয়ে "+localQuestions.length+"টি প্রশ্ন শনাক্ত হয়েছে। আমদানির আগে প্রশ্ন, অপশন ও উত্তরমালা মিলিয়ে নিন।"];parsedExam=selectedExam;render();
-   msg("#smartMsg","AI ছাড়াই স্ক্রিপ্ট দিয়ে "+localQuestions.length+"টি প্রশ্ন শনাক্ত হয়েছে। যাচাই করে খসড়া হিসেবে সংরক্ষণ করুন।");
-   return;
-  }
+  // Script-first: parse every batch locally. Only batches the parser cannot
+  // recognize are sent to AI, so clear questions never consume AI tokens.
+  const subjectHint=clean($("#smartSubject").value),chapterHint=clean($("#smartChapter").value),answerKey=clean($("#smartAnswerKey").value);
   const batches=splitIntoBatches(text);
   if(!batches.length){msg("#smartMsg","বিশ্লেষণের মতো লেখা পাওয়া যায়নি।",true);return}
+  const localQuestions=parseLocally(text,subjectHint,chapterHint,answerKey);
+  const localBatchResults=batches.map((part,index)=>({index,questions:parseLocally(part,subjectHint,chapterHint,answerKey)}));
+  const locallyCovered=new Set(localBatchResults.filter(x=>x.questions.length).map(x=>x.index));
+  const aiBatchIndexes=batches.map((_,i)=>i).filter(i=>!locallyCovered.has(i));
+  const uniqueLocal=new Map();
+  localQuestions.forEach(q=>uniqueLocal.set(norm(q.questionText),q));
+  if(!aiBatchIndexes.length){
+   rows=[...uniqueLocal.values()];warnings=["স্ক্রিপ্ট দিয়ে প্রশ্ন সাজানো হয়েছে। আমদানির আগে প্রশ্ন, অপশন ও উত্তরমালা মিলিয়ে নিন।"];parsedExam=selectedExam;render();
+   msg("#smartMsg","স্ক্রিপ্ট দিয়ে "+rows.length+"টি প্রশ্ন শনাক্ত হয়েছে। AI প্রয়োজন হয়নি; যাচাই করে খসড়া সংরক্ষণ করুন।");
+   return;
+  }
   const button=$("#smartParse");button.disabled=true;button.textContent="AI প্রশ্নপত্র বিশ্লেষণ করছে…";
   try{
    if(!user)throw Error("প্রশাসক হিসেবে লগইন করুন।");
-   const exam=selectedExam,idToken=await user.getIdToken(true),allQuestions=[],allWarnings=[];
+   const exam=selectedExam,idToken=await user.getIdToken(true),allQuestions=[...uniqueLocal.values()],allWarnings=[];
    const runBatch=async(index)=>{
     let response,data,lastError="";
     for(let attempt=0;attempt<2;attempt++){
@@ -169,12 +175,13 @@
     const diagnostic=data?.diagnosticId?" (ডায়াগনস্টিক ID: "+data.diagnosticId+")":"";
     return {success:true,questions:[],documentWarnings:["অংশ "+(index+1)+": AI সেবা ব্যস্ত এবং Script-ও এই অংশে প্রশ্নের কাঠামো শনাক্ত করতে পারেনি"+diagnostic+"। OCR লেখা অক্ষত আছে; ওই অংশের লেখা যাচাই করুন।"],localFallback:true};
    };
-   for(let start=0;start<batches.length;start+=2){
-    const end=Math.min(start+2,batches.length);
-    msg("#smartMsg","AI একসঙ্গে অংশ "+(start+1)+"–"+end+"/"+batches.length+" বিশ্লেষণ করছে…");
-    const results=await Promise.all(Array.from({length:end-start},(_,offset)=>runBatch(start+offset)));
+   for(let start=0;start<aiBatchIndexes.length;start+=2){
+    const end=Math.min(start+2,aiBatchIndexes.length);
+    msg("#smartMsg","AI শুধু অমীমাংসিত "+(start+1)+"–"+end+"/"+aiBatchIndexes.length+" অংশ বিশ্লেষণ করছে…");
+    const selectedIndexes=aiBatchIndexes.slice(start,end);
+    const results=await Promise.all(selectedIndexes.map(index=>runBatch(index)));
     results.forEach((data,offset)=>{
-     const index=start+offset;
+     const index=selectedIndexes[offset];
      const found=(data.questions||[]).map(q=>({...q,subject:clean(q.subject)||clean($("#smartSubject").value),chapter:clean(q.chapter)||clean($("#smartChapter").value),question:q.questionText,source:"ai-smart-import"}));
      if(!found.length)allWarnings.push("অংশ "+(index+1)+": AI কোনো প্রশ্ন শনাক্ত করেনি; OCR লেখা যাচাই করুন।");
      allQuestions.push(...found);
@@ -216,7 +223,7 @@
    for(let i=0;i<newRows.length;i+=200){
     const batch=db.batch(),chunk=newRows.slice(i,i+200);
     for(const q of chunk){
-     const ref=db.collection("questions").doc(),data=docData({...q,question:q.questionText,source:"ai-smart-import"},"draft");
+     const ref=db.collection("questions").doc(),data=docData({...q,question:q.questionText,source:q.source||"script-smart-import"},"draft");
      data.exam=exam;data.examCategory=exam.categoryId||"";data.examAppearances=exam.name?[exam]:[];data.sourceMetadata={title:exam.sourceTitle||"",url:exam.sourceUrl||"",rightsStatus:exam.rightsStatus||"pending",rightsReference:exam.rightsReference||"",sourceType:exam.source||""};data.sourcePage=q.sourcePage??null;data.answerSource=q.answerSource||"unknown";data.aiConfidence=q.confidence||0;
      batch.set(ref,data);batch.set(db.collection("questionAnswers").doc(ref.id),answerData(q));
     }
