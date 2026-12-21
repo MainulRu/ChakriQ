@@ -48,6 +48,8 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [ -n "$FIREBASE_SERVICE_ACCOUNT" ]; then
             printf '%s' "$FIREBASE_SERVICE_ACCOUNT" | wrangler secret put FIREBASE_SERVICE_ACCOUNT --config wrangler.toml
@@ -60,8 +62,16 @@ jobs:
             echo "::warning::Add the BREVO_API_KEY GitHub Actions secret to enable email delivery."
           fi
 
+          if [ -n "$GROQ_API_KEY" ]; then
+            printf '%s' "$GROQ_API_KEY" | wrangler secret put GROQ_API_KEY --config wrangler.toml
+          else
+            echo "::warning::Add GROQ_API_KEY as a GitHub Actions secret to enable the primary Smart Import provider."
+          fi
+          if [ -n "$GEMINI_API_KEY" ]; then
+            printf '%s' "$GEMINI_API_KEY" | wrangler secret put GEMINI_API_KEY --config wrangler.toml
+          else
+            echo "::warning::Add GEMINI_API_KEY as a GitHub Actions secret to enable the final AI fallback."
+          fi
           if [ -n "$OPENAI_API_KEY" ]; then
             printf '%s' "$OPENAI_API_KEY" | wrangler secret put OPENAI_API_KEY --config wrangler.toml
-          else
-            echo "::warning::Add the OPENAI_API_KEY GitHub Actions secret to enable AI Smart Import."
           fi
