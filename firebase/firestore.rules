@@ -16,7 +16,7 @@ service cloud.firestore {
 
     // Published questions are readable by students; only trusted custom-claim admins may write.
     match /questions/{questionId} {
-      allow read: if isAdmin() || (resource.data.status == 'published' && resource.data.answerKeySeparated == true && !('correctOptionKey' in resource.data));
+      allow read: if isAdmin() || (resource.data.status == 'published' && resource.data.answerKeySeparated == true);
       allow create: if isAdmin()
         && request.resource.data.status in ['draft', 'review', 'published']
         && request.resource.data.answerKeySeparated == true
