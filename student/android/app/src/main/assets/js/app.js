@@ -28,7 +28,7 @@ async function loadPublishedQuestions(){
  if(publishedQuestionsCache)return publishedQuestionsCache;
  if(!cqDb)throw new Error("প্রশ্ন ব্যাংকের ডেটাবেস সংযোগ পাওয়া যায়নি।");
  const snap=await cqDb.collection("questions").where("status","==","published").where("answerKeySeparated","==",true).limit(500).get();
- publishedQuestionsCache=snap.docs.map(doc=>{const d=doc.data()||{},o=d.options||{};return{id:doc.id,subjectId:String(d.subjectId||""),chapter:String(d.chapter||""),question:String(d.questionText||""),options:{A:String(o.A||""),B:String(o.B||""),C:String(o.C||""),D:String(o.D||"")},explanation:String(d.explanation||""),difficulty:String(d.difficulty||""),exam:d.exam||null,questionNumber:String(d.questionNumber||"")}}).filter(q=>q.subjectId&&q.chapter&&q.question&&["A","B","C","D"].every(k=>q.options[k]));
+ publishedQuestionsCache=snap.docs.map(doc=>{const d=doc.data()||{},o=d.options||{};return{id:doc.id,subjectId:String(d.subjectId||""),chapter:String(d.chapter||""),question:String(d.questionText||""),options:{A:String(o.A||""),B:String(o.B||""),C:String(o.C||""),D:String(o.D||"")},explanation:String(d.explanation||""),difficulty:String(d.difficulty||""),exam:d.exam||null,examAppearances:Array.isArray(d.examAppearances)?d.examAppearances:(d.exam?[d.exam]:[]),questionNumber:String(d.questionNumber||"")}}).filter(q=>q.subjectId&&q.chapter&&q.question&&["A","B","C","D"].every(k=>q.options[k]));
  return publishedQuestionsCache;
 }
 function chapterFrame(chapter,description,content){bank.innerHTML='<div class="crumbs"><button id="crumbBank">প্রশ্ন ব্যাংক</button> / <button id="crumbSubject">'+escapeHTML(activeSubject.name)+'</button> / '+escapeHTML(chapter)+'</div>'+head(escapeHTML(chapter),description)+content;$("#goBack").onclick=()=>openSubject(activeSubject.id);$("#crumbBank").onclick=renderSubjects;$("#crumbSubject").onclick=()=>openSubject(activeSubject.id)}
@@ -156,10 +156,22 @@ async function loadStudentJobs(){
 async function loadPreviousQuestions(){
  const view=$("#previousView");view.innerHTML=head("বিগত পরীক্ষার প্রশ্ন","পরীক্ষা, সাল ও সেট অনুযায়ী প্রকাশিত প্রশ্ন",false)+'<div class="empty-bank">প্রশ্ন লোড হচ্ছে…</div>';
  try{
-  const all=await loadPublishedQuestions(),items=all.filter(q=>q.exam&&q.exam.name),groups=new Map();
-  items.forEach(q=>{const e=q.exam,k=[e.name,e.year||"",e.stage||"",e.set||"",q.subjectId].join("|");if(!groups.has(k))groups.set(k,{exam:e,subjectId:q.subjectId,questions:[]});groups.get(k).questions.push(q)});
+  const all=await loadPublishedQuestions(),groups=new Map();
+  all.forEach(q=>{
+   const appearances=q.examAppearances?.length?q.examAppearances:(q.exam?[q.exam]:[]);
+   appearances.forEach(e=>{
+    if(!e||!e.name)return;
+    const k=[e.name,e.year||"",e.stage||"",e.set||"",q.subjectId].join("|");
+    if(!groups.has(k))groups.set(k,{exam:e,subjectId:q.subjectId,questions:[]});
+    if(!groups.get(k).questions.some(x=>x.id===q.id))groups.get(k).questions.push(q);
+   });
+  });
   const list=[...groups.values()].sort((a,b)=>Number(b.exam.year||0)-Number(a.exam.year||0));
-  view.innerHTML=head("বিগত পরীক্ষার প্রশ্ন",items.length+"টি প্রশ্ন · "+list.length+"টি পরীক্ষা",false)+(list.length?list.map((g,i)=>'<section class="previous-group"><h3>'+escapeHTML(g.exam.name)+'</h3><p>'+escapeHTML([g.exam.year,g.exam.stage,g.exam.set,subjects.find(s=>s.id===g.subjectId)?.name].filter(Boolean).join(" · "))+' · '+g.questions.length+'টি প্রশ্ন</p><button class="primary-btn" data-prev-group="'+i+'">প্রশ্নগুলো অনুশীলন করুন</button></section>').join(""):'<div class="empty-bank">পরীক্ষার তথ্যসহ প্রশ্ন প্রকাশিত হলে এখানে দেখা যাবে।</div>');
+  const uniqueQuestions=new Set(list.flatMap(g=>g.questions.map(q=>q.id)));
+  view.innerHTML=head("বিগত পরীক্ষার প্রশ্ন",uniqueQuestions.size+"টি প্রশ্ন · "+list.length+"টি পরীক্ষা",false)+(list.length?list.map((g,i)=>{
+   const repeats=Math.max(1,...g.questions.map(q=>q.examAppearances?.length||1));
+   return '<section class="previous-group"><h3>'+escapeHTML(g.exam.name)+'</h3><p>'+escapeHTML([g.exam.year,g.exam.stage,g.exam.set,subjects.find(s=>s.id===g.subjectId)?.name].filter(Boolean).join(" · "))+' · '+g.questions.length+'টি প্রশ্ন · পুনরাবৃত্তি সর্বোচ্চ '+repeats+'টি পরীক্ষায়</p><button class="primary-btn" data-prev-group="'+i+'">প্রশ্নগুলো অনুশীলন করুন</button></section>'
+  }).join(""):'<div class="empty-bank">পরীক্ষার তথ্যসহ প্রশ্ন প্রকাশিত হলে এখানে দেখা যাবে।</div>');
   [...view.querySelectorAll("[data-prev-group]")].forEach((b,i)=>b.onclick=()=>{const g=list[i],first=g.questions[0],sub=subjects.find(x=>x.id===first.subjectId);if(!sub){notify("এই প্রশ্নের বিষয় শনাক্ত করা যায়নি।");return}activeSubject=sub;showBank();renderQuestion(first.chapter,g.questions,0)});
  }catch(e){console.error(e);view.innerHTML=head("বিগত পরীক্ষার প্রশ্ন","",false)+'<div class="empty-bank">প্রশ্ন লোড করা যায়নি।</div>'}
 }
