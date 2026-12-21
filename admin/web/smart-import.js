@@ -35,9 +35,9 @@
  function splitIntoBatches(raw,maxChars=10000){
   const batches=[];let current="";
   const flush=()=>{if(current.trim())batches.push(current);current=""};
-  const pages=raw.split(/(?=\\n\\[(?:ফাইল|ছবি):)/g).filter(x=>x.trim());
+  const pages=raw.split(/(?=\n\[(?:ফাইল|ছবি):)/g).filter(x=>x.trim());
   for(const page of (pages.length?pages:[raw])){
-   const lines=page.split(/(?<=\\n)/);
+   const lines=page.split(/(?<=\n)/);
    for(let line of lines){
     while(line.length>maxChars){
      if(current.trim())flush();
