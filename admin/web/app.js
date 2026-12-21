@@ -31,12 +31,24 @@ $("#saveBulk").onclick=async()=>{const b=$("#saveBulk");b.disabled=true;let save
 async function loadExamMetadata(){try{const snap=await db.collection("examMetadata").orderBy("createdAt","desc").limit(20).get();const rows=snap.docs.map(d=>({id:d.id,...d.data()}));$("#examHistory").innerHTML=rows.map(x=>'<div class="reviewitem"><b>'+esc(x.name)+'</b> · '+esc(x.year||"সাল নেই")+' · '+esc(x.stage||"")+'</div>').join("")||'<p>এখনো কোনো পরীক্ষার তথ্য সংরক্ষণ করা হয়নি।</p>';if(rows.length){examMeta=rows[0];$("#examCategory").value=examMeta.categoryId||"bcs";$("#examName").value=examMeta.name||"";$("#examYear").value=examMeta.year||"";$("#examStage").value=examMeta.stage||"";$("#examSet").value=examMeta.set||"";$("#examDate").value=examMeta.date||"";$("#examSource").value=examMeta.source||"";$("#examSourceTitle").value=examMeta.sourceTitle||"";$("#examSourceUrl").value=examMeta.sourceUrl||"";$("#examRightsStatus").value=examMeta.rightsStatus||"pending";$("#examRightsReference").value=examMeta.rightsReference||"";$("#examNotes").value=examMeta.notes||""}window.dispatchEvent(new Event("chakriq:exam-metadata-ready"))}catch(err){msg("#examMsg","পরীক্ষার তথ্য লোড করা যায়নি: "+err.message,true)}}
 $("#saveExamMeta").onclick=async()=>{const next={categoryId:clean($("#examCategory").value)||"bcs",name:clean($("#examName").value),year:Number($("#examYear").value)||null,stage:clean($("#examStage").value),set:clean($("#examSet").value),date:clean($("#examDate").value),source:clean($("#examSource").value),sourceTitle:clean($("#examSourceTitle").value),sourceUrl:clean($("#examSourceUrl").value),rightsStatus:clean($("#examRightsStatus").value)||"pending",rightsReference:clean($("#examRightsReference").value),notes:clean($("#examNotes").value)};if(!next.name){msg("#examMsg","পরীক্ষার নাম দিন।",true);return}try{await db.collection("examMetadata").add({...next,createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid});examMeta=next;msg("#examMsg","পরীক্ষার তথ্য স্থায়ীভাবে সংরক্ষণ হয়েছে।");await loadExamMetadata()}catch(err){msg("#examMsg","সংরক্ষণ করা যায়নি: "+err.message,true)}};
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+function pdfItemsToText(items){
+ const lines=[];
+ for(const item of items||[]){
+  if(typeof item.str!=="string"||!item.str.trim())continue;
+  const y=Number(item.transform?.[5]||0),x=Number(item.transform?.[4]||0);
+  let line=lines.find(v=>Math.abs(v.y-y)<3);
+  if(!line){line={y,items:[]};lines.push(line)}
+  line.items.push({x,text:item.str});
+ }
+ return lines.sort((a,b)=>b.y-a.y).map(line=>line.items.sort((a,b)=>a.x-b.x).map(v=>v.text).join(" ").replace(/\\s+/g," ").trim()).filter(Boolean).join("\n");
+}
 $("#extractBtn").onclick=async()=>{
  const files=Array.from($("#sourceFile").files||[]);
  if(!files.length){msg("#extractMsg","এক বা একাধিক PDF/ছবি নির্বাচন করুন।",true);return}
+ if(!window.pdfjsLib||!window.Tesseract){msg("#extractMsg","PDF/OCR লাইব্রেরি লোড হয়নি। পৃষ্ঠা রিফ্রেশ করে আবার চেষ্টা করুন।",true);return}
  const totalBytes=files.reduce((n,f)=>n+f.size,0);
  if(totalBytes>100*1024*1024){msg("#extractMsg","সব ফাইল মিলিয়ে সর্বোচ্চ ১০০ MB নির্বাচন করুন।",true);return}
- const out=$("#extractedText");out.value="";let worker=null,pages=0;
+ const out=$("#extractedText");out.value="";let worker=null,pages=0,completed=0;
  try{
   for(let fi=0;fi<files.length;fi++){
    const file=files[fi],isPdf=file.type==="application/pdf"||file.name.toLowerCase().endsWith(".pdf");
@@ -47,25 +59,30 @@ $("#extractBtn").onclick=async()=>{
      if(pages+pdf.numPages>300)throw Error("সব PDF মিলিয়ে সর্বোচ্চ ৩০০ পৃষ্ঠা দেওয়া যাবে।");
      for(let n=1;n<=pdf.numPages;n++){
       pages++;msg("#extractMsg",file.name+" · পৃষ্ঠা "+n+"/"+pdf.numPages+" পড়া হচ্ছে…");
-      const page=await pdf.getPage(n),content=await page.getTextContent();let text=content.items.map(x=>x.str).join(" ");
-      if(text.trim().length<30){
-       const vp=page.getViewport({scale:1.6}),canvas=document.createElement("canvas");canvas.width=vp.width;canvas.height=vp.height;
-       await page.render({canvasContext:canvas.getContext("2d"),viewport:vp}).promise;
-       if(!worker)worker=await Tesseract.createWorker("eng+ben");
-       const result=await worker.recognize(canvas);text=result.data.text;canvas.width=0;canvas.height=0;
+      const page=await pdf.getPage(n),content=await page.getTextContent();let text=pdfItemsToText(content.items);
+      if(text.replace(/\\s/g,"").length<80){
+       const vp=page.getViewport({scale:1.8}),canvas=document.createElement("canvas");
+       try{
+        canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);
+        const context=canvas.getContext("2d",{willReadFrequently:true});
+        await page.render({canvasContext:context,viewport:vp}).promise;
+        if(!worker)worker=await Tesseract.createWorker("eng+ben");
+        const result=await worker.recognize(canvas);text=result.data.text||"";
+       }finally{canvas.width=0;canvas.height=0}
       }
       out.value+="\n[ফাইল: "+file.name+" · পৃষ্ঠা "+n+"]\n"+text;
+      completed++;await page.cleanup();
      }
     }finally{await pdf.destroy()}
    }else if(file.type.startsWith("image/")){
     pages++;if(pages>300)throw Error("একবারে সর্বোচ্চ ৩০০টি পৃষ্ঠা/ছবি দেওয়া যাবে।");
     if(!worker)worker=await Tesseract.createWorker("eng+ben");
     const result=await worker.recognize(file);
-    out.value+="\n[ছবি: "+file.name+"]\n"+result.data.text;
+    out.value+="\n[ছবি: "+file.name+"]\n"+result.data.text;completed++;
    }else throw Error("শুধু PDF বা ছবি নির্বাচন করুন: "+file.name);
   }
-  msg("#extractMsg",files.length+"টি ফাইল থেকে লেখা সংগ্রহ সম্পন্ন। এখন Smart Import দিয়ে প্রশ্ন সাজান।");
- }catch(err){msg("#extractMsg","লেখা সংগ্রহ ব্যর্থ: "+err.message,true)}
+  msg("#extractMsg",files.length+"টি ফাইল থেকে "+completed+" পৃষ্ঠা/ছবির লেখা সংগ্রহ সম্পন্ন। এখন AI দিয়ে সাজান।");
+ }catch(err){msg("#extractMsg","লেখা সংগ্রহ "+(completed?"আংশিক ":"")+"ব্যর্থ: "+err.message+"। ইতিমধ্যে পাওয়া লেখা রাখা হয়েছে।",true)}
  finally{if(worker){try{await worker.terminate()}catch(err){console.warn("OCR worker cleanup failed:",err)}}}
 };
 $("#saveExtract").onclick=async()=>{const q={subject:clean($("#extractSubject").value),chapter:clean($("#extractChapter").value),question:clean($("#extractQuestion").value),options:{A:clean($("#extractA").value),B:clean($("#extractB").value),C:clean($("#extractC").value),D:clean($("#extractD").value)},correctOptionKey:clean($("#extractCorrect").value),explanation:clean($("#extractExplanation").value)};try{await saveDraft(q,"pdf-image-ocr");msg("#extractMsg","OCR থেকে পাওয়া প্রশ্ন খসড়া হয়েছে।")}catch(err){msg("#extractMsg",err.message,true)}};
