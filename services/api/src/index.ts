@@ -239,6 +239,11 @@ async function paymentRequest(req:Request,env:Env){
  if(action==="submit"){
   const method=String(b.method||""),sender=String(b.sender||"").trim(),tx=String(b.transactionId||"").trim().toUpperCase(),amount=Number(b.amount),planId=String(b.planId||"").trim();
   if(!["bkash","nagad","bank"].includes(method)||sender.length<6||sender.length>40||!/^[A-Z0-9-]{6,80}$/.test(tx)||!Number.isFinite(amount)||amount<=0||amount>1000000||!planId||planId.length>80)return respond(req,{success:false,message:"পেমেন্টের তথ্য সঠিকভাবে পূরণ করুন।"},400);
+  const settings=await get("appConfig/paymentSettings"),sf=settings?.fields||{},planValues=sf.plans?.arrayValue?.values||[],accountValues=sf.accounts?.arrayValue?.values||[];
+  const plans=planValues.map((v:any)=>{const x=v.mapValue?.fields||{};return{id:x.id?.stringValue||"",price:Number(x.price?.doubleValue??x.price?.integerValue??0),active:x.active?.booleanValue!==false}});
+  const accounts=accountValues.map((v:any)=>{const x=v.mapValue?.fields||{};return{method:x.method?.stringValue||"",number:x.number?.stringValue||""}});
+  const selected=plans.find((p:any)=>p.id===planId&&p.active),receiver=accounts.find((x:any)=>x.method===method&&x.number);
+  if(!selected||Math.abs(selected.price-amount)>0.001||!receiver)return respond(req,{success:false,message:"নির্বাচিত প্ল্যান, নির্ধারিত মূল্য বা পেমেন্ট মাধ্যমের তথ্য মিলছে না। Admin-এর সঙ্গে যোগাযোগ করুন।"},400);
   const id=await hash("chakriq-payment:"+tx),fields={uid:{stringValue:actor.uid},email:{stringValue:actor.email},method:{stringValue:method},sender:{stringValue:sender},transactionId:{stringValue:tx},amount:{doubleValue:amount},planId:{stringValue:planId},status:{stringValue:"pending"},createdAt:{timestampValue:new Date().toISOString()}};
   const x=await fetch(url("manualPayments/"+id)+"?currentDocument.exists=false",{method:"PATCH",headers,body:JSON.stringify({fields})});
   if(!x.ok)return respond(req,{success:false,message:x.status===409||x.status===400?"এই Transaction ID আগে জমা হয়েছে অথবা ব্যবহৃত।":"পেমেন্ট অনুরোধ সংরক্ষণ করা যায়নি।"},x.status===409||x.status===400?409:502);
