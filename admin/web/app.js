@@ -130,6 +130,57 @@ function pdfItemsToText(items,pageWidth=0){
  };
  return columns.map(renderColumn).map(lines=>lines.join("\n")).filter(Boolean).join("\n");
 }
+let originalPreviewPdf=null,originalPreviewPage=1,originalPreviewTask=null,originalPreviewImageUrl=null;
+async function renderOriginalPdfPage(){
+ const canvas=$("#pdfPreviewCanvas"),status=$("#pdfPreviewStatus"),label=$("#pdfPageLabel");
+ if(!originalPreviewPdf||!canvas)return;
+ try{
+  if(originalPreviewTask){try{originalPreviewTask.cancel()}catch(e){}originalPreviewTask=null}
+  const page=await originalPreviewPdf.getPage(originalPreviewPage),base=page.getViewport({scale:1});
+  const stage=canvas.parentElement,available=Math.max(240,stage.clientWidth-24),scale=Math.min(2,available/base.width);
+  const viewport=page.getViewport({scale}),ratio=Math.min(2,window.devicePixelRatio||1),ctx=canvas.getContext("2d");
+  canvas.width=Math.floor(viewport.width*ratio);canvas.height=Math.floor(viewport.height*ratio);
+  canvas.style.width=Math.floor(viewport.width)+"px";canvas.style.height=Math.floor(viewport.height)+"px";
+  originalPreviewTask=page.render({canvasContext:ctx,viewport,transform:ratio===1?null:[ratio,0,0,ratio,0,0]});
+  await originalPreviewTask.promise;originalPreviewTask=null;
+  label.textContent="পৃষ্ঠা "+originalPreviewPage.toLocaleString("bn-BD")+" / "+originalPreviewPdf.numPages.toLocaleString("bn-BD");
+  $("#pdfPrevPage").disabled=originalPreviewPage<=1;$("#pdfNextPage").disabled=originalPreviewPage>=originalPreviewPdf.numPages;
+  status.textContent="মূল PDF-এর পৃষ্ঠা — আসল লেআউট, কলাম, টেবিল ও ফন্টসহ।";
+ }catch(e){if(e?.name!=="RenderingCancelledException")status.textContent="Preview দেখানো যায়নি: "+e.message}
+}
+async function loadOriginalPdfPreview(){
+ const box=$("#originalPdfPreview"),file=($("#sourceFile").files||[])[0];
+ if(originalPreviewTask){try{originalPreviewTask.cancel()}catch(e){}originalPreviewTask=null}
+ if(originalPreviewPdf){try{await originalPreviewPdf.destroy()}catch(e){}originalPreviewPdf=null}
+ if(originalPreviewImageUrl){URL.revokeObjectURL(originalPreviewImageUrl);originalPreviewImageUrl=null}
+ if(!file){box.hidden=true;return}
+ box.hidden=false;$("#pdfPreviewName").textContent=file.name;
+ const canvas=$("#pdfPreviewCanvas"),status=$("#pdfPreviewStatus");
+ if(file.type==="application/pdf"||file.name.toLowerCase().endsWith(".pdf")){
+  status.textContent="মূল PDF পৃষ্ঠা লোড হচ্ছে…";
+  try{
+   if(!window.pdfjsLib)throw Error("PDF.js লাইব্রেরি পাওয়া যায়নি");
+   originalPreviewPdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+   originalPreviewPage=1;await renderOriginalPdfPage();
+  }catch(e){status.textContent="PDF Preview লোড হয়নি: "+e.message}
+ }else if(file.type.startsWith("image/")){
+  status.textContent="মূল ছবি লোড হচ্ছে…";
+  originalPreviewImageUrl=URL.createObjectURL(file);
+  const img=new Image();
+  img.onload=()=>{
+   const maxW=Math.max(240,canvas.parentElement.clientWidth-24),scale=Math.min(1,maxW/img.width),w=Math.round(img.width*scale),h=Math.round(img.height*scale);
+   canvas.width=w;canvas.height=h;canvas.style.width=w+"px";canvas.style.height=h+"px";
+   const ctx=canvas.getContext("2d");ctx.drawImage(img,0,0,w,h);
+   $("#pdfPageLabel").textContent="ছবি Preview";$("#pdfPrevPage").disabled=true;$("#pdfNextPage").disabled=true;
+   status.textContent="মূল ছবির Preview।";
+  };
+  img.onerror=()=>{status.textContent="ছবিটি Preview করা যায়নি।"};
+  img.src=originalPreviewImageUrl;
+ }else{box.hidden=true}
+}
+$("#sourceFile").addEventListener("change",loadOriginalPdfPreview);
+$("#pdfPrevPage").onclick=()=>{if(originalPreviewPdf&&originalPreviewPage>1){originalPreviewPage--;renderOriginalPdfPage()}};
+$("#pdfNextPage").onclick=()=>{if(originalPreviewPdf&&originalPreviewPage<originalPreviewPdf.numPages){originalPreviewPage++;renderOriginalPdfPage()}};
 $("#extractBtn").onclick=async()=>{
  const files=Array.from($("#sourceFile").files||[]);
  if(!files.length){msg("#extractMsg","এক বা একাধিক PDF/ছবি নির্বাচন করুন।",true);return}
