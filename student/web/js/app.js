@@ -21,7 +21,7 @@ function showNotices(){home.classList.add("view-hidden");bank.classList.add("vie
 function setNav(key){document.querySelectorAll(".bottom-nav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===key))}
 function renderHomeSubjects(){ $("#homeSubjects").innerHTML=subjects.map((s,i)=>'<button class="subject-card tone-card tone-'+i+'" data-home-sub="'+s.id+'"><span class="subject-icon">'+s.icon+'</span><span><b>'+s.name+'</b><small>'+s.sub+'</small></span><span class="subject-count">খুলুন →</span></button>').join("");document.querySelectorAll("[data-home-sub]").forEach(b=>b.onclick=()=>{showBank();openSubject(b.dataset.homeSub)})}
 function head(title,desc,back=true){return '<div class="view-head">'+(back?'<button class="back-btn" id="goBack">← ফিরে যান</button>':'')+'<div><h1>'+title+'</h1><p>'+desc+'</p></div></div>'}
-const institutionLabels={bcs:"বাংলাদেশ সরকারি কর্ম কমিশন (BCS)",primary:"প্রাথমিক শিক্ষা অধিদপ্তর",ntrca:"বেসরকারি শিক্ষক নিবন্ধন ও প্রত্যয়ন কর্তৃপক্ষ (NTRCA)",bank:"বাংলাদেশ ব্যাংক ও অন্যান্য ব্যাংক",ministry:"বিভিন্ন মন্ত্রণালয় ও অধিদপ্তর"};
+const institutionLabels={bcs_preliminary:"বিসিএস প্রিলিমিনারি",bcs_written:"বিসিএস লিখিত",bcs:"বিসিএস",primary:"প্রাইমারি",ntrca:"শিক্ষক নিবন্ধন",bank:"ব্যাংক",ministry:"মন্ত্রণালয় ও অধিদপ্তর"};
 const subjectLabels={bn:"বাংলা",en:"English",math:"গণিত",gk:"সাধারণ জ্ঞান",science:"সাধারণ বিজ্ঞান",ict:"কম্পিউটার ও ICT",mental:"মানসিক দক্ষতা",mental_ability:"মানসিক দক্ষতা",ethics:"নৈতিকতা ও মূল্যবোধ",geography:"ভূগোল ও পরিবেশ",aptitude:"Aptitude",iq:"IQ"};
 function groupExamKey(q){const e=q.exam||{};return [q.examCategory||"other",e.name||"নামহীন পরীক্ষা",e.year||"",e.stage||"",e.set||""].join("|")}
 function examTitle(q){const e=q.exam||{};return [e.name||"নাম উল্লেখ নেই",e.year,e.stage,e.set].filter(Boolean).join(" · ")}
@@ -38,7 +38,19 @@ async function renderSubjects(){
     if(!byExam.has(ek))byExam.set(ek,{key:ek,exam:e,categoryId:q.examCategory||"other",questions:[]});
     if(!byExam.get(ek).questions.some(x=>x.id===q.id))byExam.get(ek).questions.push(q);
    });
-   const ik=q.examCategory||"other";if(!byInstitution.has(ik))byInstitution.set(ik,{id:ik,questions:[],exams:new Set()});byInstitution.get(ik).questions.push(q);examList.forEach(e=>byInstitution.get(ik).exams.add([e.name,e.year,e.stage].join("|")));
+   const baseCategory=String(q.examCategory||"").toLowerCase();
+   examList.forEach(e=>{
+    const examText=[e.name,e.stage,q.examName].filter(Boolean).join(" ").toLowerCase();
+    let ik=baseCategory;
+    if((baseCategory==="bcs"||/bcs|বিসিএস/.test(examText))&&/written|লিখিত/.test(String(e.stage||examText).toLowerCase()))ik="bcs_written";
+    else if((baseCategory==="bcs"||/bcs|বিসিএস/.test(examText))&&/preliminary|প্রিলিমিনারি|প্রিলি/.test(String(e.stage||examText).toLowerCase()))ik="bcs_preliminary";
+    else if(baseCategory==="primary"||/প্রাইমারি|প্রাথমিক/.test(examText))ik="primary";
+    else if(baseCategory==="ntrca"||/ntrca|শিক্ষক নিবন্ধন|নিবন্ধন/.test(examText))ik="ntrca";
+    if(!ik)ik="other";
+    if(!byInstitution.has(ik))byInstitution.set(ik,{id:ik,questions:[],exams:new Set()});
+    if(!byInstitution.get(ik).questions.some(x=>x.id===q.id))byInstitution.get(ik).questions.push(q);
+    byInstitution.get(ik).exams.add([e.name,e.year,e.stage].join("|"));
+   });
    if(!bySubject.has(q.subjectId))bySubject.set(q.subjectId,{id:q.subjectId,name:subjectLabels[q.subjectId]||q.subjectName||q.subjectId,questions:[],chapters:new Set()});bySubject.get(q.subjectId).questions.push(q);bySubject.get(q.subjectId).chapters.add(q.chapter);
   });
   const exams=[...byExam.values()].sort((a,b)=>String(b.exam.date||b.exam.year||"").localeCompare(String(a.exam.date||a.exam.year||""))||String(b.exam.name||"").localeCompare(String(a.exam.name||"")));
@@ -47,7 +59,7 @@ async function renderSubjects(){
   const latestHtml=latest.length?latest.map((g,i)=>'<article class="cq-latest-card" data-search="'+escapeHTML([g.exam.name,g.exam.year,g.exam.stage,institutionLabels[g.categoryId]||g.categoryId].join(" "))+'"><h3>'+escapeHTML(g.exam.name||"নাম উল্লেখ নেই")+(g.exam.stage?" - "+escapeHTML(g.exam.stage):"")+'</h3><div class="cq-card-footer"><span class="cq-count">MCQ: '+g.questions.length+'</span><span class="cq-date">'+escapeHTML(dateText(g.exam))+'</span><button type="button" class="cq-create" data-exam-group="'+i+'">প্রশ্ন তৈরি</button></div></article>').join(""):'<div class="empty-bank">এখনো কোনো পরীক্ষা-তথ্যসহ প্রশ্ন প্রকাশিত হয়নি।</div>';
   const instHtml=institutions.length?institutions.map((g,i)=>'<button class="cq-category-card" data-institution="'+i+'" data-search="'+escapeHTML(institutionLabels[g.id]||g.id)+'"><b>'+escapeHTML(institutionLabels[g.id]||g.id)+'</b><small>পরীক্ষা: '+g.exams.size+' · MCQ: '+g.questions.length+'</small></button>').join(""):'<div class="empty-bank">প্রতিষ্ঠানভিত্তিক প্রশ্ন এখনো নেই।</div>';
   const subjectHtml=subjectsFound.length?subjectsFound.map((g,i)=>'<button class="cq-category-card" data-subject-group="'+i+'" data-search="'+escapeHTML(g.name)+'"><b>'+escapeHTML(g.name)+'</b><small>অধ্যায়: '+g.chapters.size+' · MCQ: '+g.questions.length+'</small></button>').join(""):'<div class="empty-bank">বিষয়ভিত্তিক প্রশ্ন প্রকাশিত হলে এখানে দেখা যাবে।</div>';
-  bank.innerHTML='<div class="cq-bank-toolbar"><nav class="cq-bank-tabs" aria-label="প্রশ্ন ব্যাংক বিভাগ"><button class="active" data-bank-tab="latest">প্রশ্ন ব্যাংক</button><button data-bank-tab="institutions">প্রতিষ্ঠান ভিত্তিক</button><button data-bank-tab="subjects">বিষয় ভিত্তিক</button></nav><input id="cqBankSearch" type="search" placeholder="Search..." aria-label="প্রশ্ন ব্যাংক খুঁজুন"></div>'+
+  bank.innerHTML='<div class="cq-bank-toolbar"><input id="cqBankSearch" type="search" placeholder="প্রশ্ন/প্রতিষ্ঠান/বিষয় খুঁজুন..." aria-label="প্রশ্ন ব্যাংক খুঁজুন"><nav class="cq-bank-tabs" aria-label="প্রশ্ন ব্যাংক বিভাগ"><button class="active" data-bank-tab="latest">প্রশ্ন ব্যাংক</button><button data-bank-tab="institutions">প্রতিষ্ঠান ভিত্তিক</button><button data-bank-tab="subjects">বিষয় ভিত্তিক</button></nav></div>'+
    '<section class="cq-bank-section" id="cqLatest"><h2>সর্বশেষ প্রশ্ন ব্যাংক</h2><div class="cq-latest-grid">'+latestHtml+'</div></section>'+
    '<section class="cq-bank-section" id="cqInstitutions"><div class="cq-bank-section-head"><div><h2>প্রতিষ্ঠান ভিত্তিক ↗</h2><p>সকল প্রতিষ্ঠানের প্রশ্নব্যাংক</p></div><button type="button" class="cq-view-all" data-bank-tab="institutions">View All ↗</button></div><div class="cq-category-grid">'+instHtml+'</div></section>'+
    '<section class="cq-bank-section" id="cqSubjects"><div class="cq-bank-section-head"><div><h2>বিষয় ভিত্তিক ↗</h2><p>সকল বিষয়ের প্রশ্নব্যাংক</p></div><button type="button" class="cq-view-all" data-bank-tab="subjects">View All ↗</button></div><div class="cq-category-grid">'+subjectHtml+'</div></section>';
