@@ -5,7 +5,7 @@
  let rows=[],warnings=[];
  const labels={A:"ক",B:"খ",C:"গ",D:"ঘ"};
  const clean=v=>String(v??"").trim();
- const norm=s=>clean(s).toLocaleLowerCase().replace(/[\\s\\p{P}\\p{S}]+/gu,"");
+ const norm=s=>clean(s).toLocaleLowerCase().replace(/[\s\p{P}\p{S}]+/gu,"");
  const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const valid=q=>q.subject&&q.chapter&&q.questionText&&["A","B","C","D"].every(k=>q.options[k])&&["A","B","C","D"].includes(q.correctOptionKey);
  const examSnapshot=()=>{const x=typeof examMeta!=="undefined"&&examMeta?examMeta:{};return{name:clean(x.name),year:x.year||"",stage:clean(x.stage),set:clean(x.set),date:clean(x.date),source:clean(x.source)}};
