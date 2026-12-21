@@ -134,7 +134,7 @@ function renderOcrVisualPreview(){
  const root=$("#ocrVisualPreview"),raw=$("#extractedText")?.value||"";
  if(!root)return;
  if(!raw.trim()){root.innerHTML='<div class="ocr-preview-empty">PDF/ছবি থেকে লেখা সংগ্রহ করলে এখানে পেজ আকারে দেখা যাবে।</div>';return}
- const marker="\n[ফাইল:",parts=raw.split(marker).filter(v=>v.trim());
+ const marker="\n[",parts=raw.split(marker).filter(v=>v.trim());
  root.innerHTML="";
  parts.forEach((part,index)=>{
   const cut=part.indexOf("]");
