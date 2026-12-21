@@ -40,7 +40,7 @@ function pdfItemsToText(items){
   if(!line){line={y,items:[]};lines.push(line)}
   line.items.push({x,text:item.str});
  }
- return lines.sort((a,b)=>b.y-a.y).map(line=>line.items.sort((a,b)=>a.x-b.x).map(v=>v.text).join(" ").replace(/\\s+/g," ").trim()).filter(Boolean).join("\n");
+ return lines.sort((a,b)=>b.y-a.y).map(line=>line.items.sort((a,b)=>a.x-b.x).map(v=>v.text).join(" ").replace(/\s+/g," ").trim()).filter(Boolean).join("\n");
 }
 $("#extractBtn").onclick=async()=>{
  const files=Array.from($("#sourceFile").files||[]);
