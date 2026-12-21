@@ -133,7 +133,9 @@
    const questionText=stem.join(" ").replace(/\s+/g," ").trim();
    const topic=inferTopic(questionText,subjectHint,chapterHint);
    const uniqueOptions=new Set(Object.values(options).map(v=>norm(v)).filter(Boolean));
-   const hasQuestionContent=(questionText.match(/[\p{L}]/gu)||[]).length>=12;\n   const looksLikeMetadata=/^(?:নির্দেশনা|উত্তরমালা|পরীক্ষার সময়|পূর্ণমান|পৃষ্ঠা|page|বিষয়|সেট|সময়|তারিখ|প্রশ্নপত্র)/i.test(questionText);\n   const complete=hasQuestionContent&&!looksLikeMetadata&&uniqueOptions.size===4&&["A","B","C","D"].every(k=>options[k].trim().length>=1);
+   const hasQuestionContent=(questionText.match(/[\p{L}]/gu)||[]).length>=12;
+   const looksLikeMetadata=/^(?:নির্দেশনা|উত্তরমালা|পরীক্ষার সময়|পূর্ণমান|পৃষ্ঠা|page|বিষয়|সেট|সময়|তারিখ|প্রশ্নপত্র)/i.test(questionText);
+   const complete=hasQuestionContent&&!looksLikeMetadata&&uniqueOptions.size===4&&["A","B","C","D"].every(k=>options[k].trim().length>=1);
    if(!complete){parseDiagnostics.missing++;continue}
    parseDiagnostics.complete++;
    const answer=answers[num]||blockAnswer;
