@@ -113,7 +113,7 @@
     i+=3;
    }
   }
-  text=optionLines.join("\n").replace(/(^|\\s)([^\\n]{5,}?)\\s+1[).、,:：-]\\s*(.+?)\\s+2[).、,:：-]\\s*(.+?)\\s+3[).、,:：-]\\s*(.+?)\\s+4[).、,:：-]\\s*(.+?)($|\\n)/g,(m,prefix,stem,a,b,c,d,suffix)=>prefix+stem+" ক) "+a+" খ) "+b+" গ) "+c+" ঘ) "+d+suffix);
+  text=optionLines.join("\n").replace(/(^|\s)([^\n]{5,}?)\s+1[).、,:：-]\s*(.+?)\s+2[).、,:：-]\s*(.+?)\s+3[).、,:：-]\s*(.+?)\s+4[).、,:：-]\s*(.+?)($|\n)/g,(m,prefix,stem,a,b,c,d,suffix)=>prefix+stem+" ক) "+a+" খ) "+b+" গ) "+c+" ঘ) "+d+suffix);
   // A question number may be followed by punctuation or OCR-dropped spacing.
   const startRe=/(?:^|\n)\s*(?:(?:প্রশ্ন\s*(?:নং\s*)?|Q\s*\.?\s*)\(?\s*([0-9]{1,3})\s*\)?\s*(?:[.)।:：-]|(?=\s))\s*|\(?\s*([0-9]{1,3})\s*\)?\s*[.)।:：-]\s*)/g;
   const starts=[...text.matchAll(startRe)];
