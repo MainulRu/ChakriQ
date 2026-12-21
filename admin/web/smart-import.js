@@ -4,7 +4,7 @@
  const labelMap={"ক":"A","খ":"B","গ":"C","ঘ":"D","a":"A","b":"B","c":"C","d":"D"};
  const norm=s=>String(s||"").replace(/\u00a0/g," ").replace(/[：]/g,":").trim();
  function answerMap(raw){
-  const map={}; const re=/(\d+)\s*[-.)।:：]?\s*([কখগঘabcd])\b?/giu; let m;
+  const map={}; const re=/(\d+)\s*[-.)।:：]?\s*([কখগঘabcd])/giu; let m;
   while((m=re.exec(digits(raw).toLowerCase()))){const n=Number(m[1]),k=labelMap[m[2].toLowerCase()];if(n&&k)map[n]=k}
   return map;
  }
