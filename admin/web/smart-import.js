@@ -72,25 +72,21 @@
   return{subject:hintSubject||"",chapter:hintChapter||""}
  }
  function parseLocally(raw,subjectHint,chapterHint,answerKey){
-  // Normalize common PDF/OCR artifacts without changing the question wording.
+  // Repair OCR spacing between short Bengali fragments, line by line.
   const repairOcrSpacing=line=>{
-   // OCR often inserts spaces between Bengali graphemes: "আ বু ল হা সা ন".
-   // Join short Bengali fragments, but preserve boundaries between ordinary
-   // full-length words. This is deliberately line-local to avoid merging sentences.
-   let value=String(line||"").replace(/[\\u00a0\\t]+/g," ").trim();
-   for(let pass=0;pass<3;pass++){
-    value=value.replace(/([\\u0980-\\u09FF]+)\\s+([\\u0980-\\u09FF]+)/g,(all,left,right)=>{
+   let value=String(line||"").replace(/[\u00a0\t]+/g," ").trim();
+   for(let pass=0;pass<4;pass++){
+    value=value.replace(/([\u0980-\u09FF]+)\s+([\u0980-\u09FF]+)/g,(all,left,right)=>{
      const count=x=>[...x].length;
+     // OCR commonly splits a Bengali word into one/two-character fragments.
      return count(left)<=2||count(right)<=2?left+right:left+" "+right;
     });
    }
    return value;
   };
-  const text=String(raw||"").replace(/\\r/g,"\\n").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d))
+  const text=String(raw||"").replace(/\r/g,"\n").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d))
    .replace(/[：]/g,":").replace(/[．。]/g,".").replace(/[、]/g,",")
-   .replace(/[\\u00a0\\t]+/g," ").split("\\n").map(repairOcrSpacing).join("\\n").replace(/\\n{3,}/g,"\\n\\n");
-  // Accept common numbering styles: 1., 1), 1।, প্রশ্ন ১:, প্রশ্ন নং ১,
-  // (১), Q1 and ১ - while requiring a line boundary to avoid option numbers.
+   .replace(/[\u00a0\t]+/g," ").split("\n").map(repairOcrSpacing).join("\n").replace(/\n{3,}/g,"\n\n");
   const startRe=/(?:^|\n)\s*(?:(?:প্রশ্ন\s*(?:নং\s*)?|Q\s*\.?\s*)?\(?\s*([0-9]{1,3})\s*\)?\s*[.)।:：-]\s*|প্রশ্ন\s*নং\s*([0-9]{1,3})\b)/g;
   const starts=[...text.matchAll(startRe)];
   if(!starts.length)return [];
@@ -99,11 +95,11 @@
    const m=starts[i],num=Number(m[1]||m[2]),start=m.index+(m[0].startsWith("\n")?1:0),end=i+1<starts.length?starts[i+1].index:text.length;
    const block=text.slice(start,end).trim().replace(/^(?:(?:প্রশ্ন\s*(?:নং\s*)?|Q\s*\.?\s*)?\(?\s*[0-9]{1,3}\s*\)?\s*[.)।:：-]\s*|প্রশ্ন\s*নং\s*[0-9]{1,3}\b)\s*/,"");
    const lines=block.split("\n").map(x=>repairOcrSpacing(x).trim()).filter(Boolean);
-   // The answer key may be printed after each question without its number.
-   const printedAnswer=block.match(/সঠিক\\s*উত্তর\\s*[:：-]?\\s*([কখগঘABCD])\\s*[)）.।]?/i);
+   const printedAnswer=block.match(/সঠিক\s*উত্তর\s*[:：-]?\s*([কখগঘABCD])\s*[)）.।]?/i);
    const blockAnswer=printedAnswer?optionCodeLocal(printedAnswer[1]):"";
    let stem=[],options={A:"",B:"",C:"",D:""},current="";
    for(const line of lines){
+    if(/সঠিক\s*উত্তর/i.test(line))continue;
     const om=line.match(/^\s*[（(]?\s*([কখগঘABCD])\s*[)）.、,;:：।-]\s*(.+)$/i);
     if(om){const k=optionCodeLocal(om[1]);if(k){options[k]=om[2].trim();current=k;continue}}
     const inline=[...line.matchAll(/(?:^|\s)[（(]?([কখগঘABCD])[)）.、,;:：।-]\s*/gi)];
