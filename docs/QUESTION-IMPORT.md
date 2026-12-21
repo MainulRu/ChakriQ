@@ -47,7 +47,7 @@ All new imports are drafts and start with `verificationStatus: pending`.
 4. Record source title, source URL/document reference and page.
 5. Record a valid reuse-rights status and permission reference where applicable.
 6. Use **মানব যাচাই সম্পন্ন** only after the above checks.
-7. Publish only when verification is `verified`, source metadata is complete, reuse rights are accepted and the separate answer key is valid.
+7. Publish when verification is `verified` and the separate answer key is valid. Source metadata and rights information are optional and must not block review or publication.
 
 Firestore rules also reject publishing unless human verification and a recognized rights status are present. Existing legacy records are not silently rewritten; review them before publishing again.
 
