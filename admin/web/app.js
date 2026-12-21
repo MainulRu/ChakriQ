@@ -32,41 +32,67 @@ async function loadExamMetadata(){try{const snap=await db.collection("examMetada
 $("#saveExamMeta").onclick=async()=>{const next={categoryId:clean($("#examCategory").value)||"bcs",name:clean($("#examName").value),year:Number($("#examYear").value)||null,stage:clean($("#examStage").value),set:clean($("#examSet").value),date:clean($("#examDate").value),source:clean($("#examSource").value),sourceTitle:clean($("#examSourceTitle").value),sourceUrl:clean($("#examSourceUrl").value),rightsStatus:clean($("#examRightsStatus").value)||"pending",rightsReference:clean($("#examRightsReference").value),notes:clean($("#examNotes").value)};if(!next.name){msg("#examMsg","পরীক্ষার নাম দিন।",true);return}try{await db.collection("examMetadata").add({...next,createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid});examMeta=next;msg("#examMsg","পরীক্ষার তথ্য স্থায়ীভাবে সংরক্ষণ হয়েছে।");await loadExamMetadata()}catch(err){msg("#examMsg","সংরক্ষণ করা যায়নি: "+err.message,true)}};
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 function repairBanglaOcrText(value){
- return String(value||"").replace(/\r/g,"\n").split("\n").map(line=>{
-  const tokens=line.normalize("NFC").replace(/[\u00a0\t]+/g," ").trim().split(/\s+/);
-  const matras="[\u0981-\u0983\u09BC\u09BE-\u09CC\u09D7]";
-  const consonants="[\u0995-\u09B9\u09DC-\u09DF\u09CE]";
-  const reorder=token=>token.replace(new RegExp("^("+matras+")("+consonants+")"),"$2$1").normalize("NFC");
-  const out=[];
-  for(let i=0;i<tokens.length;){
-   const token=reorder(tokens[i]);
-   if(!/[\u0980-\u09FF]/.test(token)){out.push(token);i++;continue}
-   let j=i+1,run=[token],hasDetached=new RegExp("^"+matras).test(tokens[i]);
-   while(j<tokens.length&&/[\u0980-\u09FF]/.test(tokens[j])&&([...tokens[j]].length<=2||([...tokens[j]].length<=4&&new RegExp("^"+matras).test(tokens[j])))){
-    hasDetached=hasDetached||new RegExp("^"+matras).test(tokens[j]);run.push(reorder(tokens[j]));j++;
-   }
-   if(run.length>=3&&hasDetached)out.push(run.join("").normalize("NFC"));
-   else out.push(...run);
-   i=j;
-  }
-  let repaired=out.join(" ");
+ const source=String(value||"").normalize("NFC").replace(/\r/g,"\n");
+ return source.split("\n").map(line=>{
+  let text=line.replace(/[\u00a0\t]+/g," ").trim();
+  // Repair known, high-confidence OCR substitutions from Bengali exam PDFs.
   const fixes=[
    [/ব[িী]ি?সএস/g,"বিসিএস"],
    [/বি\s*ি\s*স\s*এস/g,"বিসিএস"],
    [/বাখা\s*সহ/g,"ব্যাখ্যাসহ"],
+   [/বাখা\s+আেছ/g,"ব্যাখ্যা আছে"],
    [/সবেশষ/g,"সর্বশেষ"],
-   [/নেভম্বর/g,"নভেম্বর"],
    [/নেভ\s*ম্ব\s*র/g,"নভেম্বর"],
+   [/নেভম্বর/g,"নভেম্বর"],
+   [/পি্র\s*লিিমনাির/g,"প্রিলিমিনারি"],
    [/পি্র\s*লিি?মনা\s*রি/g,"প্রিলিমিনারি"],
+   [/এিপ্র\s*ল/g,"এপ্রিল"],
    [/তািরেখ/g,"তারিখে"],
    [/অনুষ্ঠি\s*ত/g,"অনুষ্ঠিত"],
    [/দওয়া\s*আেছ/g,"দেওয়া আছে"],
    [/সঠিক\s*উত্ত\s*র/g,"সঠিক উত্তর"],
    [/পূণমান/g,"পূর্ণমান"],
+   [/এর\s+মেধ(?=\s)/g,"এর মধ্যে"],
+   [/পরীক্ষা(?=[০-৯0-9])/g,"পরীক্ষা "]
   ];
-  for(const [pattern,replacement] of fixes)repaired=repaired.replace(pattern,replacement);
-  return repaired;
+  for(const [pattern,replacement] of fixes)text=text.replace(pattern,replacement);
+  // Join detached Bengali vowel signs only when they are clearly separated.
+  const tokens=text.split(/\s+/),out=[];
+  const matras=/^[\u0981-\u0983\u09BC\u09BE-\u09CC\u09D7]/;
+  const bangla=/[\u0980-\u09FF]/;
+  for(let i=0;i<tokens.length;){
+   let token=tokens[i];
+   if(!bangla.test(token)){out.push(token);i++;continue}
+   let j=i+1,run=[token],hasDetached=matras.test(tokens[i]);
+   while(j<tokens.length&&bangla.test(tokens[j])&&([...tokens[j]].length<=2||([...tokens[j]].length<=4&&matras.test(tokens[j]))){
+    hasDetached=hasDetached||matras.test(tokens[j]);run.push(tokens[j]);j++;
+   }
+   if(run.length>=3&&hasDetached)out.push(run.join("").normalize("NFC"));
+   else out.push(...run);
+   i=j;
+  }
+  return out.join(" ");
  }).join("\n");
+}
+window.repairBanglaOcrText=repairBanglaOcrText;
+function banglaTextQuality(value){
+ const text=String(value||"");
+ const compact=text.replace(/\s/g,"");
+ if(!compact)return -100;
+ const bangla=(text.match(/[\u0980-\u09FF]/g)||[]).length;
+ const words=text.split(/\s+/).filter(Boolean);
+ const tiny=words.filter(w=>/^[\u0980-\u09FF]{1,2}$/.test(w)).length;
+ const suspicious=(text.match(/(?:বিিসএস|পি্র|লিিম|এিপ্র|নেভম্ব|তািরখ|অনুষ্ঠি|দওয়া|আেছ|বাখা|উত্ত\s*র)/g)||[]).length;
+ const invalid=(text.match(/[�□]/g)||[]).length;
+ return bangla/compact.length*4-(tiny/Math.max(1,words.length))*.8-suspicious*1.5-invalid*10;
+}
+function shouldUseBanglaOcr(value){
+ const text=String(value||"");
+ const compact=text.replace(/\s/g,"");
+ if(compact.length<80)return true;
+ const bangla=(text.match(/[\u0980-\u09FF]/g)||[]).length;
+ const suspicious=(text.match(/(?:বিিসএস|পি্র|লিিম|এিপ্র|নেভম্ব|তািরখ|অনুষ্ঠি|দওয়া|আেছ|বাখা|উত্ত\s*র)/g)||[]).length;
+ return /[�□]/.test(text)||(bangla>35&&suspicious>=2);
 }
 function pdfItemsToText(items){
  const lines=[];
@@ -109,14 +135,14 @@ $("#extractBtn").onclick=async()=>{
      for(let n=1;n<=pdf.numPages;n++){
       pages++;msg("#extractMsg",file.name+" · পৃষ্ঠা "+n+"/"+pdf.numPages+" পড়া হচ্ছে…");
       const page=await pdf.getPage(n),content=await page.getTextContent();let text=pdfItemsToText(content.items);
-      if(text.replace(/\\s/g,"").length<80){
+      if(shouldUseBanglaOcr(text)){
        const vp=page.getViewport({scale:1.8}),canvas=document.createElement("canvas");
        try{
         canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);
         const context=canvas.getContext("2d",{willReadFrequently:true});
         await page.render({canvasContext:context,viewport:vp}).promise;
         if(!worker)worker=await Tesseract.createWorker("eng+ben");
-        const result=await worker.recognize(canvas);text=result.data.text||"";
+        const result=await worker.recognize(canvas);const ocrText=repairBanglaOcrText(result.data.text||"");if(banglaTextQuality(ocrText)>banglaTextQuality(repairBanglaOcrText(text))+0.15)text=ocrText;
        }finally{canvas.width=0;canvas.height=0}
       }
       out.value+="\n[ফাইল: "+file.name+" · পৃষ্ঠা "+n+"]\n"+repairBanglaOcrText(text);
