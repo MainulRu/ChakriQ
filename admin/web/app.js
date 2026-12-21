@@ -35,19 +35,19 @@ function repairBanglaOcrText(value){
  // Do not guess Bengali words with a growing list of PDF-specific regexes.
  // Preserve the OCR result; only apply Unicode and whitespace normalization.
  return String(value||"").normalize("NFC")
-  .replace(/\\r\\n?/g,"\\n")
-  .replace(/[\\u00a0\\u2007\\u202f\\t]+/g," ")
-  .replace(/[\\u200b-\\u200f\\uFEFF]/g,"")
-  .split("\\n").map(line=>line.replace(/ {2,}/g," ").trim()).join("\\n");
+  .replace(/\r\n?/g,"\n")
+  .replace(/[\u00a0\u2007\u202f\t]+/g," ")
+  .replace(/[\u200b-\u200f\uFEFF]/g,"")
+  .split("\n").map(line=>line.replace(/ {2,}/g," ").trim()).join("\n");
 }
 window.repairBanglaOcrText=repairBanglaOcrText;
 function banglaTextQuality(value,confidence=0){
- const text=String(value||"").normalize("NFC"),compact=text.replace(/\\s/g,"");
+ const text=String(value||"").normalize("NFC"),compact=text.replace(/\s/g,"");
  if(!compact)return -100;
- const chars=[...text],bangla=(text.match(/[\\u0980-\\u09FF]/g)||[]).length;
+ const chars=[...text],bangla=(text.match(/[\u0980-\u09FF]/g)||[]).length;
  const latin=(text.match(/[A-Za-z]/g)||[]).length;
- const words=text.split(/\\s+/).filter(Boolean);
- const tiny=words.filter(w=>/^[\\u0980-\\u09FF]{1,2}$/.test(w)).length;
+ const words=text.split(/\s+/).filter(Boolean);
+ const tiny=words.filter(w=>/^[\u0980-\u09FF]{1,2}$/.test(w)).length;
  const fragments=words.filter(w=>/^[িীুূেৈোৌৃৗ্]+$/u.test(w)).length;
  const invalid=(text.match(/[�□]/g)||[]).length;
  const replacementPenalty=invalid*12+fragments*2;
@@ -59,8 +59,8 @@ function banglaTextQuality(value,confidence=0){
 }
 function shouldUseBanglaOcr(value){
  const text=String(value||"");
- const compact=text.replace(/\\s/g,"");
- const bangla=(text.match(/[\\u0980-\\u09FF]/g)||[]).length;
+ const compact=text.replace(/\s/g,"");
+ const bangla=(text.match(/[\u0980-\u09FF]/g)||[]).length;
  // Any meaningful Bengali PDF text is checked against a rendered-page OCR.
  // This catches plausible-looking but wrongly mapped embedded font text.
  return compact.length<80||bangla>=20||/[�□]/.test(text);
