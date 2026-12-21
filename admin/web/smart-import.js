@@ -72,24 +72,10 @@
   return{subject:hintSubject||"",chapter:hintChapter||""}
  }
  function repairOcrSpacing(line){
-  const tokens=String(line||"").normalize("NFC").replace(/[\u00a0\t]+/g," ").trim().split(/\s+/);
-  const matras="[\u0981-\u0983\u09BC\u09BE-\u09CC\u09D7]";
-  const consonants="[\u0995-\u09B9\u09DC-\u09DF\u09CE]";
-  const reorder=token=>token.replace(new RegExp("^("+matras+")("+consonants+")"),"$2$1").normalize("NFC");
-  const out=[];
-  for(let i=0;i<tokens.length;){
-   const token=reorder(tokens[i]);
-   if(!/[\u0980-\u09FF]/.test(token)){out.push(token);i++;continue}
-   let j=i+1,run=[token],hasDetached=new RegExp("^"+matras).test(tokens[i]);
-   while(j<tokens.length&&/[\u0980-\u09FF]/.test(tokens[j])&&([...tokens[j]].length<=2||([...tokens[j]].length<=4&&new RegExp("^"+matras).test(tokens[j])))){
-    hasDetached=hasDetached||new RegExp("^"+matras).test(tokens[j]);
-    run.push(reorder(tokens[j]));j++;
-   }
-   if(run.length>=3&&hasDetached)out.push(run.join("").normalize("NFC"));
-   else out.push(...run);
-   i=j;
-  }
-  return out.join(" ");
+  // Use the exact same Bengali normalizer used immediately after PDF/OCR extraction.
+  return typeof window.repairBanglaOcrText==="function"
+   ? window.repairBanglaOcrText(line)
+   : String(line||"").normalize("NFC").replace(/[\u00a0\t]+/g," ").trim();
  }
  function parseLocally(raw,subjectHint,chapterHint,answerKey){
   const text=String(raw||"").replace(/\r/g,"\n").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d))
@@ -171,8 +157,8 @@
   const localBatchResults=batches.map((part,index)=>{
    const questions=parseLocally(part,subjectHint,chapterHint,answerKey);
    // Detect heavily fragmented Bengali OCR even when question structure parses.
-   const brokenBengali=part.split(/\\r?\\n/).some(line=>{
-    const tokens=line.match(/[\\u0980-\\u09FF]+/g)||[];
+   const brokenBengali=part.split(/\r?\n/).some(line=>{
+    const tokens=line.match(/[\u0980-\u09FF]+/g)||[];
     return tokens.filter(token=>[...token].length<=2).length>=3;
    });
    return{index,questions,needsAi:brokenBengali||!questions.length};
