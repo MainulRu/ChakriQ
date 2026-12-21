@@ -95,12 +95,11 @@
    : String(line||"").normalize("NFC").replace(/[\u00a0\t]+/g," ").trim();
  }
  function parseLocally(raw,subjectHint,chapterHint,answerKey){
-  // Read explicit subject/chapter labels printed in the PDF header before
-  // falling back to deterministic keyword classification of each question.
+  // Never infer subject/chapter from question keywords or OCR header fragments.
+  // Only explicit Admin-selected hints may be applied to every imported question.
   const sourceText=String(raw||"").normalize("NFC");
-  const headerValue=(patterns)=>{for(const re of patterns){const m=sourceText.match(re);if(m&&clean(m[1]))return clean(m[1]).replace(/\s{2,}/g," ").replace(/[|;,].*$/,"").trim()}return""};
-  subjectHint=clean(subjectHint)||headerValue([/(?:বিষয়|বিষয়|subject)\s*[:：=\-]\s*([^\n]+)/i]);
-  chapterHint=clean(chapterHint)||headerValue([/(?:অধ্যায়|অধ্যায়|chapter|topic)\s*[:：=\-]\s*([^\n]+)/i]);
+  subjectHint=clean(subjectHint);
+  chapterHint=clean(chapterHint);
   // Normalize OCR variants without changing the question's meaning.
   let text=sourceText.replace(/\r/g,"\n")
    .replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d))
@@ -153,7 +152,7 @@
     if(current)options[current]=(options[current]+" "+line).trim();else stem.push(line);
    }
    const questionText=stem.join(" ").replace(/\s+/g," ").trim();
-   const topic=inferTopic(questionText,subjectHint,chapterHint);
+   const topic={subject:subjectHint,chapter:chapterHint};
    const uniqueOptions=new Set(Object.values(options).map(v=>norm(v)).filter(Boolean));
    const hasQuestionContent=(questionText.match(/[\p{L}]/gu)||[]).length>=12;
    const looksLikeMetadata=/^(?:নির্দেশনা|উত্তরমালা|পরীক্ষার সময়|পূর্ণমান|পৃষ্ঠা|page|বিষয়|সেট|সময়|তারিখ|প্রশ্নপত্র)/i.test(questionText);
