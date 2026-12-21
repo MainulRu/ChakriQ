@@ -30,6 +30,7 @@ service cloud.firestore {
         && !request.resource.data.keys().hasAny(['correctOptionKey']);
       allow update: if isAdmin()
         && request.resource.data.status in ['draft', 'review', 'published']
+        && request.resource.data.answerKeySeparated == true
         && request.resource.data.questionText is string
         && request.resource.data.questionText.size() > 0
         && request.resource.data.questionText.size() <= 2000
@@ -37,7 +38,7 @@ service cloud.firestore {
         && request.resource.data.chapter is string
         && request.resource.data.options is map
         && request.resource.data.options.keys().hasAll(['A', 'B', 'C', 'D'])
-        && request.resource.data.correctOptionKey in ['A', 'B', 'C', 'D'];
+        && !request.resource.data.keys().hasAny(['correctOptionKey']);
       allow delete: if isAdmin();
     }
 
