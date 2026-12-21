@@ -42,6 +42,27 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    match /notices/{noticeId} {
+      allow read: if isAdmin() || resource.data.status == "published";
+      allow create: if isAdmin()
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 160
+        && request.resource.data.body is string
+        && request.resource.data.body.size() > 0
+        && request.resource.data.body.size() <= 5000
+        && request.resource.data.status in ["draft", "published"];
+      allow update: if isAdmin()
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 160
+        && request.resource.data.body is string
+        && request.resource.data.body.size() > 0
+        && request.resource.data.body.size() <= 5000
+        && request.resource.data.status in ["draft", "published"];
+      allow delete: if isAdmin();
+    }
+
     match /modelTests/{testId} {
       allow read: if isAdmin() || resource.data.status == "published";
       allow create: if isAdmin()
