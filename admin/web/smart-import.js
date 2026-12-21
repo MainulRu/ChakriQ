@@ -33,7 +33,7 @@
   const ready=rows.filter(valid).length;
   box.innerHTML='<div class="panel"><b>'+rows.length.toLocaleString("bn-BD")+'টি প্রশ্ন শনাক্ত হয়েছে</b><p>আমদানির জন্য প্রস্তুত: '+ready.toLocaleString("bn-BD")+'টি · সংশোধন প্রয়োজন: '+(rows.length-ready).toLocaleString("bn-BD")+'টি</p>'+
    (warnings.length?'<ul>'+warnings.map(x=>'<li>'+safe(x)+'</li>').join("")+'</ul>':"")+'</div>'+
-   rows.map((q,i)=>'<article class="reviewitem" data-smart-row="'+i+'"><div class="actions"><b>প্রশ্ন '+safe(q.questionNumber||i+1)+'</b><span class="tag">'+safe(Math.round(q.confidence*100))+'% confidence</span><span class="tag">'+safe(q.answerSource==="ai_inferred"?"AI অনুমান করা উত্তর":q.answerSource==="unknown"?"উত্তর যাচাই বাকি":"উৎস থেকে পাওয়া উত্তর")+'</span></div>'+
+   rows.map((q,i)=>'<article class="reviewitem" data-smart-row="'+i+'"><div class="actions"><b>প্রশ্ন '+safe(q.questionNumber||i+1)+'</b><span class="tag">'+safe(Math.round(q.confidence*100))+'% confidence</span>+(q.topicConfidence?'<span class="tag">বিষয় প্রস্তাব · '+safe(Math.round(q.topicConfidence*100))+'%</span>':'<span class="tag">বিষয় নিজে নির্বাচন করুন</span>')+<span class="tag">'+safe(q.answerSource==="ai_inferred"?"AI অনুমান করা উত্তর":q.answerSource==="unknown"?"উত্তর যাচাই বাকি":"উৎস থেকে পাওয়া উত্তর")+'</span></div>'+
    '<label>প্রশ্ন<textarea rows="2" data-field="questionText">'+safe(q.questionText)+'</textarea></label>'+
    '<div class="formgrid"><label>বিষয়<input data-field="subject" value="'+safe(q.subject)+'"></label><label>অধ্যায়<input data-field="chapter" value="'+safe(q.chapter)+'"></label>'+
    ["A","B","C","D"].map(k=>'<label>অপশন '+labels[k]+'<input data-option="'+k+'" value="'+safe(q.options[k])+'"></label>').join("")+
@@ -63,7 +63,7 @@
  function optionCodeLocal(v){return({"ক":"A","খ":"B","গ":"C","ঘ":"D","A":"A","B":"B","C":"C","D":"D","১":"A","২":"B","৩":"C","৪":"D"})[String(v||"").trim().toUpperCase()]||""}
  function inferTopic(q,hintSubject,hintChapter){
   // A supplied hint is an explicit Admin choice for the whole imported file.
-  if(clean(hintSubject)||clean(hintChapter))return{subject:clean(hintSubject),chapter:clean(hintChapter)};
+  if(clean(hintSubject)||clean(hintChapter))return{subject:clean(hintSubject),chapter:clean(hintChapter),confidence:1};
   const t=String(q||"").toLocaleLowerCase();
   const rules=[
    {subject:"বাংলা",subjectWords:["সমাস","সন্ধি","কারক","বিভক্তি","উপসর্গ","প্রত্যয়","বাগধারা","এক কথায়","রবীন্দ্রনাথ","নজরুল","মাইকেল মধুসূদন","জীবনানন্দ","বাংলা সাহিত্যে","বাংলা ভাষা","ধ্বনি","পদ প্রকরণ","বাক্য","শুদ্ধ বানান"],chapters:[["ব্যাকরণ",["সমাস","সন্ধি","কারক","বিভক্তি","উপসর্গ","প্রত্যয়","ধ্বনি","পদ","বাক্য","শুদ্ধ বানান"]],["সাহিত্য",["রবীন্দ্রনাথ","নজরুল","মাইকেল মধুসূদন","জীবনানন্দ","কবিতা","উপন্যাস","সাহিত্য"]]]},
@@ -77,9 +77,9 @@
   const scored=rules.map(r=>({...r,score:r.subjectWords.reduce((n,w)=>n+(t.includes(w)?(w.length>=8?2:1):0),0)})).sort((a,b)=>b.score-a.score);
   // A single unambiguous subject keyword is enough; short Bengali topic words
   // such as "সমাস" and "সন্ধি" must not be discarded by a score>=2 threshold.
-  if(!scored[0]||scored[0].score<1||scored[0].score===(scored[1]?.score||0))return{subject:"",chapter:""};
+  if(!scored[0]||scored[0].score<2||scored[0].score-(scored[1]?.score||0)<2)return{subject:"",chapter:"",confidence:0};
   const winner=scored[0],chapterScores=winner.chapters.map(([name,words])=>({name,score:words.reduce((n,w)=>n+(t.includes(w)?(w.length>=8?2:1):0),0)})).sort((a,b)=>b.score-a.score);
-  return{subject:winner.subject,chapter:chapterScores[0]?.score>0?chapterScores[0].name:""};
+  const chapter=chapterScores[0]?.score>=2?chapterScores[0].name:"";return{subject:winner.subject,chapter,confidence:Math.min(1,winner.score/(winner.score+(scored[1]?.score||0)+1))};
  }
  function isPdfNoiseLine(line){
   const s=String(line||"").trim();
@@ -152,7 +152,7 @@
     if(current)options[current]=(options[current]+" "+line).trim();else stem.push(line);
    }
    const questionText=stem.join(" ").replace(/\s+/g," ").trim();
-   const topic={subject:subjectHint,chapter:chapterHint};
+   const topic=inferTopic(questionText+" "+Object.values(options).join(" "),subjectHint,chapterHint);
    const uniqueOptions=new Set(Object.values(options).map(v=>norm(v)).filter(Boolean));
    const hasQuestionContent=(questionText.match(/[\p{L}]/gu)||[]).length>=12;
    const looksLikeMetadata=/^(?:নির্দেশনা|উত্তরমালা|পরীক্ষার সময়|পূর্ণমান|পৃষ্ঠা|page|বিষয়|সেট|সময়|তারিখ|প্রশ্নপত্র)/i.test(questionText);
@@ -160,7 +160,7 @@
    if(!complete){parseDiagnostics.missing++;continue}
    parseDiagnostics.complete++;
    const answer=answers[num]||blockAnswer;
-   out.push({questionNumber:String(num),questionText,options,correctOptionKey:answer,subject:topic.subject,chapter:topic.chapter,explanation:"",difficulty:"medium",confidence:.78,answerSource:answer?"answer_key":"unknown",warnings:answer?[]:["উত্তরমালা না থাকায় সঠিক উত্তর যাচাই বাকি"],sourcePage:null,source:"script-parser"});
+   out.push({questionNumber:String(num),questionText,options,correctOptionKey:answer,subject:topic.subject,chapter:topic.chapter,topicConfidence:topic.confidence||0,explanation:"",difficulty:"medium",confidence:.78,answerSource:answer?"answer_key":"unknown",warnings:answer?[]:["উত্তরমালা না থাকায় সঠিক উত্তর যাচাই বাকি"],sourcePage:null,source:"script-parser"});
   }
   return out;
  }
@@ -195,7 +195,7 @@
   }
   flush();return batches;
  }
- $("#smartParse")?.addEventListener("click",async()=>{const text=$("#extractedText")?.value||"";if(text.trim().length<30){msg("#smartMsg","আগে সম্পূর্ণ PDF/ছবি থেকে লেখা সংগ্রহ করুন।",true);return}if(!availableExams.length)await loadExamOptions();const exam=examSnapshot();if(!exam.name||!exam.year){msg("#smartMsg","পরীক্ষার নাম ও সাল নির্বাচন করুন।",true);return}const parsed=parseLocally(text,clean($("#smartSubject").value),clean($("#smartChapter").value),clean($("#smartAnswerKey").value));const unique=new Map();parsed.forEach(q=>unique.set(norm(q.questionText),q));rows=[...unique.values()];warnings=["প্রশ্নগুলো Script দিয়ে সাজানো হয়েছে; AI প্রশ্ন তৈরি বা সাজায়নি।","উত্তরমালা না থাকলে সঠিক উত্তর Admin-কে যাচাই করতে হবে।"];parsedExam=exam;if(!rows.length){msg("#smartMsg",parseDiagnostics.blocks?("মোট "+parseDiagnostics.blocks+"টি সম্ভাব্য প্রশ্ন ব্লক পাওয়া গেছে, কিন্তু "+parseDiagnostics.missing+"টিতে প্রশ্ন/চারটি অপশন সম্পূর্ণ শনাক্ত হয়নি। OCR লেখায় প্রশ্ন নম্বর ও ক/খ/গ/ঘ বা A/B/C/D অপশন মিলিয়ে দেখুন।"): "কোনো প্রশ্ন নম্বর শনাক্ত হয়নি। OCR লেখায় প্রশ্ন নম্বর (যেমন ১। বা 1.) ও প্রতিটি অপশন আলাদা আছে কি না যাচাই করুন।",true);return}render();const rejected=Math.max(0,parseDiagnostics.blocks-parseDiagnostics.complete),duplicates=Math.max(0,parseDiagnostics.complete-rows.length);msg("#smartMsg","Script দিয়ে "+rows.length+"টি আলাদা প্রশ্ন সাজানো হয়েছে। মোট প্রশ্ন ব্লক: "+parseDiagnostics.blocks+" | সম্পূর্ণ MCQ: "+parseDiagnostics.complete+" | অসম্পূর্ণ/বাদ: "+rejected+" | ডুপ্লিকেট বাদ: "+duplicates+". চাইলে AI যাচাই চালান।")});
+ $("#smartParse")?.addEventListener("click",async()=>{const text=$("#extractedText")?.value||"";if(text.trim().length<30){msg("#smartMsg","আগে সম্পূর্ণ PDF/ছবি থেকে লেখা সংগ্রহ করুন।",true);return}if(!availableExams.length)await loadExamOptions();const exam=examSnapshot();if(!exam.name||!exam.year){msg("#smartMsg","পরীক্ষার নাম ও সাল নির্বাচন করুন।",true);return}const parsed=parseLocally(text,clean($("#smartSubject").value),clean($("#smartChapter").value),clean($("#smartAnswerKey").value));const unique=new Map();parsed.forEach(q=>unique.set(norm(q.questionText),q));rows=[...unique.values()];warnings=["প্রশ্নগুলো Script দিয়ে সাজানো হয়েছে; বিষয়/অধ্যায় শুধু স্পষ্ট শব্দের মিল পেলে প্রস্তাব করা হয়েছে। প্রতিটি প্রস্তাব যাচাই করুন; অনিশ্চিত হলে বিষয় ও অধ্যায় নিজে নির্বাচন করুন। AI প্রশ্ন তৈরি বা সাজায়নি।","উত্তরমালা না থাকলে সঠিক উত্তর Admin-কে যাচাই করতে হবে।"];parsedExam=exam;if(!rows.length){msg("#smartMsg",parseDiagnostics.blocks?("মোট "+parseDiagnostics.blocks+"টি সম্ভাব্য প্রশ্ন ব্লক পাওয়া গেছে, কিন্তু "+parseDiagnostics.missing+"টিতে প্রশ্ন/চারটি অপশন সম্পূর্ণ শনাক্ত হয়নি। OCR লেখায় প্রশ্ন নম্বর ও ক/খ/গ/ঘ বা A/B/C/D অপশন মিলিয়ে দেখুন।"): "কোনো প্রশ্ন নম্বর শনাক্ত হয়নি। OCR লেখায় প্রশ্ন নম্বর (যেমন ১। বা 1.) ও প্রতিটি অপশন আলাদা আছে কি না যাচাই করুন।",true);return}render();const rejected=Math.max(0,parseDiagnostics.blocks-parseDiagnostics.complete),duplicates=Math.max(0,parseDiagnostics.complete-rows.length);msg("#smartMsg","Script দিয়ে "+rows.length+"টি আলাদা প্রশ্ন সাজানো হয়েছে। মোট প্রশ্ন ব্লক: "+parseDiagnostics.blocks+" | সম্পূর্ণ MCQ: "+parseDiagnostics.complete+" | অসম্পূর্ণ/বাদ: "+rejected+" | ডুপ্লিকেট বাদ: "+duplicates+". চাইলে AI যাচাই চালান।")});
  async function reviewWithAi(){
   const button=$("#smartAiReview");if(!button||!rows.length)return;
   if(!user){msg("#smartMsg","প্রশাসক হিসেবে লগইন করুন।",true);return}
