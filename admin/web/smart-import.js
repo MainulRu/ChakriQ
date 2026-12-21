@@ -54,9 +54,11 @@
  function splitIntoBatches(raw,maxChars=10000){
   const batches=[];let current="";
   const flush=()=>{if(current.trim())batches.push(current);current=""};
-  const pages=raw.split(/(?=\n\[(?:ফাইল|ছবি):)/g).filter(x=>x.trim());
+  const pages=raw.split(/(?=
+\[(?:ফাইল|ছবি):)/g).filter(x=>x.trim());
   for(const page of (pages.length?pages:[raw])){
-   const lines=page.split(/(?<=\n)/);
+   const lines=page.split(/(?<=
+)/);
    for(let line of lines){
     while(line.length>maxChars){
      if(current.trim())flush();
@@ -109,7 +111,8 @@
  async function saveRows(){
   const button=$("#smartSave");button.disabled=true;let saved=0,duplicates=0,failed=0,incomplete=0;
   try{
-   const exam=examSnapshot(),validRows=rows.filter(valid);\n   if(!exam.name||!exam.year)throw Error("খসড়া সংরক্ষণের আগে পরীক্ষার নাম ও সাল নির্বাচন করুন।");incomplete=rows.length-validRows.length;
+   const exam=examSnapshot(),validRows=rows.filter(valid);
+   if(!exam.name||!exam.year)throw Error("খসড়া সংরক্ষণের আগে পরীক্ষার নাম ও সাল নির্বাচন করুন।");incomplete=rows.length-validRows.length;
    if(!validRows.length)throw Error("সম্পূর্ণ প্রশ্ন পাওয়া যায়নি।");
    const bySubject=new Map(),seen=new Set();
    for(const q of validRows){const sid=subjectId(q.subject);if(!bySubject.has(sid))bySubject.set(sid,await existingDocs(sid));}
