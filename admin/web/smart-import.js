@@ -101,14 +101,14 @@
    .replace(/[\u00a0\u2007\u202f\t]+/g," ")
    .split("\n").map(repairOcrSpacing).join("\n").replace(/\n{3,}/g,"\n\n");
   // A question number may be followed by punctuation or OCR-dropped spacing.
-  const startRe=/(?:^|\n)\s*(?:(?:প্রশ্ন\s*(?:নং\s*)?|Q\s*\.?\s*)?\(?\s*([0-9]{1,3})\s*\)?\s*[.)।:：-]\s*|প্রশ্ন\s*নং\s*([0-9]{1,3})\b)/g;
+  const startRe=/(?:^|\n)\s*(?:(?:প্রশ্ন\s*(?:নং\s*)?|Q\s*\.?\s*)\(?\s*([0-9]{1,3})\s*\)?\s*(?:[.)।:：-]|(?=\s))\s*|\(?\s*([0-9]{1,3})\s*\)?\s*[.)।:：-]\s*)/g;
   const starts=[...text.matchAll(startRe)];
   parseDiagnostics={blocks:starts.length,complete:0,missing:0};
   if(!starts.length)return [];
   const answers=answerMap(answerKey),out=[];
   for(let i=0;i<starts.length;i++){
    const m=starts[i],num=Number(m[1]||m[2]),start=m.index+(m[0].startsWith("\n")?1:0),end=i+1<starts.length?starts[i+1].index:text.length;
-   const block=text.slice(start,end).trim().replace(/^(?:(?:প্রশ্ন\s*(?:নং\s*)?|Q\s*\.?\s*)?\(?\s*[0-9]{1,3}\s*\)?\s*[.)।:：-]\s*|প্রশ্ন\s*নং\s*[0-9]{1,3}\b)\s*/,"");
+   const block=text.slice(start,end).trim().replace(/^(?:(?:প্রশ্ন\s*(?:নং\s*)?|Q\s*\.?\s*)\(?\s*[0-9]{1,3}\s*\)?\s*(?:[.)।:：-]|(?=\s))\s*|\(?\s*[0-9]{1,3}\s*\)?\s*[.)।:：-]\s*)/,"");
    const lines=block.split("\n").map(repairOcrSpacing).map(x=>x.trim()).filter(x=>x&&!isPdfNoiseLine(x));
    const printedAnswer=block.match(/(?:সঠিক\s*উত্তর|উত্তর)\s*[:：-]?\s*([কখগঘABCD])\s*[)）.।]?/i);
    const blockAnswer=printedAnswer?optionCodeLocal(printedAnswer[1]):"";
