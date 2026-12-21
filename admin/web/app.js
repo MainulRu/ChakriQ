@@ -49,7 +49,23 @@ function repairBanglaOcrText(value){
    else out.push(...run);
    i=j;
   }
-  return out.join(" ");
+  let repaired=out.join(" ");
+  const fixes=[
+   [/বি\s*ি\s*এস/g,"বিসিএস"],
+   [/বাখা\s*সহ/g,"ব্যাখ্যাসহ"],
+   [/সবেশষ/g,"সর্বশেষ"],
+   [/নেভম্বর/g,"নভেম্বর"],
+   [/নেভ\s*ম্ব\s*র/g,"নভেম্বর"],
+   [/পি্র\s*লিি?মনা\s*রি/g,"প্রিলিমিনারি"],
+   [/তািরেখ/g,"তারিখে"],
+   [/অনুষ্ঠি\s*ত/g,"অনুষ্ঠিত"],
+   [/দওয়া\s*আেছ/g,"দেওয়া আছে"],
+   [/সঠিক\s*উত্ত\s*র/g,"সঠিক উত্তর"],
+   [/পূণমান/g,"পূর্ণমান"],
+   [/মেধ/g,"মধ্যে"]
+  ];
+  for(const [pattern,replacement] of fixes)repaired=repaired.replace(pattern,replacement);
+  return repaired;
  }).join("\n");
 }
 function pdfItemsToText(items){
