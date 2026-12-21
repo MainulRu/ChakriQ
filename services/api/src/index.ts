@@ -207,7 +207,7 @@ async function adminRoleRequest(req:Request,env:Env){
  if(b.action==="list"){
   const r=await fetch(base+":batchGet?maxResults=100",{headers:{authorization:"Bearer "+access}}),d=await r.json().catch(()=>({})) as any;
   if(!r.ok)return respond(req,{success:false,message:"অ্যাকাউন্ট তালিকা আনা যায়নি।"},502);
-  const admins=(d.users||[]).map((u:any)=>{let x:any={};try{x=JSON.parse(u.customAttributes||"{}")}catch{}return{uid:String(u.localId||""),email:String(u.email||""),displayName:String(u.displayName||""),role:String(x.role||(x.admin?"super_admin":"student"))}}).filter((x:any)=>x.uid&&x.role!=="student");
+  const admins=(d.users||[]).map((u:any)=>{let x:any={};try{x=JSON.parse(u.customAttributes||"{}")}catch{}return{uid:String(u.localId||""),email:String(u.email||""),displayName:String(u.displayName||""),role:String(x.role||(String(u.email||"").toLowerCase()==="mainul.ru.ac.bd@gmail.com"?"super_admin":x.admin?"unassigned":"student"))}}).filter((x:any)=>x.uid&&x.role!=="student");
   return respond(req,{success:true,admins});
  }
  if(b.action==="set"){
