@@ -72,9 +72,28 @@
   return{subject:hintSubject||"",chapter:hintChapter||""}
  }
  function parseLocally(raw,subjectHint,chapterHint,answerKey){
-  // Join detached Bengali vowel signs only; preserve ordinary word boundaries.
-  const repairOcrSpacing=line=>String(line||"").replace(/[\\u00a0\\t]+/g," ").trim()
-   .replace(/([\\u0980-\\u09FF])\\s+([\\u0981-\\u0983\\u09BC\\u09BE-\\u09CD\\u09D7])/g,"$1$2");
+  // Repair OCR that emits Bengali matras as separate/reordered tokens.
+  // Example: "প ির েব শ" -> "পরিবেশ", "ভূ েগা ল" -> "ভূগোল".
+  const repairOcrSpacing=line=>{
+   const tokens=String(line||"").normalize("NFC").replace(/[\u00a0\t]+/g," ").trim().split(/\s+/);
+   const matras="[\u0981-\u0983\u09BC\u09BE-\u09CC\u09D7]";
+   const consonants="[\u0995-\u09B9\u09DC-\u09DF\u09CE]";
+   const reorder=token=>token.replace(new RegExp("^("+matras+")("+consonants+")"),"$2$1").normalize("NFC");
+   const out=[];
+   for(let i=0;i<tokens.length;){
+    const token=reorder(tokens[i]);
+    if(!/[\u0980-\u09FF]/.test(token)){out.push(token);i++;continue}
+    let j=i+1,run=[token],hasDetached=new RegExp("^"+matras).test(tokens[i]);
+    while(j<tokens.length&&/[\u0980-\u09FF]/.test(tokens[j])&&[...tokens[j]].length<=2){
+     hasDetached=hasDetached||new RegExp("^"+matras).test(tokens[j]);
+     run.push(reorder(tokens[j]));j++;
+    }
+    if(run.length>=3&&hasDetached)out.push(run.join("").normalize("NFC"));
+    else out.push(...run);
+    i=j;
+   }
+   return out.join(" ");
+  };
   const text=String(raw||"").replace(/\r/g,"\n").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d))
    .replace(/[：]/g,":").replace(/[．。]/g,".").replace(/[、]/g,",")
    .replace(/[\u00a0\t]+/g," ").split("\n").map(repairOcrSpacing).join("\n").replace(/\n{3,}/g,"\n\n");
