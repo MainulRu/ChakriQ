@@ -51,7 +51,7 @@ async function smartImport(req:Request,env:Env){
  // Provider 1: Groq; the encrypted key is stored as a Cloudflare Worker Secret.
  if(env.GROQ_API_KEY){
   try{
-   const r=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{authorization:"Bearer "+env.GROQ_API_KEY,"content-type":"application/json"},body:JSON.stringify({model:"openai/gpt-oss-20b",messages:chatMessages,temperature:0.1,max_completion_tokens:6000,response_format:{type:"json_object"}}),signal:AbortSignal.timeout(45000)});
+   const r=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{authorization:"Bearer "+env.GROQ_API_KEY,"content-type":"application/json"},body:JSON.stringify({model:"openai/gpt-oss-20b",messages:chatMessages,temperature:0.1,max_completion_tokens:1600,response_format:{type:"json_object"}}),signal:AbortSignal.timeout(45000)});
    const d=await r.json().catch(()=>({})) as any;const content=String(d.choices?.[0]?.message?.content||"").trim();
    if(r.ok&&content){parsed=JSON.parse(content);provider="groq";usage=d.usage||null;console.log("Smart Import provider success: Groq")}
    else{const detail=d.error?.message||d.error?.code||"empty response";failures.push("Groq HTTP "+r.status);logImportProvider(req,env,"groq",r.status,detail)}
@@ -60,7 +60,7 @@ async function smartImport(req:Request,env:Env){
  // Provider 2: Cloudflare Workers AI binding.
  if(!parsed&&env.AI&&typeof env.AI.run==="function"){
   try{
-   const result=await Promise.race([env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast",{messages:chatMessages,temperature:0.1,max_tokens:6000}),new Promise((_,reject)=>setTimeout(()=>reject(new Error("Cloudflare AI timeout")),45000))]) as any;
+   const result=await Promise.race([env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast",{messages:chatMessages,temperature:0.1,max_tokens:1800}),new Promise((_,reject)=>setTimeout(()=>reject(new Error("Cloudflare AI timeout")),45000))]) as any;
    const content=String(result?.response||result?.result?.response||"").trim();
    if(content){parsed=JSON.parse(content);provider="cloudflare";usage=result?.usage||null;console.log("Smart Import provider success: Cloudflare Workers AI")}
    else{failures.push("Cloudflare Workers AI empty response");logImportProvider(req,env,"cloudflare","empty_response","Workers AI returned no response text")}
@@ -69,7 +69,7 @@ async function smartImport(req:Request,env:Env){
  // Provider 3: Gemini. Quota/provider errors fall through to the next configured option.
  if(!parsed&&env.GEMINI_API_KEY){
   try{
-   const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":env.GEMINI_API_KEY},body:JSON.stringify({systemInstruction:{parts:[{text:systemPrompt}]},contents:[{role:"user",parts:[{text:userPrompt}]}],generationConfig:{temperature:0.1,maxOutputTokens:6000,responseMimeType:"application/json"}}),signal:AbortSignal.timeout(45000)});
+   const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":env.GEMINI_API_KEY},body:JSON.stringify({systemInstruction:{parts:[{text:systemPrompt}]},contents:[{role:"user",parts:[{text:userPrompt}]}],generationConfig:{temperature:0.1,maxOutputTokens:2500,responseMimeType:"application/json"}}),signal:AbortSignal.timeout(45000)});
    const d=await r.json().catch(()=>({})) as any;const content=(d.candidates?.[0]?.content?.parts||[]).map((p:any)=>p.text||"").join("").trim();
    if(r.ok&&content){parsed=JSON.parse(content);provider="gemini";usage=d.usageMetadata||null;console.log("Smart Import provider success: Gemini")}
    else{const detail=d.error?.message||d.error?.status||"empty response";failures.push("Gemini HTTP "+r.status);logImportProvider(req,env,"gemini",r.status,detail)}
@@ -87,7 +87,7 @@ async function smartImport(req:Request,env:Env){
  if(!parsed){const requestId=importDiagnosticId(req);console.error("SMART_IMPORT_ALL_PROVIDERS_FAILED",JSON.stringify({requestId,failures}));return respond(req,{success:false,message:"এই মুহূর্তে সব AI সেবা ব্যস্ত বা সীমায় পৌঁছেছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।",diagnosticId:requestId},503)}
  const rows=Array.isArray(parsed.questions)?parsed.questions.slice(0,200):[];
  const questions=rows.map((q:any)=>{const o=q?.options||{};const options={A:String(o.A??o.a??o["ক"]??"").trim(),B:String(o.B??o.b??o["খ"]??"").trim(),C:String(o.C??o.c??o["গ"]??"").trim(),D:String(o.D??o.d??o["ঘ"]??"").trim()};return{questionNumber:String(q.questionNumber??""),questionText:String(q.questionText??q.question??"").trim(),options,correctOptionKey:optionCode(q.correctOptionKey??q.answer),subject:String(q.subject??b.subjectHint??"").trim(),chapter:String(q.chapter??b.chapterHint??"").trim(),explanation:String(q.explanation??"").trim(),difficulty:["easy","medium","hard"].includes(q.difficulty)?q.difficulty:"medium",confidence:Math.max(0,Math.min(1,Number(q.confidence)||0)),answerSource:["printed","answer_key","ai_inferred"].includes(q.answerSource)?q.answerSource:"unknown",warnings:Array.isArray(q.warnings)?q.warnings.map((x:any)=>String(x).slice(0,240)).slice(0,8):[],sourcePage:Number.isFinite(Number(q.sourcePage))?Number(q.sourcePage):null}}).filter((q:any)=>q.questionText);
- return respond(req,{success:true,questions,documentWarnings:Array.isArray(parsed.documentWarnings)?parsed.documentWarnings.map((x:any)=>String(x).slice(0,300)).slice(0,20):[],provider,model:provider==="groq"?"openai/gpt-oss-20b":provider==="cloudflare"?"@cf/meta/llama-3.3-70b-instruct-fp8-fast":provider==="gemini"?"gemini-3.8-flash":env.OPENAI_MODEL||"gpt-4o-mini",usage});
+ return respond(req,{success:true,questions,documentWarnings:Array.isArray(parsed.documentWarnings)?parsed.documentWarnings.map((x:any)=>String(x).slice(0,300)).slice(0,20):[],provider,model:provider==="groq"?"openai/gpt-oss-20b":provider==="cloudflare"?"@cf/meta/llama-3.3-70b-instruct-fp8-fast":provider==="gemini"?"gemini-2.5-flash":env.OPENAI_MODEL||"gpt-4o-mini",usage});
 
 }
 
