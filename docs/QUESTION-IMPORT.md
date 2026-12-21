@@ -1,28 +1,72 @@
 # ChakriQ Question Import & Publishing
 
-## Four input paths
+## Existing import paths (audit)
 1. Quick manual entry.
-2. Excel/CSV bulk import (XLSX/XLS/CSV supported in the admin web panel).
-3. PDF/Image text extraction. Text PDFs use PDF.js; scanned pages and images use Tesseract.js OCR. OCR output is untrusted and must be checked manually.
-4. Exam-wise import metadata (exam, year, stage, set, date, source and notes) attached to questions imported while that exam context is active.
+2. Excel/CSV bulk import (XLSX/XLS/CSV).
+3. PDF/image extraction using PDF.js and Tesseract.js OCR.
+4. Smart Import: OCR text is sent to the configured API for structured MCQ suggestions.
+5. Exam-wise metadata attached to subsequent imports in the current admin session.
+6. Draft/review/publish workflow with answer keys stored separately in `questionAnswers/{id}`.
 
-## Question schema
-`questions/{id}`: subjectId, subject, chapter, questionText, options {A,B,C,D}, correctOptionKey, explanation, difficulty, status, exam, source, createdAt, createdBy, updatedAt.
+## Exam categories
+Use these fixed category IDs in the Admin Exam-wise import form:
+- `bcs` — BCS
+- `primary` — Primary Teacher Recruitment
+- `ntrca` — NTRCA
+- `bank` — Bank Recruitment
+- `ministry` — Ministry / Directorate Recruitment
 
-## Review workflow
-All new imports default to draft. Admins can keep a question in review or publish after checking the answer, options, source, subject, chapter and exam metadata. Students can read only published questions.
+Each imported question stores `examCategory`. Historical appearances are retained in `exam` / `examAppearances`.
+
+## Question document
+`questions/{id}` stores student-readable fields:
+- `subjectId, subject, chapter, questionText, options {A,B,C,D}`
+- `questionNumber, explanation, difficulty, status`
+- `answerKeySeparated: true` (never store `correctOptionKey` here)
+- `examCategory, exam, examAppearances`
+- `source, sourceMetadata {title,url,rightsStatus,rightsReference,sourceType}`
+- `verificationStatus, verifiedBy, verifiedAt`
+- `createdAt, createdBy, updatedAt`
+
+The correct answer remains in the admin-only `questionAnswers/{id}` document.
+
+## Source rights values
+- `official_public_release`
+- `licensed_permission`
+- `public_domain`
+- `original_content`
+- `pending` (default; cannot be published)
+
+Do not assume that a publicly viewable website, PDF, coaching page or third-party archive grants redistribution rights. Keep a permission or rights reference for licensed/original material.
+
+## Human verification and publication
+All new imports are drafts and start with `verificationStatus: pending`.
+1. Check the original question wording, all four options and question number.
+2. Verify the correct answer against an official answer key where available; otherwise use two independent subject reviewers.
+3. Check explanation and current factual accuracy.
+4. Record source title, source URL/document reference and page.
+5. Record a valid reuse-rights status and permission reference where applicable.
+6. Use **মানব যাচাই সম্পন্ন** only after the above checks.
+7. Publish only when verification is `verified`, source metadata is complete, reuse rights are accepted and the separate answer key is valid.
+
+Firestore rules also reject publishing unless human verification and a recognized rights status are present. Existing legacy records are not silently rewritten; review them before publishing again.
+
+## Import limits and known behavior
+- PDF/image extraction accepts up to 20 MB total and 30 pages/images per extraction session.
+- Smart Import accepts up to 120,000 characters and returns at most 200 structured questions per request.
+- Bulk writes are chunked below Firestore's 500-write batch limit because each question and answer key are separate writes.
+- Duplicate detection is normalized question-text matching within a subject. It is best-effort and does not prove that two differently worded questions are distinct.
+- The review queue currently loads a limited first page; add cursor pagination before operating a very large draft backlog.
+- Student question reads are paginated in 1,000-document pages. Chapter practice filters by subject and chapter; the previous-question screen reads published questions to group exam appearances, so very large banks should be load-tested on low-memory Android devices.
+
+## Index deployment
+Deploy `firebase/firestore.indexes.json` with the Firebase CLI after reviewing the generated index changes. A source-code commit alone does not deploy Firestore indexes or rules.
 
 ## Admin authorization
-The admin panel requires Firebase Authentication custom claim `admin: true`. Do not use a client-side email allowlist or a Firestore document that users can create themselves. Set the claim only with a trusted Firebase Admin SDK environment, for example:
-```js
-await getAuth().setCustomUserClaims(uid, { admin: true });
-```
-Preserve any existing custom claims when setting this claim in a real deployment. After changing claims, the user must sign out and sign in again (or refresh their ID token).
+The admin panel requires Firebase Authentication custom claim `admin: true`. Do not use a client-side email allowlist or a Firestore document that users can create themselves. Set the claim only with a trusted Firebase Admin SDK environment. Preserve existing custom claims when setting it.
 
 ## Import template
 Columns: `subject,chapter,question,option_a,option_b,option_c,option_d,correct_option,explanation,difficulty,question_number`.
 
-## Limitations
-- OCR extraction produces editable text, not guaranteed structured MCQ records. An administrator must map and verify each question before saving.
-- Duplicate detection is a best-effort normalized text comparison within the same subject.
-- Exam-wise context is attached to subsequent imports in the current admin session.
+## Safety of existing data
+Imports create new document IDs. Never replace an existing question by matching only its text. Keep repeated exam appearances as metadata on the existing question when a reviewer confirms it is the same item. Do not delete existing questions or student attempts as part of bulk import.
