@@ -1,4 +1,4 @@
-/* ChakriQ Smart Import v2: OCR text -> AI structured MCQs -> editable drafts. */
+/* ChakriQ Smart Import: deterministic Script parsing -> Admin-reviewed drafts. */
 (()=>{
  "use strict";
  const $=s=>document.querySelector(s),API="https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev";
@@ -62,17 +62,29 @@
  }
  function optionCodeLocal(v){return({"ক":"A","খ":"B","গ":"C","ঘ":"D","A":"A","B":"B","C":"C","D":"D","১":"A","২":"B","৩":"C","৪":"D"})[String(v||"").trim().toUpperCase()]||""}
  function inferTopic(q,hintSubject,hintChapter){
-  const t=q.toLocaleLowerCase();
-  const groups=[
-   ["বাংলা",["সমাস","সন্ধি","কারক","বিভক্তি","উপসর্গ","প্রত্যয়","বাগধারা","এক কথায়","কবিতা","সাহিত্য","রবীন্দ্র","নজরুল","বানান","ধ্বনি","পদ","বাক্য"]],
-   ["English",["synonym","antonym","preposition","article","tense","voice","narration","right form","parts of speech","idiom","phrase","spelling"]],
-   ["গণিত",["শতকরা","লাভ","ক্ষতি","অনুপাত","সমানুপাত","সুদ","ত্রিভুজ","বৃত্ত","ক্ষেত্রফল","পরিসীমা","সমীকরণ","গড়","সংখ্যা","ভগ্নাংশ","ল.সা.গু","গ.সা.গু"]],
-   ["সাধারণ জ্ঞান",["বাংলাদেশ","মুক্তিযুদ্ধ","সংবিধান","জাতিসংঘ","রাজধানী","নদী","রাষ্ট্রপতি","প্রধানমন্ত্রী","ইতিহাস","ভূগোল","সাল কত"]],
-   ["বিজ্ঞান",["পরমাণু","অণু","কোষ","উদ্ভিদ","প্রাণী","বল","শক্তি","বিদ্যুৎ","আলো","তাপ","রাসায়নিক","ভিটামিন","মানবদেহ"]],
-   ["কম্পিউটার",["কম্পিউটার","ইন্টারনেট","সফটওয়্যার","হার্ডওয়্যার","প্রোগ্রাম","ডেটাবেজ","নেটওয়ার্ক","মাউস","কিবোর্ড"]]
+  // A supplied hint is an explicit Admin choice for the whole imported file.
+  if(clean(hintSubject)||clean(hintChapter))return{subject:clean(hintSubject),chapter:clean(hintChapter)};
+  const t=String(q||"").toLocaleLowerCase();
+  const rules=[
+   {subject:"বাংলা",subjectWords:["সমাস","সন্ধি","কারক","বিভক্তি","উপসর্গ","প্রত্যয়","বাগধারা","এক কথায়","রবীন্দ্রনাথ","নজরুল","মাইকেল মধুসূদন","জীবনানন্দ","বাংলা সাহিত্যে","বাংলা ভাষা","ধ্বনি","পদ প্রকরণ","বাক্য","শুদ্ধ বানান"],chapters:[["ব্যাকরণ",["সমাস","সন্ধি","কারক","বিভক্তি","উপসর্গ","প্রত্যয়","ধ্বনি","পদ","বাক্য","শুদ্ধ বানান"]],["সাহিত্য",["রবীন্দ্রনাথ","নজরুল","মাইকেল মধুসূদন","জীবনানন্দ","কবিতা","উপন্যাস","সাহিত্য"]]]},
+   {subject:"English",subjectWords:["synonym","antonym","preposition","article","tense","voice","narration","right form","parts of speech","idiom","phrase","spelling","clause","sentence","verb","adjective","adverb"],chapters:[["Grammar",["preposition","article","tense","voice","narration","parts of speech","clause","sentence","verb","adjective","adverb"]],["Vocabulary",["synonym","antonym","idiom","phrase","spelling"]]]},
+   {subject:"গণিত",subjectWords:["শতকরা","লাভ","ক্ষতি","অনুপাত","সমানুপাত","সুদ","ত্রিভুজ","বৃত্ত","ক্ষেত্রফল","পরিসীমা","সমীকরণ","গড়","ভগ্নাংশ","ল.সা.গু","গ.সা.গু","বর্গমূল","ঘনমূল","সরলীকরণ","মান নির্ণয়"],chapters:[["পাটিগণিত",["শতকরা","লাভ","ক্ষতি","অনুপাত","সমানুপাত","সুদ","গড়","ভগ্নাংশ","ল.সা.গু","গ.সা.গু"]],["বীজগণিত",["সমীকরণ","সরলীকরণ","মান নির্ণয়"]],["জ্যামিতি",["ত্রিভুজ","বৃত্ত","ক্ষেত্রফল","পরিসীমা"]]]},
+   {subject:"সাধারণ বিজ্ঞান",subjectWords:["পরমাণু","অণু","কোষ","উদ্ভিদ","প্রাণী","বল","শক্তি","বিদ্যুৎ","আলো","তাপ","রাসায়নিক","ভিটামিন","মানবদেহ","রক্ত","শ্বাসক্রিয়া","জীববিজ্ঞান","পদার্থবিজ্ঞান","রসায়ন"],chapters:[["জীববিজ্ঞান",["কোষ","উদ্ভিদ","প্রাণী","ভিটামিন","মানবদেহ","রক্ত","শ্বাসক্রিয়া","জীববিজ্ঞান"]],["পদার্থবিজ্ঞান",["বল","শক্তি","বিদ্যুৎ","আলো","তাপ","পদার্থবিজ্ঞান"]],["রসায়ন",["পরমাণু","অণু","রাসায়নিক","রসায়ন"]]]},
+   {subject:"কম্পিউটার",subjectWords:["কম্পিউটার","ইন্টারনেট","সফটওয়্যার","হার্ডওয়্যার","প্রোগ্রাম","ডেটাবেজ","নেটওয়ার্ক","মাউস","কিবোর্ড","অপারেটিং সিস্টেম","প্রসেসর","মেমোরি"],chapters:[["কম্পিউটার ও তথ্যপ্রযুক্তি",["কম্পিউটার","সফটওয়্যার","হার্ডওয়্যার","প্রোগ্রাম","প্রসেসর","মেমোরি"]],["ইন্টারনেট ও নেটওয়ার্ক",["ইন্টারনেট","ডেটাবেজ","নেটওয়ার্ক"]]]},
+   {subject:"বাংলাদেশ বিষয়াবলি",subjectWords:["বাংলাদেশের সংবিধান","মুক্তিযুদ্ধ","ভাষা আন্দোলন","বাংলাদেশের জাতীয়","বাংলাদেশের নদী","বাংলাদেশের ইতিহাস","বাংলাদেশের ভূগোল","বাংলাদেশের অর্থনীতি","বাংলাদেশের রাষ্ট্রপতি","বাংলাদেশের প্রধানমন্ত্রী"],chapters:[["ইতিহাস ও মুক্তিযুদ্ধ",["মুক্তিযুদ্ধ","ভাষা আন্দোলন","বাংলাদেশের ইতিহাস"]],["সংবিধান ও সরকার",["সংবিধান","রাষ্ট্রপতি","প্রধানমন্ত্রী","জাতীয় সংসদ"]],["ভূগোল ও পরিবেশ",["বাংলাদেশের নদী","বাংলাদেশের ভূগোল","পরিবেশ"]]]},
+   {subject:"আন্তর্জাতিক বিষয়াবলি",subjectWords:["জাতিসংঘ","সার্ক","আসিয়ান","ইউরোপীয় ইউনিয়ন","বিশ্বব্যাংক","আইএমএফ","নোবেল পুরস্কার","বিশ্বের রাজধানী","আন্তর্জাতিক সংস্থা","বিশ্বযুদ্ধ"],chapters:[["আন্তর্জাতিক সংস্থা",["জাতিসংঘ","সার্ক","আসিয়ান","ইউরোপীয় ইউনিয়ন","বিশ্বব্যাংক","আইএমএফ"]],["বিশ্ব ইতিহাস ও ভূগোল",["বিশ্বযুদ্ধ","বিশ্বের রাজধানী"]]]}
   ];
-  for(const [subject,words] of groups){const hit=words.find(w=>t.includes(w.toLocaleLowerCase()));if(hit)return{subject:hintSubject||subject,chapter:hintChapter||hit}}
-  return{subject:hintSubject||"",chapter:hintChapter||""}
+  const scored=rules.map(r=>({...r,score:r.subjectWords.reduce((n,w)=>n+(t.includes(w)?(w.length>=8?2:1):0),0)})).sort((a,b)=>b.score-a.score);
+  if(!scored[0]||scored[0].score<2||scored[0].score===(scored[1]?.score||0))return{subject:"",chapter:""};
+  const winner=scored[0],chapterScores=winner.chapters.map(([name,words])=>({name,score:words.reduce((n,w)=>n+(t.includes(w)?(w.length>=8?2:1):0),0)})).sort((a,b)=>b.score-a.score);
+  return{subject:winner.subject,chapter:chapterScores[0]?.score>0&&chapterScores[0].score!==(chapterScores[1]?.score||0)?chapterScores[0].name:""};
+ }
+ function isPdfNoiseLine(line){
+  const s=String(line||"").trim();
+  if(!s)return true;
+  return /^(?:পৃষ্ঠা\s*[:：-]?\s*\d+|page\s*\d+|\d+\s*\/\s*\d+|সময়\s*[:：-]|সময়ঃ|পূর্ণমান|পরীক্ষার\s*সময়|নির্দেশনা|বিশেষ\s*নির্দেশনা|উত্তরমালা|সকল\s*প্রশ্নের\s*উত্তর|বিসিএস\s*প্রশ্নব্যাংক|প্রাথমিক\s*নিবন্ধন\s*পরীক্ষা|www\.|https?:\/\/|©|copyright)/i.test(s)
+   || /^[|•·—_=\-\s]+$/.test(s)
+   || /^(?:গণপ্রজাতন্ত্রী বাংলাদেশ সরকার|বাংলাদেশ সরকারি কর্ম কমিশন|সকল অধিকার সংরক্ষিত)/i.test(s);
  }
  function repairOcrSpacing(line){
   // Use the exact same Bengali normalizer used immediately after PDF/OCR extraction.
@@ -97,7 +109,7 @@
   for(let i=0;i<starts.length;i++){
    const m=starts[i],num=Number(m[1]||m[2]),start=m.index+(m[0].startsWith("\n")?1:0),end=i+1<starts.length?starts[i+1].index:text.length;
    const block=text.slice(start,end).trim().replace(/^(?:(?:প্রশ্ন\s*(?:নং\s*)?|Q\s*\.?\s*)?\(?\s*[0-9]{1,3}\s*\)?\s*[.)।:：-]\s*|প্রশ্ন\s*নং\s*[0-9]{1,3}\b)\s*/,"");
-   const lines=block.split("\n").map(repairOcrSpacing).map(x=>x.trim()).filter(Boolean);
+   const lines=block.split("\n").map(repairOcrSpacing).map(x=>x.trim()).filter(x=>x&&!isPdfNoiseLine(x));
    const printedAnswer=block.match(/(?:সঠিক\s*উত্তর|উত্তর)\s*[:：-]?\s*([কখগঘABCD])\s*[)）.।]?/i);
    const blockAnswer=printedAnswer?optionCodeLocal(printedAnswer[1]):"";
    let stem=[],options={A:"",B:"",C:"",D:""},current="";
@@ -120,7 +132,7 @@
    }
    const questionText=stem.join(" ").replace(/\s+/g," ").trim();
    const topic=inferTopic(questionText,subjectHint,chapterHint);
-   const complete=questionText.length>=5&&["A","B","C","D"].every(k=>options[k].trim().length>0);
+   const uniqueOptions=new Set(Object.values(options).map(v=>norm(v)).filter(Boolean));\n   const hasQuestionContent=(questionText.match(/[\\p{L}]/gu)||[]).length>=12;\n   const looksLikeMetadata=/^(?:নির্দেশনা|উত্তরমালা|পরীক্ষার সময়|পূর্ণমান|পৃষ্ঠা|page|বিষয়|সেট|সময়|তারিখ|প্রশ্নপত্র)/i.test(questionText);\n   const complete=hasQuestionContent&&!looksLikeMetadata&&uniqueOptions.size===4&&["A","B","C","D"].every(k=>options[k].trim().length>=1);
    if(!complete){parseDiagnostics.missing++;continue}
    parseDiagnostics.complete++;
    const answer=answers[num]||blockAnswer;
@@ -202,5 +214,5 @@
   finally{button.disabled=false}
  }
  $("#smartClear")?.addEventListener("click",()=>{rows=[];warnings=[];parsedExam=null;$("#smartPreview").innerHTML="";$("#smartAnswerKey").value="";msg("#smartMsg","Smart Import preview পরিষ্কার হয়েছে।")});
- const parse=$("#smartParse");if(parse)parse.textContent="Script দিয়ে প্রশ্ন ও উত্তর সাজান";
+ const parse=$("#smartParse");if(parse)parse.textContent="Script দিয়ে প্রশ্ন ও অপশন শনাক্ত করুন";
 })();
