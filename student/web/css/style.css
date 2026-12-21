@@ -357,3 +357,43 @@ html[data-theme="dark"] .cq-question-toggle{color:#eeeaff}
 html[data-theme="dark"] .cq-question-subjects button,html[data-theme="dark"] .cq-read-tabs button{background:#1b162b;color:#eeeaff;border-color:#34294c}
 html[data-theme="dark"] .cq-question-subjects button.active,html[data-theme="dark"] .cq-read-tabs button.active{background:#244574;border-color:#244574;color:#fff}
 @media(max-width:580px){.cq-question-filters{gap:8px}.cq-question-subjects{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}.cq-question-subjects button{white-space:nowrap}.cq-question-toggle{font-size:14px}}
+
+/* OMR-style circular Bengali MCQ option markers */
+.answer-option .option-key{
+  width:32px!important;
+  height:32px!important;
+  min-width:32px!important;
+  flex:0 0 32px!important;
+  border:1.5px solid #c8d3e2!important;
+  border-radius:50%!important;
+  background:#fff!important;
+  color:#334a68!important;
+  display:inline-grid!important;
+  place-items:center!important;
+  font-size:14px!important;
+  font-weight:750!important;
+  line-height:1!important;
+}
+.answer-option.selected .option-key{
+  background:#168bd8!important;
+  border-color:#168bd8!important;
+  color:#fff!important;
+}
+.answer-option.correct .option-key{
+  background:#27a66b!important;
+  border-color:#27a66b!important;
+  color:#fff!important;
+}
+.answer-option.wrong .option-key{
+  background:#dc6b6b!important;
+  border-color:#dc6b6b!important;
+  color:#fff!important;
+}
+html[data-theme="dark"] .answer-option .option-key{
+  background:#1b162b!important;
+  border-color:#766b91!important;
+  color:#eeeaff!important;
+}
+html[data-theme="dark"] .answer-option.selected .option-key{background:#8b6bea!important;border-color:#8b6bea!important;color:#fff!important}
+html[data-theme="dark"] .answer-option.correct .option-key{background:#299b72!important;border-color:#299b72!important;color:#fff!important}
+html[data-theme="dark"] .answer-option.wrong .option-key{background:#c66b79!important;border-color:#c66b79!important;color:#fff!important}
