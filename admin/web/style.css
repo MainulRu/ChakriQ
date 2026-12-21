@@ -183,3 +183,25 @@
 @media screen and (max-width: 360px) {
   #app .admin-layout > .sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
+
+
+/* Compact, aligned mobile menu-card grid: keep every item together. */
+@media screen and (max-width: 680px) {
+  #app .admin-layout > .sidebar {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
+    align-items: stretch !important;
+    justify-items: stretch !important;
+    gap: 8px !important;
+    padding: 0 0 10px !important;
+  }
+  #app .admin-layout > .sidebar > .side-label { display: none !important; }
+  #app .admin-layout > .sidebar > .side-link {
+    box-sizing: border-box !important;
+    height: 68px !important;
+    min-height: 68px !important;
+    margin: 0 !important;
+    justify-self: stretch !important;
+    align-self: stretch !important;
+  }
+}
