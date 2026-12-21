@@ -8,7 +8,7 @@
  const norm=s=>clean(s).toLocaleLowerCase().replace(/[\s\p{P}\p{S}]+/gu,"");
  const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const valid=q=>q.subject&&q.chapter&&q.questionText&&["A","B","C","D"].every(k=>q.options[k])&&["A","B","C","D"].includes(q.correctOptionKey);
- const examSnapshot=()=>{const x=typeof examMeta!=="undefined"&&examMeta?examMeta:{};return{name:clean(x.name),year:x.year||"",stage:clean(x.stage),set:clean(x.set),date:clean(x.date),source:clean(x.source)}};
+ const examSnapshot=()=>{const x=typeof examMeta!=="undefined"&&examMeta?examMeta:{};return{categoryId:clean(x.categoryId),name:clean(x.name),year:x.year||"",stage:clean(x.stage),set:clean(x.set),date:clean(x.date),source:clean(x.source),sourceTitle:clean(x.sourceTitle),sourceUrl:clean(x.sourceUrl),rightsStatus:clean(x.rightsStatus)||"pending",rightsReference:clean(x.rightsReference)}};
  function render(){
   const box=$("#smartPreview");if(!box)return;
   const ready=rows.filter(valid).length;
@@ -71,14 +71,14 @@
     newRows.push(q);
    }
    for(let i=0;i<updates.length;i+=200){
-    const batch=db.batch();updates.slice(i,i+200).forEach(x=>{const patch={updatedAt:firebase.firestore.FieldValue.serverTimestamp()};if(x.exam.name){patch.exam=x.exam;patch.examAppearances=firebase.firestore.FieldValue.arrayUnion(x.exam)}if(x.legacyKey){patch.correctOptionKey=firebase.firestore.FieldValue.delete();patch.answerKeySeparated=true;batch.set(db.collection("questionAnswers").doc(x.id),{correctOptionKey:x.legacyKey,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:user.uid},{merge:true})}batch.update(x.ref,patch)});
+    const batch=db.batch();updates.slice(i,i+200).forEach(x=>{const patch={updatedAt:firebase.firestore.FieldValue.serverTimestamp()};if(x.exam.name){patch.exam=x.exam;patch.examCategory=x.exam.categoryId||"";patch.examAppearances=firebase.firestore.FieldValue.arrayUnion(x.exam)}if(x.legacyKey){patch.correctOptionKey=firebase.firestore.FieldValue.delete();patch.answerKeySeparated=true;batch.set(db.collection("questionAnswers").doc(x.id),{correctOptionKey:x.legacyKey,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:user.uid},{merge:true})}batch.update(x.ref,patch)});
     await batch.commit();
    }
    for(let i=0;i<newRows.length;i+=200){
     const batch=db.batch(),chunk=newRows.slice(i,i+200);
     for(const q of chunk){
      const ref=db.collection("questions").doc(),data=docData({...q,question:q.questionText,source:"ai-smart-import"},"draft");
-     data.examAppearances=exam.name?[exam]:[];data.answerSource=q.answerSource||"unknown";data.aiConfidence=q.confidence||0;
+     data.examAppearances=exam.name?[exam]:[];data.sourcePage=q.sourcePage??null;data.answerSource=q.answerSource||"unknown";data.aiConfidence=q.confidence||0;
      batch.set(ref,data);batch.set(db.collection("questionAnswers").doc(ref.id),answerData(q));
     }
     try{await batch.commit();saved+=chunk.length}catch(e){failed+=chunk.length;console.error("Smart Import batch failed",e)}
