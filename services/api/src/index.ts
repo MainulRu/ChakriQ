@@ -84,12 +84,14 @@ async function submitModelTest(req:Request,env:Env){
   detail[id]={selectedOption:selected,correctOption:key,isCorrect};
   stored[id]={mapValue:{fields:{selectedOption:{stringValue:selected},correctOption:{stringValue:key},isCorrect:{booleanValue:isCorrect}}}};
  }
- const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT) as any,docUrl="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/users/"+encodeURIComponent(who.uid)+"/modelTestAttempts/"+encodeURIComponent(testId)+"?currentDocument.exists=false";
- const fields={testId:{stringValue:testId},title:{stringValue:fsString(test,"title")},totalQuestions:{integerValue:String(ids.length)},answeredQuestions:{integerValue:String(keys.length)},correctAnswers:{integerValue:String(correct)},scorePercent:{doubleValue:Math.round(correct/ids.length*10000)/100},answers:{mapValue:{fields:stored}},submittedAt:{timestampValue:new Date().toISOString()}};
- const write=await fetch(docUrl,{method:"PATCH",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({fields})});
- if(write.status===409)return respond(req,{success:false,message:"এই মডেল টেস্টের ফলাফল আগেই জমা দেওয়া হয়েছে।"},409);
- if(!write.ok){console.error("Model test result write failed",write.status,(await write.text().catch(()=>"")).slice(0,500));return respond(req,{success:false,message:"পরীক্ষার ফল সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
- const sessionUrl="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/"+sessionPath;await fetch(sessionUrl,{method:"PATCH",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({fields:{submittedAt:{timestampValue:new Date().toISOString()}}})});
+ const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT) as any,project="projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/",commitUrl="https://firestore.googleapis.com/v1/"+project+"documents:commit",submittedAt=new Date().toISOString();
+ const fields={testId:{stringValue:testId},title:{stringValue:fsString(test,"title")},totalQuestions:{integerValue:String(ids.length)},answeredQuestions:{integerValue:String(keys.length)},correctAnswers:{integerValue:String(correct)},scorePercent:{doubleValue:Math.round(correct/ids.length*10000)/100},answers:{mapValue:{fields:stored}},submittedAt:{timestampValue:submittedAt}};
+ const resultName=project+"users/"+encodeURIComponent(who.uid)+"/modelTestAttempts/"+encodeURIComponent(testId),sessionName=project+sessionPath;
+ const write=await fetch(commitUrl,{method:"POST",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({writes:[
+  {update:{name:resultName,fields},currentDocument:{exists:false}},
+  {update:{name:sessionName,fields:{submittedAt:{timestampValue:submittedAt}}},updateMask:{fieldPaths:["submittedAt"]},currentDocument:{exists:true}}
+ ]})});
+ if(!write.ok){const errorText=await write.text().catch(()=>"");if(write.status===409||/FAILED_PRECONDITION|ALREADY_EXISTS/i.test(errorText))return respond(req,{success:false,message:"এই মডেল টেস্টের ফলাফল আগেই জমা হয়েছে বা সেশন পরিবর্তিত হয়েছে।"},409);console.error("Model test atomic commit failed",write.status,errorText.slice(0,500));return respond(req,{success:false,message:"পরীক্ষার ফল সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
  return respond(req,{success:true,totalQuestions:ids.length,answeredQuestions:keys.length,correctAnswers:correct,scorePercent:Math.round(correct/ids.length*10000)/100,details:detail});
 }
 
