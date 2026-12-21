@@ -75,13 +75,15 @@
  $("#smartParse")?.addEventListener("click",async()=>{
   const text=$("#extractedText")?.value||"";
   if(text.trim().length<30){msg("#smartMsg","আগে সম্পূর্ণ PDF/ছবি থেকে লেখা সংগ্রহ করুন।",true);return}
-  if(!availableExams.length)await loadExamOptions();\n  const selectedExam=examSnapshot();\n  if(!selectedExam.name||!selectedExam.year){msg("#smartMsg","প্রতিষ্ঠানভিত্তিক তথ্য থেকে পরীক্ষার নাম ও সালসহ একটি পরীক্ষা নির্বাচন করুন।",true);return}\n  const batches=splitIntoBatches(text);
+  if(!availableExams.length)await loadExamOptions();
+  const selectedExam=examSnapshot();
+  if(!selectedExam.name||!selectedExam.year){msg("#smartMsg","প্রতিষ্ঠানভিত্তিক তথ্য থেকে পরীক্ষার নাম ও সালসহ একটি পরীক্ষা নির্বাচন করুন।",true);return}
+  const batches=splitIntoBatches(text);
   if(!batches.length){msg("#smartMsg","বিশ্লেষণের মতো লেখা পাওয়া যায়নি।",true);return}
   const button=$("#smartParse");button.disabled=true;button.textContent="AI প্রশ্নপত্র বিশ্লেষণ করছে…";
   try{
    if(!user)throw Error("প্রশাসক হিসেবে লগইন করুন।");
-   const exam=examSnapshot();
-   if(!exam.name)throw Error("প্রথমে প্রতিষ্ঠানভিত্তিক তথ্য থেকে পরীক্ষার নাম ও সাল সংরক্ষণ করুন।");
+   const exam=selectedExam;
    const idToken=await user.getIdToken(true),allQuestions=[],allWarnings=[];
    for(let i=0;i<batches.length;i++){
     msg("#smartMsg","PDF বিশ্লেষণ: অংশ "+(i+1)+"/"+batches.length+" · আগের অংশের ফলাফলও একত্র করা হচ্ছে…");
