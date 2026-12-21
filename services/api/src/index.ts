@@ -52,7 +52,7 @@ async function submitModelTest(req:Request,env:Env){
   detail[id]={selectedOption:selected,correctOption:key,isCorrect};
   stored[id]={mapValue:{fields:{selectedOption:{stringValue:selected},correctOption:{stringValue:key},isCorrect:{booleanValue:isCorrect}}}};
  }
- const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT) as any,docUrl="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/users/"+encodeURIComponent(who.uid)+"/modelTestAttempts/"+encodeURIComponent(testId);
+ const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT) as any,docUrl="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/users/"+encodeURIComponent(who.uid)+"/modelTestAttempts/"+encodeURIComponent(testId)+"?currentDocument.exists=false";
  const fields={testId:{stringValue:testId},title:{stringValue:fsString(test,"title")},totalQuestions:{integerValue:String(ids.length)},answeredQuestions:{integerValue:String(keys.length)},correctAnswers:{integerValue:String(correct)},scorePercent:{doubleValue:Math.round(correct/ids.length*10000)/100},answers:{mapValue:{fields:stored}},submittedAt:{timestampValue:new Date().toISOString()}};
  const write=await fetch(docUrl,{method:"PATCH",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({fields})});
  if(write.status===409)return respond(req,{success:false,message:"এই মডেল টেস্টের ফলাফল আগেই জমা দেওয়া হয়েছে।"},409);
