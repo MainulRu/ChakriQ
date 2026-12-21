@@ -71,29 +71,27 @@
   for(const [subject,words] of groups){const hit=words.find(w=>t.includes(w.toLocaleLowerCase()));if(hit)return{subject:hintSubject||subject,chapter:hintChapter||hit}}
   return{subject:hintSubject||"",chapter:hintChapter||""}
  }
- function parseLocally(raw,subjectHint,chapterHint,answerKey){
-  // Repair OCR that emits Bengali matras as separate/reordered tokens.
-  // Example: "প ির েব শ" -> "পরিবেশ", "ভূ েগা ল" -> "ভূগোল".
-  const repairOcrSpacing=line=>{
-   const tokens=String(line||"").normalize("NFC").replace(/[\u00a0\t]+/g," ").trim().split(/\s+/);
-   const matras="[\u0981-\u0983\u09BC\u09BE-\u09CC\u09D7]";
-   const consonants="[\u0995-\u09B9\u09DC-\u09DF\u09CE]";
-   const reorder=token=>token.replace(new RegExp("^("+matras+")("+consonants+")"),"$2$1").normalize("NFC");
-   const out=[];
-   for(let i=0;i<tokens.length;){
-    const token=reorder(tokens[i]);
-    if(!/[\u0980-\u09FF]/.test(token)){out.push(token);i++;continue}
-    let j=i+1,run=[token],hasDetached=new RegExp("^"+matras).test(tokens[i]);
-    while(j<tokens.length&&/[\u0980-\u09FF]/.test(tokens[j])&&([...tokens[j]].length<=2||([...tokens[j]].length<=4&&new RegExp("^"+matras).test(tokens[j])))){
-     hasDetached=hasDetached||new RegExp("^"+matras).test(tokens[j]);
-     run.push(reorder(tokens[j]));j++;
-    }
-    if(run.length>=3&&hasDetached)out.push(run.join("").normalize("NFC"));
-    else out.push(...run);
-    i=j;
+ function repairOcrSpacing(line){
+  const tokens=String(line||"").normalize("NFC").replace(/[\u00a0\t]+/g," ").trim().split(/\s+/);
+  const matras="[\u0981-\u0983\u09BC\u09BE-\u09CC\u09D7]";
+  const consonants="[\u0995-\u09B9\u09DC-\u09DF\u09CE]";
+  const reorder=token=>token.replace(new RegExp("^("+matras+")("+consonants+")"),"$2$1").normalize("NFC");
+  const out=[];
+  for(let i=0;i<tokens.length;){
+   const token=reorder(tokens[i]);
+   if(!/[\u0980-\u09FF]/.test(token)){out.push(token);i++;continue}
+   let j=i+1,run=[token],hasDetached=new RegExp("^"+matras).test(tokens[i]);
+   while(j<tokens.length&&/[\u0980-\u09FF]/.test(tokens[j])&&([...tokens[j]].length<=2||([...tokens[j]].length<=4&&new RegExp("^"+matras).test(tokens[j])))){
+    hasDetached=hasDetached||new RegExp("^"+matras).test(tokens[j]);
+    run.push(reorder(tokens[j]));j++;
    }
-   return out.join(" ");
-  };
+   if(run.length>=3&&hasDetached)out.push(run.join("").normalize("NFC"));
+   else out.push(...run);
+   i=j;
+  }
+  return out.join(" ");
+ }
+ function parseLocally(raw,subjectHint,chapterHint,answerKey){
   const text=String(raw||"").replace(/\r/g,"\n").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d))
    .replace(/[：]/g,":").replace(/[．。]/g,".").replace(/[、]/g,",")
    .replace(/[\u00a0\t]+/g," ").split("\n").map(repairOcrSpacing).join("\n").replace(/\n{3,}/g,"\n\n");
@@ -217,7 +215,7 @@
     const results=await Promise.all(selectedIndexes.map(index=>runBatch(index)));
     results.forEach((data,offset)=>{
      const index=selectedIndexes[offset];
-     const found=(data.questions||[]).map(q=>({...q,subject:clean(q.subject)||clean($("#smartSubject").value),chapter:clean(q.chapter)||clean($("#smartChapter").value),question:q.questionText,source:"ai-smart-import"}));
+     const found=(data.questions||[]).map(q=>({...q,questionText:repairOcrSpacing(q.questionText),options:Object.fromEntries(["A","B","C","D"].map(k=>[k,repairOcrSpacing(q.options?.[k]||"")])),subject:clean(q.subject)||clean($("#smartSubject").value),chapter:clean(q.chapter)||clean($("#smartChapter").value),question:repairOcrSpacing(q.questionText),source:"ai-smart-import"}));
      if(!found.length)allWarnings.push("অংশ "+(index+1)+": AI কোনো প্রশ্ন শনাক্ত করেনি; OCR লেখা যাচাই করুন।");
      // Prefer AI-reconstructed wording for matching question numbers.
      if(found.length){
