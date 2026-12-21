@@ -176,7 +176,12 @@ service cloud.firestore {
       allow create, update, delete: if false;
     }
 
+    // Detailed model-test attempt documents are Worker-only; students read summary-only documents.
     match /users/{uid}/modelTestAttempts/{attemptId} {
+      allow read, create, update, delete: if false;
+    }
+
+    match /users/{uid}/modelTestAttemptSummaries/{attemptId} {
       allow read: if signedInAs(uid);
       allow create, update, delete: if false;
     }
