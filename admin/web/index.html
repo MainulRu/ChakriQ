@@ -31,6 +31,17 @@
 <div class="panel overview-note"><h2>সিস্টেম অবস্থা</h2><p><b>সক্রিয় মডিউল:</b> প্রশ্নব্যাংক (দ্রুত যোগ, Excel/CSV, PDF/Image OCR, Exam-wise আমদানি, পর্যালোচনা & প্রকাশ)।</p><p><b>নিরাপত্তা:</b> প্রশাসক custom claim যাচাই করে প্রবেশাধিকার দেওয়া হয়।</p><p class="msg">অন্যান্য মডিউল যুক্ত করার আগে প্রয়োজনীয় Firestore data model ও নিরাপত্তা rules তৈরি করা হবে।</p></div>
 </section>
 
+
+<section id="page-exams" class="page-view panel" hidden>
+<div class="heading"><div><small>MODEL TEST MANAGEMENT</small><h1>পরীক্ষা ও মডেল টেস্ট</h1><p>প্রকাশিত প্রশ্ন বেছে সময়সীমাসহ পরীক্ষা তৈরি করুন।</p></div></div>
+<form id="modelTestForm" class="formgrid"><input type="hidden" id="modelTestId">
+<label class="wide">পরীক্ষার নাম<input id="modelTestTitle" maxlength="140" required placeholder="সাধারণ জ্ঞান মডেল টেস্ট ১"></label>
+<label>সময় (মিনিট)<input id="modelTestDuration" type="number" min="1" max="240" value="30" required></label>
+<label class="wide">বিবরণ<textarea id="modelTestDescription" rows="2" maxlength="1000"></textarea></label>
+<div class="wide"><b>প্রশ্ন নির্বাচন করুন</b><p class="msg">প্রকাশিত ও নিরাপদভাবে উত্তর আলাদা করা প্রশ্নগুলো থেকে নির্বাচন করুন।</p><div id="modelQuestionPicker">প্রশ্ন লোড হচ্ছে…</div></div>
+<div class="wide actions"><button class="primary" id="saveModelTest">মডেল টেস্ট খসড়া করুন</button><button type="button" class="secondary" id="resetModelTest">নতুন পরীক্ষা</button><span id="modelTestMsg" class="msg"></span></div></form>
+<h2>মডেল টেস্ট তালিকা</h2><div id="modelTestList">তথ্য লোড হচ্ছে…</div>
+</section>
 <section id="page-circulars" class="page-view panel" hidden>
 <div class="heading"><div><small>JOB CIRCULAR MANAGEMENT</small><h1>চাকরির বিজ্ঞপ্তি</h1><p>বিজ্ঞপ্তি তৈরি, সম্পাদনা ও প্রকাশ করুন।</p></div></div>
 <form id="circularForm" class="formgrid"><input type="hidden" id="circularId">
