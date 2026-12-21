@@ -27,7 +27,12 @@ service cloud.firestore {
         && request.resource.data.chapter is string
         && request.resource.data.options is map
         && request.resource.data.options.keys().hasAll(['A', 'B', 'C', 'D'])
-        && !request.resource.data.keys().hasAny(['correctOptionKey']);
+        && !request.resource.data.keys().hasAny(['correctOptionKey'])
+        && (request.resource.data.status != 'published' || (request.resource.data.verificationStatus == 'verified'
+          && request.resource.data.sourceMetadata is map
+          && request.resource.data.sourceMetadata.title is string
+          && request.resource.data.sourceMetadata.title.size() > 0
+          && request.resource.data.sourceMetadata.rightsStatus in ['official_public_release', 'licensed_permission', 'public_domain', 'original_content']));
       allow update: if isAdmin()
         && request.resource.data.status in ['draft', 'review', 'published']
         && request.resource.data.answerKeySeparated == true
@@ -38,7 +43,12 @@ service cloud.firestore {
         && request.resource.data.chapter is string
         && request.resource.data.options is map
         && request.resource.data.options.keys().hasAll(['A', 'B', 'C', 'D'])
-        && !request.resource.data.keys().hasAny(['correctOptionKey']);
+        && !request.resource.data.keys().hasAny(['correctOptionKey'])
+        && (request.resource.data.status != 'published' || (request.resource.data.verificationStatus == 'verified'
+          && request.resource.data.sourceMetadata is map
+          && request.resource.data.sourceMetadata.title is string
+          && request.resource.data.sourceMetadata.title.size() > 0
+          && request.resource.data.sourceMetadata.rightsStatus in ['official_public_release', 'licensed_permission', 'public_domain', 'original_content']));
       allow delete: if isAdmin();
     }
 
