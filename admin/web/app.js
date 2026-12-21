@@ -35,7 +35,7 @@ $("#extractBtn").onclick=async()=>{
  const files=Array.from($("#sourceFile").files||[]);
  if(!files.length){msg("#extractMsg","এক বা একাধিক PDF/ছবি নির্বাচন করুন।",true);return}
  const totalBytes=files.reduce((n,f)=>n+f.size,0);
- if(totalBytes>20*1024*1024){msg("#extractMsg","সব ফাইল মিলিয়ে সর্বোচ্চ ২০ MB নির্বাচন করুন।",true);return}
+ if(totalBytes>100*1024*1024){msg("#extractMsg","সব ফাইল মিলিয়ে সর্বোচ্চ ১০০ MB নির্বাচন করুন।",true);return}
  const out=$("#extractedText");out.value="";let worker=null,pages=0;
  try{
   for(let fi=0;fi<files.length;fi++){
@@ -44,7 +44,7 @@ $("#extractBtn").onclick=async()=>{
    if(isPdf){
     const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
     try{
-     if(pages+pdf.numPages>30)throw Error("সব PDF মিলিয়ে ৩০টির বেশি পৃষ্ঠা দেওয়া যাবে না।");
+     if(pages+pdf.numPages>300)throw Error("সব PDF মিলিয়ে সর্বোচ্চ ৩০০ পৃষ্ঠা দেওয়া যাবে।");
      for(let n=1;n<=pdf.numPages;n++){
       pages++;msg("#extractMsg",file.name+" · পৃষ্ঠা "+n+"/"+pdf.numPages+" পড়া হচ্ছে…");
       const page=await pdf.getPage(n),content=await page.getTextContent();let text=content.items.map(x=>x.str).join(" ");
@@ -58,7 +58,7 @@ $("#extractBtn").onclick=async()=>{
      }
     }finally{await pdf.destroy()}
    }else if(file.type.startsWith("image/")){
-    pages++;if(pages>30)throw Error("একবারে সর্বোচ্চ ৩০টি পৃষ্ঠা/ছবি দেওয়া যাবে।");
+    pages++;if(pages>300)throw Error("একবারে সর্বোচ্চ ৩০০টি পৃষ্ঠা/ছবি দেওয়া যাবে।");
     if(!worker)worker=await Tesseract.createWorker("eng+ben");
     const result=await worker.recognize(file);
     out.value+="\n[ছবি: "+file.name+"]\n"+result.data.text;
