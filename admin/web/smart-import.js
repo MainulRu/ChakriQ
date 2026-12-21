@@ -82,7 +82,6 @@
   }
   flush();return batches;
  }
- const waitBetweenAiBatches=()=>new Promise(resolve=>setTimeout(resolve,30000));
  $("#smartParse")?.addEventListener("click",async()=>{
   const text=$("#extractedText")?.value||"";
   if(text.trim().length<30){msg("#smartMsg","আগে সম্পূর্ণ PDF/ছবি থেকে লেখা সংগ্রহ করুন।",true);return}
@@ -94,33 +93,39 @@
   const button=$("#smartParse");button.disabled=true;button.textContent="AI প্রশ্নপত্র বিশ্লেষণ করছে…";
   try{
    if(!user)throw Error("প্রশাসক হিসেবে লগইন করুন।");
-   const exam=selectedExam;
-   let idToken=await user.getIdToken(true);const allQuestions=[],allWarnings=[];
-   for(let i=0;i<batches.length;i++){
-    msg("#smartMsg","PDF বিশ্লেষণ: অংশ "+(i+1)+"/"+batches.length+" · আগের অংশের ফলাফলও একত্র করা হচ্ছে…");
-    if(i>0){msg("#smartMsg","AI Provider-এর Token সীমা মেনে পরের অংশের আগে অপেক্ষা করা হচ্ছে… ("+(i+1)+"/"+batches.length+")");await waitBetweenAiBatches()}
+   const exam=selectedExam,idToken=await user.getIdToken(true),allQuestions=[],allWarnings=[];
+   const runBatch=async(index)=>{
     let response,data,lastError="";
-    for(let attempt=0;attempt<3;attempt++){
+    for(let attempt=0;attempt<2;attempt++){
      try{
-      response=await fetch(API+"/questions/smart-import",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({text:batches[i],subjectHint:clean($("#smartSubject").value),chapterHint:clean($("#smartChapter").value),answerKey:clean($("#smartAnswerKey").value),exam}),signal:AbortSignal.timeout(90000)});
+      response=await fetch(API+"/questions/smart-import",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({text:batches[index],subjectHint:clean($("#smartSubject").value),chapterHint:clean($("#smartChapter").value),answerKey:clean($("#smartAnswerKey").value),exam}),signal:AbortSignal.timeout(90000)});
       data=await response.json().catch(()=>({}));
-      if(response.ok&&data.success)break;
+      if(response.ok&&data.success)return data;
       lastError=data.message||("HTTP "+response.status);
-      if(![408,425,429,500,502,503,504].includes(response.status)||attempt===2)break;
-     }catch(err){lastError=err.message||"Network error";if(attempt===2)break}
-     const delay=30000*(attempt+1);msg("#smartMsg","AI সাময়িকভাবে ব্যস্ত। "+Math.round(delay/1000)+" সেকেন্ড পরে আবার চেষ্টা হচ্ছে…");await new Promise(resolve=>setTimeout(resolve,delay));
-     idToken=await user.getIdToken(true);
+      if(![408,425,429,500,502,503,504].includes(response.status)||attempt===1)break;
+     }catch(err){lastError=err.message||"Network error";if(attempt===1)break}
+     msg("#smartMsg","AI সেবায় সাময়িক সমস্যা—শুধু ব্যর্থ অংশটি ৫ সেকেন্ড পর আবার চেষ্টা হচ্ছে…");
+     await new Promise(resolve=>setTimeout(resolve,5000));
     }
-    if(!response?.ok||!data?.success){const diagnostic=data?.diagnosticId?" (ডায়াগনস্টিক ID: "+data.diagnosticId+")":"";throw Error("অংশ "+(i+1)+" বিশ্লেষণ ব্যর্থ: "+(lastError||"AI সেবা ব্যর্থ হয়েছে।")+diagnostic+"। OCR লেখা ও আগের অংশের ফলাফল অক্ষত আছে।");}
-    const found=(data.questions||[]).map(q=>({...q,subject:clean(q.subject)||clean($("#smartSubject").value),chapter:clean(q.chapter)||clean($("#smartChapter").value),question:q.questionText,source:"ai-smart-import"}));
-    if(!found.length)allWarnings.push("অংশ "+(i+1)+": AI কোনো প্রশ্ন শনাক্ত করেনি; OCR লেখা যাচাই করুন।");
-    allQuestions.push(...found);
-    (data.documentWarnings||[]).forEach(w=>allWarnings.push("অংশ "+(i+1)+": "+w));
+    const diagnostic=data?.diagnosticId?" (ডায়াগনস্টিক ID: "+data.diagnosticId+")":"";
+    throw Error("অংশ "+(index+1)+" বিশ্লেষণ ব্যর্থ: "+lastError+diagnostic+"। OCR লেখা ও সফল অংশের ফলাফল অক্ষত আছে।");
+   };
+   for(let start=0;start<batches.length;start+=2){
+    const end=Math.min(start+2,batches.length);
+    msg("#smartMsg","AI একসঙ্গে অংশ "+(start+1)+"–"+end+"/"+batches.length+" বিশ্লেষণ করছে…");
+    const results=await Promise.all(Array.from({length:end-start},(_,offset)=>runBatch(start+offset)));
+    results.forEach((data,offset)=>{
+     const index=start+offset;
+     const found=(data.questions||[]).map(q=>({...q,subject:clean(q.subject)||clean($("#smartSubject").value),chapter:clean(q.chapter)||clean($("#smartChapter").value),question:q.questionText,source:"ai-smart-import"}));
+     if(!found.length)allWarnings.push("অংশ "+(index+1)+": AI কোনো প্রশ্ন শনাক্ত করেনি; OCR লেখা যাচাই করুন।");
+     allQuestions.push(...found);
+     (data.documentWarnings||[]).forEach(w=>allWarnings.push("অংশ "+(index+1)+": "+w));
+    });
     rows=allQuestions.slice();warnings=allWarnings.slice();parsedExam=selectedExam;render();
    }
    rows=allQuestions;warnings=allWarnings;parsedExam=selectedExam;
    if(!rows.length)throw Error("প্রশ্ন শনাক্ত হয়নি। OCR লেখা ও পৃষ্ঠার মান যাচাই করুন।");
-   render();msg("#smartMsg",batches.length+"টি অংশ বিশ্লেষণ করে "+rows.length+"টি প্রশ্ন পাওয়া গেছে। সব প্রশ্ন Preview-তে একত্র করা হয়েছে; উত্তর যাচাই করুন।");
+   render();msg("#smartMsg",batches.length+"টি অংশ দ্রুত বিশ্লেষণ করে "+rows.length+"টি প্রশ্ন পাওয়া গেছে। সব প্রশ্ন Preview-তে একত্র করা হয়েছে; উত্তর যাচাই করুন।");
   }catch(e){msg("#smartMsg",e.message||"Smart Import ব্যর্থ হয়েছে।",true)}
   finally{button.disabled=false;button.textContent="AI দিয়ে প্রশ্ন ও উত্তর সাজান"}
  });
