@@ -24,7 +24,8 @@ function renderHomeSubjects(){
  $("#homeSubjects").querySelectorAll("[data-home-subject]").forEach(b=>b.onclick=async()=>{const subject=subjects.find(s=>s.id===b.dataset.homeSubject);if(!subject)return;home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();setNav("bank");await renderSubjects();const subjectIndex=subjects.findIndex(s=>s.id===subject.id);bank.querySelector("[data-subject-group=\""+subjectIndex+"\"]")?.click()});
 }
 function head(title,desc,back=true){return '<div class="view-head">'+(back?'<button class="back-btn" id="goBack">← ফিরে যান</button>':'')+'<div><h1>'+title+'</h1><p>'+desc+'</p></div></div>'}
-const institutionLabels={bcs_preliminary:"বিসিএস প্রিলিমিনারি",bcs_written:"বিসিএস লিখিত",bcs:"বিসিএস",primary:"প্রাইমারি",ntrca:"শিক্ষক নিবন্ধন",bank:"ব্যাংক",ministry:"মন্ত্রণালয় ও অধিদপ্তর"};
+const institutionLabels={bcs_preliminary:"বিসিএস প্রিলিমিনারি",bcs_written:"বিসিএস লিখিত",bcs:"বিসিএস",primary:"প্রাইমারি",ntrca:"শিক্ষক নিবন্ধন",bank:"ব্যাংক",ministry:"মন্ত্রণালয় ও অধিদপ্তর",railway:"বাংলাদেশ রেলওয়ে",police:"বাংলাদেশ পুলিশ",armed_forces:"সশস্ত্র বাহিনী",health:"স্বাস্থ্য অধিদপ্তর",dpe:"প্রাথমিক শিক্ষা অধিদপ্তর",food:"খাদ্য অধিদপ্তর",lged:"স্থানীয় সরকার প্রকৌশল অধিদপ্তর",acc:"দুর্নীতি দমন কমিশন",election:"নির্বাচন কমিশন",agriculture:"কৃষি সম্প্রসারণ অধিদপ্তর",social_services:"সমাজসেবা অধিদপ্তর",postal:"ডাক অধিদপ্তর",education:"শিক্ষা অধিদপ্তর"};
+const institutionCatalog=["bcs_preliminary","bcs_written","bcs","primary","ntrca","bank","ministry","railway","police","armed_forces","health","dpe","food","lged","acc","election","agriculture","social_services","postal","education"];
 const subjectLabels={bn:"বাংলা",en:"English",math:"গণিত",gk:"সাধারণ জ্ঞান",science:"সাধারণ বিজ্ঞান",ict:"কম্পিউটার ও ICT",mental:"মানসিক দক্ষতা",mental_ability:"মানসিক দক্ষতা",ethics:"নৈতিকতা ও মূল্যবোধ",geography:"ভূগোল ও পরিবেশ",aptitude:"Aptitude",iq:"IQ"};
 function groupExamKey(q){const e=q.exam||{};return [q.examCategory||"other",e.name||"নামহীন পরীক্ষা",e.year||"",e.stage||"",e.set||""].join("|")}
 function examTitle(q){const e=q.exam||{};return [e.name||"নাম উল্লেখ নেই",e.year,e.stage,e.set].filter(Boolean).join(" · ")}
@@ -49,6 +50,19 @@ async function renderSubjects(){
     else if((baseCategory==="bcs"||/bcs|বিসিএস/.test(examText))&&/preliminary|প্রিলিমিনারি|প্রিলি/.test(String(e.stage||examText).toLowerCase()))ik="bcs_preliminary";
     else if(baseCategory==="primary"||/প্রাইমারি|প্রাথমিক/.test(examText))ik="primary";
     else if(baseCategory==="ntrca"||/ntrca|শিক্ষক নিবন্ধন|নিবন্ধন/.test(examText))ik="ntrca";
+    else if(/রেলওয়ে|railway/.test(examText))ik="railway";
+    else if(/পুলিশ|police/.test(examText))ik="police";
+    else if(/সেনাবাহিনী|নৌবাহিনী|বিমানবাহিনী|সশস্ত্র বাহিনী|army|navy|air force/.test(examText))ik="armed_forces";
+    else if(/স্বাস্থ্য অধিদপ্তর|স্বাস্থ্য সেবা|dghs/.test(examText))ik="health";
+    else if(/প্রাথমিক শিক্ষা অধিদপ্তর|dpe/.test(examText))ik="dpe";
+    else if(/খাদ্য অধিদপ্তর|food directorate/.test(examText))ik="food";
+    else if(/স্থানীয় সরকার প্রকৌশল|lged/.test(examText))ik="lged";
+    else if(/দুর্নীতি দমন|দুদক|acc/.test(examText))ik="acc";
+    else if(/নির্বাচন কমিশন|election commission/.test(examText))ik="election";
+    else if(/কৃষি সম্প্রসারণ|dae/.test(examText))ik="agriculture";
+    else if(/সমাজসেবা অধিদপ্তর|dss/.test(examText))ik="social_services";
+    else if(/ডাক অধিদপ্তর|postal department/.test(examText))ik="postal";
+    else if(/মাধ্যমিক ও উচ্চশিক্ষা|শিক্ষা অধিদপ্তর|dshe/.test(examText))ik="education";
     if(!ik)ik="other";
     if(!byInstitution.has(ik))byInstitution.set(ik,{id:ik,questions:[],exams:new Set()});
     if(!byInstitution.get(ik).questions.some(x=>x.id===q.id))byInstitution.get(ik).questions.push(q);
@@ -56,8 +70,9 @@ async function renderSubjects(){
    });
    if(!bySubject.has(q.subjectId))bySubject.set(q.subjectId,{id:q.subjectId,name:subjectLabels[q.subjectId]||q.subjectName||q.subjectId,questions:[],chapters:new Set()});bySubject.get(q.subjectId).questions.push(q);bySubject.get(q.subjectId).chapters.add(q.chapter);
   });
+  institutionCatalog.forEach(id=>{if(!byInstitution.has(id))byInstitution.set(id,{id,questions:[],exams:new Set()})});
   const exams=[...byExam.values()].sort((a,b)=>String(b.exam.date||b.exam.year||"").localeCompare(String(a.exam.date||a.exam.year||""))||String(b.exam.name||"").localeCompare(String(a.exam.name||"")));
-  const latest=exams.slice(0,6),institutions=[...byInstitution.values()].sort((a,b)=>b.questions.length-a.questions.length),subjectsFound=[...bySubject.values()].sort((a,b)=>a.name.localeCompare(b.name,"bn"));
+  const latest=exams.slice(0,6),institutions=[...byInstitution.values()].filter(g=>institutionCatalog.includes(g.id)||g.id==="other").sort((a,b)=>b.questions.length-a.questions.length),subjectsFound=[...bySubject.values()].sort((a,b)=>a.name.localeCompare(b.name,"bn"));
   const dateText=e=>{const raw=e.date||"";if(raw&&/^\\d{4}-\\d{2}-\\d{2}$/.test(raw)){const [y,m,d]=raw.split("-");return d+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(m)-1]+" "+y}return e.year||"তারিখ নেই"};
   const latestHtml=latest.length?latest.map((g,i)=>'<article class="cq-latest-card" data-search="'+escapeHTML([g.exam.name,g.exam.year,g.exam.stage,institutionLabels[g.categoryId]||g.categoryId].join(" "))+'"><h3>'+escapeHTML(g.exam.name||"নাম উল্লেখ নেই")+(g.exam.stage?" - "+escapeHTML(g.exam.stage):"")+'</h3><div class="cq-card-footer"><span class="cq-count">MCQ: '+g.questions.length+'</span><span class="cq-date">'+escapeHTML(dateText(g.exam))+'</span><button type="button" class="cq-create" data-exam-group="'+i+'">প্রশ্ন তৈরি</button></div></article>').join(""):'<div class="empty-bank">এখনো কোনো পরীক্ষা-তথ্যসহ প্রশ্ন প্রকাশিত হয়নি।</div>';
   const instHtml=institutions.length?institutions.map((g,i)=>'<button class="cq-category-card" data-institution="'+i+'" data-search="'+escapeHTML(institutionLabels[g.id]||g.id)+'"><b>'+escapeHTML(institutionLabels[g.id]||g.id)+'</b><small>পরীক্ষা: '+g.exams.size+' · MCQ: '+g.questions.length+'</small></button>').join(""):'<div class="empty-bank">প্রতিষ্ঠানভিত্তিক প্রশ্ন এখনো নেই।</div>';
