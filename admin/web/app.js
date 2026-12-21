@@ -144,6 +144,7 @@ async function loadOriginalPreview(){
  }else{box.hidden=true}
 }
 $("#sourceFile").addEventListener("change",loadOriginalPreview);
+$("#clearExtractedText").onclick=()=>{if(confirm("সংগৃহীত সব লেখা পরিষ্কার করবেন?"))$("#extractedText").value=""};
 $("#pdfPrevPage").onclick=()=>{if(previewPdf&&previewPage>1){previewPage--;renderOriginalPdfPage()}};
 $("#pdfNextPage").onclick=()=>{if(previewPdf&&previewPage<previewPdf.numPages){previewPage++;renderOriginalPdfPage()}};
 $("#pdfPreviewCanvas").addEventListener("wheel",()=>{}, {passive:true});
