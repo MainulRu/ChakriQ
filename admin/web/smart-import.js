@@ -8,7 +8,26 @@
  const norm=s=>clean(s).toLocaleLowerCase().replace(/[\s\p{P}\p{S}]+/gu,"");
  const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const valid=q=>q.subject&&q.chapter&&q.questionText&&["A","B","C","D"].every(k=>q.options[k])&&["A","B","C","D"].includes(q.correctOptionKey);
- const examSnapshot=()=>{const x=typeof examMeta!=="undefined"&&examMeta?examMeta:{};return{categoryId:clean(x.categoryId),name:clean(x.name),year:x.year||"",stage:clean(x.stage),set:clean(x.set),date:clean(x.date),source:clean(x.source),sourceTitle:clean(x.sourceTitle),sourceUrl:clean(x.sourceUrl),rightsStatus:clean(x.rightsStatus)||"pending",rightsReference:clean(x.rightsReference)}};
+ let availableExams=[];
+ const examSelect=$("#smartExamSelect");
+ async function loadExamOptions(){
+  if(!examSelect||!db||!user)return;
+  examSelect.innerHTML='<option value="">পরীক্ষা নির্বাচন করুন</option>';
+  try{
+   const snap=await db.collection("examMetadata").orderBy("createdAt","desc").limit(100).get();
+   availableExams=snap.docs.map(d=>({id:d.id,...d.data()}));
+   examSelect.innerHTML='<option value="">পরীক্ষা নির্বাচন করুন</option>'+availableExams.map(x=>'<option value="'+safe(x.id)+'">'+safe(x.name)+' · '+safe(x.year||"সাল উল্লেখ নেই")+(x.stage?" · "+safe(x.stage):"")+'</option>').join("");
+   const preferred=availableExams.find(x=>x.id===examMeta?.id)||availableExams[0];
+   if(preferred)examSelect.value=preferred.id;
+   if(!availableExams.length)examSelect.innerHTML='<option value="">আগে প্রতিষ্ঠানভিত্তিক তথ্য সংরক্ষণ করুন</option>';
+  }catch(e){examSelect.innerHTML='<option value="">পরীক্ষার তথ্য লোড হয়নি — আবার চেষ্টা করুন</option>';msg("#smartMsg","পরীক্ষার তথ্য লোড করা যায়নি: "+e.message,true)}
+ }
+ window.addEventListener("chakriq:exam-metadata-ready",loadExamOptions);
+ loadExamOptions();
+ const examSnapshot=()=>{
+  const x=availableExams.find(item=>item.id===examSelect?.value)||{};
+  return{metadataId:x.id||"",categoryId:clean(x.categoryId),name:clean(x.name),year:x.year||"",stage:clean(x.stage),set:clean(x.set),date:clean(x.date),source:clean(x.source),sourceTitle:clean(x.sourceTitle),sourceUrl:clean(x.sourceUrl),rightsStatus:clean(x.rightsStatus)||"pending",rightsReference:clean(x.rightsReference)}
+ };
  function render(){
   const box=$("#smartPreview");if(!box)return;
   const ready=rows.filter(valid).length;
@@ -56,7 +75,7 @@
  $("#smartParse")?.addEventListener("click",async()=>{
   const text=$("#extractedText")?.value||"";
   if(text.trim().length<30){msg("#smartMsg","আগে সম্পূর্ণ PDF/ছবি থেকে লেখা সংগ্রহ করুন।",true);return}
-  const batches=splitIntoBatches(text);
+  if(!availableExams.length)await loadExamOptions();\n  const selectedExam=examSnapshot();\n  if(!selectedExam.name||!selectedExam.year){msg("#smartMsg","প্রতিষ্ঠানভিত্তিক তথ্য থেকে পরীক্ষার নাম ও সালসহ একটি পরীক্ষা নির্বাচন করুন।",true);return}\n  const batches=splitIntoBatches(text);
   if(!batches.length){msg("#smartMsg","বিশ্লেষণের মতো লেখা পাওয়া যায়নি।",true);return}
   const button=$("#smartParse");button.disabled=true;button.textContent="AI প্রশ্নপত্র বিশ্লেষণ করছে…";
   try{
@@ -88,7 +107,7 @@
  async function saveRows(){
   const button=$("#smartSave");button.disabled=true;let saved=0,duplicates=0,failed=0,incomplete=0;
   try{
-   const exam=examSnapshot(),validRows=rows.filter(valid);incomplete=rows.length-validRows.length;
+   const exam=examSnapshot(),validRows=rows.filter(valid);\n   if(!exam.name||!exam.year)throw Error("খসড়া সংরক্ষণের আগে পরীক্ষার নাম ও সাল নির্বাচন করুন।");incomplete=rows.length-validRows.length;
    if(!validRows.length)throw Error("সম্পূর্ণ প্রশ্ন পাওয়া যায়নি।");
    const bySubject=new Map(),seen=new Set();
    for(const q of validRows){const sid=subjectId(q.subject);if(!bySubject.has(sid))bySubject.set(sid,await existingDocs(sid));}
