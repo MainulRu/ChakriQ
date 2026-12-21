@@ -73,7 +73,8 @@ service cloud.firestore {
           && request.resource.data.sourceMetadata.rightsStatus in ['official_public_release', 'licensed_permission', 'public_domain', 'original_content']));
       allow update: if (canManageCore()
         || (request.auth.token.admin == true && role() == "question_editor"
-          && request.resource.data.status == resource.data.status)
+          && request.resource.data.status == resource.data.status
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["subjectId", "subject", "chapter", "questionText", "questionNumber", "options", "explanation", "difficulty", "updatedAt", "sourceMetadata", "exam", "examCategory"]))
         || (request.auth.token.admin == true && role() == "moderator"
           && request.resource.data.status in ["draft", "review"]
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "verificationStatus", "verifiedBy", "verifiedAt", "updatedAt", "reviewedBy"])))
