@@ -72,16 +72,9 @@
   return{subject:hintSubject||"",chapter:hintChapter||""}
  }
  function parseLocally(raw,subjectHint,chapterHint,answerKey){
-  const repairOcrSpacing=line=>{
-   let value=String(line||"").replace(/[\u00a0\t]+/g," ").trim();
-   for(let pass=0;pass<4;pass++){
-    value=value.replace(/([\u0980-\u09FF]+)\s+([\u0980-\u09FF]+)/g,(all,left,right)=>{
-     const n=x=>[...x].length;
-     return n(left)<=2||n(right)<=2?left+right:left+" "+right;
-    });
-   }
-   return value;
-  };
+  // Join detached Bengali vowel signs only; preserve ordinary word boundaries.
+  const repairOcrSpacing=line=>String(line||"").replace(/[\\u00a0\\t]+/g," ").trim()
+   .replace(/([\\u0980-\\u09FF])\\s+([\\u0981-\\u0983\\u09BC\\u09BE-\\u09CD\\u09D7])/g,"$1$2");
   const text=String(raw||"").replace(/\r/g,"\n").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d))
    .replace(/[：]/g,":").replace(/[．。]/g,".").replace(/[、]/g,",")
    .replace(/[\u00a0\t]+/g," ").split("\n").map(repairOcrSpacing).join("\n").replace(/\n{3,}/g,"\n\n");
@@ -158,9 +151,16 @@
   const batches=splitIntoBatches(text);
   if(!batches.length){msg("#smartMsg","বিশ্লেষণের মতো লেখা পাওয়া যায়নি।",true);return}
   const localQuestions=parseLocally(text,subjectHint,chapterHint,answerKey);
-  const localBatchResults=batches.map((part,index)=>({index,questions:parseLocally(part,subjectHint,chapterHint,answerKey)}));
-  const locallyCovered=new Set(localBatchResults.filter(x=>x.questions.length).map(x=>x.index));
-  const aiBatchIndexes=batches.map((_,i)=>i).filter(i=>!locallyCovered.has(i));
+  const localBatchResults=batches.map((part,index)=>{
+   const questions=parseLocally(part,subjectHint,chapterHint,answerKey);
+   // Detect heavily fragmented Bengali OCR even when question structure parses.
+   const brokenBengali=part.split(/\\r?\\n/).some(line=>{
+    const tokens=line.match(/[\\u0980-\\u09FF]+/g)||[];
+    return tokens.filter(token=>[...token].length<=2).length>=3;
+   });
+   return{index,questions,needsAi:brokenBengali||!questions.length};
+  });
+  const aiBatchIndexes=localBatchResults.filter(x=>x.needsAi).map(x=>x.index);
   const uniqueLocal=new Map();
   localQuestions.forEach(q=>uniqueLocal.set(norm(q.questionText),q));
   if(!aiBatchIndexes.length){
@@ -200,7 +200,14 @@
      const index=selectedIndexes[offset];
      const found=(data.questions||[]).map(q=>({...q,subject:clean(q.subject)||clean($("#smartSubject").value),chapter:clean(q.chapter)||clean($("#smartChapter").value),question:q.questionText,source:"ai-smart-import"}));
      if(!found.length)allWarnings.push("অংশ "+(index+1)+": AI কোনো প্রশ্ন শনাক্ত করেনি; OCR লেখা যাচাই করুন।");
-     allQuestions.push(...found);
+     // Prefer AI-reconstructed wording for matching question numbers.
+     if(found.length){
+      const numbers=new Set(found.map(q=>String(q.questionNumber||"")).filter(Boolean));
+      for(let j=allQuestions.length-1;j>=0;j--){
+       if(numbers.has(String(allQuestions[j].questionNumber||"")))allQuestions.splice(j,1);
+      }
+      allQuestions.push(...found);
+     }
      (data.documentWarnings||[]).forEach(w=>allWarnings.push("অংশ "+(index+1)+": "+w));
     });
     rows=allQuestions.slice();warnings=allWarnings.slice();parsedExam=selectedExam;render();
