@@ -285,15 +285,19 @@ html[data-theme="dark"] .cq-bank-toolbar .cq-bank-tabs button{background:#102a56
 html[data-theme="dark"] .cq-bank-toolbar .cq-bank-tabs button.active{background:#244574!important;border-color:#244574!important;color:#fff!important;}
 
 
-/* Match question-bank search sizing and tab action color to the homepage. */
+/* Question bank: tabs first, homepage-sized search field underneath. */
 .cq-bank-toolbar{
   display:flex!important;
   flex-direction:column!important;
   align-items:stretch!important;
   gap:12px!important;
 }
-.cq-bank-toolbar input#cqBankSearch{
+.cq-bank-toolbar .cq-bank-tabs{
   order:0!important;
+  align-self:stretch!important;
+}
+.cq-bank-toolbar input#cqBankSearch{
+  order:1!important;
   display:block!important;
   width:100%!important;
   min-width:0!important;
@@ -307,10 +311,6 @@ html[data-theme="dark"] .cq-bank-toolbar .cq-bank-tabs button.active{background:
   font-size:14px!important;
   line-height:normal!important;
 }
-.cq-bank-toolbar .cq-bank-tabs{
-  order:1!important;
-  align-self:flex-start;
-}
 .cq-bank-toolbar .cq-bank-tabs button.active,
 html[data-theme="dark"] .cq-bank-toolbar .cq-bank-tabs button.active{
   background:linear-gradient(110deg,#5632c1,#805ce8)!important;
@@ -319,7 +319,7 @@ html[data-theme="dark"] .cq-bank-toolbar .cq-bank-tabs button.active{
   box-shadow:0 5px 13px #6542d82b;
 }
 @media(max-width:580px){
-  .cq-bank-toolbar .cq-bank-tabs{align-self:stretch}
+  .cq-bank-toolbar .cq-bank-tabs{align-self:stretch!important}
   .cq-bank-toolbar input#cqBankSearch{
     height:50px!important;
     min-height:50px!important;
