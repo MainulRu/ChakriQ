@@ -14,6 +14,18 @@ android {
         versionName providers.gradleProperty('chakriqVersionName').getOrElse('1.0.0')
     }
 
+    signingConfigs {
+        release {
+            def storePath = providers.gradleProperty('releaseStoreFile').orNull
+            if (storePath) {
+                storeFile file(storePath)
+                storePassword providers.gradleProperty('releaseStorePassword').get()
+                keyAlias providers.gradleProperty('releaseKeyAlias').get()
+                keyPassword providers.gradleProperty('releaseKeyPassword').get()
+            }
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix '.debug'
@@ -21,6 +33,9 @@ android {
         }
         release {
             minifyEnabled false
+            if (providers.gradleProperty('releaseStoreFile').isPresent()) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 }
