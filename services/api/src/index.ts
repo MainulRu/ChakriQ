@@ -246,6 +246,11 @@ async function paymentRequest(req:Request,env:Env){
  }
  const readPayments=async()=>{const x=await fetch(url("manualPayments")+"?pageSize=100",{headers});if(!x.ok)throw Error("PAYMENT_LIST_FAILED");const d=await x.json() as any;return(d.documents||[]).map((z:any)=>({id:z.name.split("/").pop(),...Object.fromEntries(Object.entries(z.fields||{}).map(([k,v]:any)=>[k,v.stringValue??v.doubleValue??v.integerValue??v.timestampValue]))}));};
  if(action==="mine"){const items=(await readPayments()).filter((x:any)=>x.uid===actor.uid).sort((x:any,y:any)=>String(y.createdAt).localeCompare(String(x.createdAt)));return respond(req,{success:true,payments:items});}
+ if(action==="settings_get"){
+  const d=await get("appConfig/paymentSettings"),fields=d?.fields||{};
+  const unpack=(arr:any)=>((arr?.arrayValue?.values)||[]).map((v:any)=>{const f=v.mapValue?.fields||{};return Object.fromEntries(Object.entries(f).map(([k,x]:any)=>[k,x.stringValue??x.doubleValue??x.integerValue??x.booleanValue]));});
+  return respond(req,{success:true,settings:{plans:unpack(fields.plans),accounts:unpack(fields.accounts)}});
+ }
  if(!root)return respond(req,{success:false,message:"শুধু Super Admin পেমেন্ট পরিচালনা করতে পারবেন।"},403);
  if(action==="list")return respond(req,{success:true,payments:(await readPayments()).sort((x:any,y:any)=>String(y.createdAt).localeCompare(String(x.createdAt)))});
  if(action==="decision"){
@@ -260,7 +265,6 @@ async function paymentRequest(req:Request,env:Env){
   if(!audit.ok)console.error("Payment audit write failed",audit.status);
   return respond(req,{success:true,status:decision,subscriptionActivated:activated,auditRecorded:audit.ok});
  }
- if(action==="settings_get"){const d=await get("appConfig/paymentSettings");return respond(req,{success:true,settings:d?.fields||{}});}
  if(action==="settings_set"){
   const plans=Array.isArray(b.plans)?b.plans:[],accounts=Array.isArray(b.accounts)?b.accounts:[];if(plans.length>20||accounts.length>20)return respond(req,{success:false,message:"সেটিংস সীমা অতিক্রম করেছে।"},400);
   const fields={plans:{arrayValue:{values:plans.map((p:any)=>({mapValue:{fields:{id:{stringValue:String(p.id||"").slice(0,80)},name:{stringValue:String(p.name||"").slice(0,100)},price:{doubleValue:Number(p.price)||0},durationDays:{integerValue:Number(p.durationDays)||30},active:{booleanValue:p.active!==false}}}}))}},accounts:{arrayValue:{values:accounts.map((v:any)=>({mapValue:{fields:{method:{stringValue:String(v.method||"").slice(0,20)},number:{stringValue:String(v.number||"").slice(0,80)},label:{stringValue:String(v.label||"").slice(0,100)}}}}))}},updatedAt:{timestampValue:new Date().toISOString()},updatedBy:{stringValue:actor.uid}};
