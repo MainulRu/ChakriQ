@@ -51,7 +51,7 @@
   const btn=document.createElement("button");btn.type="button";btn.className="primary";btn.id="smartSave";btn.textContent="সম্পূর্ণ প্রশ্নগুলো খসড়া হিসেবে সংরক্ষণ করুন";btn.onclick=saveRows;box.appendChild(btn);refreshButton();
  }
  function refreshButton(){const b=$("#smartSave");if(b)b.disabled=!rows.some(valid)}
- function splitIntoBatches(raw,maxChars=10000){
+ function splitIntoBatches(raw,maxChars=3500){
   const batches=[];let current="";
   const flush=()=>{if(current.trim())batches.push(current);current=""};
   const pages=raw.split(/(?=\n\[(?:ফাইল|ছবি):)/g).filter(x=>x.trim());
@@ -94,6 +94,7 @@
     const found=(data.questions||[]).map(q=>({...q,subject:clean(q.subject)||clean($("#smartSubject").value),chapter:clean(q.chapter)||clean($("#smartChapter").value),question:q.questionText,source:"ai-smart-import"}));
     allQuestions.push(...found);
     (data.documentWarnings||[]).forEach(w=>allWarnings.push("অংশ "+(i+1)+": "+w));
+    rows=allQuestions.slice();warnings=allWarnings.slice();parsedExam=selectedExam;render();
    }
    rows=allQuestions;warnings=allWarnings;parsedExam=selectedExam;
    if(!rows.length)throw Error("প্রশ্ন শনাক্ত হয়নি। OCR লেখা ও পৃষ্ঠার মান যাচাই করুন।");
