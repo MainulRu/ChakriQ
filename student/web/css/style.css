@@ -272,3 +272,8 @@ html[data-theme="dark"] .cq-latest-card h3{color:color-mix(in srgb,var(--tone) 7
 /* Compact question-bank search field, especially on narrow screens. */
 .cq-bank-toolbar input#cqBankSearch{height:38px!important;min-height:38px!important;max-height:38px!important;padding:0 12px!important;line-height:38px!important;font-size:13px!important;border-radius:10px!important;box-sizing:border-box!important;appearance:none;-webkit-appearance:none}
 @media(max-width:580px){.cq-bank-toolbar input#cqBankSearch{height:36px!important;min-height:36px!important;max-height:36px!important;line-height:36px!important;padding:0 11px!important;font-size:12px!important;margin:0!important}}
+
+
+/* ChakriQ primary navy tab color */
+.cq-bank-toolbar .cq-bank-tabs button.active{background:#102a56!important;border-color:#102a56!important;color:#fff!important}
+html[data-theme="dark"] .cq-bank-toolbar .cq-bank-tabs button.active{background:#102a56!important;border-color:#102a56!important;color:#fff!important}
