@@ -51,7 +51,8 @@ function repairBanglaOcrText(value){
   }
   let repaired=out.join(" ");
   const fixes=[
-   [/বি\s*ি\s*এস/g,"বিসিএস"],
+   [/ব[িী]ি?সএস/g,"বিসিএস"],
+   [/বি\s*ি\s*স\s*এস/g,"বিসিএস"],
    [/বাখা\s*সহ/g,"ব্যাখ্যাসহ"],
    [/সবেশষ/g,"সর্বশেষ"],
    [/নেভম্বর/g,"নভেম্বর"],
@@ -62,7 +63,6 @@ function repairBanglaOcrText(value){
    [/দওয়া\s*আেছ/g,"দেওয়া আছে"],
    [/সঠিক\s*উত্ত\s*র/g,"সঠিক উত্তর"],
    [/পূণমান/g,"পূর্ণমান"],
-   [/মেধ/g,"মধ্যে"]
   ];
   for(const [pattern,replacement] of fixes)repaired=repaired.replace(pattern,replacement);
   return repaired;
