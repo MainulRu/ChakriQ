@@ -1,6 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker from "../services/api/src/index.ts";
+import worker, { bearerToken } from "../services/api/src/index.ts";
+
+test("Bearer authorization parser accepts standard headers", () => {
+  assert.equal(bearerToken("Bearer abc.def.ghi"), "abc.def.ghi");
+  assert.equal(bearerToken("bearer   token-value"), "token-value");
+  assert.equal(bearerToken("Basic abc"), null);
+  assert.equal(bearerToken(""), null);
+});
 
 test("health endpoint reports the ChakriQ service", async () => {
   const response = await worker.fetch(
