@@ -31,7 +31,43 @@ $("#saveBulk").onclick=async()=>{const b=$("#saveBulk");b.disabled=true;let save
 async function loadExamMetadata(){try{const snap=await db.collection("examMetadata").orderBy("createdAt","desc").limit(20).get();const rows=snap.docs.map(d=>({id:d.id,...d.data()}));$("#examHistory").innerHTML=rows.map(x=>'<div class="reviewitem"><b>'+esc(x.name)+'</b> · '+esc(x.year||"সাল নেই")+' · '+esc(x.stage||"")+'</div>').join("")||'<p>এখনো কোনো পরীক্ষার তথ্য সংরক্ষণ করা হয়নি।</p>';if(rows.length){examMeta=rows[0];$("#examName").value=examMeta.name||"";$("#examYear").value=examMeta.year||"";$("#examStage").value=examMeta.stage||"";$("#examSet").value=examMeta.set||"";$("#examDate").value=examMeta.date||"";$("#examSource").value=examMeta.source||"";$("#examNotes").value=examMeta.notes||""}}catch(err){msg("#examMsg","পরীক্ষার তথ্য লোড করা যায়নি: "+err.message,true)}}
 $("#saveExamMeta").onclick=async()=>{const next={name:clean($("#examName").value),year:Number($("#examYear").value)||null,stage:clean($("#examStage").value),set:clean($("#examSet").value),date:clean($("#examDate").value),source:clean($("#examSource").value),notes:clean($("#examNotes").value)};if(!next.name){msg("#examMsg","পরীক্ষার নাম দিন।",true);return}try{await db.collection("examMetadata").add({...next,createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid});examMeta=next;msg("#examMsg","পরীক্ষার তথ্য স্থায়ীভাবে সংরক্ষণ হয়েছে।");await loadExamMetadata()}catch(err){msg("#examMsg","সংরক্ষণ করা যায়নি: "+err.message,true)}};
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-$("#extractBtn").onclick=async()=>{const file=$("#sourceFile").files[0];if(!file){msg("#extractMsg","পিডিএফ বা ছবি নির্বাচন করুন।",true);return}if(file.size>20*1024*1024){msg("#extractMsg","ফাইলের আকার ২০ MB-এর বেশি। ছোট ফাইল নির্বাচন করুন।",true);return}const out=$("#extractedText");out.value="";let pdf=null,worker=null;try{if(file.type==="application/pdf"){pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;if(pdf.numPages>30)throw Error("পিডিএফে ৩০টির বেশি পৃষ্ঠা রয়েছে। ছোট ফাইল ভাগ করে দিন।");for(let n=1;n<=pdf.numPages;n++){msg("#extractMsg","পিডিএফের পৃষ্ঠা "+n+"/"+pdf.numPages+" পড়া হচ্ছে…");const page=await pdf.getPage(n),content=await page.getTextContent();let text=content.items.map(x=>x.str).join(" ");if(text.trim().length<30){const vp=page.getViewport({scale:1.6}),canvas=document.createElement("canvas");canvas.width=vp.width;canvas.height=vp.height;await page.render({canvasContext:canvas.getContext("2d"),viewport:vp}).promise;if(!worker)worker=await Tesseract.createWorker("eng+ben");const result=await worker.recognize(canvas);text=result.data.text;canvas.width=0;canvas.height=0}out.value+="\n[পৃষ্ঠা "+n+"]\n"+text}}else{msg("#extractMsg","ছবি OCR হচ্ছে…");const result=await Tesseract.recognize(file,"eng+ben");out.value=result.data.text}msg("#extractMsg","লেখা সংগ্রহ সম্পন্ন। যাচাই করে নিচের ফর্মে প্রশ্ন বসান।")}catch(err){msg("#extractMsg","লেখা সংগ্রহ ব্যর্থ: "+err.message,true)}finally{if(worker){try{await worker.terminate()}catch(err){console.warn("OCR worker cleanup failed:",err)}}if(pdf){try{await pdf.destroy()}catch(err){console.warn("PDF cleanup failed:",err)}}}};
+$("#extractBtn").onclick=async()=>{
+ const files=Array.from($("#sourceFile").files||[]);
+ if(!files.length){msg("#extractMsg","এক বা একাধিক PDF/ছবি নির্বাচন করুন।",true);return}
+ const totalBytes=files.reduce((n,f)=>n+f.size,0);
+ if(totalBytes>20*1024*1024){msg("#extractMsg","সব ফাইল মিলিয়ে সর্বোচ্চ ২০ MB নির্বাচন করুন।",true);return}
+ const out=$("#extractedText");out.value="";let worker=null,pages=0;
+ try{
+  for(let fi=0;fi<files.length;fi++){
+   const file=files[fi],isPdf=file.type==="application/pdf"||file.name.toLowerCase().endsWith(".pdf");
+   msg("#extractMsg","ফাইল "+(fi+1)+"/"+files.length+" পড়া হচ্ছে: "+file.name);
+   if(isPdf){
+    const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+    try{
+     if(pages+pdf.numPages>30)throw Error("সব PDF মিলিয়ে ৩০টির বেশি পৃষ্ঠা দেওয়া যাবে না।");
+     for(let n=1;n<=pdf.numPages;n++){
+      pages++;msg("#extractMsg",file.name+" · পৃষ্ঠা "+n+"/"+pdf.numPages+" পড়া হচ্ছে…");
+      const page=await pdf.getPage(n),content=await page.getTextContent();let text=content.items.map(x=>x.str).join(" ");
+      if(text.trim().length<30){
+       const vp=page.getViewport({scale:1.6}),canvas=document.createElement("canvas");canvas.width=vp.width;canvas.height=vp.height;
+       await page.render({canvasContext:canvas.getContext("2d"),viewport:vp}).promise;
+       if(!worker)worker=await Tesseract.createWorker("eng+ben");
+       const result=await worker.recognize(canvas);text=result.data.text;canvas.width=0;canvas.height=0;
+      }
+      out.value+="\n[ফাইল: "+file.name+" · পৃষ্ঠা "+n+"]\n"+text;
+     }
+    }finally{await pdf.destroy()}
+   }else if(file.type.startsWith("image/")){
+    pages++;if(pages>30)throw Error("একবারে সর্বোচ্চ ৩০টি পৃষ্ঠা/ছবি দেওয়া যাবে।");
+    if(!worker)worker=await Tesseract.createWorker("eng+ben");
+    const result=await worker.recognize(file);
+    out.value+="\n[ছবি: "+file.name+"]\n"+result.data.text;
+   }else throw Error("শুধু PDF বা ছবি নির্বাচন করুন: "+file.name);
+  }
+  msg("#extractMsg",files.length+"টি ফাইল থেকে লেখা সংগ্রহ সম্পন্ন। এখন Smart Import দিয়ে প্রশ্ন সাজান।");
+ }catch(err){msg("#extractMsg","লেখা সংগ্রহ ব্যর্থ: "+err.message,true)}
+ finally{if(worker){try{await worker.terminate()}catch(err){console.warn("OCR worker cleanup failed:",err)}}}
+};
 $("#saveExtract").onclick=async()=>{const q={subject:clean($("#extractSubject").value),chapter:clean($("#extractChapter").value),question:clean($("#extractQuestion").value),options:{A:clean($("#extractA").value),B:clean($("#extractB").value),C:clean($("#extractC").value),D:clean($("#extractD").value)},correctOptionKey:clean($("#extractCorrect").value),explanation:clean($("#extractExplanation").value)};try{await saveDraft(q,"pdf-image-ocr");msg("#extractMsg","OCR থেকে পাওয়া প্রশ্ন খসড়া হয়েছে।")}catch(err){msg("#extractMsg",err.message,true)}};
 async function loadReview(){if(!user)return;const list=$("#reviewList");list.textContent="তথ্য আনা হচ্ছে…";try{const snap=await db.collection("questions").where("status","in",["draft","review"]).limit(100).get();$("#draftCount").textContent=snap.size.toLocaleString("bn-BD");if($("#dashPending"))$("#dashPending").textContent=snap.size.toLocaleString("bn-BD");if(!snap.size){list.innerHTML='<div class="empty">যাচাইয়ের তালিকা খালি। নতুন প্রশ্ন আমদানি করুন।</div>';return}const answerDocs=await Promise.all(snap.docs.map(d=>db.collection("questionAnswers").doc(d.id).get()));list.innerHTML=snap.docs.map((d,i)=>{const q=d.data(),answer=answerDocs[i].exists?answerDocs[i].data().correctOptionKey:"উত্তর অনুপস্থিত";return'<article class="reviewitem" data-id="'+d.id+'"><span class="tag">'+esc(q.status)+'</span> <span>'+esc(q.subject||q.subjectId)+' · '+esc(q.chapter)+'</span><h3>'+esc(q.questionText)+'</h3><p>ক. '+esc(q.options?.A)+' · খ. '+esc(q.options?.B)+'</p><p>গ. '+esc(q.options?.C)+' · ঘ. '+esc(q.options?.D)+'</p><p><b>সঠিক উত্তর:</b> '+esc(optionLabel(answer))+' · '+esc(q.explanation)+'</p><div class="actions"><button class="primary" data-publish="'+d.id+'">প্রকাশ করুন</button><button class="secondary" data-review="'+d.id+'">পর্যালোচনায় রাখুন</button><button class="danger" data-delete="'+d.id+'">মুছে ফেলুন</button></div></article>'}).join("");list.querySelectorAll("[data-publish]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.publish,"published"));list.querySelectorAll("[data-review]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.review,"review"));list.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{if(confirm("প্রশ্নটি মুছে ফেলবেন?"))deleteQuestion(b.dataset.delete)})}catch(err){list.textContent="যাচাইয়ের তালিকা লোড হয়নি: "+err.message}}
 async function changeStatus(id,status){try{await db.collection("questions").doc(id).update({status,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:user.uid});await loadReview()}catch(e){alert("হালনাগাদ ব্যর্থ: "+e.message)}}
