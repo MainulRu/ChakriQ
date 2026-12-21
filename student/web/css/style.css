@@ -227,7 +227,7 @@ html[data-theme="dark"] .answer-option.selected{background:#2b2144;border-color:
 
 
 /* Question bank layout aligned with supplied reference */
-.cq-bank-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 28px;flex-wrap:wrap}
+.cq-bank-toolbar{display:flex;align-items:center;gap:14px;margin-bottom:22px}.cq-bank-toolbar input{order:0;flex:1;min-width:180px;height:43px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fff);color:var(--text,var(--navy));font:inherit}.cq-bank-tabs{order:1;display:flex;gap:7px;flex:0 0 auto}.cq-bank-tabs button{padding:10px 15px;border:1px solid var(--line);border-radius:11px;background:var(--surface,#fff);color:var(--navy);font:inherit;font-size:13px;font-weight:650;cursor:pointer}.cq-bank-tabs button.active{background:var(--tone,var(--topic-1));border-color:var(--tone,var(--topic-1));color:#fff}.cq-bank-section{margin:0 0 30px}.cq-bank-section h2{margin:0 0 14px;color:var(--navy);font-size:20px;font-weight:750}
 .cq-bank-tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .cq-bank-tabs button{border:1px solid #e3e5eb;border-radius:22px;padding:8px 14px;background:#fff;color:#344054;font:inherit;font-size:13px;cursor:pointer}
 .cq-bank-tabs button.active{background:#1675e8;border-color:#1675e8;color:#fff}
@@ -257,3 +257,10 @@ html[data-theme="dark"] .cq-count,html[data-theme="dark"] .cq-date,html[data-the
 html[data-theme="dark"] .cq-category-card small,html[data-theme="dark"] .cq-bank-section-head p{color:#aaa2c2}
 @media(max-width:900px){.cq-latest-grid,.cq-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.cq-bank-toolbar{align-items:stretch}.cq-bank-toolbar input{width:100%;box-sizing:border-box}.cq-latest-grid,.cq-category-grid{grid-template-columns:1fr;gap:10px}.cq-latest-card{min-height:94px}.cq-bank-section>h2,.cq-bank-section-head h2{font-size:19px}.cq-bank-section-head{align-items:flex-end}}
+
+/* Question bank cards follow the student dashboard's colored feature-card system. */
+.cq-latest-card{--tone:var(--topic-1);border:1px solid color-mix(in srgb,var(--tone) 25%,var(--line));border-radius:14px;box-shadow:0 2px 8px #19365c0a;padding:15px;min-height:112px;background:var(--surface,#fff)}
+.cq-latest-card:nth-child(4n+2){--tone:var(--topic-2)}.cq-latest-card:nth-child(4n+3){--tone:var(--topic-3)}.cq-latest-card:nth-child(4n+4){--tone:var(--topic-4)}
+.cq-latest-card:before{background:var(--tone);width:4px;border-radius:14px 0 0 14px}.cq-latest-card h3{color:var(--tone);font-size:15px}.cq-count,.cq-date,.cq-create{border-radius:8px;background:color-mix(in srgb,var(--tone) 9%,white);color:var(--tone);padding:5px 8px}.cq-create{font-weight:700}.cq-category-card{border-color:color-mix(in srgb,var(--tone,var(--topic-1)) 22%,var(--line));border-radius:13px;padding:16px;transition:transform .18s,box-shadow .18s}.cq-category-card:hover{transform:translateY(-2px);border-color:var(--tone,var(--topic-1));box-shadow:0 10px 24px #19365c12}
+html[data-theme="dark"] .cq-latest-card,html[data-theme="dark"] .cq-category-card{background:#111f2e;border-color:color-mix(in srgb,var(--tone,var(--topic-1)) 42%,#293b50)}
+html[data-theme="dark"] .cq-latest-card h3{color:color-mix(in srgb,var(--tone) 70%,white)}
