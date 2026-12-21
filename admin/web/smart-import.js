@@ -32,19 +32,27 @@
   const btn=document.createElement("button");btn.type="button";btn.className="primary";btn.id="smartSave";btn.textContent="সম্পূর্ণ প্রশ্নগুলো খসড়া হিসেবে সংরক্ষণ করুন";btn.onclick=saveRows;box.appendChild(btn);refreshButton();
  }
  function refreshButton(){const b=$("#smartSave");if(b)b.disabled=!rows.some(valid)}
- function splitIntoBatches(raw,maxChars=95000){
-  const pages=raw.split(/(?=\n\[(?:ফাইল|ছবি):)/g).filter(x=>x.trim());
+ function splitIntoBatches(raw,maxChars=10000){
   const batches=[];let current="";
+  const flush=()=>{if(current.trim())batches.push(current);current=""};
+  const pages=raw.split(/(?=\\n\\[(?:ফাইল|ছবি):)/g).filter(x=>x.trim());
   for(const page of (pages.length?pages:[raw])){
-   if(page.length>maxChars){
-    if(current.trim()){batches.push(current);current=""}
-    for(let i=0;i<page.length;i+=maxChars)batches.push(page.slice(i,i+maxChars));
-   }else if(current.length+page.length>maxChars){batches.push(current);current=page}
-   else current+=page;
+   const lines=page.split(/(?<=\\n)/);
+   for(let line of lines){
+    while(line.length>maxChars){
+     if(current.trim())flush();
+     let cut=line.lastIndexOf(" ",maxChars);
+     if(cut<Math.floor(maxChars*.6))cut=maxChars;
+     batches.push(line.slice(0,cut));line=line.slice(cut);
+    }
+    if(current.length+line.length>maxChars)flush();
+    current+=line;
+   }
   }
-  if(current.trim())batches.push(current);
+  flush();
   return batches;
  }
+ const waitBetweenAiBatches=()=>new Promise(resolve=>setTimeout(resolve,18000));
  $("#smartParse")?.addEventListener("click",async()=>{
   const text=$("#extractedText")?.value||"";
   if(text.trim().length<30){msg("#smartMsg","আগে সম্পূর্ণ PDF/ছবি থেকে লেখা সংগ্রহ করুন।",true);return}
@@ -58,6 +66,7 @@
    const idToken=await user.getIdToken(true),allQuestions=[],allWarnings=[];
    for(let i=0;i<batches.length;i++){
     msg("#smartMsg","PDF বিশ্লেষণ: অংশ "+(i+1)+"/"+batches.length+" · আগের অংশের ফলাফলও একত্র করা হচ্ছে…");
+    if(i>0){msg("#smartMsg","AI Provider-এর Token সীমা মেনে পরের অংশের আগে অপেক্ষা করা হচ্ছে… ("+(i+1)+"/"+batches.length+")");await waitBetweenAiBatches()}
     const response=await fetch(API+"/questions/smart-import",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({text:batches[i],subjectHint:clean($("#smartSubject").value),chapterHint:clean($("#smartChapter").value),answerKey:clean($("#smartAnswerKey").value),exam})});
     const data=await response.json().catch(()=>({}));
     if(!response.ok||!data.success)throw Error("অংশ "+(i+1)+" বিশ্লেষণ ব্যর্থ: "+(data.message||"AI সেবা ব্যর্থ হয়েছে।")+"। আবার চেষ্টা করলে OCR লেখা মুছবে না।");
