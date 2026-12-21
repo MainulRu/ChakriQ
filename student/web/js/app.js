@@ -97,13 +97,29 @@ let cqAuth=null,cqDb=null,cqUser=null,cqStorage=null;
 
 
 
-async function loadStudentNotices(){
- const view=$("#noticesView");view.innerHTML=head("নোটিশ ও বিজ্ঞপ্তি","ChakriQ-এর সর্বশেষ ঘোষণা",false)+'<div class="empty-bank">নোটিশ লোড হচ্ছে…</div>';
- if(!cqDb){view.innerHTML=head("নোটিশ ও বিজ্ঞপ্তি","",false)+'<div class="empty-bank">ডেটাবেস সংযোগ পাওয়া যায়নি।</div>';return}
+async function refreshNotificationBadge(){
+ const badge=$("#notificationBtn i");if(!badge)return;
+ if(!cqUser||!cqDb){badge.hidden=true;return}
  try{
-  const snap=await cqDb.collection("notices").where("status","==","published").limit(100).get(),items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>{const av=a.createdAt?.toDate?a.createdAt.toDate().getTime():0,bv=b.createdAt?.toDate?b.createdAt.toDate().getTime():0;return bv-av});
-  view.innerHTML=head("নোটিশ ও বিজ্ঞপ্তি",items.length+"টি প্রকাশিত নোটিশ",false)+(items.length?'<div class="notice-list">'+items.map(x=>'<article class="notice-item"><h3>'+escapeHTML(x.title)+'</h3><small>'+escapeHTML(formatAttemptDate(x.createdAt))+'</small><p>'+escapeHTML(x.body||"")+'</p></article>').join("")+'</div>':'<div class="empty-bank">এখনো কোনো নোটিশ প্রকাশ করা হয়নি।</div>');
- }catch(e){console.error(e);view.innerHTML=head("নোটিশ ও বিজ্ঞপ্তি","",false)+'<div class="empty-bank">নোটিশ আনতে সমস্যা হয়েছে।</div>'}
+  const [all,reads]=await Promise.all([cqDb.collection("notifications").where("status","==","published").limit(100).get(),cqDb.collection("users").doc(cqUser.uid).collection("notificationReads").limit(200).get()]);
+  const readIds=new Set(reads.docs.map(d=>d.id)),unread=all.docs.filter(d=>!readIds.has(d.id)).length;
+  badge.hidden=unread===0;badge.textContent=unread>9?"9+":String(unread);
+ }catch(e){console.warn("Notification badge unavailable",e);badge.hidden=true}
+}
+async function loadStudentNotices(){
+ const view=$("#noticesView");view.innerHTML=head("নোটিফিকেশন","আপনার জন্য প্রকাশিত আপডেট",false)+'<div class="empty-bank">নোটিফিকেশন লোড হচ্ছে…</div>';
+ if(!cqDb){view.innerHTML=head("নোটিফিকেশন","",false)+'<div class="empty-bank">ডেটাবেস সংযোগ পাওয়া যায়নি।</div>';return}
+ try{
+  const snap=await cqDb.collection("notifications").where("status","==","published").limit(100).get();
+  const reads=cqUser?await cqDb.collection("users").doc(cqUser.uid).collection("notificationReads").limit(200).get():{docs:[]};
+  const readIds=new Set(reads.docs.map(d=>d.id));
+  const items=snap.docs.map(d=>({id:d.id,...d.data(),read:readIds.has(d.id)})).sort((a,b)=>{const av=a.createdAt?.toDate?a.createdAt.toDate().getTime():0,bv=b.createdAt?.toDate?b.createdAt.toDate().getTime():0;return bv-av});
+  const labels={new_question:"নতুন প্রশ্ন প্রকাশ",new_model_test:"নতুন মডেল টেস্ট",exam_result:"পরীক্ষার ফলাফল",new_job:"নতুন চাকরির বিজ্ঞপ্তি",application_deadline:"আবেদনের শেষ তারিখ",admin_announcement:"অ্যাডমিন ঘোষণা",important_update:"গুরুত্বপূর্ণ আপডেট"};
+  view.innerHTML=head("নোটিফিকেশন",items.filter(x=>!x.read).length+"টি অপঠিত · "+items.length+"টি আপডেট",false)+'<div class="actions" style="margin:12px 0"><button class="primary-btn" id="markAllNotifications" '+(!items.some(x=>!x.read)?"disabled":"")+'>সব পড়া হয়েছে হিসেবে চিহ্নিত করুন</button></div>'+(items.length?'<div class="notice-list">'+items.map(x=>'<article class="notice-item" style="'+(x.read?"opacity:.72":"border-left:4px solid #6542d8")+'"><small>'+escapeHTML(labels[x.type]||"নোটিফিকেশন")+' · '+escapeHTML(formatAttemptDate(x.createdAt))+(x.read?" · পড়া হয়েছে":" · নতুন")+'</small><h3>'+escapeHTML(x.title)+'</h3><p>'+escapeHTML(x.body||"")+'</p>'+(x.link?'<a href="'+escapeHTML(x.link)+'" target="_blank" rel="noopener noreferrer">বিস্তারিত দেখুন ↗</a>':"")+(x.read?"":'<button class="text-link" data-read-notification="'+escapeHTML(x.id)+'">পড়া হয়েছে চিহ্নিত করুন</button>')+'</article>').join("")+'</div>':'<div class="empty-bank">এখনো কোনো নোটিফিকেশন পাঠানো হয়নি।</div>');
+  const mark=async id=>{if(!cqUser){openAuth();return}await cqDb.collection("users").doc(cqUser.uid).collection("notificationReads").doc(id).set({readAt:firebase.firestore.FieldValue.serverTimestamp()})};
+  view.querySelectorAll("[data-read-notification]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await mark(b.dataset.readNotification);await loadStudentNotices();await refreshNotificationBadge()}catch(e){notify("পড়া হয়েছে চিহ্নিত করা যায়নি।")}});
+  $("#markAllNotifications")?.addEventListener("click",async()=>{if(!cqUser){openAuth();return}try{const unread=items.filter(x=>!x.read);for(let i=0;i<unread.length;i+=400){const batch=cqDb.batch();unread.slice(i,i+400).forEach(x=>batch.set(cqDb.collection("users").doc(cqUser.uid).collection("notificationReads").doc(x.id),{readAt:firebase.firestore.FieldValue.serverTimestamp()}));await batch.commit()}await loadStudentNotices();await refreshNotificationBadge()}catch(e){notify("সব নোটিফিকেশন আপডেট করা যায়নি।")}});
+ }catch(e){console.error(e);view.innerHTML=head("নোটিফিকেশন","",false)+'<div class="empty-bank">নোটিফিকেশন আনতে সমস্যা হয়েছে।</div>'}
 }
 
 let activeModelTest=null,modelTestTimer=null,modelTestAnswers={},modelTestRemainingSeconds=null;
@@ -192,7 +208,7 @@ async function loadPracticeHistory(){const view=$("#historyView");view.innerHTML
 async function refreshPracticeSummary(){const total=$("#statAttempts"),correct=$("#statCorrect"),rate=$("#statAccuracy");if(!total||!correct||!rate)return;if(!cqUser||!cqDb){total.textContent="০";correct.textContent="০";rate.textContent="০%";return}try{const snap=await cqDb.collection("users").doc(cqUser.uid).collection("practiceAttempts").limit(500).get(),n=snap.size,c=snap.docs.filter(d=>d.data().isCorrect===true).length;total.textContent=n.toLocaleString("bn-BD");correct.textContent=c.toLocaleString("bn-BD");rate.textContent=(n?Math.round(c/n*100):0).toLocaleString("bn-BD")+"%"}catch(error){console.error("Practice summary load failed:",error)}}
 try{
  if(window.firebase&&firebase.apps.length===0)firebase.initializeApp(CHAKRIQ_FIREBASE_CONFIG);
- if(window.firebase){cqAuth=firebase.auth();cqDb=firebase.firestore();cqStorage=firebase.storage();cqAuth.onAuthStateChanged(user=>{cqUser=user||null;const profile=$("#profileBtn");if(profile)profile.textContent=user?(user.email||"").slice(0,2).toUpperCase():"শি";refreshPracticeSummary();if(!$("#historyView").classList.contains("view-hidden"))loadPracticeHistory();});}
+ if(window.firebase){cqAuth=firebase.auth();cqDb=firebase.firestore();cqStorage=firebase.storage();cqAuth.onAuthStateChanged(user=>{cqUser=user||null;const profile=$("#profileBtn");if(profile)profile.textContent=user?(user.email||"").slice(0,2).toUpperCase():"শি";refreshPracticeSummary();refreshNotificationBadge();if(!$("#historyView").classList.contains("view-hidden"))loadPracticeHistory();});}
 }catch(error){console.error("ChakriQ Firebase initialization failed:",error);notify("Firebase সংযোগ স্থাপন করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।")}
 let authMode="login";
 function authErrorMessage(error){
