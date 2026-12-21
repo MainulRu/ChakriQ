@@ -112,7 +112,8 @@
      idToken=await user.getIdToken(true);
     }
     if(!response?.ok||!data?.success){const diagnostic=data?.diagnosticId?" (ডায়াগনস্টিক ID: "+data.diagnosticId+")":"";throw Error("অংশ "+(i+1)+" বিশ্লেষণ ব্যর্থ: "+(lastError||"AI সেবা ব্যর্থ হয়েছে।")+diagnostic+"। OCR লেখা ও আগের অংশের ফলাফল অক্ষত আছে।");}
-    const found=(data.questions||[]).map(q=>({...q,subject:clean(q.subject)||clean($("#smartSubject").value),chapter:clean(q.chapter)||clean($("#smartChapter").value),question:q.questionText,source:"ai-smart-import"}));\n    if(!found.length)allWarnings.push("অংশ "+(i+1)+": AI কোনো প্রশ্ন শনাক্ত করেনি; OCR লেখা যাচাই করুন।");
+    const found=(data.questions||[]).map(q=>({...q,subject:clean(q.subject)||clean($("#smartSubject").value),chapter:clean(q.chapter)||clean($("#smartChapter").value),question:q.questionText,source:"ai-smart-import"}));
+    if(!found.length)allWarnings.push("অংশ "+(i+1)+": AI কোনো প্রশ্ন শনাক্ত করেনি; OCR লেখা যাচাই করুন।");
     allQuestions.push(...found);
     (data.documentWarnings||[]).forEach(w=>allWarnings.push("অংশ "+(i+1)+": "+w));
     rows=allQuestions.slice();warnings=allWarnings.slice();parsedExam=selectedExam;render();
