@@ -100,6 +100,20 @@
    .replace(/[‐‑‒–—]/g,"-").replace(/[（]/g,"(").replace(/[）]/g,")")
    .replace(/[\u00a0\u2007\u202f\t]+/g," ")
    .split("\n").map(repairOcrSpacing).join("\n").replace(/\n{3,}/g,"\n\n");
+  // Numeric option labels (1-4) are converted only when a clear option sequence follows a question stem.
+  const optionLines=text.split("\n");
+  const numericOptionRe=/^\s*[（(]?([1-4])[)）.、,:：-]\s*(.+?)\s*$/;
+  const hasQuestionStem=line=>/[\\p{L}]{5}/u.test(String(line||""))&&!/^\s*(?:(?:প্রশ্ন\\s*)?\\d{1,3}[.)।:-])/.test(line||"");
+  for(let i=1;i<optionLines.length;i++){
+   const prev=optionLines[i-1],first=optionLines[i].match(numericOptionRe);
+   if(!first||first[1]!=="1"||!hasQuestionStem(prev))continue;
+   const seq=optionLines.slice(i,i+4).map(x=>x.match(numericOptionRe));
+   if(seq.length===4&&seq.every((m,k)=>m&&m[1]===String(k+1))){
+    for(let k=0;k<4;k++)optionLines[i+k]=optionLines[i+k].replace(numericOptionRe,["ক) ","খ) ","গ) ","ঘ) "][k]+"$2");
+    i+=3;
+   }
+  }
+  text=optionLines.join("\n").replace(/(^|\\s)([^\\n]{5,}?)\\s+1[).、,:：-]\\s*(.+?)\\s+2[).、,:：-]\\s*(.+?)\\s+3[).、,:：-]\\s*(.+?)\\s+4[).、,:：-]\\s*(.+?)($|\\n)/g,(m,prefix,stem,a,b,c,d,suffix)=>prefix+stem+" ক) "+a+" খ) "+b+" গ) "+c+" ঘ) "+d+suffix);
   // A question number may be followed by punctuation or OCR-dropped spacing.
   const startRe=/(?:^|\n)\s*(?:(?:প্রশ্ন\s*(?:নং\s*)?|Q\s*\.?\s*)\(?\s*([0-9]{1,3})\s*\)?\s*(?:[.)।:：-]|(?=\s))\s*|\(?\s*([0-9]{1,3})\s*\)?\s*[.)।:：-]\s*)/g;
   const starts=[...text.matchAll(startRe)];
