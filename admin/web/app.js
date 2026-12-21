@@ -87,28 +87,48 @@ async function recognizeBanglaPage(page,worker){
   return{text:recognized,confidence:Number(result.data?.confidence)||0};
  }finally{canvas.width=0;canvas.height=0}
 }
-function pdfItemsToText(items){
- const lines=[];
- for(const item of items||[]){
-  if(typeof item.str!=="string"||!item.str.trim())continue;
-  const y=Number(item.transform?.[5]||0),x=Number(item.transform?.[4]||0);
-  const fontSize=Math.hypot(Number(item.transform?.[0]||0),Number(item.transform?.[1]||0))||12;
-  let line=lines.find(v=>Math.abs(v.y-y)<3);
-  if(!line){line={y,items:[]};lines.push(line)}
-  line.items.push({x,width:Number(item.width)||0,fontSize,text:item.str});
+function pdfItemsToText(items,pageWidth=0){
+ const source=(items||[]).filter(item=>typeof item.str==="string"&&item.str.trim()).map(item=>({
+  x:Number(item.transform?.[4]||0),y:Number(item.transform?.[5]||0),
+  width:Number(item.width)||0,
+  fontSize:Math.hypot(Number(item.transform?.[0]||0),Number(item.transform?.[1]||0))||12,
+  text:item.str
+ }));
+ if(!source.length)return "";
+ // Detect a genuine two-column gutter from the largest horizontal gap.
+ // This prevents left and right column text on the same baseline being interleaved.
+ const starts=[...new Set(source.map(item=>Math.round(item.x)))].sort((a,b)=>a-b);
+ let splitAt=-1,largestGap=0;
+ for(let i=1;i<starts.length;i++){
+  const gap=starts[i]-starts[i-1];
+  if(gap>largestGap){largestGap=gap;splitAt=(starts[i]+starts[i-1])/2}
  }
- return lines.sort((a,b)=>b.y-a.y).map(line=>{
-  const ordered=line.items.sort((a,b)=>a.x-b.x);let result="",previous=null;
-  for(const item of ordered){
-   if(previous){
-    const gap=item.x-(previous.x+previous.width);
-    const spaceThreshold=Math.max(1.1,Math.min(4,Math.max(previous.fontSize,item.fontSize)*0.18));
-    if(gap>spaceThreshold&&!/\s$/.test(result)&&!/^\s/.test(item.text))result+=" ";
-   }
-   result+=item.text;previous=item;
+ const minGutter=Math.max(28,(Number(pageWidth)||600)*0.075);
+ const left=splitAt>0?source.filter(item=>item.x<splitAt):[];
+ const right=splitAt>0?source.filter(item=>item.x>=splitAt):[];
+ const twoColumns=largestGap>=minGutter&&left.length>=4&&right.length>=4;
+ const columns=twoColumns?[left,right]:[source];
+ const renderColumn=itemsInColumn=>{
+  const lines=[];
+  for(const item of itemsInColumn){
+   let line=lines.find(value=>Math.abs(value.y-item.y)<3);
+   if(!line){line={y:item.y,items:[]};lines.push(line)}
+   line.items.push(item);
   }
-  return result.replace(/\s+/g," ").trim();
- }).filter(Boolean).join("\n");
+  return lines.sort((a,b)=>b.y-a.y).map(line=>{
+   const ordered=line.items.sort((a,b)=>a.x-b.x);let result="",previous=null;
+   for(const item of ordered){
+    if(previous){
+     const gap=item.x-(previous.x+previous.width);
+     const threshold=Math.max(1.1,Math.min(4,Math.max(previous.fontSize,item.fontSize)*0.18));
+     if(gap>threshold&&!/\s$/.test(result)&&!/^\s/.test(item.text))result+=" ";
+    }
+    result+=item.text;previous=item;
+   }
+   return result.replace(/\s+/g," ").trim();
+  }).filter(Boolean);
+ };
+ return columns.map(renderColumn).map(lines=>lines.join("\n")).filter(Boolean).join("\n");
 }
 $("#extractBtn").onclick=async()=>{
  const files=Array.from($("#sourceFile").files||[]);
@@ -116,7 +136,7 @@ $("#extractBtn").onclick=async()=>{
  if(!window.pdfjsLib||!window.Tesseract){msg("#extractMsg","PDF/OCR লাইব্রেরি লোড হয়নি। পৃষ্ঠা রিফ্রেশ করে আবার চেষ্টা করুন।",true);return}
  const totalBytes=files.reduce((n,f)=>n+f.size,0);
  if(totalBytes>100*1024*1024){msg("#extractMsg","সব ফাইল মিলিয়ে সর্বোচ্চ ১০০ MB নির্বাচন করুন।",true);return}
- const out=$("#extractedText");out.value="";let worker=null,pages=0,completed=0;
+ const out=$("#extractedText"),extractButton=$("#extractBtn");if(extractButton.disabled)return;extractButton.disabled=true;let worker=null,pages=0,completed=0;
  try{
   for(let fi=0;fi<files.length;fi++){
    const file=files[fi],isPdf=file.type==="application/pdf"||file.name.toLowerCase().endsWith(".pdf");
@@ -127,7 +147,7 @@ $("#extractBtn").onclick=async()=>{
      if(pages+pdf.numPages>300)throw Error("সব PDF মিলিয়ে সর্বোচ্চ ৩০০ পৃষ্ঠা দেওয়া যাবে।");
      for(let n=1;n<=pdf.numPages;n++){
       pages++;msg("#extractMsg",file.name+" · পৃষ্ঠা "+n+"/"+pdf.numPages+" পড়া হচ্ছে…");
-      const page=await pdf.getPage(n),content=await page.getTextContent();let text=repairBanglaOcrText(pdfItemsToText(content.items));
+      const page=await pdf.getPage(n),content=await page.getTextContent(),pageWidth=page.getViewport({scale:1}).width;let text=repairBanglaOcrText(pdfItemsToText(content.items,pageWidth));
       if(shouldUseBanglaOcr(text)){
        msg("#extractMsg",file.name+" · পৃষ্ঠা "+n+"/"+pdf.numPages+" · Text Layer ও বাংলা OCR মিলিয়ে দেখা হচ্ছে…");
        if(!worker)worker=await Tesseract.createWorker("eng+ben");
@@ -149,7 +169,7 @@ $("#extractBtn").onclick=async()=>{
   }
   msg("#extractMsg",files.length+"টি ফাইল থেকে "+completed+" পৃষ্ঠা/ছবির লেখা সংগ্রহ সম্পন্ন। এখন Script দিয়ে প্রশ্ন সাজান।");
  }catch(err){msg("#extractMsg","লেখা সংগ্রহ "+(completed?"আংশিক ":"")+"ব্যর্থ: "+err.message+"। ইতিমধ্যে পাওয়া লেখা রাখা হয়েছে।",true)}
- finally{if(worker){try{await worker.terminate()}catch(err){console.warn("OCR worker cleanup failed:",err)}}extractButton.disabled=false;}
+ finally{if(worker){try{await worker.terminate()}catch(err){console.warn("OCR worker cleanup failed:",err)}}if(extractButton)extractButton.disabled=false;}
 };
 $("#saveExtract").onclick=async()=>{const q={subject:clean($("#extractSubject").value),chapter:clean($("#extractChapter").value),question:clean($("#extractQuestion").value),options:{A:clean($("#extractA").value),B:clean($("#extractB").value),C:clean($("#extractC").value),D:clean($("#extractD").value)},correctOptionKey:clean($("#extractCorrect").value),explanation:clean($("#extractExplanation").value)};try{await saveDraft(q,"pdf-image-ocr");msg("#extractMsg","OCR থেকে পাওয়া প্রশ্ন খসড়া হয়েছে।")}catch(err){msg("#extractMsg",err.message,true)}};
 async function loadReview(){if(!user)return;const list=$("#reviewList");list.textContent="তথ্য আনা হচ্ছে…";try{const snap=await db.collection("questions").where("status","in",["draft","review"]).limit(100).get();$("#draftCount").textContent=snap.size.toLocaleString("bn-BD");if($("#dashPending"))$("#dashPending").textContent=snap.size.toLocaleString("bn-BD");if(!snap.size){list.innerHTML='<div class="empty">যাচাইয়ের তালিকা খালি। নতুন প্রশ্ন আমদানি করুন।</div>';return}const answerDocs=await Promise.all(snap.docs.map(d=>db.collection("questionAnswers").doc(d.id).get()));list.innerHTML=snap.docs.map((d,i)=>{const q=d.data(),answer=answerDocs[i].exists?answerDocs[i].data().correctOptionKey:"উত্তর অনুপস্থিত";return'<article class="reviewitem" data-id="'+d.id+'"><span class="tag">'+esc(q.status)+'</span> <span>'+esc(q.examCategory||"ক্যাটাগরি নেই")+' · '+esc(q.subject||q.subjectId)+' · '+esc(q.chapter)+'</span><h3>'+esc(q.questionText)+'</h3><p>ক. '+esc(q.options?.A)+' · খ. '+esc(q.options?.B)+'</p><p>গ. '+esc(q.options?.C)+' · ঘ. '+esc(q.options?.D)+'</p><p><b>সঠিক উত্তর:</b> '+esc(optionLabel(answer))+' · '+esc(q.explanation)+'</p><p><b>উৎস:</b> '+esc(q.sourceMetadata?.title||"নেই")+' · <b>অধিকার:</b> '+esc(q.sourceMetadata?.rightsStatus||"pending")+' · <b>যাচাই:</b> '+esc(q.verificationStatus||"legacy_unverified")+'</p><div class="actions"><button class="secondary" data-verify="'+d.id+'">মানব যাচাই সম্পন্ন</button><button class="primary" data-publish="'+d.id+'">প্রকাশ করুন</button><button class="secondary" data-review="'+d.id+'">পর্যালোচনায় রাখুন</button><button class="danger" data-delete="'+d.id+'">মুছে ফেলুন</button></div></article>'}).join("");list.querySelectorAll("[data-verify]").forEach(b=>b.onclick=()=>verifyQuestion(b.dataset.verify));list.querySelectorAll("[data-publish]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.publish,"published"));list.querySelectorAll("[data-review]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.review,"review"));list.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{if(confirm("প্রশ্নটি মুছে ফেলবেন?"))deleteQuestion(b.dataset.delete)})}catch(err){list.textContent="যাচাইয়ের তালিকা লোড হয়নি: "+err.message}}
