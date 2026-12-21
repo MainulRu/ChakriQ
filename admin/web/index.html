@@ -101,6 +101,10 @@
 <p class="msg">এই রিপোর্ট Firestore-এর document count থেকে তৈরি। শিক্ষার্থীর ব্যক্তিগত তথ্য বা উত্তরপত্র এখানে দেখানো হয় না।</p>
 </section>
 
+<section id="page-subscription" class="page-view panel" hidden>
+<div class="heading"><div><small>MANUAL PAYMENT REVIEW</small><h1>পেমেন্ট ও সাবস্ক্রিপশন</h1><p>শুধু Super Admin পেমেন্ট অনুমোদন বা বাতিল করতে পারবেন।</p></div><button type="button" class="primary" id="refreshPayments">পেমেন্ট রিফ্রেশ</button></div>
+<p id="paymentAdminStatus" class="msg" role="status"></p><div id="manualPaymentList">পেমেন্ট তালিকা লোড হচ্ছে…</div>
+</section>
 <section id="page-admins" class="page-view panel" hidden><div class="heading"><div><small>ADMIN ROLE MANAGEMENT</small><h1>প্রশাসক ও দায়িত্ব</h1><p>প্রশাসনিক দায়িত্ব নির্ধারণ করুন। পরিবর্তনের পর সংশ্লিষ্ট ব্যবহারকারীকে আবার লগইন করতে হবে।</p></div><button type="button" class="primary" id="refreshAdminRoles">তালিকা রিফ্রেশ</button></div><p id="adminRoleStatus" class="msg" role="status"></p><div id="adminRoleList">তালিকা লোড হচ্ছে…</div></section>
 <section id="page-placeholder" class="page-view panel" hidden><h1 id="placeholderTitle">মডিউল</h1><p id="placeholderDescription"></p><div class="empty">এই মডিউলের কার্যকর backend ও নিরাপত্তা rules এখনো তৈরি হয়নি। প্রস্তুত না হওয়া পর্যন্ত এখানে কোনো ভুয়া তথ্য বা কার্যকরী নয় এমন নিয়ন্ত্রণ দেখানো হবে না।</div></section>
 <section id="questionStudio" class="page-view" hidden>
