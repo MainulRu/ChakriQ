@@ -2,7 +2,7 @@
 (()=>{
  "use strict";
  const $=s=>document.querySelector(s),API="https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev";
- let rows=[],warnings=[];
+ let rows=[],warnings=[],parsedExam=null;
  const labels={A:"ক",B:"খ",C:"গ",D:"ঘ"};
  const clean=v=>String(v??"").trim();
  const norm=s=>clean(s).toLocaleLowerCase().replace(/[\s\p{P}\p{S}]+/gu,"");
@@ -54,11 +54,9 @@
  function splitIntoBatches(raw,maxChars=10000){
   const batches=[];let current="";
   const flush=()=>{if(current.trim())batches.push(current);current=""};
-  const pages=raw.split(/(?=
-\[(?:ফাইল|ছবি):)/g).filter(x=>x.trim());
+  const pages=raw.split(/(?=\n\[(?:ফাইল|ছবি):)/g).filter(x=>x.trim());
   for(const page of (pages.length?pages:[raw])){
-   const lines=page.split(/(?<=
-)/);
+   const lines=page.split(/(?<=\n)/);
    for(let line of lines){
     while(line.length>maxChars){
      if(current.trim())flush();
@@ -97,7 +95,7 @@
     allQuestions.push(...found);
     (data.documentWarnings||[]).forEach(w=>allWarnings.push("অংশ "+(i+1)+": "+w));
    }
-   rows=allQuestions;warnings=allWarnings;
+   rows=allQuestions;warnings=allWarnings;parsedExam=selectedExam;
    if(!rows.length)throw Error("প্রশ্ন শনাক্ত হয়নি। OCR লেখা ও পৃষ্ঠার মান যাচাই করুন।");
    render();msg("#smartMsg",batches.length+"টি অংশ বিশ্লেষণ করে "+rows.length+"টি প্রশ্ন পাওয়া গেছে। সব প্রশ্ন Preview-তে একত্র করা হয়েছে; উত্তর যাচাই করুন।");
   }catch(e){msg("#smartMsg",e.message||"Smart Import ব্যর্থ হয়েছে।",true)}
@@ -111,7 +109,7 @@
  async function saveRows(){
   const button=$("#smartSave");button.disabled=true;let saved=0,duplicates=0,failed=0,incomplete=0;
   try{
-   const exam=examSnapshot(),validRows=rows.filter(valid);
+   const exam=parsedExam||examSnapshot(),validRows=rows.filter(valid);
    if(!exam.name||!exam.year)throw Error("খসড়া সংরক্ষণের আগে পরীক্ষার নাম ও সাল নির্বাচন করুন।");incomplete=rows.length-validRows.length;
    if(!validRows.length)throw Error("সম্পূর্ণ প্রশ্ন পাওয়া যায়নি।");
    const bySubject=new Map(),seen=new Set();
@@ -132,7 +130,7 @@
     const batch=db.batch(),chunk=newRows.slice(i,i+200);
     for(const q of chunk){
      const ref=db.collection("questions").doc(),data=docData({...q,question:q.questionText,source:"ai-smart-import"},"draft");
-     data.examAppearances=exam.name?[exam]:[];data.sourcePage=q.sourcePage??null;data.answerSource=q.answerSource||"unknown";data.aiConfidence=q.confidence||0;
+     data.exam=exam;data.examCategory=exam.categoryId||"";data.examAppearances=exam.name?[exam]:[];data.sourceMetadata={title:exam.sourceTitle||"",url:exam.sourceUrl||"",rightsStatus:exam.rightsStatus||"pending",rightsReference:exam.rightsReference||"",sourceType:exam.source||""};data.sourcePage=q.sourcePage??null;data.answerSource=q.answerSource||"unknown";data.aiConfidence=q.confidence||0;
      batch.set(ref,data);batch.set(db.collection("questionAnswers").doc(ref.id),answerData(q));
     }
     try{await batch.commit();saved+=chunk.length}catch(e){failed+=chunk.length;console.error("Smart Import batch failed",e)}
@@ -142,6 +140,6 @@
   }catch(e){msg("#smartMsg","সংরক্ষণ ব্যর্থ: "+(e.message||e),true)}
   finally{button.disabled=false}
  }
- $("#smartClear")?.addEventListener("click",()=>{rows=[];warnings=[];$("#smartPreview").innerHTML="";$("#smartAnswerKey").value="";msg("#smartMsg","Smart Import preview পরিষ্কার হয়েছে।")});
+ $("#smartClear")?.addEventListener("click",()=>{rows=[];warnings=[];parsedExam=null;$("#smartPreview").innerHTML="";$("#smartAnswerKey").value="";msg("#smartMsg","Smart Import preview পরিষ্কার হয়েছে।")});
  const parse=$("#smartParse");if(parse)parse.textContent="AI দিয়ে প্রশ্ন ও উত্তর সাজান";
 })();
