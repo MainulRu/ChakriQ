@@ -121,7 +121,11 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    match /examMetadata/{metadataId} {\n      allow read, create, update, delete: if isAdmin();\n    }\n\n    // Answer keys are never readable from student clients.
+    match /examMetadata/{metadataId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
+    // Answer keys are never readable from student clients.
     match /questionAnswers/{questionId} {
       allow read, write: if isAdmin();
     }
