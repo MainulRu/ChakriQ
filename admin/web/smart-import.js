@@ -74,7 +74,7 @@
  function parseLocally(raw,subjectHint,chapterHint,answerKey){
   const text=String(raw||"").replace(/\r/g,"\n");
   const starts=[...text.matchAll(/(?:^|\n)\s*(?:প্রশ্ন\s*)?([০-৯0-9]{1,3})\s*[.)।:]\s*/g)];
-  if(starts.length<2)return [];
+  if(starts.length<1)return [];
   const answers=answerMap(answerKey),out=[];
   for(let i=0;i<starts.length;i++){
    const start=starts[i].index+(starts[i][0].startsWith("\n")?1:0),end=i+1<starts.length?starts[i+1].index:text.length;
@@ -163,8 +163,11 @@
      msg("#smartMsg","AI সেবায় সাময়িক সমস্যা—শুধু ব্যর্থ অংশটি ৫ সেকেন্ড পর আবার চেষ্টা হচ্ছে…");
      await new Promise(resolve=>setTimeout(resolve,5000));
     }
+    // Provider failure must not discard a batch: retry deterministic parsing locally.
+    const local=parseLocally(batches[index],clean($("#smartSubject").value),clean($("#smartChapter").value),clean($("#smartAnswerKey").value));
+    if(local.length)return {success:true,questions:local,documentWarnings:["অংশ "+(index+1)+": AI সেবা ব্যস্ত ছিল; Script দিয়ে "+local.length+"টি প্রশ্ন উদ্ধার করা হয়েছে। উত্তরমালা না থাকলে সঠিক উত্তর Preview-তে দিন."],localFallback:true};
     const diagnostic=data?.diagnosticId?" (ডায়াগনস্টিক ID: "+data.diagnosticId+")":"";
-    throw Error("অংশ "+(index+1)+" বিশ্লেষণ ব্যর্থ: "+lastError+diagnostic+"। OCR লেখা ও সফল অংশের ফলাফল অক্ষত আছে।");
+    return {success:true,questions:[],documentWarnings:["অংশ "+(index+1)+": AI সেবা ব্যস্ত এবং Script-ও এই অংশে প্রশ্নের কাঠামো শনাক্ত করতে পারেনি"+diagnostic+"। OCR লেখা অক্ষত আছে; ওই অংশের লেখা যাচাই করুন।"],localFallback:true};
    };
    for(let start=0;start<batches.length;start+=2){
     const end=Math.min(start+2,batches.length);
@@ -181,7 +184,7 @@
    }
    rows=allQuestions;warnings=allWarnings;parsedExam=selectedExam;
    if(!rows.length)throw Error("প্রশ্ন শনাক্ত হয়নি। OCR লেখা ও পৃষ্ঠার মান যাচাই করুন।");
-   render();msg("#smartMsg",batches.length+"টি অংশ দ্রুত বিশ্লেষণ করে "+rows.length+"টি প্রশ্ন পাওয়া গেছে। সব প্রশ্ন Preview-তে একত্র করা হয়েছে; উত্তর যাচাই করুন।");
+   render();msg("#smartMsg",batches.length+"টি অংশ থেকে "+rows.length+"টি প্রশ্ন পাওয়া গেছে। AI ব্যর্থ হলেও Script দিয়ে উদ্ধার চেষ্টা হয়েছে; উত্তর যাচাই করে খসড়া করুন।");
   }catch(e){msg("#smartMsg",e.message||"Smart Import ব্যর্থ হয়েছে।",true)}
   finally{button.disabled=false;button.textContent="প্রশ্ন ও উত্তর সাজান"}
  });
