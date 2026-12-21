@@ -277,3 +277,9 @@ html[data-theme="dark"] .cq-latest-card h3{color:color-mix(in srgb,var(--tone) 7
 /* ChakriQ primary navy tab color */
 .cq-bank-toolbar .cq-bank-tabs button.active{background:#102a56!important;border-color:#102a56!important;color:#fff!important}
 html[data-theme="dark"] .cq-bank-toolbar .cq-bank-tabs button.active{background:#102a56!important;border-color:#102a56!important;color:#fff!important}
+
+
+/* Keep the complete question-bank tab strip on ChakriQ main color in dark mode. */
+html[data-theme="dark"] .cq-bank-toolbar .cq-bank-tabs{background:#102a56!important;border:1px solid #102a56!important;border-radius:13px!important;padding:4px!important;}
+html[data-theme="dark"] .cq-bank-toolbar .cq-bank-tabs button{background:#102a56!important;border-color:#102a56!important;color:#fff!important;}
+html[data-theme="dark"] .cq-bank-toolbar .cq-bank-tabs button.active{background:#244574!important;border-color:#244574!important;color:#fff!important;}
