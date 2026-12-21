@@ -152,14 +152,13 @@ function renderOcrVisualPreview(){
  ocrVisualPages.forEach((page,index)=>{
   const sheet=document.createElement("article");sheet.className="ocr-page-sheet ocr-positioned-page";
   const ratio=(Number(page.width)||595)/(Number(page.height)||842);sheet.style.aspectRatio=ratio+" / 1";
-  const meta=document.createElement("div");meta.className="ocr-page-meta";meta.textContent=page.label||("সংগৃহীত লেখা · পৃষ্ঠা "+(index+1).toLocaleString("bn-BD"));sheet.append(meta);
-  root.append(sheet);
+  const meta=document.createElement("div");meta.className="ocr-page-meta";meta.textContent=page.label||("সংগৃহীত লেখা · পৃষ্ঠা "+(index+1).toLocaleString("bn-BD"));root.append(meta,sheet);
   const layer=document.createElement("div");layer.className="ocr-position-layer";
   (page.words||[]).forEach(word=>{
    if(!word.text)return;const span=document.createElement("span");span.className="ocr-layout-word";span.textContent=word.text;
    span.style.left=(Math.max(0,Math.min(1,word.x))*100)+"%";span.style.top=(Math.max(0,Math.min(1,word.y))*100)+"%";
    span.style.width=(Math.max(0.002,Math.min(1,word.w))*100)+"%";span.style.height=(Math.max(0.006,Math.min(1,word.h))*100)+"%";
-   if(word.font)span.style.fontSize=Math.max(7,word.font*sheet.clientHeight*0.82)+"px";
+   span.style.fontSize=Math.max(7,(word.font||word.h*1.2)*sheet.clientHeight*0.82)+"px";
    layer.append(span);
   });
   sheet.append(layer);
