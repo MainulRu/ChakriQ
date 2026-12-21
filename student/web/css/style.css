@@ -330,3 +330,8 @@ html[data-theme="dark"] .cq-bank-toolbar .cq-bank-tabs button.active{
 /* Keep all four corners of latest question-bank cards visibly rounded. */
 .cq-latest-grid>.cq-latest-card{box-sizing:border-box!important;border:1px solid color-mix(in srgb,var(--tone,var(--topic-1)) 25%,var(--line))!important;border-radius:14px!important;overflow:hidden!important;}
 .cq-latest-grid>.cq-latest-card:before{border-radius:14px 0 0 14px!important;}
+
+
+/* Question bank: keep tabs and search available while browsing sections. */
+.cq-bank-toolbar{position:sticky!important;top:68px!important;z-index:9!important;background:var(--surface,#f7f5fc)!important;padding:10px 0 12px!important;margin:0 0 22px!important;box-shadow:0 8px 14px -14px #172b4d80!important;}
+@media(max-width:580px){.cq-bank-toolbar{top:60px!important;padding:8px 0 10px!important;margin-bottom:18px!important}}
