@@ -255,3 +255,29 @@
     line-height: 1.2 !important;
   }
 }
+
+
+/* Mobile navigation labels: single line, bold, compact three-column layout. */
+@media screen and (max-width: 680px) {
+  #app .admin-layout > .sidebar > .side-link {
+    font-family: Inter, "Noto Sans Bengali", system-ui, sans-serif !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.2px !important;
+    white-space: nowrap !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    padding: 8px 2px !important;
+  }
+  #app .admin-layout > .sidebar > .side-link span {
+    display: inline-block !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.2px !important;
+  }
+}
