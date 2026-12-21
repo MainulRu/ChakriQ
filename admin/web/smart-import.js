@@ -32,21 +32,42 @@
   const btn=document.createElement("button");btn.type="button";btn.className="primary";btn.id="smartSave";btn.textContent="সম্পূর্ণ প্রশ্নগুলো খসড়া হিসেবে সংরক্ষণ করুন";btn.onclick=saveRows;box.appendChild(btn);refreshButton();
  }
  function refreshButton(){const b=$("#smartSave");if(b)b.disabled=!rows.some(valid)}
+ function splitIntoBatches(raw,maxChars=95000){
+  const pages=raw.split(/(?=\\n\\[(?:ফাইল|ছবি):)/g).filter(x=>x.trim());
+  const batches=[];let current="";
+  for(const page of (pages.length?pages:[raw])){
+   if(page.length>maxChars){
+    if(current.trim()){batches.push(current);current=""}
+    for(let i=0;i<page.length;i+=maxChars)batches.push(page.slice(i,i+maxChars));
+   }else if(current.length+page.length>maxChars){batches.push(current);current=page}
+   else current+=page;
+  }
+  if(current.trim())batches.push(current);
+  return batches;
+ }
  $("#smartParse")?.addEventListener("click",async()=>{
   const text=$("#extractedText")?.value||"";
-  if(text.trim().length<30){msg("#smartMsg","আগে PDF/ছবি থেকে OCR লেখা সংগ্রহ করুন।",true);return}
-  if(text.length>120000){msg("#smartMsg","একবারে সর্বোচ্চ ১,২০,০০০ অক্ষর বিশ্লেষণ করা যাবে। PDF ভাগ করে দিন।",true);return}
+  if(text.trim().length<30){msg("#smartMsg","আগে সম্পূর্ণ PDF/ছবি থেকে লেখা সংগ্রহ করুন।",true);return}
+  const batches=splitIntoBatches(text);
+  if(!batches.length){msg("#smartMsg","বিশ্লেষণের মতো লেখা পাওয়া যায়নি।",true);return}
   const button=$("#smartParse");button.disabled=true;button.textContent="AI প্রশ্নপত্র বিশ্লেষণ করছে…";
   try{
    if(!user)throw Error("প্রশাসক হিসেবে লগইন করুন।");
-   const idToken=await user.getIdToken(true),exam=examSnapshot();
-   const response=await fetch(API+"/questions/smart-import",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({text,subjectHint:clean($("#smartSubject").value),chapterHint:clean($("#smartChapter").value),answerKey:clean($("#smartAnswerKey").value),exam})});
-   const data=await response.json().catch(()=>({}));
-   if(!response.ok||!data.success)throw Error(data.message||"AI বিশ্লেষণ ব্যর্থ হয়েছে।");
-   rows=(data.questions||[]).map(q=>({...q,subject:clean(q.subject)||clean($("#smartSubject").value),chapter:clean(q.chapter)||clean($("#smartChapter").value),question: q.questionText,source:"ai-smart-import"}));
-   warnings=data.documentWarnings||[];
+   const exam=examSnapshot();
+   if(!exam.name)throw Error("প্রথমে প্রতিষ্ঠানভিত্তিক তথ্য থেকে পরীক্ষার নাম ও সাল সংরক্ষণ করুন।");
+   const idToken=await user.getIdToken(true),allQuestions=[],allWarnings=[];
+   for(let i=0;i<batches.length;i++){
+    msg("#smartMsg","PDF বিশ্লেষণ: অংশ "+(i+1)+"/"+batches.length+" · আগের অংশের ফলাফলও একত্র করা হচ্ছে…");
+    const response=await fetch(API+"/questions/smart-import",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({text:batches[i],subjectHint:clean($("#smartSubject").value),chapterHint:clean($("#smartChapter").value),answerKey:clean($("#smartAnswerKey").value),exam})});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok||!data.success)throw Error("অংশ "+(i+1)+" বিশ্লেষণ ব্যর্থ: "+(data.message||"AI সেবা ব্যর্থ হয়েছে।")+"। আবার চেষ্টা করলে OCR লেখা মুছবে না।");
+    const found=(data.questions||[]).map(q=>({...q,subject:clean(q.subject)||clean($("#smartSubject").value),chapter:clean(q.chapter)||clean($("#smartChapter").value),question:q.questionText,source:"ai-smart-import"}));
+    allQuestions.push(...found);
+    (data.documentWarnings||[]).forEach(w=>allWarnings.push("অংশ "+(i+1)+": "+w));
+   }
+   rows=allQuestions;warnings=allWarnings;
    if(!rows.length)throw Error("প্রশ্ন শনাক্ত হয়নি। OCR লেখা ও পৃষ্ঠার মান যাচাই করুন।");
-   render();msg("#smartMsg",rows.length+"টি প্রশ্ন AI দিয়ে আলাদা করা হয়েছে। প্রতিটি প্রশ্ন ও বিশেষ করে AI-অনুমান করা উত্তর যাচাই করুন।");
+   render();msg("#smartMsg",batches.length+"টি অংশ বিশ্লেষণ করে "+rows.length+"টি প্রশ্ন পাওয়া গেছে। সব প্রশ্ন Preview-তে একত্র করা হয়েছে; উত্তর যাচাই করুন।");
   }catch(e){msg("#smartMsg",e.message||"Smart Import ব্যর্থ হয়েছে।",true)}
   finally{button.disabled=false;button.textContent="AI দিয়ে প্রশ্ন ও উত্তর সাজান"}
  });
