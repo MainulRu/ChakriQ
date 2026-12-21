@@ -84,7 +84,7 @@
     const token=reorder(tokens[i]);
     if(!/[\u0980-\u09FF]/.test(token)){out.push(token);i++;continue}
     let j=i+1,run=[token],hasDetached=new RegExp("^"+matras).test(tokens[i]);
-    while(j<tokens.length&&/[\u0980-\u09FF]/.test(tokens[j])&&[...tokens[j]].length<=2){
+    while(j<tokens.length&&/[\u0980-\u09FF]/.test(tokens[j])&&([...tokens[j]].length<=2||([...tokens[j]].length<=4&&new RegExp("^"+matras).test(tokens[j])))){
      hasDetached=hasDetached||new RegExp("^"+matras).test(tokens[j]);
      run.push(reorder(tokens[j]));j++;
     }
