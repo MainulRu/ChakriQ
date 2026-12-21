@@ -4,11 +4,40 @@ service cloud.firestore {
     function signedInAs(uid) {
       return request.auth != null && request.auth.uid == uid;
     }
+    function role() {
+      return request.auth != null && request.auth.token.role is string ? request.auth.token.role : "";
+    }
+    function isSuperAdmin() {
+      return request.auth != null && request.auth.token.admin == true
+        && (role() == "super_admin" || request.auth.token.email == "mainul.ru.ac.bd@gmail.com");
+    }
     function isAdmin() {
-      return request.auth != null && request.auth.token.admin == true;
+      return request.auth != null && request.auth.token.admin == true
+        && (isSuperAdmin() || role() in ["admin", "question_editor", "moderator"]);
+    }
+    function canManageQuestions() {
+      return isSuperAdmin() || (request.auth.token.admin == true && role() in ["admin", "question_editor"]);
+    }
+    function canReviewQuestions() {
+      return isSuperAdmin() || (request.auth.token.admin == true && role() in ["admin", "moderator"]);
+    }
+    function canManageCore() {
+      return isSuperAdmin() || (request.auth.token.admin == true && role() == "admin");
     }
 
-    match /users/{uid}/profile/{profileId} {\n      allow read: if signedInAs(uid);\n      allow create, update: if signedInAs(uid) && profileId == "main"\n        && request.resource.data.keys().hasOnly(["displayName", "phone", "photoURL", "education", "targetJob", "updatedAt"])\n        && request.resource.data.displayName is string && request.resource.data.displayName.size() >= 2 && request.resource.data.displayName.size() <= 80\n        && request.resource.data.phone is string && request.resource.data.phone.size() <= 20\n        && request.resource.data.photoURL is string && request.resource.data.photoURL.size() <= 1000\n        && request.resource.data.education is string && request.resource.data.education.size() <= 120\n        && request.resource.data.targetJob is string && request.resource.data.targetJob.size() <= 120;\n      allow delete: if false;\n    }\n\n    match /users/{uid}/bookmarks/{questionId} {\n      allow read: if signedInAs(uid);\n      allow create: if signedInAs(uid) && request.resource.data.keys().hasOnly(["questionId", "questionText", "subjectId", "chapter", "createdAt"])\n        && request.resource.data.questionId == questionId && request.resource.data.questionText is string\n        && request.resource.data.questionText.size() <= 2000;\n      allow delete: if signedInAs(uid);\n      allow update: if false;\n    }\n\n    match /users/{uid}/practiceAttempts/{attemptId} {
+    match /users/{uid}/profile/{profileId} {
+      allow read: if signedInAs(uid);
+      allow create, update: if signedInAs(uid) && profileId == "main"
+        && request.resource.data.keys().hasOnly(["displayName", "phone", "photoURL", "education", "targetJob", "updatedAt"])
+        && request.resource.data.displayName is string && request.resource.data.displayName.size() >= 2 && request.resource.data.displayName.size() <= 80
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 20
+        && request.resource.data.photoURL is string && request.resource.data.photoURL.size() <= 1000
+        && request.resource.data.education is string && request.resource.data.education.size() <= 120
+        && request.resource.data.targetJob is string && request.resource.data.targetJob.size() <= 120;
+      allow delete: if false;
+    }
+
+    match /users/{uid}/bookmarks/{questionId} {\n      allow read: if signedInAs(uid);\n      allow create: if signedInAs(uid) && request.resource.data.keys().hasOnly(["questionId", "questionText", "subjectId", "chapter", "createdAt"])\n        && request.resource.data.questionId == questionId && request.resource.data.questionText is string\n        && request.resource.data.questionText.size() <= 2000;\n      allow delete: if signedInAs(uid);\n      allow update: if false;\n    }\n\n    match /users/{uid}/practiceAttempts/{attemptId} {
       // Practice attempts are written only by the trusted answer-check Worker.
       allow read: if signedInAs(uid);
       allow create, update, delete: if false;
@@ -17,7 +46,23 @@ service cloud.firestore {
     // Published questions are readable by students; only trusted custom-claim admins may write.
     match /questions/{questionId} {
       allow read: if isAdmin() || (resource.data.status == 'published' && resource.data.answerKeySeparated == true);
-      allow create: if isAdmin()
+      allow create: if canManageQuestions()
+        && request.resource.data.status in ['draft', 'review']
+        && request.resource.data.answerKeySeparated == true
+        && request.resource.data.questionText is string
+        && request.resource.data.questionText.size() > 0
+        && request.resource.data.questionText.size() <= 2000
+        && request.resource.data.subjectId is string
+        && request.resource.data.chapter is string
+        && request.resource.data.options is map
+        && request.resource.data.options.keys().hasAll(['A', 'B', 'C', 'D'])
+        && !request.resource.data.keys().hasAny(['correctOptionKey'])
+        && (request.resource.data.status != 'published' || (request.resource.data.verificationStatus == 'verified'
+          && request.resource.data.sourceMetadata is map
+          && request.resource.data.sourceMetadata.title is string
+          && request.resource.data.sourceMetadata.title.size() > 0
+          && request.resource.data.sourceMetadata.rightsStatus in ['official_public_release', 'licensed_permission', 'public_domain', 'original_content']));
+      allow update: if (canManageQuestions() || (canReviewQuestions() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "verificationStatus", "verifiedBy", "verifiedAt", "updatedAt", "reviewedBy"])))
         && request.resource.data.status in ['draft', 'review', 'published']
         && request.resource.data.answerKeySeparated == true
         && request.resource.data.questionText is string
@@ -33,29 +78,13 @@ service cloud.firestore {
           && request.resource.data.sourceMetadata.title is string
           && request.resource.data.sourceMetadata.title.size() > 0
           && request.resource.data.sourceMetadata.rightsStatus in ['official_public_release', 'licensed_permission', 'public_domain', 'original_content']));
-      allow update: if isAdmin()
-        && request.resource.data.status in ['draft', 'review', 'published']
-        && request.resource.data.answerKeySeparated == true
-        && request.resource.data.questionText is string
-        && request.resource.data.questionText.size() > 0
-        && request.resource.data.questionText.size() <= 2000
-        && request.resource.data.subjectId is string
-        && request.resource.data.chapter is string
-        && request.resource.data.options is map
-        && request.resource.data.options.keys().hasAll(['A', 'B', 'C', 'D'])
-        && !request.resource.data.keys().hasAny(['correctOptionKey'])
-        && (request.resource.data.status != 'published' || (request.resource.data.verificationStatus == 'verified'
-          && request.resource.data.sourceMetadata is map
-          && request.resource.data.sourceMetadata.title is string
-          && request.resource.data.sourceMetadata.title.size() > 0
-          && request.resource.data.sourceMetadata.rightsStatus in ['official_public_release', 'licensed_permission', 'public_domain', 'original_content']));
-      allow delete: if isAdmin();
+      allow delete: if canManageCore();
     }
 
     match /notifications/{notificationId} {
       allow read: if isAdmin() || (request.auth != null && resource.data.status == "published"
         && (resource.data.audience == "all" || resource.data.recipientUid == request.auth.uid));
-      allow create: if isAdmin()
+      allow create: if canManageCore()
         && request.resource.data.keys().hasOnly(["type", "title", "body", "link", "status", "audience", "recipientUid", "createdAt", "createdBy"])
         && request.resource.data.type in ["new_question", "new_model_test", "exam_result", "new_job", "application_deadline", "admin_announcement", "important_update"]
         && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 160
@@ -64,7 +93,7 @@ service cloud.firestore {
         && request.resource.data.status == "published" && request.resource.data.audience in ["all", "student"]
         && request.resource.data.createdBy == request.auth.uid
         && (request.resource.data.audience == "all" || request.resource.data.recipientUid is string);
-      allow update, delete: if isAdmin();
+      allow update, delete: if canManageCore();
     }
 
     match /users/{uid}/notificationReads/{notificationId} {
@@ -83,7 +112,7 @@ service cloud.firestore {
         && request.resource.data.body.size() > 0
         && request.resource.data.body.size() <= 5000
         && request.resource.data.status in ["draft", "published"];
-      allow update: if isAdmin()
+      allow update: if canManageCore()
         && request.resource.data.title is string
         && request.resource.data.title.size() > 0
         && request.resource.data.title.size() <= 160
@@ -91,7 +120,7 @@ service cloud.firestore {
         && request.resource.data.body.size() > 0
         && request.resource.data.body.size() <= 5000
         && request.resource.data.status in ["draft", "published"];
-      allow delete: if isAdmin();
+      allow delete: if canManageCore();
     }
 
     match /modelTests/{testId} {
@@ -178,12 +207,20 @@ service cloud.firestore {
     }
 
     match /examMetadata/{metadataId} {
-      allow read, create, update, delete: if isAdmin();
+      allow read: if isAdmin();
+      allow create, update, delete: if canManageCore();
     }
 
     // Answer keys are never readable from student clients.
     match /questionAnswers/{questionId} {
-      allow read, write: if isAdmin();
+      allow read: if isAdmin();
+      allow create, update: if canManageQuestions();
+      allow delete: if canManageCore();
+    }
+
+    match /adminAuditLogs/{logId} {
+      allow read: if isSuperAdmin();
+      allow write: if false;
     }
 
     match /{document=**} {
