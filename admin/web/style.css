@@ -205,3 +205,23 @@
     align-self: stretch !important;
   }
 }
+
+
+/* Mobile menu cards: content-sized compact cards, not fixed tall tiles. */
+@media screen and (max-width: 680px) {
+  #app .admin-layout > .sidebar > .side-link {
+    box-sizing: border-box !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 9px 8px !important;
+    gap: 6px !important;
+    line-height: 1.25 !important;
+    font-size: 12px !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  #app .admin-layout > .sidebar > .side-link span {
+    display: inline !important;
+    line-height: 1.25 !important;
+  }
+}
