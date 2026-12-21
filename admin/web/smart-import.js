@@ -33,7 +33,7 @@
  }
  function refreshButton(){const b=$("#smartSave");if(b)b.disabled=!rows.some(valid)}
  function splitIntoBatches(raw,maxChars=95000){
-  const pages=raw.split(/(?=\\n\\[(?:ফাইল|ছবি):)/g).filter(x=>x.trim());
+  const pages=raw.split(/(?=\n\[(?:ফাইল|ছবি):)/g).filter(x=>x.trim());
   const batches=[];let current="";
   for(const page of (pages.length?pages:[raw])){
    if(page.length>maxChars){
