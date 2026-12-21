@@ -95,10 +95,28 @@ async function renderSubjects(){
 }
 function renderBankQuestionList(items,title){
  const list=items.slice().sort((a,b)=>String(b.exam?.date||b.exam?.year||"").localeCompare(String(a.exam?.date||a.exam?.year||"")));
- bank.innerHTML='<div class="crumbs"><button id="backBankDashboard">প্রশ্ন ব্যাংক</button> / '+escapeHTML(title)+'</div>'+head(escapeHTML(title),list.length+"টি প্রকাশিত MCQ")+(list.length?'<div class="chapter-list">'+list.map((q,i)=>'<article class="chapter-tile"><span class="chapter-meta"><b>'+escapeHTML(q.subjectName||subjectLabels[q.subjectId]||q.subjectId)+' · '+escapeHTML(q.chapter)+'</b><small>'+escapeHTML(q.question.slice(0,105))+(q.question.length>105?"…":"")+'</small></span><button class="text-link" data-practice-q="'+escapeHTML(q.id)+'">অনুশীলন →</button></article>').join("")+'</div>':'<div class="empty-bank">এই বিভাগে প্রশ্ন নেই।</div>');
+ const optionLabels={A:"ক",B:"খ",C:"গ",D:"ঘ"};
+ const cards=list.map((q,i)=>'<article class="mcq-card cq-bank-mcq" data-qid="'+escapeHTML(q.id)+'"><div class="question-meta"><span class="meta-chip">'+escapeHTML(subjectLabels[q.subjectId]||q.subjectName||q.subjectId)+'</span><span class="meta-chip">'+escapeHTML(examTitle(q)||"প্রকাশিত প্রশ্ন")+'</span><span class="meta-chip">'+escapeHTML(q.difficulty||"সাধারণ")+'</span></div><h2 class="question-text">'+(i+1)+'. '+escapeHTML(q.question)+'</h2><div class="answer-list">'+Object.entries(q.options).map(([k,v])=>'<button class="answer-option" type="button" data-answer="'+k+'"><span class="option-key">'+optionLabels[k]+'</span>'+escapeHTML(v)+'</button>').join("")+'</div><div class="answer-feedback" data-feedback-for="'+escapeHTML(q.id)+'"></div><div class="question-actions"><button class="secondary-btn" type="button" data-bookmark-q="'+escapeHTML(q.id)+'">☆ বুকমার্ক</button></div></article>').join("");
+ bank.innerHTML='<div class="crumbs"><button id="backBankDashboard">প্রশ্ন ব্যাংক</button> / '+escapeHTML(title)+'</div>'+head(escapeHTML(title),list.length+"টি প্রকাশিত MCQ · প্রতিটি প্রশ্নের উত্তর আলাদাভাবে যাচাই করুন")+(list.length?'<div class="cq-question-stack">'+cards+'</div>':'<div class="empty-bank">এই বিভাগে প্রশ্ন নেই।</div>');
  $("#backBankDashboard").onclick=renderSubjects;
- bank.querySelectorAll("[data-practice-q]").forEach(b=>b.onclick=()=>{const q=list.find(x=>x.id===b.dataset.practiceQ);activeSubject={id:q.subjectId,name:q.subjectName||subjectLabels[q.subjectId]||q.subjectId,sub:"অনুশীলন",icon:"📘",chapters:[q.chapter]};renderQuestion(q.chapter,list.filter(x=>x.subjectId===q.subjectId&&x.chapter===q.chapter),list.filter(x=>x.subjectId===q.subjectId&&x.chapter===q.chapter).findIndex(x=>x.id===q.id))});
+ bank.querySelectorAll("[data-bookmark-q]").forEach(b=>{const q=list.find(x=>x.id===b.dataset.bookmarkQ);if(q){refreshBookmarkButton(q.id,b);b.onclick=()=>toggleBookmark(q,b)}});
+ bank.querySelectorAll(".cq-bank-mcq [data-answer]").forEach(b=>b.onclick=async()=>{
+  const card=b.closest(".cq-bank-mcq"),q=list.find(x=>x.id===card?.dataset.qid),feedback=card?.querySelector(".answer-feedback");
+  if(!q||!feedback)return;
+  if(!cqUser){feedback.className="answer-feedback show bad";feedback.textContent="উত্তর যাচাই ও ইতিহাস সংরক্ষণ করতে আগে লগইন করুন।";openAuth();return}
+  card.querySelectorAll("[data-answer]").forEach(x=>x.disabled=true);feedback.className="answer-feedback show";feedback.textContent="উত্তর যাচাই হচ্ছে…";
+  try{
+   const idToken=await cqUser.getIdToken(),r=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/check-answer",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({questionId:q.id,selectedOption:b.dataset.answer})}),data=await r.json().catch(()=>({}));
+   if(!r.ok||!data.success)throw Error(data.message||"উত্তর যাচাই করা যায়নি।");
+   const right=!!data.isCorrect,correct=data.correctOption||"";
+   b.classList.add(right?"correct":"wrong");
+   if(!right&&correct)card.querySelector('[data-answer="'+correct+'"]')?.classList.add("correct");
+   feedback.className="answer-feedback show "+(right?"good":"bad");
+   feedback.innerHTML=(right?"সঠিক উত্তর!":correct?"সঠিক উত্তর: "+escapeHTML(optionLabels[correct]||correct)+" — "+escapeHTML(q.options[correct]||""):"উত্তরটি সঠিক হয়নি।")+'<div class="explanation"><b>ব্যাখ্যা:</b> '+escapeHTML(q.explanation||"এই প্রশ্নের ব্যাখ্যা এখনো যোগ করা হয়নি।")+'</div>';
+  }catch(error){console.error("Answer check failed:",error);feedback.className="answer-feedback show bad";feedback.textContent=error.message;card.querySelectorAll("[data-answer]").forEach(x=>x.disabled=false)}
+ });
 }
+
 function openSubject(id){if(!activeSubject||activeSubject.id!==id)activeSubject=subjects.find(s=>s.id===id)||activeSubject;if(!activeSubject||activeSubject.id!==id){notify("বিষয়টি পাওয়া যায়নি।");renderSubjects();return}bank.innerHTML='<div class="crumbs"><button id="crumbBank">প্রশ্ন ব্যাংক</button> / '+activeSubject.name+'</div>'+head(activeSubject.name,"অধ্যায় নির্বাচন করুন")+'<div class="chapter-list">'+activeSubject.chapters.map((c,i)=>'<button class="chapter-tile" data-chapter="'+i+'"><span class="chapter-meta"><b>'+c+'</b><small>'+(id==="math"&&i===0?"১টি নমুনা প্রশ্ন":"প্রশ্ন যোগ হলে এখানে দেখাবে")+'</small></span><span class="arrow">→</span></button>').join("")+'</div>';$("#goBack").onclick=renderSubjects;$("#crumbBank").onclick=renderSubjects;bank.querySelectorAll("[data-chapter]").forEach(b=>b.onclick=()=>openChapter(Number(b.dataset.chapter)))}
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function loadPublishedQuestions(subjectIdFilter="",chapterFilter=""){
