@@ -9,35 +9,9 @@ service cloud.firestore {
     }
 
     match /users/{uid}/practiceAttempts/{attemptId} {
+      // Practice attempts are written only by the trusted answer-check Worker.
       allow read: if signedInAs(uid);
-      allow create: if signedInAs(uid)
-        && request.resource.data.keys().hasOnly([
-          'questionId', 'subjectId', 'chapter', 'selectedOption',
-          'correctOption', 'isCorrect', 'attemptedAt'
-        ])
-        && request.resource.data.keys().hasAll([
-          'questionId', 'subjectId', 'chapter', 'selectedOption',
-          'correctOption', 'isCorrect', 'attemptedAt'
-        ])
-        && request.resource.data.questionId is string
-        && request.resource.data.questionId.size() > 0
-        && request.resource.data.questionId.size() <= 120
-        && request.resource.data.subjectId is string
-        && request.resource.data.subjectId.size() <= 40
-        && request.resource.data.chapter is string
-        && request.resource.data.chapter.size() <= 120
-        && request.resource.data.selectedOption in ['A', 'B', 'C', 'D']
-        && request.resource.data.correctOption in ['A', 'B', 'C', 'D']
-        && exists(/databases/$(database)/documents/questions/$(request.resource.data.questionId))
-        && get(/databases/$(database)/documents/questions/$(request.resource.data.questionId)).data.status == 'published'
-        && request.resource.data.correctOption ==
-          get(/databases/$(database)/documents/questions/$(request.resource.data.questionId)).data.correctOptionKey
-        && request.resource.data.isCorrect is bool
-        && request.resource.data.isCorrect ==
-          (request.resource.data.selectedOption ==
-            get(/databases/$(database)/documents/questions/$(request.resource.data.questionId)).data.correctOptionKey)
-        && request.resource.data.attemptedAt == request.time;
-      allow update, delete: if false;
+      allow create, update, delete: if false;
     }
 
     // Published questions are readable by students; only trusted custom-claim admins may write.
@@ -52,7 +26,7 @@ service cloud.firestore {
         && request.resource.data.chapter is string
         && request.resource.data.options is map
         && request.resource.data.options.keys().hasAll(['A', 'B', 'C', 'D'])
-        && request.resource.data.correctOptionKey in ['A', 'B', 'C', 'D'];
+        && !request.resource.data.keys().hasAny(['correctOptionKey']);
       allow update: if isAdmin()
         && request.resource.data.status in ['draft', 'review', 'published']
         && request.resource.data.questionText is string
@@ -64,6 +38,11 @@ service cloud.firestore {
         && request.resource.data.options.keys().hasAll(['A', 'B', 'C', 'D'])
         && request.resource.data.correctOptionKey in ['A', 'B', 'C', 'D'];
       allow delete: if isAdmin();
+    }
+
+    // Answer keys are never readable from student clients.
+    match /questionAnswers/{questionId} {
+      allow read, write: if isAdmin();
     }
 
     match /{document=**} {
