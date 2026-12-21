@@ -145,7 +145,7 @@ async function loadPreviousQuestions(){
  const view=$("#previousView");view.innerHTML=head("বিগত পরীক্ষার প্রশ্ন","পরীক্ষা, সাল ও সেট অনুযায়ী প্রকাশিত প্রশ্ন",false)+'<div class="empty-bank">প্রশ্ন লোড হচ্ছে…</div>';
  try{
   const all=await loadPublishedQuestions(),items=all.filter(q=>q.exam&&q.exam.name),groups=new Map();
-  items.forEach(q=>{const e=q.exam,k=[e.name,e.year||"",e.stage||"",e.set||""].join("|");if(!groups.has(k))groups.set(k,{exam:e,questions:[]});groups.get(k).questions.push(q)});
+  items.forEach(q=>{const e=q.exam,k=[e.name,e.year||"",e.stage||"",e.set||"",q.subjectId].join("|");if(!groups.has(k))groups.set(k,{exam:e,subjectId:q.subjectId,questions:[]});groups.get(k).questions.push(q)});
   const list=[...groups.values()].sort((a,b)=>Number(b.exam.year||0)-Number(a.exam.year||0));
   view.innerHTML=head("বিগত পরীক্ষার প্রশ্ন",items.length+"টি প্রশ্ন · "+list.length+"টি পরীক্ষা",false)+(list.length?list.map((g,i)=>'<section class="previous-group"><h3>'+escapeHTML(g.exam.name)+'</h3><p>'+escapeHTML([g.exam.year,g.exam.stage,g.exam.set].filter(Boolean).join(" · "))+' · '+g.questions.length+'টি প্রশ্ন</p><button class="primary-btn" data-prev-group="'+i+'">প্রশ্নগুলো অনুশীলন করুন</button></section>').join(""):'<div class="empty-bank">পরীক্ষার তথ্যসহ প্রশ্ন প্রকাশিত হলে এখানে দেখা যাবে।</div>');
   [...view.querySelectorAll("[data-prev-group]")].forEach((b,i)=>b.onclick=()=>{const g=list[i],first=g.questions[0],sub=subjects.find(x=>x.id===first.subjectId);if(!sub){notify("এই প্রশ্নের বিষয় শনাক্ত করা যায়নি।");return}activeSubject=sub;showBank();renderQuestion(first.chapter,g.questions,0)});
