@@ -51,7 +51,7 @@
   const btn=document.createElement("button");btn.type="button";btn.className="primary";btn.id="smartSave";btn.textContent="সম্পূর্ণ প্রশ্নগুলো খসড়া হিসেবে সংরক্ষণ করুন";btn.onclick=saveRows;box.appendChild(btn);refreshButton();
  }
  function refreshButton(){const b=$("#smartSave");if(b)b.disabled=!rows.some(valid)}
- function splitIntoBatches(raw,maxChars=2800){
+ function splitIntoBatches(raw,maxChars=1000){
   // Keep page headers and question blocks together; split on question-number
   // boundaries before falling back to line boundaries. Small overlap helps
   // recover a question whose stem/options straddle a page boundary.
@@ -82,7 +82,7 @@
   }
   flush();return batches;
  }
- const waitBetweenAiBatches=()=>new Promise(resolve=>setTimeout(resolve,18000));
+ const waitBetweenAiBatches=()=>new Promise(resolve=>setTimeout(resolve,30000));
  $("#smartParse")?.addEventListener("click",async()=>{
   const text=$("#extractedText")?.value||"";
   if(text.trim().length<30){msg("#smartMsg","আগে সম্পূর্ণ PDF/ছবি থেকে লেখা সংগ্রহ করুন।",true);return}
@@ -108,7 +108,7 @@
       lastError=data.message||("HTTP "+response.status);
       if(![408,425,429,500,502,503,504].includes(response.status)||attempt===2)break;
      }catch(err){lastError=err.message||"Network error";if(attempt===2)break}
-     const delay=12000*(attempt+1);msg("#smartMsg","AI সাময়িকভাবে ব্যস্ত। "+Math.round(delay/1000)+" সেকেন্ড পরে আবার চেষ্টা হচ্ছে…");await new Promise(resolve=>setTimeout(resolve,delay));
+     const delay=30000*(attempt+1);msg("#smartMsg","AI সাময়িকভাবে ব্যস্ত। "+Math.round(delay/1000)+" সেকেন্ড পরে আবার চেষ্টা হচ্ছে…");await new Promise(resolve=>setTimeout(resolve,delay));
      idToken=await user.getIdToken(true);
     }
     if(!response?.ok||!data?.success){const diagnostic=data?.diagnosticId?" (ডায়াগনস্টিক ID: "+data.diagnosticId+")":"";throw Error("অংশ "+(i+1)+" বিশ্লেষণ ব্যর্থ: "+(lastError||"AI সেবা ব্যর্থ হয়েছে।")+diagnostic+"। OCR লেখা ও আগের অংশের ফলাফল অক্ষত আছে।");}
