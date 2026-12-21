@@ -121,6 +121,31 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    match /subjects/{subjectId} {
+      allow read: if isAdmin() || resource.data.active == true;
+      allow create: if isAdmin()
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 80;
+      allow update: if isAdmin()
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 80;
+      allow delete: if isAdmin();
+      match /chapters/{chapterId} {
+        allow read: if isAdmin() || get(/databases/$(database)/documents/subjects/$(subjectId)).data.active == true;
+        allow create: if isAdmin()
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 100;
+        allow update: if isAdmin()
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 100;
+        allow delete: if isAdmin();
+      }
+    }
+
     match /examMetadata/{metadataId} {
       allow read, create, update, delete: if isAdmin();
     }
