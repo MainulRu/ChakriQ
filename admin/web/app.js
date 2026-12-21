@@ -64,7 +64,7 @@ function repairBanglaOcrText(value){
    let token=tokens[i];
    if(!bangla.test(token)){out.push(token);i++;continue}
    let j=i+1,run=[token],hasDetached=matras.test(tokens[i]);
-   while(j<tokens.length&&bangla.test(tokens[j])&&([...tokens[j]].length<=2||([...tokens[j]].length<=4&&matras.test(tokens[j]))){
+   while(j<tokens.length&&bangla.test(tokens[j])&&([...tokens[j]].length<=2||([...tokens[j]].length<=4&&matras.test(tokens[j])))){
     hasDetached=hasDetached||matras.test(tokens[j]);run.push(tokens[j]);j++;
    }
    if(run.length>=3&&hasDetached)out.push(run.join("").normalize("NFC"));
