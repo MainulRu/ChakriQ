@@ -7,6 +7,9 @@ APP_ENV = "production"
 BREVO_SENDER_EMAIL = "mainul.ru.ac.bd@gmail.com"
 FIREBASE_WEB_API_KEY = "AIzaSyCRQfCSb9NyZTqo9XMqZ57SS_iQn220ydk"
 
+[ai]
+binding = "AI"
+
 [[d1_databases]]
 binding = "OTP_DB"
 database_name = "chakriq-auth-otp-db"
