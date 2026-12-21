@@ -77,7 +77,7 @@ async function loadModelTests(){
 }
 $("#modelTestForm")?.addEventListener("submit",async e=>{
  e.preventDefault();const id=$("#modelTestId").value,title=clean($("#modelTestTitle").value),durationMinutes=Number($("#modelTestDuration").value),questionIds=[...$("#modelQuestionPicker").querySelectorAll('input[type="checkbox"]:checked')].map(x=>x.value);
- if(!title||!Number.isInteger(durationMinutes)||durationMinutes<1||durationMinutes>240||!questionIds.length){msg("#modelTestMsg","নাম, ১–২৪০ মিনিট সময় এবং অন্তত একটি প্রশ্ন নির্বাচন করুন।",true);return}
+ if(!title||!Number.isInteger(durationMinutes)||durationMinutes<1||durationMinutes>240||!questionIds.length||questionIds.length>100){msg("#modelTestMsg","নাম, ১–২৪০ মিনিট সময় এবং ১–১০০টি প্রশ্ন নির্বাচন করুন।",true);return}
  const data={title,durationMinutes,description:clean($("#modelTestDescription").value),questionIds,status:"draft",updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
  try{if(id)await db.collection("modelTests").doc(id).update(data);else await db.collection("modelTests").add({...data,createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid});msg("#modelTestMsg","মডেল টেস্ট খসড়া হিসেবে সংরক্ষিত হয়েছে।");e.target.reset();$("#modelTestId").value="";$("#modelTestDuration").value=30;$("#saveModelTest").textContent="মডেল টেস্ট খসড়া করুন";await loadModelQuestionPicker();await loadModelTests()}catch(err){msg("#modelTestMsg","সংরক্ষণ ব্যর্থ: "+err.message,true)}
 });
