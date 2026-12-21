@@ -51,7 +51,7 @@ async function smartImport(req:Request,env:Env){
  // Provider 1: Groq; the encrypted key is stored as a Cloudflare Worker Secret.
  if(env.GROQ_API_KEY){
   try{
-   const r=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{authorization:"Bearer "+env.GROQ_API_KEY,"content-type":"application/json"},body:JSON.stringify({model:"openai/gpt-oss-20b",messages:chatMessages,temperature:0.1,max_completion_tokens:12000,response_format:{type:"json_object"}}),signal:AbortSignal.timeout(45000)});
+   const r=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{authorization:"Bearer "+env.GROQ_API_KEY,"content-type":"application/json"},body:JSON.stringify({model:"openai/gpt-oss-20b",messages:chatMessages,temperature:0.1,max_completion_tokens:3500,response_format:{type:"json_object"}}),signal:AbortSignal.timeout(45000)});
    const d=await r.json().catch(()=>({})) as any;const content=String(d.choices?.[0]?.message?.content||"").trim();
    if(r.ok&&content){parsed=JSON.parse(content);provider="groq";usage=d.usage||null;console.log("Smart Import provider success: Groq")}
    else{const detail=d.error?.message||d.error?.code||"empty response";failures.push("Groq HTTP "+r.status);logImportProvider(req,env,"groq",r.status,detail)}
@@ -60,7 +60,7 @@ async function smartImport(req:Request,env:Env){
  // Provider 2: Cloudflare Workers AI binding.
  if(!parsed&&env.AI&&typeof env.AI.run==="function"){
   try{
-   const result=await Promise.race([env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast",{messages:chatMessages,temperature:0.1,max_tokens:12000}),new Promise((_,reject)=>setTimeout(()=>reject(new Error("Cloudflare AI timeout")),45000))]) as any;
+   const result=await Promise.race([env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast",{messages:chatMessages,temperature:0.1,max_tokens:3500}),new Promise((_,reject)=>setTimeout(()=>reject(new Error("Cloudflare AI timeout")),45000))]) as any;
    const content=String(result?.response||result?.result?.response||"").trim();
    if(content){parsed=JSON.parse(content);provider="cloudflare";usage=result?.usage||null;console.log("Smart Import provider success: Cloudflare Workers AI")}
    else{failures.push("Cloudflare Workers AI empty response");logImportProvider(req,env,"cloudflare","empty_response","Workers AI returned no response text")}
@@ -69,7 +69,7 @@ async function smartImport(req:Request,env:Env){
  // Provider 3: Gemini. Quota/provider errors fall through to the next configured option.
  if(!parsed&&env.GEMINI_API_KEY){
   try{
-   const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":env.GEMINI_API_KEY},body:JSON.stringify({systemInstruction:{parts:[{text:systemPrompt}]},contents:[{role:"user",parts:[{text:userPrompt}]}],generationConfig:{temperature:0.1,maxOutputTokens:12000,responseMimeType:"application/json"}}),signal:AbortSignal.timeout(45000)});
+   const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":env.GEMINI_API_KEY},body:JSON.stringify({systemInstruction:{parts:[{text:systemPrompt}]},contents:[{role:"user",parts:[{text:userPrompt}]}],generationConfig:{temperature:0.1,maxOutputTokens:3500,responseMimeType:"application/json"}}),signal:AbortSignal.timeout(45000)});
    const d=await r.json().catch(()=>({})) as any;const content=(d.candidates?.[0]?.content?.parts||[]).map((p:any)=>p.text||"").join("").trim();
    if(r.ok&&content){parsed=JSON.parse(content);provider="gemini";usage=d.usageMetadata||null;console.log("Smart Import provider success: Gemini")}
    else{const detail=d.error?.message||d.error?.status||"empty response";failures.push("Gemini HTTP "+r.status);logImportProvider(req,env,"gemini",r.status,detail)}
@@ -78,7 +78,7 @@ async function smartImport(req:Request,env:Env){
  // Optional legacy OpenAI fallback preserves existing deployments while providers are migrated.
  if(!parsed&&env.OPENAI_API_KEY){
   try{
-   const r=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{authorization:"Bearer "+env.OPENAI_API_KEY,"content-type":"application/json"},body:JSON.stringify({model:env.OPENAI_MODEL||"gpt-4o-mini",temperature:0.1,response_format:{type:"json_object"},max_tokens:12000,messages:chatMessages}),signal:AbortSignal.timeout(45000)});
+   const r=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{authorization:"Bearer "+env.OPENAI_API_KEY,"content-type":"application/json"},body:JSON.stringify({model:env.OPENAI_MODEL||"gpt-4o-mini",temperature:0.1,response_format:{type:"json_object"},max_tokens:3500,messages:chatMessages}),signal:AbortSignal.timeout(45000)});
    const d=await r.json().catch(()=>({})) as any;const content=String(d.choices?.[0]?.message?.content||"").trim();
    if(r.ok&&content){parsed=JSON.parse(content);provider="openai";usage=d.usage||null;console.log("Smart Import provider success: OpenAI fallback")}
    else{const detail=d.error?.message||"empty response";failures.push("OpenAI HTTP "+r.status);logImportProvider(req,env,"openai",r.status,detail)}
