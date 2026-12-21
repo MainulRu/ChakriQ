@@ -201,6 +201,15 @@ async function loadNotices(){
 $("#noticeForm")?.addEventListener("submit",async e=>{e.preventDefault();const id=$("#noticeId").value,title=clean($("#noticeTitle").value),body=clean($("#noticeBody").value);if(!title||!body){msg("#noticeMsg","শিরোনাম ও বিস্তারিত লিখুন।",true);return}const data={title,body,status:"draft",updatedAt:firebase.firestore.FieldValue.serverTimestamp()};try{if(id)await db.collection("notices").doc(id).update(data);else await db.collection("notices").add({...data,createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid});msg("#noticeMsg","নোটিশ খসড়া হিসেবে সংরক্ষিত হয়েছে।");e.target.reset();$("#noticeId").value="";$("#saveNotice").textContent="খসড়া সংরক্ষণ";await loadNotices()}catch(err){msg("#noticeMsg","সংরক্ষণ ব্যর্থ: "+err.message,true)}});
 $("#resetNotice")?.addEventListener("click",()=>{$("#noticeForm").reset();$("#noticeId").value="";$("#saveNotice").textContent="খসড়া সংরক্ষণ"});
 
+$("#notificationForm")?.addEventListener("submit",async e=>{
+ e.preventDefault();const type=$("#notificationType").value,title=clean($("#notificationTitle").value),body=clean($("#notificationBody").value),link=clean($("#notificationLink").value);
+ if(!title||!body){msg("#notificationMsg","শিরোনাম ও বিস্তারিত লিখুন।",true);return}
+ if(link&&!/^https:\/\//i.test(link)){msg("#notificationMsg","লিংক অবশ্যই https দিয়ে শুরু হতে হবে।",true);return}
+ const button=$("#sendNotification");button.disabled=true;
+ try{await db.collection("notifications").add({type,title,body,link,status:"published",audience:"all",createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid});msg("#notificationMsg","নোটিফিকেশন শিক্ষার্থীদের কাছে পাঠানো হয়েছে।");e.target.reset()}
+ catch(err){msg("#notificationMsg","পাঠানো যায়নি: "+err.message,true)}finally{button.disabled=false}
+});
+
 let previousQuestionCache=[];
 async function loadAdminPreviousQuestions(){
  const box=$("#previousQuestionList");if(!box)return;box.textContent="বিগত প্রশ্ন লোড হচ্ছে…";
