@@ -37,7 +37,16 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    match /users/{uid}/bookmarks/{questionId} {\n      allow read: if signedInAs(uid);\n      allow create: if signedInAs(uid) && request.resource.data.keys().hasOnly(["questionId", "questionText", "subjectId", "chapter", "createdAt"])\n        && request.resource.data.questionId == questionId && request.resource.data.questionText is string\n        && request.resource.data.questionText.size() <= 2000;\n      allow delete: if signedInAs(uid);\n      allow update: if false;\n    }\n\n    match /users/{uid}/practiceAttempts/{attemptId} {
+    match /users/{uid}/bookmarks/{questionId} {
+      allow read: if signedInAs(uid);
+      allow create: if signedInAs(uid) && request.resource.data.keys().hasOnly(["questionId", "questionText", "subjectId", "chapter", "createdAt"])
+        && request.resource.data.questionId == questionId && request.resource.data.questionText is string
+        && request.resource.data.questionText.size() <= 2000;
+      allow delete: if signedInAs(uid);
+      allow update: if false;
+    }
+
+    match /users/{uid}/practiceAttempts/{attemptId} {
       // Practice attempts are written only by the trusted answer-check Worker.
       allow read: if signedInAs(uid);
       allow create, update, delete: if false;
@@ -104,7 +113,7 @@ service cloud.firestore {
 
     match /notices/{noticeId} {
       allow read: if isAdmin() || resource.data.status == "published";
-      allow create: if isAdmin()
+      allow create: if canManageCore()
         && request.resource.data.title is string
         && request.resource.data.title.size() > 0
         && request.resource.data.title.size() <= 160
@@ -125,7 +134,7 @@ service cloud.firestore {
 
     match /modelTests/{testId} {
       allow read: if isAdmin() || resource.data.status == "published";
-      allow create: if isAdmin()
+      allow create: if canManageCore()
         && request.resource.data.title is string
         && request.resource.data.title.size() > 0
         && request.resource.data.title.size() <= 140
@@ -136,7 +145,7 @@ service cloud.firestore {
         && request.resource.data.questionIds.size() > 0
         && request.resource.data.questionIds.size() <= 100
         && request.resource.data.status in ["draft", "published"];
-      allow update: if isAdmin()
+      allow update: if canManageCore()
         && request.resource.data.title is string
         && request.resource.data.title.size() > 0
         && request.resource.data.title.size() <= 140
@@ -147,7 +156,7 @@ service cloud.firestore {
         && request.resource.data.questionIds.size() > 0
         && request.resource.data.questionIds.size() <= 100
         && request.resource.data.status in ["draft", "published"];
-      allow delete: if isAdmin();
+      allow delete: if canManageCore();
     }
 
     match /users/{uid}/modelTestSessions/{testId} {
@@ -162,7 +171,7 @@ service cloud.firestore {
 
     match /jobCirculars/{circularId} {
       allow read: if isAdmin() || resource.data.status == "published";
-      allow create: if isAdmin()
+      allow create: if canManageCore()
         && request.resource.data.title is string
         && request.resource.data.title.size() > 0
         && request.resource.data.title.size() <= 140
@@ -170,7 +179,7 @@ service cloud.firestore {
         && request.resource.data.organization.size() > 0
         && request.resource.data.organization.size() <= 140
         && request.resource.data.status in ["draft", "published"];
-      allow update: if isAdmin()
+      allow update: if canManageCore()
         && request.resource.data.title is string
         && request.resource.data.title.size() > 0
         && request.resource.data.title.size() <= 140
@@ -178,31 +187,31 @@ service cloud.firestore {
         && request.resource.data.organization.size() > 0
         && request.resource.data.organization.size() <= 140
         && request.resource.data.status in ["draft", "published"];
-      allow delete: if isAdmin();
+      allow delete: if canManageCore();
     }
 
     match /subjects/{subjectId} {
       allow read: if isAdmin() || resource.data.active == true;
-      allow create: if isAdmin()
+      allow create: if canManageCore()
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0
         && request.resource.data.name.size() <= 80;
-      allow update: if isAdmin()
+      allow update: if canManageCore()
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0
         && request.resource.data.name.size() <= 80;
-      allow delete: if isAdmin();
+      allow delete: if canManageCore();
       match /chapters/{chapterId} {
         allow read: if isAdmin() || get(/databases/$(database)/documents/subjects/$(subjectId)).data.active == true;
-        allow create: if isAdmin()
+        allow create: if canManageCore()
           && request.resource.data.name is string
           && request.resource.data.name.size() > 0
           && request.resource.data.name.size() <= 100;
-        allow update: if isAdmin()
+        allow update: if canManageCore()
           && request.resource.data.name is string
           && request.resource.data.name.size() > 0
           && request.resource.data.name.size() <= 100;
-        allow delete: if isAdmin();
+        allow delete: if canManageCore();
       }
     }
 
