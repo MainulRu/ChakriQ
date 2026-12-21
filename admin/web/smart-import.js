@@ -103,7 +103,7 @@
   // Numeric option labels (1-4) are converted only when a clear option sequence follows a question stem.
   const optionLines=text.split("\n");
   const numericOptionRe=/^\s*[（(]?([1-4])[)）.、,:：-]\s*(.+?)\s*$/;
-  const hasQuestionStem=line=>/[\\p{L}]{5}/u.test(String(line||""))&&!/^\s*(?:(?:প্রশ্ন\\s*)?\\d{1,3}[.)।:-])/.test(line||"");
+  const hasQuestionStem=line=>/[A-Za-zঅ-হ]{5}/.test(String(line||""));
   for(let i=1;i<optionLines.length;i++){
    const prev=optionLines[i-1],first=optionLines[i].match(numericOptionRe);
    if(!first||first[1]!=="1"||!hasQuestionStem(prev))continue;
