@@ -37,6 +37,26 @@ $("#migrateAnswerKeys")?.addEventListener("click",()=>{if(confirm("সব প্
 
 
 
+
+let previousQuestionCache=[];
+async function loadAdminPreviousQuestions(){
+ const box=$("#previousQuestionList");if(!box)return;box.textContent="বিগত প্রশ্ন লোড হচ্ছে…";
+ try{
+  const snap=await db.collection("questions").where("status","==","published").where("answerKeySeparated","==",true).limit(500).get();
+  previousQuestionCache=snap.docs.map(d=>({id:d.id,ref:d.ref,...d.data()})).filter(q=>q.exam&&q.exam.name);
+  renderAdminPreviousQuestions();
+ }catch(e){box.textContent="বিগত প্রশ্ন লোড হয়নি: "+e.message}
+}
+function renderAdminPreviousQuestions(){
+ const box=$("#previousQuestionList"),name=clean($("#previousExamFilter").value).toLocaleLowerCase(),year=clean($("#previousYearFilter").value);
+ const rows=previousQuestionCache.filter(q=>(!name||String(q.exam?.name||"").toLocaleLowerCase().includes(name))&&(!year||String(q.exam?.year||"")===year));
+ box.innerHTML=rows.length?rows.map(q=>'<article class="reviewitem"><span class="tag">প্রকাশিত</span><p>'+esc(q.exam?.name||"")+' · '+esc(q.exam?.year||"সাল নেই")+' · '+esc(q.exam?.stage||"")+' · '+esc(q.exam?.set||"")+'</p><p>'+esc(q.subject||q.subjectId)+' · '+esc(q.chapter)+'</p><h3>'+esc(q.questionText)+'</h3><div class="actions"><button class="secondary" data-prev-review="'+q.id+'">পর্যালোচনায় পাঠান</button><button class="danger" data-prev-delete="'+q.id+'">মুছুন</button></div></article>').join(""):'<div class="empty">এই ফিল্টারে কোনো বিগত প্রশ্ন পাওয়া যায়নি।</div>';
+ box.querySelectorAll("[data-prev-review]").forEach(b=>b.onclick=async()=>{try{await db.collection("questions").doc(b.dataset.prevReview).update({status:"review",updatedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:user.uid});await loadAdminPreviousQuestions();await loadReview()}catch(e){alert("পর্যালোচনায় পাঠানো যায়নি: "+e.message)}});
+ box.querySelectorAll("[data-prev-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("প্রশ্ন ও তার উত্তর মুছে ফেলবেন?"))return;try{const id=b.dataset.prevDelete,batch=db.batch();batch.delete(db.collection("questions").doc(id));batch.delete(db.collection("questionAnswers").doc(id));await batch.commit();await loadAdminPreviousQuestions()}catch(e){alert("মুছে ফেলা যায়নি: "+e.message)}});
+}
+$("#filterPreviousQuestions")?.addEventListener("click",renderAdminPreviousQuestions);
+$("#clearPreviousFilter")?.addEventListener("click",()=>{$("#previousExamFilter").value="";$("#previousYearFilter").value="";renderAdminPreviousQuestions()});
+
 let modelQuestionCache=[];
 async function loadModelQuestionPicker(selected=[]){
  const box=$("#modelQuestionPicker");if(!box)return;box.textContent="প্রকাশিত প্রশ্ন আনা হচ্ছে…";
@@ -87,6 +107,6 @@ $("#circularForm")?.addEventListener("submit",async e=>{
 $("#resetCircular")?.addEventListener("click",()=>{$("#circularForm").reset();$("#circularId").value="";$("#saveCircular").textContent="খসড়া সংরক্ষণ"});
 
 const adminPages={"students":["শিক্ষার্থী ব্যবস্থাপনা","শিক্ষার্থীর তালিকা, অ্যাকাউন্ট অবস্থা ও Block/Unblock পরিচালনার জন্য নিরাপদ student API ও Firestore rules প্রয়োজন।"],"exams":["পরীক্ষা ও মডেল টেস্ট","পরীক্ষা তৈরি, সময়সীমা, প্রশ্ন বণ্টন ও ফলাফল প্রকাশের backend এখনো যুক্ত হয়নি।"],"subjects":["বিষয় ও অধ্যায়","বিষয় ও অধ্যায়ের master data তৈরি করে Question Bank-এর সঙ্গে সংযুক্ত করা হবে।"],"previous":["বিগত বছরের প্রশ্ন","বিগত বছরের প্রশ্ন আলাদা করে পরীক্ষা, সাল ও সেট অনুযায়ী সাজানো হবে।"],"notices":["নোটিশ ও বিজ্ঞপ্তি","নোটিশ তৈরি এবং শিক্ষার্থীদের কাছে notification পাঠানোর ব্যবস্থা যুক্ত হবে।"],"subscription":["সাবস্ক্রিপশন","Premium plan, subscription status ও payment verification যুক্ত করা হবে।"],"reports":["প্রতিবেদন ও বিশ্লেষণ","শিক্ষার্থীর প্রস্তুতি, পরীক্ষা ও ব্যবহারের বাস্তব তথ্য থেকে রিপোর্ট তৈরি হবে।"],"admins":["প্রশাসক ও দায়িত্ব","Super Admin, Full Admin ও Limited Admin-এর role-based permission যুক্ত করা হবে।"],"logs":["কার্যক্রমের নথি","কে কখন কোন তথ্য তৈরি, পরিবর্তন বা মুছে ফেলেছে তার audit log সংরক্ষণ করা হবে।"],"settings":["সেটিংস","অ্যাপের সাধারণ কনফিগারেশন ও প্রশাসনিক সেটিংস এখানে থাকবে।"]};
-function showAdminPage(page){document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.querySelectorAll(".page-view").forEach(s=>s.hidden=true);if(page==="overview"){$("#page-overview").hidden=false;return}if(page==="questions"){$("#questionStudio").hidden=false;activate("manual");return}if(page==="circulars"){$("#page-circulars").hidden=false;loadCirculars();return}if(page==="exams"){$("#page-exams").hidden=false;loadModelQuestionPicker();loadModelTests();return}const info=adminPages[page];if(info){$("#placeholderTitle").textContent=info[0];$("#placeholderDescription").textContent=info[1];$("#page-placeholder").hidden=false}}
+function showAdminPage(page){document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.querySelectorAll(".page-view").forEach(s=>s.hidden=true);if(page==="overview"){$("#page-overview").hidden=false;return}if(page==="questions"){$("#questionStudio").hidden=false;activate("manual");return}if(page==="circulars"){$("#page-circulars").hidden=false;loadCirculars();return}if(page==="exams"){$("#page-exams").hidden=false;loadModelQuestionPicker();loadModelTests();return}if(page==="previous"){$("#page-previous").hidden=false;loadAdminPreviousQuestions();return}const info=adminPages[page];if(info){$("#placeholderTitle").textContent=info[0];$("#placeholderDescription").textContent=info[1];$("#page-placeholder").hidden=false}}
 document.querySelectorAll(".side-link").forEach(b=>b.addEventListener("click",()=>showAdminPage(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showAdminPage(b.dataset.go)));
