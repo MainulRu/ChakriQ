@@ -110,13 +110,50 @@ function pdfItemsToText(items){
   return result.replace(/\s+/g," ").trim();
  }).filter(Boolean).join("\n");
 }
+let previewPdf=null,previewPage=1,previewRenderTask=null;
+async function renderOriginalPdfPage(){
+ const canvas=$("#pdfPreviewCanvas"),status=$("#pdfPreviewStatus"),label=$("#pdfPageLabel");
+ if(!previewPdf||!canvas)return;
+ try{
+  if(previewRenderTask){try{previewRenderTask.cancel()}catch(e){}previewRenderTask=null}
+  const page=await previewPdf.getPage(previewPage),base=page.getViewport({scale:1});
+  const stage=canvas.parentElement,available=Math.max(280,stage.clientWidth-24),scale=Math.min(2,available/base.width);
+  const viewport=page.getViewport({scale}),ratio=Math.min(2,window.devicePixelRatio||1),ctx=canvas.getContext("2d");
+  canvas.width=Math.floor(viewport.width*ratio);canvas.height=Math.floor(viewport.height*ratio);
+  canvas.style.width=Math.floor(viewport.width)+"px";canvas.style.height=Math.floor(viewport.height)+"px";
+  previewRenderTask=page.render({canvasContext:ctx,viewport,transform:ratio===1?null:[ratio,0,0,ratio,0,0]});
+  await previewRenderTask.promise;previewRenderTask=null;
+  label.textContent="পৃষ্ঠা "+previewPage.toLocaleString("bn-BD")+" / "+previewPdf.numPages.toLocaleString("bn-BD");
+  $("#pdfPrevPage").disabled=previewPage<=1;$("#pdfNextPage").disabled=previewPage>=previewPdf.numPages;
+  status.textContent="মূল PDF পৃষ্ঠা — OCR নয়; মূল লেআউট, ফন্ট ও কলাম অক্ষুণ্ণ।";
+ }catch(e){if(e?.name!=="RenderingCancelledException")status.textContent="Preview দেখানো যায়নি: "+e.message}
+}
+async function loadOriginalPreview(){
+ const box=$("#originalPdfPreview"),file=($("#sourceFile").files||[])[0];
+ if(previewPdf){try{await previewPdf.destroy()}catch(e){}previewPdf=null}
+ if(!file){box.hidden=true;return}
+ box.hidden=false;$("#pdfPreviewName").textContent=file.name;
+ if(file.type==="application/pdf"||file.name.toLowerCase().endsWith(".pdf")){
+  $("#pdfPreviewStatus").textContent="PDF Preview তৈরি হচ্ছে…";
+  try{previewPdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;previewPage=1;await renderOriginalPdfPage()}
+  catch(e){$("#pdfPreviewStatus").textContent="PDF Preview লোড হয়নি: "+e.message}
+ }else if(file.type.startsWith("image/")){
+  const url=URL.createObjectURL(file),canvas=$("#pdfPreviewCanvas"),ctx=canvas.getContext("2d"),img=new Image();
+  img.onload=()=>{const maxW=Math.max(280,canvas.parentElement.clientWidth-24),scale=Math.min(1,maxW/img.width);canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.style.width=canvas.width+"px";canvas.style.height=canvas.height+"px";ctx.drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url);$("#pdfPageLabel").textContent="ছবি Preview";$("#pdfPreviewStatus").textContent="মূল ছবির Preview।"};
+  img.onerror=()=>{URL.revokeObjectURL(url);$("#pdfPreviewStatus").textContent="ছবিটি Preview করা যায়নি।"};img.src=url;
+ }else{box.hidden=true}
+}
+$("#sourceFile").addEventListener("change",loadOriginalPreview);
+$("#pdfPrevPage").onclick=()=>{if(previewPdf&&previewPage>1){previewPage--;renderOriginalPdfPage()}};
+$("#pdfNextPage").onclick=()=>{if(previewPdf&&previewPage<previewPdf.numPages){previewPage++;renderOriginalPdfPage()}};
+$("#pdfPreviewCanvas").addEventListener("wheel",()=>{}, {passive:true});
 $("#extractBtn").onclick=async()=>{
  const files=Array.from($("#sourceFile").files||[]);
  if(!files.length){msg("#extractMsg","এক বা একাধিক PDF/ছবি নির্বাচন করুন।",true);return}
  if(!window.pdfjsLib||!window.Tesseract){msg("#extractMsg","PDF/OCR লাইব্রেরি লোড হয়নি। পৃষ্ঠা রিফ্রেশ করে আবার চেষ্টা করুন।",true);return}
  const totalBytes=files.reduce((n,f)=>n+f.size,0);
  if(totalBytes>100*1024*1024){msg("#extractMsg","সব ফাইল মিলিয়ে সর্বোচ্চ ১০০ MB নির্বাচন করুন।",true);return}
- const out=$("#extractedText");out.value="";let worker=null,pages=0,completed=0;
+ const out=$("#extractedText");let worker=null,pages=0,completed=0;
  try{
   for(let fi=0;fi<files.length;fi++){
    const file=files[fi],isPdf=file.type==="application/pdf"||file.name.toLowerCase().endsWith(".pdf");
