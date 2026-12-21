@@ -19,7 +19,11 @@ function showPrevious(){home.classList.add("view-hidden");bank.classList.add("vi
 function showTests(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#testsView").classList.remove("view-hidden");setNav("test");loadModelTests();window.scrollTo(0,0)}
 function showNotices(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#noticesView").classList.remove("view-hidden");setNav("");loadStudentNotices();window.scrollTo(0,0)}
 function setNav(key){document.querySelectorAll(".bottom-nav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===key))}
-function renderHomeSubjects(){ $("#homeSubjects").innerHTML=subjects.map((s,i)=>'<button class="subject-card tone-card tone-'+i+'" data-home-sub="'+s.id+'"><span class="subject-icon">'+s.icon+'</span><span><b>'+s.name+'</b><small>'+s.sub+'</small></span><span class="subject-count">খুলুন →</span></button>').join("");document.querySelectorAll("[data-home-sub]").forEach(b=>b.onclick=()=>{showBank();openSubject(b.dataset.homeSub)})}
+function renderHomeSubjects(){
+ const chapters=subjects.flatMap((s,si)=>s.chapters.map((chapter,ci)=>({subject:s,subjectIndex:si,chapter,chapterIndex:ci})));
+ $("#homeSubjects").innerHTML=chapters.map((item,i)=>'<button class="subject-card tone-card tone-'+(item.subjectIndex%6)+'" data-home-chapter="'+item.subject.id+'" data-chapter-index="'+item.chapterIndex+'"><span class="subject-icon">'+item.subject.icon+'</span><span><b>'+escapeHTML(item.chapter)+'</b><small>'+escapeHTML(item.subject.name)+' · অধ্যায়</small></span><span class="subject-count">অনুশীলন →</span></button>').join("");
+ $("#homeSubjects").querySelectorAll("[data-home-chapter]").forEach(b=>b.onclick=()=>{activeSubject=subjects.find(s=>s.id===b.dataset.homeChapter);showBank();openChapter(Number(b.dataset.chapterIndex))});
+}
 function head(title,desc,back=true){return '<div class="view-head">'+(back?'<button class="back-btn" id="goBack">← ফিরে যান</button>':'')+'<div><h1>'+title+'</h1><p>'+desc+'</p></div></div>'}
 const institutionLabels={bcs_preliminary:"বিসিএস প্রিলিমিনারি",bcs_written:"বিসিএস লিখিত",bcs:"বিসিএস",primary:"প্রাইমারি",ntrca:"শিক্ষক নিবন্ধন",bank:"ব্যাংক",ministry:"মন্ত্রণালয় ও অধিদপ্তর"};
 const subjectLabels={bn:"বাংলা",en:"English",math:"গণিত",gk:"সাধারণ জ্ঞান",science:"সাধারণ বিজ্ঞান",ict:"কম্পিউটার ও ICT",mental:"মানসিক দক্ষতা",mental_ability:"মানসিক দক্ষতা",ethics:"নৈতিকতা ও মূল্যবোধ",geography:"ভূগোল ও পরিবেশ",aptitude:"Aptitude",iq:"IQ"};
