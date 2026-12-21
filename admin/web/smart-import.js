@@ -72,21 +72,27 @@
   return{subject:hintSubject||"",chapter:hintChapter||""}
  }
  function parseLocally(raw,subjectHint,chapterHint,answerKey){
-  const text=String(raw||"").replace(/\r/g,"\n");
-  const starts=[...text.matchAll(/(?:^|\n)\s*(?:প্রশ্ন\s*)?([০-৯0-9]{1,3})\s*[.)।:]\s*/g)];
-  if(starts.length<1)return [];
+  // Normalize common PDF/OCR artifacts without changing the question wording.
+  const text=String(raw||"").replace(/\r/g,"\n").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d))
+   .replace(/[：]/g,":").replace(/[．。]/g,".").replace(/[、]/g,",")
+   .replace(/[\u00a0\t]+/g," ").replace(/\n{3,}/g,"\n\n");
+  // Accept common numbering styles: 1., 1), 1।, প্রশ্ন ১:, প্রশ্ন নং ১,
+  // (১), Q1 and ১ - while requiring a line boundary to avoid option numbers.
+  const startRe=/(?:^|\n)\s*(?:(?:প্রশ্ন\s*(?:নং\s*)?|Q\s*\.?\s*)?\(?\s*([0-9]{1,3})\s*\)?\s*[.)।:：-]\s*|প্রশ্ন\s*নং\s*([0-9]{1,3})\b)/g;
+  const starts=[...text.matchAll(startRe)];
+  if(!starts.length)return [];
   const answers=answerMap(answerKey),out=[];
   for(let i=0;i<starts.length;i++){
-   const start=starts[i].index+(starts[i][0].startsWith("\n")?1:0),end=i+1<starts.length?starts[i+1].index:text.length;
-   const block=text.slice(start,end).trim().replace(/^\\s*(?:প্রশ্ন\\s*)?[০-৯0-9]{1,3}\\s*[).।:]\\s*/,""),num=Number(bnDigits(starts[i][1]));
+   const m=starts[i],num=Number(m[1]||m[2]),start=m.index+(m[0].startsWith("\n")?1:0),end=i+1<starts.length?starts[i+1].index:text.length;
+   const block=text.slice(start,end).trim().replace(/^(?:(?:প্রশ্ন\s*(?:নং\s*)?|Q\s*\.?\s*)?\(?\s*[0-9]{1,3}\s*\)?\s*[.)।:：-]\s*|প্রশ্ন\s*নং\s*[0-9]{1,3}\b)\s*/,"");
    const lines=block.split("\n").map(x=>x.trim()).filter(Boolean);
    let stem=[],options={A:"",B:"",C:"",D:""},current="";
    for(const line of lines){
-    const om=line.match(/^\s*[（(]?\s*([কখগঘABCD])\s*[)）.、:：-]\s*(.+)$/i);
+    const om=line.match(/^\s*[（(]?\s*([কখগঘABCD])\s*[)）.、,;:：।-]\s*(.+)$/i);
     if(om){const k=optionCodeLocal(om[1]);if(k){options[k]=om[2].trim();current=k;continue}}
-    const inline=[...line.matchAll(/(?:^|\s)[（(]?([কখগঘABCD])[)）.、:：-]\s*/gi)];
+    const inline=[...line.matchAll(/(?:^|\s)[（(]?([কখগঘABCD])[)）.、,;:：।-]\s*/gi)];
     if(inline.length>=2){
-     const first=inline[0].index||0; if(first>0)stem.push(line.slice(0,first).trim());
+     const first=inline[0].index||0;if(first>0)stem.push(line.slice(0,first).trim());
      for(let j=0;j<inline.length;j++){const k=optionCodeLocal(inline[j][1]),a=inline[j].index+inline[j][0].length,b=j+1<inline.length?inline[j+1].index:line.length;if(k)options[k]=line.slice(a,b).trim()}
      current="";continue;
     }
@@ -94,7 +100,7 @@
    }
    const questionText=stem.join(" ").replace(/\s+/g," ").trim();
    const topic=inferTopic(questionText,subjectHint,chapterHint);
-   if(questionText.length<8||Object.values(options).filter(Boolean).length!==4)continue;
+   if(questionText.length<5||["A","B","C","D"].some(k=>!options[k]))continue;
    out.push({questionNumber:String(num),questionText,options,correctOptionKey:answers[num]||"",subject:topic.subject,chapter:topic.chapter,explanation:"",difficulty:"medium",confidence:.78,answerSource:answers[num]?"answer_key":"unknown",warnings:answers[num]?[]:["উত্তরমালা না থাকায় সঠিক উত্তর যাচাই বাকি"],sourcePage:null,source:"script-parser"});
   }
   return out;
