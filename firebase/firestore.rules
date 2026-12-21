@@ -28,9 +28,14 @@ service cloud.firestore {
         && request.resource.data.chapter.size() <= 120
         && request.resource.data.selectedOption in ['A', 'B', 'C', 'D']
         && request.resource.data.correctOption in ['A', 'B', 'C', 'D']
+        && exists(/databases/$(database)/documents/questions/$(request.resource.data.questionId))
+        && get(/databases/$(database)/documents/questions/$(request.resource.data.questionId)).data.status == 'published'
+        && request.resource.data.correctOption ==
+          get(/databases/$(database)/documents/questions/$(request.resource.data.questionId)).data.correctOptionKey
         && request.resource.data.isCorrect is bool
         && request.resource.data.isCorrect ==
-          (request.resource.data.selectedOption == request.resource.data.correctOption)
+          (request.resource.data.selectedOption ==
+            get(/databases/$(database)/documents/questions/$(request.resource.data.questionId)).data.correctOptionKey)
         && request.resource.data.attemptedAt == request.time;
       allow update, delete: if false;
     }
