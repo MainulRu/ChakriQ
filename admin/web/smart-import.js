@@ -51,6 +51,54 @@
   const btn=document.createElement("button");btn.type="button";btn.className="primary";btn.id="smartSave";btn.textContent="সম্পূর্ণ প্রশ্নগুলো খসড়া হিসেবে সংরক্ষণ করুন";btn.onclick=saveRows;box.appendChild(btn);refreshButton();
  }
  function refreshButton(){const b=$("#smartSave");if(b)b.disabled=!rows.some(valid)}
+ function bnDigits(s){return String(s||"").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d))}
+ function answerMap(raw){
+  const map={};const re=/(?:প্রশ্ন\s*)?([০-৯0-9]{1,3})\s*[).।:-]\s*([কখগঘABCD])/g;let m;
+  while((m=re.exec(String(raw||"")))){const n=Number(bnDigits(m[1])),v=optionCodeLocal(m[2]);if(n&&v)map[n]=v}
+  return map;
+ }
+ function optionCodeLocal(v){return({"ক":"A","খ":"B","গ":"C","ঘ":"D","A":"A","B":"B","C":"C","D":"D","১":"A","২":"B","৩":"C","৪":"D"})[String(v||"").trim().toUpperCase()]||""}
+ function inferTopic(q,hintSubject,hintChapter){
+  const t=q.toLocaleLowerCase();
+  const groups=[
+   ["বাংলা",["সমাস","সন্ধি","কারক","বিভক্তি","উপসর্গ","প্রত্যয়","বাগধারা","এক কথায়","কবিতা","সাহিত্য","রবীন্দ্র","নজরুল","বানান","ধ্বনি","পদ","বাক্য"]],
+   ["English",["synonym","antonym","preposition","article","tense","voice","narration","right form","parts of speech","idiom","phrase","spelling"]],
+   ["গণিত",["শতকরা","লাভ","ক্ষতি","অনুপাত","সমানুপাত","সুদ","ত্রিভুজ","বৃত্ত","ক্ষেত্রফল","পরিসীমা","সমীকরণ","গড়","সংখ্যা","ভগ্নাংশ","ল.সা.গু","গ.সা.গু"]],
+   ["সাধারণ জ্ঞান",["বাংলাদেশ","মুক্তিযুদ্ধ","সংবিধান","জাতিসংঘ","রাজধানী","নদী","রাষ্ট্রপতি","প্রধানমন্ত্রী","ইতিহাস","ভূগোল","সাল কত"]],
+   ["বিজ্ঞান",["পরমাণু","অণু","কোষ","উদ্ভিদ","প্রাণী","বল","শক্তি","বিদ্যুৎ","আলো","তাপ","রাসায়নিক","ভিটামিন","মানবদেহ"]],
+   ["কম্পিউটার",["কম্পিউটার","ইন্টারনেট","সফটওয়্যার","হার্ডওয়্যার","প্রোগ্রাম","ডেটাবেজ","নেটওয়ার্ক","মাউস","কিবোর্ড"]]
+  ];
+  for(const [subject,words] of groups){const hit=words.find(w=>t.includes(w.toLocaleLowerCase()));if(hit)return{subject:hintSubject||subject,chapter:hintChapter||hit}}
+  return{subject:hintSubject||"",chapter:hintChapter||""}
+ }
+ function parseLocally(raw,subjectHint,chapterHint,answerKey){
+  const text=String(raw||"").replace(/\r/g,"\n");
+  const starts=[...text.matchAll(/(?:^|\n)\s*(?:প্রশ্ন\s*)?([০-৯0-9]{1,3})\s*[.)।:]\s*/g)];
+  if(starts.length<2)return [];
+  const answers=answerMap(answerKey),out=[];
+  for(let i=0;i<starts.length;i++){
+   const start=starts[i].index+(starts[i][0].startsWith("\n")?1:0),end=i+1<starts.length?starts[i+1].index:text.length;
+   const block=text.slice(start,end).trim(),num=Number(bnDigits(starts[i][1]));
+   const lines=block.split("\n").map(x=>x.trim()).filter(Boolean);
+   let stem=[],options={A:"",B:"",C:"",D:""},current="";
+   for(const line of lines){
+    const om=line.match(/^\s*[（(]?\s*([কখগঘABCD])\s*[)）.、:：-]\s*(.+)$/i);
+    if(om){const k=optionCodeLocal(om[1]);if(k){options[k]=om[2].trim();current=k;continue}}
+    const inline=[...line.matchAll(/(?:^|\s)[（(]?([কখগঘABCD])[)）.、:：-]\s*/gi)];
+    if(inline.length>=2){
+     const first=inline[0].index||0; if(first>0)stem.push(line.slice(0,first).trim());
+     for(let j=0;j<inline.length;j++){const k=optionCodeLocal(inline[j][1]),a=inline[j].index+inline[j][0].length,b=j+1<inline.length?inline[j+1].index:line.length;if(k)options[k]=line.slice(a,b).trim()}
+     current="";continue;
+    }
+    if(current)options[current]+=" "+line;else stem.push(line);
+   }
+   const questionText=stem.join(" ").replace(/\s+/g," ").trim();
+   const topic=inferTopic(questionText,subjectHint,chapterHint);
+   if(questionText.length<8||Object.values(options).filter(Boolean).length!==4)continue;
+   out.push({questionNumber:String(num),questionText,options,correctOptionKey:answers[num]||"",subject:topic.subject,chapter:topic.chapter,explanation:"",difficulty:"medium",confidence:.78,answerSource:answers[num]?"answer_key":"unknown",warnings:answers[num]?[]:["উত্তরমালা না থাকায় সঠিক উত্তর যাচাই বাকি"],sourcePage:null,source:"script-parser"});
+  }
+  return out;
+ }
  function splitIntoBatches(raw,maxChars=1000){
   // Keep page headers and question blocks together; split on question-number
   // boundaries before falling back to line boundaries. Small overlap helps
@@ -127,7 +175,7 @@
    if(!rows.length)throw Error("প্রশ্ন শনাক্ত হয়নি। OCR লেখা ও পৃষ্ঠার মান যাচাই করুন।");
    render();msg("#smartMsg",batches.length+"টি অংশ দ্রুত বিশ্লেষণ করে "+rows.length+"টি প্রশ্ন পাওয়া গেছে। সব প্রশ্ন Preview-তে একত্র করা হয়েছে; উত্তর যাচাই করুন।");
   }catch(e){msg("#smartMsg",e.message||"Smart Import ব্যর্থ হয়েছে।",true)}
-  finally{button.disabled=false;button.textContent="AI দিয়ে প্রশ্ন ও উত্তর সাজান"}
+  finally{button.disabled=false;button.textContent="প্রশ্ন ও উত্তর সাজান"}
  });
  async function existingDocs(sid){
   const found=new Map();let query=db.collection("questions").where("subjectId","==",sid).orderBy(firebase.firestore.FieldPath.documentId()).limit(400),snap;
