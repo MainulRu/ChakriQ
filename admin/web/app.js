@@ -319,7 +319,7 @@ async function firestoreCount(query){
  return Number(result.data().count||0);
 }
 function reportCard(label,value,description){
- return '<article class="overview-card"><div><small>'+esc(label)+'</small><h3>'+Number(value).toLocaleString("bn-BD")+'</h3><p>'+esc(description)+'</p></div></article>';
+ return '<article class="overview-card"><div><small>'+esc(label)+'</small><h3>'+(value===null?"—":Number(value).toLocaleString("bn-BD"))+'</h3><p>'+esc(description)+'</p></div></article>';
 }
 async function loadAdminReports(){
  const status=$("#reportStatus"),cards=$("#reportCards"),questions=$("#questionReport");
@@ -327,7 +327,7 @@ async function loadAdminReports(){
  status.textContent="প্রকৃত তথ্য গণনা করা হচ্ছে…";cards.innerHTML="";questions.innerHTML="";
  try{
   const [students,draftQuestions,reviewQuestions,publishedQuestions,publishedTests,draftTests,publishedCirculars,draftCirculars,publishedNotices,draftNotices,subjects,chapters]=await Promise.all([
-   studentApi({action:"list"}).then(x=>x.students.length),
+   studentApi({action:"list"}).then(x=>x.students.length).catch(e=>{console.warn("Student report unavailable",e);return null}),
    firestoreCount(db.collection("questions").where("status","==","draft")),
    firestoreCount(db.collection("questions").where("status","==","review")),
    firestoreCount(db.collection("questions").where("status","==","published")),
@@ -340,7 +340,7 @@ async function loadAdminReports(){
    firestoreCount(db.collection("subjects")),
    firestoreCount(db.collectionGroup("chapters"))
   ]);
-  cards.innerHTML=reportCard("শিক্ষার্থী অ্যাকাউন্ট",students,"Firebase Authentication")+
+  cards.innerHTML=reportCard("শিক্ষার্থী (প্রথম পৃষ্ঠা)",students,"সর্বোচ্চ ১০০টি অ্যাকাউন্ট; সম্পূর্ণ তালিকায় Pagination")+
    reportCard("প্রকাশিত মডেল টেস্ট",publishedTests,"শিক্ষার্থীদের জন্য দৃশ্যমান")+
    reportCard("খসড়া মডেল টেস্ট",draftTests,"প্রকাশের অপেক্ষায়")+
    reportCard("প্রকাশিত চাকরির বিজ্ঞপ্তি",publishedCirculars,"শিক্ষার্থী পোর্টালে দৃশ্যমান")+
