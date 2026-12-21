@@ -84,7 +84,12 @@ async function recognizeBanglaPage(page,worker){
   context.putImageData(frame,0,0);
   const result=await worker.recognize(canvas);
   const recognized=repairBanglaOcrText(result.data?.text||"");
-  return{text:recognized,confidence:Number(result.data?.confidence)||0};
+  const words=(result.data?.words||[]).filter(word=>word.text&&word.bbox).map(word=>({
+   text:String(word.text),x:word.bbox.x0/canvas.width,y:word.bbox.y0/canvas.height,
+   w:(word.bbox.x1-word.bbox.x0)/canvas.width,h:(word.bbox.y1-word.bbox.y0)/canvas.height,
+   confidence:Number(word.confidence)||0
+  }));
+  return{text:recognized,confidence:Number(result.data?.confidence)||0,layout:{width:viewport.width,height:viewport.height,words}};
  }finally{canvas.width=0;canvas.height=0}
 }
 function pdfItemsToText(items,pageWidth=0){
@@ -130,23 +135,37 @@ function pdfItemsToText(items,pageWidth=0){
  };
  return columns.map(renderColumn).map(lines=>lines.join("\n")).filter(Boolean).join("\n");
 }
+let ocrVisualPages=[];
+function pdfPageLayout(items,viewport){
+ const width=viewport.width,height=viewport.height;
+ const words=(items||[]).filter(item=>item.str&&item.str.trim()).map(item=>{
+  const t=item.transform||[],font=Math.max(5,Math.hypot(Number(t[0]||0),Number(t[1]||0))||12);
+  const x=Number(t[4]||0),baseline=Number(t[5]||0);
+  return{text:String(item.str),x:x/width,y:Math.max(0,(height-baseline-font*0.9)/height),w:Math.max(0.002,(Number(item.width)||font)/width),h:Math.max(0.006,font*1.25/height),font:font/height};
+ });
+ return{width,height,words};
+}
 function renderOcrVisualPreview(){
- const root=$("#ocrVisualPreview"),raw=$("#extractedText")?.value||"";
- if(!root)return;
- if(!raw.trim()){root.innerHTML='<div class="ocr-preview-empty">PDF/ছবি থেকে লেখা সংগ্রহ করলে এখানে পেজ আকারে দেখা যাবে।</div>';return}
- const marker="\n[",parts=raw.split(marker).filter(v=>v.trim());
+ const root=$("#ocrVisualPreview");if(!root)return;
+ if(!ocrVisualPages.length){root.innerHTML='<div class="ocr-preview-empty">PDF/ছবি থেকে লেখা সংগ্রহ করলে এখানে পেজ আকারে দেখা যাবে।</div>';return}
  root.innerHTML="";
- parts.forEach((part,index)=>{
-  const cut=part.indexOf("]");
-  const heading=cut>=0?part.slice(0,cut+1):("সংগৃহীত লেখা · পৃষ্ঠা "+(index+1));
-  const content=cut>=0?part.slice(cut+1).trim():part.trim();
-  const sheet=document.createElement("article");sheet.className="ocr-page-sheet";
-  const meta=document.createElement("div");meta.className="ocr-page-meta";meta.textContent=heading;
-  const body=document.createElement("pre");body.className="ocr-page-text";body.textContent=content;
-  sheet.append(meta,body);root.append(sheet);
+ ocrVisualPages.forEach((page,index)=>{
+  const sheet=document.createElement("article");sheet.className="ocr-page-sheet ocr-positioned-page";
+  const ratio=(Number(page.width)||595)/(Number(page.height)||842);sheet.style.aspectRatio=ratio+" / 1";
+  const meta=document.createElement("div");meta.className="ocr-page-meta";meta.textContent=page.label||("সংগৃহীত লেখা · পৃষ্ঠা "+(index+1).toLocaleString("bn-BD"));sheet.append(meta);
+  const layer=document.createElement("div");layer.className="ocr-position-layer";
+  (page.words||[]).forEach(word=>{
+   if(!word.text)return;const span=document.createElement("span");span.className="ocr-layout-word";span.textContent=word.text;
+   span.style.left=(Math.max(0,Math.min(1,word.x))*100)+"%";span.style.top=(Math.max(0,Math.min(1,word.y))*100)+"%";
+   span.style.width=(Math.max(0.002,Math.min(1,word.w))*100)+"%";span.style.height=(Math.max(0.006,Math.min(1,word.h))*100)+"%";
+   if(word.font)span.style.fontSize=Math.max(7,word.font*sheet.clientHeight*0.82)+"px";
+   layer.append(span);
+  });
+  sheet.append(layer);root.append(sheet);
  });
 }
-$("#extractedText").addEventListener("input",renderOcrVisualPreview);
+$("#extractedText").addEventListener("input",()=>{if(!ocrVisualPages.length)renderOcrVisualPreview()});
+window.addEventListener("resize",()=>{if(ocrVisualPages.length)renderOcrVisualPreview()});
 $("#extractBtn").onclick=async()=>{
  const files=Array.from($("#sourceFile").files||[]);
  if(!files.length){msg("#extractMsg","এক বা একাধিক PDF/ছবি নির্বাচন করুন।",true);return}
@@ -164,16 +183,16 @@ $("#extractBtn").onclick=async()=>{
      if(pages+pdf.numPages>300)throw Error("সব PDF মিলিয়ে সর্বোচ্চ ৩০০ পৃষ্ঠা দেওয়া যাবে।");
      for(let n=1;n<=pdf.numPages;n++){
       pages++;msg("#extractMsg",file.name+" · পৃষ্ঠা "+n+"/"+pdf.numPages+" পড়া হচ্ছে…");
-      const page=await pdf.getPage(n),content=await page.getTextContent(),pageWidth=page.getViewport({scale:1}).width;let text=repairBanglaOcrText(pdfItemsToText(content.items,pageWidth));
+      const page=await pdf.getPage(n),content=await page.getTextContent(),pageViewport=page.getViewport({scale:1}),pageWidth=pageViewport.width;let text=repairBanglaOcrText(pdfItemsToText(content.items,pageWidth)),pageLayout=pdfPageLayout(content.items,pageViewport);
       if(shouldUseBanglaOcr(text)){
        msg("#extractMsg",file.name+" · পৃষ্ঠা "+n+"/"+pdf.numPages+" · Text Layer ও বাংলা OCR মিলিয়ে দেখা হচ্ছে…");
        if(!worker)worker=await Tesseract.createWorker("eng+ben");
        const ocr=await recognizeBanglaPage(page,worker);
        const embeddedScore=banglaTextQuality(text,0),ocrScore=banglaTextQuality(ocr.text,ocr.confidence);
        // Prefer OCR only when it has usable confidence and materially better Bengali text quality.
-       if(ocr.confidence>=48&&(ocrScore>embeddedScore+0.12||embeddedScore<0.35))text=ocr.text;
+       if(ocr.confidence>=48&&(ocrScore>embeddedScore+0.12||embeddedScore<0.35)){text=ocr.text;if(ocr.layout?.words?.length)pageLayout=ocr.layout;}
       }
-      out.value+="\n[ফাইল: "+file.name+" · পৃষ্ঠা "+n+"]\n"+repairBanglaOcrText(text);renderOcrVisualPreview();
+      out.value+="\n[ফাইল: "+file.name+" · পৃষ্ঠা "+n+"]\n"+repairBanglaOcrText(text);ocrVisualPages.push({...pageLayout,label:file.name+" · পৃষ্ঠা "+n});renderOcrVisualPreview();
       completed++;await page.cleanup();
      }
     }finally{await pdf.destroy()}
@@ -181,7 +200,7 @@ $("#extractBtn").onclick=async()=>{
     pages++;if(pages>300)throw Error("একবারে সর্বোচ্চ ৩০০টি পৃষ্ঠা/ছবি দেওয়া যাবে।");
     if(!worker)worker=await Tesseract.createWorker("eng+ben");
     const result=await worker.recognize(file);
-    out.value+="\n[ছবি: "+file.name+"]\n"+repairBanglaOcrText(result.data.text);renderOcrVisualPreview();completed++;
+    out.value+="\n[ছবি: "+file.name+"]\n"+repairBanglaOcrText(result.data.text);{const size=await createImageBitmap(file);const words=(result.data?.words||[]).filter(word=>word.text&&word.bbox).map(word=>({text:String(word.text),x:word.bbox.x0/size.width,y:word.bbox.y0/size.height,w:(word.bbox.x1-word.bbox.x0)/size.width,h:(word.bbox.y1-word.bbox.y0)/size.height}));ocrVisualPages.push({width:size.width,height:size.height,words,label:file.name});size.close();}renderOcrVisualPreview();completed++;
    }else throw Error("শুধু PDF বা ছবি নির্বাচন করুন: "+file.name);
   }
   msg("#extractMsg",files.length+"টি ফাইল থেকে "+completed+" পৃষ্ঠা/ছবির লেখা সংগ্রহ সম্পন্ন। এখন Script দিয়ে প্রশ্ন সাজান।");
