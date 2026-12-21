@@ -1,6 +1,6 @@
 const subjects=[
 {id:"bn",name:"বাংলা",sub:"ব্যাকরণ ও সাহিত্য",icon:"অ",chapters:["ব্যাকরণ","বাংলা সাহিত্য","শুদ্ধ বানান"]},
-{id:"en",name:"English",sub:"গ্রামার & সাহিত্য",icon:"A",chapters:["Parts of Speech","Tense","Vocabulary"]},
+{id:"en",name:"ইংরেজি",sub:"গ্রামার & সাহিত্য",icon:"A",chapters:["Parts of Speech","Tense","Vocabulary"]},
 {id:"math",name:"গণিত",sub:"পাটিগণিত ও বীজগণিত",icon:"∑",chapters:["পাটিগণিত","বীজগণিত","জ্যামিতি"]},
 {id:"gk",name:"সাধারণ জ্ঞান",sub:"বাংলাদেশ ও আন্তর্জাতিক",icon:"🌐",chapters:["বাংলাদেশ বিষয়াবলি","আন্তর্জাতিক বিষয়াবলি"]},
 {id:"science",name:"সাধারণ বিজ্ঞান",sub:"পদার্থ, রসায়ন ও জীববিজ্ঞান",icon:"⚛",chapters:["পদার্থবিজ্ঞান","রসায়ন","জীববিজ্ঞান"]},
