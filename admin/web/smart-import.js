@@ -94,7 +94,7 @@
  }
  function parseLocally(raw,subjectHint,chapterHint,answerKey){
   // Normalize OCR variants without changing the question's meaning.
-  const text=String(raw||"").normalize("NFC").replace(/\r/g,"\n")
+  let text=String(raw||"").normalize("NFC").replace(/\r/g,"\n")
    .replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d))
    .replace(/[：﹕]/g,":").replace(/[．。]/g,".").replace(/[、，]/g,",")
    .replace(/[‐‑‒–—]/g,"-").replace(/[（]/g,"(").replace(/[）]/g,")")
