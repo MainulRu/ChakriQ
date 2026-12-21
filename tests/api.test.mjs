@@ -28,3 +28,22 @@ test("unknown routes return a JSON 404", async () => {
     error: "NOT_FOUND"
   });
 });
+
+test("CORS allows only the production web and Android WebView origins", async () => {
+  for (const origin of [
+    "https://mainulru.github.io",
+    "https://appassets.androidplatform.net"
+  ]) {
+    const response = await worker.fetch(new Request(
+      "https://api.chakriq.example/questions/check-answer",
+      { method: "OPTIONS", headers: { Origin: origin } }
+    ), { APP_ENV: "test" });
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("access-control-allow-origin"), origin);
+  }
+  const denied = await worker.fetch(new Request(
+    "https://api.chakriq.example/questions/check-answer",
+    { method: "OPTIONS", headers: { Origin: "https://untrusted.example" } }
+  ), { APP_ENV: "test" });
+  assert.equal(denied.status, 403);
+});
