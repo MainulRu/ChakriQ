@@ -1,4 +1,4 @@
-name: Deploy ChakriQ Firestore and Storage Rules
+name: Deploy ChakriQ Firestore Rules
 
 on:
   push:
@@ -33,5 +33,5 @@ jobs:
           create_credentials_file: true
       - name: Install Firebase CLI
         run: npm install --global firebase-tools
-      - name: Deploy Firestore and Storage Security Rules
-        run: firebase deploy --only firestore:rules,storage --project chakriq --non-interactive
+      - name: Deploy Firestore Security Rules
+        run: firebase deploy --only firestore:rules --project chakriq --non-interactive
