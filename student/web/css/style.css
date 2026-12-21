@@ -336,3 +336,24 @@ html[data-theme="dark"] .cq-bank-toolbar .cq-bank-tabs button.active{
 /* Question bank: keep tabs and search available while browsing sections. */
 .cq-bank-toolbar{position:sticky!important;top:68px!important;z-index:9!important;background:var(--surface,#f7f5fc)!important;padding:10px 0 12px!important;margin:0 0 22px!important;box-shadow:0 8px 14px -14px #172b4d80!important;}
 @media(max-width:580px){.cq-bank-toolbar{top:60px!important;padding:8px 0 10px!important;margin-bottom:18px!important}}
+
+
+/* Reference-style question bank: institution -> exam -> expandable MCQ list */
+.cq-question-filters{display:flex;flex-direction:column;gap:10px;margin:14px 0 16px}
+.cq-question-subjects,.cq-read-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cq-question-subjects button,.cq-read-tabs button{border:1px solid var(--line);border-radius:20px;padding:7px 13px;background:var(--surface,#fff);color:var(--navy);font:inherit;font-size:12px;cursor:pointer}
+.cq-question-subjects button.active,.cq-read-tabs button.active{background:#102a56;border-color:#102a56;color:#fff}
+.cq-read-tabs{padding-bottom:9px;border-bottom:1px solid var(--line)}
+.cq-question-stack{display:grid;gap:12px;max-width:820px;margin:16px auto}
+.cq-bank-mcq{padding:14px 15px}
+.cq-question-toggle{display:flex;align-items:flex-start;gap:8px;width:100%;padding:7px 0;border:0;background:transparent;color:var(--navy);text-align:left;font:inherit;font-size:15px;font-weight:650;line-height:1.65;cursor:pointer}
+.cq-question-number{flex:0 0 auto}
+.cq-question-title{flex:1}
+.cq-question-chevron{flex:0 0 auto;color:var(--muted);transition:transform .18s}
+.cq-bank-mcq.expanded .cq-question-chevron{transform:rotate(180deg)}
+.cq-question-content{padding-top:8px}
+.cq-institution-exam{min-height:82px}
+html[data-theme="dark"] .cq-question-toggle{color:#eeeaff}
+html[data-theme="dark"] .cq-question-subjects button,html[data-theme="dark"] .cq-read-tabs button{background:#1b162b;color:#eeeaff;border-color:#34294c}
+html[data-theme="dark"] .cq-question-subjects button.active,html[data-theme="dark"] .cq-read-tabs button.active{background:#244574;border-color:#244574;color:#fff}
+@media(max-width:580px){.cq-question-filters{gap:8px}.cq-question-subjects{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}.cq-question-subjects button{white-space:nowrap}.cq-question-toggle{font-size:14px}}
