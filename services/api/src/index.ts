@@ -30,6 +30,9 @@ async function checkAnswer(req:Request,env:Env){const auth=req.headers.get("Auth
 
 
 async function largeBody(req:Request,max=450000){const declared=Number(req.headers.get("content-length")||0);if(declared>max)throw Error("BODY_SIZE");const raw=await req.text();if(raw.length>max)throw Error("BODY_SIZE");try{const data=JSON.parse(raw||"{}");if(!data||typeof data!=="object"||Array.isArray(data))throw 0;return data as Record<string,unknown>}catch{throw Error("BAD_JSON")}}
+function importDiagnosticId(req:Request){return req.headers.get("cf-ray")||req.headers.get("cf-request-id")||crypto.randomUUID()}
+function safeImportError(value:unknown,env:Env){let message=value instanceof Error?value.message:String(value??"Unknown provider error");for(const secret of [env.GROQ_API_KEY,env.GEMINI_API_KEY,env.OPENAI_API_KEY])if(secret)message=message.split(secret).join("[redacted]");return message.replace(/Bearer\\s+[^\\s,;]+/gi,"Bearer [redacted]").replace(/AIza[0-9A-Za-z_-]{20,}/g,"[redacted]").slice(0,500)}
+function logImportProvider(req:Request,env:Env,provider:string,status:string|number,detail:unknown){console.error("SMART_IMPORT_PROVIDER",JSON.stringify({requestId:importDiagnosticId(req),provider,status,detail:safeImportError(detail,env)}))}
 function optionCode(value:unknown){const s=String(value||"").trim().toUpperCase().replace(/[).ঃ:।]/g,"");return ({"A":"A","B":"B","C":"C","D":"D","ক":"A","খ":"B","গ":"C","ঘ":"D","১":"A","২":"B","৩":"C","৪":"D"} as Record<string,string>)[s]||""}
 async function smartImport(req:Request,env:Env){
  const idToken=bearerToken(req.headers.get("Authorization")||"");
@@ -51,8 +54,8 @@ async function smartImport(req:Request,env:Env){
    const r=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{authorization:"Bearer "+env.GROQ_API_KEY,"content-type":"application/json"},body:JSON.stringify({model:"openai/gpt-oss-20b",messages:chatMessages,temperature:0.1,max_completion_tokens:12000,response_format:{type:"json_object"}}),signal:AbortSignal.timeout(45000)});
    const d=await r.json().catch(()=>({})) as any;const content=String(d.choices?.[0]?.message?.content||"").trim();
    if(r.ok&&content){parsed=JSON.parse(content);provider="groq";usage=d.usage||null;console.log("Smart Import provider success: Groq")}
-   else{failures.push("Groq HTTP "+r.status);console.error("Smart Import Groq failed",r.status,d.error?.message||"empty response")}
-  }catch(e){failures.push("Groq request/JSON failure");console.error("Smart Import Groq error",e)}
+   else{const detail=d.error?.message||d.error?.code||"empty response";failures.push("Groq HTTP "+r.status);logImportProvider(req,env,"groq",r.status,detail)}
+  }catch(e){failures.push("Groq request/JSON failure");logImportProvider(req,env,"groq","request_or_json_error",e)}
  }else{failures.push("Groq key not configured");console.warn("Smart Import Groq skipped: GROQ_API_KEY is missing")}
  // Provider 2: Cloudflare Workers AI binding.
  if(!parsed&&env.AI&&typeof env.AI.run==="function"){
@@ -60,8 +63,8 @@ async function smartImport(req:Request,env:Env){
    const result=await Promise.race([env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast",{messages:chatMessages,temperature:0.1,max_tokens:12000}),new Promise((_,reject)=>setTimeout(()=>reject(new Error("Cloudflare AI timeout")),45000))]) as any;
    const content=String(result?.response||result?.result?.response||"").trim();
    if(content){parsed=JSON.parse(content);provider="cloudflare";usage=result?.usage||null;console.log("Smart Import provider success: Cloudflare Workers AI")}
-   else{failures.push("Cloudflare Workers AI empty response");console.error("Smart Import Cloudflare AI returned empty response")}
-  }catch(e){failures.push("Cloudflare Workers AI request/JSON failure");console.error("Smart Import Cloudflare AI error",e)}
+   else{failures.push("Cloudflare Workers AI empty response");logImportProvider(req,env,"cloudflare","empty_response","Workers AI returned no response text")}
+  }catch(e){failures.push("Cloudflare Workers AI request/JSON failure");logImportProvider(req,env,"cloudflare","request_or_json_error",e)}
  }else if(!parsed){failures.push("Cloudflare AI binding not configured");console.warn("Smart Import Cloudflare AI skipped: add AI binding")}
  // Provider 3: Gemini. Quota/provider errors fall through to the next configured option.
  if(!parsed&&env.GEMINI_API_KEY){
@@ -69,8 +72,8 @@ async function smartImport(req:Request,env:Env){
    const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":env.GEMINI_API_KEY},body:JSON.stringify({systemInstruction:{parts:[{text:systemPrompt}]},contents:[{role:"user",parts:[{text:userPrompt}]}],generationConfig:{temperature:0.1,maxOutputTokens:12000,responseMimeType:"application/json"}}),signal:AbortSignal.timeout(45000)});
    const d=await r.json().catch(()=>({})) as any;const content=(d.candidates?.[0]?.content?.parts||[]).map((p:any)=>p.text||"").join("").trim();
    if(r.ok&&content){parsed=JSON.parse(content);provider="gemini";usage=d.usageMetadata||null;console.log("Smart Import provider success: Gemini")}
-   else{failures.push("Gemini HTTP "+r.status);console.error("Smart Import Gemini failed",r.status,d.error?.message||"empty response")}
-  }catch(e){failures.push("Gemini request/JSON failure");console.error("Smart Import Gemini error",e)}
+   else{const detail=d.error?.message||d.error?.status||"empty response";failures.push("Gemini HTTP "+r.status);logImportProvider(req,env,"gemini",r.status,detail)}
+  }catch(e){failures.push("Gemini request/JSON failure");logImportProvider(req,env,"gemini","request_or_json_error",e)}
  }else if(!parsed){failures.push("Gemini key not configured");console.warn("Smart Import Gemini skipped: GEMINI_API_KEY is missing")}
  // Optional legacy OpenAI fallback preserves existing deployments while providers are migrated.
  if(!parsed&&env.OPENAI_API_KEY){
@@ -78,10 +81,10 @@ async function smartImport(req:Request,env:Env){
    const r=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{authorization:"Bearer "+env.OPENAI_API_KEY,"content-type":"application/json"},body:JSON.stringify({model:env.OPENAI_MODEL||"gpt-4o-mini",temperature:0.1,response_format:{type:"json_object"},max_tokens:12000,messages:chatMessages}),signal:AbortSignal.timeout(45000)});
    const d=await r.json().catch(()=>({})) as any;const content=String(d.choices?.[0]?.message?.content||"").trim();
    if(r.ok&&content){parsed=JSON.parse(content);provider="openai";usage=d.usage||null;console.log("Smart Import provider success: OpenAI fallback")}
-   else{failures.push("OpenAI HTTP "+r.status);console.error("Smart Import OpenAI fallback failed",r.status,d.error?.message||"empty response")}
-  }catch(e){failures.push("OpenAI fallback request/JSON failure");console.error("Smart Import OpenAI fallback error",e)}
+   else{const detail=d.error?.message||"empty response";failures.push("OpenAI HTTP "+r.status);logImportProvider(req,env,"openai",r.status,detail)}
+  }catch(e){failures.push("OpenAI fallback request/JSON failure");logImportProvider(req,env,"openai","request_or_json_error",e)}
  }
- if(!parsed){console.error("All ChakriQ Smart Import providers failed:",failures.join(" | "));return respond(req,{success:false,message:"এই মুহূর্তে সব AI সেবা ব্যস্ত বা সীমায় পৌঁছেছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।"},503)}
+ if(!parsed){const requestId=importDiagnosticId(req);console.error("SMART_IMPORT_ALL_PROVIDERS_FAILED",JSON.stringify({requestId,failures}));return respond(req,{success:false,message:"এই মুহূর্তে সব AI সেবা ব্যস্ত বা সীমায় পৌঁছেছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।",diagnosticId:requestId},503)}
  const rows=Array.isArray(parsed.questions)?parsed.questions.slice(0,200):[];
  const questions=rows.map((q:any)=>{const o=q?.options||{};const options={A:String(o.A??o.a??o["ক"]??"").trim(),B:String(o.B??o.b??o["খ"]??"").trim(),C:String(o.C??o.c??o["গ"]??"").trim(),D:String(o.D??o.d??o["ঘ"]??"").trim()};return{questionNumber:String(q.questionNumber??""),questionText:String(q.questionText??q.question??"").trim(),options,correctOptionKey:optionCode(q.correctOptionKey??q.answer),subject:String(q.subject??b.subjectHint??"").trim(),chapter:String(q.chapter??b.chapterHint??"").trim(),explanation:String(q.explanation??"").trim(),difficulty:["easy","medium","hard"].includes(q.difficulty)?q.difficulty:"medium",confidence:Math.max(0,Math.min(1,Number(q.confidence)||0)),answerSource:["printed","answer_key","ai_inferred"].includes(q.answerSource)?q.answerSource:"unknown",warnings:Array.isArray(q.warnings)?q.warnings.map((x:any)=>String(x).slice(0,240)).slice(0,8):[],sourcePage:Number.isFinite(Number(q.sourcePage))?Number(q.sourcePage):null}}).filter((q:any)=>q.questionText);
  return respond(req,{success:true,questions,documentWarnings:Array.isArray(parsed.documentWarnings)?parsed.documentWarnings.map((x:any)=>String(x).slice(0,300)).slice(0,20):[],provider,model:provider==="groq"?"openai/gpt-oss-20b":provider==="cloudflare"?"@cf/meta/llama-3.3-70b-instruct-fp8-fast":provider==="gemini"?"gemini-3.8-flash":env.OPENAI_MODEL||"gpt-4o-mini",usage});
