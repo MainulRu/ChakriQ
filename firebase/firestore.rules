@@ -52,6 +52,27 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    match /notifications/{notificationId} {
+      allow read: if isAdmin() || (request.auth != null && resource.data.status == "published"
+        && (resource.data.audience == "all" || resource.data.recipientUid == request.auth.uid));
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(["type", "title", "body", "link", "status", "audience", "recipientUid", "createdAt", "createdBy"])
+        && request.resource.data.type in ["new_question", "new_model_test", "exam_result", "new_job", "application_deadline", "admin_announcement", "important_update"]
+        && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 160
+        && request.resource.data.body is string && request.resource.data.body.size() > 0 && request.resource.data.body.size() <= 3000
+        && request.resource.data.link is string && request.resource.data.link.size() <= 1000
+        && request.resource.data.status == "published" && request.resource.data.audience in ["all", "student"]
+        && request.resource.data.createdBy == request.auth.uid
+        && (request.resource.data.audience == "all" || request.resource.data.recipientUid is string);
+      allow update, delete: if isAdmin();
+    }
+
+    match /users/{uid}/notificationReads/{notificationId} {
+      allow read: if signedInAs(uid);
+      allow create, update: if signedInAs(uid) && request.resource.data.keys().hasOnly(["readAt"]) && request.resource.data.readAt is timestamp;
+      allow delete: if signedInAs(uid);
+    }
+
     match /notices/{noticeId} {
       allow read: if isAdmin() || resource.data.status == "published";
       allow create: if isAdmin()
