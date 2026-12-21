@@ -36,6 +36,33 @@ $("#refreshReview").onclick=loadReview;
 $("#migrateAnswerKeys")?.addEventListener("click",()=>{if(confirm("সব প্রশ্নের সঠিক উত্তর আলাদা নিরাপদ সংগ্রহে স্থানান্তর করবেন?"))migrateAnswerKeys()});
 
 
+
+let modelQuestionCache=[];
+async function loadModelQuestionPicker(selected=[]){
+ const box=$("#modelQuestionPicker");if(!box)return;box.textContent="প্রকাশিত প্রশ্ন আনা হচ্ছে…";
+ try{
+  const snap=await db.collection("questions").where("status","==","published").where("answerKeySeparated","==",true).limit(250).get();
+  modelQuestionCache=snap.docs.map(d=>({id:d.id,...d.data()}));
+  box.innerHTML=modelQuestionCache.length?modelQuestionCache.map(q=>'<label class="model-question-choice"><input type="checkbox" value="'+q.id+'" '+(selected.includes(q.id)?"checked":"")+'><span><b>'+esc(q.subject||q.subjectId)+' · '+esc(q.chapter)+'</b><small>'+esc(q.questionText)+'</small></span></label>').join(""):'<div class="empty">এখনো কোনো প্রকাশিত নিরাপদ প্রশ্ন পাওয়া যায়নি।</div>';
+ }catch(e){box.textContent="প্রশ্ন আনা যায়নি: "+e.message}
+}
+async function loadModelTests(){
+ const box=$("#modelTestList");if(!box)return;box.textContent="তথ্য আনা হচ্ছে…";
+ try{
+  const snap=await db.collection("modelTests").orderBy("createdAt","desc").limit(100).get();
+  if(!snap.size){box.innerHTML='<div class="empty">এখনো কোনো মডেল টেস্ট তৈরি হয়নি।</div>';return}
+  box.innerHTML=snap.docs.map(d=>{const x=d.data();return '<article class="reviewitem"><span class="tag">'+(x.status==="published"?"প্রকাশিত":"খসড়া")+'</span><h3>'+esc(x.title)+'</h3><p>'+Number(x.questionIds?.length||0)+'টি প্রশ্ন · '+Number(x.durationMinutes||0)+' মিনিট</p><div class="actions"><button class="secondary" data-edit-test="'+d.id+'">সম্পাদনা</button><button class="primary" data-publish-test="'+d.id+'">'+(x.status==="published"?"খসড়া করুন":"প্রকাশ করুন")+'</button><button class="danger" data-delete-test="'+d.id+'">মুছুন</button></div></article>'}).join("");
+  snap.docs.forEach(d=>{const x=d.data();box.querySelector('[data-edit-test="'+d.id+'"]').onclick=async()=>{$("#modelTestId").value=d.id;$("#modelTestTitle").value=x.title||"";$("#modelTestDuration").value=x.durationMinutes||30;$("#modelTestDescription").value=x.description||"";await loadModelQuestionPicker(x.questionIds||[]);$("#saveModelTest").textContent="পরিবর্তন সংরক্ষণ";$("#modelTestForm").scrollIntoView({behavior:"smooth"})};box.querySelector('[data-publish-test="'+d.id+'"]').onclick=async()=>{try{await d.ref.update({status:x.status==="published"?"draft":"published",updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await loadModelTests()}catch(e){msg("#modelTestMsg",e.message,true)}};box.querySelector('[data-delete-test="'+d.id+'"]').onclick=async()=>{if(!confirm("মডেল টেস্টটি মুছে ফেলবেন?"))return;try{await d.ref.delete();await loadModelTests()}catch(e){msg("#modelTestMsg",e.message,true)}}});
+ }catch(e){box.textContent="মডেল টেস্ট লোড হয়নি: "+e.message}
+}
+$("#modelTestForm")?.addEventListener("submit",async e=>{
+ e.preventDefault();const id=$("#modelTestId").value,title=clean($("#modelTestTitle").value),durationMinutes=Number($("#modelTestDuration").value),questionIds=[...$("#modelQuestionPicker").querySelectorAll('input[type="checkbox"]:checked')].map(x=>x.value);
+ if(!title||!Number.isInteger(durationMinutes)||durationMinutes<1||durationMinutes>240||!questionIds.length){msg("#modelTestMsg","নাম, ১–২৪০ মিনিট সময় এবং অন্তত একটি প্রশ্ন নির্বাচন করুন।",true);return}
+ const data={title,durationMinutes,description:clean($("#modelTestDescription").value),questionIds,status:"draft",updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+ try{if(id)await db.collection("modelTests").doc(id).update(data);else await db.collection("modelTests").add({...data,createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid});msg("#modelTestMsg","মডেল টেস্ট খসড়া হিসেবে সংরক্ষিত হয়েছে।");e.target.reset();$("#modelTestId").value="";$("#modelTestDuration").value=30;$("#saveModelTest").textContent="মডেল টেস্ট খসড়া করুন";await loadModelQuestionPicker();await loadModelTests()}catch(err){msg("#modelTestMsg","সংরক্ষণ ব্যর্থ: "+err.message,true)}
+});
+$("#resetModelTest")?.addEventListener("click",()=>{$("#modelTestForm").reset();$("#modelTestId").value="";$("#modelTestDuration").value=30;$("#saveModelTest").textContent="মডেল টেস্ট খসড়া করুন";loadModelQuestionPicker()});
+
 async function loadCirculars(){
  const box=$("#circularList");if(!box)return;box.textContent="তথ্য আনা হচ্ছে…";
  try{
@@ -60,6 +87,6 @@ $("#circularForm")?.addEventListener("submit",async e=>{
 $("#resetCircular")?.addEventListener("click",()=>{$("#circularForm").reset();$("#circularId").value="";$("#saveCircular").textContent="খসড়া সংরক্ষণ"});
 
 const adminPages={"students":["শিক্ষার্থী ব্যবস্থাপনা","শিক্ষার্থীর তালিকা, অ্যাকাউন্ট অবস্থা ও Block/Unblock পরিচালনার জন্য নিরাপদ student API ও Firestore rules প্রয়োজন।"],"exams":["পরীক্ষা ও মডেল টেস্ট","পরীক্ষা তৈরি, সময়সীমা, প্রশ্ন বণ্টন ও ফলাফল প্রকাশের backend এখনো যুক্ত হয়নি।"],"subjects":["বিষয় ও অধ্যায়","বিষয় ও অধ্যায়ের master data তৈরি করে Question Bank-এর সঙ্গে সংযুক্ত করা হবে।"],"previous":["বিগত বছরের প্রশ্ন","বিগত বছরের প্রশ্ন আলাদা করে পরীক্ষা, সাল ও সেট অনুযায়ী সাজানো হবে।"],"notices":["নোটিশ ও বিজ্ঞপ্তি","নোটিশ তৈরি এবং শিক্ষার্থীদের কাছে notification পাঠানোর ব্যবস্থা যুক্ত হবে।"],"subscription":["সাবস্ক্রিপশন","Premium plan, subscription status ও payment verification যুক্ত করা হবে।"],"reports":["প্রতিবেদন ও বিশ্লেষণ","শিক্ষার্থীর প্রস্তুতি, পরীক্ষা ও ব্যবহারের বাস্তব তথ্য থেকে রিপোর্ট তৈরি হবে।"],"admins":["প্রশাসক ও দায়িত্ব","Super Admin, Full Admin ও Limited Admin-এর role-based permission যুক্ত করা হবে।"],"logs":["কার্যক্রমের নথি","কে কখন কোন তথ্য তৈরি, পরিবর্তন বা মুছে ফেলেছে তার audit log সংরক্ষণ করা হবে।"],"settings":["সেটিংস","অ্যাপের সাধারণ কনফিগারেশন ও প্রশাসনিক সেটিংস এখানে থাকবে।"]};
-function showAdminPage(page){document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.querySelectorAll(".page-view").forEach(s=>s.hidden=true);if(page==="overview"){$("#page-overview").hidden=false;return}if(page==="questions"){$("#questionStudio").hidden=false;activate("manual");return}if(page==="circulars"){$("#page-circulars").hidden=false;loadCirculars();return}const info=adminPages[page];if(info){$("#placeholderTitle").textContent=info[0];$("#placeholderDescription").textContent=info[1];$("#page-placeholder").hidden=false}}
+function showAdminPage(page){document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.querySelectorAll(".page-view").forEach(s=>s.hidden=true);if(page==="overview"){$("#page-overview").hidden=false;return}if(page==="questions"){$("#questionStudio").hidden=false;activate("manual");return}if(page==="circulars"){$("#page-circulars").hidden=false;loadCirculars();return}if(page==="exams"){$("#page-exams").hidden=false;loadModelQuestionPicker();loadModelTests();return}const info=adminPages[page];if(info){$("#placeholderTitle").textContent=info[0];$("#placeholderDescription").textContent=info[1];$("#page-placeholder").hidden=false}}
 document.querySelectorAll(".side-link").forEach(b=>b.addEventListener("click",()=>showAdminPage(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showAdminPage(b.dataset.go)));
