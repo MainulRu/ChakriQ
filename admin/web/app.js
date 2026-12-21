@@ -57,11 +57,23 @@ function pdfItemsToText(items){
  for(const item of items||[]){
   if(typeof item.str!=="string"||!item.str.trim())continue;
   const y=Number(item.transform?.[5]||0),x=Number(item.transform?.[4]||0);
+  const fontSize=Math.hypot(Number(item.transform?.[0]||0),Number(item.transform?.[1]||0))||12;
   let line=lines.find(v=>Math.abs(v.y-y)<3);
   if(!line){line={y,items:[]};lines.push(line)}
-  line.items.push({x,text:item.str});
+  line.items.push({x,width:Number(item.width)||0,fontSize,text:item.str});
  }
- return lines.sort((a,b)=>b.y-a.y).map(line=>line.items.sort((a,b)=>a.x-b.x).map(v=>v.text).join(" ").replace(/\s+/g," ").trim()).filter(Boolean).join("\n");
+ return lines.sort((a,b)=>b.y-a.y).map(line=>{
+  const ordered=line.items.sort((a,b)=>a.x-b.x);let result="",previous=null;
+  for(const item of ordered){
+   if(previous){
+    const gap=item.x-(previous.x+previous.width);
+    const spaceThreshold=Math.max(1.1,Math.min(4,Math.max(previous.fontSize,item.fontSize)*0.18));
+    if(gap>spaceThreshold&&!/\s$/.test(result)&&!/^\s/.test(item.text))result+=" ";
+   }
+   result+=item.text;previous=item;
+  }
+  return result.replace(/\s+/g," ").trim();
+ }).filter(Boolean).join("\n");
 }
 $("#extractBtn").onclick=async()=>{
  const files=Array.from($("#sourceFile").files||[]);
