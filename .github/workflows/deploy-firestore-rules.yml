@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "firebase/firestore.rules"
+      - "firebase/firestore.rules"\n      - "firebase/storage.rules"
       - "firebase.json"
       - ".firebaserc"
       - ".github/workflows/deploy-firestore-rules.yml"
@@ -36,5 +36,5 @@ jobs:
       - name: Install Firebase CLI
         run: npm install --global firebase-tools
 
-      - name: Deploy Firestore Security Rules
-        run: firebase deploy --only firestore:rules --project chakriq --non-interactive
+      - name: Deploy Firestore and Storage Security Rules
+        run: firebase deploy --only firestore:rules,storage --project chakriq --non-interactive
