@@ -88,7 +88,7 @@ const CHAKRIQ_FIREBASE_CONFIG={
 let cqAuth=null,cqDb=null,cqUser=null;
 
 
-let activeModelTest=null,modelTestTimer=null,modelTestAnswers={};
+let activeModelTest=null,modelTestTimer=null,modelTestAnswers={},modelTestRemainingSeconds=null;
 function formatRemaining(seconds){const m=Math.floor(seconds/60),s=seconds%60;return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
 async function loadModelTests(){
  const view=$("#testsView");view.innerHTML=head("মডেল টেস্ট","সময় ধরে পরীক্ষা দিন এবং শেষে ফলাফল দেখুন",false)+'<div class="empty-bank">মডেল টেস্ট লোড হচ্ছে…</div>';
@@ -105,6 +105,7 @@ async function startModelTest(test){
  if(!ids.length||ids.length>100){notify("এই পরীক্ষার প্রশ্ন তালিকা সঠিক নয়।");return}
  view.innerHTML=head(escapeHTML(test.title),"প্রশ্ন লোড হচ্ছে…",false)+'<div class="empty-bank">পরীক্ষা প্রস্তুত হচ্ছে…</div>';
  try{
+  const idToken=await cqUser.getIdToken(),startResponse=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/tests/start",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({testId:test.id})}),startData=await startResponse.json().catch(()=>({}));if(!startResponse.ok||!startData.success)throw Error(startData.message||"পরীক্ষা শুরু করা যায়নি।");modelTestRemainingSeconds=Number(startData.remainingSeconds||0);
   const docs=await Promise.all(ids.map(id=>cqDb.collection("questions").doc(id).get()));
   const questions=docs.filter(d=>d.exists&&d.data().status==="published"&&d.data().answerKeySeparated===true).map(d=>{const x=d.data();return{id:d.id,question:x.questionText,options:x.options||{},explanation:x.explanation||""}});
   if(questions.length!==ids.length)throw Error("পরীক্ষার কিছু প্রশ্ন আর প্রকাশিত নেই।");
@@ -116,7 +117,7 @@ function renderActiveModelTest(){
  view.innerHTML=head(escapeHTML(t.title),"প্রতিটি প্রশ্নের একটি উত্তর নির্বাচন করুন",false)+'<div class="test-toolbar"><b>সময় বাকি: <span id="testTimer">'+formatRemaining(Number(t.durationMinutes)*60)+'</span></b><span>'+t.questions.length+'টি প্রশ্ন</span></div>'+blocks+'<button class="primary-btn" id="submitModelTest">পরীক্ষা জমা দিন</button><p id="testSubmitMsg" class="msg"></p>';
  view.querySelectorAll('.test-options input').forEach(input=>input.onchange=()=>{const i=Number(input.name.split("-")[1]);modelTestAnswers[t.questions[i].id]=input.value});
  if(modelTestTimer)clearInterval(modelTestTimer);
- let remaining=Math.max(60,Number(t.durationMinutes)||30)*60;
+ let remaining=Math.max(0,Number(modelTestRemainingSeconds??((Number(t.durationMinutes)||30)*60)));modelTestRemainingSeconds=null;
  modelTestTimer=setInterval(()=>{remaining--;const timer=$("#testTimer");if(timer)timer.textContent=formatRemaining(Math.max(0,remaining));if(remaining<=0){clearInterval(modelTestTimer);modelTestTimer=null;submitActiveModelTest(true)}},1000);
  $("#submitModelTest").onclick=()=>submitActiveModelTest(false);
 }
