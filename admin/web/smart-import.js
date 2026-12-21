@@ -2,7 +2,7 @@
 (()=>{
  "use strict";
  const $=s=>document.querySelector(s),API="https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev";
- let rows=[],warnings=[],parsedExam=null;
+ let rows=[],warnings=[],parsedExam=null,parseDiagnostics={blocks:0,complete:0,missing:0};
  const labels={A:"ক",B:"খ",C:"গ",D:"ঘ"};
  const clean=v=>String(v??"").trim();
  const norm=s=>clean(s).toLocaleLowerCase().replace(/[\s\p{P}\p{S}]+/gu,"");
@@ -81,34 +81,48 @@
    : String(line||"").normalize("NFC").replace(/[\u00a0\t]+/g," ").trim();
  }
  function parseLocally(raw,subjectHint,chapterHint,answerKey){
-  const text=String(raw||"").replace(/\r/g,"\n").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d))
-   .replace(/[：]/g,":").replace(/[．。]/g,".").replace(/[、]/g,",")
-   .replace(/[\u00a0\t]+/g," ").split("\n").map(repairOcrSpacing).join("\n").replace(/\n{3,}/g,"\n\n");
-  const startRe=/(?:^|\n)\s*(?:(?:প্রশ্ন\s*(?:নং\s*)?|Q\s*\.?\s*)?\(?\s*([0-9]{1,3})\s*\)?\s*[.)।:：-]\s*|প্রশ্ন\s*নং\s*([0-9]{1,3})\b)/g;
+  // Normalize OCR variants without changing the question's meaning.
+  const text=String(raw||"").normalize("NFC").replace(/\r/g,"\n")
+   .replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d))
+   .replace(/[：﹕]/g,":").replace(/[．。]/g,".").replace(/[、，]/g,",")
+   .replace(/[‐‑‒–—]/g,"-").replace(/[（]/g,"(").replace(/[）]/g,")")
+   .replace(/[\u00a0\u2007\u202f\t]+/g," ")
+   .split("\n").map(repairOcrSpacing).join("\n").replace(/\n{3,}/g,"\n\n");
+  // A question number may be followed by punctuation or OCR-dropped spacing.
+  const startRe=/(?:^|\n)\s*(?:(?:প্রশ্ন\s*(?:নং\s*)?|Q\s*\.?\s*)?\(?\s*([0-9]{1,3})\s*\)?\s*(?:[.)।:：-]|(?=\s+\S))\s*|প্রশ্ন\s*নং\s*([0-9]{1,3})\b)/g;
   const starts=[...text.matchAll(startRe)];
+  parseDiagnostics={blocks:starts.length,complete:0,missing:0};
   if(!starts.length)return [];
   const answers=answerMap(answerKey),out=[];
   for(let i=0;i<starts.length;i++){
    const m=starts[i],num=Number(m[1]||m[2]),start=m.index+(m[0].startsWith("\n")?1:0),end=i+1<starts.length?starts[i+1].index:text.length;
-   const block=text.slice(start,end).trim().replace(/^(?:(?:প্রশ্ন\s*(?:নং\s*)?|Q\s*\.?\s*)?\(?\s*[0-9]{1,3}\s*\)?\s*[.)।:：-]\s*|প্রশ্ন\s*নং\s*[0-9]{1,3}\b)\s*/,"");
+   const block=text.slice(start,end).trim().replace(/^(?:(?:প্রশ্ন\s*(?:নং\s*)?|Q\s*\.?\s*)?\(?\s*[0-9]{1,3}\s*\)?\s*(?:[.)।:：-]|(?=\s+\S))\s*|প্রশ্ন\s*নং\s*[0-9]{1,3}\b)\s*/,"");
    const lines=block.split("\n").map(repairOcrSpacing).map(x=>x.trim()).filter(Boolean);
-   const printedAnswer=block.match(/সঠিক\s*উত্তর\s*[:：-]?\s*([কখগঘABCD])\s*[)）.।]?/i);
+   const printedAnswer=block.match(/(?:সঠিক\s*উত্তর|উত্তর)\s*[:：-]?\s*([কখগঘABCD1-4])\s*[)）.।]?/i);
    const blockAnswer=printedAnswer?optionCodeLocal(printedAnswer[1]):"";
    let stem=[],options={A:"",B:"",C:"",D:""},current="";
+   const marker=/^[\s]*[（(]?\s*([কখগঘABCD1-4])\s*[)）.、,;:：।-]\s*(.*)$/i;
+   const inlineMarker=/(?:^|\s)[（(]?([কখগঘABCD1-4])[)）.、,;:：।-]\s*/gi;
    for(const line of lines){
-    if(/সঠিক\s*উত্তর/i.test(line))continue;
-    const om=line.match(/^\s*[（(]?\s*([কখগঘABCD])\s*[)）.、,;:：।-]\s*(.+)$/i);
+    if(/(?:সঠিক\s*উত্তর|উত্তরমালা)\s*[:：-]?/i.test(line))continue;
+    const om=line.match(marker);
     if(om){const k=optionCodeLocal(om[1]);if(k){options[k]=om[2].trim();current=k;continue}}
-    const inline=[...line.matchAll(/(?:^|\s)[（(]?([কখগঘABCD])[)）.、,;:：।-]\s*/gi)];
+    const inline=[...line.matchAll(inlineMarker)];
     if(inline.length>=2){
      const first=inline[0].index||0;if(first>0)stem.push(line.slice(0,first).trim());
-     for(let j=0;j<inline.length;j++){const k=optionCodeLocal(inline[j][1]),a=inline[j].index+inline[j][0].length,b=j+1<inline.length?inline[j+1].index:line.length;if(k)options[k]=line.slice(a,b).trim()}
+     for(let j=0;j<inline.length;j++){const k=optionCodeLocal(inline[j][1]),a=inline[j].index+inline[j][0].length,next=j+1<inline.length?inline[j+1].index:line.length;if(k)options[k]=line.slice(a,next).trim()}
      current="";continue;
     }
-    if(current)options[current]+=" "+line;else stem.push(line);
+    // OCR sometimes puts only the option marker on one line and its text below.
+    const labelOnly=line.match(/^[（(]?\s*([কখগঘABCD1-4])\s*[)）.、,;:：।-]?\s*$/i);
+    if(labelOnly){current=optionCodeLocal(labelOnly[1]);continue}
+    if(current)options[current]=(options[current]+" "+line).trim();else stem.push(line);
    }
-   const questionText=stem.join(" ").replace(/\s+/g," ").trim(),topic=inferTopic(questionText,subjectHint,chapterHint);
-   if(questionText.length<5||["A","B","C","D"].some(k=>!options[k]))continue;
+   const questionText=stem.join(" ").replace(/\s+/g," ").trim();
+   const topic=inferTopic(questionText,subjectHint,chapterHint);
+   const complete=questionText.length>=5&&["A","B","C","D"].every(k=>options[k].trim().length>0);
+   if(!complete){parseDiagnostics.missing++;continue}
+   parseDiagnostics.complete++;
    const answer=answers[num]||blockAnswer;
    out.push({questionNumber:String(num),questionText,options,correctOptionKey:answer,subject:topic.subject,chapter:topic.chapter,explanation:"",difficulty:"medium",confidence:.78,answerSource:answer?"answer_key":"unknown",warnings:answer?[]:["উত্তরমালা না থাকায় সঠিক উত্তর যাচাই বাকি"],sourcePage:null,source:"script-parser"});
   }
@@ -145,7 +159,7 @@
   }
   flush();return batches;
  }
- $("#smartParse")?.addEventListener("click",async()=>{const text=$("#extractedText")?.value||"";if(text.trim().length<30){msg("#smartMsg","আগে সম্পূর্ণ PDF/ছবি থেকে লেখা সংগ্রহ করুন।",true);return}if(!availableExams.length)await loadExamOptions();const exam=examSnapshot();if(!exam.name||!exam.year){msg("#smartMsg","পরীক্ষার নাম ও সাল নির্বাচন করুন।",true);return}const parsed=parseLocally(text,clean($("#smartSubject").value),clean($("#smartChapter").value),clean($("#smartAnswerKey").value));const unique=new Map();parsed.forEach(q=>unique.set(norm(q.questionText),q));rows=[...unique.values()];warnings=["প্রশ্নগুলো Script দিয়ে সাজানো হয়েছে; AI প্রশ্ন তৈরি বা সাজায়নি।","উত্তরমালা না থাকলে সঠিক উত্তর Admin-কে যাচাই করতে হবে।"];parsedExam=exam;if(!rows.length){msg("#smartMsg","Script কোনো সম্পূর্ণ MCQ শনাক্ত করতে পারেনি। OCR লেখা ও প্রশ্নের বিন্যাস যাচাই করুন।",true);return}render();msg("#smartMsg","Script দিয়ে "+rows.length+"টি প্রশ্ন সাজানো হয়েছে। চাইলে AI যাচাই চালান।")});
+ $("#smartParse")?.addEventListener("click",async()=>{const text=$("#extractedText")?.value||"";if(text.trim().length<30){msg("#smartMsg","আগে সম্পূর্ণ PDF/ছবি থেকে লেখা সংগ্রহ করুন।",true);return}if(!availableExams.length)await loadExamOptions();const exam=examSnapshot();if(!exam.name||!exam.year){msg("#smartMsg","পরীক্ষার নাম ও সাল নির্বাচন করুন।",true);return}const parsed=parseLocally(text,clean($("#smartSubject").value),clean($("#smartChapter").value),clean($("#smartAnswerKey").value));const unique=new Map();parsed.forEach(q=>unique.set(norm(q.questionText),q));rows=[...unique.values()];warnings=["প্রশ্নগুলো Script দিয়ে সাজানো হয়েছে; AI প্রশ্ন তৈরি বা সাজায়নি।","উত্তরমালা না থাকলে সঠিক উত্তর Admin-কে যাচাই করতে হবে।"];parsedExam=exam;if(!rows.length){msg("#smartMsg",parseDiagnostics.blocks?("মোট "+parseDiagnostics.blocks+"টি সম্ভাব্য প্রশ্ন ব্লক পাওয়া গেছে, কিন্তু "+parseDiagnostics.missing+"টিতে প্রশ্ন/চারটি অপশন সম্পূর্ণ শনাক্ত হয়নি। OCR লেখায় প্রশ্ন নম্বর ও ক/খ/গ/ঘ বা A/B/C/D অপশন মিলিয়ে দেখুন।"): "কোনো প্রশ্ন নম্বর শনাক্ত হয়নি। OCR লেখায় প্রশ্ন নম্বর (যেমন ১। বা 1.) ও প্রতিটি অপশন আলাদা আছে কি না যাচাই করুন।",true);return}render();msg("#smartMsg","Script দিয়ে "+rows.length+"টি প্রশ্ন সাজানো হয়েছে। চাইলে AI যাচাই চালান।")});
  async function reviewWithAi(){const button=$("#smartAiReview");if(!button||!rows.length)return;if(!user){msg("#smartMsg","প্রশাসক হিসেবে লগইন করুন।",true);return}button.disabled=true;button.textContent="AI যাচাই করছে…";try{const idToken=await user.getIdToken(true),response=await fetch(API+"/questions/smart-import",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({mode:"review",questions:rows.map((q,index)=>({index,questionText:q.questionText,options:q.options,correctOptionKey:q.correctOptionKey,explanation:q.explanation}))}),signal:AbortSignal.timeout(90000)}),data=await response.json().catch(()=>({}));if(!response.ok||!data.success)throw Error(data.message||"AI যাচাই করা যায়নি");(data.suggestions||[]).forEach(x=>{const q=rows[Number(x.index)];if(q)q.aiSuggestion=x});render();msg("#smartMsg",(data.suggestions||[]).length+"টি প্রস্তাব পাওয়া গেছে। অনুমোদন ছাড়া কোনো পরিবর্তন হয়নি।")}catch(e){msg("#smartMsg",e.message||"AI যাচাই ব্যর্থ",true)}finally{button.disabled=false;button.textContent="AI দিয়ে বানান ও উত্তর যাচাই"}}
 
  async function existingDocs(sid){
