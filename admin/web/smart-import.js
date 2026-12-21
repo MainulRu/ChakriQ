@@ -40,7 +40,7 @@
    '<label>সঠিক উত্তর<select data-field="correctOptionKey"><option value="">নির্বাচন করুন</option>'+["A","B","C","D"].map(k=>'<option value="'+k+'" '+(q.correctOptionKey===k?"selected":"")+'>'+labels[k]+'</option>').join("")+'</select></label>'+
    '<label>কঠিনতা<select data-field="difficulty"><option value="easy" '+(q.difficulty==="easy"?"selected":"")+'>সহজ</option><option value="medium" '+(q.difficulty==="medium"?"selected":"")+'>মাঝারি</option><option value="hard" '+(q.difficulty==="hard"?"selected":"")+'>কঠিন</option></select></label>'+
    '<label class="wide">ব্যাখ্যা<textarea rows="2" data-field="explanation">'+safe(q.explanation)+'</textarea></label></div>'+
-   (q.warnings?.length?'<p class="msg">'+q.warnings.map(safe).join(" · ")+'</p>':"")+
+   (q.aiSuggestion?'<div class="panel"><b>AI সংশোধনের প্রস্তাব</b><p>'+safe(q.aiSuggestion.reason||"")+"</p>"+(q.aiSuggestion.correctedQuestion?'<p>প্রশ্ন: '+safe(q.aiSuggestion.correctedQuestion)+"</p>":"")+(q.aiSuggestion.suggestedAnswer?'<p>প্রস্তাবিত উত্তর: '+labels[q.aiSuggestion.suggestedAnswer]+"</p>":"")+(q.aiSuggestion.hasChanges?'<button type="button" data-approve-ai="'+i+'">সংশোধন অনুমোদন করুন</button>':"<p>কোনো পরিবর্তন নেই</p>")+"</div>":"")+\n   (q.warnings?.length?'<p class="msg">'+q.warnings.map(safe).join(" · ")+'</p>':"")+
    (q.answerSource==="ai_inferred"?'<p class="msg">AI উত্তর অনুমান করেছে—প্রকাশের আগে অবশ্যই যাচাই করুন।</p>':"")+
    '<p class="msg">পৃষ্ঠা: '+safe(q.sourcePage??"অজানা")+'</p></article>').join("");
   box.querySelectorAll("[data-smart-row]").forEach(card=>{
@@ -48,7 +48,7 @@
    card.querySelectorAll("[data-field]").forEach(el=>el.addEventListener("input",()=>{rows[i][el.dataset.field]=el.value;refreshButton()}));
    card.querySelectorAll("[data-option]").forEach(el=>el.addEventListener("input",()=>{rows[i].options[el.dataset.option]=el.value;refreshButton()}));
   });
-  const btn=document.createElement("button");btn.type="button";btn.className="primary";btn.id="smartSave";btn.textContent="সম্পূর্ণ প্রশ্নগুলো খসড়া হিসেবে সংরক্ষণ করুন";btn.onclick=saveRows;box.appendChild(btn);refreshButton();
+  box.querySelectorAll("[data-approve-ai]").forEach(el=>el.addEventListener("click",()=>{const q=rows[+el.dataset.approveAi],x=q?.aiSuggestion;if(!q||!x)return;if(x.correctedQuestion)q.questionText=x.correctedQuestion;if(x.correctedOptions)for(const k of ["A","B","C","D"])if(x.correctedOptions[k])q.options[k]=x.correctedOptions[k];if(["A","B","C","D"].includes(x.suggestedAnswer))q.correctOptionKey=x.suggestedAnswer;if(x.correctedExplanation)q.explanation=x.correctedExplanation;q.answerSource="admin_ai_review";q.aiSuggestion=null;render();msg("#smartMsg","অনুমোদিত সংশোধন প্রয়োগ হয়েছে।")}));\n  const ai=document.createElement("button");ai.type="button";ai.className="secondary";ai.id="smartAiReview";ai.textContent="AI দিয়ে বানান ও উত্তর যাচাই";ai.onclick=reviewWithAi;box.appendChild(ai);\n  const btn=document.createElement("button");btn.type="button";btn.className="primary";btn.id="smartSave";btn.textContent="সম্পূর্ণ প্রশ্নগুলো খসড়া হিসেবে সংরক্ষণ করুন";btn.onclick=saveRows;box.appendChild(btn);refreshButton();
  }
  function refreshButton(){const b=$("#smartSave");if(b)b.disabled=!rows.some(valid)}
  function bnDigits(s){return String(s||"").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d))}
@@ -142,85 +142,9 @@
   }
   flush();return batches;
  }
- $("#smartParse")?.addEventListener("click",async()=>{
-  const text=$("#extractedText")?.value||"";
-  if(text.trim().length<30){msg("#smartMsg","আগে সম্পূর্ণ PDF/ছবি থেকে লেখা সংগ্রহ করুন।",true);return}
-  if(!availableExams.length)await loadExamOptions();
-  const selectedExam=examSnapshot();
-  if(!selectedExam.name||!selectedExam.year){msg("#smartMsg","প্রতিষ্ঠানভিত্তিক তথ্য থেকে পরীক্ষার নাম ও সালসহ একটি পরীক্ষা নির্বাচন করুন।",true);return}
-  // Script-first: parse every batch locally. Only batches the parser cannot
-  // recognize are sent to AI, so clear questions never consume AI tokens.
-  const subjectHint=clean($("#smartSubject").value),chapterHint=clean($("#smartChapter").value),answerKey=clean($("#smartAnswerKey").value);
-  const batches=splitIntoBatches(text);
-  if(!batches.length){msg("#smartMsg","বিশ্লেষণের মতো লেখা পাওয়া যায়নি।",true);return}
-  const localQuestions=parseLocally(text,subjectHint,chapterHint,answerKey);
-  const localBatchResults=batches.map((part,index)=>{
-   const questions=parseLocally(part,subjectHint,chapterHint,answerKey);
-   // Detect heavily fragmented Bengali OCR even when question structure parses.
-   const brokenBengali=part.split(/\r?\n/).some(line=>{
-    const tokens=line.match(/[\u0980-\u09FF]+/g)||[];
-    return tokens.filter(token=>[...token].length<=2).length>=3;
-   });
-   return{index,questions,needsAi:brokenBengali||!questions.length};
-  });
-  const aiBatchIndexes=localBatchResults.filter(x=>x.needsAi).map(x=>x.index);
-  const uniqueLocal=new Map();
-  localQuestions.forEach(q=>uniqueLocal.set(norm(q.questionText),q));
-  if(!aiBatchIndexes.length){
-   rows=[...uniqueLocal.values()];warnings=["স্ক্রিপ্ট দিয়ে প্রশ্ন সাজানো হয়েছে। আমদানির আগে প্রশ্ন, অপশন ও উত্তরমালা মিলিয়ে নিন।"];parsedExam=selectedExam;render();
-   msg("#smartMsg","স্ক্রিপ্ট দিয়ে "+rows.length+"টি প্রশ্ন শনাক্ত হয়েছে। AI প্রয়োজন হয়নি; যাচাই করে খসড়া সংরক্ষণ করুন।");
-   return;
-  }
-  const button=$("#smartParse");button.disabled=true;button.textContent="AI প্রশ্নপত্র বিশ্লেষণ করছে…";
-  try{
-   if(!user)throw Error("প্রশাসক হিসেবে লগইন করুন।");
-   const exam=selectedExam,idToken=await user.getIdToken(true),allQuestions=[...uniqueLocal.values()],allWarnings=[];
-   const runBatch=async(index)=>{
-    let response,data,lastError="";
-    for(let attempt=0;attempt<2;attempt++){
-     try{
-      response=await fetch(API+"/questions/smart-import",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({text:batches[index],subjectHint:clean($("#smartSubject").value),chapterHint:clean($("#smartChapter").value),answerKey:clean($("#smartAnswerKey").value),exam}),signal:AbortSignal.timeout(90000)});
-      data=await response.json().catch(()=>({}));
-      if(response.ok&&data.success)return data;
-      lastError=data.message||("HTTP "+response.status);
-      if(![408,425,429,500,502,503,504].includes(response.status)||attempt===1)break;
-     }catch(err){lastError=err.message||"Network error";if(attempt===1)break}
-     msg("#smartMsg","AI সেবায় সাময়িক সমস্যা—শুধু ব্যর্থ অংশটি ৫ সেকেন্ড পর আবার চেষ্টা হচ্ছে…");
-     await new Promise(resolve=>setTimeout(resolve,5000));
-    }
-    // Provider failure must not discard a batch: retry deterministic parsing locally.
-    const local=parseLocally(batches[index],clean($("#smartSubject").value),clean($("#smartChapter").value),clean($("#smartAnswerKey").value));
-    if(local.length)return {success:true,questions:local,documentWarnings:["অংশ "+(index+1)+": AI সেবা ব্যস্ত ছিল; Script দিয়ে "+local.length+"টি প্রশ্ন উদ্ধার করা হয়েছে। উত্তরমালা না থাকলে সঠিক উত্তর Preview-তে দিন."],localFallback:true};
-    const diagnostic=data?.diagnosticId?" (ডায়াগনস্টিক ID: "+data.diagnosticId+")":"";
-    return {success:true,questions:[],documentWarnings:["অংশ "+(index+1)+": AI সেবা ব্যস্ত এবং Script-ও এই অংশে প্রশ্নের কাঠামো শনাক্ত করতে পারেনি"+diagnostic+"। OCR লেখা অক্ষত আছে; ওই অংশের লেখা যাচাই করুন।"],localFallback:true};
-   };
-   for(let start=0;start<aiBatchIndexes.length;start+=2){
-    const end=Math.min(start+2,aiBatchIndexes.length);
-    msg("#smartMsg","AI শুধু অমীমাংসিত "+(start+1)+"–"+end+"/"+aiBatchIndexes.length+" অংশ বিশ্লেষণ করছে…");
-    const selectedIndexes=aiBatchIndexes.slice(start,end);
-    const results=await Promise.all(selectedIndexes.map(index=>runBatch(index)));
-    results.forEach((data,offset)=>{
-     const index=selectedIndexes[offset];
-     const found=(data.questions||[]).map(q=>({...q,questionText:repairOcrSpacing(q.questionText),options:Object.fromEntries(["A","B","C","D"].map(k=>[k,repairOcrSpacing(q.options?.[k]||"")])),subject:clean(q.subject)||clean($("#smartSubject").value),chapter:clean(q.chapter)||clean($("#smartChapter").value),question:repairOcrSpacing(q.questionText),source:"ai-smart-import"}));
-     if(!found.length)allWarnings.push("অংশ "+(index+1)+": AI কোনো প্রশ্ন শনাক্ত করেনি; OCR লেখা যাচাই করুন।");
-     // Prefer AI-reconstructed wording for matching question numbers.
-     if(found.length){
-      const numbers=new Set(found.map(q=>String(q.questionNumber||"")).filter(Boolean));
-      for(let j=allQuestions.length-1;j>=0;j--){
-       if(numbers.has(String(allQuestions[j].questionNumber||"")))allQuestions.splice(j,1);
-      }
-      allQuestions.push(...found);
-     }
-     (data.documentWarnings||[]).forEach(w=>allWarnings.push("অংশ "+(index+1)+": "+w));
-    });
-    rows=allQuestions.slice();warnings=allWarnings.slice();parsedExam=selectedExam;render();
-   }
-   rows=allQuestions;warnings=allWarnings;parsedExam=selectedExam;
-   if(!rows.length)throw Error("প্রশ্ন শনাক্ত হয়নি। OCR লেখা ও পৃষ্ঠার মান যাচাই করুন।");
-   render();msg("#smartMsg",batches.length+"টি অংশ থেকে "+rows.length+"টি প্রশ্ন পাওয়া গেছে। AI ব্যর্থ হলেও Script দিয়ে উদ্ধার চেষ্টা হয়েছে; উত্তর যাচাই করে খসড়া করুন।");
-  }catch(e){msg("#smartMsg",e.message||"Smart Import ব্যর্থ হয়েছে।",true)}
-  finally{button.disabled=false;button.textContent="প্রশ্ন ও উত্তর সাজান"}
- });
+ $("#smartParse")?.addEventListener("click",async()=>{const text=$("#extractedText")?.value||"";if(text.trim().length<30){msg("#smartMsg","আগে সম্পূর্ণ PDF/ছবি থেকে লেখা সংগ্রহ করুন।",true);return}if(!availableExams.length)await loadExamOptions();const exam=examSnapshot();if(!exam.name||!exam.year){msg("#smartMsg","পরীক্ষার নাম ও সাল নির্বাচন করুন।",true);return}const parsed=parseLocally(text,clean($("#smartSubject").value),clean($("#smartChapter").value),clean($("#smartAnswerKey").value));const unique=new Map();parsed.forEach(q=>unique.set(norm(q.questionText),q));rows=[...unique.values()];warnings=["প্রশ্নগুলো Script দিয়ে সাজানো হয়েছে; AI প্রশ্ন তৈরি বা সাজায়নি।","উত্তরমালা না থাকলে সঠিক উত্তর Admin-কে যাচাই করতে হবে।"];parsedExam=exam;if(!rows.length){msg("#smartMsg","Script কোনো সম্পূর্ণ MCQ শনাক্ত করতে পারেনি। OCR লেখা ও প্রশ্নের বিন্যাস যাচাই করুন।",true);return}render();msg("#smartMsg","Script দিয়ে "+rows.length+"টি প্রশ্ন সাজানো হয়েছে। চাইলে AI যাচাই চালান।")});
+ async function reviewWithAi(){const button=$("#smartAiReview");if(!button||!rows.length)return;if(!user){msg("#smartMsg","প্রশাসক হিসেবে লগইন করুন।",true);return}button.disabled=true;button.textContent="AI যাচাই করছে…";try{const idToken=await user.getIdToken(true),response=await fetch(API+"/questions/smart-import",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({mode:"review",questions:rows.map((q,index)=>({index,questionText:q.questionText,options:q.options,correctOptionKey:q.correctOptionKey,explanation:q.explanation}))}),signal:AbortSignal.timeout(90000)}),data=await response.json().catch(()=>({}));if(!response.ok||!data.success)throw Error(data.message||"AI যাচাই করা যায়নি");(data.suggestions||[]).forEach(x=>{const q=rows[Number(x.index)];if(q)q.aiSuggestion=x});render();msg("#smartMsg",(data.suggestions||[]).length+"টি প্রস্তাব পাওয়া গেছে। অনুমোদন ছাড়া কোনো পরিবর্তন হয়নি।")}catch(e){msg("#smartMsg",e.message||"AI যাচাই ব্যর্থ",true)}finally{button.disabled=false;button.textContent="AI দিয়ে বানান ও উত্তর যাচাই"}}
+
  async function existingDocs(sid){
   const found=new Map();let query=db.collection("questions").where("subjectId","==",sid).orderBy(firebase.firestore.FieldPath.documentId()).limit(400),snap;
   do{snap=await query.get();snap.docs.forEach(d=>found.set(norm(d.data().questionText),d));if(snap.size===400)query=query.startAfter(snap.docs[snap.docs.length-1]);}while(snap.size===400);
@@ -261,5 +185,5 @@
   finally{button.disabled=false}
  }
  $("#smartClear")?.addEventListener("click",()=>{rows=[];warnings=[];parsedExam=null;$("#smartPreview").innerHTML="";$("#smartAnswerKey").value="";msg("#smartMsg","Smart Import preview পরিষ্কার হয়েছে।")});
- const parse=$("#smartParse");if(parse)parse.textContent="AI দিয়ে প্রশ্ন ও উত্তর সাজান";
+ const parse=$("#smartParse");if(parse)parse.textContent="Script দিয়ে প্রশ্ন ও উত্তর সাজান";
 })();
