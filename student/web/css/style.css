@@ -224,3 +224,36 @@ html[data-theme="dark"] .answer-option.selected{background:#2b2144;border-color:
 @media(max-width:700px){.dashboard{padding-top:22px}.stats-grid{margin-bottom:27px}.feature-grid{gap:11px}.feature-card{border-radius:16px}.section-block{margin-bottom:29px}.bottom-nav{gap:min(7vw,55px)}}
 \n/* Student profile */\n.profile-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 16px;box-shadow:0 5px 18px #102a5608}.profile-card h2{font-size:18px;color:var(--navy);margin:0 0 14px}.profile-identity{display:flex;align-items:center;gap:14px}.profile-photo{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid #e7effb}.profile-placeholder{display:grid;place-items:center;background:#e8f2ff;color:var(--navy);font-weight:800;font-size:22px}.profile-identity h2{margin:0 0 3px}.profile-identity p,.profile-note{margin:0;color:var(--muted);font-size:12px}.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 10px}.profile-stats div{background:#f4f7fc;border-radius:11px;padding:12px}.profile-stats b,.profile-stats small{display:block}.profile-stats b{font-size:21px;color:var(--navy)}.profile-stats small{font-size:11px;color:var(--muted)}.profile-form,.profile-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.profile-form label,.profile-settings label{display:grid;gap:5px;font-size:12px;font-weight:600;color:var(--navy)}.profile-form input,.profile-settings input{width:100%;height:42px;border:1px solid var(--line);border-radius:9px;padding:0 11px;font:inherit;background:#fff;color:#172b4d}.profile-form button,.profile-settings button{justify-self:start}.profile-form #profileStatus,.profile-settings #accountStatus{grid-column:1/-1;margin:0;color:var(--muted);font-size:12px}.profile-history{display:grid;gap:0}.profile-history>div{padding:11px 0;border-bottom:1px solid var(--line)}.profile-history b,.profile-history small{display:block}.profile-history b{font-size:13px;color:var(--navy)}.profile-history small{font-size:11px;color:var(--muted);margin-top:3px}.danger-btn{border:0;border-radius:9px;background:#fff0f0;color:#bd3030;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}@media(max-width:600px){.profile-card{padding:15px}.profile-form,.profile-settings{grid-template-columns:1fr}.profile-stats{gap:6px}.profile-stats div{padding:9px}.profile-stats b{font-size:17px}.profile-stats small{font-size:10px}}\n\n.profile-form input[type="file"]{height:auto;min-height:42px;padding:9px;background:#f8faff}\n
 /* profile-photo-upload-release-20261221 */
+
+
+/* Question bank layout aligned with supplied reference */
+.cq-bank-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 28px;flex-wrap:wrap}
+.cq-bank-tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cq-bank-tabs button{border:1px solid #e3e5eb;border-radius:22px;padding:8px 14px;background:#fff;color:#344054;font:inherit;font-size:13px;cursor:pointer}
+.cq-bank-tabs button.active{background:#1675e8;border-color:#1675e8;color:#fff}
+.cq-bank-toolbar input{width:min(100%,230px);height:38px;padding:0 14px;border:1px solid #e2e5eb;border-radius:22px;background:#fff;color:#263247;font:inherit;font-size:13px;outline:none}
+.cq-bank-toolbar input:focus{border-color:#8ab5eb;box-shadow:0 0 0 3px #1675e818}
+.cq-bank-section{margin:0 0 34px;scroll-margin-top:88px}
+.cq-bank-section>h2,.cq-bank-section-head h2{margin:0 0 13px;color:var(--navy);font-size:21px;font-weight:750}
+.cq-latest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px}
+.cq-latest-card{position:relative;min-width:0;min-height:102px;padding:12px 13px 10px 15px;background:#fff;border:1px solid #edf0f3;border-radius:5px;box-shadow:0 2px 8px #16243a08;display:flex;flex-direction:column;justify-content:space-between}
+.cq-latest-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:5px 0 0 5px;background:#51c58a}
+.cq-latest-card h3{margin:0 0 9px;color:#171b24;font-size:16px;font-weight:650;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cq-card-footer{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.cq-count,.cq-date{display:inline-flex;padding:4px 7px;background:#f5f7f9;border-radius:3px;color:#667085;font-size:10px;white-space:nowrap}
+.cq-create{margin-left:auto;padding:4px 7px;border:0;border-radius:3px;background:#f5f7f9;color:#667085;font:inherit;font-size:10px;cursor:pointer;white-space:nowrap}
+.cq-create:hover{background:#eaf4ff;color:#1675e8}
+.cq-bank-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.cq-bank-section-head h2{margin:0 0 3px}.cq-bank-section-head p{margin:0;color:#98a0ad;font-size:13px}
+.cq-view-all{padding:9px 17px;border:0;border-radius:6px;background:#4ca456;color:white;font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.cq-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.cq-category-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;padding:15px;background:#fff;border:1px solid #edf0f3;border-radius:7px;text-align:left;color:var(--navy);font:inherit;cursor:pointer}
+.cq-category-card b{font-size:14px}.cq-category-card small{font-size:11px;color:#929aa7}
+.cq-category-card:hover{border-color:#8cc9a6;box-shadow:0 5px 14px #1b704b10}
+html[data-theme="dark"] .cq-bank-tabs button,html[data-theme="dark"] .cq-bank-toolbar input,html[data-theme="dark"] .cq-latest-card,html[data-theme="dark"] .cq-category-card{background:#1b162b;color:#eeeaff;border-color:#34294c}
+html[data-theme="dark"] .cq-bank-tabs button.active{background:#6542d8;border-color:#6542d8;color:#fff}
+html[data-theme="dark"] .cq-latest-card h3{color:#eeeaff}
+html[data-theme="dark"] .cq-count,html[data-theme="dark"] .cq-date,html[data-theme="dark"] .cq-create{background:#29223b;color:#c5bddb}
+html[data-theme="dark"] .cq-category-card small,html[data-theme="dark"] .cq-bank-section-head p{color:#aaa2c2}
+@media(max-width:900px){.cq-latest-grid,.cq-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.cq-bank-toolbar{align-items:stretch}.cq-bank-toolbar input{width:100%;box-sizing:border-box}.cq-latest-grid,.cq-category-grid{grid-template-columns:1fr;gap:10px}.cq-latest-card{min-height:94px}.cq-bank-section>h2,.cq-bank-section-head h2{font-size:19px}.cq-bank-section-head{align-items:flex-end}}
