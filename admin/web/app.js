@@ -32,17 +32,17 @@ async function loadExamMetadata(){try{const snap=await db.collection("examMetada
 $("#saveExamMeta").onclick=async()=>{const next={categoryId:clean($("#examCategory").value)||"bcs",name:clean($("#examName").value),year:Number($("#examYear").value)||null,stage:clean($("#examStage").value),set:clean($("#examSet").value),date:clean($("#examDate").value),source:clean($("#examSource").value),sourceTitle:clean($("#examSourceTitle").value),sourceUrl:clean($("#examSourceUrl").value),rightsStatus:clean($("#examRightsStatus").value)||"pending",rightsReference:clean($("#examRightsReference").value),notes:clean($("#examNotes").value)};if(!next.name){msg("#examMsg","পরীক্ষার নাম দিন।",true);return}try{await db.collection("examMetadata").add({...next,createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid});examMeta=next;msg("#examMsg","পরীক্ষার তথ্য স্থায়ীভাবে সংরক্ষণ হয়েছে।");await loadExamMetadata()}catch(err){msg("#examMsg","সংরক্ষণ করা যায়নি: "+err.message,true)}};
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 function repairBanglaOcrText(value){
- return String(value||"").replace(/\\r/g,"\\n").split("\\n").map(line=>{
-  const tokens=line.normalize("NFC").replace(/[\\u00a0\\t]+/g," ").trim().split(/\\s+/);
-  const matras="[\\u0981-\\u0983\\u09BC\\u09BE-\\u09CC\\u09D7]";
-  const consonants="[\\u0995-\\u09B9\\u09DC-\\u09DF\\u09CE]";
+ return String(value||"").replace(/\r/g,"\n").split("\n").map(line=>{
+  const tokens=line.normalize("NFC").replace(/[\u00a0\t]+/g," ").trim().split(/\s+/);
+  const matras="[\u0981-\u0983\u09BC\u09BE-\u09CC\u09D7]";
+  const consonants="[\u0995-\u09B9\u09DC-\u09DF\u09CE]";
   const reorder=token=>token.replace(new RegExp("^("+matras+")("+consonants+")"),"$2$1").normalize("NFC");
   const out=[];
   for(let i=0;i<tokens.length;){
    const token=reorder(tokens[i]);
-   if(!/[\\u0980-\\u09FF]/.test(token)){out.push(token);i++;continue}
+   if(!/[\u0980-\u09FF]/.test(token)){out.push(token);i++;continue}
    let j=i+1,run=[token],hasDetached=new RegExp("^"+matras).test(tokens[i]);
-   while(j<tokens.length&&/[\\u0980-\\u09FF]/.test(tokens[j])&&([...tokens[j]].length<=2||([...tokens[j]].length<=4&&new RegExp("^"+matras).test(tokens[j])))){
+   while(j<tokens.length&&/[\u0980-\u09FF]/.test(tokens[j])&&([...tokens[j]].length<=2||([...tokens[j]].length<=4&&new RegExp("^"+matras).test(tokens[j])))){
     hasDetached=hasDetached||new RegExp("^"+matras).test(tokens[j]);run.push(reorder(tokens[j]));j++;
    }
    if(run.length>=3&&hasDetached)out.push(run.join("").normalize("NFC"));
@@ -50,7 +50,7 @@ function repairBanglaOcrText(value){
    i=j;
   }
   return out.join(" ");
- }).join("\\n");
+ }).join("\n");
 }
 function pdfItemsToText(items){
  const lines=[];
@@ -91,7 +91,7 @@ $("#extractBtn").onclick=async()=>{
         const result=await worker.recognize(canvas);text=result.data.text||"";
        }finally{canvas.width=0;canvas.height=0}
       }
-      out.value+="\n[ফাইল: "+file.name+" · পৃষ্ঠা "+n+"]\n"+text;
+      out.value+="\n[ফাইল: "+file.name+" · পৃষ্ঠা "+n+"]\n"+repairBanglaOcrText(text);
       completed++;await page.cleanup();
      }
     }finally{await pdf.destroy()}
@@ -99,7 +99,7 @@ $("#extractBtn").onclick=async()=>{
     pages++;if(pages>300)throw Error("একবারে সর্বোচ্চ ৩০০টি পৃষ্ঠা/ছবি দেওয়া যাবে।");
     if(!worker)worker=await Tesseract.createWorker("eng+ben");
     const result=await worker.recognize(file);
-    out.value+="\n[ছবি: "+file.name+"]\n"+result.data.text;completed++;
+    out.value+="\n[ছবি: "+file.name+"]\n"+repairBanglaOcrText(result.data.text);completed++;
    }else throw Error("শুধু PDF বা ছবি নির্বাচন করুন: "+file.name);
   }
   msg("#extractMsg",files.length+"টি ফাইল থেকে "+completed+" পৃষ্ঠা/ছবির লেখা সংগ্রহ সম্পন্ন। এখন Script দিয়ে প্রশ্ন সাজান।");
