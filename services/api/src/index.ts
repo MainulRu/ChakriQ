@@ -142,7 +142,7 @@ async function submitModelTest(req:Request,env:Env){
  if(!ids.length||ids.length>100)return respond(req,{success:false,message:"পরীক্ষার প্রশ্ন তালিকা সঠিক নয়।"},409);
  const keys=Object.keys(answers);
  if(keys.some(k=>!ids.includes(k))||keys.some(k=>![ "A","B","C","D"].includes(String((answers as any)[k])))||keys.length>ids.length)return respond(req,{success:false,message:"উত্তরের তালিকা সঠিক নয়।"},400);
- let correct=0;const detail:any={},stored:any={};
+ let correct=0;const detail:any={};
  for(const id of ids){
   const question=await firestoreGet(env,"questions/"+encodeURIComponent(id));
   if(!question||fsString(question,"status")!=="published"||question.fields?.answerKeySeparated?.booleanValue!==true)return respond(req,{success:false,message:"পরীক্ষার একটি প্রশ্ন আর প্রকাশিত নেই।"},409);
@@ -151,7 +151,6 @@ async function submitModelTest(req:Request,env:Env){
   const selected=String((answers as any)[id]||""),isCorrect=selected===key&&selected!=="";
   if(isCorrect)correct++;
   detail[id]={selectedOption:selected,correctOption:key,isCorrect};
-  stored[id]={mapValue:{fields:{selectedOption:{stringValue:selected},correctOption:{stringValue:key},isCorrect:{booleanValue:isCorrect}}}};
  }
  const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT) as any,project="projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/",commitUrl="https://firestore.googleapis.com/v1/"+project+"documents:commit",submittedAt=new Date().toISOString();
  const fields={testId:{stringValue:testId},title:{stringValue:fsString(test,"title")},totalQuestions:{integerValue:String(ids.length)},answeredQuestions:{integerValue:String(keys.length)},correctAnswers:{integerValue:String(correct)},scorePercent:{doubleValue:Math.round(correct/ids.length*10000)/100},submittedAt:{timestampValue:submittedAt}};
