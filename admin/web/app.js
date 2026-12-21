@@ -130,57 +130,23 @@ function pdfItemsToText(items,pageWidth=0){
  };
  return columns.map(renderColumn).map(lines=>lines.join("\n")).filter(Boolean).join("\n");
 }
-let originalPreviewPdf=null,originalPreviewPage=1,originalPreviewTask=null,originalPreviewImageUrl=null;
-async function renderOriginalPdfPage(){
- const canvas=$("#pdfPreviewCanvas"),status=$("#pdfPreviewStatus"),label=$("#pdfPageLabel");
- if(!originalPreviewPdf||!canvas)return;
- try{
-  if(originalPreviewTask){try{originalPreviewTask.cancel()}catch(e){}originalPreviewTask=null}
-  const page=await originalPreviewPdf.getPage(originalPreviewPage),base=page.getViewport({scale:1});
-  const stage=canvas.parentElement,available=Math.max(240,stage.clientWidth-24),scale=Math.min(2,available/base.width);
-  const viewport=page.getViewport({scale}),ratio=Math.min(2,window.devicePixelRatio||1),ctx=canvas.getContext("2d");
-  canvas.width=Math.floor(viewport.width*ratio);canvas.height=Math.floor(viewport.height*ratio);
-  canvas.style.width=Math.floor(viewport.width)+"px";canvas.style.height=Math.floor(viewport.height)+"px";
-  originalPreviewTask=page.render({canvasContext:ctx,viewport,transform:ratio===1?null:[ratio,0,0,ratio,0,0]});
-  await originalPreviewTask.promise;originalPreviewTask=null;
-  label.textContent="পৃষ্ঠা "+originalPreviewPage.toLocaleString("bn-BD")+" / "+originalPreviewPdf.numPages.toLocaleString("bn-BD");
-  $("#pdfPrevPage").disabled=originalPreviewPage<=1;$("#pdfNextPage").disabled=originalPreviewPage>=originalPreviewPdf.numPages;
-  status.textContent="মূল PDF-এর পৃষ্ঠা — আসল লেআউট, কলাম, টেবিল ও ফন্টসহ।";
- }catch(e){if(e?.name!=="RenderingCancelledException")status.textContent="Preview দেখানো যায়নি: "+e.message}
+function renderOcrVisualPreview(){
+ const root=$("#ocrVisualPreview"),raw=$("#extractedText")?.value||"";
+ if(!root)return;
+ if(!raw.trim()){root.innerHTML='<div class="ocr-preview-empty">PDF/ছবি থেকে লেখা সংগ্রহ করলে এখানে পেজ আকারে দেখা যাবে।</div>';return}
+ const marker="\n[ফাইল:",parts=raw.split(marker).filter(v=>v.trim());
+ root.innerHTML="";
+ parts.forEach((part,index)=>{
+  const cut=part.indexOf("]");
+  const heading=cut>=0?part.slice(0,cut+1):("সংগৃহীত লেখা · পৃষ্ঠা "+(index+1));
+  const content=cut>=0?part.slice(cut+1).trim():part.trim();
+  const sheet=document.createElement("article");sheet.className="ocr-page-sheet";
+  const meta=document.createElement("div");meta.className="ocr-page-meta";meta.textContent=heading;
+  const body=document.createElement("pre");body.className="ocr-page-text";body.textContent=content;
+  sheet.append(meta,body);root.append(sheet);
+ });
 }
-async function loadOriginalPdfPreview(){
- const box=$("#originalPdfPreview"),file=($("#sourceFile").files||[])[0];
- if(originalPreviewTask){try{originalPreviewTask.cancel()}catch(e){}originalPreviewTask=null}
- if(originalPreviewPdf){try{await originalPreviewPdf.destroy()}catch(e){}originalPreviewPdf=null}
- if(originalPreviewImageUrl){URL.revokeObjectURL(originalPreviewImageUrl);originalPreviewImageUrl=null}
- if(!file){box.hidden=true;return}
- box.hidden=false;$("#pdfPreviewName").textContent=file.name;
- const canvas=$("#pdfPreviewCanvas"),status=$("#pdfPreviewStatus");
- if(file.type==="application/pdf"||file.name.toLowerCase().endsWith(".pdf")){
-  status.textContent="মূল PDF পৃষ্ঠা লোড হচ্ছে…";
-  try{
-   if(!window.pdfjsLib)throw Error("PDF.js লাইব্রেরি পাওয়া যায়নি");
-   originalPreviewPdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
-   originalPreviewPage=1;await renderOriginalPdfPage();
-  }catch(e){status.textContent="PDF Preview লোড হয়নি: "+e.message}
- }else if(file.type.startsWith("image/")){
-  status.textContent="মূল ছবি লোড হচ্ছে…";
-  originalPreviewImageUrl=URL.createObjectURL(file);
-  const img=new Image();
-  img.onload=()=>{
-   const maxW=Math.max(240,canvas.parentElement.clientWidth-24),scale=Math.min(1,maxW/img.width),w=Math.round(img.width*scale),h=Math.round(img.height*scale);
-   canvas.width=w;canvas.height=h;canvas.style.width=w+"px";canvas.style.height=h+"px";
-   const ctx=canvas.getContext("2d");ctx.drawImage(img,0,0,w,h);
-   $("#pdfPageLabel").textContent="ছবি Preview";$("#pdfPrevPage").disabled=true;$("#pdfNextPage").disabled=true;
-   status.textContent="মূল ছবির Preview।";
-  };
-  img.onerror=()=>{status.textContent="ছবিটি Preview করা যায়নি।"};
-  img.src=originalPreviewImageUrl;
- }else{box.hidden=true}
-}
-$("#sourceFile").addEventListener("change",loadOriginalPdfPreview);
-$("#pdfPrevPage").onclick=()=>{if(originalPreviewPdf&&originalPreviewPage>1){originalPreviewPage--;renderOriginalPdfPage()}};
-$("#pdfNextPage").onclick=()=>{if(originalPreviewPdf&&originalPreviewPage<originalPreviewPdf.numPages){originalPreviewPage++;renderOriginalPdfPage()}};
+$("#extractedText").addEventListener("input",renderOcrVisualPreview);
 $("#extractBtn").onclick=async()=>{
  const files=Array.from($("#sourceFile").files||[]);
  if(!files.length){msg("#extractMsg","এক বা একাধিক PDF/ছবি নির্বাচন করুন।",true);return}
@@ -207,7 +173,7 @@ $("#extractBtn").onclick=async()=>{
        // Prefer OCR only when it has usable confidence and materially better Bengali text quality.
        if(ocr.confidence>=48&&(ocrScore>embeddedScore+0.12||embeddedScore<0.35))text=ocr.text;
       }
-      out.value+="\n[ফাইল: "+file.name+" · পৃষ্ঠা "+n+"]\n"+repairBanglaOcrText(text);
+      out.value+="\n[ফাইল: "+file.name+" · পৃষ্ঠা "+n+"]\n"+repairBanglaOcrText(text);renderOcrVisualPreview();
       completed++;await page.cleanup();
      }
     }finally{await pdf.destroy()}
@@ -215,13 +181,14 @@ $("#extractBtn").onclick=async()=>{
     pages++;if(pages>300)throw Error("একবারে সর্বোচ্চ ৩০০টি পৃষ্ঠা/ছবি দেওয়া যাবে।");
     if(!worker)worker=await Tesseract.createWorker("eng+ben");
     const result=await worker.recognize(file);
-    out.value+="\n[ছবি: "+file.name+"]\n"+repairBanglaOcrText(result.data.text);completed++;
+    out.value+="\n[ছবি: "+file.name+"]\n"+repairBanglaOcrText(result.data.text);renderOcrVisualPreview();completed++;
    }else throw Error("শুধু PDF বা ছবি নির্বাচন করুন: "+file.name);
   }
   msg("#extractMsg",files.length+"টি ফাইল থেকে "+completed+" পৃষ্ঠা/ছবির লেখা সংগ্রহ সম্পন্ন। এখন Script দিয়ে প্রশ্ন সাজান।");
  }catch(err){msg("#extractMsg","লেখা সংগ্রহ "+(completed?"আংশিক ":"")+"ব্যর্থ: "+err.message+"। ইতিমধ্যে পাওয়া লেখা রাখা হয়েছে।",true)}
  finally{if(worker){try{await worker.terminate()}catch(err){console.warn("OCR worker cleanup failed:",err)}}if(extractButton)extractButton.disabled=false;}
 };
+renderOcrVisualPreview();
 $("#saveExtract").onclick=async()=>{const q={subject:clean($("#extractSubject").value),chapter:clean($("#extractChapter").value),question:clean($("#extractQuestion").value),options:{A:clean($("#extractA").value),B:clean($("#extractB").value),C:clean($("#extractC").value),D:clean($("#extractD").value)},correctOptionKey:clean($("#extractCorrect").value),explanation:clean($("#extractExplanation").value)};try{await saveDraft(q,"pdf-image-ocr");msg("#extractMsg","OCR থেকে পাওয়া প্রশ্ন খসড়া হয়েছে।")}catch(err){msg("#extractMsg",err.message,true)}};
 async function loadReview(){if(!user)return;const list=$("#reviewList");list.textContent="তথ্য আনা হচ্ছে…";try{const snap=await db.collection("questions").where("status","in",["draft","review"]).limit(100).get();$("#draftCount").textContent=snap.size.toLocaleString("bn-BD");if($("#dashPending"))$("#dashPending").textContent=snap.size.toLocaleString("bn-BD");if(!snap.size){list.innerHTML='<div class="empty">যাচাইয়ের তালিকা খালি। নতুন প্রশ্ন আমদানি করুন।</div>';return}const answerDocs=await Promise.all(snap.docs.map(d=>db.collection("questionAnswers").doc(d.id).get()));list.innerHTML=snap.docs.map((d,i)=>{const q=d.data(),answer=answerDocs[i].exists?answerDocs[i].data().correctOptionKey:"উত্তর অনুপস্থিত";return'<article class="reviewitem" data-id="'+d.id+'"><span class="tag">'+esc(q.status)+'</span> <span>'+esc(q.examCategory||"ক্যাটাগরি নেই")+' · '+esc(q.subject||q.subjectId)+' · '+esc(q.chapter)+'</span><h3>'+esc(q.questionText)+'</h3><p>ক. '+esc(q.options?.A)+' · খ. '+esc(q.options?.B)+'</p><p>গ. '+esc(q.options?.C)+' · ঘ. '+esc(q.options?.D)+'</p><p><b>সঠিক উত্তর:</b> '+esc(optionLabel(answer))+' · '+esc(q.explanation)+'</p><p><b>উৎস:</b> '+esc(q.sourceMetadata?.title||"নেই")+' · <b>অধিকার:</b> '+esc(q.sourceMetadata?.rightsStatus||"pending")+' · <b>যাচাই:</b> '+esc(q.verificationStatus||"legacy_unverified")+'</p><div class="actions"><button class="secondary" data-verify="'+d.id+'">মানব যাচাই সম্পন্ন</button><button class="primary" data-publish="'+d.id+'">প্রকাশ করুন</button><button class="secondary" data-review="'+d.id+'">পর্যালোচনায় রাখুন</button><button class="danger" data-delete="'+d.id+'">মুছে ফেলুন</button></div></article>'}).join("");list.querySelectorAll("[data-verify]").forEach(b=>b.onclick=()=>verifyQuestion(b.dataset.verify));list.querySelectorAll("[data-publish]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.publish,"published"));list.querySelectorAll("[data-review]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.review,"review"));list.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{if(confirm("প্রশ্নটি মুছে ফেলবেন?"))deleteQuestion(b.dataset.delete)})}catch(err){list.textContent="যাচাইয়ের তালিকা লোড হয়নি: "+err.message}}
 async function verifyQuestion(id){try{const ref=db.collection("questions").doc(id),snap=await ref.get();if(!snap.exists)throw Error("প্রশ্ন পাওয়া যায়নি।");const q=snap.data(),m=q.sourceMetadata||{},rights=["official_public_release","licensed_permission","public_domain","original_content"].includes(m.rightsStatus);if(!m.title||!rights)throw Error("উৎসের শিরোনাম ও পুনঃপ্রকাশের অধিকার আগে নথিভুক্ত করুন।");if(m.rightsStatus!=="original_content"&&!m.url)throw Error("উৎসের URL দিন।");const a=await db.collection("questionAnswers").doc(id).get(),key=a.exists?a.data().correctOptionKey:"";if(!["A","B","C","D"].includes(key))throw Error("সঠিক উত্তর আলাদা উত্তরমালা থেকে যাচাই করা যায়নি।");if(!confirm("প্রশ্ন, চারটি অপশন, সঠিক উত্তর, ব্যাখ্যা, উৎস ও পুনঃপ্রকাশের অধিকার নিজে যাচাই করেছেন?"))return;await ref.update({verificationStatus:"verified",verifiedBy:user.uid,verifiedAt:firebase.firestore.FieldValue.serverTimestamp(),status:"review",updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await loadReview()}catch(e){alert("যাচাই সম্পন্ন হয়নি: "+e.message)}}
