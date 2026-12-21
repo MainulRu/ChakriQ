@@ -21,7 +21,7 @@ function showNotices(){home.classList.add("view-hidden");bank.classList.add("vie
 function setNav(key){document.querySelectorAll(".bottom-nav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===key))}
 function renderHomeSubjects(){
  $("#homeSubjects").innerHTML=subjects.map((s,i)=>'<button class="subject-card tone-card tone-'+(i%6)+'" data-home-subject="'+s.id+'"><span class="subject-icon">'+s.icon+'</span><span><b>'+escapeHTML(s.name)+'</b><small>'+escapeHTML(s.sub)+'</small></span><span class="subject-count">অনুশীলন →</span></button>').join("");
- $("#homeSubjects").querySelectorAll("[data-home-subject]").forEach(b=>b.onclick=()=>{activeSubject=subjects.find(s=>s.id===b.dataset.homeSubject);home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();setNav("bank");openSubject(activeSubject.id)});
+ $("#homeSubjects").querySelectorAll("[data-home-subject]").forEach(b=>b.onclick=async()=>{const subject=subjects.find(s=>s.id===b.dataset.homeSubject);if(!subject)return;home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();setNav("bank");await renderSubjects();const subjectIndex=subjects.findIndex(s=>s.id===subject.id);bank.querySelector("[data-subject-group=\""+subjectIndex+"\"]")?.click()});
 }
 function head(title,desc,back=true){return '<div class="view-head">'+(back?'<button class="back-btn" id="goBack">← ফিরে যান</button>':'')+'<div><h1>'+title+'</h1><p>'+desc+'</p></div></div>'}
 const institutionLabels={bcs_preliminary:"বিসিএস প্রিলিমিনারি",bcs_written:"বিসিএস লিখিত",bcs:"বিসিএস",primary:"প্রাইমারি",ntrca:"শিক্ষক নিবন্ধন",bank:"ব্যাংক",ministry:"মন্ত্রণালয় ও অধিদপ্তর"};
