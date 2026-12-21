@@ -42,6 +42,38 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    match /modelTests/{testId} {
+      allow read: if isAdmin() || resource.data.status == "published";
+      allow create: if isAdmin()
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 140
+        && request.resource.data.durationMinutes is int
+        && request.resource.data.durationMinutes >= 1
+        && request.resource.data.durationMinutes <= 240
+        && request.resource.data.questionIds is list
+        && request.resource.data.questionIds.size() > 0
+        && request.resource.data.questionIds.size() <= 100
+        && request.resource.data.status in ["draft", "published"];
+      allow update: if isAdmin()
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 140
+        && request.resource.data.durationMinutes is int
+        && request.resource.data.durationMinutes >= 1
+        && request.resource.data.durationMinutes <= 240
+        && request.resource.data.questionIds is list
+        && request.resource.data.questionIds.size() > 0
+        && request.resource.data.questionIds.size() <= 100
+        && request.resource.data.status in ["draft", "published"];
+      allow delete: if isAdmin();
+    }
+
+    match /users/{uid}/modelTestAttempts/{attemptId} {
+      allow read: if signedInAs(uid);
+      allow create, update, delete: if false;
+    }
+
     match /jobCirculars/{circularId} {
       allow read: if isAdmin() || resource.data.status == "published";
       allow create: if isAdmin()
