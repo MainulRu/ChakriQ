@@ -159,4 +159,39 @@ async function submitModelTest(req:Request,env:Env){
  return respond(req,{success:true,totalQuestions:ids.length,answeredQuestions:keys.length,correctAnswers:correct,scorePercent:Math.round(correct/ids.length*10000)/100,details:detail});
 }
 
-export default {async fetch(req:Request,env:Env){const u=new URL(req.url);if(req.method==="OPTIONS"){const origin=req.headers.get("Origin");return origin&&ALLOWED_ORIGINS.includes(origin)?respond(req,{success:true}):out({success:false,error:"ORIGIN_NOT_ALLOWED"},403);}const origin=req.headers.get("Origin");if(origin&&!ALLOWED_ORIGINS.includes(origin))return respond(req,{success:false,error:"ORIGIN_NOT_ALLOWED"},403);if(req.method==="GET"&&u.pathname==="/health")return respond(req,{success:true,service:"chakriq-auth-otp",environment:env.APP_ENV||"development",status:"running",passwordReset:"email-otp"});const route=u.pathname==="/auth/password-reset/send-otp"?"send":u.pathname==="/auth/password-reset/verify-otp"?"verify":u.pathname==="/auth/password-reset/complete"?"complete":u.pathname==="/questions/check-answer"?"answer":u.pathname==="/tests/start"?"teststart":u.pathname==="/tests/submit"?"test":u.pathname==="/questions/smart-import"?"import":null;if(req.method!=="POST"||!route)return respond(req,{success:false,error:"NOT_FOUND"},404);try{if(!await limited(req,env,route==="send"?"send":route==="verify"?"verify":route==="import"?"import":"answer"))return respond(req,{success:false,message:"Too many requests. Please wait and try again."},429);if(route==="send")return await sendOtp(req,env);if(route==="verify")return await verifyOtp(req,env);if(route==="answer")return await checkAnswer(req,env);if(route==="import")return await smartImport(req,env);if(route==="teststart")return await startModelTest(req,env);if(route==="test")return await submitModelTest(req,env);return await complete(req,env)}catch(e){console.error("ChakriQ API error",e);const m=e instanceof Error?e.message:"";if(m==="BODY_SIZE")return respond(req,{success:false,message:"Request body is too large."},413);if(m==="BAD_JSON")return respond(req,{success:false,message:"Invalid JSON."},400);return respond(req,{success:false,message:"The request could not be completed. Please try again later."},500)}}};
+
+async function adminStudentRequest(req:Request,env:Env){
+ const idToken=bearerToken(req.headers.get("Authorization")||"");
+ if(!idToken)return respond(req,{success:false,message:"প্রশাসনিক সেশন প্রয়োজন।"},401);
+ const actor=await firebaseUser(env,idToken);
+ if(!actor?.admin)return respond(req,{success:false,message:"এই কাজের প্রশাসনিক অনুমতি নেই।"},403);
+ const b=await body(req),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT||"{}") as any;
+ if(!sa.project_id)return respond(req,{success:false,message:"Firebase project configuration পাওয়া যায়নি।"},500);
+ const access=await admin(env),base="https://identitytoolkit.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/accounts";
+ if(b.action==="list"){
+  const pageToken=String(b.pageToken||"");
+  if(pageToken.length>2000)return respond(req,{success:false,message:"পৃষ্ঠা তথ্য সঠিক নয়।"},400);
+  const url=base+":batchGet?maxResults=100"+(pageToken?"&nextPageToken="+encodeURIComponent(pageToken):"");
+  const r=await fetch(url,{headers:{authorization:"Bearer "+access}});
+  const d=await r.json().catch(()=>({})) as any;
+  if(!r.ok){console.error("Student list failed",r.status,JSON.stringify(d).slice(0,500));return respond(req,{success:false,message:"শিক্ষার্থী তালিকা আনা যায়নি। Firebase Auth permission যাচাই করুন।"},502)}
+  const students=(Array.isArray(d.users)?d.users:[]).map((u:any)=>{let claims:any={};try{claims=JSON.parse(u.customAttributes||"{}")}catch{}return{uid:String(u.localId||""),email:String(u.email||""),displayName:String(u.displayName||""),disabled:u.disabled===true,emailVerified:u.emailVerified===true,createdAt:String(u.createdAt||""),lastLoginAt:String(u.lastLoginAt||""),admin:claims.admin===true}}).filter((u:any)=>u.uid);
+  return respond(req,{success:true,students,nextPageToken:String(d.nextPageToken||"")});
+ }
+ if(b.action==="status"){
+  const uid=String(b.uid||""),disabled=b.disabled;
+  if(!/^[A-Za-z0-9_-]{1,128}$/.test(uid)||typeof disabled!=="boolean")return respond(req,{success:false,message:"শিক্ষার্থী বা অবস্থা সঠিক নয়।"},400);
+  if(uid===actor.uid)return respond(req,{success:false,message:"নিজের প্রশাসনিক অ্যাকাউন্ট Block করা যাবে না।"},400);
+  const lookup=await fetch(base+":lookup",{method:"POST",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({localId:[uid]})});
+  const found=await lookup.json().catch(()=>({})) as any,userRecord=found.users?.[0];
+  if(!lookup.ok||!userRecord)return respond(req,{success:false,message:"অ্যাকাউন্টটি পাওয়া যায়নি।"},404);
+  let claims:any={};try{claims=JSON.parse(userRecord.customAttributes||"{}")}catch{}
+  if(claims.admin===true)return respond(req,{success:false,message:"অন্য প্রশাসকের অ্যাকাউন্ট এই প্যানেল থেকে পরিবর্তন করা যাবে না।"},403);
+  const update=await fetch(base+":update",{method:"POST",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({localId:uid,disable:disabled})});
+  if(!update.ok){const detail=await update.text().catch(()=>"");console.error("Student status update failed",update.status,detail.slice(0,500));return respond(req,{success:false,message:"অ্যাকাউন্টের অবস্থা পরিবর্তন করা যায়নি।"},502)}
+  return respond(req,{success:true,uid,disabled});
+ }
+ return respond(req,{success:false,message:"অনুরোধের ধরন সঠিক নয়।"},400);
+}
+
+export default {async fetch(req:Request,env:Env){const u=new URL(req.url);if(req.method==="OPTIONS"){const origin=req.headers.get("Origin");return origin&&ALLOWED_ORIGINS.includes(origin)?respond(req,{success:true}):out({success:false,error:"ORIGIN_NOT_ALLOWED"},403);}const origin=req.headers.get("Origin");if(origin&&!ALLOWED_ORIGINS.includes(origin))return respond(req,{success:false,error:"ORIGIN_NOT_ALLOWED"},403);if(req.method==="GET"&&u.pathname==="/health")return respond(req,{success:true,service:"chakriq-auth-otp",environment:env.APP_ENV||"development",status:"running",passwordReset:"email-otp"});const route=u.pathname==="/auth/password-reset/send-otp"?"send":u.pathname==="/auth/password-reset/verify-otp"?"verify":u.pathname==="/auth/password-reset/complete"?"complete":u.pathname==="/questions/check-answer"?"answer":u.pathname==="/tests/start"?"teststart":u.pathname==="/tests/submit"?"test":u.pathname==="/questions/smart-import"?"import":u.pathname==="/admin/students"?"students":null;if(req.method!=="POST"||!route)return respond(req,{success:false,error:"NOT_FOUND"},404);try{if(!await limited(req,env,route==="send"?"send":route==="verify"?"verify":route==="import"?"import":"answer"))return respond(req,{success:false,message:"Too many requests. Please wait and try again."},429);if(route==="send")return await sendOtp(req,env);if(route==="verify")return await verifyOtp(req,env);if(route==="answer")return await checkAnswer(req,env);if(route==="import")return await smartImport(req,env);if(route==="teststart")return await startModelTest(req,env);if(route==="test")return await submitModelTest(req,env);if(route==="students")return await adminStudentRequest(req,env);return await complete(req,env)}catch(e){console.error("ChakriQ API error",e);const m=e instanceof Error?e.message:"";if(m==="BODY_SIZE")return respond(req,{success:false,message:"Request body is too large."},413);if(m==="BAD_JSON")return respond(req,{success:false,message:"Invalid JSON."},400);return respond(req,{success:false,message:"The request could not be completed. Please try again later."},500)}}};
