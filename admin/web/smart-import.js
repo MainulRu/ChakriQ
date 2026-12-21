@@ -70,8 +70,8 @@
     if(prior){const old=prior.data(),legacyKey=["A","B","C","D"].includes(old.correctOptionKey)?old.correctOptionKey:"";if(exam.name||legacyKey){updates.push({ref:prior.ref,id:prior.id,exam,legacyKey})}duplicates++;continue}
     newRows.push(q);
    }
-   for(let i=0;i<updates.length;i+=400){
-    const batch=db.batch();updates.slice(i,i+400).forEach(x=>{const patch={updatedAt:firebase.firestore.FieldValue.serverTimestamp()};if(x.exam.name){patch.exam=x.exam;patch.examAppearances=firebase.firestore.FieldValue.arrayUnion(x.exam)}if(x.legacyKey){patch.correctOptionKey=firebase.firestore.FieldValue.delete();patch.answerKeySeparated=true;batch.set(db.collection("questionAnswers").doc(x.id),{correctOptionKey:x.legacyKey,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:user.uid},{merge:true})}batch.update(x.ref,patch)});
+   for(let i=0;i<updates.length;i+=200){
+    const batch=db.batch();updates.slice(i,i+200).forEach(x=>{const patch={updatedAt:firebase.firestore.FieldValue.serverTimestamp()};if(x.exam.name){patch.exam=x.exam;patch.examAppearances=firebase.firestore.FieldValue.arrayUnion(x.exam)}if(x.legacyKey){patch.correctOptionKey=firebase.firestore.FieldValue.delete();patch.answerKeySeparated=true;batch.set(db.collection("questionAnswers").doc(x.id),{correctOptionKey:x.legacyKey,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:user.uid},{merge:true})}batch.update(x.ref,patch)});
     await batch.commit();
    }
    for(let i=0;i<newRows.length;i+=200){
