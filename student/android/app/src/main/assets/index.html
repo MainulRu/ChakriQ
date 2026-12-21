@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102a56"><meta name="description" content="ChakriQ — চাকরির পরীক্ষার প্রস্তুতি">
-<title>ChakriQ | Student App</title>
+<title>ChakriQ | Student Web</title>
 <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
@@ -11,7 +11,7 @@
 <main id="homeView" class="dashboard">
 <section class="welcome"><div><div class="eyebrow">STUDENT DASHBOARD</div><h1>স্বাগতম, শিক্ষার্থী! 👋</h1><p>আজকের প্রস্তুতি শুরু হোক আপনার লক্ষ্যের পথে।</p></div><div class="date-chip" id="todayDate"></div></section>
 <section class="search-wrap"><span class="search-icon">⌕</span><input id="globalSearch" type="search" placeholder="বিষয়, অধ্যায় বা প্রশ্ন খুঁজুন..." autocomplete="off"></section>
-<section class="stats-grid"><article class="stat-card"><span class="stat-icon blue">▤</span><div><strong>০</strong><small>অনুশীলন করা প্রশ্ন</small></div></article><article class="stat-card"><span class="stat-icon cyan">◷</span><div><strong>০ ঘণ্টা</strong><small>মোট পড়ার সময়</small></div></article><article class="stat-card"><span class="stat-icon violet">◎</span><div><strong>০%</strong><small>সাপ্তাহিক অগ্রগতি</small></div></article></section>
+<section class="stats-grid"><article class="stat-card"><span class="stat-icon blue">▤</span><div><strong id="statAttempts">০</strong><small>অনুশীলন করা প্রশ্ন</small></div></article><article class="stat-card"><span class="stat-icon cyan">✓</span><div><strong id="statCorrect">০</strong><small>সঠিক উত্তর</small></div></article><article class="stat-card"><span class="stat-icon violet">◎</span><div><strong id="statAccuracy">০%</strong><small>সঠিক উত্তরের হার</small></div></article></section>
 <section class="section-block"><div class="section-heading"><div><span class="eyebrow">LEARN & PRACTICE</span><h2>আপনার প্রস্তুতি</h2></div></div><div class="feature-grid">
 <button class="feature-card prep-card tone-0 question-card searchable-card" id="openBank"><span class="feature-icon">📚</span><span class="feature-copy"><b>প্রশ্ন ব্যাংক</b><small>বিষয়, অধ্যায় ও পরীক্ষাভিত্তিক MCQ</small><em>অনুশীলন শুরু করুন →</em></span><span class="card-arrow">↗</span></button>
 <a class="feature-card prep-card tone-1 model-card" href="#model-test"><span class="feature-icon">⏱️</span><span class="feature-copy"><b>মডেল টেস্ট</b><small>সময় ধরে পূর্ণাঙ্গ পরীক্ষার প্রস্তুতি</small><em>টেস্ট দিন →</em></span></a>
@@ -21,8 +21,8 @@
 <section class="lower-grid"><article class="panel" id="model-test"><div class="section-heading compact"><h2>মডেল টেস্ট</h2><span class="pill">শীঘ্রই</span></div><div class="empty-state"><span>🎯</span><b>সময়ভিত্তিক পরীক্ষা</b><p>মডেল টেস্ট মডিউল পরবর্তী ধাপে যুক্ত হবে।</p></div></article><article class="panel" id="previous"><div class="section-heading compact"><h2>বিগত পরীক্ষার প্রশ্ন</h2><span class="pill">শীঘ্রই</span></div><div class="empty-state"><span>📑</span><b>পরীক্ষাভিত্তিক প্রশ্ন</b><p>যাচাইকৃত পরীক্ষার প্রশ্ন যুক্ত হলে এখানে দেখা যাবে।</p></div></article></section>
 <section class="section-block" id="jobs"><div class="section-heading"><h2>চাকরির সার্কুলার</h2><span class="pill">শীঘ্রই</span></div><div class="job-placeholder"><span>💼</span><div><b>নতুন চাকরির খবর এখানে পাবেন</b><p>নিয়োগ বিজ্ঞপ্তি মডিউল পরবর্তী ধাপে যুক্ত হবে।</p></div></div></section>
 </main>
-<main id="bankView" class="view-shell view-hidden" aria-live="polite"></main>
-<nav class="bottom-nav" aria-label="প্রধান নেভিগেশন"><a class="active" href="#home" data-nav="home"><span>⌂</span><small>হোম</small></a><a href="#question-bank" data-nav="bank"><span>▤</span><small>প্রশ্ন ব্যাংক</small></a><a href="#model-test" data-nav="test"><span>◷</span><small>পরীক্ষা</small></a><a href="#jobs" data-nav="jobs"><span>▣</span><small>চাকরি</small></a></nav>
+<main id="bankView" class="view-shell view-hidden" aria-live="polite"></main><main id="historyView" class="view-shell view-hidden" aria-live="polite"></main>
+<nav class="bottom-nav" aria-label="প্রধান নেভিগেশন"><a class="active" href="#home" data-nav="home"><span>⌂</span><small>হোম</small></a><a href="#question-bank" data-nav="bank"><span>▤</span><small>প্রশ্ন ব্যাংক</small></a><a href="#model-test" data-nav="test"><span>◷</span><small>পরীক্ষা</small></a><a href="#jobs" data-nav="jobs"><span>▣</span><small>চাকরি</small></a><a href="#history" data-nav="history"><span>◷</span><small>ইতিহাস</small></a></nav>
 <section class="auth-overlay" id="authOverlay" hidden aria-hidden="true"><div class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle"><button class="auth-close" id="authClose" type="button" aria-label="বন্ধ করুন">×</button><div class="auth-brand-mark">Q</div><h2 id="authTitle">ChakriQ অ্যাকাউন্ট</h2><p class="auth-subtitle" id="authSubtitle">আপনার প্রস্তুতির অগ্রগতি সংরক্ষণ করতে লগইন করুন।</p><form id="authForm" novalidate><label for="authEmail">ইমেইল ঠিকানা</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com" required><label for="authPassword">পাসওয়ার্ড</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="কমপক্ষে ৬ অক্ষর" required><div class="auth-error" id="authError" role="alert"></div><button class="auth-submit" id="authSubmit" type="submit">লগইন</button></form><button class="auth-link" id="authForgot" type="button">পাসওয়ার্ড ভুলে গেছেন?</button><div class="auth-reset-panel" id="authResetPanel" hidden>
 <div class="auth-reset-heading">ইমেইল OTP দিয়ে পাসওয়ার্ড রিসেট</div>
 <label for="resetEmail">ইমেইল ঠিকানা</label><input id="resetEmail" type="email" autocomplete="email" placeholder="name@example.com">
