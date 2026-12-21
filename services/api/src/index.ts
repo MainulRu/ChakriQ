@@ -164,7 +164,7 @@ async function adminStudentRequest(req:Request,env:Env){
  const idToken=bearerToken(req.headers.get("Authorization")||"");
  if(!idToken)return respond(req,{success:false,message:"প্রশাসনিক সেশন প্রয়োজন।"},401);
  const actor=await firebaseUser(env,idToken);
- if(!actor?.admin)return respond(req,{success:false,message:"এই কাজের প্রশাসনিক অনুমতি নেই।"},403);
+ if(!actor?.admin||!(actor.role==="super_admin"||actor.role==="admin"||actor.email==="mainul.ru.ac.bd@gmail.com"))return respond(req,{success:false,message:"শিক্ষার্থী ব্যবস্থাপনার অনুমতি নেই।"},403);
  const b=await body(req),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT||"{}") as any;
  if(!sa.project_id)return respond(req,{success:false,message:"Firebase project configuration পাওয়া যায়নি।"},500);
  const access=await admin(env),base="https://identitytoolkit.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/accounts";
