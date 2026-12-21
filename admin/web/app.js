@@ -153,6 +153,7 @@ function renderOcrVisualPreview(){
   const sheet=document.createElement("article");sheet.className="ocr-page-sheet ocr-positioned-page";
   const ratio=(Number(page.width)||595)/(Number(page.height)||842);sheet.style.aspectRatio=ratio+" / 1";
   const meta=document.createElement("div");meta.className="ocr-page-meta";meta.textContent=page.label||("সংগৃহীত লেখা · পৃষ্ঠা "+(index+1).toLocaleString("bn-BD"));sheet.append(meta);
+  root.append(sheet);
   const layer=document.createElement("div");layer.className="ocr-position-layer";
   (page.words||[]).forEach(word=>{
    if(!word.text)return;const span=document.createElement("span");span.className="ocr-layout-word";span.textContent=word.text;
@@ -161,7 +162,7 @@ function renderOcrVisualPreview(){
    if(word.font)span.style.fontSize=Math.max(7,word.font*sheet.clientHeight*0.82)+"px";
    layer.append(span);
   });
-  sheet.append(layer);root.append(sheet);
+  sheet.append(layer);
  });
 }
 $("#extractedText").addEventListener("input",()=>{if(!ocrVisualPages.length)renderOcrVisualPreview()});
