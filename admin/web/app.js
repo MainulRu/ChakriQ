@@ -31,6 +31,27 @@ $("#saveBulk").onclick=async()=>{const b=$("#saveBulk");b.disabled=true;let save
 async function loadExamMetadata(){try{const snap=await db.collection("examMetadata").orderBy("createdAt","desc").limit(20).get();const rows=snap.docs.map(d=>({id:d.id,...d.data()}));$("#examHistory").innerHTML=rows.map(x=>'<div class="reviewitem"><b>'+esc(x.name)+'</b> · '+esc(x.year||"সাল নেই")+' · '+esc(x.stage||"")+'</div>').join("")||'<p>এখনো কোনো পরীক্ষার তথ্য সংরক্ষণ করা হয়নি।</p>';if(rows.length){examMeta=rows[0];$("#examCategory").value=examMeta.categoryId||"bcs";$("#examName").value=examMeta.name||"";$("#examYear").value=examMeta.year||"";$("#examStage").value=examMeta.stage||"";$("#examSet").value=examMeta.set||"";$("#examDate").value=examMeta.date||"";$("#examSource").value=examMeta.source||"";$("#examSourceTitle").value=examMeta.sourceTitle||"";$("#examSourceUrl").value=examMeta.sourceUrl||"";$("#examRightsStatus").value=examMeta.rightsStatus||"pending";$("#examRightsReference").value=examMeta.rightsReference||"";$("#examNotes").value=examMeta.notes||""}window.dispatchEvent(new Event("chakriq:exam-metadata-ready"))}catch(err){msg("#examMsg","পরীক্ষার তথ্য লোড করা যায়নি: "+err.message,true)}}
 $("#saveExamMeta").onclick=async()=>{const next={categoryId:clean($("#examCategory").value)||"bcs",name:clean($("#examName").value),year:Number($("#examYear").value)||null,stage:clean($("#examStage").value),set:clean($("#examSet").value),date:clean($("#examDate").value),source:clean($("#examSource").value),sourceTitle:clean($("#examSourceTitle").value),sourceUrl:clean($("#examSourceUrl").value),rightsStatus:clean($("#examRightsStatus").value)||"pending",rightsReference:clean($("#examRightsReference").value),notes:clean($("#examNotes").value)};if(!next.name){msg("#examMsg","পরীক্ষার নাম দিন।",true);return}try{await db.collection("examMetadata").add({...next,createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid});examMeta=next;msg("#examMsg","পরীক্ষার তথ্য স্থায়ীভাবে সংরক্ষণ হয়েছে।");await loadExamMetadata()}catch(err){msg("#examMsg","সংরক্ষণ করা যায়নি: "+err.message,true)}};
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+function repairBanglaOcrText(value){
+ return String(value||"").replace(/\\r/g,"\\n").split("\\n").map(line=>{
+  const tokens=line.normalize("NFC").replace(/[\\u00a0\\t]+/g," ").trim().split(/\\s+/);
+  const matras="[\\u0981-\\u0983\\u09BC\\u09BE-\\u09CC\\u09D7]";
+  const consonants="[\\u0995-\\u09B9\\u09DC-\\u09DF\\u09CE]";
+  const reorder=token=>token.replace(new RegExp("^("+matras+")("+consonants+")"),"$2$1").normalize("NFC");
+  const out=[];
+  for(let i=0;i<tokens.length;){
+   const token=reorder(tokens[i]);
+   if(!/[\\u0980-\\u09FF]/.test(token)){out.push(token);i++;continue}
+   let j=i+1,run=[token],hasDetached=new RegExp("^"+matras).test(tokens[i]);
+   while(j<tokens.length&&/[\\u0980-\\u09FF]/.test(tokens[j])&&([...tokens[j]].length<=2||([...tokens[j]].length<=4&&new RegExp("^"+matras).test(tokens[j])))){
+    hasDetached=hasDetached||new RegExp("^"+matras).test(tokens[j]);run.push(reorder(tokens[j]));j++;
+   }
+   if(run.length>=3&&hasDetached)out.push(run.join("").normalize("NFC"));
+   else out.push(...run);
+   i=j;
+  }
+  return out.join(" ");
+ }).join("\\n");
+}
 function pdfItemsToText(items){
  const lines=[];
  for(const item of items||[]){
