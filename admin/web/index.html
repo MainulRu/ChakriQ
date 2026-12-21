@@ -24,7 +24,7 @@
 <div class="heading"><div><small>চাকরিউ নিয়ন্ত্রণ কেন্দ্র</small><h1>প্রশাসনিক ড্যাশবোর্ড</h1><p>প্রশাসনিক কার্যক্রমের সংক্ষিপ্ত চিত্র।</p></div><div class="counts"><b id="dashPending">০</b><span>খসড়া / পর্যালোচনা</span></div></div>
 <div class="overview-grid">
 <article class="overview-card"><span class="overview-icon">▤</span><div><small>প্রশ্নব্যাংক</small><h3>প্রশ্ন ব্যবস্থাপনা</h3><p>প্রশ্ন যোগ, তথ্য সংরক্ষণ, যাচাই ও প্রকাশ করুন।</p><button class="primary" data-go="questions">প্রশ্ন ব্যবস্থাপনা খুলুন</button></div></article>
-<article class="overview-card"><span class="overview-icon">♙</span><div><small>STUDENT ব্যবস্থাপনা</small><h3>শিক্ষার্থী ব্যবস্থাপনা</h3><p>শিক্ষার্থী তালিকা ও অ্যাকাউন্ট নিয়ন্ত্রণ।</p><span class="module-state">পেছনের সার্ভার ব্যবস্থা এখনো যুক্ত হয়নি</span></div></article>
+<article class="overview-card"><span class="overview-icon">♙</span><div><small>STUDENT ব্যবস্থাপনা</small><h3>শিক্ষার্থী ব্যবস্থাপনা</h3><p>শিক্ষার্থী তালিকা ও অ্যাকাউন্ট নিয়ন্ত্রণ।</p><button class="primary" data-go="students">শিক্ষার্থী পরিচালনা</button></div></article>
 <article class="overview-card"><span class="overview-icon">▣</span><div><small>EXAM ব্যবস্থাপনা</small><h3>পরীক্ষা ও Model Test</h3><p>প্রকাশিত প্রশ্ন বেছে সময়সীমাসহ মডেল টেস্ট তৈরি ও প্রকাশ।</p><button class="primary" data-go="exams">মডেল টেস্ট পরিচালনা</button></div></article>
 <article class="overview-card"><span class="overview-icon">▱</span><div><small>চাকরির বিজ্ঞপ্তি</small><h3>চাকরির বিজ্ঞপ্তি</h3><p>চাকরির বিজ্ঞপ্তি তৈরি, সম্পাদনা, প্রকাশ ও মেয়াদ পরিচালনা।</p><button class="primary" data-go="circulars">বিজ্ঞপ্তি পরিচালনা</button></div></article>
 </div>
@@ -78,6 +78,15 @@
 <form id="chapterForm" class="formgrid"><label>বিষয় নির্বাচন<select id="chapterSubject" required><option value="">বিষয় নির্বাচন করুন</option></select></label><label>অধ্যায়ের নাম<input id="chapterName" maxlength="100" required placeholder="যেমন: ব্যাকরণ"></label><div class="wide actions"><button class="primary">অধ্যায় যোগ করুন</button><span id="chapterMsg" class="msg"></span></div></form>
 <div id="chapterList">আগে একটি বিষয় নির্বাচন করুন।</div>
 </section>
+
+<section id="page-students" class="page-view panel" hidden>
+<div class="heading"><div><small>STUDENT ACCOUNT MANAGEMENT</small><h1>শিক্ষার্থী ব্যবস্থাপনা</h1><p>Firebase Authentication-এর অ্যাকাউন্ট তালিকা, যাচাইকরণ ও Block/Unblock পরিচালনা করুন।</p></div></div>
+<div class="formgrid"><label class="wide">নাম বা ইমেইল দিয়ে খুঁজুন<input id="studentSearch" type="search" placeholder="নাম / ইমেইল / UID"></label><div class="wide actions"><button type="button" class="primary" id="refreshStudents">তালিকা রিফ্রেশ</button><span id="studentSummary" class="msg"></span></div></div>
+<div id="studentList" aria-live="polite">শিক্ষার্থী তালিকা লোড হচ্ছে…</div>
+<div class="actions"><button type="button" class="secondary" id="loadMoreStudents" hidden>আরও শিক্ষার্থী দেখুন</button><span id="studentMsg" class="msg"></span></div>
+<p class="msg">প্রশাসক অ্যাকাউন্ট পরিবর্তন করা যাবে না। Block করলে ওই শিক্ষার্থী Firebase Authentication-এ সাইন ইন করতে পারবে না।</p>
+</section>
+
 <section id="page-placeholder" class="page-view panel" hidden><h1 id="placeholderTitle">মডিউল</h1><p id="placeholderDescription"></p><div class="empty">এই মডিউলের কার্যকর backend ও নিরাপত্তা rules এখনো তৈরি হয়নি। প্রস্তুত না হওয়া পর্যন্ত এখানে কোনো ভুয়া তথ্য বা কার্যকরী নয় এমন নিয়ন্ত্রণ দেখানো হবে না।</div></section>
 <section id="questionStudio" class="page-view" hidden>
 <div class="heading"><div><small>QUESTION ব্যবস্থাপনা</small><h1>প্রশ্ন ব্যবস্থাপনা</h1><p>প্রশ্ন সংগ্রহ, যাচাই ও প্রকাশ—এক জায়গায়।</p></div><div class="counts"><b id="draftCount">০</b><span>খসড়া / পর্যালোচনা</span></div></div>
