@@ -72,14 +72,12 @@
   return{subject:hintSubject||"",chapter:hintChapter||""}
  }
  function parseLocally(raw,subjectHint,chapterHint,answerKey){
-  // Repair OCR spacing between short Bengali fragments, line by line.
   const repairOcrSpacing=line=>{
    let value=String(line||"").replace(/[\u00a0\t]+/g," ").trim();
    for(let pass=0;pass<4;pass++){
     value=value.replace(/([\u0980-\u09FF]+)\s+([\u0980-\u09FF]+)/g,(all,left,right)=>{
-     const count=x=>[...x].length;
-     // OCR commonly splits a Bengali word into one/two-character fragments.
-     return count(left)<=2||count(right)<=2?left+right:left+" "+right;
+     const n=x=>[...x].length;
+     return n(left)<=2||n(right)<=2?left+right:left+" "+right;
     });
    }
    return value;
@@ -94,7 +92,7 @@
   for(let i=0;i<starts.length;i++){
    const m=starts[i],num=Number(m[1]||m[2]),start=m.index+(m[0].startsWith("\n")?1:0),end=i+1<starts.length?starts[i+1].index:text.length;
    const block=text.slice(start,end).trim().replace(/^(?:(?:প্রশ্ন\s*(?:নং\s*)?|Q\s*\.?\s*)?\(?\s*[0-9]{1,3}\s*\)?\s*[.)।:：-]\s*|প্রশ্ন\s*নং\s*[0-9]{1,3}\b)\s*/,"");
-   const lines=block.split("\n").map(x=>repairOcrSpacing(x).trim()).filter(Boolean);
+   const lines=block.split("\n").map(repairOcrSpacing).map(x=>x.trim()).filter(Boolean);
    const printedAnswer=block.match(/সঠিক\s*উত্তর\s*[:：-]?\s*([কখগঘABCD])\s*[)）.।]?/i);
    const blockAnswer=printedAnswer?optionCodeLocal(printedAnswer[1]):"";
    let stem=[],options={A:"",B:"",C:"",D:""},current="";
@@ -110,10 +108,10 @@
     }
     if(current)options[current]+=" "+line;else stem.push(line);
    }
-   const questionText=stem.join(" ").replace(/\s+/g," ").trim();
-   const topic=inferTopic(questionText,subjectHint,chapterHint);
+   const questionText=stem.join(" ").replace(/\s+/g," ").trim(),topic=inferTopic(questionText,subjectHint,chapterHint);
    if(questionText.length<5||["A","B","C","D"].some(k=>!options[k]))continue;
-   out.push({questionNumber:String(num),questionText,options,correctOptionKey:answers[num]||blockAnswer,subject:topic.subject,chapter:topic.chapter,explanation:"",difficulty:"medium",confidence:.78,answerSource:(answers[num]||blockAnswer)?"answer_key":"unknown",warnings:(answers[num]||blockAnswer)?[]:["উত্তরমালা না থাকায় সঠিক উত্তর যাচাই বাকি"],sourcePage:null,source:"script-parser"});
+   const answer=answers[num]||blockAnswer;
+   out.push({questionNumber:String(num),questionText,options,correctOptionKey:answer,subject:topic.subject,chapter:topic.chapter,explanation:"",difficulty:"medium",confidence:.78,answerSource:answer?"answer_key":"unknown",warnings:answer?[]:["উত্তরমালা না থাকায় সঠিক উত্তর যাচাই বাকি"],sourcePage:null,source:"script-parser"});
   }
   return out;
  }
