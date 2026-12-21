@@ -120,49 +120,59 @@
 }
 
 
-/* Mobile admin main-menu: show every menu item as a card grid, never a horizontal scroller. */
+/* Mobile admin main-menu cards: match the Question Studio tab-card design. */
 @media screen and (max-width: 680px) {
   #app .admin-layout > .sidebar {
     position: static !important;
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     align-content: start !important;
-    gap: 8px !important;
+    gap: 10px !important;
     width: 100% !important;
     max-width: 100% !important;
     max-height: none !important;
     height: auto !important;
     overflow: visible !important;
-    overflow-x: clip !important;
-    overflow-y: visible !important;
-    padding: 10px !important;
+    padding: 2px 0 12px !important;
+    background: transparent !important;
+    border-radius: 0 !important;
   }
   #app .admin-layout > .sidebar > .side-label {
     grid-column: 1 / -1 !important;
     display: block !important;
-    padding: 8px 4px 2px !important;
+    padding: 8px 2px 0 !important;
+    color: #64748b !important;
+    font-size: 10px !important;
+    letter-spacing: .8px !important;
   }
   #app .admin-layout > .sidebar > .side-link {
     display: flex !important;
     align-items: center !important;
-    justify-content: flex-start !important;
+    justify-content: center !important;
+    gap: 8px !important;
     width: 100% !important;
     min-width: 0 !important;
     max-width: 100% !important;
-    min-height: 54px !important;
+    min-height: 68px !important;
     flex: initial !important;
     white-space: normal !important;
     overflow-wrap: anywhere !important;
-    text-align: left !important;
-    padding: 10px !important;
-    border: 1px solid #36547d !important;
-    border-radius: 11px !important;
-    background: #173660 !important;
+    text-align: center !important;
+    line-height: 1.35 !important;
+    padding: 12px 9px !important;
+    background: #fff !important;
+    color: #334155 !important;
+    border: 1px solid #dbe4f0 !important;
+    border-radius: 13px !important;
+    box-shadow: 0 3px 10px #14294a0a !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
   }
   #app .admin-layout > .sidebar > .side-link.active {
-    background: #2b4f7d !important;
-    border-color: #8bb8f4 !important;
-    box-shadow: inset 0 0 0 1px #8bb8f4 !important;
+    background: #102a56 !important;
+    color: #fff !important;
+    border-color: #102a56 !important;
+    box-shadow: 0 5px 14px #102a5626 !important;
   }
   #app .admin-layout > .sidebar > .side-link span {
     min-width: 0 !important;
@@ -171,5 +181,5 @@
   }
 }
 @media screen and (max-width: 360px) {
-  #app .admin-layout > .sidebar { grid-template-columns: minmax(0, 1fr) !important; }
+  #app .admin-layout > .sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
