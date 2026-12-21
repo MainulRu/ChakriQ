@@ -197,7 +197,41 @@
   flush();return batches;
  }
  $("#smartParse")?.addEventListener("click",async()=>{const text=$("#extractedText")?.value||"";if(text.trim().length<30){msg("#smartMsg","আগে সম্পূর্ণ PDF/ছবি থেকে লেখা সংগ্রহ করুন।",true);return}if(!availableExams.length)await loadExamOptions();const exam=examSnapshot();if(!exam.name||!exam.year){msg("#smartMsg","পরীক্ষার নাম ও সাল নির্বাচন করুন।",true);return}const parsed=parseLocally(text,clean($("#smartSubject").value),clean($("#smartChapter").value),clean($("#smartAnswerKey").value));const unique=new Map();parsed.forEach(q=>unique.set(norm(q.questionText),q));rows=[...unique.values()];warnings=["প্রশ্নগুলো Script দিয়ে সাজানো হয়েছে; AI প্রশ্ন তৈরি বা সাজায়নি।","উত্তরমালা না থাকলে সঠিক উত্তর Admin-কে যাচাই করতে হবে।"];parsedExam=exam;if(!rows.length){msg("#smartMsg",parseDiagnostics.blocks?("মোট "+parseDiagnostics.blocks+"টি সম্ভাব্য প্রশ্ন ব্লক পাওয়া গেছে, কিন্তু "+parseDiagnostics.missing+"টিতে প্রশ্ন/চারটি অপশন সম্পূর্ণ শনাক্ত হয়নি। OCR লেখায় প্রশ্ন নম্বর ও ক/খ/গ/ঘ বা A/B/C/D অপশন মিলিয়ে দেখুন।"): "কোনো প্রশ্ন নম্বর শনাক্ত হয়নি। OCR লেখায় প্রশ্ন নম্বর (যেমন ১। বা 1.) ও প্রতিটি অপশন আলাদা আছে কি না যাচাই করুন।",true);return}render();const rejected=Math.max(0,parseDiagnostics.blocks-parseDiagnostics.complete),duplicates=Math.max(0,parseDiagnostics.complete-rows.length);msg("#smartMsg","Script দিয়ে "+rows.length+"টি আলাদা প্রশ্ন সাজানো হয়েছে। মোট প্রশ্ন ব্লক: "+parseDiagnostics.blocks+" | সম্পূর্ণ MCQ: "+parseDiagnostics.complete+" | অসম্পূর্ণ/বাদ: "+rejected+" | ডুপ্লিকেট বাদ: "+duplicates+". চাইলে AI যাচাই চালান।")});
- async function reviewWithAi(){const button=$("#smartAiReview");if(!button||!rows.length)return;if(!user){msg("#smartMsg","প্রশাসক হিসেবে লগইন করুন।",true);return}button.disabled=true;button.textContent="AI যাচাই করছে…";try{const idToken=await user.getIdToken(true),response=await fetch(API+"/questions/smart-import",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({mode:"review",questions:rows.map((q,index)=>({index,questionText:q.questionText,options:q.options,correctOptionKey:q.correctOptionKey,explanation:q.explanation}))}),signal:AbortSignal.timeout(90000)}),data=await response.json().catch(()=>({}));if(!response.ok||!data.success)throw Error(data.message||"AI যাচাই করা যায়নি");(data.suggestions||[]).forEach(x=>{const q=rows[Number(x.index)];if(q)q.aiSuggestion=x});render();msg("#smartMsg",(data.suggestions||[]).length+"টি প্রস্তাব পাওয়া গেছে। অনুমোদন ছাড়া কোনো পরিবর্তন হয়নি।")}catch(e){msg("#smartMsg",e.message||"AI যাচাই ব্যর্থ",true)}finally{button.disabled=false;button.textContent="AI দিয়ে বানান ও উত্তর যাচাই"}}
+ async function reviewWithAi(){
+  const button=$("#smartAiReview");if(!button||!rows.length)return;
+  if(!user){msg("#smartMsg","প্রশাসক হিসেবে লগইন করুন।",true);return}
+  button.disabled=true;
+  const batchSize=8,concurrency=2,total=Math.ceil(rows.length/batchSize),batches=[];
+  for(let i=0;i<rows.length;i+=batchSize)batches.push({start:i,questions:rows.slice(i,i+batchSize)});
+  let completed=0,failed=0,found=0,next=0,token="";
+  rows.forEach(q=>{q.aiSuggestion=null});
+  button.textContent="AI যাচাই প্রস্তুত হচ্ছে…";
+  try{
+   token=await user.getIdToken(true);
+   async function runBatch(batch){
+    const payload=batch.questions.map((q,j)=>({index:batch.start+j,questionText:q.questionText,options:q.options,correctOptionKey:q.correctOptionKey,explanation:q.explanation}));
+    const response=await fetch(API+"/questions/smart-import",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({mode:"review",questions:payload}),signal:AbortSignal.timeout(90000)});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok||!data.success)throw Error(data.message||"AI যাচাই করা যায়নি");
+    (data.suggestions||[]).forEach(x=>{const index=Number(x.index),q=rows[index];if(q&&index>=batch.start&&index<batch.start+batch.questions.length){q.aiSuggestion=x;found++}});
+   }
+   async function worker(){
+    while(true){
+     const index=next++;if(index>=batches.length)return;
+     const batch=batches[index];
+     try{await runBatch(batch)}catch(e){failed++;console.warn("AI review batch failed",batch.start,e)}
+     completed++;
+     button.textContent="AI যাচাই চলছে… "+completed+"/"+total+" ব্যাচ";
+     msg("#smartMsg","AI যাচাই চলছে: "+Math.min(rows.length,completed*batchSize)+"/"+rows.length+"টি প্রশ্ন পরীক্ষা হয়েছে · সমস্যা পাওয়া গেছে "+found+"টি · ব্যর্থ ব্যাচ "+failed+"টি।");
+    }
+   }
+   await Promise.all(Array.from({length:Math.min(concurrency,batches.length)},worker));
+   render();
+   if(failed===total)msg("#smartMsg","AI সেবা এখন ব্যস্ত/সীমায় পৌঁছেছে। কোনো প্রশ্ন পরিবর্তন হয়নি; কিছুক্ষণ পর আবার চেষ্টা করুন।",true);
+   else msg("#smartMsg",rows.length+"টি প্রশ্নের মধ্যে "+found+"টিতে সংশোধনের প্রস্তাব পাওয়া গেছে · "+(rows.length-found)+"টিতে AI কোনো পরিবর্তনের প্রস্তাব দেয়নি · "+failed+"টি ব্যাচ যাচাই হয়নি। অনুমোদন ছাড়া কোনো পরিবর্তন হয়নি।",failed>0);
+  }catch(e){msg("#smartMsg",e.message||"AI যাচাই ব্যর্থ",true)}
+  finally{button.disabled=false;button.textContent="AI দিয়ে বানান ও উত্তর যাচাই"}
+ }
 
  async function existingDocs(sid){
   const found=new Map();let query=db.collection("questions").where("subjectId","==",sid).orderBy(firebase.firestore.FieldPath.documentId()).limit(400),snap;
