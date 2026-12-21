@@ -28,7 +28,7 @@
 <article class="overview-card"><span class="overview-icon">▣</span><div><small>EXAM ব্যবস্থাপনা</small><h3>পরীক্ষা ও Model Test</h3><p>প্রকাশিত প্রশ্ন বেছে সময়সীমাসহ মডেল টেস্ট তৈরি ও প্রকাশ।</p><button class="primary" data-go="exams">মডেল টেস্ট পরিচালনা</button></div></article>
 <article class="overview-card"><span class="overview-icon">▱</span><div><small>চাকরির বিজ্ঞপ্তি</small><h3>চাকরির বিজ্ঞপ্তি</h3><p>চাকরির বিজ্ঞপ্তি তৈরি, সম্পাদনা, প্রকাশ ও মেয়াদ পরিচালনা।</p><button class="primary" data-go="circulars">বিজ্ঞপ্তি পরিচালনা</button></div></article>
 </div>
-<div class="panel overview-note"><h2>সিস্টেম অবস্থা</h2><p><b>সক্রিয় মডিউল:</b> প্রশ্নব্যাংক (দ্রুত যোগ, Excel/CSV, PDF/Image OCR, প্রতিষ্ঠানভিত্তিক, পর্যালোচনা & প্রকাশ)।</p><p><b>নিরাপত্তা:</b> প্রশাসক custom claim যাচাই করে প্রবেশাধিকার দেওয়া হয়।</p><p class="msg">অন্যান্য মডিউল যুক্ত করার আগে প্রয়োজনীয় Firestore data model ও নিরাপত্তা rules তৈরি করা হবে।</p></div>
+<div class="panel overview-note"><h2>সিস্টেম অবস্থা</h2><p><b>সক্রিয় মডিউল:</b> প্রশ্নব্যাংক (দ্রুত যোগ, Excel/CSV, PDF/Image OCR, প্রতিষ্ঠানভিত্তিক, পর্যালোচনা & প্রকাশ)।</p><p><b>নিরাপত্তা:</b> প্রশাসক custom claim যাচাই করে প্রবেশাধিকার দেওয়া হয়।</p><p class="msg">প্রশ্নব্যাংক, শিক্ষার্থী, মডেল টেস্ট, বিষয়-অধ্যায়, বিগত প্রশ্ন, চাকরির বিজ্ঞপ্তি, নোটিশ ও প্রতিবেদন মডিউল সক্রিয়।</p><button class="primary" data-go="reports">প্রতিবেদন দেখুন</button></div>
 </section>
 
 
@@ -85,6 +85,16 @@
 <div id="studentList" aria-live="polite">শিক্ষার্থী তালিকা লোড হচ্ছে…</div>
 <div class="actions"><button type="button" class="secondary" id="loadMoreStudents" hidden>আরও শিক্ষার্থী দেখুন</button><span id="studentMsg" class="msg"></span></div>
 <p class="msg">প্রশাসক অ্যাকাউন্ট পরিবর্তন করা যাবে না। Block করলে ওই শিক্ষার্থী Firebase Authentication-এ সাইন ইন করতে পারবে না।</p>
+</section>
+
+
+<section id="page-reports" class="page-view panel" hidden>
+<div class="heading"><div><small>LIVE ADMIN REPORTS</small><h1>প্রতিবেদন ও বিশ্লেষণ</h1><p>Firestore-এ সংরক্ষিত প্রকৃত তথ্যের সারসংক্ষেপ।</p></div><button type="button" class="primary" id="refreshReports">রিপোর্ট রিফ্রেশ</button></div>
+<div id="reportStatus" class="msg" role="status">তথ্য আনা হচ্ছে…</div>
+<div class="overview-grid" id="reportCards"></div>
+<div class="divider"></div>
+<h2>প্রশ্নব্যাংকের অবস্থা</h2><div id="questionReport" class="overview-grid"></div>
+<p class="msg">এই রিপোর্ট Firestore-এর document count থেকে তৈরি। শিক্ষার্থীর ব্যক্তিগত তথ্য বা উত্তরপত্র এখানে দেখানো হয় না।</p>
 </section>
 
 <section id="page-placeholder" class="page-view panel" hidden><h1 id="placeholderTitle">মডিউল</h1><p id="placeholderDescription"></p><div class="empty">এই মডিউলের কার্যকর backend ও নিরাপত্তা rules এখনো তৈরি হয়নি। প্রস্তুত না হওয়া পর্যন্ত এখানে কোনো ভুয়া তথ্য বা কার্যকরী নয় এমন নিয়ন্ত্রণ দেখানো হবে না।</div></section>
