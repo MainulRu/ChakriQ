@@ -98,7 +98,7 @@
    const m=starts[i],num=Number(m[1]||m[2]),start=m.index+(m[0].startsWith("\n")?1:0),end=i+1<starts.length?starts[i+1].index:text.length;
    const block=text.slice(start,end).trim().replace(/^(?:(?:প্রশ্ন\s*(?:নং\s*)?|Q\s*\.?\s*)?\(?\s*[0-9]{1,3}\s*\)?\s*(?:[.)।:：-]|(?=\s+\S))\s*|প্রশ্ন\s*নং\s*[0-9]{1,3}\b)\s*/,"");
    const lines=block.split("\n").map(repairOcrSpacing).map(x=>x.trim()).filter(Boolean);
-   const printedAnswer=block.match(/(?:সঠিক\s*উত্তর|উত্তর)\s*[:：-]?\s*([কখগঘABCD1-4])\s*[)）.।]?/i);
+   const printedAnswer=block.match(/(?:সঠিক\s*উত্তর|উত্তর)\s*[:：-]?\s*([কখগঘABCD])\s*[)）.।]?/i);
    const blockAnswer=printedAnswer?optionCodeLocal(printedAnswer[1]):"";
    let stem=[],options={A:"",B:"",C:"",D:""},current="";
    const marker=/^[\s]*[（(]?\s*([কখগঘABCD1-4])\s*[)）.、,;:：।-]\s*(.*)$/i;
