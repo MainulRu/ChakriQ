@@ -90,7 +90,7 @@
     if(i>0){msg("#smartMsg","AI Provider-এর Token সীমা মেনে পরের অংশের আগে অপেক্ষা করা হচ্ছে… ("+(i+1)+"/"+batches.length+")");await waitBetweenAiBatches()}
     const response=await fetch(API+"/questions/smart-import",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({text:batches[i],subjectHint:clean($("#smartSubject").value),chapterHint:clean($("#smartChapter").value),answerKey:clean($("#smartAnswerKey").value),exam})});
     const data=await response.json().catch(()=>({}));
-    if(!response.ok||!data.success)throw Error("অংশ "+(i+1)+" বিশ্লেষণ ব্যর্থ: "+(data.message||"AI সেবা ব্যর্থ হয়েছে।")+"। আবার চেষ্টা করলে OCR লেখা মুছবে না।");
+    if(!response.ok||!data.success){const diagnostic=data.diagnosticId?" (ডায়াগনস্টিক ID: "+data.diagnosticId+")":"";throw Error("অংশ "+(i+1)+" বিশ্লেষণ ব্যর্থ: "+(data.message||"AI সেবা ব্যর্থ হয়েছে।")+diagnostic+"। আবার চেষ্টা করলে OCR লেখা মুছবে না।");}
     const found=(data.questions||[]).map(q=>({...q,subject:clean(q.subject)||clean($("#smartSubject").value),chapter:clean(q.chapter)||clean($("#smartChapter").value),question:q.questionText,source:"ai-smart-import"}));
     allQuestions.push(...found);
     (data.documentWarnings||[]).forEach(w=>allWarnings.push("অংশ "+(i+1)+": "+w));
