@@ -7,7 +7,7 @@
  const clean=v=>String(v??"").trim();
  const norm=s=>clean(s).toLocaleLowerCase().replace(/[\s\p{P}\p{S}]+/gu,"");
  const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const valid=q=>q.subject&&q.chapter&&q.questionText&&["A","B","C","D"].every(k=>q.options[k])&&["A","B","C","D"].includes(q.correctOptionKey);
+ const valid=q=>q.subject&&q.chapter&&q.questionText&&["A","B","C","D"].every(k=>String(q.options?.[k]||"").trim());
  let availableExams=[];
  const examSelect=$("#smartExamSelect");
  async function loadExamOptions(){
@@ -77,9 +77,9 @@
   const scored=rules.map(r=>({...r,score:r.subjectWords.reduce((n,w)=>n+(t.includes(w)?(w.length>=8?2:1):0),0)})).sort((a,b)=>b.score-a.score);
   // A single unambiguous subject keyword is enough; short Bengali topic words
   // such as "সমাস" and "সন্ধি" must not be discarded by a score>=2 threshold.
-  if(!scored[0]||scored[0].score<2||scored[0].score-(scored[1]?.score||0)<2)return{subject:"",chapter:"",confidence:0};
+  if(!scored[0]||scored[0].score<1||scored[0].score-(scored[1]?.score||0)<1)return{subject:"",chapter:"",confidence:0};
   const winner=scored[0],chapterScores=winner.chapters.map(([name,words])=>({name,score:words.reduce((n,w)=>n+(t.includes(w)?(w.length>=8?2:1):0),0)})).sort((a,b)=>b.score-a.score);
-  const chapter=chapterScores[0]?.score>=2?chapterScores[0].name:"";return{subject:winner.subject,chapter,confidence:Math.min(1,winner.score/(winner.score+(scored[1]?.score||0)+1))};
+  const chapter=chapterScores[0]?.score>=1?chapterScores[0].name:"";return{subject:winner.subject,chapter,confidence:Math.min(1,winner.score/(winner.score+(scored[1]?.score||0)+1))};
  }
  function isPdfNoiseLine(line){
   const s=String(line||"").trim();
@@ -157,10 +157,10 @@
    const hasQuestionContent=(questionText.match(/[\p{L}]/gu)||[]).length>=12;
    const looksLikeMetadata=/^(?:নির্দেশনা|উত্তরমালা|পরীক্ষার সময়|পূর্ণমান|পৃষ্ঠা|page|বিষয়|সেট|সময়|তারিখ|প্রশ্নপত্র)/i.test(questionText);
    const complete=hasQuestionContent&&!looksLikeMetadata&&uniqueOptions.size===4&&["A","B","C","D"].every(k=>options[k].trim().length>=1);
-   if(!complete){parseDiagnostics.missing++;continue}
-   parseDiagnostics.complete++;
+   if(!questionText){parseDiagnostics.missing++;continue}
+   if(complete)parseDiagnostics.complete++;else parseDiagnostics.missing++;
    const answer=answers[num]||blockAnswer;
-   out.push({questionNumber:String(num),questionText,options,correctOptionKey:answer,subject:topic.subject,chapter:topic.chapter,topicConfidence:topic.confidence||0,explanation:"",difficulty:"medium",confidence:.78,answerSource:answer?"answer_key":"unknown",warnings:answer?[]:["উত্তরমালা না থাকায় সঠিক উত্তর যাচাই বাকি"],sourcePage:null,source:"script-parser"});
+   out.push({questionNumber:String(num),questionText,options,correctOptionKey:answer,subject:topic.subject,chapter:topic.chapter,topicConfidence:topic.confidence||0,explanation:"",difficulty:"medium",confidence:complete?.78:.35,answerSource:answer?"answer_key":"unknown",warnings:[...(complete?[]:["প্রশ্নের চারটি অপশন সম্পূর্ণ শনাক্ত হয়নি"]),...(!answer?["উত্তরমালা না থাকায় সঠিক উত্তর যাচাই বাকি"]:[])],sourcePage:null,source:"script-parser",incomplete:!complete});
   }
   return out;
  }
@@ -195,7 +195,7 @@
   }
   flush();return batches;
  }
- $("#smartParse")?.addEventListener("click",async()=>{const text=$("#extractedText")?.value||"";if(text.trim().length<30){msg("#smartMsg","আগে সম্পূর্ণ PDF/ছবি থেকে লেখা সংগ্রহ করুন।",true);return}if(!availableExams.length)await loadExamOptions();const exam=examSnapshot();if(!exam.name||!exam.year){msg("#smartMsg","পরীক্ষার নাম ও সাল নির্বাচন করুন।",true);return}const parsed=parseLocally(text,clean($("#smartSubject").value),clean($("#smartChapter").value),clean($("#smartAnswerKey").value));const unique=new Map();parsed.forEach(q=>unique.set(norm(q.questionText),q));rows=[...unique.values()];warnings=["প্রশ্নগুলো Script দিয়ে সাজানো হয়েছে; বিষয়/অধ্যায় শুধু স্পষ্ট শব্দের মিল পেলে প্রস্তাব করা হয়েছে। প্রতিটি প্রস্তাব যাচাই করুন; অনিশ্চিত হলে বিষয় ও অধ্যায় নিজে নির্বাচন করুন। AI প্রশ্ন তৈরি বা সাজায়নি।","উত্তরমালা না থাকলে সঠিক উত্তর Admin-কে যাচাই করতে হবে।"];parsedExam=exam;if(!rows.length){msg("#smartMsg",parseDiagnostics.blocks?("মোট "+parseDiagnostics.blocks+"টি সম্ভাব্য প্রশ্ন ব্লক পাওয়া গেছে, কিন্তু "+parseDiagnostics.missing+"টিতে প্রশ্ন/চারটি অপশন সম্পূর্ণ শনাক্ত হয়নি। OCR লেখায় প্রশ্ন নম্বর ও ক/খ/গ/ঘ বা A/B/C/D অপশন মিলিয়ে দেখুন।"): "কোনো প্রশ্ন নম্বর শনাক্ত হয়নি। OCR লেখায় প্রশ্ন নম্বর (যেমন ১। বা 1.) ও প্রতিটি অপশন আলাদা আছে কি না যাচাই করুন।",true);return}render();const rejected=Math.max(0,parseDiagnostics.blocks-parseDiagnostics.complete),duplicates=Math.max(0,parseDiagnostics.complete-rows.length);msg("#smartMsg","Script দিয়ে "+rows.length+"টি আলাদা প্রশ্ন সাজানো হয়েছে। মোট প্রশ্ন ব্লক: "+parseDiagnostics.blocks+" | সম্পূর্ণ MCQ: "+parseDiagnostics.complete+" | অসম্পূর্ণ/বাদ: "+rejected+" | ডুপ্লিকেট বাদ: "+duplicates+". চাইলে AI যাচাই চালান।")});
+ $("#smartParse")?.addEventListener("click",async()=>{const text=$("#extractedText")?.value||"";if(text.trim().length<30){msg("#smartMsg","আগে সম্পূর্ণ PDF/ছবি থেকে লেখা সংগ্রহ করুন।",true);return}if(!availableExams.length)await loadExamOptions();const exam=examSnapshot();if(!exam.name||!exam.year){msg("#smartMsg","পরীক্ষার নাম ও সাল নির্বাচন করুন।",true);return}const parsed=parseLocally(text,clean($("#smartSubject").value),clean($("#smartChapter").value),clean($("#smartAnswerKey").value));const unique=new Map();parsed.forEach(q=>{const key=norm(q.questionText);if(!unique.has(key))unique.set(key,q);else{const old=unique.get(key);old.duplicateOccurrences=(old.duplicateOccurrences||1)+1;old.warnings=[...(old.warnings||[]),"এই PDF-এ একই প্রশ্ন একাধিকবার পাওয়া গেছে; পরীক্ষার ইতিহাস যাচাই করুন।"]}});rows=[...unique.values()];warnings=["প্রশ্নগুলো Script দিয়ে সাজানো হয়েছে; বিষয়/অধ্যায় শুধু স্পষ্ট শব্দের মিল পেলে প্রস্তাব করা হয়েছে। প্রতিটি প্রস্তাব যাচাই করুন; অনিশ্চিত হলে বিষয় ও অধ্যায় নিজে নির্বাচন করুন। AI প্রশ্ন তৈরি বা সাজায়নি।","উত্তর না থাকলেও Draft হবে; অসম্পূর্ণ অপশন ও অনির্ধারিত বিষয়/অধ্যায় Preview-তে থাকবে, সংশোধন না করা পর্যন্ত Save হবে না।"];parsedExam=exam;if(!rows.length){msg("#smartMsg",parseDiagnostics.blocks?("মোট "+parseDiagnostics.blocks+"টি সম্ভাব্য প্রশ্ন ব্লক পাওয়া গেছে, কিন্তু "+parseDiagnostics.missing+"টিতে প্রশ্ন/চারটি অপশন সম্পূর্ণ শনাক্ত হয়নি। OCR লেখায় প্রশ্ন নম্বর ও ক/খ/গ/ঘ বা A/B/C/D অপশন মিলিয়ে দেখুন।"): "কোনো প্রশ্ন নম্বর শনাক্ত হয়নি। OCR লেখায় প্রশ্ন নম্বর (যেমন ১। বা 1.) ও প্রতিটি অপশন আলাদা আছে কি না যাচাই করুন।",true);return}render();const rejected=Math.max(0,parseDiagnostics.blocks-parseDiagnostics.complete),duplicates=Math.max(0,parseDiagnostics.complete-rows.length);msg("#smartMsg","Script দিয়ে "+rows.length+"টি আলাদা প্রশ্ন সাজানো হয়েছে। মোট প্রশ্ন ব্লক: "+parseDiagnostics.blocks+" | সম্পূর্ণ MCQ: "+parseDiagnostics.complete+" | অসম্পূর্ণ/বাদ: "+rejected+" | ডুপ্লিকেট বাদ: "+duplicates+". চাইলে AI যাচাই চালান।")});
  async function reviewWithAi(){
   const button=$("#smartAiReview");if(!button||!rows.length)return;
   if(!user){msg("#smartMsg","প্রশাসক হিসেবে লগইন করুন।",true);return}
@@ -262,7 +262,7 @@
     for(const q of chunk){
      const ref=db.collection("questions").doc(),data=docData({...q,question:q.questionText,source:q.source||"script-smart-import"},"draft");
      data.exam=exam;data.examCategory=exam.categoryId||"";data.examAppearances=exam.name?[exam]:[];data.sourceMetadata={title:exam.sourceTitle||"",url:exam.sourceUrl||"",rightsStatus:exam.rightsStatus||"pending",rightsReference:exam.rightsReference||"",sourceType:exam.source||""};data.sourcePage=q.sourcePage??null;data.answerSource=q.answerSource||"unknown";data.aiConfidence=q.confidence||0;
-     batch.set(ref,data);batch.set(db.collection("questionAnswers").doc(ref.id),answerData(q));
+     batch.set(ref,data);if(["A","B","C","D"].includes(q.correctOptionKey))batch.set(db.collection("questionAnswers").doc(ref.id),{correctOptionKey:q.correctOptionKey,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:user.uid});
     }
     try{await batch.commit();saved+=chunk.length}catch(e){failed+=chunk.length;console.error("Smart Import batch failed",e)}
    }
