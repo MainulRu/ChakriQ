@@ -69,6 +69,11 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    match /users/{uid}/modelTestSessions/{testId} {
+      allow read: if signedInAs(uid);
+      allow create, update, delete: if false;
+    }
+
     match /users/{uid}/modelTestAttempts/{attemptId} {
       allow read: if signedInAs(uid);
       allow create, update, delete: if false;
