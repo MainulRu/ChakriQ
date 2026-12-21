@@ -136,6 +136,14 @@
   if(!availableExams.length)await loadExamOptions();
   const selectedExam=examSnapshot();
   if(!selectedExam.name||!selectedExam.year){msg("#smartMsg","প্রতিষ্ঠানভিত্তিক তথ্য থেকে পরীক্ষার নাম ও সালসহ একটি পরীক্ষা নির্বাচন করুন।",true);return}
+  // Script-first: parse regular question papers locally before calling AI providers.
+  // Clear structured papers no longer consume AI tokens or hit provider TPM limits.
+  const localQuestions=parseLocally(text,clean($("#smartSubject").value),clean($("#smartChapter").value),clean($("#smartAnswerKey").value));
+  if(localQuestions.length){
+   rows=localQuestions;warnings=["স্ক্রিপ্ট দিয়ে "+localQuestions.length+"টি প্রশ্ন শনাক্ত হয়েছে। আমদানির আগে প্রশ্ন, অপশন ও উত্তরমালা মিলিয়ে নিন।"];parsedExam=selectedExam;render();
+   msg("#smartMsg","AI ছাড়াই স্ক্রিপ্ট দিয়ে "+localQuestions.length+"টি প্রশ্ন শনাক্ত হয়েছে। যাচাই করে খসড়া হিসেবে সংরক্ষণ করুন।");
+   return;
+  }
   const batches=splitIntoBatches(text);
   if(!batches.length){msg("#smartMsg","বিশ্লেষণের মতো লেখা পাওয়া যায়নি।",true);return}
   const button=$("#smartParse");button.disabled=true;button.textContent="AI প্রশ্নপত্র বিশ্লেষণ করছে…";
