@@ -101,18 +101,18 @@
    const printedAnswer=block.match(/(?:সঠিক\s*উত্তর|উত্তর)\s*[:：-]?\s*([কখগঘABCD])\s*[)）.।]?/i);
    const blockAnswer=printedAnswer?optionCodeLocal(printedAnswer[1]):"";
    let stem=[],options={A:"",B:"",C:"",D:""},current="";
-   const marker=/^[\s]*[（(]?\s*([কখগঘABCD1-4])\s*[)）.、,;:：।-]\s*(.*)$/i;
+   const marker=/^[\s]*[（(]?\s*([কখগঘABCD])\s*[)）.、,;:：।-]\s*(.*)$/i;
    const inlineMarker=/(?:^|\s)[（(]?([কখগঘABCD1-4])[)）.、,;:：।-]\s*/gi;
    for(const line of lines){
     if(/(?:সঠিক\s*উত্তর|উত্তরমালা)\s*[:：-]?/i.test(line))continue;
-    const om=line.match(marker);
-    if(om){const k=optionCodeLocal(om[1]);if(k){options[k]=om[2].trim();current=k;continue}}
     const inline=[...line.matchAll(inlineMarker)];
     if(inline.length>=2){
      const first=inline[0].index||0;if(first>0)stem.push(line.slice(0,first).trim());
      for(let j=0;j<inline.length;j++){const k=optionCodeLocal(inline[j][1]),a=inline[j].index+inline[j][0].length,next=j+1<inline.length?inline[j+1].index:line.length;if(k)options[k]=line.slice(a,next).trim()}
      current="";continue;
     }
+    const om=line.match(marker);
+    if(om){const k=optionCodeLocal(om[1]);if(k){options[k]=om[2].trim();current=k;continue}}
     // OCR sometimes puts only the option marker on one line and its text below.
     const labelOnly=line.match(/^[（(]?\s*([কখগঘABCD1-4])\s*[)）.、,;:：।-]?\s*$/i);
     if(labelOnly){current=optionCodeLocal(labelOnly[1]);continue}
