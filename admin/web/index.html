@@ -36,7 +36,11 @@
 
 <section id="page-notices" class="page-view panel" hidden>
 <div class="heading"><div><small>NOTICE & NOTIFICATION</small><h1>নোটিশ ও বিজ্ঞপ্তি</h1><p>শিক্ষার্থীদের জন্য নোটিশ তৈরি ও প্রকাশ করুন।</p></div></div>
-<form id="noticeForm" class="formgrid"><input type="hidden" id="noticeId">
+<section class="panel" style="margin-bottom:18px"><h2>শিক্ষার্থীদের নোটিফিকেশন পাঠান</h2><p class="msg">প্রকাশ করলেই সব শিক্ষার্থীর নোটিফিকেশন তালিকায় দেখা যাবে। ফলাফল-সংক্রান্ত ব্যক্তিগত তথ্য এখানে দেবেন না; প্রয়োজন হলে নিরাপদ ব্যক্তিগত ফলাফল ব্যবস্থা ব্যবহার করুন।</p><form id="notificationForm" class="formgrid">
+<label>নোটিফিকেশনের ধরন<select id="notificationType" required><option value="new_question">নতুন প্রশ্ন প্রকাশ</option><option value="new_model_test">নতুন মডেল টেস্ট</option><option value="exam_result">পরীক্ষার ফলাফল</option><option value="new_job">নতুন চাকরির বিজ্ঞপ্তি</option><option value="application_deadline">আবেদনের শেষ তারিখ</option><option value="admin_announcement">অ্যাডমিন ঘোষণা</option><option value="important_update">গুরুত্বপূর্ণ আপডেট</option></select></label>
+<label>শিরোনাম<input id="notificationTitle" maxlength="160" required></label><label class="wide">বিস্তারিত<textarea id="notificationBody" rows="3" maxlength="3000" required></textarea></label>
+<label class="wide">বিস্তারিত লিংক (ঐচ্ছিক)<input id="notificationLink" type="url" maxlength="1000" placeholder="https://..."></label>
+<div class="wide actions"><button class="primary" id="sendNotification" type="submit">শিক্ষার্থীদের পাঠান</button><span id="notificationMsg" class="msg" role="status"></span></div></form></section><form id="noticeForm" class="formgrid"><input type="hidden" id="noticeId">
 <label class="wide">শিরোনাম<input id="noticeTitle" maxlength="160" required></label>
 <label class="wide">বিস্তারিত<textarea id="noticeBody" rows="5" maxlength="5000" required></textarea></label>
 <div class="wide actions"><button class="primary" id="saveNotice">খসড়া সংরক্ষণ</button><button type="button" class="secondary" id="resetNotice">নতুন নোটিশ</button><span id="noticeMsg" class="msg"></span></div></form>
