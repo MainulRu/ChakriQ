@@ -73,10 +73,8 @@ service cloud.firestore {
         && request.resource.data.options.keys().hasAll(['A', 'B', 'C', 'D'])
         && !request.resource.data.keys().hasAny(['correctOptionKey'])
         && (request.resource.data.status != 'published' || (request.resource.data.verificationStatus == 'verified'
-          && request.resource.data.sourceMetadata is map
-          && request.resource.data.sourceMetadata.title is string
-          && request.resource.data.sourceMetadata.title.size() > 0
-          && request.resource.data.sourceMetadata.rightsStatus in ['official_public_release', 'licensed_permission', 'public_domain', 'original_content']));
+          && exists(/databases/$(database)/documents/questionAnswers/$(questionId))
+          && get(/databases/$(database)/documents/questionAnswers/$(questionId)).data.correctOptionKey in ['A', 'B', 'C', 'D']));
       allow update: if (canManageQuestionContent()
         || (request.auth.token.admin == true && role() == "question_editor"
           && request.resource.data.status == resource.data.status
@@ -95,10 +93,8 @@ service cloud.firestore {
         && request.resource.data.options.keys().hasAll(['A', 'B', 'C', 'D'])
         && !request.resource.data.keys().hasAny(['correctOptionKey'])
         && (request.resource.data.status != 'published' || (request.resource.data.verificationStatus == 'verified'
-          && request.resource.data.sourceMetadata is map
-          && request.resource.data.sourceMetadata.title is string
-          && request.resource.data.sourceMetadata.title.size() > 0
-          && request.resource.data.sourceMetadata.rightsStatus in ['official_public_release', 'licensed_permission', 'public_domain', 'original_content']));
+          && exists(/databases/$(database)/documents/questionAnswers/$(questionId))
+          && get(/databases/$(database)/documents/questionAnswers/$(questionId)).data.correctOptionKey in ['A', 'B', 'C', 'D']));
       allow delete: if canManageQuestionContent();
     }
 
