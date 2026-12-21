@@ -225,3 +225,33 @@
     line-height: 1.25 !important;
   }
 }
+
+
+/* Mobile admin navigation: three compact cards per row. */
+@media screen and (max-width: 680px) {
+  #app .admin-layout > .sidebar {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    align-items: stretch !important;
+  }
+  #app .admin-layout > .sidebar > .side-link {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 8px 4px !important;
+    gap: 4px !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    flex-direction: row !important;
+  }
+  #app .admin-layout > .sidebar > .side-link span {
+    min-width: 0 !important;
+    overflow-wrap: anywhere !important;
+    line-height: 1.2 !important;
+  }
+}
