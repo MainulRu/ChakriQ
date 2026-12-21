@@ -89,20 +89,20 @@
    .replace(/[\u00a0\u2007\u202f\t]+/g," ")
    .split("\n").map(repairOcrSpacing).join("\n").replace(/\n{3,}/g,"\n\n");
   // A question number may be followed by punctuation or OCR-dropped spacing.
-  const startRe=/(?:^|\n)\s*(?:(?:প্রশ্ন\s*(?:নং\s*)?|Q\s*\.?\s*)?\(?\s*([0-9]{1,3})\s*\)?\s*(?:[.)।:：-]|(?=\s+\S))\s*|প্রশ্ন\s*নং\s*([0-9]{1,3})\b)/g;
+  const startRe=/(?:^|\n)\s*(?:(?:প্রশ্ন\s*(?:নং\s*)?|Q\s*\.?\s*)?\(?\s*([0-9]{1,3})\s*\)?\s*[.)।:：-]\s*|প্রশ্ন\s*নং\s*([0-9]{1,3})\b)/g;
   const starts=[...text.matchAll(startRe)];
   parseDiagnostics={blocks:starts.length,complete:0,missing:0};
   if(!starts.length)return [];
   const answers=answerMap(answerKey),out=[];
   for(let i=0;i<starts.length;i++){
    const m=starts[i],num=Number(m[1]||m[2]),start=m.index+(m[0].startsWith("\n")?1:0),end=i+1<starts.length?starts[i+1].index:text.length;
-   const block=text.slice(start,end).trim().replace(/^(?:(?:প্রশ্ন\s*(?:নং\s*)?|Q\s*\.?\s*)?\(?\s*[0-9]{1,3}\s*\)?\s*(?:[.)।:：-]|(?=\s+\S))\s*|প্রশ্ন\s*নং\s*[0-9]{1,3}\b)\s*/,"");
+   const block=text.slice(start,end).trim().replace(/^(?:(?:প্রশ্ন\s*(?:নং\s*)?|Q\s*\.?\s*)?\(?\s*[0-9]{1,3}\s*\)?\s*[.)।:：-]\s*|প্রশ্ন\s*নং\s*[0-9]{1,3}\b)\s*/,"");
    const lines=block.split("\n").map(repairOcrSpacing).map(x=>x.trim()).filter(Boolean);
    const printedAnswer=block.match(/(?:সঠিক\s*উত্তর|উত্তর)\s*[:：-]?\s*([কখগঘABCD])\s*[)）.।]?/i);
    const blockAnswer=printedAnswer?optionCodeLocal(printedAnswer[1]):"";
    let stem=[],options={A:"",B:"",C:"",D:""},current="";
    const marker=/^[\s]*[（(]?\s*([কখগঘABCD])\s*[)）.、,;:：।-]\s*(.*)$/i;
-   const inlineMarker=/(?:^|\s)[（(]?([কখগঘABCD1-4])[)）.、,;:：।-]\s*/gi;
+   const inlineMarker=/(?:^|\s)[（(]?([কখগঘABCD])[)）.、,;:：।-]\s*/gi;
    for(const line of lines){
     if(/(?:সঠিক\s*উত্তর|উত্তরমালা)\s*[:：-]?/i.test(line))continue;
     const inline=[...line.matchAll(inlineMarker)];
@@ -114,7 +114,7 @@
     const om=line.match(marker);
     if(om){const k=optionCodeLocal(om[1]);if(k){options[k]=om[2].trim();current=k;continue}}
     // OCR sometimes puts only the option marker on one line and its text below.
-    const labelOnly=line.match(/^[（(]?\s*([কখগঘABCD1-4])\s*[)）.、,;:：।-]?\s*$/i);
+    const labelOnly=line.match(/^[（(]?\s*([কখগঘABCD])\s*[)）.、,;:：।-]?\s*$/i);
     if(labelOnly){current=optionCodeLocal(labelOnly[1]);continue}
     if(current)options[current]=(options[current]+" "+line).trim();else stem.push(line);
    }
