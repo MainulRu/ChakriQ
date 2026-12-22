@@ -624,3 +624,12 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
  top:10px!important;
  right:10px!important;
 }
+
+/* Institution card: stack Edit above Delete without changing existing button typography. */
+.institution-list .institution-sort-row .actions{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:7px!important;
+}
