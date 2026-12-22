@@ -494,3 +494,8 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
   align-self:center!important;
  }
 }
+
+/* Center institution title within each card without changing the control layout. */
+.institution-list .institution-sort-row>b{
+ text-align:center!important;
+}
