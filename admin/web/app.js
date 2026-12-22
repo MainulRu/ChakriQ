@@ -307,31 +307,51 @@ async function bulkPublishExam(groupIndex){
 
 function reviewPermissions(){const role=token?.role||"",root=role==="super_admin"||user?.email==="mainul.ru.ac.bd@gmail.com";return{canEdit:root||role==="admin"||role==="question_editor",canVerify:root||role==="admin"||role==="moderator",canPublish:root||role==="admin",canDelete:root||role==="admin"}}
 $("#loadMoreReview")?.addEventListener("click",()=>loadReview(false));
+let editingQuestionId=null;
+function closeQuestionEditor(){const modal=$("#questionEditModal");if(modal)modal.hidden=true;editingQuestionId=null}
 async function editQuestion(id){
  try{
   if(!reviewPermissions().canEdit)throw Error("প্রশ্ন সম্পাদনার অনুমতি নেই।");
   const ref=db.collection("questions").doc(id),snap=await ref.get();if(!snap.exists)throw Error("প্রশ্ন পাওয়া যায়নি।");
   const q=snap.data(),answerSnap=await db.collection("questionAnswers").doc(id).get();
-  const ask=(label,value)=>{const result=prompt(label,value||"");return result===null?null:clean(result)};
-  const subject=ask("বিষয়",q.subject||q.subjectId);if(subject===null)return;
-  const chapter=ask("অধ্যায়",q.chapter);if(chapter===null)return;
-  const question=ask("প্রশ্ন",q.questionText);if(question===null)return;
-  const A=ask("অপশন ক",q.options?.A);if(A===null)return;
-  const B=ask("অপশন খ",q.options?.B);if(B===null)return;
-  const C=ask("অপশন গ",q.options?.C);if(C===null)return;
-  const D=ask("অপশন ঘ",q.options?.D);if(D===null)return;
-  const answer=ask("সঠিক উত্তর লিখুন: A, B, C অথবা D",answerSnap.exists?answerSnap.data().correctOptionKey:"A");if(answer===null)return;
-  if(!["A","B","C","D"].includes(answer.toUpperCase()))throw Error("সঠিক উত্তর A, B, C অথবা D হতে হবে।");
-  const explanation=ask("ব্যাখ্যা",q.explanation);if(explanation===null)return;
-  const difficulty=ask("কঠিনতার মাত্রা",q.difficulty||"medium");if(difficulty===null)return;
-  if(!question||!subject||!chapter||![A,B,C,D].every(Boolean))throw Error("প্রশ্ন, বিষয়, অধ্যায় ও চারটি অপশন পূরণ করুন।");
-  if(!confirm("পরিবর্তনগুলো সংরক্ষণ করবেন?"))return;
-  const now=firebase.firestore.FieldValue.serverTimestamp(),batch=db.batch();
-  batch.update(ref,{subject,subjectId:subjectId(subject),chapter,questionText:question,options:{A,B,C,D},explanation,difficulty,updatedAt:now});
-  batch.set(db.collection("questionAnswers").doc(id),answerData({correctOptionKey:answer.toUpperCase()}));
-  await batch.commit();alert("প্রশ্ন সম্পাদনা সংরক্ষণ হয়েছে।");await loadReview();
- }catch(e){alert("প্রশ্ন সম্পাদনা হয়নি: "+e.message)}
+  editingQuestionId=id;
+  $("#editSubject").value=q.subject||q.subjectId||"";
+  $("#editChapter").value=q.chapter||"";
+  $("#editQuestionText").value=q.questionText||"";
+  $("#editOptionA").value=q.options?.A||"";
+  $("#editOptionB").value=q.options?.B||"";
+  $("#editOptionC").value=q.options?.C||"";
+  $("#editOptionD").value=q.options?.D||"";
+  $("#editCorrectAnswer").value=answerSnap.exists?answerSnap.data().correctOptionKey:"A";
+  $("#editExplanation").value=q.explanation||"";
+  $("#editDifficulty").value=q.difficulty||"medium";
+  msg("#editQuestionMsg","");
+  $("#questionEditModal").hidden=false;
+  $("#editQuestionText").focus();
+ }catch(e){alert("প্রশ্ন সম্পাদনা খোলা যায়নি: "+e.message)}
 }
+$("#editQuestionCancel")?.addEventListener("click",closeQuestionEditor);
+$("#editQuestionClose")?.addEventListener("click",closeQuestionEditor);
+$("#questionEditModal")?.addEventListener("click",e=>{if(e.target.id==="questionEditModal")closeQuestionEditor()});
+$("#questionEditForm")?.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const button=$("#editQuestionSave");if(!editingQuestionId)return;
+ const subject=clean($("#editSubject").value),chapter=clean($("#editChapter").value),question=clean($("#editQuestionText").value);
+ const options={A:clean($("#editOptionA").value),B:clean($("#editOptionB").value),C:clean($("#editOptionC").value),D:clean($("#editOptionD").value)};
+ const correctOptionKey=$("#editCorrectAnswer").value;
+ const explanation=clean($("#editExplanation").value),difficulty=$("#editDifficulty").value;
+ if(!subject||!chapter||!question||!Object.values(options).every(Boolean)){msg("#editQuestionMsg","বিষয়, অধ্যায়, প্রশ্ন ও চারটি অপশন পূরণ করুন।",true);return}
+ if(!["A","B","C","D"].includes(correctOptionKey)){msg("#editQuestionMsg","সঠিক উত্তর নির্বাচন করুন।",true);return}
+ button.disabled=true;button.textContent="সংরক্ষণ হচ্ছে…";
+ try{
+  const id=editingQuestionId,ref=db.collection("questions").doc(id),batch=db.batch(),now=firebase.firestore.FieldValue.serverTimestamp();
+  batch.update(ref,{subject,subjectId:subjectId(subject),chapter,questionText:question,options,explanation,difficulty,updatedAt:now});
+  batch.set(db.collection("questionAnswers").doc(id),answerData({correctOptionKey}));
+  await batch.commit();closeQuestionEditor();await loadReview();
+  msg("#globalMsg","প্রশ্ন সম্পাদনা সংরক্ষণ হয়েছে।");
+ }catch(error){msg("#editQuestionMsg","সংরক্ষণ হয়নি: "+error.message,true)}
+ finally{button.disabled=false;button.textContent="পরিবর্তন সংরক্ষণ"}
+});
 async function bulkDeleteExam(groupIndex){
  let deleted=0;
  try{
