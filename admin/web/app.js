@@ -235,22 +235,40 @@ async function loadReview(reset=true){
  }catch(err){list.textContent="যাচাইয়ের তালিকা লোড হয়নি: "+err.message}
 }
 async function bulkPublishExam(groupIndex){
+ let published=0;
  try{
   if(!reviewPermissions().canPublish)throw Error("প্রকাশের অনুমতি শুধু Admin/Super Admin-এর আছে।");
   const group=reviewExamGroups[groupIndex];if(!group||!group.items.length)throw Error("প্রশ্নের সেট পাওয়া যায়নি।");
   const invalid=group.items.filter(x=>!x.structurallyValid);
   if(invalid.length)throw Error(invalid.length+"টি প্রশ্নে অপশন বা সঠিক উত্তর অসম্পূর্ণ। আগে সেগুলো ঠিক করুন।");
   const count=group.items.length;
-  if(count>450)throw Error("একটি সেটে ৪৫০টির বেশি প্রশ্ন একসঙ্গে প্রকাশ করা যাবে না।");
-  const ok=confirm("আপনি কি পুরো “"+group.title+"” সেটের "+count+"টি প্রশ্ন, অপশন, সঠিক উত্তর ও ব্যাখ্যা নিজে পড়ে যাচাই করেছেন?\n\nনিশ্চিত করলে সবগুলো একসঙ্গে শিক্ষার্থীদের জন্য প্রকাশ হবে।");
+  if(count>2000)throw Error("একটি সেটে ২০০০টির বেশি প্রশ্ন একসঙ্গে প্রকাশ করা যাবে না।");
+  const ok=confirm("আপনি কি পুরো “"+group.title+"” সেটের "+count+"টি প্রশ্ন, অপশন, সঠিক উত্তর ও ব্যাখ্যা নিজে পড়ে যাচাই করেছেন?\n\nনিশ্চিত করলে এক ক্লিকেই সবগুলো ছোট নিরাপদ ব্যাচে প্রকাশ হবে।");
   if(!ok)return;
-  const batch=db.batch(),now=firebase.firestore.FieldValue.serverTimestamp();
-  group.items.forEach(item=>batch.update(item.ref,{status:"published",verificationStatus:"verified",verifiedBy:user.uid,verifiedAt:now,reviewedBy:user.uid,updatedAt:now}));
-  await batch.commit();
-  alert(count+"টি প্রশ্ন একসঙ্গে প্রকাশ হয়েছে।");
+  const button=document.querySelector('[data-bulk-publish="'+groupIndex+'"]');
+  if(button){button.disabled=true;button.textContent="প্রকাশ হচ্ছে…";}
+  const now=firebase.firestore.FieldValue.serverTimestamp();
+  // Firestore Rules read each question's separate answer document.
+  // Keep each atomic batch small to stay within Rules document-access limits.
+  const chunkSize=10;
+  for(let offset=0;offset<group.items.length;offset+=chunkSize){
+   const chunk=group.items.slice(offset,offset+chunkSize),batch=db.batch();
+   chunk.forEach(item=>batch.update(item.ref,{status:"published",verificationStatus:"verified",verifiedBy:user.uid,verifiedAt:now,reviewedBy:user.uid,updatedAt:now}));
+   await batch.commit();
+   published+=chunk.length;
+   if(button)button.textContent="প্রকাশ হচ্ছে… "+published+"/"+count;
+  }
+  alert(published+"টি প্রশ্ন সফলভাবে প্রকাশ হয়েছে।");
   await loadReview();
- }catch(e){alert("একসঙ্গে প্রকাশ করা যায়নি: "+e.message)}
+ }catch(e){
+  const message=published
+   ?published+"টি প্রশ্ন ইতিমধ্যে প্রকাশ হয়েছে। বাকি প্রশ্নগুলো প্রকাশ করা যায়নি। কারণ: "+e.message+"\nতালিকা রিফ্রেশ করে বাকি খসড়াগুলো আবার প্রকাশ করুন।"
+   :"একসঙ্গে প্রকাশ করা যায়নি: "+e.message;
+  alert(message);
+  await loadReview();
+ }
 }
+
 function reviewPermissions(){const role=token?.role||"",root=role==="super_admin"||user?.email==="mainul.ru.ac.bd@gmail.com";return{canVerify:root||role==="admin"||role==="moderator",canPublish:root||role==="admin",canDelete:root||role==="admin"}}
 $("#loadMoreReview")?.addEventListener("click",()=>loadReview(false));
 async function verifyQuestion(id){try{if(!reviewPermissions().canVerify)throw Error("এই কাজের অনুমতি নেই।");const ref=db.collection("questions").doc(id),snap=await ref.get();if(!snap.exists)throw Error("প্রশ্ন পাওয়া যায়নি।");const q=snap.data();if(!q.questionText?.trim()||!q.subjectId?.trim()||!q.chapter?.trim()||!["A","B","C","D"].every(k=>typeof q.options?.[k]==="string"&&q.options[k].trim()))throw Error("প্রশ্ন, বিষয়, অধ্যায় ও চারটি পূর্ণ অপশন যাচাই করুন।");const a=await db.collection("questionAnswers").doc(id).get(),key=a.exists?a.data().correctOptionKey:"";if(!["A","B","C","D"].includes(key))throw Error("সঠিক উত্তর আলাদা উত্তরমালা থেকে যাচাই করা যায়নি।");if(!confirm("প্রশ্ন, বিষয়, চারটি অপশন ও সঠিক উত্তর নিজে যাচাই করেছেন? উৎস ও অধিকার তথ্য ঐচ্ছিক।"))return;await ref.update({verificationStatus:"verified",verifiedBy:user.uid,verifiedAt:firebase.firestore.FieldValue.serverTimestamp(),status:"review",updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await loadReview()}catch(e){alert("যাচাই সম্পন্ন হয়নি: "+e.message)}}
