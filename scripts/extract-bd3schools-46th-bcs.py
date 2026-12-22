@@ -106,6 +106,11 @@ with CSV_PATH.open("w", newline="", encoding="utf-8-sig") as f:
     writer.writeheader()
     writer.writerows(records)
 
+bn_to_ascii = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+missing_question_numbers = sorted(set(range(1, 201)) - {
+    int(row["question_number"].translate(bn_to_ascii)) for row in records
+})
+
 metadata = {
     "exam": "46th BCS Preliminary",
     "year": 2024,
@@ -117,6 +122,7 @@ metadata = {
     "publication_status": "draft_only",
     "source_question_count_reported": 196,
     "extracted_question_count": len(records),
+    "missing_question_numbers": missing_question_numbers,
     "answer_key_source": "bd3schools; not an official BPSC answer key",
     "notice": "Do not publish or redistribute until reuse permission is confirmed and every question/options/answer is human-verified.",
 }
