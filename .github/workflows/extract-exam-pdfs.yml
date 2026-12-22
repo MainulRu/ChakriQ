@@ -89,9 +89,9 @@ jobs:
           fi
           if [[ -s changed-pdfs.txt ]]; then
             mapfile -t pdfs < changed-pdfs.txt
-            python scripts/extract-exam-pdf.py "${pdfs[@]}" "\${force_args[@]}"
+            python scripts/extract-exam-pdf.py "${pdfs[@]}" "${force_args[@]}"
           elif [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
-            python scripts/extract-exam-pdf.py "\${force_args[@]}"
+            python scripts/extract-exam-pdf.py "${force_args[@]}"
           else
             echo "No new PDFs to process."
           fi
