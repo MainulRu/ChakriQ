@@ -384,6 +384,13 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
 .institution-list .reviewitem{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:12px 14px;background:#fff}
 .institution-list .reviewitem h3{font-size:14px;margin:0}
 .institution-list .reviewitem .actions{margin:0;flex:0 0 auto}
+.institution-sort-row{position:relative}
+.institution-sort-row>b{flex:1;min-width:0}
+.institution-drag-handle{flex:0 0 34px;width:34px;height:36px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#475569;font-size:23px;line-height:1;cursor:grab;touch-action:none;user-select:none}
+.institution-drag-handle:active{cursor:grabbing}
+.institution-sort-row.is-dragging{opacity:.55;outline:2px dashed #0f766e;outline-offset:2px}
+@media(max-width:560px){.institution-sort-row{flex-direction:row!important;align-items:center!important;flex-wrap:wrap}.institution-sort-row>b{flex:1 1 calc(100% - 50px)}.institution-sort-row .actions{width:100%;padding-left:44px}}
+
 @media(max-width:560px){
  .exam-intro{display:block}
  .exam-step{display:inline-block;margin-top:9px}
