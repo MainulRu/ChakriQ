@@ -6,10 +6,13 @@ on:
     paths:
       - "data/source-papers/**/*.pdf"
       - ".github/workflows/extract-exam-pdfs.yml"
-      - "scripts/extract-bd3schools-46th-bcs.py"
 
 permissions:
   contents: write
+
+concurrency:
+  group: chakriq-main-branch-writes
+  cancel-in-progress: false
 
 jobs:
   extract:
