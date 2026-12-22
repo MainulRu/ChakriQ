@@ -322,7 +322,7 @@ async function editQuestion(id){
   $("#editOptionB").value=q.options?.B||"";
   $("#editOptionC").value=q.options?.C||"";
   $("#editOptionD").value=q.options?.D||"";
-  $("#editCorrectAnswer").value=answerSnap.exists?answerSnap.data().correctOptionKey:"A";
+  document.querySelectorAll('input[name="editCorrectAnswer"]').forEach(input=>input.checked=input.value===(answerSnap.exists?answerSnap.data().correctOptionKey:"A"));
   $("#editExplanation").value=q.explanation||"";
   $("#editDifficulty").value=q.difficulty||"medium";
   msg("#editQuestionMsg","");
@@ -338,7 +338,7 @@ $("#questionEditForm")?.addEventListener("submit",async e=>{
  const button=$("#editQuestionSave");if(!editingQuestionId)return;
  const subject=clean($("#editSubject").value),chapter=clean($("#editChapter").value),question=clean($("#editQuestionText").value);
  const options={A:clean($("#editOptionA").value),B:clean($("#editOptionB").value),C:clean($("#editOptionC").value),D:clean($("#editOptionD").value)};
- const correctOptionKey=$("#editCorrectAnswer").value;
+ const correctOptionKey=document.querySelector('input[name="editCorrectAnswer"]:checked')?.value||"";
  const explanation=clean($("#editExplanation").value),difficulty=$("#editDifficulty").value;
  if(!subject||!chapter||!question||!Object.values(options).every(Boolean)){msg("#editQuestionMsg","বিষয়, অধ্যায়, প্রশ্ন ও চারটি অপশন পূরণ করুন।",true);return}
  if(!["A","B","C","D"].includes(correctOptionKey)){msg("#editQuestionMsg","সঠিক উত্তর নির্বাচন করুন।",true);return}
