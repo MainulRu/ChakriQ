@@ -45,18 +45,18 @@ All new imports are drafts and start with `verificationStatus: pending`.
 2. Verify the correct answer against an official answer key where available; otherwise use two independent subject reviewers.
 3. Check explanation and current factual accuracy.
 4. Record source title, source URL/document reference and page.
-5. Record a valid reuse-rights status and permission reference where applicable.
+5. Source and rights details are optional metadata; missing values must not block Draft creation, review, or publication.
 6. Use **মানব যাচাই সম্পন্ন** only after the above checks.
-7. Publish when verification is `verified` and the separate answer key is valid. Source metadata and rights information are optional and must not block review or publication.
+7. Publish when verification is `verified`, the question and four options are complete, and the separate answer key is valid. Source metadata and rights information are optional and must not block review or publication.
 
-Firestore rules also reject publishing unless human verification and a recognized rights status are present. Existing legacy records are not silently rewritten; review them before publishing again.
+Firestore rules also reject publishing unless human verification, complete question/options, and a valid separate answer key are present. Existing legacy records are not silently rewritten; review them before publishing again.
 
 ## Import limits and known behavior
 - PDF/image extraction accepts up to 20 MB total and 30 pages/images per extraction session.
 - Smart Import accepts up to 120,000 characters and returns at most 200 structured questions per request.
 - Bulk writes are chunked below Firestore's 500-write batch limit because each question and answer key are separate writes.
 - Duplicate detection is normalized question-text matching within a subject. It is best-effort and does not prove that two differently worded questions are distinct.
-- The review queue currently loads a limited first page; add cursor pagination before operating a very large draft backlog.
+- The review queue uses cursor pagination, ordered by document ID, in pages of 100.
 - Student question reads are paginated in 1,000-document pages. Chapter practice filters by subject and chapter; the previous-question screen reads published questions to group exam appearances, so very large banks should be load-tested on low-memory Android devices.
 
 ## Index deployment
