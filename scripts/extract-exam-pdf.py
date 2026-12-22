@@ -18,7 +18,8 @@ from pathlib import Path
 ROOT = Path("data/source-papers")
 BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 QUESTION_RE = re.compile(r"^\s*([০-৯0-9]{1,3})\s*[.)।]\s*(.*)$")
-OPTION_RE = re.compile(r"^\s*([কখগঘকখগঘABCD])\s*[).ঃ:]\s*(.*)$", re.I)
+OPTION_RE = re.compile(r"^\s*([কখগঘABCD])\s*[).ঃ:]\s*(.*)$", re.I)
+OPTION_MARKER_RE = re.compile(r"(?<!\S)([কখগঘABCD])\s*[).ঃ:]\s*", re.I)
 ANSWER_RE = re.compile(r"(?:সঠিক\s*উত্তর|উত্তর|answer)\s*[:：-]?\s*([কখগঘABCD])(?:\s*[).ঃ:]\s*(.*))?", re.I)
 EXPLANATION_RE = re.compile(r"^\s*(?:ব্যাখ্যা|বিশ্লেষণ|explanation)\s*[:：]?\s*$", re.I)
 OPTION_MAP = {"ক":"A", "খ":"B", "গ":"C", "ঘ":"D", "a":"A", "b":"B", "c":"C", "d":"D"}
@@ -28,7 +29,8 @@ def run(args: list[str], *, text: bool = False) -> str:
     return result.stdout if text else ""
 
 def parse_questions(raw_text: str) -> list[dict]:
-    lines = [unicodedata.normalize("NFC", line).strip() for line in raw_text.splitlines()]\n    lines = [line for line in lines if line and not re.search(r"bd3schools\\.com|bd3schools\\s*[·|]|পৃষ্ঠা\\s*\\d+|=====\\s*PAGE", line, re.I)]
+    lines = [unicodedata.normalize("NFC", line).strip() for line in raw_text.splitlines()]
+    lines = [line for line in lines if line and not re.search(r"bd3schools\.com|bd3schools\s*[·|]|পৃষ্ঠা\s*\d+|=====\s*PAGE", line, re.I)]
     starts = []
     for i, line in enumerate(lines):
         m = QUESTION_RE.match(line)
