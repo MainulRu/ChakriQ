@@ -97,21 +97,33 @@ async function loadInstitutions(){
   }else institutionRows=loadedInstitutions.sort((a,b)=>a.sortOrder-b.sortOrder);
   const refreshSelect=()=>{if(select){const selected=select.value;select.innerHTML='<option value="">প্রতিষ্ঠান নির্বাচন করুন</option>'+institutionRows.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("");if(institutionRows.some(x=>x.id===selected))select.value=selected}};
   refreshSelect();
-  const renderRows=()=>{box.innerHTML=institutionRows.length?institutionRows.map(x=>'<article class="reviewitem institution-sort-row" data-institution-row="'+esc(x.id)+'"><b>'+esc(x.name)+'</b><div class="actions"><button type="button" class="secondary" data-edit-institution="'+esc(x.id)+'">সম্পাদনা</button><button type="button" class="danger" data-delete-institution="'+esc(x.id)+'">মুছুন</button></div><button type="button" class="institution-drag-handle" data-drag-handle="'+esc(x.id)+'" aria-label="প্রতিষ্ঠানটি ধরে সরান" title="ধরে উপরে–নিচে সরান">↕</button></article>').join(""):'<div class="empty">কোনো প্রতিষ্ঠান পাওয়া যায়নি।</div>'};
+  const persistInstitutionOrder=async()=>{
+   try{
+    const batch=db.batch();institutionRows.forEach((x,i)=>batch.update(db.collection("institutions").doc(x.id),{sortOrder:i,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}));
+    await batch.commit();refreshSelect();msg("#institutionMsg","প্রতিষ্ঠানের নতুন ক্রম সংরক্ষণ হয়েছে।");
+   }catch(err){msg("#institutionMsg","ক্রম সংরক্ষণ করা যায়নি: "+err.message,true);await loadInstitutions()}
+  };
+  const renderRows=()=>{box.innerHTML=institutionRows.length?institutionRows.map((x,i)=>'<article class="reviewitem institution-sort-row" data-institution-row="'+esc(x.id)+'"><b>'+esc(x.name)+'</b><div class="actions"><button type="button" class="secondary institution-order-button" data-move-institution="'+esc(x.id)+'" data-direction="-1" aria-label="উপরে নিন" title="উপরে নিন" '+(i===0?'disabled':'')+'>↑</button><button type="button" class="secondary institution-order-button" data-move-institution="'+esc(x.id)+'" data-direction="1" aria-label="নিচে নিন" title="নিচে নিন" '+(i===institutionRows.length-1?'disabled':'')+'>↓</button><button type="button" class="secondary" data-edit-institution="'+esc(x.id)+'">সম্পাদনা</button><button type="button" class="danger" data-delete-institution="'+esc(x.id)+'">মুছুন</button></div><button type="button" class="institution-drag-handle" data-drag-handle="'+esc(x.id)+'" aria-label="প্রতিষ্ঠানটি ধরে সরান" title="ধরে টেনে উপরে–নিচে সরান">↕</button></article>').join(""):'<div class="empty">কোনো প্রতিষ্ঠান পাওয়া যায়নি।</div>'};
   renderRows();
-  let draggedRow=null,dragMoved=false;
+  let draggedRow=null,dragMoved=false,dragPointerY=0,autoScrollFrame=0;
+  const autoScroll=()=>{
+   if(!draggedRow){autoScrollFrame=0;return}
+   const edge=82;
+   if(dragPointerY<edge)window.scrollBy(0,-Math.max(5,Math.round((edge-dragPointerY)/3)));
+   else if(dragPointerY>window.innerHeight-edge)window.scrollBy(0,Math.max(5,Math.round((dragPointerY-(window.innerHeight-edge))/3)));
+   autoScrollFrame=requestAnimationFrame(autoScroll);
+  };
   box.onpointerdown=e=>{
    const handle=e.target.closest("[data-drag-handle]");if(!handle)return;
-   draggedRow=handle.closest("[data-institution-row]");dragMoved=false;
+   draggedRow=handle.closest("[data-institution-row]");dragMoved=false;dragPointerY=e.clientY;
    if(!draggedRow)return;
    draggedRow.classList.add("is-dragging");
    handle.setPointerCapture?.(e.pointerId);e.preventDefault();
+   if(!autoScrollFrame)autoScrollFrame=requestAnimationFrame(autoScroll);
   };
   box.onpointermove=e=>{
    if(!draggedRow)return;
-   const edge=76,step=22;
-   if(e.clientY<edge)window.scrollBy(0,-step);
-   else if(e.clientY>window.innerHeight-edge)window.scrollBy(0,step);
+   dragPointerY=e.clientY;
    const target=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-institution-row]");
    if(!target||target===draggedRow)return;
    const rect=target.getBoundingClientRect(),after=e.clientY>rect.top+rect.height/2;
@@ -120,19 +132,22 @@ async function loadInstitutions(){
   const finishReorder=async()=>{
    if(!draggedRow)return;
    draggedRow.classList.remove("is-dragging");draggedRow=null;
+   if(autoScrollFrame){cancelAnimationFrame(autoScrollFrame);autoScrollFrame=0}
    if(!dragMoved)return;
    dragMoved=false;
    const ids=Array.from(box.querySelectorAll("[data-institution-row]")).map(row=>row.dataset.institutionRow);
    institutionRows=ids.map(id=>institutionRows.find(x=>x.id===id)).filter(Boolean);
-   refreshSelect();
-   try{
-    const batch=db.batch();institutionRows.forEach((x,i)=>batch.update(db.collection("institutions").doc(x.id),{sortOrder:i,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}));
-    await batch.commit();msg("#institutionMsg","প্রতিষ্ঠানের নতুন ক্রম সংরক্ষণ হয়েছে।");
-   }catch(err){msg("#institutionMsg","ক্রম সংরক্ষণ করা যায়নি: "+err.message,true);await loadInstitutions()}
+   renderRows();await persistInstitutionOrder();
   };
   box.onpointerup=finishReorder;box.onpointercancel=finishReorder;
   box.onclick=async e=>{
-   const edit=e.target.closest("[data-edit-institution]"),cancel=e.target.closest("[data-cancel-institution]"),save=e.target.closest("[data-save-institution]"),del=e.target.closest("[data-delete-institution]");
+   const edit=e.target.closest("[data-edit-institution]"),cancel=e.target.closest("[data-cancel-institution]"),save=e.target.closest("[data-save-institution]"),del=e.target.closest("[data-delete-institution]"),move=e.target.closest("[data-move-institution]");
+   if(move){
+    const index=institutionRows.findIndex(x=>x.id===move.dataset.moveInstitution),next=index+Number(move.dataset.direction);
+    if(index<0||next<0||next>=institutionRows.length)return;
+    [institutionRows[index],institutionRows[next]]=[institutionRows[next],institutionRows[index]];
+    renderRows();await persistInstitutionOrder();return;
+   }
    if(edit){
     const id=edit.dataset.editInstitution,x=institutionRows.find(y=>y.id===id);if(!x)return;
     renderRows();
