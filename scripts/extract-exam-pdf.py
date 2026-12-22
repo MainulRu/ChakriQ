@@ -120,13 +120,21 @@ def process_pdf(pdf: Path, force: bool = False) -> None:
         psm3_out.write_text(psm3_text, encoding="utf-8")
         psm4_out.write_text(psm4_text, encoding="utf-8")
 
-    questions = parse_questions(ocr_text)
+    candidates = {"ocr": ocr_text, "psm3": psm3_text, "psm4": psm4_text}
+    parsed = {name: parse_questions(value) for name, value in candidates.items()}
+    def quality(rows: list[dict]) -> tuple[int, int, int]:
+        complete = sum(all(row[f"option_{key}"] for key in "abcd") for row in rows)
+        answered = sum(bool(row["correct_option"]) for row in rows)
+        return (complete, answered, len(rows))
+    selected_variant = max(parsed, key=lambda name: quality(parsed[name]))
+    questions = parsed[selected_variant]
     draft = {
         "schema_version": 1,
         "source_pdf": str(pdf).replace("\\", "/"),
         "source_name": pdf.stem,
         "page_count": len(images),
         "language": "ben+eng",
+        "structured_parse_source": selected_variant,
         "status": "draft_needs_review",
         "question_count_detected": len(questions),
         "questions": questions,
@@ -138,6 +146,7 @@ def process_pdf(pdf: Path, force: bool = False) -> None:
         "native_text_characters": len(native_text),
         "ocr_characters": len(ocr_text),
         "question_markers_detected": len(questions),
+        "structured_parse_source": selected_variant,
         "complete_four_option_questions": sum(all(q[f"option_{k}"] for k in "abcd") for q in questions),
         "questions_with_answer_key": sum(bool(q["correct_option"]) for q in questions),
         "outputs": [p.name for p in outputs],
