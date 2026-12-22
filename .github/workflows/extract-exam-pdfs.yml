@@ -6,6 +6,7 @@ on:
     paths:
       - "data/source-papers/**/*.pdf"
       - ".github/workflows/extract-exam-pdfs.yml"
+      - "scripts/extract-bd3schools-46th-bcs.py"
 
 permissions:
   contents: write
@@ -26,7 +27,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-ben tesseract-ocr-eng
-          python -m pip install --quiet pypdf
+          python -m pip install --quiet pypdf requests beautifulsoup4
       - name: Extract native text and OCR text
         run: |
           python - <<'PY'
@@ -83,6 +84,8 @@ jobs:
               psm4_out.write_text("\n\n".join(ocr_psm4_pages), encoding="utf-8")
               print(f"Processed {len(reader.pages)} pages: {native_out}, {ocr_out}, {psm3_out}, {psm4_out}")
           PY
+      - name: Extract structured questions from source page
+        run: python scripts/extract-bd3schools-46th-bcs.py
       - name: Commit extracted text
         run: |
           git config user.name "github-actions[bot]"
