@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102a56"><title>চাকরি কিউ · প্রশাসন</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="./style.css?v=exam-layout-20261223-2"></head>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102a56"><title>চাকরি কিউ · প্রশাসন</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="./style.css?v=shared-import-exam-20261223-1"></head>
 <body><header><a href="./" class="brand"><b>Q</b> ChakriQ <span>প্রশাসক</span></a><div class="account"><span id="userEmail">লগইন করা হয়নি</span><button id="logout" hidden>সাইন আউট</button></div></header>
 <main><section id="authLoading" class="panel login" role="status">সেশন যাচাই করা হচ্ছে…</section><section id="loginPanel" class="panel login" hidden><h1>প্রশাসক লগইন</h1><p>শুধু অনুমোদিত প্রশাসক অ্যাকাউন্ট প্রবেশ করতে পারবে।</p><form id="loginForm"><label>ইমেইল<input id="email" type="email" required autocomplete="username"></label><label>পাসওয়ার্ড<input id="password" type="password" required autocomplete="current-password"></label><button class="primary">নিরাপদে লগইন</button><p id="loginMsg" class="msg"></p></form></section>
 <section id="app" hidden><div class="admin-layout">
@@ -111,6 +111,21 @@
 <section id="page-placeholder" class="page-view panel" hidden><h1 id="placeholderTitle">মডিউল</h1><p id="placeholderDescription"></p><div class="empty">এই মডিউলের কার্যকর backend ও নিরাপত্তা rules এখনো তৈরি হয়নি। প্রস্তুত না হওয়া পর্যন্ত এখানে কোনো ভুয়া তথ্য বা কার্যকরী নয় এমন নিয়ন্ত্রণ দেখানো হবে না।</div></section>
 <section id="questionStudio" class="page-view" hidden>
 <div class="heading"><div><small>QUESTION ব্যবস্থাপনা</small><h1>প্রশ্ন ব্যবস্থাপনা</h1><p>প্রশ্ন সংগ্রহ, যাচাই ও প্রকাশ—এক জায়গায়।</p></div><div class="counts"><b id="draftCount">০</b><span>খসড়া / পর্যালোচনা</span></div></div>
+<section class="shared-import-exam" aria-label="সকল পদ্ধতিতে প্রশ্ন আমদানির পরীক্ষার পরিচিতি">
+<div class="exam-intro"><div><span class="section-kicker">EXAM INFORMATION</span><h2>১. পরীক্ষার পরিচিতি</h2><p>যে পদ্ধতিতেই প্রশ্ন যোগ বা Import করুন, এই পরীক্ষার তথ্য সেই প্রশ্নগুলোর সঙ্গে যুক্ত হবে।</p></div></div>
+  <div class="exam-form-card shared-exam-intro">
+    <div class="exam-section-title"><span class="exam-number">১</span><div><h3>পরীক্ষার পরিচিতি</h3><p>প্রতিষ্ঠান ও পরীক্ষার মৌলিক তথ্য দিন।</p></div></div>
+    <div class="formgrid exam-fields">
+      <label class="wide">পরীক্ষা গ্রহণকারী প্রতিষ্ঠান<select id="examCategory"><option value="">প্রতিষ্ঠান নির্বাচন করুন</option></select></label>
+      <label class="wide">পরীক্ষার নাম<input id="examName" placeholder="যেমন: ৪৬তম BCS"></label>
+      <label>সাল<input id="examYear" type="number" placeholder="যেমন: 2024"></label>
+      <label>ধরন<input id="examStage" placeholder="যেমন: প্রিলিমিনারি"></label>
+      <label>সেট<input id="examSet" placeholder="যেমন: সেট A"></label>
+      <label>তারিখ<input id="examDate" type="date"></label>
+    </div>
+  </div>
+  <div class="exam-save-row"><p class="msg" id="examMsg" role="status"></p><button id="saveExamMeta" class="primary" type="button">পরীক্ষার তথ্য সংরক্ষণ</button></div>
+</section>
 <nav class="tabs"><button class="active" data-tab="manual">দ্রুত যোগ</button><button data-tab="bulk">এক্সেল / সিএসভি</button><button data-tab="extract">পিডিএফ / ছবি থেকে লেখা সংগ্রহ</button><button data-tab="exam">প্রতিষ্ঠানভিত্তিক</button><button data-tab="review">পর্যালোচনা & প্রকাশ</button></nav>
 <section id="manual" class="tab panel"><h2>দ্রুত প্রশ্ন যোগ</h2><form id="manualForm" class="formgrid"><label>বিষয়<input name="subject" required placeholder="বাংলা"></label><label>অধ্যায়<input name="chapter" required placeholder="ব্যাকরণ"></label><label class="wide">প্রশ্ন<textarea name="question" required></textarea></label><label>অপশন ক<input name="A" required></label><label>অপশন খ<input name="B" required></label><label>অপশন গ<input name="C" required></label><label>অপশন ঘ<input name="D" required></label><label>সঠিক উত্তর<select name="correct"><option value="A">ক</option><option value="B">খ</option><option value="C">গ</option><option value="D">ঘ</option></select></label><label>কঠিনতার মাত্রা<select name="difficulty"><option value="medium">মাঝারি</option><option value="easy">সহজ</option><option value="hard">কঠিন</option></select></label><label class="wide">ব্যাখ্যা<textarea name="explanation"></textarea></label><div class="wide actions"><button class="primary">খসড়া হিসেবে সংরক্ষণ</button><span id="manualMsg" class="msg"></span></div></form></section>
 <section id="bulk" class="tab panel" hidden><h2>এক্সেল / সিএসভি Bulk আমদানি</h2><p>CSV, XLSX বা XLS ফাইল দিন। কলামগুলো template-এর মতো রাখুন। সব প্রশ্ন খসড়া হবে।</p><div class="drop"><p style="margin:0 0 8px"><a id="latestGithubCsvLink" href="#" hidden style="display:block;width:100%;padding:10px 12px;border:1px solid var(--line,#d1d5db);border-radius:10px;text-decoration:none;font-weight:700;overflow-wrap:anywhere">সর্বশেষ তৈরি CSV: GitHub থেকে CSV লিংক লোড হচ্ছে…</a></p><p id="githubCsvStatus" class="msg">প্রশাসক প্যানেল খুললে সর্বশেষ CSV-এর লিংক স্বয়ংক্রিয়ভাবে দেখাবে।</p><input id="sheetFile" type="file" accept=".csv,.xlsx,.xls"><button id="downloadTemplate" type="button" class="secondary">সিএসভি নমুনা ফাইল</button></div><p>সর্বশেষ তৈরি GitHub CSV লিংকে ক্লিক করলেই আগের মতো Preview আসবে। প্রশ্ন দেখে Import চাপলে Draft হিসেবে Firestore-এ সংরক্ষণ হবে; Preview-এর আগে কিছু লেখা হবে না।<div id="bulkPreview"></div><button id="saveBulk" class="primary" disabled>বৈধ প্রশ্নগুলো খসড়া করুন</button><p id="bulkMsg" class="msg"></p></section>
@@ -123,17 +138,6 @@
   <div class="exam-intro">
     <div><span class="section-kicker">EXAM MASTER DATA</span><h2>প্রতিষ্ঠানভিত্তিক তথ্য</h2><p>একবার পরীক্ষার তথ্য সংরক্ষণ করুন। পরে Excel/CSV বা OCR draft-এ সেটি ব্যবহার করতে পারবেন।</p></div>
     <span class="exam-step">পরীক্ষার তথ্য</span>
-  </div>
-  <div class="exam-form-card">
-    <div class="exam-section-title"><span class="exam-number">১</span><div><h3>পরীক্ষার পরিচিতি</h3><p>প্রতিষ্ঠান ও পরীক্ষার মৌলিক তথ্য দিন।</p></div></div>
-    <div class="formgrid exam-fields">
-      <label class="wide">পরীক্ষা গ্রহণকারী প্রতিষ্ঠান<select id="examCategory"><option value="">প্রতিষ্ঠান নির্বাচন করুন</option></select></label>
-      <label class="wide">পরীক্ষার নাম<input id="examName" placeholder="যেমন: ৪৬তম BCS"></label>
-      <label>সাল<input id="examYear" type="number" placeholder="যেমন: 2024"></label>
-      <label>ধরন<input id="examStage" placeholder="যেমন: প্রিলিমিনারি"></label>
-      <label>সেট<input id="examSet" placeholder="যেমন: সেট A"></label>
-      <label>তারিখ<input id="examDate" type="date"></label>
-    </div>
   </div>
   <div class="exam-form-card">
     <div class="exam-section-title"><span class="exam-number">২</span><div><h3>প্রশ্নের উৎস</h3><p>উৎসের তথ্য থাকলে পরে যাচাই করা সহজ হবে।</p></div></div>
@@ -151,7 +155,7 @@
       <label class="wide">নোট<textarea id="examNotes" rows="3" placeholder="প্রয়োজনীয় অতিরিক্ত তথ্য লিখুন"></textarea></label>
     </div>
   </div>
-  <div class="exam-save-row"><p class="msg" id="examMsg" role="status"></p><button id="saveExamMeta" class="primary" type="button">পরীক্ষার তথ্য সংরক্ষণ</button></div>
+
   <div id="examHistory" class="exam-history"></div>
   <div class="institution-manager">
     <div class="exam-section-title"><span class="exam-number">৪</span><div><h3>প্রতিষ্ঠানের নাম পরিচালনা</h3><p>নতুন প্রতিষ্ঠান যোগ করুন, নাম পরিবর্তন করুন অথবা অপ্রয়োজনীয় প্রতিষ্ঠান মুছুন। ব্যবহৃত প্রতিষ্ঠান মুছতে হলে আগে সংশ্লিষ্ট পরীক্ষার তথ্য সরাতে হবে।</p></div></div>
