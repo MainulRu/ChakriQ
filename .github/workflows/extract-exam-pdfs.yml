@@ -110,10 +110,13 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
-                    csv_files = [p for p in Path("data/question-csv").rglob("*.csv") if p.is_file()]
+          csv_files = [p for p in Path("data/question-csv").rglob("*.csv") if p.is_file()]
           if not csv_files:
               raise SystemExit("No generated question CSV files found.")
-          latest = max(csv_files, key=lambda p: (p.stat().st_mtime_ns, str(p)))
+          import subprocess
+          def last_changed(path):
+              return int(subprocess.check_output(["git", "log", "-1", "--format=%ct", "--", str(path)], text=True).strip() or "0")
+          latest = max(csv_files, key=lambda p: (last_changed(p), str(p)))
           manifest = {
               "path": latest.as_posix(),
               "updated_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
