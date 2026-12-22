@@ -7,6 +7,7 @@ The structured output is a review draft, never an approved question bank.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import re
 import subprocess
@@ -90,7 +91,9 @@ def process_pdf(pdf: Path, force: bool = False) -> None:
     psm4_out = pdf.with_name(pdf.stem + "-ocr-psm4.txt")
     draft_out = pdf.with_name(pdf.stem + "-questions-draft.json")
     report_out = pdf.with_name(pdf.stem + "-extraction-report.json")
-    outputs = [native_out, ocr_out, psm3_out, psm4_out, draft_out, report_out]
+    relative_pdf = pdf.relative_to(ROOT)
+    csv_out = Path("data/question-csv") / relative_pdf.parent / (pdf.stem + "-questions-draft.csv")
+    outputs = [native_out, ocr_out, psm3_out, psm4_out, draft_out, csv_out, report_out]
     if not force and all(p.exists() and p.stat().st_size for p in outputs):
         print(f"SKIP (already processed): {pdf}")
         return
@@ -140,6 +143,21 @@ def process_pdf(pdf: Path, force: bool = False) -> None:
         "questions": questions,
     }
     draft_out.write_text(json.dumps(draft, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    csv_out.parent.mkdir(parents=True, exist_ok=True)
+    csv_fields = [
+        "exam_folder", "source_pdf", "question_number", "question",
+        "option_a", "option_b", "option_c", "option_d",
+        "correct_option", "answer_text", "explanation", "review_status",
+    ]
+    with csv_out.open("w", encoding="utf-8-sig", newline="") as csv_file:
+        writer = csv.DictWriter(csv_file, fieldnames=csv_fields, extrasaction="ignore")
+        writer.writeheader()
+        for question in questions:
+            writer.writerow({
+                **question,
+                "exam_folder": relative_pdf.parent.as_posix(),
+                "source_pdf": str(pdf).replace("\\", "/"),
+            })
     report = {
         "source_pdf": str(pdf).replace("\\", "/"),
         "page_count": len(images),
@@ -149,7 +167,7 @@ def process_pdf(pdf: Path, force: bool = False) -> None:
         "structured_parse_source": selected_variant,
         "complete_four_option_questions": sum(all(q[f"option_{k}"] for k in "abcd") for q in questions),
         "questions_with_answer_key": sum(bool(q["correct_option"]) for q in questions),
-        "outputs": [p.name for p in outputs],
+        "outputs": [str(p).replace("\\", "/") for p in outputs],
         "warning": "OCR and parsed question data are drafts. Verify question text, options, answer and explanation before publishing.",
     }
     report_out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
