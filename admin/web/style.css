@@ -328,3 +328,27 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
 .edit-fields textarea{resize:vertical;min-height:58px}
 .edit-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:14px}
 @media(max-width:560px){.edit-modal{padding:8px;align-items:flex-start}.edit-dialog{padding:14px;border-radius:14px;max-height:calc(100dvh - 16px)}.edit-fields{grid-template-columns:1fr}.edit-fields .wide{grid-column:auto}.edit-actions button{flex:1}}
+
+/* MCQ-card based question editor */
+.edit-dialog{width:min(820px,100%)}
+.edit-dialog-head p{margin:4px 0 0;color:#64748b;font-size:13px}
+.mcq-edit-card{border:1px solid #e2e8f0;border-radius:16px;background:#fff;padding:16px;color:#172033;box-shadow:0 8px 28px #1e293b0a}
+.mcq-edit-meta{display:grid;grid-template-columns:1fr 1fr minmax(110px,.65fr);gap:10px;padding-bottom:14px;border-bottom:1px solid #edf0f5}
+.mcq-edit-meta label,.mcq-edit-explanation label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700}
+.mcq-edit-meta input,.mcq-edit-meta select,.mcq-edit-question textarea,.mcq-edit-option textarea,.mcq-edit-explanation textarea{box-sizing:border-box;width:100%;min-width:0;border:1px solid #dce3ed;border-radius:9px;padding:10px;background:#fff;color:#172033;font:inherit;font-weight:400}
+.mcq-edit-question{padding:15px 0}
+.mcq-edit-kicker{display:block;font-size:13px;font-weight:800;color:#6542d8;margin-bottom:7px}
+.mcq-edit-question textarea{font-size:16px;line-height:1.65;min-height:78px;resize:vertical}
+.mcq-edit-options-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 0 8px}
+.mcq-edit-options-title small{font-size:12px;color:#64748b}
+.mcq-edit-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcq-edit-option{position:relative;display:grid;grid-template-columns:18px 28px minmax(0,1fr);align-items:start;gap:8px;padding:11px;border:1px solid #dce3ed;border-radius:11px;background:#fbfcff;cursor:pointer}
+.mcq-edit-option:has(input:checked){border-color:#6542d8;background:#f5f1ff;box-shadow:0 0 0 2px #6542d81a}
+.mcq-edit-option input{margin:5px 0 0;accent-color:#6542d8;width:16px;height:16px}
+.mcq-edit-letter{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#eef2f7;font-weight:800;color:#334155}
+.mcq-edit-option textarea{min-height:62px;resize:vertical;line-height:1.5}
+.mcq-edit-correct{display:none;grid-column:3;color:#6542d8;font-size:11px;font-weight:800}
+.mcq-edit-option:has(input:checked) .mcq-edit-correct{display:block}
+.mcq-edit-explanation{margin-top:14px;padding-top:14px;border-top:1px solid #edf0f5}
+.mcq-edit-explanation textarea{min-height:75px;resize:vertical;line-height:1.6}
+@media(max-width:600px){.mcq-edit-card{padding:11px}.mcq-edit-meta{grid-template-columns:1fr 1fr}.mcq-edit-meta label:last-child{grid-column:1/-1}.mcq-edit-options{grid-template-columns:1fr}.mcq-edit-options-title{align-items:flex-start;flex-direction:column;gap:2px}.mcq-edit-option{grid-template-columns:18px 27px minmax(0,1fr)}}
