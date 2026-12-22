@@ -90,21 +90,29 @@ async function loadInstitutions(){
   }
   institutionRows=snap.docs.map(d=>({id:d.id,...d.data()}));
   select.innerHTML='<option value="">প্রতিষ্ঠান নির্বাচন করুন</option>'+institutionRows.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("");
-  box.innerHTML=institutionRows.length?institutionRows.map(x=>'<article class="reviewitem" data-institution-row="'+esc(x.id)+'"><b>'+esc(x.name)+'</b><div class="actions"><button type="button" class="secondary" data-edit-institution="'+esc(x.id)+'">সম্পাদনা</button><button type="button" class="danger" data-delete-institution="'+esc(x.id)+'">মুছুন</button></div></article>').join(""):'<div class="empty">কোনো প্রতিষ্ঠান পাওয়া যায়নি।</div>';
-  box.querySelectorAll("[data-edit-institution]").forEach(b=>b.onclick=()=>{
-   const x=institutionRows.find(y=>y.id===b.dataset.editInstitution),row=b.closest("[data-institution-row]");if(!x||!row)return;
-   row.innerHTML='<label>প্রতিষ্ঠানের নাম<input type="text" data-institution-edit-input value="'+esc(x.name)+'" maxlength="160"></label><div class="actions"><button type="button" class="primary" data-save-institution="'+esc(x.id)+'">সংরক্ষণ</button><button type="button" class="secondary" data-cancel-institution="'+esc(x.id)+'">বাতিল</button></div>';
-   const field=row.querySelector("[data-institution-edit-input]");field.focus();field.select();
-   row.querySelector("[data-save-institution]").onclick=async()=>{
-    const name=clean(field.value),save=row.querySelector("[data-save-institution]");if(!name){field.focus();return}
-    if(institutionRows.some(y=>y.name.toLocaleLowerCase()===name.toLocaleLowerCase()&&y.id!==x.id)){msg("#institutionMsg","এই প্রতিষ্ঠানের নাম আগে থেকেই আছে।",true);field.focus();return}
+  const renderRows=()=>{box.innerHTML=institutionRows.length?institutionRows.map(x=>'<article class="reviewitem" data-institution-row="'+esc(x.id)+'"><b>'+esc(x.name)+'</b><div class="actions"><button type="button" class="secondary" data-edit-institution="'+esc(x.id)+'">সম্পাদনা</button><button type="button" class="danger" data-delete-institution="'+esc(x.id)+'">মুছুন</button></div></article>').join(""):'<div class="empty">কোনো প্রতিষ্ঠান পাওয়া যায়নি।</div>'};
+  renderRows();
+  box.onclick=async e=>{
+   const edit=e.target.closest("[data-edit-institution]"),cancel=e.target.closest("[data-cancel-institution]"),save=e.target.closest("[data-save-institution]"),del=e.target.closest("[data-delete-institution]");
+   if(edit){
+    const id=edit.dataset.editInstitution,x=institutionRows.find(y=>y.id===id);if(!x)return;
+    renderRows();
+    const row=Array.from(box.querySelectorAll("[data-institution-row]")).find(el=>el.dataset.institutionRow===id);if(!row)return;
+    row.innerHTML='<label>প্রতিষ্ঠানের নাম<input type="text" data-institution-edit-input maxlength="160"></label><div class="actions"><button type="button" class="primary" data-save-institution="'+esc(x.id)+'">সংরক্ষণ</button><button type="button" class="secondary" data-cancel-institution="'+esc(x.id)+'">বাতিল</button></div>';
+    const field=row.querySelector("[data-institution-edit-input]");field.value=x.name;field.focus();field.setSelectionRange(field.value.length,field.value.length);
+    return;
+   }
+   if(cancel){renderRows();return}
+   if(del){deleteInstitution(del.dataset.deleteInstitution);return}
+   if(save){
+    const id=save.dataset.saveInstitution,row=save.closest("[data-institution-row]"),field=row?.querySelector("[data-institution-edit-input]"),x=institutionRows.find(y=>y.id===id);
+    const name=clean(field?.value||"");if(!x||!field||!name){field?.focus();return}
+    if(institutionRows.some(y=>y.name.toLocaleLowerCase()===name.toLocaleLowerCase()&&y.id!==id)){msg("#institutionMsg","এই প্রতিষ্ঠানের নাম আগে থেকেই আছে।",true);field.focus();return}
     save.disabled=true;
-    try{await db.collection("institutions").doc(x.id).update({name,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});msg("#institutionMsg","প্রতিষ্ঠানের নাম পরিবর্তন হয়েছে।");await loadInstitutions()}
+    try{await db.collection("institutions").doc(id).update({name,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});msg("#institutionMsg","প্রতিষ্ঠানের নাম পরিবর্তন হয়েছে।");await loadInstitutions()}
     catch(err){msg("#institutionMsg","নাম পরিবর্তন করা যায়নি: "+err.message,true);save.disabled=false}
-   };
-   row.querySelector("[data-cancel-institution]").onclick=()=>loadInstitutions();
-  });
-  box.querySelectorAll("[data-delete-institution]").forEach(b=>b.onclick=()=>deleteInstitution(b.dataset.deleteInstitution));
+   }
+  };
  }catch(e){box.textContent="প্রতিষ্ঠানের তালিকা লোড করা যায়নি: "+e.message}
 }
 function resetInstitutionForm(){institutionEditId=null;$("#institutionForm").reset();$("#saveInstitution").textContent="প্রতিষ্ঠান যোগ করুন";$("#cancelInstitutionEdit").hidden=true}
