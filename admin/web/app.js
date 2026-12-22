@@ -84,14 +84,49 @@ $("#saveBulk").onclick=async()=>{const b=$("#saveBulk");b.disabled=true;let save
 async function loadInstitutions(){
  const box=$("#institutionList"),select=$("#examCategory");if(!box)return;
  try{
-  let snap=await db.collection("institutions").orderBy("name").get();
+  let snap=await db.collection("institutions").get();
   if(snap.empty&&(token?.role==="super_admin"||token?.role==="admin"||user?.email==="mainul.ru.ac.bd@gmail.com")){
-   const batch=db.batch();DEFAULT_INSTITUTIONS.forEach(x=>batch.set(db.collection("institutions").doc(x.id),{name:x.name,createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()}));await batch.commit();snap=await db.collection("institutions").orderBy("name").get();
+   const batch=db.batch();DEFAULT_INSTITUTIONS.forEach((x,i)=>batch.set(db.collection("institutions").doc(x.id),{name:x.name,sortOrder:i,createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()}));await batch.commit();snap=await db.collection("institutions").get();
   }
-  institutionRows=snap.docs.map(d=>({id:d.id,...d.data()}));
-  if(select)select.innerHTML='<option value="">প্রতিষ্ঠান নির্বাচন করুন</option>'+institutionRows.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("");
-  const renderRows=()=>{box.innerHTML=institutionRows.length?institutionRows.map(x=>'<article class="reviewitem" data-institution-row="'+esc(x.id)+'"><b>'+esc(x.name)+'</b><div class="actions"><button type="button" class="secondary" data-edit-institution="'+esc(x.id)+'">সম্পাদনা</button><button type="button" class="danger" data-delete-institution="'+esc(x.id)+'">মুছুন</button></div></article>').join(""):'<div class="empty">কোনো প্রতিষ্ঠান পাওয়া যায়নি।</div>'};
+  institutionRows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>{
+   const ao=Number.isFinite(a.sortOrder)?a.sortOrder:null,bo=Number.isFinite(b.sortOrder)?b.sortOrder:null;
+   if(ao!==null&&bo!==null&&ao!==bo)return ao-bo;
+   if(ao!==null&&bo===null)return -1;if(ao===null&&bo!==null)return 1;
+   return (a.name||"").localeCompare(b.name||"","bn");
+  });
+  const refreshSelect=()=>{if(select)select.innerHTML='<option value="">প্রতিষ্ঠান নির্বাচন করুন</option>'+institutionRows.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("")};
+  refreshSelect();
+  const renderRows=()=>{box.innerHTML=institutionRows.length?institutionRows.map(x=>'<article class="reviewitem institution-sort-row" data-institution-row="'+esc(x.id)+'"><button type="button" class="institution-drag-handle" data-drag-handle="'+esc(x.id)+'" aria-label="প্রতিষ্ঠানটি ধরে সরান" title="ধরে উপরে–নিচে সরান">⠿</button><b>'+esc(x.name)+'</b><div class="actions"><button type="button" class="secondary" data-edit-institution="'+esc(x.id)+'">সম্পাদনা</button><button type="button" class="danger" data-delete-institution="'+esc(x.id)+'">মুছুন</button></div></article>').join(""):'<div class="empty">কোনো প্রতিষ্ঠান পাওয়া যায়নি।</div>'};
   renderRows();
+  let draggedRow=null,dragMoved=false;
+  box.onpointerdown=e=>{
+   const handle=e.target.closest("[data-drag-handle]");if(!handle)return;
+   draggedRow=handle.closest("[data-institution-row]");dragMoved=false;
+   if(!draggedRow)return;
+   draggedRow.classList.add("is-dragging");
+   handle.setPointerCapture?.(e.pointerId);e.preventDefault();
+  };
+  box.onpointermove=e=>{
+   if(!draggedRow)return;
+   const target=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-institution-row]");
+   if(!target||target===draggedRow)return;
+   const rect=target.getBoundingClientRect(),after=e.clientY>rect.top+rect.height/2;
+   box.insertBefore(draggedRow,after?target.nextSibling:target);dragMoved=true;
+  };
+  const finishReorder=async()=>{
+   if(!draggedRow)return;
+   draggedRow.classList.remove("is-dragging");draggedRow=null;
+   if(!dragMoved)return;
+   dragMoved=false;
+   const ids=Array.from(box.querySelectorAll("[data-institution-row]")).map(row=>row.dataset.institutionRow);
+   institutionRows=ids.map(id=>institutionRows.find(x=>x.id===id)).filter(Boolean);
+   refreshSelect();
+   try{
+    const batch=db.batch();institutionRows.forEach((x,i)=>batch.update(db.collection("institutions").doc(x.id),{sortOrder:i,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}));
+    await batch.commit();msg("#institutionMsg","প্রতিষ্ঠানের নতুন ক্রম সংরক্ষণ হয়েছে।");
+   }catch(err){msg("#institutionMsg","ক্রম সংরক্ষণ করা যায়নি: "+err.message,true);await loadInstitutions()}
+  };
+  box.onpointerup=finishReorder;box.onpointercancel=finishReorder;
   box.onclick=async e=>{
    const edit=e.target.closest("[data-edit-institution]"),cancel=e.target.closest("[data-cancel-institution]"),save=e.target.closest("[data-save-institution]"),del=e.target.closest("[data-delete-institution]");
    if(edit){
@@ -127,7 +162,7 @@ async function deleteInstitution(id){
 $("#institutionForm")?.addEventListener("submit",async e=>{e.preventDefault();const name=clean($("#institutionName").value);if(!name)return;
  try{const duplicate=institutionRows.some(x=>x.name.toLocaleLowerCase()===name.toLocaleLowerCase()&&x.id!==institutionEditId);if(duplicate)throw Error("এই প্রতিষ্ঠানের নাম আগে থেকেই আছে।");
   if(institutionEditId)await db.collection("institutions").doc(institutionEditId).update({name,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
-  else{const ref=db.collection("institutions").doc();await ref.set({name,createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid})}
+  else{const ref=db.collection("institutions").doc();await ref.set({name,sortOrder:institutionRows.length,createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid})}
   msg("#institutionMsg",institutionEditId?"প্রতিষ্ঠানের নাম পরিবর্তন হয়েছে।":"নতুন প্রতিষ্ঠান যোগ হয়েছে।");resetInstitutionForm();await loadInstitutions();
  }catch(err){msg("#institutionMsg","প্রতিষ্ঠানের নাম সংরক্ষণ করা যায়নি: "+(err.code?err.code+" — ":"")+err.message,true)}
 });
