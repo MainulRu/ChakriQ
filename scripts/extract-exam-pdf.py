@@ -122,6 +122,47 @@ def parse_questions(raw_text: str) -> list[dict]:
         })
     return records
 
+def bengali_number(value: str) -> int:
+    return int(value.translate(BN_DIGITS))
+
+
+def extract_subject_distribution(raw_text: str) -> list[tuple[str, int]]:
+    """Read an explicit subject/count summary from a PDF's opening pages."""
+    lines = [unicodedata.normalize("NFC", line).strip() for line in raw_text.splitlines()]
+    start = next((i for i, line in enumerate(lines)
+                  if re.search(r"বিষয়\s*অনুযায়ী\s*প্রশ্ন|বিষয়\s*অনুযায়ী\s*প্রশ্ন", line)), None)
+    if start is None:
+        return []
+    distribution: list[tuple[str, int]] = []
+    for line in lines[start + 1:]:
+        if re.search(r"প্রশ্ন\s*(?:ও|এবং)\s*উত্তর|questions?\s+and\s+answers", line, re.I):
+            break
+        match = re.search(r"^(.*?)\s+([০-৯0-9]{1,3})\s*টি\s*$", line)
+        if not match:
+            continue
+        subject = re.sub(r"\s*\([^)]*\)\s*$", "", match.group(1)).strip(" ·:—-")
+        count = bengali_number(match.group(2))
+        if subject and count > 0:
+            distribution.append((subject, count))
+    return distribution
+
+
+def assign_subjects(questions: list[dict], raw_text: str) -> tuple[list[dict], list[tuple[str, int]], str]:
+    distribution = extract_subject_distribution(raw_text)
+    total = sum(count for _, count in distribution)
+    if distribution and total == len(questions):
+        cursor = 0
+        for subject, count in distribution:
+            for question in questions[cursor:cursor + count]:
+                question["subject"] = subject
+            cursor += count
+        return questions, distribution, "explicit_subject_distribution"
+    # Never guess from question wording; make uncertain classification visible for review.
+    for question in questions:
+        question["subject"] = "বিষয় শনাক্ত হয়নি"
+    return questions, distribution, "needs_manual_subject_review"
+
+
 def process_pdf(pdf: Path, force: bool = False) -> None:
     if not pdf.is_file() or pdf.suffix.lower() != ".pdf":
         raise SystemExit(f"Not a PDF file: {pdf}")
@@ -135,8 +176,16 @@ def process_pdf(pdf: Path, force: bool = False) -> None:
     csv_out = Path("data/question-csv") / relative_pdf.parent / (pdf.stem + "-questions-draft.csv")
     outputs = [native_out, ocr_out, psm3_out, psm4_out, draft_out, csv_out, report_out]
     if not force and all(p.exists() and p.stat().st_size for p in outputs):
-        print(f"SKIP (already processed): {pdf}")
-        return
+        try:
+            with csv_out.open("r", encoding="utf-8-sig", newline="") as existing_file:
+                existing_header = next(csv.reader(existing_file))
+            existing_draft = json.loads(draft_out.read_text(encoding="utf-8"))
+            has_subject = "subject" in existing_header and all("subject" in q for q in existing_draft.get("questions", []))
+        except (OSError, StopIteration, json.JSONDecodeError):
+            has_subject = False
+        if has_subject:
+            print(f"SKIP (already processed with subject field): {pdf}")
+            return
 
     print("[START] Processing " + str(pdf), flush=True)
     with tempfile.TemporaryDirectory(prefix="chakriq-pdf-") as temp:
@@ -177,6 +226,7 @@ def process_pdf(pdf: Path, force: bool = False) -> None:
         return (complete, answered, len(rows))
     selected_variant = max(parsed, key=lambda name: quality(parsed[name]))
     questions = parsed[selected_variant]
+    questions, subject_distribution, subject_detection = assign_subjects(questions, native_text or ocr_text)
     draft = {
         "schema_version": 1,
         "source_pdf": str(pdf).replace("\\", "/"),
@@ -186,12 +236,14 @@ def process_pdf(pdf: Path, force: bool = False) -> None:
         "structured_parse_source": selected_variant,
         "status": "draft_needs_review",
         "question_count_detected": len(questions),
+        "subject_detection": subject_detection,
+        "subject_distribution": [{"subject": name, "question_count": count} for name, count in subject_distribution],
         "questions": questions,
     }
     draft_out.write_text(json.dumps(draft, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     csv_out.parent.mkdir(parents=True, exist_ok=True)
     csv_fields = [
-        "exam_folder", "source_pdf", "question_number", "question",
+        "exam_folder", "source_pdf", "subject", "question_number", "question",
         "option_a", "option_b", "option_c", "option_d",
         "correct_option", "answer_text", "explanation", "review_status",
     ]
@@ -203,6 +255,7 @@ def process_pdf(pdf: Path, force: bool = False) -> None:
                 **question,
                 "exam_folder": relative_pdf.parent.as_posix(),
                 "source_pdf": str(pdf).replace("\\", "/"),
+                "subject": question.get("subject", "বিষয় শনাক্ত হয়নি"),
             })
     report = {
         "source_pdf": str(pdf).replace("\\", "/"),
@@ -213,6 +266,9 @@ def process_pdf(pdf: Path, force: bool = False) -> None:
         "structured_parse_source": selected_variant,
         "complete_four_option_questions": sum(all(q[f"option_{k}"] for k in "abcd") for q in questions),
         "questions_with_answer_key": sum(bool(q["correct_option"]) for q in questions),
+        "subject_detection": subject_detection,
+        "subject_distribution": [{"subject": name, "question_count": count} for name, count in subject_distribution],
+        "questions_with_subject": sum(bool(q.get("subject")) and q["subject"] != "বিষয় শনাক্ত হয়নি" for q in questions),
         "outputs": [str(p).replace("\\", "/") for p in outputs],
         "warning": "OCR and parsed question data are drafts. Verify question text, options, answer and explanation before publishing.",
     }
