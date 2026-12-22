@@ -328,7 +328,7 @@ async function editQuestion(id){
   if(!confirm("পরিবর্তনগুলো সংরক্ষণ করবেন?"))return;
   const now=firebase.firestore.FieldValue.serverTimestamp(),batch=db.batch();
   batch.update(ref,{subject,subjectId:subjectId(subject),chapter,questionText:question,options:{A,B,C,D},explanation,difficulty,updatedAt:now});
-  batch.update(db.collection("questionAnswers").doc(id),{correctOptionKey:answer.toUpperCase(),updatedAt:now});
+  batch.set(db.collection("questionAnswers").doc(id),answerData({correctOptionKey:answer.toUpperCase()}));
   await batch.commit();alert("প্রশ্ন সম্পাদনা সংরক্ষণ হয়েছে।");await loadReview();
  }catch(e){alert("প্রশ্ন সম্পাদনা হয়নি: "+e.message)}
 }
