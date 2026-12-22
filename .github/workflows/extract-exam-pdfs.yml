@@ -22,12 +22,18 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Extract PDF text
+      - name: Install PDF and Bengali OCR tools
         run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-ben tesseract-ocr-eng
           python -m pip install --quiet pypdf
+      - name: Extract native text and OCR text
+        run: |
           python - <<'PY'
           from pathlib import Path
           from pypdf import PdfReader
+          import subprocess
+          import tempfile
 
           root = Path("data/source-papers")
           pdfs = sorted(root.rglob("*.pdf"))
@@ -36,13 +42,32 @@ jobs:
 
           for pdf in pdfs:
               reader = PdfReader(str(pdf))
-              chunks = []
-              for number, page in enumerate(reader.pages, start=1):
-                  text = page.extract_text() or ""
-                  chunks.append(f"===== PAGE {number} =====\\n{text}")
-              output = pdf.with_suffix(".txt")
-              output.write_text("\\n\\n".join(chunks), encoding="utf-8")
-              print(f"Extracted {len(reader.pages)} pages: {output}")
+              native_pages = []
+              ocr_pages = []
+              with tempfile.TemporaryDirectory() as temp_dir:
+                  prefix = Path(temp_dir) / "page"
+                  for number, page in enumerate(reader.pages, start=1):
+                      native = page.extract_text() or ""
+                      native_pages.append(f"===== PAGE {number} =====\n{native}")
+
+                      image_prefix = f"{prefix}-{number}"
+                      subprocess.run(
+                          ["pdftoppm", "-f", str(number), "-l", str(number),
+                           "-r", "300", "-png", "-singlefile", str(pdf), image_prefix],
+                          check=True, stdout=subprocess.DEVNULL
+                      )
+                      image_path = Path(image_prefix + ".png")
+                      result = subprocess.run(
+                          ["tesseract", str(image_path), "stdout", "-l", "ben+eng", "--psm", "6"],
+                          check=True, capture_output=True, text=True
+                      )
+                      ocr_pages.append(f"===== PAGE {number} =====\n{result.stdout.strip()}")
+
+              native_out = pdf.with_suffix(".txt")
+              ocr_out = pdf.with_name(pdf.stem + "-ocr.txt")
+              native_out.write_text("\n\n".join(native_pages), encoding="utf-8")
+              ocr_out.write_text("\n\n".join(ocr_pages), encoding="utf-8")
+              print(f"Processed {len(reader.pages)} pages: {native_out} and {ocr_out}")
           PY
       - name: Commit extracted text
         run: |
@@ -52,6 +77,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No extracted text changes."
           else
-            git commit -m "Extract text from uploaded exam PDFs"
+            git commit -m "Add Bengali OCR text for exam PDFs"
             git push origin HEAD:main
           fi
