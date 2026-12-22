@@ -522,7 +522,7 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
  flex-direction:row!important;
  flex-wrap:nowrap!important;
  align-items:center!important;
- justify-content:center!important;
+ justify-content:flex-end!important;
  gap:6px!important;
  width:100%!important;
  min-width:0!important;
