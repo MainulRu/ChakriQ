@@ -63,8 +63,9 @@ def parse_questions(raw_text: str) -> list[dict]:
             if option_marks and option_marks[0].start() == 0 and not in_explanation:
                 accepted = [option_marks[0]]
                 for mark in option_marks[1:]:
-                    gap = line[accepted[-1].end():mark.start()]
-                    if len(gap) >= 2 and gap.isspace():
+                    prefix = line[:mark.start()]
+                    gutter_spaces = len(prefix) - len(prefix.rstrip())
+                    if gutter_spaces >= 2:
                         accepted.append(mark)
                 for mark_index, mark in enumerate(accepted):
                     key = OPTION_MAP.get(mark.group(1).lower())
