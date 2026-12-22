@@ -45,10 +45,10 @@ jobs:
         id: select
         shell: bash
         env:
-          EVENT_NAME: \${{ github.event_name }}
-          BEFORE_SHA: \${{ github.event.before }}
-          AFTER_SHA: \${{ github.sha }}
-          INPUT_PDF: \${{ inputs.pdf_path }}
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+          INPUT_PDF: ${{ inputs.pdf_path }}
         run: |
           set -euo pipefail
           if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
@@ -77,12 +77,16 @@ jobs:
       - name: Run reusable extraction engine
         shell: bash
         env:
-          EVENT_NAME: \${{ github.event_name }}
-          INPUT_FORCE: \${{ inputs.force }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_FORCE: ${{ inputs.force }}
+          INPUT_PDF: ${{ inputs.pdf_path }}
         run: |
           set -euo pipefail
           force_args=()
-          if [[ "$INPUT_FORCE" == "true" ]]; then force_args+=(--force); fi
+          # Reprocess changed uploads and explicitly selected PDFs.
+          if [[ "$EVENT_NAME" != "workflow_dispatch" || -n "$INPUT_PDF" || "$INPUT_FORCE" == "true" ]]; then
+            force_args+=(--force)
+          fi
           if [[ -s changed-pdfs.txt ]]; then
             mapfile -t pdfs < changed-pdfs.txt
             python scripts/extract-exam-pdf.py "\${pdfs[@]}" "\${force_args[@]}"
