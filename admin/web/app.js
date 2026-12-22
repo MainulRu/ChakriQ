@@ -88,12 +88,13 @@ async function loadInstitutions(){
   if(snap.empty&&(token?.role==="super_admin"||token?.role==="admin"||user?.email==="mainul.ru.ac.bd@gmail.com")){
    const batch=db.batch();DEFAULT_INSTITUTIONS.forEach((x,i)=>batch.set(db.collection("institutions").doc(x.id),{name:x.name,sortOrder:i,createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()}));await batch.commit();snap=await db.collection("institutions").get();
   }
-  institutionRows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>{
-   const ao=Number.isFinite(a.sortOrder)?a.sortOrder:null,bo=Number.isFinite(b.sortOrder)?b.sortOrder:null;
-   if(ao!==null&&bo!==null&&ao!==bo)return ao-bo;
-   if(ao!==null&&bo===null)return -1;if(ao===null&&bo!==null)return 1;
-   return (a.name||"").localeCompare(b.name||"","bn");
-  });
+  const loadedInstitutions=snap.docs.map(d=>({id:d.id,...d.data()}));
+  if(loadedInstitutions.some(x=>!Number.isFinite(x.sortOrder))){
+   loadedInstitutions.sort((a,b)=>(a.name||"").localeCompare(b.name||"","bn"));
+   const migrateBatch=db.batch();loadedInstitutions.forEach((x,i)=>migrateBatch.update(db.collection("institutions").doc(x.id),{sortOrder:i}));
+   if(loadedInstitutions.length)await migrateBatch.commit();
+   institutionRows=loadedInstitutions.map((x,i)=>({...x,sortOrder:i}));
+  }else institutionRows=loadedInstitutions.sort((a,b)=>a.sortOrder-b.sortOrder);
   const refreshSelect=()=>{if(select)select.innerHTML='<option value="">প্রতিষ্ঠান নির্বাচন করুন</option>'+institutionRows.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("")};
   refreshSelect();
   const renderRows=()=>{box.innerHTML=institutionRows.length?institutionRows.map(x=>'<article class="reviewitem institution-sort-row" data-institution-row="'+esc(x.id)+'"><button type="button" class="institution-drag-handle" data-drag-handle="'+esc(x.id)+'" aria-label="প্রতিষ্ঠানটি ধরে সরান" title="ধরে উপরে–নিচে সরান">⠿</button><b>'+esc(x.name)+'</b><div class="actions"><button type="button" class="secondary" data-edit-institution="'+esc(x.id)+'">সম্পাদনা</button><button type="button" class="danger" data-delete-institution="'+esc(x.id)+'">মুছুন</button></div></article>').join(""):'<div class="empty">কোনো প্রতিষ্ঠান পাওয়া যায়নি।</div>'};
