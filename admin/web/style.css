@@ -313,3 +313,18 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
 .reviewvalidity{margin-left:auto;color:#0f766e}
 .reviewitem{background:#fff}
 @media(max-width:520px){.reviewgroup{padding:10px;margin:14px -4px}.reviewbulk{align-items:stretch}.reviewbulk button{width:100%}.reviewvalidity{margin-left:0}}
+
+/* In-page question editor */
+.edit-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:#0f172ab8;overflow-y:auto}
+.edit-modal[hidden]{display:none}
+.edit-dialog{width:min(760px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--card,#fff);color:var(--text,#172033);border:1px solid var(--line,#dbe2ea);border-radius:18px;padding:20px;box-shadow:0 24px 80px #0005}
+.edit-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.edit-dialog-head h2{margin:2px 0 0}.edit-dialog-head small{color:#64748b;font-size:11px;letter-spacing:.08em}
+.edit-close{font-size:24px;line-height:1;padding:5px 12px}
+.edit-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.edit-fields label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;min-width:0}
+.edit-fields .wide{grid-column:1/-1}
+.edit-fields input,.edit-fields textarea,.edit-fields select{width:100%;min-width:0;box-sizing:border-box;font:inherit;font-weight:400}
+.edit-fields textarea{resize:vertical;min-height:58px}
+.edit-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:560px){.edit-modal{padding:8px;align-items:flex-start}.edit-dialog{padding:14px;border-radius:14px;max-height:calc(100dvh - 16px)}.edit-fields{grid-template-columns:1fr}.edit-fields .wide{grid-column:auto}.edit-actions button{flex:1}}
