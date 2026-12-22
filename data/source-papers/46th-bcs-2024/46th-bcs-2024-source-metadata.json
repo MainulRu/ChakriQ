@@ -9,6 +9,12 @@
   "publication_status": "draft_only",
   "source_question_count_reported": 196,
   "extracted_question_count": 196,
+  "missing_question_numbers": [
+    39,
+    58,
+    60,
+    131
+  ],
   "answer_key_source": "bd3schools; not an official BPSC answer key",
   "notice": "Do not publish or redistribute until reuse permission is confirmed and every question/options/answer is human-verified."
 }
