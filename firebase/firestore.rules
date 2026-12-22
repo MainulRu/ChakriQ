@@ -72,6 +72,7 @@ service cloud.firestore {
         && request.resource.data.options is map
         && request.resource.data.options.keys().hasAll(['A', 'B', 'C', 'D'])
         && !request.resource.data.keys().hasAny(['correctOptionKey'])
+        && (request.resource.data.status != 'published' || !(request.resource.data.sourceMetadata is map) || !request.resource.data.sourceMetadata.keys().hasAny(['sourceType']) || request.resource.data.sourceMetadata.sourceType != 'third_party_reference' || (request.resource.data.sourceMetadata.keys().hasAny(['rightsStatus']) && request.resource.data.sourceMetadata.rightsStatus in ['official_public_release', 'licensed_permission', 'public_domain', 'original_content']))
         && (request.resource.data.status != 'published' || (request.resource.data.verificationStatus == 'verified'
           && exists(/databases/$(database)/documents/questionAnswers/$(questionId))
           && get(/databases/$(database)/documents/questionAnswers/$(questionId)).data.correctOptionKey in ['A', 'B', 'C', 'D']));
@@ -92,6 +93,7 @@ service cloud.firestore {
         && request.resource.data.options is map
         && request.resource.data.options.keys().hasAll(['A', 'B', 'C', 'D'])
         && !request.resource.data.keys().hasAny(['correctOptionKey'])
+        && (request.resource.data.status != 'published' || !(request.resource.data.sourceMetadata is map) || !request.resource.data.sourceMetadata.keys().hasAny(['sourceType']) || request.resource.data.sourceMetadata.sourceType != 'third_party_reference' || (request.resource.data.sourceMetadata.keys().hasAny(['rightsStatus']) && request.resource.data.sourceMetadata.rightsStatus in ['official_public_release', 'licensed_permission', 'public_domain', 'original_content']))
         && (request.resource.data.status != 'published' || (request.resource.data.verificationStatus == 'verified'
           && exists(/databases/$(database)/documents/questionAnswers/$(questionId))
           && get(/databases/$(database)/documents/questionAnswers/$(questionId)).data.correctOptionKey in ['A', 'B', 'C', 'D']));
