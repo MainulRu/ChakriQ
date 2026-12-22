@@ -36,8 +36,8 @@ async function discoverLatestGithubCsv(){
   const manifest=await manifestResponse.json();
   if(!manifest.path||!manifest.path.startsWith("data/question-csv/")||!manifest.path.toLowerCase().endsWith(".csv"))throw Error("সর্বশেষ CSV-এর path সূচিতে সঠিক নেই।");
   latestGithubCsv={path:manifest.path,url:"https://raw.githubusercontent.com/MainulRu/ChakriQ/main/"+manifest.path,updatedAt:manifest.updated_at||""};
-  link.href="#";link.textContent="GitHub";link.hidden=false;
-  if(status)status.textContent="সর্বশেষ CSV · GitHub · "+manifest.path.split("/").pop()+(manifest.updated_at?" · "+new Date(manifest.updated_at).toLocaleString("bn-BD"):"")+" · Preview আনতে ক্লিক করুন";
+  link.href="#";link.textContent="সর্বশেষ তৈরি CSV: GitHub থেকে "+manifest.path.split("/").pop();link.hidden=false;
+  if(status)status.textContent=(manifest.updated_at?"তৈরির সময়: "+new Date(manifest.updated_at).toLocaleString("bn-BD")+" · ":"")+"সম্পূর্ণ লাইনটিতে ক্লিক করলে CSV Preview আসবে; Import আলাদাভাবে নিশ্চিত করতে হবে।";
  }catch(error){
   latestGithubCsv=null;
   if(link){link.hidden=true;link.removeAttribute("href")}
