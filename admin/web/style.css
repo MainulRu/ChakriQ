@@ -401,3 +401,16 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
  .institution-list .reviewitem{align-items:flex-start;flex-direction:column}
  .institution-list .reviewitem .actions{display:flex;width:100%}
 }
+/* Exam metadata layout: preserve two-column basics; stack source fields. */
+.exam-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.exam-fields>.wide{grid-column:1/-1}
+.exam-source-fields{grid-template-columns:minmax(0,1fr)!important}
+.exam-source-fields>label{grid-column:1/-1!important}
+.exam-fields label{font-size:13px}
+.exam-fields input,.exam-fields select,.exam-fields textarea{font-size:14px}
+@media(max-width:560px){
+ .exam-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .exam-source-fields{grid-template-columns:minmax(0,1fr)!important}
+ .exam-fields label{font-size:13px}
+ .exam-fields input,.exam-fields select,.exam-fields textarea{font-size:13px}
+}
