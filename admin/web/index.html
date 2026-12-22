@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102a56"><title>চাকরি কিউ · প্রশাসন</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="./style.css?v=shared-import-exam-20261223-1"></head>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102a56"><title>চাকরি কিউ · প্রশাসন</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="./style.css?v=institution-menu-20261223-1"></head>
 <body><header><a href="./" class="brand"><b>Q</b> ChakriQ <span>প্রশাসক</span></a><div class="account"><span id="userEmail">লগইন করা হয়নি</span><button id="logout" hidden>সাইন আউট</button></div></header>
 <main><section id="authLoading" class="panel login" role="status">সেশন যাচাই করা হচ্ছে…</section><section id="loginPanel" class="panel login" hidden><h1>প্রশাসক লগইন</h1><p>শুধু অনুমোদিত প্রশাসক অ্যাকাউন্ট প্রবেশ করতে পারবে।</p><form id="loginForm"><label>ইমেইল<input id="email" type="email" required autocomplete="username"></label><label>পাসওয়ার্ড<input id="password" type="password" required autocomplete="current-password"></label><button class="primary">নিরাপদে লগইন</button><p id="loginMsg" class="msg"></p></form></section>
 <section id="app" hidden><div class="admin-layout">
@@ -7,6 +7,7 @@
 <button class="side-link active" data-page="overview">▦ <span>ড্যাশবোর্ডের সারসংক্ষেপ</span></button>
 <div class="side-label">ব্যবস্থাপনা</div>
 <button class="side-link" data-page="students">♙ <span>শিক্ষার্থী</span></button>
+<button class="side-link" data-page="institutions">🏛 <span>প্রতিষ্ঠান যুক্ত</span></button>
 <button class="side-link" data-page="questions">▤ <span>প্রশ্নব্যাংক</span></button>
 <button class="side-link" data-page="exams">▣ <span>পরীক্ষা ও মডেল টেস্ট</span></button>
 <button class="side-link" data-page="subjects">◈ <span>বিষয় ও অধ্যায়</span></button>
@@ -109,6 +110,18 @@
 </section>
 <section id="page-admins" class="page-view panel" hidden><div class="heading"><div><small>ADMIN ROLE MANAGEMENT</small><h1>প্রশাসক ও দায়িত্ব</h1><p>প্রশাসনিক দায়িত্ব নির্ধারণ করুন। পরিবর্তনের পর সংশ্লিষ্ট ব্যবহারকারীকে আবার লগইন করতে হবে।</p></div><button type="button" class="primary" id="refreshAdminRoles">তালিকা রিফ্রেশ</button></div><p id="adminRoleStatus" class="msg" role="status"></p><div id="adminRoleList">তালিকা লোড হচ্ছে…</div></section>
 <section id="page-placeholder" class="page-view panel" hidden><h1 id="placeholderTitle">মডিউল</h1><p id="placeholderDescription"></p><div class="empty">এই মডিউলের কার্যকর backend ও নিরাপত্তা rules এখনো তৈরি হয়নি। প্রস্তুত না হওয়া পর্যন্ত এখানে কোনো ভুয়া তথ্য বা কার্যকরী নয় এমন নিয়ন্ত্রণ দেখানো হবে না।</div></section>
+<section id="page-institutions" class="page-view panel" hidden>
+<div class="heading"><div><small>INSTITUTION MANAGEMENT</small><h1>প্রতিষ্ঠান যুক্ত</h1><p>প্রতিষ্ঠানের তালিকা তৈরি, নাম সম্পাদনা ও অপ্রয়োজনীয় প্রতিষ্ঠান মুছে ফেলুন।</p></div></div>
+<div class="institution-manager">
+    <div class="exam-section-title"><span class="exam-number">৪</span><div><h3>প্রতিষ্ঠানের নাম পরিচালনা</h3><p>নতুন প্রতিষ্ঠান যোগ করুন, নাম পরিবর্তন করুন অথবা অপ্রয়োজনীয় প্রতিষ্ঠান মুছুন। ব্যবহৃত প্রতিষ্ঠান মুছতে হলে আগে সংশ্লিষ্ট পরীক্ষার তথ্য সরাতে হবে।</p></div></div>
+    <form id="institutionForm" class="institution-add-form">
+      <label for="institutionName">প্রতিষ্ঠানের নাম<input id="institutionName" maxlength="140" required placeholder="যেমন: বাংলাদেশ সরকারি কর্ম কমিশন"></label>
+      <div class="actions"><button type="submit" class="primary" id="saveInstitution">+ প্রতিষ্ঠান যোগ করুন</button><button type="button" class="secondary" id="cancelInstitutionEdit" hidden>বাতিল</button></div>
+      <span id="institutionMsg" class="msg" role="status"></span>
+    </form>
+    <div id="institutionList" class="institution-list"></div>
+  </div>
+</section>
 <section id="questionStudio" class="page-view" hidden>
 <div class="heading"><div><small>QUESTION ব্যবস্থাপনা</small><h1>প্রশ্ন ব্যবস্থাপনা</h1><p>প্রশ্ন সংগ্রহ, যাচাই ও প্রকাশ—এক জায়গায়।</p></div><div class="counts"><b id="draftCount">০</b><span>খসড়া / পর্যালোচনা</span></div></div>
 <section class="shared-import-exam" aria-label="সকল পদ্ধতিতে প্রশ্ন আমদানির পরীক্ষার পরিচিতি">
@@ -157,15 +170,7 @@
   </div>
 
   <div id="examHistory" class="exam-history"></div>
-  <div class="institution-manager">
-    <div class="exam-section-title"><span class="exam-number">৪</span><div><h3>প্রতিষ্ঠানের নাম পরিচালনা</h3><p>নতুন প্রতিষ্ঠান যোগ করুন, নাম পরিবর্তন করুন অথবা অপ্রয়োজনীয় প্রতিষ্ঠান মুছুন। ব্যবহৃত প্রতিষ্ঠান মুছতে হলে আগে সংশ্লিষ্ট পরীক্ষার তথ্য সরাতে হবে।</p></div></div>
-    <form id="institutionForm" class="institution-add-form">
-      <label for="institutionName">প্রতিষ্ঠানের নাম<input id="institutionName" maxlength="140" required placeholder="যেমন: বাংলাদেশ সরকারি কর্ম কমিশন"></label>
-      <div class="actions"><button type="submit" class="primary" id="saveInstitution">+ প্রতিষ্ঠান যোগ করুন</button><button type="button" class="secondary" id="cancelInstitutionEdit" hidden>বাতিল</button></div>
-      <span id="institutionMsg" class="msg" role="status"></span>
-    </form>
-    <div id="institutionList" class="institution-list"></div>
-  </div>
+  
 </section>
 <section id="review" class="tab panel" hidden><div class="reviewhead"><div><h2>যাচাইয়ের তালিকা</h2><p>একটি পরীক্ষার সব প্রশ্ন একসঙ্গে পড়ুন, তারপর এক ক্লিকে পুরো সেট প্রকাশ করুন।</p></div><div class="actions"><button id="migrateAnswerKeys" class="secondary">পুরোনো উত্তর নিরাপদে স্থানান্তর</button><button id="refreshReview" class="secondary">রিফ্রেশ</button></div></div><div id="reviewList">লোড হচ্ছে…</div><button id="loadMoreReview" class="secondary" hidden>আরও প্রশ্ন দেখুন</button></section>
 <p id="globalMsg" class="msg" role="status"></p></section></div></div></section></main>
@@ -191,4 +196,4 @@
  </section>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script><script src="./app.js?v=institution-management-20261223-2"></script><script src="./smart-import.js?v=pdf-parser-draft-20261221-1"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script><script src="./app.js?v=institution-menu-20261223-1"></script><script src="./smart-import.js?v=pdf-parser-draft-20261221-1"></script></body></html>
