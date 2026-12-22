@@ -44,6 +44,8 @@ jobs:
               reader = PdfReader(str(pdf))
               native_pages = []
               ocr_pages = []
+              ocr_psm3_pages = []
+              ocr_psm4_pages = []
               with tempfile.TemporaryDirectory() as temp_dir:
                   prefix = Path(temp_dir) / "page"
                   for number, page in enumerate(reader.pages, start=1):
@@ -53,7 +55,7 @@ jobs:
                       image_prefix = f"{prefix}-{number}"
                       subprocess.run(
                           ["pdftoppm", "-f", str(number), "-l", str(number),
-                           "-r", "300", "-png", "-singlefile", str(pdf), image_prefix],
+                           "-r", "400", "-png", "-singlefile", str(pdf), image_prefix],
                           check=True, stdout=subprocess.DEVNULL
                       )
                       image_path = Path(image_prefix + ".png")
@@ -62,12 +64,24 @@ jobs:
                           check=True, capture_output=True, text=True
                       )
                       ocr_pages.append(f"===== PAGE {number} =====\n{result.stdout.strip()}")
+                      for psm, target in ((3, ocr_psm3_pages), (4, ocr_psm4_pages)):
+                          alt = subprocess.run(
+                              ["tesseract", str(image_path), "stdout", "-l", "ben+eng",
+                               "--oem", "1", "--psm", str(psm),
+                               "-c", "preserve_interword_spaces=1"],
+                              check=True, capture_output=True, text=True
+                          )
+                          target.append(f"===== PAGE {number} =====\\n{alt.stdout.strip()}")
 
               native_out = pdf.with_suffix(".txt")
               ocr_out = pdf.with_name(pdf.stem + "-ocr.txt")
+              psm3_out = pdf.with_name(pdf.stem + "-ocr-psm3.txt")
+              psm4_out = pdf.with_name(pdf.stem + "-ocr-psm4.txt")
               native_out.write_text("\n\n".join(native_pages), encoding="utf-8")
               ocr_out.write_text("\n\n".join(ocr_pages), encoding="utf-8")
-              print(f"Processed {len(reader.pages)} pages: {native_out} and {ocr_out}")
+              psm3_out.write_text("\n\n".join(ocr_psm3_pages), encoding="utf-8")
+              psm4_out.write_text("\n\n".join(ocr_psm4_pages), encoding="utf-8")
+              print(f"Processed {len(reader.pages)} pages: {native_out}, {ocr_out}, {psm3_out}, {psm4_out}")
           PY
       - name: Commit extracted text
         run: |
