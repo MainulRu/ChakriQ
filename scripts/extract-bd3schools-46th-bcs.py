@@ -67,18 +67,17 @@ for heading in soup.find_all(["h2", "h3", "h4"]):
         continue
     seen.add(number)
 
-    # The category link is normally placed immediately after each question block.
+    # The source page appends the subject/category link at the end of each question block.
     category = "বিসিএস প্রিলিমিনারি"
-    sibling = container.find_next_sibling()
-    for _ in range(3):
-        if sibling is None:
+    category_names = ("ইংরেজি", "বাংলা", "বাংলাদেশ বিষয়াবলি", "ভূগোল ও পরিবেশ",
+                      "গাণিতিক যুক্তি ও গণিত", "সাধারণ বিজ্ঞান", "কম্পিউটার ও আইসিটি",
+                      "নৈতিকতা ও সুশাসন", "আন্তর্জাতিক বিষয়াবলি",
+                      "মানসিক দক্ষতা ও অ্যানালিটিক্যাল")
+    for label in reversed(text_lines):
+        if label in category_names:
+            category = label
             break
-        label = sibling.get_text(" ", strip=True)
-        if label and len(label) <= 60 and any(word in label for word in
-            ("বাংলা", "ইংরেজি", "বাংলাদেশ", "ভূগোল", "গণিত", "বিজ্ঞান", "কম্পিউটার", "নৈতিকতা", "আন্তর্জাতিক", "মানসিক")):
-            category = label.split("·")[0].strip()
-            break
-        sibling = sibling.find_next_sibling()
+    explanation = re.sub(r"\\n(?:ইংরেজি|বাংলা|বাংলাদেশ বিষয়াবলি|ভূগোল ও পরিবেশ|গাণিতিক যুক্তি ও গণিত|সাধারণ বিজ্ঞান|কম্পিউটার ও আইসিটি|নৈতিকতা ও সুশাসন|আন্তর্জাতিক বিষয়াবলি|মানসিক দক্ষতা ও অ্যানালিটিক্যাল)\\n·\\nভুল উত্তর জানান\\s*$", "", explanation).strip()
 
     records.append({
         "subject": category,
