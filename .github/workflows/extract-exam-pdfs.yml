@@ -15,6 +15,7 @@ on:
   push:
     paths:
       - "data/source-papers/**/*.pdf"
+      - "scripts/extract-exam-pdf.py"
       - ".github/workflows/extract-exam-pdfs.yml"
 
 permissions:
@@ -96,7 +97,7 @@ jobs:
           else
             # A workflow/script-only update should process PDFs that still lack outputs.
             if [[ "$EVENT_NAME" == "push" ]]; then
-              python scripts/extract-exam-pdf.py
+              python scripts/extract-exam-pdf.py "${force_args[@]}"
             else
               echo "No new PDFs to process."
             fi
