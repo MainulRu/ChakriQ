@@ -71,7 +71,7 @@ jobs:
                                "-c", "preserve_interword_spaces=1"],
                               check=True, capture_output=True, text=True
                           )
-                          target.append(f"===== PAGE {number} =====\\n{alt.stdout.strip()}")
+                          target.append(f"===== PAGE {number} =====\n{alt.stdout.strip()}")
 
               native_out = pdf.with_suffix(".txt")
               ocr_out = pdf.with_name(pdf.stem + "-ocr.txt")
