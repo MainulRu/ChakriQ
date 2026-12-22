@@ -152,7 +152,7 @@ async function loadInstitutions(){
     const id=edit.dataset.editInstitution,x=institutionRows.find(y=>y.id===id);if(!x)return;
     renderRows();
     const row=Array.from(box.querySelectorAll("[data-institution-row]")).find(el=>el.dataset.institutionRow===id);if(!row)return;
-    row.innerHTML='<label>প্রতিষ্ঠানের নাম<input type="text" data-institution-edit-input maxlength="160"></label><div class="actions"><button type="button" class="primary" data-save-institution="'+esc(x.id)+'">সংরক্ষণ</button><button type="button" class="secondary" data-cancel-institution="'+esc(x.id)+'">বাতিল</button></div>';
+    row.innerHTML='<label>প্রতিষ্ঠানের নাম<input type="text" data-institution-edit-input name="institution-edit-name" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="160"></label><div class="actions"><button type="button" class="primary" data-save-institution="'+esc(x.id)+'">সংরক্ষণ</button><button type="button" class="secondary" data-cancel-institution="'+esc(x.id)+'">বাতিল</button></div>';
     const field=row.querySelector("[data-institution-edit-input]");field.value=x.name;field.focus();field.setSelectionRange(field.value.length,field.value.length);
     return;
    }
