@@ -1,4 +1,4 @@
-const CFG={apiKey:"AIzaSyCRQfCSb9NyZTqo9XMqZ57SS_iQn220ydk",authDomain:"chakriq.firebaseapp.com",projectId:"chakriq",storageBucket:"chakriq.firebasestorage.app",messagingSenderId:"62193649570",appId:"1:62193649570:web:2af01a658f9e574ae814fb"};firebase.initializeApp(CFG);const auth=firebase.auth(),db=firebase.firestore(),$=s=>document.querySelector(s);let user=null,token=null,bulkRows=[],bulkInvalidCount=0,examMeta=null,bulkExamMeta=null,reviewCursor=null,reviewHasMore=false;
+const CFG={apiKey:"AIzaSyCRQfCSb9NyZTqo9XMqZ57SS_iQn220ydk",authDomain:"chakriq.firebaseapp.com",projectId:"chakriq",storageBucket:"chakriq.firebasestorage.app",messagingSenderId:"62193649570",appId:"1:62193649570:web:2af01a658f9e574ae814fb"};firebase.initializeApp(CFG);const auth=firebase.auth(),db=firebase.firestore(),$=s=>document.querySelector(s);let user=null,token=null,bulkRows=[],bulkInvalidCount=0,examMeta=null,bulkExamMeta=null,reviewCursor=null,reviewHasMore=false,reviewExamGroups=[];
 const headers=["subject","chapter","question","option_a","option_b","option_c","option_d","correct_option","explanation","difficulty","question_number"];
 function msg(id,t,bad=false){const e=$(id);if(e){e.textContent=t;e.style.color=bad?"#b91c1c":"#0f766e"}}
 function clean(v){return String(v??"").trim()}
@@ -198,28 +198,58 @@ $("#extractBtn").onclick=async()=>{
 $("#saveExtract").onclick=async()=>{const q={subject:clean($("#extractSubject").value),chapter:clean($("#extractChapter").value),question:clean($("#extractQuestion").value),options:{A:clean($("#extractA").value),B:clean($("#extractB").value),C:clean($("#extractC").value),D:clean($("#extractD").value)},correctOptionKey:clean($("#extractCorrect").value),explanation:clean($("#extractExplanation").value)};try{await saveDraft(q,"pdf-image-ocr");msg("#extractMsg","OCR থেকে পাওয়া প্রশ্ন খসড়া হয়েছে।")}catch(err){msg("#extractMsg",err.message,true)}};
 async function loadReview(reset=true){
  if(!user)return;const list=$("#reviewList"),more=$("#loadMoreReview");
- if(reset){reviewCursor=null;reviewHasMore=false;list.textContent="তথ্য আনা হচ্ছে…"}
- if(more)more.disabled=true;
+ if(reset){reviewCursor=null;reviewHasMore=false;list.textContent="সব খসড়া ও পর্যালোচনার প্রশ্ন আনা হচ্ছে…"}
+ if(more){more.hidden=true;more.disabled=true}
  try{
-  let query=db.collection("questions").where("status","in",["draft","review"]).orderBy(firebase.firestore.FieldPath.documentId()).limit(100);
-  if(reviewCursor)query=query.startAfter(reviewCursor);
-  const snap=await query.get();
-  if(!snap.size&&reset){$("#draftCount").textContent="০";if($("#dashPending"))$("#dashPending").textContent="০";list.innerHTML='<div class="empty">যাচাইয়ের তালিকা খালি। নতুন প্রশ্ন আমদানি করুন।</div>'}
-  else if(snap.size){
-   const answerDocs=await Promise.all(snap.docs.map(d=>db.collection("questionAnswers").doc(d.id).get()));
-   const permissions=reviewPermissions();
-   const html=snap.docs.map((d,i)=>{const q=d.data(),answer=answerDocs[i].exists?answerDocs[i].data().correctOptionKey:"উত্তর অনুপস্থিত";const actions=(permissions.canVerify&&q.verificationStatus!=="verified"?'<button class="secondary" data-verify="'+d.id+'">মানব যাচাই সম্পন্ন</button>':q.verificationStatus==="verified"?'<span class="tag">মানব যাচাই সম্পন্ন</span>':"")+(permissions.canPublish?'<button class="primary" data-publish="'+d.id+'">প্রকাশ করুন</button>':"")+(permissions.canVerify&&q.status!=="review"?'<button class="secondary" data-review="'+d.id+'">পর্যালোচনায় রাখুন</button>':"")+(permissions.canDelete?'<button class="danger" data-delete="'+d.id+'">মুছে ফেলুন</button>':"");return'<article class="reviewitem" data-id="'+d.id+'"><span class="tag">'+esc(q.status)+'</span> <span>'+esc(q.examCategory||"ক্যাটাগরি নেই")+' · '+esc(q.subject||q.subjectId)+' · '+esc(q.chapter)+'</span><h3>'+esc(q.questionText)+'</h3><p>ক. '+esc(q.options?.A)+' · খ. '+esc(q.options?.B)+'</p><p>গ. '+esc(q.options?.C)+' · ঘ. '+esc(q.options?.D)+'</p><p><b>সঠিক উত্তর:</b> '+esc(optionLabel(answer))+' · '+esc(q.explanation)+'</p><p><b>উৎস:</b> '+esc(q.sourceMetadata?.title||"দেওয়া হয়নি")+' · <b>অধিকার:</b> '+esc(q.sourceMetadata?.rightsStatus||"দেওয়া হয়নি")+' · <b>যাচাই:</b> '+esc(q.verificationStatus||"legacy_unverified")+'</p><div class="actions">'+actions+'</div></article>'}).join("");
-   if(reset)list.innerHTML=html;else list.insertAdjacentHTML("beforeend",html);
-   reviewCursor=snap.docs[snap.docs.length-1];reviewHasMore=snap.size===100;
-   const shown=list.querySelectorAll(".reviewitem").length;
-   $("#draftCount").textContent=shown.toLocaleString("bn-BD");if($("#dashPending"))$("#dashPending").textContent=shown.toLocaleString("bn-BD");
-   list.querySelectorAll("[data-verify]").forEach(b=>b.onclick=()=>verifyQuestion(b.dataset.verify));
-   list.querySelectorAll("[data-publish]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.publish,"published"));
-   list.querySelectorAll("[data-review]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.review,"review"));
-   list.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{if(confirm("প্রশ্নটি মুছে ফেলবেন?"))deleteQuestion(b.dataset.delete)});
-  }
-  if(more){more.hidden=!reviewHasMore;more.disabled=false;more.textContent="আরও প্রশ্ন দেখুন";}
- }catch(err){list.textContent="যাচাইয়ের তালিকা লোড হয়নি: "+err.message;if(more)more.disabled=false}
+  const snap=await db.collection("questions").where("status","in",["draft","review"]).orderBy(firebase.firestore.FieldPath.documentId()).get();
+  if(!snap.size){$("#draftCount").textContent="০";if($("#dashPending"))$("#dashPending").textContent="০";reviewExamGroups=[];list.innerHTML='<div class="empty">যাচাইয়ের তালিকা খালি। নতুন প্রশ্ন আমদানি করুন।</div>';return}
+  const answerDocs=await Promise.all(snap.docs.map(d=>db.collection("questionAnswers").doc(d.id).get()));
+  const groups=new Map();
+  snap.docs.forEach((d,i)=>{
+   const q=d.data(),exam=q.exam||{},examTitle=clean(exam.name||q.examName||q.chapter)||"পরীক্ষার নাম নেই";
+   const category=clean(exam.categoryId||q.examCategory||"");
+   const year=clean(exam.year||""),stage=clean(exam.stage||""),set=clean(exam.set||"");
+   const key=[examTitle,year,stage,set,category].join("|").toLocaleLowerCase();
+   if(!groups.has(key))groups.set(key,{key,title:examTitle,year,stage,set,category,items:[]});
+   const answerDoc=answerDocs[i],answer=answerDoc.exists?answerDoc.data().correctOptionKey:"";
+   const structurallyValid=!!(q.questionText?.trim()&&q.subjectId?.trim()&&q.chapter?.trim()&&["A","B","C","D"].every(k=>typeof q.options?.[k]==="string"&&q.options[k].trim())&&answerDoc.exists&&["A","B","C","D"].includes(answer));
+   groups.get(key).items.push({id:d.id,ref:d.ref,q,answer,structurallyValid});
+  });
+  reviewExamGroups=[...groups.values()];
+  const permissions=reviewPermissions();
+  list.innerHTML=reviewExamGroups.map((g,gi)=>{
+   const ready=g.items.filter(x=>x.structurallyValid).length,total=g.items.length,allReady=ready===total;
+   const meta=[g.category,g.year,g.stage,g.set].filter(Boolean).join(" · ");
+   const items=g.items.map((item,i)=>{const q=item.q;const actions=(permissions.canVerify&&q.verificationStatus!=="verified"?'<button class="secondary" data-verify="'+item.id+'">মানব যাচাই সম্পন্ন</button>':q.verificationStatus==="verified"?'<span class="tag">আগে যাচাই হয়েছে</span>':"")+(permissions.canPublish?'<button class="primary" data-publish="'+item.id+'">আলাদাভাবে প্রকাশ</button>':"")+(permissions.canVerify&&q.status!=="review"?'<button class="secondary" data-review="'+item.id+'">পর্যালোচনায় রাখুন</button>':"")+(permissions.canDelete?'<button class="danger" data-delete="'+item.id+'">মুছে ফেলুন</button>':"");
+    return '<article class="reviewitem" data-id="'+item.id+'"><div class="reviewquestionhead"><span class="tag">'+esc(q.status)+'</span><span>'+esc(q.subject||q.subjectId||"বিষয় নেই")+' · '+esc(q.chapter||"অধ্যায় নেই")+'</span><span class="reviewvalidity">'+(item.structurallyValid?"উত্তর ও অপশন পাওয়া গেছে":"তথ্য অসম্পূর্ণ")+'</span></div><h3>'+(i+1)+'. '+esc(q.questionText)+'</h3><p>ক. '+esc(q.options?.A)+' · খ. '+esc(q.options?.B)+'</p><p>গ. '+esc(q.options?.C)+' · ঘ. '+esc(q.options?.D)+'</p><p><b>সঠিক উত্তর:</b> '+esc(optionLabel(item.answer))+' · '+esc(q.explanation||"ব্যাখ্যা দেওয়া হয়নি")+'</p><p><b>উৎস:</b> '+esc(q.sourceMetadata?.title||"দেওয়া হয়নি")+' · <b>অধিকার:</b> '+esc(q.sourceMetadata?.rightsStatus||"দেওয়া হয়নি")+' · <b>যাচাই:</b> '+esc(q.verificationStatus||"pending")+'</p><div class="actions">'+actions+'</div></article>';
+   }).join("");
+   const bulk=permissions.canPublish?'<div class="reviewbulk"><div><b>'+ready+' / '+total+' প্রশ্নের তথ্য প্রকাশের জন্য প্রস্তুত</b><p>পুরো সেটটি পড়ে উত্তর ও ব্যাখ্যা যাচাই করার পর একবারে প্রকাশ করুন।</p></div><button class="primary" data-bulk-publish="'+gi+'" '+(!allReady?"disabled":"")+'>'+ (allReady?"আমি সবগুলো যাচাই করেছি — সবগুলো প্রকাশ করুন":"অসম্পূর্ণ প্রশ্ন ঠিক করুন")+'</button></div>':"";
+   return '<section class="reviewgroup"><div class="reviewgrouphead"><div><h3>'+esc(g.title)+'</h3><p>'+esc(meta||"পরীক্ষার সেট")+' · মোট '+total.toLocaleString("bn-BD")+'টি প্রশ্ন</p></div><span class="tag">'+ready+'/'+total+' প্রস্তুত</span></div>'+bulk+items+'</section>';
+  }).join("");
+  const shown=snap.size;$("#draftCount").textContent=shown.toLocaleString("bn-BD");if($("#dashPending"))$("#dashPending").textContent=shown.toLocaleString("bn-BD");
+  list.querySelectorAll("[data-verify]").forEach(b=>b.onclick=()=>verifyQuestion(b.dataset.verify));
+  list.querySelectorAll("[data-publish]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.publish,"published"));
+  list.querySelectorAll("[data-review]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.review,"review"));
+  list.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{if(confirm("প্রশ্নটি মুছে ফেলবেন?"))deleteQuestion(b.dataset.delete)});
+  list.querySelectorAll("[data-bulk-publish]").forEach(b=>b.onclick=()=>bulkPublishExam(Number(b.dataset.bulkPublish)));
+ }catch(err){list.textContent="যাচাইয়ের তালিকা লোড হয়নি: "+err.message}
+}
+async function bulkPublishExam(groupIndex){
+ try{
+  if(!reviewPermissions().canPublish)throw Error("প্রকাশের অনুমতি শুধু Admin/Super Admin-এর আছে।");
+  const group=reviewExamGroups[groupIndex];if(!group||!group.items.length)throw Error("প্রশ্নের সেট পাওয়া যায়নি।");
+  const invalid=group.items.filter(x=>!x.structurallyValid);
+  if(invalid.length)throw Error(invalid.length+"টি প্রশ্নে অপশন বা সঠিক উত্তর অসম্পূর্ণ। আগে সেগুলো ঠিক করুন।");
+  const count=group.items.length;
+  if(count>450)throw Error("একটি সেটে ৪৫০টির বেশি প্রশ্ন একসঙ্গে প্রকাশ করা যাবে না।");
+  const ok=confirm("আপনি কি পুরো “"+group.title+"” সেটের "+count+"টি প্রশ্ন, অপশন, সঠিক উত্তর ও ব্যাখ্যা নিজে পড়ে যাচাই করেছেন?\n\nনিশ্চিত করলে সবগুলো একসঙ্গে শিক্ষার্থীদের জন্য প্রকাশ হবে।");
+  if(!ok)return;
+  const batch=db.batch(),now=firebase.firestore.FieldValue.serverTimestamp();
+  group.items.forEach(item=>batch.update(item.ref,{status:"published",verificationStatus:"verified",verifiedBy:user.uid,verifiedAt:now,reviewedBy:user.uid,updatedAt:now}));
+  await batch.commit();
+  alert(count+"টি প্রশ্ন একসঙ্গে প্রকাশ হয়েছে।");
+  await loadReview();
+ }catch(e){alert("একসঙ্গে প্রকাশ করা যায়নি: "+e.message)}
 }
 function reviewPermissions(){const role=token?.role||"",root=role==="super_admin"||user?.email==="mainul.ru.ac.bd@gmail.com";return{canVerify:root||role==="admin"||role==="moderator",canPublish:root||role==="admin",canDelete:root||role==="admin"}}
 $("#loadMoreReview")?.addEventListener("click",()=>loadReview(false));
