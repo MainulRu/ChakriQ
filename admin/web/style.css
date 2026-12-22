@@ -421,3 +421,10 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
  .exam-fields label{font-size:13px}
  .exam-fields input,.exam-fields select,.exam-fields textarea{font-size:13px}
 }
+
+/* Institution reorder control: keep the drag handle visible and rows horizontal on mobile. */
+.institution-list .institution-sort-row{display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important;gap:10px!important;}
+.institution-list .institution-sort-row .institution-drag-handle{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:center!important;flex:0 0 42px!important;width:42px!important;height:42px!important;padding:0!important;background:#e0f2fe!important;border:2px solid #0284c7!important;color:#075985!important;font-size:25px!important;font-weight:900!important;cursor:grab!important;touch-action:none!important;}
+.institution-list .institution-sort-row>b{display:block!important;flex:1 1 auto!important;min-width:0!important;}
+.institution-list .institution-sort-row .actions{display:flex!important;flex:0 0 auto!important;width:auto!important;padding-left:0!important;margin:0!important;}
+@media(max-width:560px){.institution-list .institution-sort-row{flex-wrap:wrap!important}.institution-list .institution-sort-row .actions{width:100%!important;padding-left:52px!important}.institution-list .institution-sort-row .institution-drag-handle{flex-basis:42px!important;}}
