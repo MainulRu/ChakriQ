@@ -24,22 +24,29 @@ $("#loginForm").onsubmit=async e=>{e.preventDefault();msg("#loginMsg","লগই
 $("#logout").onclick=()=>auth.signOut();
 $("#manualForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),q={subject:clean(f.get("subject")),chapter:clean(f.get("chapter")),question:clean(f.get("question")),options:{A:clean(f.get("A")),B:clean(f.get("B")),C:clean(f.get("C")),D:clean(f.get("D"))},correctOptionKey:clean(f.get("correct")),difficulty:clean(f.get("difficulty")),explanation:clean(f.get("explanation"))};try{await saveDraft(q,"manual");e.target.reset();msg("#manualMsg","খসড়া সংরক্ষিত হয়েছে।")}catch(err){msg("#manualMsg",err.message,true)}};
 function parseRows(rows){return rows.map(normalize).filter(valid)}
-const BCS46_CSV_URL="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/source-papers/46th-bcs-2024/46th-bcs-2024-draft.csv";
-const BCS46_META_URL="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/source-papers/46th-bcs-2024/46th-bcs-2024-source-metadata.json";
+const BCS46_CSV_URL="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/question-csv/46th-bcs-2024/46th-bcs-question-solution-pdf-questions-draft.csv";
+const BCS46_PDF_URL="https://github.com/MainulRu/ChakriQ/blob/main/data/source-papers/46th-bcs-2024/46th-bcs-question-solution-pdf.pdf";
 $("#load46BcsDraft")?.addEventListener("click",async()=>{
- const button=$("#load46BcsDraft");button.disabled=true;msg("#bulkMsg","GitHub থেকে ৪৬তম বিসিএস Draft CSV ও Source Metadata আনা হচ্ছে…");
+ const button=$("#load46BcsDraft");button.disabled=true;msg("#bulkMsg","GitHub থেকে ৪৬তম বিসিএসের নতুন Extraction CSV আনা হচ্ছে…");
  try{
-  const [csvResponse,metaResponse]=await Promise.all([fetch(BCS46_CSV_URL,{cache:"no-store"}),fetch(BCS46_META_URL,{cache:"no-store"})]);
-  if(!csvResponse.ok||!metaResponse.ok)throw Error("GitHub source file পাওয়া যায়নি।");
-  const metadata=await metaResponse.json(),workbook=XLSX.read(await csvResponse.arrayBuffer(),{type:"array"});
-  const rows=XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]],{defval:""});
-  const normalized=rows.map(normalize);bulkInvalidCount=normalized.filter(q=>!valid(q)).length;
-  bulkRows=normalized.filter(valid).map(q=>({...q,source:"46th-bcs-source-page"}));
-  bulkExamMeta={categoryId:"bcs",name:metadata.exam,year:metadata.year,stage:"প্রিলিমিনারি",source:metadata.source_type,sourceTitle:metadata.source_title,sourceUrl:metadata.source_url,rightsStatus:metadata.rights_status||"pending",rightsReference:"",notes:metadata.notice||""};
-  const expected=Number(metadata.extracted_question_count||0),complete=rows.length===expected&&bulkRows.length===rows.length&&expected>0;
-  $("#bulkPreview").innerHTML='<p><b>উৎস:</b> '+esc(metadata.source_title)+' · '+esc(metadata.exam)+' · '+esc(metadata.year)+'</p><p>মোট CSV row: '+rows.length+' · বৈধ: '+bulkRows.length+' · অবৈধ: '+bulkInvalidCount+' · প্রত্যাশিত: '+expected+'</p><p><b>অধিকার:</b> '+esc(metadata.rights_status)+' · <b>যাচাই:</b> '+esc(metadata.verification_status)+' · <b>প্রকাশ:</b> শুধু Draft</p><div class="preview"><table><thead><tr><th>বিষয়</th><th>প্রশ্ন নং</th><th>প্রশ্ন</th><th>উত্তর</th></tr></thead><tbody>'+bulkRows.slice(0,10).map(q=>'<tr><td>'+esc(q.subject)+'</td><td>'+esc(q.questionNumber)+'</td><td>'+esc(q.question)+'</td><td>'+esc(optionLabel(q.correctOptionKey))+'</td></tr>').join("")+'</tbody></table></div><p class="msg">উৎসের তথ্য অনুযায়ী ৩৯, ৫৮, ৬০ ও ১৩১ নম্বর প্রশ্ন অনুপস্থিত। উত্তরমালা তৃতীয়-পক্ষের; BPSC-এর অফিসিয়াল উত্তরমালা নয়।</p>';
+  const csvResponse=await fetch(BCS46_CSV_URL,{cache:"no-store"});
+  if(!csvResponse.ok)throw Error("নতুন Extraction CSV পাওয়া যায়নি (HTTP "+csvResponse.status+")");
+  const workbook=XLSX.read(await csvResponse.arrayBuffer(),{type:"array"});
+  const rawRows=XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]],{defval:""});
+  const rows=rawRows.map(r=>{
+   const get=k=>{const key=Object.keys(r).find(x=>x.toLowerCase().replace(/[ _-]/g,"")===k.toLowerCase().replace(/[ _-]/g,""));return key===undefined?"":clean(r[key])};
+   return {subject:"বিসিএস প্রিলিমিনারি",chapter:"৪৬তম বিসিএস ২০২৪",question:get("question"),options:{A:get("option_a"),B:get("option_b"),C:get("option_c"),D:get("option_d")},correctOptionKey:optionKey(get("correct_option")),explanation:get("explanation"),difficulty:"medium",questionNumber:get("question_number"),source:"46th-bcs-pdf-extraction"};
+  });
+  bulkInvalidCount=rows.filter(q=>!valid(q)).length;
+  const questionNumbers=rows.map(q=>Number(q.questionNumber)).filter(Number.isFinite);
+  const uniqueNumbers=new Set(questionNumbers).size===questionNumbers.length;
+  bulkRows=rows.filter(valid);
+  bulkExamMeta={categoryId:"bcs",name:"৪৬তম BCS",year:2024,stage:"প্রিলিমিনারি",source:"pdf_extraction",sourceTitle:"৪৬তম বিসিএস প্রশ্ন ও সমাধান PDF (Draft Extraction)",sourceUrl:BCS46_PDF_URL,rightsStatus:"pending",rightsReference:"",notes:"Extracted from source PDF; third-party answer key; all imported questions require human verification."};
+  const expected=195,complete=rawRows.length===expected&&bulkRows.length===expected&&bulkInvalidCount===0&&uniqueNumbers;
+  const missing=[39,58,60,131,200];
+  $("#bulkPreview").innerHTML='<p><b>উৎস:</b> ৪৬তম BCS · ২০২৪ · প্রিলিমিনারি</p><p>CSV row: '+rawRows.length+' · বৈধ প্রশ্ন: '+bulkRows.length+' · অবৈধ: '+bulkInvalidCount+' · প্রত্যাশিত: '+expected+'</p><p><b>প্রশ্ন নম্বর:</b> '+(uniqueNumbers?"ডুপ্লিকেট নেই":"ডুপ্লিকেট/অবৈধ নম্বর আছে")+' · <b>উৎসের অধিকার:</b> pending · <b>যাচাই:</b> মানব যাচাই বাকি · <b>Import status:</b> Draft</p><div class="preview"><table><thead><tr><th>প্রশ্ন নং</th><th>প্রশ্ন</th><th>অপশন ক</th><th>উত্তর</th></tr></thead><tbody>'+bulkRows.slice(0,10).map(q=>'<tr><td>'+esc(q.questionNumber)+'</td><td>'+esc(q.question)+'</td><td>'+esc(q.options.A)+'</td><td>'+esc(optionLabel(q.correctOptionKey))+'</td></tr>').join("")+'</tbody></table></div><p class="msg">অনুপস্থিত প্রশ্ন নম্বর: '+missing.join(", ")+'। উত্তরমালা তৃতীয়-পক্ষের; অফিসিয়াল BPSC উত্তরমালা নয়। সব প্রশ্ন Draft থাকবে। বিষয়/অধ্যায় আপাতত ৪৬তম BCS staging হিসেবে রাখা হবে; পরে বিষয়ভিত্তিক শ্রেণিবিন্যাস করতে হবে।</p>';
   $("#saveBulk").disabled=!complete;$("#saveBulk").textContent="৪৬তম বিসিএসের "+bulkRows.length+"টি Draft Import করুন";
-  msg("#bulkMsg",complete?"Preview প্রস্তুত। Import চাপলে প্রশ্ন ও উত্তর আলাদা collection-এ সংরক্ষিত হবে; সবগুলো pending Draft থাকবে।": "CSV row বা বৈধ প্রশ্নের সংখ্যা Metadata-এর সঙ্গে মেলেনি—Import বন্ধ রাখা হয়েছে।",!complete);
+  msg("#bulkMsg",complete?"Preview প্রস্তুত। Import করলে প্রশ্ন ও উত্তর আলাদা collection-এ যাবে; verificationStatus pending থাকবে।":"CSV-এর row count, প্রশ্নের বৈধতা বা question number যাচাই মেলেনি—নিরাপত্তার জন্য Import বন্ধ।",!complete);
  }catch(error){bulkRows=[];bulkExamMeta=null;$("#saveBulk").disabled=true;$("#bulkPreview").innerHTML="";msg("#bulkMsg","Draft source লোড হয়নি: "+error.message,true)}
  finally{button.disabled=false}
 });
