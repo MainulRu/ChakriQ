@@ -366,15 +366,19 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
 .exam-section-title h3{font-size:16px;margin:0 0 3px}
 .exam-number{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#f1edff;color:#5635bd;font-weight:800}
 .exam-fields{margin-top:0}
-.exam-fields label{font-size:13px}
-.exam-save-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:2px 0}
-.exam-save-row .msg{flex:1 1 180px}
-.exam-save-row button{min-width:190px}
+.exam-fields label{font-size:13px;line-height:1.45}
+.exam-fields input,.exam-fields select,.exam-fields textarea{font-size:14px;min-height:43px;padding:10px 12px}
+.exam-fields textarea{min-height:82px}
+.exam-save-row{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:2px 0}
+.exam-save-row .msg{margin:0}
+.exam-save-row button{width:100%;min-height:44px;font-size:14px}
 .exam-history{min-width:0}
 .institution-manager{background:#faf9fd}
-.institution-add-form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px;padding:14px;background:#fff;border:1px solid #e7e2f1;border-radius:12px}
+.institution-add-form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:14px;background:#fff;border:1px solid #e7e2f1;border-radius:12px}
 .institution-add-form label{display:grid;gap:6px;font-size:13px;font-weight:700;color:#334155;min-width:0}
-.institution-add-form .actions{align-self:end}
+.institution-add-form input{font-size:14px;min-height:43px;padding:10px 12px}
+.institution-add-form .actions{display:grid;grid-template-columns:minmax(0,1fr);align-self:end}
+.institution-add-form .actions button{width:100%;min-height:43px;font-size:14px}
 .institution-add-form .msg{grid-column:1/-1}
 .institution-list{display:grid;gap:8px;margin-top:12px}
 .institution-list .reviewitem{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:12px 14px;background:#fff}
@@ -384,8 +388,11 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
  .exam-intro{display:block}
  .exam-step{display:inline-block;margin-top:9px}
  .exam-form-card,.institution-manager{padding:13px}
- .exam-fields{grid-template-columns:minmax(0,1fr)}
- .exam-fields .wide{grid-column:auto}
+ .exam-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .exam-fields .wide{grid-column:1/-1}
+ .exam-fields label{font-size:12px}
+ .exam-fields input,.exam-fields select{font-size:13px;min-height:41px;padding:9px}
+ .exam-fields textarea{font-size:13px}
  .exam-save-row{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
  .exam-save-row button{width:100%;min-width:0}
  .institution-add-form{grid-template-columns:minmax(0,1fr)}
