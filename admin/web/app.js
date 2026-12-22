@@ -109,6 +109,9 @@ async function loadInstitutions(){
   };
   box.onpointermove=e=>{
    if(!draggedRow)return;
+   const edge=76,step=22;
+   if(e.clientY<edge)window.scrollBy(0,-step);
+   else if(e.clientY>window.innerHeight-edge)window.scrollBy(0,step);
    const target=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-institution-row]");
    if(!target||target===draggedRow)return;
    const rect=target.getBoundingClientRect(),after=e.clientY>rect.top+rect.height/2;
