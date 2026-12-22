@@ -697,3 +697,34 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
  top:10px!important;
  right:10px!important;
 }
+
+
+/* Place the drag grip at the bottom of each institution card and show six dots. */
+.institution-list .institution-sort-row .institution-drag-handle{
+ position:static!important;
+ align-self:flex-end!important;
+ flex:0 0 24px!important;
+ width:34px!important;
+ height:24px!important;
+ min-height:24px!important;
+ padding:0!important;
+ border:0!important;
+ border-radius:6px!important;
+ background:transparent!important;
+ color:transparent!important;
+ font-size:0!important;
+ line-height:0!important;
+ cursor:grab!important;
+ touch-action:none!important;
+}
+.institution-list .institution-sort-row .institution-drag-handle::before{
+ content:""!important;
+ display:block!important;
+ width:4px!important;
+ height:4px!important;
+ margin:0 auto!important;
+ border-radius:50%!important;
+ background:#64748b!important;
+ box-shadow:0 7px 0 #64748b,0 14px 0 #64748b,7px 0 0 #64748b,7px 7px 0 #64748b,7px 14px 0 #64748b!important;
+}
+.institution-list .institution-sort-row .institution-drag-handle:active{cursor:grabbing!important}
