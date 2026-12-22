@@ -28,7 +28,7 @@ def run(args: list[str], *, text: bool = False) -> str:
     return result.stdout if text else ""
 
 def parse_questions(raw_text: str) -> list[dict]:
-    lines = [unicodedata.normalize("NFC", line).strip() for line in raw_text.splitlines()]
+    lines = [unicodedata.normalize("NFC", line).strip() for line in raw_text.splitlines()]\n    lines = [line for line in lines if line and not re.search(r"bd3schools\\.com|bd3schools\\s*[·|]|পৃষ্ঠা\\s*\\d+|=====\\s*PAGE", line, re.I)]
     starts = []
     for i, line in enumerate(lines):
         m = QUESTION_RE.match(line)
@@ -53,6 +53,23 @@ def parse_questions(raw_text: str) -> list[dict]:
                 answer_key = OPTION_MAP.get(ans.group(1).lower(), "")
                 answer_text = (ans.group(2) or "").strip()
                 in_explanation = False
+                continue
+            # pdftotext -layout often places two options on one physical line,
+            # separated by a wide column gutter (e.g. "ক) ...        খ) ...").
+            # Split those paired options before falling back to single-option OCR lines.
+            option_marks = list(OPTION_MARKER_RE.finditer(line))
+            if option_marks and option_marks[0].start() == 0 and not in_explanation:
+                accepted = [option_marks[0]]
+                for mark in option_marks[1:]:
+                    gap = line[accepted[-1].end():mark.start()]
+                    if len(gap) >= 2 and gap.isspace():
+                        accepted.append(mark)
+                for mark_index, mark in enumerate(accepted):
+                    key = OPTION_MAP.get(mark.group(1).lower())
+                    value_end = accepted[mark_index + 1].start() if mark_index + 1 < len(accepted) else len(line)
+                    value = line[mark.end():value_end].strip()
+                    if key and key not in options and value:
+                        options[key] = value
                 continue
             opt = OPTION_RE.match(line)
             if opt and not in_explanation:
@@ -123,7 +140,7 @@ def process_pdf(pdf: Path, force: bool = False) -> None:
         psm3_out.write_text(psm3_text, encoding="utf-8")
         psm4_out.write_text(psm4_text, encoding="utf-8")
 
-    candidates = {"ocr": ocr_text, "psm3": psm3_text, "psm4": psm4_text}
+    # Embedded Bengali text is usually much cleaner than OCR. Parse native layout\n    # first; keep OCR variants as fallbacks for scanned/image-only PDFs.\n    candidates = {"native": native_text, "ocr": ocr_text, "psm3": psm3_text, "psm4": psm4_text}
     parsed = {name: parse_questions(value) for name, value in candidates.items()}
     def quality(rows: list[dict]) -> tuple[int, int, int]:
         complete = sum(all(row[f"option_{key}"] for key in "abcd") for row in rows)
