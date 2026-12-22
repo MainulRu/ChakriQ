@@ -25,29 +25,19 @@ $("#logout").onclick=()=>auth.signOut();
 setInterval(()=>{if(user)discoverLatestGithubCsv()},60000);
 $("#manualForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),q={subject:clean(f.get("subject")),chapter:clean(f.get("chapter")),question:clean(f.get("question")),options:{A:clean(f.get("A")),B:clean(f.get("B")),C:clean(f.get("C")),D:clean(f.get("D"))},correctOptionKey:clean(f.get("correct")),difficulty:clean(f.get("difficulty")),explanation:clean(f.get("explanation"))};try{await saveDraft(q,"manual");e.target.reset();msg("#manualMsg","খসড়া সংরক্ষিত হয়েছে।")}catch(err){msg("#manualMsg",err.message,true)}};
 function parseRows(rows){return rows.map(normalize).filter(valid)}
-const GITHUB_CSV_COMMITS_URL="https://api.github.com/repos/MainulRu/ChakriQ/commits?path=data/question-csv&per_page=1";
-function csvLabel(path){
- const file=path.split("/").pop().replace(/-questions-draft\.csv$/i,"").replace(/\.csv$/i,"");
- return file.replace(/[-_]+/g," ").replace(/\b\w/g,c=>c.toUpperCase());
-}
+const GITHUB_LATEST_CSV_MANIFEST_URL="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/question-csv/latest.json";
 let latestGithubCsv=null;
 async function discoverLatestGithubCsv(){
  const link=$("#latestGithubCsvLink"),status=$("#githubCsvStatus");
  if(status)status.textContent="সর্বশেষ CSV খোঁজা হচ্ছে…";
  try{
-  const commitsResponse=await fetch(GITHUB_CSV_COMMITS_URL,{cache:"no-store"});
-  if(!commitsResponse.ok)throw Error("GitHub commit তালিকা পাওয়া যায়নি (HTTP "+commitsResponse.status+")");
-  const commits=await commitsResponse.json();
-  if(!commits.length)throw Error("CSV ফোল্ডারে কোনো ফাইলের commit পাওয়া যায়নি।");
-  const detailResponse=await fetch(commits[0].url,{cache:"no-store"});
-  if(!detailResponse.ok)throw Error("সর্বশেষ commit-এর তথ্য পাওয়া যায়নি।");
-  const detail=await detailResponse.json();
-  const changed=(detail.files||[]).filter(f=>/^data\/question-csv\/.+\.csv$/i.test(f.filename));
-  if(!changed.length)throw Error("সর্বশেষ commit-এ CSV ফাইলের পরিবর্তন পাওয়া যায়নি।");
-  const latest=changed[changed.length-1];
-  latestGithubCsv={path:latest.filename,url:"https://raw.githubusercontent.com/MainulRu/ChakriQ/main/"+latest.filename,commitDate:detail.commit.committer.date};
-  link.href="#";link.textContent=csvLabel(latest.filename);link.hidden=false;
-  if(status)status.textContent="সর্বশেষ CSV · "+latest.filename+" · "+new Date(detail.commit.committer.date).toLocaleString("bn-BD")+" · Preview আনতে লিংকে ক্লিক করুন";
+  const manifestResponse=await fetch(GITHUB_LATEST_CSV_MANIFEST_URL,{cache:"no-store"});
+  if(!manifestResponse.ok)throw Error("সর্বশেষ CSV সূচি পাওয়া যায়নি (HTTP "+manifestResponse.status+")");
+  const manifest=await manifestResponse.json();
+  if(!manifest.path||!/^data\\/question-csv\\/.+\\.csv$/i.test(manifest.path))throw Error("সর্বশেষ CSV-এর path সূচিতে সঠিক নেই।");
+  latestGithubCsv={path:manifest.path,url:"https://raw.githubusercontent.com/MainulRu/ChakriQ/main/"+manifest.path,updatedAt:manifest.updated_at||""};
+  link.href="#";link.textContent="GitHub";link.hidden=false;
+  if(status)status.textContent="সর্বশেষ CSV · GitHub"+(manifest.updated_at?" · "+new Date(manifest.updated_at).toLocaleString("bn-BD"):"")+" · Preview আনতে ক্লিক করুন";
  }catch(error){
   latestGithubCsv=null;
   if(link){link.hidden=true;link.removeAttribute("href")}
