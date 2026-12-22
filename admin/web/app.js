@@ -42,7 +42,7 @@ async function discoverLatestGithubCsv(){
   const detailResponse=await fetch(commits[0].url,{cache:"no-store"});
   if(!detailResponse.ok)throw Error("সর্বশেষ commit-এর তথ্য পাওয়া যায়নি।");
   const detail=await detailResponse.json();
-  const changed=(detail.files||[]).filter(f=>/^data\\/question-csv\\/.+\\.csv$/i.test(f.filename));
+  const changed=(detail.files||[]).filter(f=>/^data\/question-csv\/.+\.csv$/i.test(f.filename));
   if(!changed.length)throw Error("সর্বশেষ commit-এ CSV ফাইলের পরিবর্তন পাওয়া যায়নি।");
   const latest=changed[changed.length-1];
   latestGithubCsv={path:latest.filename,url:"https://raw.githubusercontent.com/MainulRu/ChakriQ/main/"+latest.filename,commitDate:detail.commit.committer.date};
@@ -55,10 +55,10 @@ async function discoverLatestGithubCsv(){
  }
 }
 function csvExamInfo(path){
- const folder=path.split("/").slice(-2,-1)[0]||"exam",m=folder.match(/(\\d+)(?:st|nd|rd|th)?-bcs/i),yearMatch=folder.match(/(20\\d{2})/);
+ const folder=path.split("/").slice(-2,-1)[0]||"exam",m=folder.match(/(\d+)(?:st|nd|rd|th)?-bcs/i),yearMatch=folder.match(/(20\d{2})/);
  const ordinal=m?m[1]+"তম":"";
  const year=yearMatch?Number(yearMatch[1]):null;
- const name=ordinal?ordinal+" BCS":folder.replace(/[-_]+/g," ").replace(/\\b\\w/g,c=>c.toUpperCase());
+ const name=ordinal?ordinal+" BCS":folder.replace(/[-_]+/g," ").replace(/\b\w/g,c=>c.toUpperCase());
  return {folder,name,year,categoryId:/bcs/i.test(folder)?"bcs":"other",stage:"প্রিলিমিনারি"};
 }
 async function loadLatestGithubCsv(){
