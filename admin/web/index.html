@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102a56"><title>চাকরি কিউ · প্রশাসন</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="./style.css?v=question-edit-modal-bangla-20261223-1"></head>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102a56"><title>চাকরি কিউ · প্রশাসন</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="./style.css?v=mcq-card-editor-20261223-1"></head>
 <body><header><a href="./" class="brand"><b>Q</b> ChakriQ <span>প্রশাসক</span></a><div class="account"><span id="userEmail">লগইন করা হয়নি</span><button id="logout" hidden>সাইন আউট</button></div></header>
 <main><section id="authLoading" class="panel login" role="status">সেশন যাচাই করা হচ্ছে…</section><section id="loginPanel" class="panel login" hidden><h1>প্রশাসক লগইন</h1><p>শুধু অনুমোদিত প্রশাসক অ্যাকাউন্ট প্রবেশ করতে পারবে।</p><form id="loginForm"><label>ইমেইল<input id="email" type="email" required autocomplete="username"></label><label>পাসওয়ার্ড<input id="password" type="password" required autocomplete="current-password"></label><button class="primary">নিরাপদে লগইন</button><p id="loginMsg" class="msg"></p></form></section>
 <section id="app" hidden><div class="admin-layout">
@@ -124,21 +124,24 @@
 <p id="globalMsg" class="msg" role="status"></p></section></div></div></section></main>
 <div id="questionEditModal" class="edit-modal" hidden>
  <section class="edit-dialog" role="dialog" aria-modal="true" aria-labelledby="editQuestionTitle">
-  <div class="edit-dialog-head"><div><small>QUESTION EDITOR</small><h2 id="editQuestionTitle">প্রশ্ন সম্পাদনা</h2></div><button type="button" class="secondary edit-close" id="editQuestionClose" aria-label="বন্ধ করুন">×</button></div>
+  <div class="edit-dialog-head"><div><small>MCQ QUESTION CARD</small><h2 id="editQuestionTitle">প্রশ্ন সম্পাদনা</h2><p>কার্ডের প্রতিটি অংশে সরাসরি পরিবর্তন করুন</p></div><button type="button" class="secondary edit-close" id="editQuestionClose" aria-label="বন্ধ করুন">×</button></div>
   <form id="questionEditForm">
-   <div class="edit-fields">
-    <label>বিষয়<input id="editSubject" required></label><label>অধ্যায়<input id="editChapter" required></label>
-    <label class="wide">প্রশ্ন<textarea id="editQuestionText" rows="3" required></textarea></label>
-    <label>অপশন ক<textarea id="editOptionA" rows="2" required></textarea></label><label>অপশন খ<textarea id="editOptionB" rows="2" required></textarea></label>
-    <label>অপশন গ<textarea id="editOptionC" rows="2" required></textarea></label><label>অপশন ঘ<textarea id="editOptionD" rows="2" required></textarea></label>
-    <label>সঠিক উত্তর<select id="editCorrectAnswer" required><option value="A">ক</option><option value="B">খ</option><option value="C">গ</option><option value="D">ঘ</option></select></label>
-    <label>কঠিনতার মাত্রা<select id="editDifficulty"><option value="easy">সহজ</option><option value="medium">মাঝারি</option><option value="hard">কঠিন</option></select></label>
-    <label class="wide">ব্যাখ্যা<textarea id="editExplanation" rows="3"></textarea></label>
-   </div>
+   <article class="mcq-edit-card">
+    <div class="mcq-edit-meta"><label>বিষয়<input id="editSubject" required></label><label>অধ্যায়<input id="editChapter" required></label><label>কঠিনতা<select id="editDifficulty"><option value="easy">সহজ</option><option value="medium">মাঝারি</option><option value="hard">কঠিন</option></select></label></div>
+    <div class="mcq-edit-question"><span class="mcq-edit-kicker">প্রশ্ন</span><textarea id="editQuestionText" rows="3" placeholder="প্রশ্ন লিখুন" required></textarea></div>
+    <div class="mcq-edit-options-title"><b>উত্তরের অপশন</b><small>সঠিক উত্তরের পাশের বৃত্তে ট্যাপ করুন</small></div>
+    <div class="mcq-edit-options">
+     <label class="mcq-edit-option"><input type="radio" name="editCorrectAnswer" value="A" required><span class="mcq-edit-letter">ক</span><textarea id="editOptionA" rows="2" placeholder="অপশন ক" required></textarea><span class="mcq-edit-correct">সঠিক উত্তর</span></label>
+     <label class="mcq-edit-option"><input type="radio" name="editCorrectAnswer" value="B"><span class="mcq-edit-letter">খ</span><textarea id="editOptionB" rows="2" placeholder="অপশন খ" required></textarea><span class="mcq-edit-correct">সঠিক উত্তর</span></label>
+     <label class="mcq-edit-option"><input type="radio" name="editCorrectAnswer" value="C"><span class="mcq-edit-letter">গ</span><textarea id="editOptionC" rows="2" placeholder="অপশন গ" required></textarea><span class="mcq-edit-correct">সঠিক উত্তর</span></label>
+     <label class="mcq-edit-option"><input type="radio" name="editCorrectAnswer" value="D"><span class="mcq-edit-letter">ঘ</span><textarea id="editOptionD" rows="2" placeholder="অপশন ঘ" required></textarea><span class="mcq-edit-correct">সঠিক উত্তর</span></label>
+    </div>
+    <div class="mcq-edit-explanation"><label>ব্যাখ্যা<textarea id="editExplanation" rows="3" placeholder="উত্তরের ব্যাখ্যা লিখুন"></textarea></label></div>
+   </article>
    <p id="editQuestionMsg" class="msg" role="status"></p>
    <div class="edit-actions"><button type="button" class="secondary" id="editQuestionCancel">বাতিল</button><button type="submit" class="primary" id="editQuestionSave">পরিবর্তন সংরক্ষণ</button></div>
   </form>
  </section>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script><script src="./app.js?v=question-edit-modal-bangla-20261223-1"></script><script src="./smart-import.js?v=pdf-parser-draft-20261221-1"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script><script src="./app.js?v=mcq-card-editor-20261223-1"></script><script src="./smart-import.js?v=pdf-parser-draft-20261221-1"></script></body></html>
