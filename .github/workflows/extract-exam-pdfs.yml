@@ -103,6 +103,29 @@ jobs:
             fi
           fi
 
+      - name: Write latest CSV manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import os
+          csv_files = [p for p in Path("data/question-csv").rglob("*.csv") if p.is_file()]
+          if not csv_files:
+              raise SystemExit("No generated question CSV files found.")
+          latest = max(csv_files, key=lambda p: (p.stat().st_mtime_ns, str(p)))
+          manifest = {
+              "path": latest.as_posix(),
+              "updated_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
+          }
+          Path("data/question-csv/latest.json").write_text(
+              json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n",
+              encoding="utf-8",
+          )
+          print(f"Latest CSV manifest: {manifest['path']}")
+          PY
+
       - name: Commit extracted outputs
         shell: bash
         run: |
