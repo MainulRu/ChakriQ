@@ -430,3 +430,8 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
 .institution-list .institution-sort-row.is-dragging{pointer-events:none!important;opacity:.55!important;outline:2px dashed #0f766e!important;outline-offset:2px!important;}
 .institution-list .institution-drag-handle:active{cursor:grabbing!important;background:transparent!important;}
 @media(max-width:560px){.institution-list .institution-sort-row{flex-wrap:nowrap!important;align-items:center!important}.institution-list .institution-sort-row .actions{width:auto!important;padding:0!important}.institution-list .institution-drag-handle{flex-basis:24px!important;width:24px!important;}}
+
+/* Institution list: compact click-to-move arrows; drag handle remains at far right. */
+.institution-list .institution-order-button{min-width:28px!important;width:28px!important;height:30px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:18px!important;font-weight:800!important;line-height:1!important}
+.institution-list .institution-order-button:disabled{opacity:.28!important;cursor:not-allowed!important}
+@media(max-width:560px){.institution-list .institution-sort-row .actions{gap:4px!important}.institution-list .institution-order-button{min-width:25px!important;width:25px!important;height:28px!important;font-size:16px!important}}
