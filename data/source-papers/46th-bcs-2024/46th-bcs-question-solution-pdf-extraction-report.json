@@ -1,0 +1,19 @@
+{
+  "source_pdf": "data/source-papers/46th-bcs-2024/46th-bcs-question-solution-pdf.pdf",
+  "page_count": 22,
+  "native_text_characters": 59563,
+  "ocr_characters": 59372,
+  "question_markers_detected": 159,
+  "structured_parse_source": "psm3",
+  "complete_four_option_questions": 13,
+  "questions_with_answer_key": 124,
+  "outputs": [
+    "46th-bcs-question-solution-pdf.txt",
+    "46th-bcs-question-solution-pdf-ocr.txt",
+    "46th-bcs-question-solution-pdf-ocr-psm3.txt",
+    "46th-bcs-question-solution-pdf-ocr-psm4.txt",
+    "46th-bcs-question-solution-pdf-questions-draft.json",
+    "46th-bcs-question-solution-pdf-extraction-report.json"
+  ],
+  "warning": "OCR and parsed question data are drafts. Verify question text, options, answer and explanation before publishing."
+}
