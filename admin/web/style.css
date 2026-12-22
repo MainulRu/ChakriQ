@@ -576,22 +576,24 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
 }
 
 
-/* Explicit row structure: name, centered move arrows immediately below, then edit/delete. */
+/* Institution card: retain the original card spacing and typography; only arrange controls. */
 .institution-list .institution-sort-row{
  display:flex!important;
  flex-direction:column!important;
  align-items:center!important;
  justify-content:center!important;
- gap:8px!important;
- padding:14px 48px 12px!important;
+ gap:7px!important;
+ padding:12px 44px 12px 14px!important;
  position:relative!important;
 }
 .institution-list .institution-sort-row>b{
  display:block!important;
  width:100%!important;
+ min-width:0!important;
  text-align:center!important;
  white-space:normal!important;
  overflow-wrap:anywhere!important;
+ font-size:inherit!important;
 }
 .institution-list .institution-order-controls{
  display:flex!important;
@@ -611,9 +613,10 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
 }
 .institution-list .institution-sort-row .actions{
  display:flex!important;
+ flex-direction:column!important;
  align-items:center!important;
  justify-content:center!important;
- flex-wrap:wrap!important;
+ flex-wrap:nowrap!important;
  gap:7px!important;
  width:100%!important;
  margin:0!important;
@@ -623,13 +626,4 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
  position:absolute!important;
  top:10px!important;
  right:10px!important;
-}
-
-/* Institution card: stack Edit above Delete without changing existing button typography. */
-.institution-list .institution-sort-row .actions{
- display:flex!important;
- flex-direction:column!important;
- align-items:center!important;
- justify-content:center!important;
- gap:7px!important;
 }
