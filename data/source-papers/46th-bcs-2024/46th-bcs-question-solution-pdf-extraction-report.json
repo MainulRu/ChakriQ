@@ -7,6 +7,50 @@
   "structured_parse_source": "native",
   "complete_four_option_questions": 195,
   "questions_with_answer_key": 195,
+  "subject_detection": "explicit_subject_distribution",
+  "subject_distribution": [
+    {
+      "subject": "ইংরেজি",
+      "question_count": 34
+    },
+    {
+      "subject": "বাংলা",
+      "question_count": 34
+    },
+    {
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "question_count": 27
+    },
+    {
+      "subject": "ভূ গোল ও পরিবেশ",
+      "question_count": 25
+    },
+    {
+      "subject": "গাণিতিক যুক্তি ও গণিত",
+      "question_count": 24
+    },
+    {
+      "subject": "সাধারণ বিজ্ঞান",
+      "question_count": 15
+    },
+    {
+      "subject": "কম্পিউটার ও আইসিটি",
+      "question_count": 15
+    },
+    {
+      "subject": "নৈতিকতা ও সুশাসন",
+      "question_count": 10
+    },
+    {
+      "subject": "আন্তর্জাতিক বিষয়াবলি",
+      "question_count": 8
+    },
+    {
+      "subject": "মানসিক দক্ষতা ও অ্যানালিটিক্যাল",
+      "question_count": 3
+    }
+  ],
+  "questions_with_subject": 195,
   "outputs": [
     "data/source-papers/46th-bcs-2024/46th-bcs-question-solution-pdf.txt",
     "data/source-papers/46th-bcs-2024/46th-bcs-question-solution-pdf-ocr.txt",
