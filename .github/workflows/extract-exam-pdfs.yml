@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - "data/source-papers/**/*.pdf"
+      - ".github/workflows/extract-exam-pdfs.yml"
 
 permissions:
   contents: write
