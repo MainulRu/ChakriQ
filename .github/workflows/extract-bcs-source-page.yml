@@ -1,0 +1,39 @@
+name: Extract 46th BCS source questions
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/extract-bd3schools-46th-bcs.py"
+      - ".github/workflows/extract-bcs-source-page.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  extract-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install parser dependencies
+        run: python -m pip install --quiet requests beautifulsoup4
+      - name: Extract question records
+        run: python scripts/extract-bd3schools-46th-bcs.py
+      - name: Commit draft CSV and source metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/source-papers/46th-bcs-2024/46th-bcs-2024-draft.csv data/source-papers/46th-bcs-2024/46th-bcs-2024-source-metadata.json
+          if git diff --cached --quiet; then
+            echo "No source extraction changes."
+          else
+            git commit -m "Refresh 46th BCS draft question extraction"
+            git push origin HEAD:main
+          fi
