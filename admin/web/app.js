@@ -30,6 +30,7 @@ function csvLabel(path){
  const file=path.split("/").pop().replace(/-questions-draft\.csv$/i,"").replace(/\.csv$/i,"");
  return file.replace(/[-_]+/g," ").replace(/\b\w/g,c=>c.toUpperCase());
 }
+let latestGithubCsv=null;
 async function discoverLatestGithubCsv(){
  const link=$("#latestGithubCsvLink"),status=$("#githubCsvStatus");
  if(status)status.textContent="সর্বশেষ CSV খোঁজা হচ্ছে…";
@@ -41,16 +42,51 @@ async function discoverLatestGithubCsv(){
   const detailResponse=await fetch(commits[0].url,{cache:"no-store"});
   if(!detailResponse.ok)throw Error("সর্বশেষ commit-এর তথ্য পাওয়া যায়নি।");
   const detail=await detailResponse.json();
-  const changed=(detail.files||[]).filter(f=>/^data\/question-csv\/.+\.csv$/i.test(f.filename));
+  const changed=(detail.files||[]).filter(f=>/^data\\/question-csv\\/.+\\.csv$/i.test(f.filename));
   if(!changed.length)throw Error("সর্বশেষ commit-এ CSV ফাইলের পরিবর্তন পাওয়া যায়নি।");
-  const latest=changed[changed.length-1],url="https://github.com/MainulRu/ChakriQ/blob/main/"+latest.filename;
-  link.href=url;link.textContent=csvLabel(latest.filename);link.hidden=false;
-  if(status)status.textContent="সর্বশেষ CSV · "+latest.filename+" · "+new Date(detail.commit.committer.date).toLocaleString("bn-BD");
+  const latest=changed[changed.length-1];
+  latestGithubCsv={path:latest.filename,url:"https://raw.githubusercontent.com/MainulRu/ChakriQ/main/"+latest.filename,commitDate:detail.commit.committer.date};
+  link.href="#";link.textContent=csvLabel(latest.filename);link.hidden=false;
+  if(status)status.textContent="সর্বশেষ CSV · "+latest.filename+" · "+new Date(detail.commit.committer.date).toLocaleString("bn-BD")+" · Preview আনতে লিংকে ক্লিক করুন";
  }catch(error){
+  latestGithubCsv=null;
   if(link){link.hidden=true;link.removeAttribute("href")}
   if(status)status.textContent="সর্বশেষ CSV লিংক লোড হয়নি: "+error.message;
  }
 }
+function csvExamInfo(path){
+ const folder=path.split("/").slice(-2,-1)[0]||"exam",m=folder.match(/(\\d+)(?:st|nd|rd|th)?-bcs/i),yearMatch=folder.match(/(20\\d{2})/);
+ const ordinal=m?m[1]+"তম":"";
+ const year=yearMatch?Number(yearMatch[1]):null;
+ const name=ordinal?ordinal+" BCS":folder.replace(/[-_]+/g," ").replace(/\\b\\w/g,c=>c.toUpperCase());
+ return {folder,name,year,categoryId:/bcs/i.test(folder)?"bcs":"other",stage:"প্রিলিমিনারি"};
+}
+async function loadLatestGithubCsv(){
+ const link=$("#latestGithubCsvLink");if(!latestGithubCsv){await discoverLatestGithubCsv();if(!latestGithubCsv)throw Error("সর্বশেষ CSV পাওয়া যায়নি।")}
+ link.style.pointerEvents="none";msg("#bulkMsg","GitHub থেকে সর্বশেষ CSV আনা হচ্ছে…");
+ try{
+  const response=await fetch(latestGithubCsv.url,{cache:"no-store"});
+  if(!response.ok)throw Error("CSV পাওয়া যায়নি (HTTP "+response.status+")");
+  const workbook=XLSX.read(await response.arrayBuffer(),{type:"array"});
+  const sheet=workbook.Sheets[workbook.SheetNames[0]];
+  const rawRows=XLSX.utils.sheet_to_json(sheet,{defval:""});
+  if(!rawRows.length)throw Error("CSV-তে কোনো প্রশ্নের row নেই।");
+  const exam=csvExamInfo(latestGithubCsv.path),sourceUrl="https://github.com/MainulRu/ChakriQ/blob/main/"+latestGithubCsv.path;
+  const rows=rawRows.map(r=>{
+   const get=(...keys)=>{for(const k of keys){const key=Object.keys(r).find(x=>x.toLowerCase().replace(/[ _-]/g,"")===k.toLowerCase().replace(/[ _-]/g,""));if(key!==undefined)return clean(r[key])}return""};
+   return {subject:get("subject")||"বিসিএস প্রিলিমিনারি",chapter:get("chapter")||((exam.name+(exam.year?" "+exam.year:""))),question:get("question","question_text"),options:{A:get("option_a","a"),B:get("option_b","b"),C:get("option_c","c"),D:get("option_d","d")},correctOptionKey:optionKey(get("correct_option","answer","correct_answer")),explanation:get("explanation","answer_text"),difficulty:get("difficulty")||"medium",questionNumber:get("question_number","number"),source:"github-csv-import"};
+  });
+  bulkInvalidCount=rows.filter(q=>!valid(q)).length;bulkRows=rows.filter(valid);
+  bulkExamMeta={categoryId:exam.categoryId,name:exam.name,year:exam.year,stage:exam.stage,source:"github_csv",sourceTitle:latestGithubCsv.path.split("/").pop(),sourceUrl,rightsStatus:"pending",rightsReference:"",notes:"GitHub-generated question extraction CSV; imported as Draft and requires human verification."};
+  const nums=rows.map(q=>Number(q.questionNumber)).filter(n=>Number.isInteger(n)&&n>0),unique=new Set(nums);
+  const missing=nums.length?Array.from({length:Math.max(...nums)},(_,i)=>i+1).filter(n=>!unique.has(n)):[];
+  $("#bulkPreview").innerHTML='<p><b>উৎস:</b> '+esc(exam.name)+(exam.year?" · "+exam.year:"")+' · '+esc(latestGithubCsv.path.split("/").pop())+'</p><p>মোট row: '+rows.length+' · বৈধ প্রশ্ন: '+bulkRows.length+' · অবৈধ: '+bulkInvalidCount+'</p><p><b>প্রশ্ন নম্বর:</b> '+(unique.size===nums.length?"ডুপ্লিকেট নেই":"ডুপ্লিকেট/নম্বরবিহীন row আছে")+(missing.length?' · অনুপস্থিত: '+missing.slice(0,30).join(", ")+(missing.length>30?" …":""):"")+'</p><p><b>Import:</b> Draft · <b>যাচাই:</b> মানব যাচাই বাকি · <b>উৎসের অধিকার:</b> pending</p><div class="preview"><table><thead><tr><th>প্রশ্ন নং</th><th>প্রশ্ন</th><th>অপশন ক</th><th>অপশন খ</th><th>উত্তর</th></tr></thead><tbody>'+bulkRows.slice(0,12).map(q=>'<tr><td>'+esc(q.questionNumber)+'</td><td>'+esc(q.question)+'</td><td>'+esc(q.options.A)+'</td><td>'+esc(q.options.B)+'</td><td>'+esc(optionLabel(q.correctOptionKey))+'</td></tr>').join("")+'</tbody></table></div><p class="msg">সব আমদানিকৃত প্রশ্ন Draft থাকবে। বিষয়/অধ্যায় CSV-তে না থাকলে পরীক্ষার নাম অনুযায়ী অস্থায়ী শ্রেণিবিন্যাস করা হয়েছে; পর্যালোচনার সময় ঠিক করুন।</p>';
+  $("#saveBulk").disabled=!bulkRows.length;$("#saveBulk").textContent="বৈধ "+bulkRows.length+"টি প্রশ্ন খসড়া করুন";
+  msg("#bulkMsg",bulkRows.length?"Preview প্রস্তুত। Import চাপার আগে প্রশ্ন ও উত্তর দেখে নিন।":"কোনো বৈধ প্রশ্ন পাওয়া যায়নি—Import বন্ধ।",!bulkRows.length);
+ }catch(error){bulkRows=[];bulkInvalidCount=0;bulkExamMeta=null;$("#saveBulk").disabled=true;$("#bulkPreview").innerHTML="";msg("#bulkMsg","CSV Preview আনা যায়নি: "+error.message,true)}
+ finally{link.style.pointerEvents="auto"}
+}
+$("#latestGithubCsvLink")?.addEventListener("click",async e=>{e.preventDefault();await loadLatestGithubCsv()});
 $("#sheetFile").onchange=async e=>{try{bulkExamMeta=null;$("#saveBulk").textContent="বৈধ প্রশ্নগুলো খসড়া করুন";const file=e.target.files[0];if(!file)return;const wb=XLSX.read(await file.arrayBuffer(),{type:"array"});const data=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""});const normalized=data.map(normalize);bulkInvalidCount=normalized.filter(q=>!valid(q)).length;bulkRows=normalized.filter(valid);$("#bulkPreview").innerHTML='<p>মোট '+data.length+'টি row · বৈধ '+bulkRows.length+'টি · অবৈধ '+bulkInvalidCount+'টি</p><div class="preview"><table><thead><tr><th>বিষয়</th><th>অধ্যায়</th><th>প্রশ্ন</th><th>উত্তর</th></tr></thead><tbody>'+bulkRows.slice(0,8).map(q=>'<tr><td>'+esc(q.subject)+'</td><td>'+esc(q.chapter)+'</td><td>'+esc(q.question)+'</td><td>'+q.correctOptionKey+'</td></tr>').join("")+'</tbody></table></div>';$("#saveBulk").disabled=!bulkRows.length;msg("#bulkMsg","ফাইল যাচাই হয়েছে। আমদানির আগে নমুনা দেখে নিন।")}catch(err){msg("#bulkMsg",err.message,true)}};
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 $("#downloadTemplate").onclick=()=>{const ws=XLSX.utils.aoa_to_sheet([headers,["বাংলা","ব্যাকরণ","বাংলা ভাষার আদি নিদর্শন কোনটি?","চর্যাপদ","শ্রীকৃষ্ণকীর্তন","মঙ্গলকাব্য","গীতগোবিন্দ","A","চর্যাপদ প্রাচীন নিদর্শন।","easy","1"]]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Questions");XLSX.writeFile(wb,"chakriq-questions-template.xlsx")};
