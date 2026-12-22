@@ -9,8 +9,11 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import re
 import subprocess
+import sys
+import traceback
 import tempfile
 import unicodedata
 from pathlib import Path
@@ -25,7 +28,24 @@ EXPLANATION_RE = re.compile(r"^\s*(?:ব্যাখ্যা|বিশ্লে
 OPTION_MAP = {"ক":"A", "খ":"B", "গ":"C", "ঘ":"D", "a":"A", "b":"B", "c":"C", "d":"D"}
 
 def run(args: list[str], *, text: bool = False) -> str:
-    result = subprocess.run(args, check=True, capture_output=True, text=text)
+    env = os.environ.copy()
+    env["OMP_THREAD_LIMIT"] = "1"
+    print("[CMD] " + " ".join(args), flush=True)
+    try:
+        result = subprocess.run(args, check=True, capture_output=True, text=text, env=env)
+    except subprocess.CalledProcessError as exc:
+        stdout = exc.stdout or ""
+        stderr = exc.stderr or ""
+        if isinstance(stdout, bytes):
+            stdout = stdout.decode("utf-8", errors="replace")
+        if isinstance(stderr, bytes):
+            stderr = stderr.decode("utf-8", errors="replace")
+        print("[ERROR] command exited " + str(exc.returncode) + ": " + " ".join(args), file=sys.stderr, flush=True)
+        if stdout:
+            print("[STDOUT]\n" + stdout[-6000:], file=sys.stderr, flush=True)
+        if stderr:
+            print("[STDERR]\n" + stderr[-12000:], file=sys.stderr, flush=True)
+        raise RuntimeError("Command failed (" + str(exc.returncode) + "): " + args[0]) from exc
     return result.stdout if text else ""
 
 def parse_questions(raw_text: str) -> list[dict]:
@@ -118,6 +138,7 @@ def process_pdf(pdf: Path, force: bool = False) -> None:
         print(f"SKIP (already processed): {pdf}")
         return
 
+    print("[START] Processing " + str(pdf), flush=True)
     with tempfile.TemporaryDirectory(prefix="chakriq-pdf-") as temp:
         temp_path = Path(temp)
         native_path = temp_path / "native.txt"
@@ -127,8 +148,12 @@ def process_pdf(pdf: Path, force: bool = False) -> None:
         native_out.write_text(native_text, encoding="utf-8")
 
         image_prefix = temp_path / "page"
-        run(["pdftoppm", "-r", "300", "-png", str(pdf), str(image_prefix)])
-        images = sorted(temp_path.glob("page-*.png"), key=lambda p: int(re.search(r"-(\d+)\.png$", p.name).group(1)))
+        print("[STAGE] Render PDF pages: " + str(pdf), flush=True)
+        run(["pdftoppm", "-r", "250", "-jpeg", "-jpegopt", "quality=92", str(pdf), str(image_prefix)])
+        images = sorted(temp_path.glob("page-*.jpg"), key=lambda p: int(re.search(r"-(\d+)\.jpg$", p.name).group(1)))
+        if not images:
+            raise RuntimeError("pdftoppm produced no page images for " + str(pdf))
+        print("[STAGE] OCR " + str(len(images)) + " pages x 3 layouts: " + str(pdf), flush=True)
         variants: dict[str, list[str]] = {"ocr": [], "psm3": [], "psm4": []}
         for page_no, image in enumerate(images, 1):
             for label, psm in (("ocr", "6"), ("psm3", "3"), ("psm4", "4")):
@@ -143,7 +168,8 @@ def process_pdf(pdf: Path, force: bool = False) -> None:
         psm3_out.write_text(psm3_text, encoding="utf-8")
         psm4_out.write_text(psm4_text, encoding="utf-8")
 
-    # Embedded Bengali text is usually much cleaner than OCR. Parse native layout\n    # first; keep OCR variants as fallbacks for scanned/image-only PDFs.\n    candidates = {"native": native_text, "ocr": ocr_text, "psm3": psm3_text, "psm4": psm4_text}
+    # Embedded Bengali text is usually much cleaner than OCR. Parse native layout\n    # first; keep OCR variants as fallbacks for scanned/image-only PDFs.\n    print("[STAGE] Parse native/OCR candidates: " + str(pdf), flush=True)
+    candidates = {"native": native_text, "ocr": ocr_text, "psm3": psm3_text, "psm4": psm4_text}
     parsed = {name: parse_questions(value) for name, value in candidates.items()}
     def quality(rows: list[dict]) -> tuple[int, int, int]:
         complete = sum(all(row[f"option_{key}"] for key in "abcd") for row in rows)
@@ -204,8 +230,20 @@ def main() -> None:
         pdfs = sorted(ROOT.rglob("*.pdf"))
     if not pdfs:
         raise SystemExit("No PDF files found.")
+    failures = []
     for pdf in pdfs:
-        process_pdf(pdf, force=args.force)
+        try:
+            process_pdf(pdf, force=args.force)
+        except Exception as exc:
+            failures.append((pdf, str(exc)))
+            print("[PDF FAILED] " + str(pdf) + ": " + str(exc), file=sys.stderr, flush=True)
+            traceback.print_exc()
+    if failures:
+        print("[SUMMARY] Failed PDFs:", file=sys.stderr, flush=True)
+        for pdf, error in failures:
+            print(" - " + str(pdf) + ": " + error, file=sys.stderr, flush=True)
+        raise SystemExit(1)
+    print("[SUMMARY] Successfully processed " + str(len(pdfs)) + " PDF(s).", flush=True)
 
 if __name__ == "__main__":
     main()
