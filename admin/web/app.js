@@ -254,18 +254,20 @@ async function loadReview(reset=true){
   list.innerHTML=reviewExamGroups.map((g,gi)=>{
    const ready=g.items.filter(x=>x.structurallyValid).length,total=g.items.length,allReady=ready===total;
    const meta=[g.category,g.year,g.stage,g.set].filter(Boolean).join(" · ");
-   const items=g.items.map((item,i)=>{const q=item.q;const actions=(permissions.canVerify&&q.verificationStatus!=="verified"?'<button class="secondary" data-verify="'+item.id+'">মানব যাচাই সম্পন্ন</button>':q.verificationStatus==="verified"?'<span class="tag">আগে যাচাই হয়েছে</span>':"")+(permissions.canPublish?'<button class="primary" data-publish="'+item.id+'">আলাদাভাবে প্রকাশ</button>':"")+(permissions.canVerify&&q.status!=="review"?'<button class="secondary" data-review="'+item.id+'">পর্যালোচনায় রাখুন</button>':"")+(permissions.canDelete?'<button class="danger" data-delete="'+item.id+'">মুছে ফেলুন</button>':"");
+   const items=g.items.map((item,i)=>{const q=item.q;const actions=(permissions.canEdit?'<button class="secondary" data-edit="'+item.id+'">এডিট</button>':"")+(permissions.canVerify&&q.verificationStatus!=="verified"?'<button class="secondary" data-verify="'+item.id+'">মানব যাচাই সম্পন্ন</button>':q.verificationStatus==="verified"?'<span class="tag">আগে যাচাই হয়েছে</span>':"")+(permissions.canPublish?'<button class="primary" data-publish="'+item.id+'">আলাদাভাবে প্রকাশ</button>':"")+(permissions.canVerify&&q.status!=="review"?'<button class="secondary" data-review="'+item.id+'">পর্যালোচনায় রাখুন</button>':"")+(permissions.canDelete?'<button class="danger" data-delete="'+item.id+'">মুছে ফেলুন</button>':"");
     return '<article class="reviewitem" data-id="'+item.id+'"><div class="reviewquestionhead"><span class="tag">'+esc(q.status)+'</span><span>'+esc(q.subject||q.subjectId||"বিষয় নেই")+' · '+esc(q.chapter||"অধ্যায় নেই")+'</span><span class="reviewvalidity">'+(item.structurallyValid?"উত্তর ও অপশন পাওয়া গেছে":"তথ্য অসম্পূর্ণ")+'</span></div><h3>'+(i+1)+'. '+esc(q.questionText)+'</h3><p>ক. '+esc(q.options?.A)+' · খ. '+esc(q.options?.B)+'</p><p>গ. '+esc(q.options?.C)+' · ঘ. '+esc(q.options?.D)+'</p><p><b>সঠিক উত্তর:</b> '+esc(optionLabel(item.answer))+' · '+esc(q.explanation||"ব্যাখ্যা দেওয়া হয়নি")+'</p><p><b>উৎস:</b> '+esc(q.sourceMetadata?.title||"দেওয়া হয়নি")+' · <b>অধিকার:</b> '+esc(q.sourceMetadata?.rightsStatus||"দেওয়া হয়নি")+' · <b>যাচাই:</b> '+esc(q.verificationStatus||"pending")+'</p><div class="actions">'+actions+'</div></article>';
    }).join("");
-   const bulk=permissions.canPublish?'<div class="reviewbulk"><div><b>'+ready+' / '+total+' প্রশ্নের তথ্য প্রকাশের জন্য প্রস্তুত</b><p>পুরো সেটটি পড়ে উত্তর ও ব্যাখ্যা যাচাই করার পর একবারে প্রকাশ করুন।</p></div><button class="primary" data-bulk-publish="'+gi+'" '+(!allReady?"disabled":"")+'>'+ (allReady?"আমি সবগুলো যাচাই করেছি — সবগুলো প্রকাশ করুন":"অসম্পূর্ণ প্রশ্ন ঠিক করুন")+'</button></div>':"";
+   const bulk=(permissions.canPublish||permissions.canDelete)?'<div class="reviewbulk"><div><b>'+ready+' / '+total+' প্রশ্নের তথ্য প্রকাশের জন্য প্রস্তুত</b><p>পুরো সেটটি পড়ে উত্তর ও ব্যাখ্যা যাচাই করার পর একবারে প্রকাশ করুন।</p></div><div class="actions">'+(permissions.canPublish?'<button class="primary" data-bulk-publish="'+gi+'" '+(!allReady?"disabled":"")+'>'+ (allReady?"সবগুলো প্রকাশ করুন":"অসম্পূর্ণ প্রশ্ন ঠিক করুন") +'</button>':"")+(permissions.canDelete?'<button class="danger" data-bulk-delete="'+gi+'">সবগুলো মুছে ফেলুন</button>':"")+'</div></div>':"";
    return '<section class="reviewgroup"><div class="reviewgrouphead"><div><h3>'+esc(g.title)+'</h3><p>'+esc(meta||"পরীক্ষার সেট")+' · মোট '+total.toLocaleString("bn-BD")+'টি প্রশ্ন</p></div><span class="tag">'+ready+'/'+total+' প্রস্তুত</span></div>'+bulk+items+'</section>';
   }).join("");
   const shown=snap.size;$("#draftCount").textContent=shown.toLocaleString("bn-BD");if($("#dashPending"))$("#dashPending").textContent=shown.toLocaleString("bn-BD");
+  list.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editQuestion(b.dataset.edit));
   list.querySelectorAll("[data-verify]").forEach(b=>b.onclick=()=>verifyQuestion(b.dataset.verify));
   list.querySelectorAll("[data-publish]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.publish,"published"));
   list.querySelectorAll("[data-review]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.review,"review"));
   list.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{if(confirm("প্রশ্নটি মুছে ফেলবেন?"))deleteQuestion(b.dataset.delete)});
   list.querySelectorAll("[data-bulk-publish]").forEach(b=>b.onclick=()=>bulkPublishExam(Number(b.dataset.bulkPublish)));
+  list.querySelectorAll("[data-bulk-delete]").forEach(b=>b.onclick=()=>bulkDeleteExam(Number(b.dataset.bulkDelete)));
  }catch(err){list.textContent="যাচাইয়ের তালিকা লোড হয়নি: "+err.message}
 }
 async function bulkPublishExam(groupIndex){
@@ -303,8 +305,50 @@ async function bulkPublishExam(groupIndex){
  }
 }
 
-function reviewPermissions(){const role=token?.role||"",root=role==="super_admin"||user?.email==="mainul.ru.ac.bd@gmail.com";return{canVerify:root||role==="admin"||role==="moderator",canPublish:root||role==="admin",canDelete:root||role==="admin"}}
+function reviewPermissions(){const role=token?.role||"",root=role==="super_admin"||user?.email==="mainul.ru.ac.bd@gmail.com";return{canEdit:root||role==="admin"||role==="question_editor",canVerify:root||role==="admin"||role==="moderator",canPublish:root||role==="admin",canDelete:root||role==="admin"}}
 $("#loadMoreReview")?.addEventListener("click",()=>loadReview(false));
+async function editQuestion(id){
+ try{
+  if(!reviewPermissions().canEdit)throw Error("প্রশ্ন সম্পাদনার অনুমতি নেই।");
+  const ref=db.collection("questions").doc(id),snap=await ref.get();if(!snap.exists)throw Error("প্রশ্ন পাওয়া যায়নি।");
+  const q=snap.data(),answerSnap=await db.collection("questionAnswers").doc(id).get();
+  const ask=(label,value)=>{const result=prompt(label,value||"");return result===null?null:clean(result)};
+  const subject=ask("বিষয়",q.subject||q.subjectId);if(subject===null)return;
+  const chapter=ask("অধ্যায়",q.chapter);if(chapter===null)return;
+  const question=ask("প্রশ্ন",q.questionText);if(question===null)return;
+  const A=ask("অপশন ক",q.options?.A);if(A===null)return;
+  const B=ask("অপশন খ",q.options?.B);if(B===null)return;
+  const C=ask("অপশন গ",q.options?.C);if(C===null)return;
+  const D=ask("অপশন ঘ",q.options?.D);if(D===null)return;
+  const answer=ask("সঠিক উত্তর লিখুন: A, B, C অথবা D",answerSnap.exists?answerSnap.data().correctOptionKey:"A");if(answer===null)return;
+  if(!["A","B","C","D"].includes(answer.toUpperCase()))throw Error("সঠিক উত্তর A, B, C অথবা D হতে হবে।");
+  const explanation=ask("ব্যাখ্যা",q.explanation);if(explanation===null)return;
+  const difficulty=ask("কঠিনতার মাত্রা",q.difficulty||"medium");if(difficulty===null)return;
+  if(!question||!subject||!chapter||![A,B,C,D].every(Boolean))throw Error("প্রশ্ন, বিষয়, অধ্যায় ও চারটি অপশন পূরণ করুন।");
+  if(!confirm("পরিবর্তনগুলো সংরক্ষণ করবেন?"))return;
+  const now=firebase.firestore.FieldValue.serverTimestamp(),batch=db.batch();
+  batch.update(ref,{subject,subjectId:subjectId(subject),chapter,questionText:question,options:{A,B,C,D},explanation,difficulty,updatedAt:now});
+  batch.update(db.collection("questionAnswers").doc(id),{correctOptionKey:answer.toUpperCase(),updatedAt:now});
+  await batch.commit();alert("প্রশ্ন সম্পাদনা সংরক্ষণ হয়েছে।");await loadReview();
+ }catch(e){alert("প্রশ্ন সম্পাদনা হয়নি: "+e.message)}
+}
+async function bulkDeleteExam(groupIndex){
+ let deleted=0;
+ try{
+  if(!reviewPermissions().canDelete)throw Error("সব প্রশ্ন মুছে ফেলার অনুমতি শুধু Admin/Super Admin-এর আছে।");
+  const group=reviewExamGroups[groupIndex];if(!group||!group.items.length)throw Error("প্রশ্নের সেট পাওয়া যায়নি।");
+  const count=group.items.length;
+  if(!confirm("“"+group.title+"” সেটের "+count+"টি প্রশ্ন ও তাদের উত্তর স্থায়ীভাবে মুছে ফেলবেন?"))return;
+  if(!confirm("এটি ফেরত আনা যাবে না। নিশ্চিতভাবে সবগুলো মুছে ফেলবেন?"))return;
+  const button=document.querySelector('[data-bulk-delete="'+groupIndex+'"]');if(button){button.disabled=true;button.textContent="মুছে ফেলা হচ্ছে…";}
+  for(let offset=0;offset<group.items.length;offset+=10){
+   const chunk=group.items.slice(offset,offset+10),batch=db.batch();
+   chunk.forEach(item=>{batch.delete(item.ref);batch.delete(db.collection("questionAnswers").doc(item.id))});
+   await batch.commit();deleted+=chunk.length;if(button)button.textContent="মুছে ফেলা হচ্ছে… "+deleted+"/"+count;
+  }
+  alert(deleted+"টি প্রশ্ন মুছে ফেলা হয়েছে।");await loadReview();
+ }catch(e){alert(deleted?deleted+"টি প্রশ্ন মুছে ফেলা হয়েছে, বাকিগুলো মুছতে সমস্যা হয়েছে: "+e.message:"মুছে ফেলা যায়নি: "+e.message);await loadReview()}
+}
 async function verifyQuestion(id){try{if(!reviewPermissions().canVerify)throw Error("এই কাজের অনুমতি নেই।");const ref=db.collection("questions").doc(id),snap=await ref.get();if(!snap.exists)throw Error("প্রশ্ন পাওয়া যায়নি।");const q=snap.data();if(!q.questionText?.trim()||!q.subjectId?.trim()||!q.chapter?.trim()||!["A","B","C","D"].every(k=>typeof q.options?.[k]==="string"&&q.options[k].trim()))throw Error("প্রশ্ন, বিষয়, অধ্যায় ও চারটি পূর্ণ অপশন যাচাই করুন।");const a=await db.collection("questionAnswers").doc(id).get(),key=a.exists?a.data().correctOptionKey:"";if(!["A","B","C","D"].includes(key))throw Error("সঠিক উত্তর আলাদা উত্তরমালা থেকে যাচাই করা যায়নি।");if(!confirm("প্রশ্ন, বিষয়, চারটি অপশন ও সঠিক উত্তর নিজে যাচাই করেছেন? উৎস ও অধিকার তথ্য ঐচ্ছিক।"))return;await ref.update({verificationStatus:"verified",verifiedBy:user.uid,verifiedAt:firebase.firestore.FieldValue.serverTimestamp(),status:"review",updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await loadReview()}catch(e){alert("যাচাই সম্পন্ন হয়নি: "+e.message)}}
 async function changeStatus(id,status){try{const permissions=reviewPermissions();if(status==="published"&&!permissions.canPublish)throw Error("প্রকাশের অনুমতি শুধু Admin/Super Admin-এর আছে।");if(status==="review"&&!permissions.canVerify)throw Error("পর্যালোচনার অনুমতি নেই।");const ref=db.collection("questions").doc(id);if(status==="published"){const snap=await ref.get(),q=snap.data()||{},a=await db.collection("questionAnswers").doc(id).get();if(q.verificationStatus!=="verified"||!q.questionText?.trim()||!q.subjectId?.trim()||!q.chapter?.trim()||!["A","B","C","D"].every(k=>typeof q.options?.[k]==="string"&&q.options[k].trim())||!a.exists||!["A","B","C","D"].includes(a.data().correctOptionKey))throw Error("প্রকাশের আগে প্রশ্ন, বিষয়, চারটি অপশন, সঠিক উত্তর এবং মানব যাচাই সম্পন্ন করুন।");if(!confirm("এই প্রশ্নটি শিক্ষার্থীদের জন্য প্রকাশ করবেন?"))return}await ref.update({status,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:user.uid});await loadReview()}catch(e){alert("হালনাগাদ ব্যর্থ: "+e.message)}}
 async function deleteQuestion(id){try{if(!reviewPermissions().canDelete)throw Error("মুছে ফেলার অনুমতি শুধু Admin/Super Admin-এর আছে।");const batch=db.batch();batch.delete(db.collection("questions").doc(id));batch.delete(db.collection("questionAnswers").doc(id));await batch.commit();await loadReview()}catch(e){alert("মুছে ফেলুন ব্যর্থ: "+e.message)}}
