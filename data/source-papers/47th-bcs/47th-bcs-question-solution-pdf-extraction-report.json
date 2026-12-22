@@ -8,12 +8,13 @@
   "complete_four_option_questions": 8,
   "questions_with_answer_key": 135,
   "outputs": [
-    "47th-bcs-question-solution-pdf.txt",
-    "47th-bcs-question-solution-pdf-ocr.txt",
-    "47th-bcs-question-solution-pdf-ocr-psm3.txt",
-    "47th-bcs-question-solution-pdf-ocr-psm4.txt",
-    "47th-bcs-question-solution-pdf-questions-draft.json",
-    "47th-bcs-question-solution-pdf-extraction-report.json"
+    "data/source-papers/47th-bcs/47th-bcs-question-solution-pdf.txt",
+    "data/source-papers/47th-bcs/47th-bcs-question-solution-pdf-ocr.txt",
+    "data/source-papers/47th-bcs/47th-bcs-question-solution-pdf-ocr-psm3.txt",
+    "data/source-papers/47th-bcs/47th-bcs-question-solution-pdf-ocr-psm4.txt",
+    "data/source-papers/47th-bcs/47th-bcs-question-solution-pdf-questions-draft.json",
+    "data/question-csv/47th-bcs/47th-bcs-question-solution-pdf-questions-draft.csv",
+    "data/source-papers/47th-bcs/47th-bcs-question-solution-pdf-extraction-report.json"
   ],
   "warning": "OCR and parsed question data are drafts. Verify question text, options, answer and explanation before publishing."
 }
