@@ -77,11 +77,11 @@ async function renderSubjects(){
  try{
   const all=await loadPublishedQuestions(),byExam=new Map(),byInstitution=new Map(),bySubject=new Map();
   all.forEach(q=>{
-   const appearances=q.exam?[q.exam]:(q.examAppearances?.length?q.examAppearances:[]);
+   const appearances=[...(Array.isArray(q.examAppearances)?q.examAppearances:[]),...(q.exam?[q.exam]:[])].filter((e,i,a)=>a.findIndex(x=>String(x.appearanceId||[x.categoryId||"",x.name||"",x.year||"",x.stage||"",x.set||""].join("|")).toLowerCase()===String(e.appearanceId||[e.categoryId||"",e.name||"",e.year||"",e.stage||"",e.set||""].join("|")).toLowerCase())===i);
    const examList=appearances.length?appearances:[{name:"অন্যান্য প্রকাশিত প্রশ্ন"}];
    examList.forEach(e=>{
-    const ek=[q.examCategory||"other",e.name||"নামহীন পরীক্ষা",e.year||"",e.stage||"",e.set||""].join("|");
-    if(!byExam.has(ek))byExam.set(ek,{key:ek,exam:e,categoryId:q.examCategory||"other",questions:[]});
+    const examCategory=e.categoryId||q.examCategory||"other";const ek=[examCategory,e.name||"নামহীন পরীক্ষা",e.year||"",e.stage||"",e.set||""].join("|");
+    if(!byExam.has(ek))byExam.set(ek,{key:ek,exam:e,categoryId:examCategory,questions:[]});
     if(!byExam.get(ek).questions.some(x=>x.id===q.id))byExam.get(ek).questions.push(q);
    });
    const baseCategory=String(q.examCategory||"").toLowerCase();
