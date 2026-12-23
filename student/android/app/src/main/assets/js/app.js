@@ -66,19 +66,25 @@ function renderSubjectQuestionList(items){
 function typesetMath(root=document.body){if(!window.MathJax||!window.MathJax.typesetPromise)return;if(root&&root.nodeType===1&&root.querySelectorAll){try{window.MathJax.typesetClear([root])}catch(_){}window.MathJax.typesetPromise([root]).catch(error=>console.warn("MathJax render failed:",error))}}
 (function observeMathContent(){const target=document.body;if(!target||!window.MutationObserver)return;let queued=false;const observer=new MutationObserver(records=>{const relevant=records.some(record=>{if(record.target.closest&&record.target.closest("mjx-container"))return false;return [...record.addedNodes].some(node=>!(node.nodeType===1&&node.matches&&node.matches("mjx-container")))});if(!relevant||queued)return;queued=true;requestAnimationFrame(()=>{queued=false;typesetMath(target)})});observer.observe(target,{childList:true,subtree:true,characterData:true});if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>typesetMath(target),{once:true});else typesetMath(target);window.addEventListener("load",()=>typesetMath(target),{once:true})})();
 function formatMathHTML(value){
- const source=String(value??"");
- const parts=source.split(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$|\$[^$\n]+\$)/g);
+ let source=String(value??"").trim();
+ // Remove accidental Markdown heading markers and unmatched closing math tokens
+ // commonly introduced by PDF/CSV question imports.
+ source=source.replace(/^#{1,6}\\s*/,"");
+ if(source.startsWith("}"))source=source.replace(/^}+\\s*/,"");
+ if(!source.includes("\\\\("))source=source.replace(/\\\\\\)/g,"");
+ if(!source.includes("\\\\["))source=source.replace(/\\\\\\]/g,"");
+ const parts=source.split(/(\\\\\\([\\s\\S]*?\\\\\\)|\\\\\\[[\\s\\S]*?\\\\\\]|\\$\\$[\\s\\S]*?\\$\\$|\\$[^\\$\\n]+\\$)/g);
  return parts.map((part,index)=>{
-  if(index%2)return part;
+  if(index%2)return escapeHTML(part);
   let s=part;
-  s=s.replace(/√(\d+)\s*ভিত্তিক\s*log\s*([A-Za-z])/gi,(_,base,v)=>"\\(\\log_{\\sqrt{"+base+"}}"+v+"\\)");
-  s=s.replace(/√\s*(\d+|[A-Za-z]|\([^)]*\))/g,(_,v)=>"\\(\\sqrt{"+v.replace(/^\((.*)\)$/,"$1")+"}\\)");
-  s=s.replace(/(\d+)\s*\/\s*(\d+)/g,(_,a,b)=>"\\(\\frac{"+a+"}{"+b+"}\\)");
-  s=s.replace(/([A-Za-z])\s*\^\s*\{?(\d+)\}?/g,(_,v,p)=>"\\("+v+"^{"+p+"}\\)");
-  s=s.replace(/\(([^()\n]+)\)\s*(\d+)/g,(_,expr,p)=>"\\(("+expr+")^{"+p+"}\\)");
-  s=s.replace(/\b([A-Za-z])(\d+)\b/g,(_,v,p)=>"\\("+v+"^{"+p+"}\\)");
-  s=s.replace(/\blog\s*_\s*(\{[^}]+\}|\w+)\s*([A-Za-z])?/gi,(_,base,v="")=>"\\(\\log_{"+base.replace(/[{}]/g,"")+"}"+v+"\\)");
-  s=s.replace(/\blog\s+([A-Za-z])/gi,(_,v)=>"\\(\\log "+v+"\\)");
+  s=s.replace(/√(\\d+)\\s*ভিত্তিক\\s*log\\s*([A-Za-z])/gi,(_,base,v)=>"\\\\(\\\\log_{\\\\sqrt{"+base+"}}"+v+"\\\\)");
+  s=s.replace(/√\\s*(\\d+|[A-Za-z]|\\([^)]*\\))/g,(_,v)=>"\\\\(\\\\sqrt{"+v.replace(/^\\((.*)\\)$/,"$1")+"}\\\\)");
+  s=s.replace(/(\\d+)\\s*\\/\\s*(\\d+)/g,(_,a,b)=>"\\\\(\\\\frac{"+a+"}{"+b+"}\\\\)");
+  s=s.replace(/([A-Za-z])\\s*\\^\\s*\\{?(\\d+)\\}?/g,(_,v,p)=>"\\\\("+v+"^{"+p+"}\\\\)");
+  s=s.replace(/\\(([^()\\n]+)\\)\\s*(\\d+)/g,(_,expr,p)=>"\\\\(("+expr+")^{"+p+"}\\\\)");
+  s=s.replace(/\\b([A-Za-z])(\\d+)\\b/g,(_,v,p)=>"\\\\("+v+"^{"+p+"}\\\\)");
+  s=s.replace(/\\blog\\s*_\\s*(\\{[^}]+\\}|\\w+)\\s*([A-Za-z])?/gi,(_,base,v="")=>"\\\\(\\\\log_{"+base.replace(/[{}]/g,"")+"}"+v+"\\\\)");
+  s=s.replace(/\\blog\\s+([A-Za-z])/gi,(_,v)=>"\\\\(\\\\log "+v+"\\\\)");
   return escapeHTML(s);
  }).join("");
 }
