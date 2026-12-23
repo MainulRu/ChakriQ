@@ -148,17 +148,14 @@ function renderBankQuestionList(items,title,backFn=renderSubjects){
 async function openSubject(id){
  if(!activeSubject||activeSubject.id!==id)activeSubject=subjects.find(s=>s.id===id)||activeSubject;
  if(!activeSubject||activeSubject.id!==id){notify("বিষয়টি পাওয়া যায়নি।");renderSubjects();return}
- bank.innerHTML='<div class="empty-bank">অধ্যায় লোড হচ্ছে…</div>';
+ bank.innerHTML='<div class="empty-bank">প্রশ্ন লোড হচ্ছে…</div>';
  try{
-  const all=await loadPublishedQuestions(),items=all.filter(q=>q.subjectId===id),chapters=new Map();
-  items.forEach(q=>{const name=String(q.chapter||"").trim()||"অন্যান্য";chapters.set(name,(chapters.get(name)||0)+1)});
-  activeSubject.chapters=[...chapters.keys()].sort((x,y)=>x.localeCompare(y,"bn"));
-  const chapterCards=activeSubject.chapters.map((name,i)=>'<button class="chapter-tile" type="button" data-open-subject-chapter="'+i+'"><span class="tile-symbol">'+(i+1)+'</span><span class="chapter-meta"><b>'+escapeHTML(name)+'</b><small>'+chapters.get(name)+'টি প্রশ্ন</small></span><span class="arrow">›</span></button>').join("");
-  bank.innerHTML='<div class="crumbs"><button id="crumbBank">প্রশ্ন ব্যাংক</button> / '+escapeHTML(activeSubject.name)+'</div>'+head(escapeHTML(activeSubject.name),items.length+'টি প্রকাশিত প্রশ্ন · '+chapters.size+'টি অধ্যায়',true)+(chapterCards?'<div class="chapter-list">'+chapterCards+'</div>':'<div class="empty-bank">এই বিষয়ে এখনো কোনো প্রকাশিত MCQ নেই।</div>');
-  $("#goBack").onclick=renderSubjects;$("#crumbBank").onclick=renderSubjects;
-  bank.querySelectorAll("[data-open-subject-chapter]").forEach(button=>button.onclick=()=>openChapter(Number(button.dataset.openSubjectChapter)));
- }catch(error){console.error("Subject chapter list load failed:",error);bank.innerHTML=head(escapeHTML(activeSubject.name),"অধ্যায় লোড করা যায়নি",true)+'<div class="empty-bank">আবার চেষ্টা করুন।<br><br><button class="primary-btn" id="retrySubjectQuestions">আবার চেষ্টা করুন</button></div>';$("#goBack").onclick=renderSubjects;$("#retrySubjectQuestions").onclick=()=>{publishedQuestionsCache=null;openSubject(id)}}
+  const all=await loadPublishedQuestions(),items=all.filter(q=>q.subjectId===id);
+  if(!items.length){bank.innerHTML=head(escapeHTML(activeSubject.name),"০টি প্রকাশিত প্রশ্ন",true)+'<div class="empty-bank">এই বিষয়ে এখনো কোনো প্রকাশিত MCQ নেই।</div>';$("#goBack").onclick=renderSubjects;return}
+  renderBankQuestionList(items,activeSubject.name,renderSubjects);
+ }catch(error){console.error("Subject questions load failed:",error);bank.innerHTML=head(escapeHTML(activeSubject.name),"প্রশ্ন লোড করা যায়নি",true)+'<div class="empty-bank">আবার চেষ্টা করুন।<br><br><button class="primary-btn" id="retrySubjectQuestions">আবার চেষ্টা করুন</button></div>';$("#goBack").onclick=renderSubjects;$("#retrySubjectQuestions").onclick=()=>{publishedQuestionsCache=null;openSubject(id)}}
 }
+
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function loadPublishedQuestions(subjectIdFilter="",chapterFilter=""){
  if(!cqDb)throw new Error("প্রশ্ন ব্যাংকের ডেটাবেস সংযোগ পাওয়া যায়নি।");
