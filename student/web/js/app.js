@@ -481,3 +481,31 @@ $("#resetComplete").addEventListener("click",async()=>{
  status.textContent="পাসওয়ার্ড পরিবর্তন হচ্ছে…";button.disabled=true;
  try{await passwordResetRequest("/auth/password-reset/complete",{email,resetToken:passwordResetToken,newPassword:password});closePasswordReset();closeAuth();notify("পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে। নতুন পাসওয়ার্ড দিয়ে লগইন করুন।")}catch(e){status.textContent=e.message}finally{button.disabled=false}
 });
+
+
+// Copy selected question text as clean plain text; keep MathJax formulas as TeX.
+document.addEventListener("copy",event=>{
+ const selection=window.getSelection();
+ if(!selection||selection.isCollapsed||!event.clipboardData)return;
+ const active=document.activeElement;
+ if(active&&(/^(INPUT|TEXTAREA)$/.test(active.tagName)||active.isContentEditable))return;
+ try{
+  const range=selection.getRangeAt(0),fragment=range.cloneContents();
+  const mathNodes=fragment.querySelectorAll?Array.from(fragment.querySelectorAll("mjx-container")):[];
+  if(!mathNodes.length&&!selection.toString().includes("MathJax"))return;
+  let mathItems=[];
+  const mathDocument=window.MathJax&&window.MathJax.startup&&window.MathJax.startup.document;
+  if(mathDocument&&typeof mathDocument.getMathItemsWithin==="function"){
+   const list=mathDocument.getMathItemsWithin(document.body);
+   if(list&&typeof list.forEach==="function")list.forEach(item=>{
+    try{if(item.typesetRoot&&range.intersectsNode(item.typesetRoot)&&item.math)mathItems.push(item)}catch(_){}
+   });
+  }
+  mathNodes.forEach((node,index)=>{
+   const tex=mathItems[index]&&mathItems[index].math;
+   if(tex)node.replaceWith(document.createTextNode("\\("+tex+"\\)"));
+  });
+  const text=fragment.textContent||selection.toString();
+  if(text.trim()){event.clipboardData.setData("text/plain",text);event.preventDefault()}
+ }catch(error){console.warn("Clean math copy failed:",error)}
+},true);
