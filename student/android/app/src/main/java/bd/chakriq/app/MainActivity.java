@@ -3,14 +3,81 @@ package bd.chakriq.app;
 import android.app.Activity;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.textclassifier.TextClassifier;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.content.Context;
 import androidx.webkit.WebViewAssetLoader;
 
 public class MainActivity extends Activity {
+    /**
+     * Preserve native selection (Copy/Select all), but remove smart actions
+     * that launch Google or web search for selected text.
+     */
+    private static final class CopyOnlyWebView extends WebView {
+        CopyOnlyWebView(Context context) {
+            super(context);
+        }
+
+        private ActionMode.Callback filterSearchActions(ActionMode.Callback original) {
+            return new ActionMode.Callback() {
+                private void removeSearchActions(Menu menu) {
+                    for (int i = menu.size() - 1; i >= 0; i--) {
+                        MenuItem item = menu.getItem(i);
+                        android.content.Intent intent = item.getIntent();
+                        String action = intent == null ? null : intent.getAction();
+                        String title = item.getTitle() == null ? "" : item.getTitle().toString();
+                        String normalizedTitle = title.toLowerCase(java.util.Locale.ROOT);
+                        if ("android.intent.action.PROCESS_TEXT".equals(action)
+                                || "android.intent.action.WEB_SEARCH".equals(action)
+                                || normalizedTitle.contains("search")
+                                || normalizedTitle.contains("সার্চ")) {
+                            menu.removeItem(item.getItemId());
+                        }
+                    }
+                }
+
+                @Override
+                public boolean onCreateActionMode(ActionMode mode, Menu menu) {
+                    boolean created = original.onCreateActionMode(mode, menu);
+                    if (created) removeSearchActions(menu);
+                    return created;
+                }
+
+                @Override
+                public boolean onPrepareActionMode(ActionMode mode, Menu menu) {
+                    boolean prepared = original.onPrepareActionMode(mode, menu);
+                    removeSearchActions(menu);
+                    return prepared;
+                }
+
+                @Override
+                public boolean onActionItemClicked(ActionMode mode, MenuItem item) {
+                    return original.onActionItemClicked(mode, item);
+                }
+
+                @Override
+                public void onDestroyActionMode(ActionMode mode) {
+                    original.onDestroyActionMode(mode);
+                }
+            };
+        }
+
+        @Override
+        public ActionMode startActionMode(ActionMode.Callback callback) {
+            return super.startActionMode(filterSearchActions(callback));
+        }
+
+        @Override
+        public ActionMode startActionMode(ActionMode.Callback callback, int type) {
+            return super.startActionMode(filterSearchActions(callback), type);
+        }
+    }
     private WebView webView;
     private WebViewAssetLoader assetLoader;
 
@@ -24,7 +91,7 @@ public class MainActivity extends Activity {
             .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
             .build();
 
-        webView = new WebView(this);
+        webView = new CopyOnlyWebView(this);
         // Keep normal text selection/copy, but disable Android smart text classification
         // that adds the Google “Tap to see search results” overlay on selected MathJax text.
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
