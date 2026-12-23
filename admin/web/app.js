@@ -15,9 +15,10 @@ function docData(q,status="draft"){const meta=q.importMetadata||bulkExamMeta||ex
 function answerData(q){return{correctOptionKey:q.correctOptionKey,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:user.uid}}
 function subjectId(s){const value=clean(s),m={"বাংলা":"bn","Bangla":"bn","English":"en","ইংরেজি":"en","গণিত":"math","Mathematics":"math","সাধারণ জ্ঞান":"gk","General Knowledge":"gk","সাধারণ বিজ্ঞান":"science","বিজ্ঞান":"science","কম্পিউটার":"ict","ICT":"ict"};return m[value]||encodeURIComponent(value.toLowerCase()).replace(/%/g,"").slice(0,80)||"other"}
 function normText(s){return clean(s).toLocaleLowerCase().replace(/[\s\p{P}\p{S}]+/gu,"")}
-async function existingQuestionKeys(sid){const keys=new Set();let query=db.collection("questions").where("subjectId","==",sid).orderBy(firebase.firestore.FieldPath.documentId()).limit(500),snap;do{snap=await query.get();snap.docs.forEach(d=>keys.add(normText(d.data().questionText)));if(snap.size===500)query=query.startAfter(snap.docs[snap.docs.length-1]);}while(snap.size===500);return keys}
-async function existingQuestionDocs(sid){const map=new Map();let query=db.collection("questions").where("subjectId","==",sid).orderBy(firebase.firestore.FieldPath.documentId()).limit(500),snap;do{snap=await query.get();snap.docs.forEach(d=>{const key=normText(d.data().questionText);if(key&&!map.has(key))map.set(key,d)});if(snap.size===500)query=query.startAfter(snap.docs[snap.docs.length-1]);}while(snap.size===500);return map}
-async function duplicate(q){return (await existingQuestionKeys(subjectId(q.subject))).has(normText(q.question))}
+function questionIdentity(question,options){const opts=options||{};return [question,opts.A??opts.a??"",opts.B??opts.b??"",opts.C??opts.c??"",opts.D??opts.d??""].map(normText).join("|")}
+async function existingQuestionKeys(sid){const keys=new Set();let query=db.collection("questions").where("subjectId","==",sid).orderBy(firebase.firestore.FieldPath.documentId()).limit(500),snap;do{snap=await query.get();snap.docs.forEach(d=>keys.add(questionIdentity(d.data().questionText,d.data().options)));if(snap.size===500)query=query.startAfter(snap.docs[snap.docs.length-1]);}while(snap.size===500);return keys}
+async function existingQuestionDocs(sid){const map=new Map();let query=db.collection("questions").where("subjectId","==",sid).orderBy(firebase.firestore.FieldPath.documentId()).limit(500),snap;do{snap=await query.get();snap.docs.forEach(d=>{const data=d.data(),key=questionIdentity(data.questionText,data.options);if(key&&!map.has(key))map.set(key,d)});if(snap.size===500)query=query.startAfter(snap.docs[snap.docs.length-1]);}while(snap.size===500);return map}
+async function duplicate(q){return (await existingQuestionKeys(subjectId(q.subject))).has(questionIdentity(q.question,q.options))}
 async function saveDraft(q,source){if(!valid(q))throw Error("প্রশ্ন, বিষয়, অধ্যায়, চারটি অপশন এবং সঠিক উত্তর পূরণ করুন।");if(await duplicate(q))throw Error("একই বিষয়ের একই প্রশ্ন আগে থেকেই আছে—সম্ভাব্য একই প্রশ্ন।");const ref=db.collection("questions").doc(),batch=db.batch();batch.set(ref,docData({...q,source:source||q.source}));batch.set(db.collection("questionAnswers").doc(ref.id),answerData(q));await batch.commit()}
 function activate(name){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".tab").forEach(x=>x.hidden=x.id!==name);if(name==="review")loadReview()}
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>activate(b.dataset.tab));
@@ -92,7 +93,7 @@ $("#saveBulk").onclick=async()=>{
   for(const sid of subjectIds)existingBySubject.set(sid,await existingQuestionDocs(sid));
   const seenInFile=new Set(),pending=[],historyJobs=[];
   for(const q of bulkRows){
-   const sid=subjectId(q.subject),key=normText(q.question),uniqueKey=sid+"|"+key;
+   const sid=subjectId(q.subject),key=questionIdentity(q.question,q.options),uniqueKey=sid+"|"+key;
    if(seenInFile.has(uniqueKey)){duplicates++;continue}
    seenInFile.add(uniqueKey);
    const existing=existingBySubject.get(sid).get(key);
