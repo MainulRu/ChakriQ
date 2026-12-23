@@ -71,12 +71,12 @@ function formatMathHTML(value){
  return parts.map((part,index)=>{
   if(index%2)return part;
   let s=part;
+  s=s.replace(/√(\d+)\s*ভিত্তিক\s*log\s*([A-Za-z])/gi,(_,base,v)=>"\\(\\log_{\\sqrt{"+base+"}}"+v+"\\)");
   s=s.replace(/√\s*(\d+|[A-Za-z]|\([^)]*\))/g,(_,v)=>"\\(\\sqrt{"+v.replace(/^\((.*)\)$/,"$1")+"}\\)");
   s=s.replace(/(\d+)\s*\/\s*(\d+)/g,(_,a,b)=>"\\(\\frac{"+a+"}{"+b+"}\\)");
   s=s.replace(/([A-Za-z])\s*\^\s*\{?(\d+)\}?/g,(_,v,p)=>"\\("+v+"^{"+p+"}\\)");
   s=s.replace(/\(([^()\n]+)\)\s*(\d+)/g,(_,expr,p)=>"\\(("+expr+")^{"+p+"}\\)");
   s=s.replace(/\b([A-Za-z])(\d+)\b/g,(_,v,p)=>"\\("+v+"^{"+p+"}\\)");
-  s=s.replace(/√(\d+)\s*ভিত্তিক\s*log\s*([A-Za-z])/gi,(_,base,v)=>"\\(\\log_{\\sqrt{"+base+"}}"+v+"\\)");
   s=s.replace(/\blog\s*_\s*(\{[^}]+\}|\w+)\s*([A-Za-z])?/gi,(_,base,v="")=>"\\(\\log_{"+base.replace(/[{}]/g,"")+"}"+v+"\\)");
   s=s.replace(/\blog\s+([A-Za-z])/gi,(_,v)=>"\\(\\log "+v+"\\)");
   return escapeHTML(s);
@@ -188,7 +188,7 @@ async function startModelTest(test){
  }catch(e){console.error(e);view.innerHTML=head(escapeHTML(test.title),"",false)+'<div class="empty-bank">'+escapeHTML(e.message||"প্রশ্ন লোড করা যায়নি।")+'<br><br><button class="primary-btn" id="retryTests">ফিরে যান</button></div>';$("#retryTests").onclick=loadModelTests}
 }
 function renderActiveModelTest(){
- const t=activeModelTest,view=$("#testsView"),blocks=t.questions.map((q,i)=>'<article class="test-question"><h3>'+(i+1)+'. '+formatMathHTML(q.question)+'</h3><div class="test-options">'+["A","B","C","D"].map(k=>'<label><input type="radio" name="test-'+i+'" value="'+k+'" '+(modelTestAnswers[q.id]===k?"checked":"")+'><span><b>'+({A:"ক",B:"খ",C:"গ",D:"ঘ"})[k]+'.</b> '+escapeHTML(q.options[k]||"")+'</span></label>').join("")+'</div></article>').join("");
+ const t=activeModelTest,view=$("#testsView"),blocks=t.questions.map((q,i)=>'<article class="test-question"><h3>'+(i+1)+'. '+formatMathHTML(q.question)+'</h3><div class="test-options">'+["A","B","C","D"].map(k=>'<label><input type="radio" name="test-'+i+'" value="'+k+'" '+(modelTestAnswers[q.id]===k?"checked":"")+'><span><b>'+({A:"ক",B:"খ",C:"গ",D:"ঘ"})[k]+'.</b> '+formatMathHTML(q.options[k]||"")+'</span></label>').join("")+'</div></article>').join("");
  view.innerHTML=head(escapeHTML(t.title),"প্রতিটি প্রশ্নের একটি উত্তর নির্বাচন করুন",false)+'<div class="test-toolbar"><b>সময় বাকি: <span id="testTimer">'+formatRemaining(Number(t.durationMinutes)*60)+'</span></b><span>'+t.questions.length+'টি প্রশ্ন</span></div>'+blocks+'<button class="primary-btn" id="submitModelTest">পরীক্ষা জমা দিন</button><p id="testSubmitMsg" class="msg"></p>';
  typesetMath(view);
  view.querySelectorAll('.test-options input').forEach(input=>input.onchange=()=>{const i=Number(input.name.split("-")[1]);modelTestAnswers[t.questions[i].id]=input.value});
