@@ -77,7 +77,7 @@ async function renderSubjects(){
  try{
   const all=await loadPublishedQuestions(),byExam=new Map(),byInstitution=new Map(),bySubject=new Map();
   all.forEach(q=>{
-   const appearances=q.examAppearances?.length?q.examAppearances:(q.exam?[q.exam]:[]);
+   const appearances=q.exam?[q.exam]:(q.examAppearances?.length?q.examAppearances:[]);
    const examList=appearances.length?appearances:[{name:"অন্যান্য প্রকাশিত প্রশ্ন"}];
    examList.forEach(e=>{
     const ek=[q.examCategory||"other",e.name||"নামহীন পরীক্ষা",e.year||"",e.stage||"",e.set||""].join("|");
