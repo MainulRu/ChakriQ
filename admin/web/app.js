@@ -101,7 +101,7 @@ $("#saveBulk").onclick=async()=>{
    seenInFile.add(uniqueKey);
    const existing=existingBySubject.get(sid).get(key);
    if(existing){
-    const meta=q.importMetadata||bulkExamMeta||examMeta||{},appearance=appearanceFor(meta);
+    const meta=importExamMetaForQuestion(q)||{},appearance=appearanceFor(meta);
     if(appearance)historyJobs.push({doc:existing,appearance,meta});
     else duplicates++;
     continue;
