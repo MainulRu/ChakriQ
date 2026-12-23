@@ -285,6 +285,7 @@ html[data-theme="dark"] .home-topic-row{border-color:#403651}
 /* Exam appearance history on the existing MCQ card */
 .cq-exam-history{margin-top:18px;padding-top:12px;border-top:1px solid var(--border,#dce4ec);color:var(--text,#243247)}
 .cq-exam-history h4{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 7px;font-size:14px;font-weight:800}
+.cq-exam-history-number{font-family:Roboto,"Noto Sans Bengali",sans-serif;font-weight:700;font-variant-numeric:lining-nums;letter-spacing:.01em}
 .cq-exam-history-item{padding:8px 0;border-bottom:1px dashed var(--border,#dce4ec);font-size:14px;line-height:1.5}
 .cq-exam-history-empty{font-size:13px;color:var(--muted,#718096);padding:7px 0}
 .cq-appearance-count{display:inline-flex;align-items:center;padding:4px 9px;border-radius:20px;background:#e8f7f1;color:#07875b;font-size:12px;font-weight:700}
