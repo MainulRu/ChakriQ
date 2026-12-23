@@ -502,14 +502,12 @@ document.addEventListener("copy",event=>{
    });
   }
   mathNodes.forEach((node,index)=>{
-   const item=mathItems[index];
-   const tex=item&&item.math;
-   node.replaceWith(document.createTextNode(tex?"\\\\("+tex+"\\\\)":(node.textContent||"")));
+   const item=mathItems[index],tex=item&&item.math;
+   node.replaceWith(document.createTextNode(tex?"\\("+tex+"\\)":(node.textContent||"")));
   });
   const copiedText=fragment.textContent||selection.toString();
   if(!copiedText.trim())return;
-  // Set both clipboard formats: some browsers/apps prefer text/html over text/plain.
-  const safeHtml="<div>"+escapeHTML(copiedText).replace(/\\r?\\n/g,"<br>")+"</div>";
+  const safeHtml="<div>"+escapeHTML(copiedText).replace(/\r?\n/g,"<br>")+"</div>";
   event.clipboardData.setData("text/plain",copiedText);
   event.clipboardData.setData("text/html",safeHtml);
   event.preventDefault();
