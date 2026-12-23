@@ -460,6 +460,7 @@ async function bulkPublishExam(groupIndex){
    chunk.forEach(item=>batch.update(item.ref,{status:"published",verificationStatus:"verified",verifiedBy:user.uid,verifiedAt:now,reviewedBy:user.uid,updatedAt:now}));
    await batch.commit();
    published+=chunk.length;
+   await syncPublishedQuestions(chunk.map(item=>item.id));
    if(button)button.textContent="প্রকাশ হচ্ছে… "+published+"/"+count;
   }
   alert(published+"টি প্রশ্ন সফলভাবে প্রকাশ হয়েছে।");
@@ -474,6 +475,47 @@ async function bulkPublishExam(groupIndex){
 }
 
 function reviewPermissions(){const role=token?.role||"",root=role==="super_admin"||user?.email==="mainul.ru.ac.bd@gmail.com";return{canEdit:root||role==="admin"||role==="question_editor",canVerify:root||role==="admin"||role==="moderator",canPublish:root||role==="admin",canDelete:root||role==="admin"}}
+async function contentMirrorApi(payload){
+ const r=await fetch("https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/content/sync",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+await user.getIdToken()},body:JSON.stringify(payload)}),d=await r.json().catch(()=>({}));
+ if(!r.ok||!d.success)throw Error(d.message||"Cloudflare বিকল্প ডেটাবেসে প্রশ্ন সিঙ্ক হয়নি।");
+ return d;
+}
+async function syncPublishedQuestions(ids){
+ const items=[];
+ for(let i=0;i<ids.length;i+=25){
+  const chunk=ids.slice(i,i+25);
+  const docs=await Promise.all(chunk.map(id=>db.collection("questions").doc(id).get()));
+  const answers=await Promise.all(chunk.map(id=>db.collection("questionAnswers").doc(id).get()));
+  docs.forEach((snap,index)=>{
+   if(!snap.exists)throw Error("প্রশ্ন পাওয়া যায়নি: "+chunk[index]);
+   const q=snap.data(),a=answers[index];
+   if(q.status!=="published"||q.answerKeySeparated!==true||!a.exists||![ "A","B","C","D"].includes(a.data().correctOptionKey))throw Error("প্রশ্ন/উত্তর সিঙ্কের জন্য প্রস্তুত নয়: "+chunk[index]);
+   items.push({id:chunk[index],question:q,correctOptionKey:a.data().correctOptionKey});
+  });
+ }
+ for(let i=0;i<items.length;i+=25)await contentMirrorApi({action:"upsert",items:items.slice(i,i+25)});
+}
+async function removeMirroredQuestions(ids){
+ for(let i=0;i<ids.length;i+=25)await contentMirrorApi({action:"delete",items:ids.slice(i,i+25).map(id=>({id}))});
+}
+async function backfillContentDatabase(){
+ const button=$("#syncContentDatabase");if(!button)return;button.disabled=true;let cursor=null,total=0;
+ try{
+  while(true){
+   let query=db.collection("questions").where("status","==","published").where("answerKeySeparated","==",true).orderBy(firebase.firestore.FieldPath.documentId()).limit(25);
+   if(cursor)query=query.startAfter(cursor);
+   const snap=await query.get();if(!snap.size)break;
+   const ids=snap.docs.map(d=>d.id),answers=await Promise.all(ids.map(id=>db.collection("questionAnswers").doc(id).get()));
+   const items=snap.docs.map((d,i)=>{const q=d.data(),a=answers[i];if(!a.exists||![ "A","B","C","D"].includes(a.data().correctOptionKey))return null;return{id:d.id,question:q,correctOptionKey:a.data().correctOptionKey}}).filter(Boolean);
+   if(items.length)await contentMirrorApi({action:"upsert",items});
+   total+=items.length;button.textContent="সিঙ্ক হচ্ছে… "+total+"টি";
+   cursor=snap.docs[snap.docs.length-1];if(snap.size<25)break;
+  }
+  msg("#globalMsg",total+"টি প্রকাশিত প্রশ্ন ও উত্তর Cloudflare D1-এ সিঙ্ক হয়েছে।");
+ }catch(e){msg("#globalMsg","সিঙ্ক অসম্পূর্ণ: "+total+"টি সম্পন্ন হয়েছে। কারণ: "+e.message,true)}
+ finally{button.disabled=false;button.textContent="প্রকাশিত প্রশ্ন Cloudflare-এ সিঙ্ক"}
+}
+
 $("#loadMoreReview")?.addEventListener("click",()=>loadReview(false));
 let editingQuestionId=null;
 function closeQuestionEditor(){const modal=$("#questionEditModal");if(modal)modal.hidden=true;editingQuestionId=null}
@@ -538,11 +580,12 @@ async function bulkDeleteExam(groupIndex){
  }catch(e){alert(deleted?deleted+"টি প্রশ্ন মুছে ফেলা হয়েছে, বাকিগুলো মুছতে সমস্যা হয়েছে: "+e.message:"মুছে ফেলা যায়নি: "+e.message);await loadReview()}
 }
 async function verifyQuestion(id){try{if(!reviewPermissions().canVerify)throw Error("এই কাজের অনুমতি নেই।");const ref=db.collection("questions").doc(id),snap=await ref.get();if(!snap.exists)throw Error("প্রশ্ন পাওয়া যায়নি।");const q=snap.data();if(!q.questionText?.trim()||!q.subjectId?.trim()||!q.chapter?.trim()||!["A","B","C","D"].every(k=>typeof q.options?.[k]==="string"&&q.options[k].trim()))throw Error("প্রশ্ন, বিষয়, অধ্যায় ও চারটি পূর্ণ অপশন যাচাই করুন।");const a=await db.collection("questionAnswers").doc(id).get(),key=a.exists?a.data().correctOptionKey:"";if(!["A","B","C","D"].includes(key))throw Error("সঠিক উত্তর আলাদা উত্তরমালা থেকে যাচাই করা যায়নি।");if(!confirm("প্রশ্ন, বিষয়, চারটি অপশন ও সঠিক উত্তর নিজে যাচাই করেছেন? উৎস ও অধিকার তথ্য ঐচ্ছিক।"))return;await ref.update({verificationStatus:"verified",verifiedBy:user.uid,verifiedAt:firebase.firestore.FieldValue.serverTimestamp(),status:"review",updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await loadReview()}catch(e){alert("যাচাই সম্পন্ন হয়নি: "+e.message)}}
-async function changeStatus(id,status){try{const permissions=reviewPermissions();if(status==="published"&&!permissions.canPublish)throw Error("প্রকাশের অনুমতি শুধু Admin/Super Admin-এর আছে।");if(status==="review"&&!permissions.canVerify)throw Error("পর্যালোচনার অনুমতি নেই।");const ref=db.collection("questions").doc(id);if(status==="published"){const snap=await ref.get(),q=snap.data()||{},a=await db.collection("questionAnswers").doc(id).get();if(q.verificationStatus!=="verified"||!q.questionText?.trim()||!q.subjectId?.trim()||!q.chapter?.trim()||!["A","B","C","D"].every(k=>typeof q.options?.[k]==="string"&&q.options[k].trim())||!a.exists||!["A","B","C","D"].includes(a.data().correctOptionKey))throw Error("প্রকাশের আগে প্রশ্ন, বিষয়, চারটি অপশন, সঠিক উত্তর এবং মানব যাচাই সম্পন্ন করুন।");if(!confirm("এই প্রশ্নটি শিক্ষার্থীদের জন্য প্রকাশ করবেন?"))return}await ref.update({status,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:user.uid});await loadReview()}catch(e){alert("হালনাগাদ ব্যর্থ: "+e.message)}}
-async function deleteQuestion(id){try{if(!reviewPermissions().canDelete)throw Error("মুছে ফেলার অনুমতি শুধু Admin/Super Admin-এর আছে।");const batch=db.batch();batch.delete(db.collection("questions").doc(id));batch.delete(db.collection("questionAnswers").doc(id));await batch.commit();await loadReview()}catch(e){alert("মুছে ফেলুন ব্যর্থ: "+e.message)}}
+async function changeStatus(id,status){try{const permissions=reviewPermissions();if(status==="published"&&!permissions.canPublish)throw Error("প্রকাশের অনুমতি শুধু Admin/Super Admin-এর আছে।");if(status==="review"&&!permissions.canVerify)throw Error("পর্যালোচনার অনুমতি নেই।");const ref=db.collection("questions").doc(id);if(status==="published"){const snap=await ref.get(),q=snap.data()||{},a=await db.collection("questionAnswers").doc(id).get();if(q.verificationStatus!=="verified"||!q.questionText?.trim()||!q.subjectId?.trim()||!q.chapter?.trim()||!["A","B","C","D"].every(k=>typeof q.options?.[k]==="string"&&q.options[k].trim())||!a.exists||!["A","B","C","D"].includes(a.data().correctOptionKey))throw Error("প্রকাশের আগে প্রশ্ন, বিষয়, চারটি অপশন, সঠিক উত্তর এবং মানব যাচাই সম্পন্ন করুন।");if(!confirm("এই প্রশ্নটি শিক্ষার্থীদের জন্য প্রকাশ করবেন?"))return}await ref.update({status,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:user.uid});if(status==="published")await syncPublishedQuestions([id]);else if(status==="draft")await removeMirroredQuestions([id]);await loadReview()}catch(e){alert("হালনাগাদ/Cloudflare সিঙ্কে সমস্যা: "+e.message+"\nFirestore-এ প্রকাশ হয়ে থাকলে সিঙ্ক বাটন দিয়ে আবার চেষ্টা করুন।")}}
+async function deleteQuestion(id){try{if(!reviewPermissions().canDelete)throw Error("মুছে ফেলার অনুমতি শুধু Admin/Super Admin-এর আছে।");const batch=db.batch();batch.delete(db.collection("questions").doc(id));batch.delete(db.collection("questionAnswers").doc(id));await batch.commit();await removeMirroredQuestions([id]);await loadReview()}catch(e){alert("মুছে ফেলুন/Cloudflare সিঙ্কে সমস্যা: "+e.message)}}
 async function migrateAnswerKeys(){const button=$("#migrateAnswerKeys");if(!button)return;button.disabled=true;try{let cursor=null,total=0,skipped=0;while(true){let q=db.collection("questions").orderBy(firebase.firestore.FieldPath.documentId()).limit(200);if(cursor)q=q.startAfter(cursor);const snap=await q.get();if(!snap.size)break;const batch=db.batch();for(const d of snap.docs){const data=d.data();if(["A","B","C","D"].includes(data.correctOptionKey)){batch.set(db.collection("questionAnswers").doc(d.id),answerData({correctOptionKey:data.correctOptionKey}));batch.update(d.ref,{correctOptionKey:firebase.firestore.FieldValue.delete(),answerKeySeparated:true});total++}else skipped++;}await batch.commit();cursor=snap.docs[snap.docs.length-1];if(snap.size<200)break;}msg("#globalMsg",total+"টি উত্তর আলাদা নিরাপদ সংগ্রহে স্থানান্তর হয়েছে; "+skipped+"টি প্রশ্নে পুরোনো উত্তর পাওয়া যায়নি।");await loadReview()}catch(e){msg("#globalMsg","উত্তর স্থানান্তর ব্যর্থ: "+e.message,true)}finally{button.disabled=false}}
 $("#refreshReview").onclick=loadReview;
 $("#migrateAnswerKeys")?.addEventListener("click",()=>{if(confirm("সব প্রশ্নের সঠিক উত্তর আলাদা নিরাপদ সংগ্রহে স্থানান্তর করবেন?"))migrateAnswerKeys()});
+$("#syncContentDatabase")?.addEventListener("click",backfillContentDatabase);
 
 
 
