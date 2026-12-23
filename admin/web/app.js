@@ -510,6 +510,7 @@ $("#notificationForm")?.addEventListener("submit",async e=>{
 });
 
 let previousQuestionCache=[];
+let previousExamGroups=[];
 async function loadAdminPreviousQuestions(){
  const box=$("#previousQuestionList");if(!box)return;box.textContent="বিগত প্রশ্ন লোড হচ্ছে…";
  try{
@@ -518,16 +519,40 @@ async function loadAdminPreviousQuestions(){
   renderAdminPreviousQuestions();
  }catch(e){box.textContent="বিগত প্রশ্ন লোড হয়নি: "+e.message}
 }
+function previousExamKey(q){const e=q.exam||{};return [e.name||"",e.year||"",e.stage||"",e.set||"",e.categoryId||""].map(x=>String(x).trim().toLocaleLowerCase()).join("|")}
 function renderAdminPreviousQuestions(){
  const box=$("#previousQuestionList"),name=clean($("#previousExamFilter").value).toLocaleLowerCase(),year=clean($("#previousYearFilter").value);
  const rows=previousQuestionCache.filter(q=>(!name||String(q.exam?.name||"").toLocaleLowerCase().includes(name))&&(!year||String(q.exam?.year||"")===year));
- box.innerHTML=rows.length?'<div class="actions previous-bulk-actions"><label><input type="checkbox" id="prevSelectAll"> সব নির্বাচন</label><button type="button" class="secondary" id="prevBulkReview">নির্বাচিতগুলো পর্যালোচনায় পাঠান</button><button type="button" class="danger" id="prevBulkDelete">নির্বাচিতগুলো মুছুন</button><span id="prevBulkCount">'+rows.length+'টি প্রশ্ন</span></div>'+rows.map(q=>'<article class="reviewitem"><label class="previous-question-select"><input type="checkbox" data-prev-select="'+esc(q.id)+'"> নির্বাচন</label><span class="tag">প্রকাশিত</span><p>'+esc(q.exam?.name||"")+' · '+esc(q.exam?.year||"সাল নেই")+' · '+esc(q.exam?.stage||"")+' · '+esc(q.exam?.set||"")+'</p><p>'+esc(q.subject||q.subjectId)+' · '+esc(q.chapter)+'</p><h3>'+esc(q.questionText)+'</h3><div class="actions"><button class="secondary" data-prev-review="'+esc(q.id)+'">পর্যালোচনায় পাঠান</button><button class="danger" data-prev-delete="'+esc(q.id)+'">মুছুন</button></div></article>').join(""):'<div class="empty">এই ফিল্টারে কোনো বিগত প্রশ্ন পাওয়া যায়নি।</div>';
+ const groupsMap=new Map();
+ rows.forEach(q=>{const key=previousExamKey(q);if(!groupsMap.has(key))groupsMap.set(key,{key,exam:q.exam||{},items:[]});groupsMap.get(key).items.push(q)});
+ previousExamGroups=[...groupsMap.values()];
+ box.innerHTML=rows.length?'<div class="actions previous-bulk-actions"><label><input type="checkbox" id="prevSelectAll"> সব নির্বাচন</label><button type="button" class="secondary" id="prevBulkReview">নির্বাচিতগুলো পর্যালোচনায় পাঠান</button><button type="button" class="danger" id="prevBulkDelete">নির্বাচিতগুলো মুছুন</button><span id="prevBulkCount">'+rows.length+'টি প্রশ্ন</span></div>'+previousExamGroups.map((g,gi)=>{
+  const e=g.exam,meta=[e.year||"সাল নেই",e.stage,e.set].filter(Boolean).join(" · ");
+  const questionCards=g.items.map(q=>'<article class="reviewitem"><label class="previous-question-select"><input type="checkbox" data-prev-select="'+esc(q.id)+'"> নির্বাচন</label><span class="tag">প্রকাশিত</span><p>'+esc(q.subject||q.subjectId)+' · '+esc(q.chapter)+'</p><h3>'+esc(q.questionText)+'</h3><div class="actions"><button class="secondary" data-prev-review="'+esc(q.id)+'">পর্যালোচনায় পাঠান</button><button class="danger" data-prev-delete="'+esc(q.id)+'">মুছুন</button></div></article>').join("");
+  return '<section class="reviewgroup previous-exam-group"><div class="reviewgrouphead"><div><h3>'+esc(e.name||"পরীক্ষার নাম নেই")+'</h3><p>'+esc(meta||"পরীক্ষার সেট")+' · মোট '+g.items.length.toLocaleString("bn-BD")+'টি প্রশ্ন</p></div><button type="button" class="danger" data-prev-delete-exam="'+gi+'">এই পরীক্ষার সব প্রশ্ন মুছুন</button></div>'+questionCards+'</section>';
+ }).join(""):'<div class="empty">এই ফিল্টারে কোনো বিগত প্রশ্ন পাওয়া যায়নি।</div>';
  const selected=()=>[...box.querySelectorAll("[data-prev-select]:checked")].map(x=>x.dataset.prevSelect);
  const sync=()=>{const n=selected().length,all=$("#prevSelectAll");$("#prevBulkCount").textContent=n+"টি নির্বাচিত";all.checked=n===rows.length;all.indeterminate=n>0&&n<rows.length;$("#prevBulkReview").disabled=!n;$("#prevBulkDelete").disabled=!n};
  box.querySelectorAll("[data-prev-select]").forEach(x=>x.addEventListener("change",sync));
  $("#prevSelectAll")?.addEventListener("change",e=>{box.querySelectorAll("[data-prev-select]").forEach(x=>x.checked=e.target.checked);sync()});
  $("#prevBulkReview")?.addEventListener("click",async()=>{const ids=selected();if(!ids.length)return;if(!confirm(ids.length+"টি প্রশ্ন পর্যালোচনায় পাঠাবেন?"))return;try{for(let i=0;i<ids.length;i+=400){const batch=db.batch();ids.slice(i,i+400).forEach(id=>batch.update(db.collection("questions").doc(id),{status:"review",updatedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:user.uid}));await batch.commit()}await loadAdminPreviousQuestions();await loadReview();alert(ids.length+"টি প্রশ্ন পর্যালোচনায় পাঠানো হয়েছে।")}catch(e){alert("পর্যালোচনায় পাঠানো যায়নি: "+e.message)}});
  $("#prevBulkDelete")?.addEventListener("click",async()=>{const ids=selected();if(!ids.length)return;if(!confirm("সতর্কতা: নির্বাচিত "+ids.length+"টি প্রকাশিত প্রশ্ন ও তাদের উত্তর স্থায়ীভাবে মুছে যাবে। চালিয়ে যাবেন?"))return;try{for(let i=0;i<ids.length;i+=200){const batch=db.batch();ids.slice(i,i+200).forEach(id=>{batch.delete(db.collection("questions").doc(id));batch.delete(db.collection("questionAnswers").doc(id))});await batch.commit()}await loadAdminPreviousQuestions();alert(ids.length+"টি প্রশ্ন ও উত্তর মুছে ফেলা হয়েছে।")}catch(e){alert("মুছে ফেলা যায়নি: "+e.message)}});
+ box.querySelectorAll("[data-prev-delete-exam]").forEach(b=>b.onclick=async()=>{
+  const group=previousExamGroups[Number(b.dataset.prevDeleteExam)];if(!group||!group.items.length)return;
+  const e=group.exam,identity=[e.name||"",e.year||"",e.stage||"",e.set||"",e.categoryId||""].map(x=>String(x).trim());
+  const label=[identity[0],identity[1]||"সাল নেই",identity[2],identity[3]].filter(Boolean).join(" · ");
+  if(!confirm('"'+label+'" পরীক্ষার '+group.items.length+'টি লোড করা প্রশ্ন নয়—এই পরীক্ষার সম্পূর্ণ প্রকাশিত সেট ও সংশ্লিষ্ট উত্তর খুঁজে স্থায়ীভাবে মুছে ফেলা হবে। চালিয়ে যাবেন?'))return;
+  b.disabled=true;b.textContent="মুছে ফেলা হচ্ছে…";
+  try{
+   const snap=await db.collection("questions").where("status","==","published").where("answerKeySeparated","==",true).get();
+   const matches=snap.docs.filter(d=>{const x=d.data().exam||{};return [x.name||"",x.year||"",x.stage||"",x.set||"",x.categoryId||""].map(v=>String(v).trim()).every((v,i)=>v===identity[i])});
+   if(!matches.length)throw Error("এই পরীক্ষার প্রকাশিত প্রশ্ন পাওয়া যায়নি।");
+   for(let i=0;i<matches.length;i+=200){
+    const batch=db.batch();matches.slice(i,i+200).forEach(d=>{batch.delete(d.ref);batch.delete(db.collection("questionAnswers").doc(d.id))});await batch.commit();
+   }
+   alert(label+" পরীক্ষার "+matches.length+"টি প্রশ্ন ও সংশ্লিষ্ট উত্তর মুছে ফেলা হয়েছে।");await loadAdminPreviousQuestions();
+  }catch(e){alert("পরীক্ষার সব প্রশ্ন মুছে ফেলা যায়নি: "+e.message);await loadAdminPreviousQuestions()}
+ });
  box.querySelectorAll("[data-prev-review]").forEach(b=>b.onclick=async()=>{try{await db.collection("questions").doc(b.dataset.prevReview).update({status:"review",updatedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:user.uid});await loadAdminPreviousQuestions();await loadReview()}catch(e){alert("পর্যালোচনায় পাঠানো যায়নি: "+e.message)}});
  box.querySelectorAll("[data-prev-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("প্রশ্ন ও তার উত্তর মুছে ফেলবেন?"))return;try{const id=b.dataset.prevDelete,batch=db.batch();batch.delete(db.collection("questions").doc(id));batch.delete(db.collection("questionAnswers").doc(id));await batch.commit();await loadAdminPreviousQuestions()}catch(e){alert("মুছে ফেলা যায়নি: "+e.message)}});
 }
