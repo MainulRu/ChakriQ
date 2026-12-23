@@ -35,7 +35,7 @@ async function renderSubjects(){
   });
   publishedSubjectCatalog=[...groups.values()].map(g=>({...subjects.find(x=>x.id===g.id),...g,icon:subjects.find(x=>x.id===g.id)?.icon||"📘",sub:subjects.find(x=>x.id===g.id)?.sub||"প্রকাশিত প্রশ্ন",chapters:[...g.chapters].sort((x,y)=>x.localeCompare(y,"bn"))}));
   const chapterList=[...chapterGroups.values()].sort((x,y)=>x.subjectName.localeCompare(y.subjectName,"bn")||x.chapter.localeCompare(y.chapter,"bn"));
-  const subjectHtml=publishedSubjectCatalog.map(g=>'<button class="bank-tile" data-sub="'+escapeHTML(g.id)+'"><span class="tile-symbol">'+g.icon+'</span><span><b>'+escapeHTML(g.name)+'</b><small>'+g.count+'টি প্রশ্ন · '+g.chapters.size+'টি অধ্যায়</small></span></button>').join("");
+  const subjectHtml=publishedSubjectCatalog.map(g=>'<button class="bank-tile" data-sub="'+escapeHTML(g.id)+'"><span class="tile-symbol">'+g.icon+'</span><span><b>'+escapeHTML(g.name)+'</b><small>মোট প্রশ্ন: '+g.count+'টি</small><small>মোট অধ্যায়: '+g.chapters.size+'টি</small></span></button>').join("");
   const chapterHtml=chapterList.map((g,i)=>'<button class="chapter-tile" type="button" data-bank-chapter="'+i+'"><span class="tile-symbol">'+(i+1)+'</span><span class="chapter-meta"><b>'+escapeHTML(g.chapter)+'</b><small>'+escapeHTML(g.subjectName)+' · '+g.count+'টি প্রশ্ন</small></span><span class="arrow">›</span></button>').join("");
   bank.innerHTML=head("প্রশ্ন ব্যাংক","বিষয় নির্বাচন করে অধ্যায়ভিত্তিক MCQ অনুশীলন করুন",false)+
    '<section class="cq-bank-section"><h2>বিষয় ভিত্তিক</h2><div class="bank-grid">'+(subjectHtml||'<div class="empty-bank">এখনো কোনো বিষয়ে প্রকাশিত প্রশ্ন নেই।</div>')+'</div></section>'+
