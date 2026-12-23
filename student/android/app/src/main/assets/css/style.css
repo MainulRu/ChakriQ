@@ -288,4 +288,3 @@ html[data-theme="dark"] .home-topic-row{border-color:#403651}
 .cq-exam-history-item{padding:8px 0;border-bottom:1px dashed var(--border,#dce4ec);font-size:14px;line-height:1.5}
 .cq-exam-history-empty{font-size:13px;color:var(--muted,#718096);padding:7px 0}
 .cq-appearance-count{display:inline-flex;align-items:center;padding:4px 9px;border-radius:20px;background:#e8f7f1;color:#07875b;font-size:12px;font-weight:700}
-.cq-latest-exam-tag{display:inline-block;margin-left:5px;padding:2px 7px;border-radius:12px;background:#e8f7f1;color:#07875b;font-size:11px;font-weight:800;white-space:nowrap}
