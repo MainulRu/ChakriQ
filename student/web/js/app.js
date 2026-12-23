@@ -156,6 +156,9 @@ async function openSubject(id){
  }catch(error){console.error("Subject questions load failed:",error);bank.innerHTML=head(escapeHTML(activeSubject.name),"প্রশ্ন লোড করা যায়নি",true)+'<div class="empty-bank">আবার চেষ্টা করুন।<br><br><button class="primary-btn" id="retrySubjectQuestions">আবার চেষ্টা করুন</button></div>';$("#goBack").onclick=renderSubjects;$("#retrySubjectQuestions").onclick=()=>{publishedQuestionsCache=null;openSubject(id)}}
 }
 
+
+function typesetMath(root=document.body){if(!window.MathJax||!window.MathJax.typesetPromise)return;if(root&&root.nodeType===1&&root.querySelectorAll){try{window.MathJax.typesetClear([root])}catch(_){}window.MathJax.typesetPromise([root]).catch(error=>console.warn("MathJax render failed:",error))}}
+(function observeMathContent(){const target=document.querySelector("#bankView")||document.body;if(!target||!window.MutationObserver)return;let queued=false;const observer=new MutationObserver(records=>{const relevant=records.some(record=>{if(record.target.closest&&record.target.closest("mjx-container"))return false;return [...record.addedNodes].some(node=>!(node.nodeType===1&&node.matches&&node.matches("mjx-container")))});if(!relevant||queued)return;queued=true;requestAnimationFrame(()=>{queued=false;typesetMath(target)})});observer.observe(target,{childList:true,subtree:true,characterData:true});if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>typesetMath(target),{once:true});else typesetMath(target);window.addEventListener("load",()=>typesetMath(target),{once:true})})();
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function loadPublishedQuestions(subjectIdFilter="",chapterFilter=""){
  if(!cqDb)throw new Error("প্রশ্ন ব্যাংকের ডেটাবেস সংযোগ পাওয়া যায়নি।");
