@@ -3,6 +3,7 @@ package bd.chakriq.app;
 import android.app.Activity;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.view.textclassifier.TextClassifier;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -27,7 +28,7 @@ public class MainActivity extends Activity {
         // Keep normal text selection/copy, but disable Android smart text classification
         // that adds the Google “Tap to see search results” overlay on selected MathJax text.
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-            webView.setTextClassifier(null);
+            webView.setTextClassifier(TextClassifier.NO_OP);
         }
         webView.setBackgroundColor(Color.WHITE);
         WebSettings settings = webView.getSettings();
