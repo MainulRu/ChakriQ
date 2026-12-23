@@ -83,7 +83,7 @@ service cloud.firestore {
       allow update: if (canManageQuestionContent()
         || (request.auth.token.admin == true && role() == "question_editor"
           && request.resource.data.status == resource.data.status
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["subjectId", "subject", "chapter", "questionText", "questionNumber", "options", "explanation", "difficulty", "updatedAt", "sourceMetadata", "exam", "examCategory"]))
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["subjectId", "subject", "chapter", "questionText", "questionNumber", "options", "explanation", "difficulty", "updatedAt", "sourceMetadata", "exam", "examCategory", "examAppearances"]))
         || (request.auth.token.admin == true && role() == "moderator"
           && request.resource.data.status in ["draft", "review"]
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "verificationStatus", "verifiedBy", "verifiedAt", "updatedAt", "reviewedBy"])))
