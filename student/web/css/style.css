@@ -459,3 +459,5 @@ html[data-theme="dark"] .home-chapter-intro{background:#2a2140;border-left-color
 html[data-theme="dark"] .home-chapter-intro b,html[data-theme="dark"] .home-topic-name{color:#e3daf2}
 html[data-theme="dark"] .home-topic-row{border-color:#403651}
 @media(max-width:580px){.home-chapter-section{margin-top:24px}.home-chapter-subject-head{padding:14px}.home-chapter-subject-body{padding:0 9px 11px}.home-chapter-item>summary{padding:11px}.home-chapter-detail{padding-left:52px}.home-subtopic-topics{padding-left:45px}}
+
+/* Pages redeploy trigger: chapter index UI */
