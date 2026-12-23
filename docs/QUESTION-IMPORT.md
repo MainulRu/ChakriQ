@@ -56,6 +56,7 @@ Firestore rules also reject publishing unless human verification, complete quest
 - Smart Import accepts up to 120,000 characters and returns at most 200 structured questions per request.
 - Bulk writes are chunked below Firestore's 500-write batch limit because each question and answer key are separate writes.
 - Duplicate detection is normalized question-text matching within a subject. It is best-effort and does not prove that two differently worded questions are distinct.
+- During exam-aware bulk import, a matching question is not recreated or overwritten. Its `examAppearances` list receives the new exam identity once; re-importing the same exam does not increase the appearance count. New questions are created as drafts with their first appearance metadata.
 - The review queue uses cursor pagination, ordered by document ID, in pages of 100.
 - Student question reads are paginated in 1,000-document pages. Chapter practice filters by subject and chapter; the previous-question screen reads published questions to group exam appearances, so very large banks should be load-tested on low-memory Android devices.
 
