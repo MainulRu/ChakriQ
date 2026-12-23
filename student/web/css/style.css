@@ -412,3 +412,14 @@ html[data-theme="dark"] .answer-option.wrong .option-key{background:#c66b79!impo
 .cq-more-exams{margin-top:10px;padding:0;border:0;background:transparent;color:#15558d;text-decoration:underline;font:inherit;font-weight:700}
 .cq-mcq-bookmark.active{background:#fff0cc;border-color:#d28b00}
 @media(max-width:700px){.mcq-card{padding:18px 16px}.cq-question-title{font-size:19px}.cq-appearance-count{font-size:12px;padding:6px 10px}.cq-mcq-bookmark{padding:6px 10px;font-size:13px}.cq-exam-history-item{font-size:14px}}
+
+
+/* Home page chapter index, directly below subject practice */
+.home-chapter-groups{display:grid;gap:18px}
+.home-chapter-group{min-width:0}
+.home-chapter-group-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 9px;padding:0 2px}
+.home-chapter-group-head b{font-size:14px;color:var(--navy)}
+.home-chapter-group-head small{font-size:11px;color:var(--muted);text-align:right}
+.home-chapter-group .chapter-list{margin:0}
+html[data-theme="dark"] .home-chapter-group-head b{color:#e5efff}
+@media(max-width:700px){.home-chapter-groups{gap:15px}.home-chapter-group-head b{font-size:13px}.home-chapter-group-head small{font-size:10px}}
