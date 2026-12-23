@@ -345,9 +345,9 @@ document.addEventListener("copy",event=>{
  try{
   const range=selection.getRangeAt(0),fragment=range.cloneContents();
   const mathNodes=fragment.querySelectorAll?Array.from(fragment.querySelectorAll("mjx-container")):[];
-  if(!mathNodes.length&&!selection.toString().includes("MathJax"))return;
-  let mathItems=[];
+  if(!mathNodes.length)return;
   const mathDocument=window.MathJax&&window.MathJax.startup&&window.MathJax.startup.document;
+  let mathItems=[];
   if(mathDocument&&typeof mathDocument.getMathItemsWithin==="function"){
    const list=mathDocument.getMathItemsWithin(document.body);
    if(list&&typeof list.forEach==="function")list.forEach(item=>{
@@ -355,10 +355,16 @@ document.addEventListener("copy",event=>{
    });
   }
   mathNodes.forEach((node,index)=>{
-   const tex=mathItems[index]&&mathItems[index].math;
-   if(tex)node.replaceWith(document.createTextNode("\\("+tex+"\\)"));
+   const item=mathItems[index];
+   const tex=item&&item.math;
+   node.replaceWith(document.createTextNode(tex?"\\\\("+tex+"\\\\)":(node.textContent||"")));
   });
-  const text=fragment.textContent||selection.toString();
-  if(text.trim()){event.clipboardData.setData("text/plain",text);event.preventDefault()}
+  const copiedText=fragment.textContent||selection.toString();
+  if(!copiedText.trim())return;
+  // Set both clipboard formats: some browsers/apps prefer text/html over text/plain.
+  const safeHtml="<div>"+escapeHTML(copiedText).replace(/\\r?\\n/g,"<br>")+"</div>";
+  event.clipboardData.setData("text/plain",copiedText);
+  event.clipboardData.setData("text/html",safeHtml);
+  event.preventDefault();
  }catch(error){console.warn("Clean math copy failed:",error)}
 },true);
