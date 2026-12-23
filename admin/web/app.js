@@ -51,7 +51,7 @@ async function discoverLatestGithubCsv(){
 }
 function csvExamInfo(path){
  const folder=path.split("/").slice(-2,-1)[0]||"exam",m=folder.match(/(\d+)(?:st|nd|rd|th)?-bcs/i),yearMatch=folder.match(/(20\d{2})/);
- const ordinal=m?m[1].replace(/\\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)])+"তম":"";
+ const ordinal=m?m[1].replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)])+"তম":"";
  const knownBcsYears={"10":1989,"12":1991};
  const year=yearMatch?Number(yearMatch[1]):(m?knownBcsYears[m[1]]||null:null);
  const name=ordinal?ordinal+" BCS":folder.replace(/[-_]+/g," ").replace(/\b\w/g,c=>c.toUpperCase());
