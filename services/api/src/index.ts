@@ -26,71 +26,44 @@ async function firebaseUser(env:Env,idToken:string){if(!idToken||idToken.length>
 async function firestoreGet(env:Env,path:string){const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT) as any,url="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/"+path,r=await fetch(url,{headers:{authorization:"Bearer "+access}});if(r.status===404)return null;if(!r.ok)throw Error("FIRESTORE_READ_FAILED");return await r.json() as any}
 function fsString(doc:any,key:string){return doc?.fields?.[key]?.stringValue||""}
 export function bearerToken(header:string){const match=header.match(/^Bearer\s+(.+)$/i);return match?.[1]||null}
-async function checkAnswer(req:Request,env:Env){const auth=req.headers.get("Authorization")||"",idToken=bearerToken(auth);if(!idToken)return respond(req,{success:false,message:"উত্তর যাচাই করতে লগইন করুন।"},401);const who=await firebaseUser(env,idToken);if(!who)return respond(req,{success:false,message:"লগইন সেশন মেয়াদোত্তীর্ণ। আবার লগইন করুন।"},401);const b=await body(req),id=String(b.questionId||""),selected=String(b.selectedOption||"");if(!/^[A-Za-z0-9_-]{1,150}$/.test(id)||!["A","B","C","D"].includes(selected))return respond(req,{success:false,message:"প্রশ্ন বা উত্তর সঠিক নয়।"},400);const premium=await premiumState(env,who.uid),policy=await featurePolicy(env);if(!premium){const quota=await consumeFreeMcq(env,who.uid,policy.dailyMcqLimit);if(!quota.allowed)return respond(req,{success:false,code:"DAILY_LIMIT_REACHED",message:"আজকের Free MCQ সীমা শেষ। Premium নিলে আনলিমিটেড অনুশীলন করতে পারবেন।"},429)}const question=await firestoreGet(env,"questions/"+encodeURIComponent(id));if(!question||fsString(question,"status")!=="published"||question.fields?.answerKeySeparated?.booleanValue!==true)return respond(req,{success:false,message:"প্রশ্নটি পাওয়া যায়নি বা এখনো নিরাপদভাবে প্রস্তুত নয়।"},404);const answer=await firestoreGet(env,"questionAnswers/"+encodeURIComponent(id)),correct=fsString(answer,"correctOptionKey");if(!["A","B","C","D"].includes(correct))return respond(req,{success:false,message:"এই প্রশ্নের উত্তর এখনো নিরাপদভাবে সংরক্ষিত হয়নি।"},409);const isCorrect=selected===correct,access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT) as any,base="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/users/"+encodeURIComponent(who.uid)+"/practiceAttempts",fields={questionId:{stringValue:id},subjectId:{stringValue:fsString(question,"subjectId")},chapter:{stringValue:fsString(question,"chapter")},selectedOption:{stringValue:selected},correctOption:{stringValue:correct},isCorrect:{booleanValue:isCorrect},attemptedAt:{timestampValue:new Date().toISOString()}},write=await fetch(base,{method:"POST",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({fields})});if(!write.ok){const detail=await write.text().catch(()=> "");console.error("Practice attempt write failed",write.status,detail.slice(0,500));return respond(req,{success:false,message:"উত্তর যাচাই হয়েছে, কিন্তু অনুশীলনের ইতিহাস সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}return respond(req,{success:true,isCorrect,correctOption:correct})}
-
-
-async function largeBody(req:Request,max=450000){const declared=Number(req.headers.get("content-length")||0);if(declared>max)throw Error("BODY_SIZE");const raw=await req.text();if(raw.length>max)throw Error("BODY_SIZE");try{const data=JSON.parse(raw||"{}");if(!data||typeof data!=="object"||Array.isArray(data))throw 0;return data as Record<string,unknown>}catch{throw Error("BAD_JSON")}}
-function importDiagnosticId(req:Request){return req.headers.get("cf-ray")||req.headers.get("cf-request-id")||crypto.randomUUID()}
-function safeImportError(value:unknown,env:Env){let message=value instanceof Error?value.message:String(value??"Unknown provider error");for(const secret of [env.GROQ_API_KEY,env.GEMINI_API_KEY,env.OPENAI_API_KEY])if(secret)message=message.split(secret).join("[redacted]");return message.replace(/Bearer\s+[^\s,;]+/gi,"Bearer [redacted]").replace(/AIza[0-9A-Za-z_-]{20,}/g,"[redacted]").slice(0,500)}
-function logImportProvider(req:Request,env:Env,provider:string,status:string|number,detail:unknown){console.error("SMART_IMPORT_PROVIDER",JSON.stringify({requestId:importDiagnosticId(req),provider,status,detail:safeImportError(detail,env)}))}
-function optionCode(value:unknown){const s=String(value||"").trim().toUpperCase().replace(/[).ঃ:।]/g,"");return ({"A":"A","B":"B","C":"C","D":"D","ক":"A","খ":"B","গ":"C","ঘ":"D","১":"A","২":"B","৩":"C","৪":"D"} as Record<string,string>)[s]||""}
-async function smartImport(req:Request,env:Env){
- const idToken=bearerToken(req.headers.get("Authorization")||"");
- if(!idToken)return respond(req,{success:false,message:"Smart Import ব্যবহার করতে প্রশাসক হিসেবে লগইন করুন।"},401);
- const who=await firebaseUser(env,idToken);
- if(!who||who.admin!==true)return respond(req,{success:false,message:"এই AI আমদানি সুবিধা শুধু অনুমোদিত প্রশাসকের জন্য।"},403);
- const b=await largeBody(req),reviewMode=b.mode==="review",raw=String(b.text||"").trim();
- if(reviewMode&&(!Array.isArray(b.questions)||!b.questions.length))return respond(req,{success:false,message:"যাচাই করার প্রশ্ন পাওয়া যায়নি।"},400);
- if(!reviewMode&&raw.length<30)return respond(req,{success:false,message:"প্রশ্নপত্রের লেখা পাওয়া যায়নি। আগে PDF/ছবি OCR করুন।"},400);
- if(raw.length>120000)return respond(req,{success:false,message:"একবারে সর্বোচ্চ ১,২০,০০০ অক্ষর পাঠানো যাবে।"},413);
- const exam=b.exam&&typeof b.exam==="object"?b.exam as Record<string,unknown>:{};
- const context={name:String(exam.name||""),year:String(exam.year||""),stage:String(exam.stage||""),set:String(exam.set||""),date:String(exam.date||""),source:String(exam.source||"")};
- const systemPrompt=reviewMode ? `তুমি বাংলা/ইংরেজি MCQ প্রুফরিডার। শুধু স্পষ্ট বানান/টাইপো সংশোধনের প্রস্তাব দাও এবং প্রশ্ন-অপশন দেখে উত্তর যাচাই করো। প্রশ্নের অর্থ বা তথ্য বদলাবে না। উত্তর ভুল হলে suggestedAnswer A/B/C/D ও কারণ দাও; নিশ্চিত না হলে ফাঁকা রাখো, অনুমান করবে না। JSON object-এ suggestions array দাও; প্রতিটিতে index, correctedQuestion, correctedOptions {A,B,C,D}, suggestedAnswer, correctedExplanation, reason, hasChanges থাকবে।` : `তুমি প্রশ্নপত্র থেকে MCQ শনাক্তকারী। প্রশ্ন, চারটি অপশন ও শুধু মুদ্রিত/প্রদত্ত উত্তর শনাক্ত করো। উত্তর অনুমান করবে না। JSON object-এ questions এবং documentWarnings দাও।`;
- const userPrompt=reviewMode ? "Script দিয়ে সাজানো প্রশ্নগুলো যাচাই করো। প্রশ্ন তৈরি, বাদ বা পুনর্বিন্যাস করবে না।\\n"+JSON.stringify(b.questions||[]) : "পরীক্ষার তথ্য: "+JSON.stringify(context)+"\\nআলাদা উত্তরমালা: "+String(b.answerKey||"নেই")+"\\nOCR করা প্রশ্নপত্র:\\n"+raw;
- const chatMessages=[{role:"system",content:systemPrompt},{role:"user",content:userPrompt}];
- const failures:string[]=[];let parsed:any=null,provider="",usage:any=null;
- // Provider 1: Groq; the encrypted key is stored as a Cloudflare Worker Secret.
- if(env.GROQ_API_KEY){
-  try{
-   const r=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{authorization:"Bearer "+env.GROQ_API_KEY,"content-type":"application/json"},body:JSON.stringify({model:"openai/gpt-oss-20b",messages:chatMessages,temperature:0.1,max_completion_tokens:1200,response_format:{type:"json_object"}}),signal:AbortSignal.timeout(45000)});
-   const d=await r.json().catch(()=>({})) as any;const content=String(d.choices?.[0]?.message?.content||"").trim();
-   if(r.ok&&content){parsed=JSON.parse(content);provider="groq";usage=d.usage||null;console.log("Smart Import provider success: Groq")}
-   else{const detail=d.error?.message||d.error?.code||"empty response";failures.push("Groq HTTP "+r.status);logImportProvider(req,env,"groq",r.status,detail)}
-  }catch(e){failures.push("Groq request/JSON failure");logImportProvider(req,env,"groq","request_or_json_error",e)}
- }else{failures.push("Groq key not configured");console.warn("Smart Import Groq skipped: GROQ_API_KEY is missing")}
- // Provider 2: Cloudflare Workers AI binding.
- if(!parsed&&env.AI&&typeof env.AI.run==="function"){
-  try{
-   const result=await Promise.race([env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast",{messages:chatMessages,temperature:0.1,max_tokens:1200}),new Promise((_,reject)=>setTimeout(()=>reject(new Error("Cloudflare AI timeout")),45000))]) as any;
-   const content=String(result?.response||result?.result?.response||"").trim();
-   if(content){parsed=JSON.parse(content);provider="cloudflare";usage=result?.usage||null;console.log("Smart Import provider success: Cloudflare Workers AI")}
-   else{failures.push("Cloudflare Workers AI empty response");logImportProvider(req,env,"cloudflare","empty_response","Workers AI returned no response text")}
-  }catch(e){failures.push("Cloudflare Workers AI request/JSON failure");logImportProvider(req,env,"cloudflare","request_or_json_error",e)}
- }else if(!parsed){failures.push("Cloudflare AI binding not configured");console.warn("Smart Import Cloudflare AI skipped: add AI binding")}
- // Provider 3: Gemini. Quota/provider errors fall through to the next configured option.
- if(!parsed&&env.GEMINI_API_KEY){
-  try{
-   const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":env.GEMINI_API_KEY},body:JSON.stringify({systemInstruction:{parts:[{text:systemPrompt}]},contents:[{role:"user",parts:[{text:userPrompt}]}],generationConfig:{temperature:0.1,maxOutputTokens:1600,responseMimeType:"application/json"}}),signal:AbortSignal.timeout(45000)});
-   const d=await r.json().catch(()=>({})) as any;const content=(d.candidates?.[0]?.content?.parts||[]).map((p:any)=>p.text||"").join("").trim();
-   if(r.ok&&content){parsed=JSON.parse(content);provider="gemini";usage=d.usageMetadata||null;console.log("Smart Import provider success: Gemini")}
-   else{const detail=d.error?.message||d.error?.status||"empty response";failures.push("Gemini HTTP "+r.status);logImportProvider(req,env,"gemini",r.status,detail)}
-  }catch(e){failures.push("Gemini request/JSON failure");logImportProvider(req,env,"gemini","request_or_json_error",e)}
- }else if(!parsed){failures.push("Gemini key not configured");console.warn("Smart Import Gemini skipped: GEMINI_API_KEY is missing")}
- // Optional legacy OpenAI fallback preserves existing deployments while providers are migrated.
- if(!parsed&&env.OPENAI_API_KEY){
-  try{
-   const r=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{authorization:"Bearer "+env.OPENAI_API_KEY,"content-type":"application/json"},body:JSON.stringify({model:env.OPENAI_MODEL||"gpt-4o-mini",temperature:0.1,response_format:{type:"json_object"},max_tokens:6000,messages:chatMessages}),signal:AbortSignal.timeout(45000)});
-   const d=await r.json().catch(()=>({})) as any;const content=String(d.choices?.[0]?.message?.content||"").trim();
-   if(r.ok&&content){parsed=JSON.parse(content);provider="openai";usage=d.usage||null;console.log("Smart Import provider success: OpenAI fallback")}
-   else{const detail=d.error?.message||"empty response";failures.push("OpenAI HTTP "+r.status);logImportProvider(req,env,"openai",r.status,detail)}
-  }catch(e){failures.push("OpenAI fallback request/JSON failure");logImportProvider(req,env,"openai","request_or_json_error",e)}
+async function checkAnswer(req:Request,env:Env){
+ let stage="auth";
+ try{
+  const auth=req.headers.get("Authorization")||"",idToken=bearerToken(auth);
+  if(!idToken)return respond(req,{success:false,message:"উত্তর যাচাই করতে লগইন করুন।"},401);
+  const who=await firebaseUser(env,idToken);
+  if(!who)return respond(req,{success:false,message:"লগইন সেশন মেয়াদোত্তীর্ণ। আবার লগইন করুন।"},401);
+  stage="request-validation";
+  const b=await body(req),id=String(b.questionId||""),selected=String(b.selectedOption||"");
+  if(!/^[A-Za-z0-9_-]{1,150}$/.test(id)||!["A","B","C","D"].includes(selected))return respond(req,{success:false,message:"প্রশ্ন বা উত্তর সঠিক নয়।"},400);
+  stage="subscription-read";
+  const premium=await premiumState(env,who.uid);
+  stage="feature-policy-read";
+  const policy=await featurePolicy(env);
+  if(!premium){
+   stage="daily-quota-write";
+   const quota=await consumeFreeMcq(env,who.uid,policy.dailyMcqLimit);
+   if(!quota.allowed)return respond(req,{success:false,code:"DAILY_LIMIT_REACHED",message:"আজকের Free MCQ সীমা শেষ। Premium নিলে আনলিমিটেড অনুশীলন করতে পারবেন।"},429);
+  }
+  stage="question-read";
+  const question=await firestoreGet(env,"questions/"+encodeURIComponent(id));
+  if(!question||fsString(question,"status")!=="published"||question.fields?.answerKeySeparated?.booleanValue!==true)return respond(req,{success:false,message:"প্রশ্নটি পাওয়া যায়নি বা এখনো নিরাপদভাবে প্রস্তুত নয়।"},404);
+  stage="answer-key-read";
+  const answer=await firestoreGet(env,"questionAnswers/"+encodeURIComponent(id)),correct=fsString(answer,"correctOptionKey");
+  if(!["A","B","C","D"].includes(correct))return respond(req,{success:false,message:"এই প্রশ্নের উত্তর এখনো নিরাপদভাবে সংরক্ষিত হয়নি।"},409);
+  const isCorrect=selected===correct;
+  stage="practice-attempt-auth";
+  const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT) as any;
+  stage="practice-attempt-write";
+  const base="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/users/"+encodeURIComponent(who.uid)+"/practiceAttempts",fields={questionId:{stringValue:id},subjectId:{stringValue:fsString(question,"subjectId")},chapter:{stringValue:fsString(question,"chapter")},selectedOption:{stringValue:selected},correctOption:{stringValue:correct},isCorrect:{booleanValue:isCorrect},attemptedAt:{timestampValue:new Date().toISOString()}},write=await fetch(base,{method:"POST",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({fields})});
+  if(!write.ok){const detail=await write.text().catch(()=> "");console.error("Practice attempt write failed",write.status,detail.slice(0,500));return respond(req,{success:false,message:"উত্তর যাচাই হয়েছে, কিন্তু অনুশীলনের ইতিহাস সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
+  return respond(req,{success:true,isCorrect,correctOption:correct});
+ }catch(error){
+  const requestId=req.headers.get("cf-ray")||req.headers.get("cf-request-id")||"unknown";
+  const detail=error instanceof Error?error.message:String(error??"Unknown error");
+  console.error("CHECK_ANSWER_FAILED",JSON.stringify({requestId,stage,error:detail.slice(0,400)}));
+  throw error;
  }
- if(reviewMode){const suggestions=Array.isArray(parsed?.suggestions)?parsed.suggestions.slice(0,200).map((x:any)=>({index:Number(x.index)||0,correctedQuestion:String(x.correctedQuestion||"").slice(0,3000),correctedOptions:Object.fromEntries(["A","B","C","D"].map(k=>[k,String(x.correctedOptions?.[k]||"").slice(0,1000)])),suggestedAnswer:["A","B","C","D"].includes(x.suggestedAnswer)?x.suggestedAnswer:"",correctedExplanation:String(x.correctedExplanation||"").slice(0,2000),reason:String(x.reason||"").slice(0,1000),hasChanges:Boolean(x.hasChanges)})):[];return respond(req,{success:true,suggestions,provider})}
- if(!parsed){const requestId=importDiagnosticId(req);console.error("SMART_IMPORT_ALL_PROVIDERS_FAILED",JSON.stringify({requestId,failures}));return respond(req,{success:false,message:"এই মুহূর্তে সব AI সেবা ব্যস্ত বা সীমায় পৌঁছেছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।",diagnosticId:requestId},503)}
- const rows=Array.isArray(parsed.questions)?parsed.questions.slice(0,200):[];
- const questions=rows.map((q:any)=>{const o=q?.options||{};const options={A:String(o.A??o.a??o["ক"]??"").trim(),B:String(o.B??o.b??o["খ"]??"").trim(),C:String(o.C??o.c??o["গ"]??"").trim(),D:String(o.D??o.d??o["ঘ"]??"").trim()};return{questionNumber:String(q.questionNumber??""),questionText:String(q.questionText??q.question??"").trim(),options,correctOptionKey:optionCode(q.correctOptionKey??q.answer),subject:String(q.subject??b.subjectHint??"").trim(),chapter:String(q.chapter??b.chapterHint??"").trim(),explanation:String(q.explanation??"").trim(),difficulty:["easy","medium","hard"].includes(q.difficulty)?q.difficulty:"medium",confidence:Math.max(0,Math.min(1,Number(q.confidence)||0)),answerSource:["printed","answer_key","ai_inferred"].includes(q.answerSource)?q.answerSource:"unknown",warnings:Array.isArray(q.warnings)?q.warnings.map((x:any)=>String(x).slice(0,240)).slice(0,8):[],sourcePage:Number.isFinite(Number(q.sourcePage))?Number(q.sourcePage):null}}).filter((q:any)=>q.questionText);
- return respond(req,{success:true,questions,documentWarnings:Array.isArray(parsed.documentWarnings)?parsed.documentWarnings.map((x:any)=>String(x).slice(0,300)).slice(0,20):[],provider,model:provider==="groq"?"openai/gpt-oss-20b":provider==="cloudflare"?"@cf/meta/llama-3.3-70b-instruct-fp8-fast":provider==="gemini"?"gemini-2.5-flash":env.OPENAI_MODEL||"gpt-4o-mini",usage});
-
 }
 
 function fsTimestamp(doc:any,key:string){const value=doc?.fields?.[key]?.timestampValue;return value?Date.parse(value):NaN}
