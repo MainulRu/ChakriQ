@@ -20,41 +20,7 @@ function showTests(){home.classList.add("view-hidden");bank.classList.add("view-
 function showNotices(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#noticesView").classList.remove("view-hidden");setNav("");loadStudentNotices();window.scrollTo(0,0)}
 function setNav(key){document.querySelectorAll(".bottom-nav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===key))}
 let publishedSubjectCatalog=[];
-async function renderHomeSubjects(){
- const host=$("#homeSubjects");if(!host)return;host.innerHTML='<div class="empty-bank">বিষয় লোড হচ্ছে…</div>';
- try{
-  const all=await loadPublishedQuestions(),groups=new Map();
-  all.forEach(q=>{if(!groups.has(q.subjectId))groups.set(q.subjectId,{id:q.subjectId,name:q.subjectName||q.subjectId,count:0});groups.get(q.subjectId).count++});
-  publishedSubjectCatalog=[...groups.values()].map(g=>{const base=subjects.find(x=>x.id===g.id);return{...(base||{}),...g,icon:base?.icon||"📘",sub:base?.sub||"প্রকাশিত প্রশ্ন",chapters:[...new Set(all.filter(q=>q.subjectId===g.id).map(q=>q.chapter))]}});
-  host.innerHTML=publishedSubjectCatalog.map((g,i)=>'<button class="subject-card tone-card tone-'+(i%6)+'" data-home-sub="'+escapeHTML(g.id)+'"><span class="subject-icon">'+g.icon+'</span><span><b>'+escapeHTML(g.name)+'</b><small>'+escapeHTML(g.sub)+'</small></span><span class="subject-count">'+g.count.toLocaleString("bn-BD")+'টি প্রশ্ন</span></button>').join("")||'<div class="empty-bank">এখনো কোনো বিষয়ে প্রকাশিত প্রশ্ন নেই।</div>';
-  host.querySelectorAll("[data-home-sub]").forEach(b=>b.onclick=()=>{showBank();renderSubjects().then(()=>openSubject(b.dataset.homeSub))});
-  renderHomeChapters(all);
- }catch(error){console.error("Home subjects load failed:",error);host.innerHTML='<div class="empty-bank">বিষয় লোড করা যায়নি। আবার চেষ্টা করুন।</div>';const chapters=$("#homeChapters");if(chapters)chapters.innerHTML='<div class="empty-bank">সূচিপত্র লোড করা যায়নি। আবার চেষ্টা করুন।</div>'}
-}
-function renderHomeChapters(all){
- const host=$("#homeChapters");if(!host)return;
- const groups=new Map();
- all.forEach(q=>{
-  if(!groups.has(q.subjectId))groups.set(q.subjectId,{subjectId:q.subjectId,subjectName:q.subjectName||q.subjectId,total:0,chapters:new Map()});
-  const group=groups.get(q.subjectId);group.total++;
-  group.chapters.set(q.chapter,(group.chapters.get(q.chapter)||0)+1);
- });
- const ordered=[...groups.values()].sort((a,b)=>{const ai=subjects.findIndex(s=>s.id===a.subjectId),bi=subjects.findIndex(s=>s.id===b.subjectId);if(ai>=0||bi>=0)return (ai<0?999:ai)-(bi<0?999:bi);return a.subjectName.localeCompare(b.subjectName,"bn")});
- const entries=[];
- host.innerHTML=ordered.map(group=>{
-  const chapters=[...group.chapters.entries()].sort((a,b)=>a[0].localeCompare(b[0],"bn"));
-  const tiles=chapters.map(([chapter,count])=>{const index=entries.push({subjectId:group.subjectId,subjectName:group.subjectName,chapter})-1;return '<button class="chapter-tile" type="button" data-home-chapter="'+index+'"><span class="tile-symbol">'+(index+1).toLocaleString("bn-BD")+'</span><span class="chapter-meta"><b>'+escapeHTML(chapter)+'</b><small>'+escapeHTML(group.subjectName)+' · '+count.toLocaleString("bn-BD")+'টি প্রশ্ন</small></span><span class="arrow">›</span></button>'}).join("");
-  return '<section class="home-chapter-group"><div class="home-chapter-group-head"><b>'+escapeHTML(group.subjectName)+'</b><small>'+chapters.length.toLocaleString("bn-BD")+'টি অধ্যায় · '+group.total.toLocaleString("bn-BD")+'টি প্রশ্ন</small></div><div class="chapter-list">'+tiles+'</div></section>';
- }).join("")||'<div class="empty-bank">এখনো কোনো প্রকাশিত অধ্যায় নেই।</div>';
- host.querySelectorAll("[data-home-chapter]").forEach(button=>button.onclick=async()=>{
-  const item=entries[Number(button.dataset.homeChapter)];if(!item)return;
-  home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();setNav("bank");
-  await renderSubjects();
-  const base=publishedSubjectCatalog.find(s=>s.id===item.subjectId)||subjects.find(s=>s.id===item.subjectId)||{id:item.subjectId,name:item.subjectName,sub:"প্রকাশিত MCQ",icon:"📘"};
-  activeSubject={...base,chapters:[item.chapter]};
-  await openChapter(0);
- });
-}
+async function renderHomeSubjects(){const host=$("#homeSubjects");if(!host)return;host.innerHTML='<div class="empty-bank">বিষয় লোড হচ্ছে…</div>';try{const all=await loadPublishedQuestions(),groups=new Map();all.forEach(q=>{if(!groups.has(q.subjectId))groups.set(q.subjectId,{id:q.subjectId,name:q.subjectName||q.subjectId,count:0});groups.get(q.subjectId).count++});publishedSubjectCatalog=[...groups.values()].map(g=>{const base=subjects.find(x=>x.id===g.id);return{...(base||{}),...g,icon:base?.icon||"📘",sub:base?.sub||"প্রকাশিত প্রশ্ন",chapters:[...new Set(all.filter(q=>q.subjectId===g.id).map(q=>q.chapter))]}});host.innerHTML=publishedSubjectCatalog.map((g,i)=>'<button class="subject-card tone-card tone-'+(i%6)+'" data-home-sub="'+escapeHTML(g.id)+'"><span class="subject-icon">'+g.icon+'</span><span><b>'+escapeHTML(g.name)+'</b><small>'+escapeHTML(g.sub)+'</small></span><span class="subject-count">'+g.count+'টি প্রশ্ন</span></button>').join("")||'<div class="empty-bank">এখনো কোনো বিষয়ে প্রকাশিত প্রশ্ন নেই।</div>';host.querySelectorAll("[data-home-sub]").forEach(b=>b.onclick=()=>{showBank();renderSubjects().then(()=>openSubject(b.dataset.homeSub))})}catch(error){console.error("Home subjects load failed:",error);host.innerHTML='<div class="empty-bank">বিষয় লোড করা যায়নি। আবার চেষ্টা করুন।</div>'}}
 function head(title,desc,back=true){return '<div class="view-head">'+(back?'<button class="back-btn" id="goBack">← ফিরে যান</button>':'')+'<div><h1>'+title+'</h1><p>'+desc+'</p></div></div>'}
 async function renderSubjects(){
  bank.innerHTML=head("প্রশ্ন ব্যাংক","বিষয় নির্বাচন করে অধ্যায়ভিত্তিক MCQ অনুশীলন করুন",false)+'<div class="empty-bank">প্রকাশিত প্রশ্নের বিষয় লোড হচ্ছে…</div>';
