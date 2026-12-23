@@ -27,6 +27,37 @@ async function renderHomeSubjects(){
   host.querySelectorAll("[data-home-subject]").forEach(b=>b.onclick=async()=>{const id=b.dataset.homeSubject;home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();setNav("bank");await renderSubjects();bank.querySelector('[data-subject-id="'+id+'"]')?.click()});
  }catch(error){console.error("Home subjects load failed:",error);host.innerHTML='<div class="empty-bank">বিষয় লোড করা যায়নি। আবার চেষ্টা করুন।</div>'}
 }
+
+async function renderHomeChapters(){
+ const host=$("#homeChapters");if(!host)return;
+ host.innerHTML='<div class="empty-bank">অধ্যায় লোড হচ্ছে…</div>';
+ try{
+  const all=await loadPublishedQuestions(),groups=new Map();
+  all.forEach(q=>{
+   const sid=q.subjectId||"",chapter=String(q.chapter||"").trim();if(!sid||!chapter)return;
+   if(!groups.has(sid))groups.set(sid,{id:sid,name:subjectLabels[sid]||q.subjectName||sid,chapters:new Map(),total:0});
+   const subject=groups.get(sid);subject.total++;
+   if(!subject.chapters.has(chapter))subject.chapters.set(chapter,{name:chapter,questions:[],examCount:0});
+   const item=subject.chapters.get(chapter);item.questions.push(q);
+   item.examCount+=Array.isArray(q.examAppearances)&&q.examAppearances.length?q.examAppearances.length:(q.exam?1:0);
+  });
+  const ordered=[...groups.values()].sort((a,b)=>{const ai=subjects.findIndex(x=>x.id===a.id),bi=subjects.findIndex(x=>x.id===b.id);if(ai>=0||bi>=0)return (ai<0?999:ai)-(bi<0?999:bi);return a.name.localeCompare(b.name,"bn")});
+  const html=ordered.map((g,si)=>{
+   const chapters=[...g.chapters.values()].sort((a,b)=>a.name.localeCompare(b.name,"bn"));
+   const rows=chapters.map((ch,ci)=>'<details class="home-chapter-item" '+(si===0&&ci===0?'open':'')+'><summary><span class="home-chapter-symbol">'+String(ci+1).toLocaleString("bn-BD")+'</span><span class="home-chapter-copy"><b>'+escapeHTML(ch.name)+'</b><small>মোট '+ch.questions.length.toLocaleString("bn-BD")+'টি প্রশ্ন · পরীক্ষায় এসেছে '+ch.examCount.toLocaleString("bn-BD")+' বার</small></span><span class="home-chapter-chevron">⌄</span></summary><div class="home-chapter-detail"><p>এই অধ্যায়ের প্রকাশিত MCQ ও পরীক্ষায় আসার তথ্য একসঙ্গে দেখুন।</p><button type="button" class="home-chapter-practice" data-home-chapter="'+si+'-'+ci+'">প্রশ্ন অনুশীলন করুন <span>→</span></button></div></details>').join("");
+   return '<section class="home-chapter-subject"><button class="home-chapter-subject-head" type="button" aria-expanded="'+(si===0?'true':'false')+'" data-home-chapter-subject="'+si+'"><span class="home-chapter-subject-icon">'+escapeHTML((subjects.find(x=>x.id===g.id)||{}).icon||"📘")+'</span><span class="home-chapter-subject-title"><b>'+escapeHTML(g.name)+'</b><small>'+chapters.length.toLocaleString("bn-BD")+'টি অধ্যায় · '+g.total.toLocaleString("bn-BD")+'টি প্রশ্ন</small></span><span class="home-chapter-chevron">⌄</span></button><div class="home-chapter-subject-body" '+(si===0?'':'hidden')+'>'+rows+'</div></section>';
+  }).join("");
+  host.innerHTML=html||'<div class="empty-bank">এখনো কোনো বিষয়ে প্রকাশিত অধ্যায় পাওয়া যায়নি।</div>';
+  host.querySelectorAll("[data-home-chapter-subject]").forEach(button=>button.addEventListener("click",()=>{const body=button.nextElementSibling,open=button.getAttribute("aria-expanded")==="true";button.setAttribute("aria-expanded",String(!open));body.hidden=open}));
+  host.querySelectorAll("[data-home-chapter]").forEach(button=>button.addEventListener("click",()=>{
+   const [si,ci]=button.dataset.homeChapter.split("-").map(Number),g=ordered[si],chapter=[...g.chapters.values()].sort((a,b)=>a.name.localeCompare(b.name,"bn"))[ci];
+   if(!chapter)return;
+   showBank();
+   renderBankQuestionList(chapter.questions,g.name+" · "+chapter.name,()=>showHome());
+  }));
+ }catch(error){console.error("Home chapter index load failed:",error);host.innerHTML='<div class="empty-bank">অধ্যায় লোড করা যায়নি। আবার চেষ্টা করুন।</div>'}
+}
+
 function head(title,desc,back=true){return '<div class="view-head">'+(back?'<button class="back-btn" id="goBack">← ফিরে যান</button>':'')+'<div><h1>'+title+'</h1><p>'+desc+'</p></div></div>'}
 const institutionLabels={bcs_preliminary:"বিসিএস প্রিলিমিনারি",bcs_written:"বিসিএস লিখিত",bcs:"বিসিএস",primary:"প্রাইমারি",ntrca:"শিক্ষক নিবন্ধন",bank:"ব্যাংক",ministry:"মন্ত্রণালয় ও অধিদপ্তর",railway:"বাংলাদেশ রেলওয়ে",police:"বাংলাদেশ পুলিশ",armed_forces:"সশস্ত্র বাহিনী",health:"স্বাস্থ্য অধিদপ্তর",dpe:"প্রাথমিক শিক্ষা অধিদপ্তর",food:"খাদ্য অধিদপ্তর",lged:"স্থানীয় সরকার প্রকৌশল অধিদপ্তর",acc:"দুর্নীতি দমন কমিশন",election:"নির্বাচন কমিশন",agriculture:"কৃষি সম্প্রসারণ অধিদপ্তর",social_services:"সমাজসেবা অধিদপ্তর",postal:"ডাক অধিদপ্তর",education:"শিক্ষা অধিদপ্তর"};
 const institutionCatalog=["bcs_preliminary","bcs_written","bcs","primary","ntrca","bank","ministry","railway","police","armed_forces","health","dpe","food","lged","acc","election","agriculture","social_services","postal","education"];
@@ -374,6 +405,7 @@ try{
 }catch(error){console.error("ChakriQ Firebase initialization failed:",error);notify("Firebase সংযোগ স্থাপন করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।")}
 
 renderHomeSubjects();
+renderHomeChapters();
 let authMode="login";
 function authErrorMessage(error){
  const messages={"auth/invalid-email":"সঠিক ইমেইল ঠিকানা লিখুন।","auth/user-not-found":"এই ইমেইলে কোনো অ্যাকাউন্ট পাওয়া যায়নি।","auth/wrong-password":"পাসওয়ার্ড সঠিক নয়।","auth/invalid-credential":"ইমেইল অথবা পাসওয়ার্ড সঠিক নয়।","auth/email-already-in-use":"এই ইমেইলে আগে থেকেই অ্যাকাউন্ট আছে। লগইন করুন।","auth/weak-password":"পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।","auth/too-many-requests":"অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।","auth/network-request-failed":"ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।","auth/operation-not-allowed":"Firebase Console-এ Email/Password sign-in চালু নেই।"};
