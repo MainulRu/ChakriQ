@@ -14,3 +14,12 @@ binding = "AI"
 binding = "OTP_DB"
 database_name = "chakriq-auth-otp-db"
 database_id = "84cdcc63-22a7-4906-b83e-8f2d9282f8b7"
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+invocation_logs = true
+persist = true
