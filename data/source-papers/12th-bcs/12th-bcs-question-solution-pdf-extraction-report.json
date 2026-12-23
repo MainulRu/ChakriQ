@@ -1,0 +1,44 @@
+{
+  "source_pdf": "data/source-papers/12th-bcs/12th-bcs-question-solution-pdf.pdf",
+  "page_count": 11,
+  "native_text_characters": 30195,
+  "ocr_characters": 28299,
+  "question_markers_detected": 99,
+  "structured_parse_source": "native",
+  "complete_four_option_questions": 98,
+  "questions_with_answer_key": 99,
+  "subject_detection": "explicit_subject_distribution",
+  "subject_distribution": [
+    {
+      "subject": "বাংলা",
+      "question_count": 37
+    },
+    {
+      "subject": "সাধারণ বিজ্ঞান",
+      "question_count": 17
+    },
+    {
+      "subject": "ইংরেজি",
+      "question_count": 16
+    },
+    {
+      "subject": "গাণিতিক যুক্তি ও গণিত",
+      "question_count": 16
+    },
+    {
+      "subject": "আন্তর্জাতিক বিষয়াবলি",
+      "question_count": 13
+    }
+  ],
+  "questions_with_subject": 99,
+  "outputs": [
+    "data/source-papers/12th-bcs/12th-bcs-question-solution-pdf.txt",
+    "data/source-papers/12th-bcs/12th-bcs-question-solution-pdf-ocr.txt",
+    "data/source-papers/12th-bcs/12th-bcs-question-solution-pdf-ocr-psm3.txt",
+    "data/source-papers/12th-bcs/12th-bcs-question-solution-pdf-ocr-psm4.txt",
+    "data/source-papers/12th-bcs/12th-bcs-question-solution-pdf-questions-draft.json",
+    "data/question-csv/12th-bcs/12th-bcs-question-solution-pdf-questions-draft.csv",
+    "data/source-papers/12th-bcs/12th-bcs-question-solution-pdf-extraction-report.json"
+  ],
+  "warning": "OCR and parsed question data are drafts. Verify question text, options, answer and explanation before publishing."
+}

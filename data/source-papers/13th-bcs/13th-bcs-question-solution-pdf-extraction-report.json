@@ -1,0 +1,48 @@
+{
+  "source_pdf": "data/source-papers/13th-bcs/13th-bcs-question-solution-pdf.pdf",
+  "page_count": 12,
+  "native_text_characters": 31539,
+  "ocr_characters": 29871,
+  "question_markers_detected": 100,
+  "structured_parse_source": "native",
+  "complete_four_option_questions": 100,
+  "questions_with_answer_key": 100,
+  "subject_detection": "explicit_subject_distribution",
+  "subject_distribution": [
+    {
+      "subject": "বাংলা",
+      "question_count": 40
+    },
+    {
+      "subject": "আন্তর্জাতিক বিষয়াবলি",
+      "question_count": 20
+    },
+    {
+      "subject": "ইংরেজি",
+      "question_count": 20
+    },
+    {
+      "subject": "সাধারণ বিজ্ঞান",
+      "question_count": 10
+    },
+    {
+      "subject": "গাণিতিক যুক্তি ও গণিত",
+      "question_count": 9
+    },
+    {
+      "subject": "মানসিক দক্ষতা ও অ্যানালিটিক্যাল",
+      "question_count": 1
+    }
+  ],
+  "questions_with_subject": 100,
+  "outputs": [
+    "data/source-papers/13th-bcs/13th-bcs-question-solution-pdf.txt",
+    "data/source-papers/13th-bcs/13th-bcs-question-solution-pdf-ocr.txt",
+    "data/source-papers/13th-bcs/13th-bcs-question-solution-pdf-ocr-psm3.txt",
+    "data/source-papers/13th-bcs/13th-bcs-question-solution-pdf-ocr-psm4.txt",
+    "data/source-papers/13th-bcs/13th-bcs-question-solution-pdf-questions-draft.json",
+    "data/question-csv/13th-bcs/13th-bcs-question-solution-pdf-questions-draft.csv",
+    "data/source-papers/13th-bcs/13th-bcs-question-solution-pdf-extraction-report.json"
+  ],
+  "warning": "OCR and parsed question data are drafts. Verify question text, options, answer and explanation before publishing."
+}
