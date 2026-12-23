@@ -100,7 +100,7 @@ $("#saveBulk").onclick=async()=>{
    const existing=existingBySubject.get(sid).get(key);
    if(existing){
     const meta=q.importMetadata||bulkExamMeta||examMeta||{},appearance=appearanceFor(meta);
-    if(appearance)historyJobs.push({doc:existing,appearance});
+    if(appearance)historyJobs.push({doc:existing,appearance,meta});
     else duplicates++;
     continue;
    }
@@ -122,13 +122,16 @@ $("#saveBulk").onclick=async()=>{
     const current=job.doc.data()||{};
     const base=Array.isArray(current.examAppearances)?current.examAppearances:(current.exam?[current.exam]:[]);
     const merged=mergeAppearanceList(base,job.appearance);
-    if(merged.added)historyUpdates.push({ref:job.doc.ref,list:merged.list});
+    const meta=job.meta||{};
+    const nextExam=meta.name?meta:null;
+    const examChanged=JSON.stringify(current.exam||null)!==JSON.stringify(nextExam)||String(current.examCategory||"")!==String(meta.categoryId||"");
+    if(merged.added||examChanged)historyUpdates.push({ref:job.doc.ref,list:merged.list,exam:nextExam,examCategory:meta.categoryId||""});
     else duplicates++;
    }catch(err){failed++;failureDetails.push("পুরোনো প্রশ্ন "+job.doc.id+": "+(err.code||"")+" "+err.message);console.error("Exam appearance preparation failed:",job.doc.id,err)}
   }
   for(let i=0;i<historyUpdates.length;i+=400){
    const chunk=historyUpdates.slice(i,i+400),batch=db.batch();
-   chunk.forEach(item=>batch.update(item.ref,{examAppearances:item.list}));
+   chunk.forEach(item=>batch.update(item.ref,{examAppearances:item.list,exam:item.exam,examCategory:item.examCategory}));
    try{await batch.commit();historyUpdated+=chunk.length}
    catch(err){failed+=chunk.length;failureDetails.push("পুরোনো প্রশ্নের ইতিহাস batch: "+(err.code||"")+" "+err.message);console.error("Exam appearance batch failed:",err)}
   }
