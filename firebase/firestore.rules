@@ -80,31 +80,38 @@ service cloud.firestore {
           && request.resource.data.options.D is string && request.resource.data.options.D.size() > 0
           && exists(/databases/$(database)/documents/questionAnswers/$(questionId))
           && get(/databases/$(database)/documents/questionAnswers/$(questionId)).data.correctOptionKey in ['A', 'B', 'C', 'D']));
-      allow update: if (canManageQuestionContent()
-        || (request.auth.token.admin == true && role() == "question_editor"
-          && request.resource.data.status == resource.data.status
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["subjectId", "subject", "chapter", "questionText", "questionNumber", "options", "explanation", "difficulty", "updatedAt", "sourceMetadata", "exam", "examCategory", "examAppearances"]))
-        || (request.auth.token.admin == true && role() == "moderator"
-          && request.resource.data.status in ["draft", "review"]
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "verificationStatus", "verifiedBy", "verifiedAt", "updatedAt", "reviewedBy"])))
-        && request.resource.data.status in ['draft', 'review', 'published']
-        && request.resource.data.answerKeySeparated == true
-        && request.resource.data.questionText is string
-        && request.resource.data.questionText.size() > 0
-        && request.resource.data.questionText.size() <= 2000
-        && request.resource.data.subjectId is string
-        && request.resource.data.chapter is string
-        && request.resource.data.options is map
-        && request.resource.data.options.keys().hasAll(['A', 'B', 'C', 'D'])
-        && !request.resource.data.keys().hasAny(['correctOptionKey'])
-        && (request.resource.data.status != 'published' || (request.resource.data.verificationStatus == 'verified'
-          && request.resource.data.chapter.size() > 0
-          && request.resource.data.options.A is string && request.resource.data.options.A.size() > 0
-          && request.resource.data.options.B is string && request.resource.data.options.B.size() > 0
-          && request.resource.data.options.C is string && request.resource.data.options.C.size() > 0
-          && request.resource.data.options.D is string && request.resource.data.options.D.size() > 0
-          && exists(/databases/$(database)/documents/questionAnswers/$(questionId))
-          && get(/databases/$(database)/documents/questionAnswers/$(questionId)).data.correctOptionKey in ['A', 'B', 'C', 'D']));
+      // Super Admin may update only exam-history metadata on existing questions.
+      // This narrow path avoids re-validating legacy question content during CSV history merges.
+      allow update: if (isSuperAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["examAppearances", "exam", "examCategory"])
+        && request.resource.data.examAppearances is list
+        && (request.resource.data.exam is map || request.resource.data.exam == null)
+        && request.resource.data.examCategory is string)
+        || ((canManageQuestionContent()
+          || (request.auth.token.admin == true && role() == "question_editor"
+            && request.resource.data.status == resource.data.status
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["subjectId", "subject", "chapter", "questionText", "questionNumber", "options", "explanation", "difficulty", "updatedAt", "sourceMetadata", "exam", "examCategory", "examAppearances"]))
+          || (request.auth.token.admin == true && role() == "moderator"
+            && request.resource.data.status in ["draft", "review"]
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "verificationStatus", "verifiedBy", "verifiedAt", "updatedAt", "reviewedBy"])))
+          && request.resource.data.status in ['draft', 'review', 'published']
+          && request.resource.data.answerKeySeparated == true
+          && request.resource.data.questionText is string
+          && request.resource.data.questionText.size() > 0
+          && request.resource.data.questionText.size() <= 2000
+          && request.resource.data.subjectId is string
+          && request.resource.data.chapter is string
+          && request.resource.data.options is map
+          && request.resource.data.options.keys().hasAll(['A', 'B', 'C', 'D'])
+          && !request.resource.data.keys().hasAny(['correctOptionKey'])
+          && (request.resource.data.status != 'published' || (request.resource.data.verificationStatus == 'verified'
+            && request.resource.data.chapter.size() > 0
+            && request.resource.data.options.A is string && request.resource.data.options.A.size() > 0
+            && request.resource.data.options.B is string && request.resource.data.options.B.size() > 0
+            && request.resource.data.options.C is string && request.resource.data.options.C.size() > 0
+            && request.resource.data.options.D is string && request.resource.data.options.D.size() > 0
+            && exists(/databases/$(database)/documents/questionAnswers/$(questionId))
+            && get(/databases/$(database)/documents/questionAnswers/$(questionId)).data.correctOptionKey in ['A', 'B', 'C', 'D'])));
       allow delete: if canManageQuestionContent();
     }
 
