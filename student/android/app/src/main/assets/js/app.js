@@ -148,7 +148,9 @@ async function openChapter(i){
   renderQuestion(chapter,items,0);
  }catch(error){console.error("Question bank load failed:",error);chapterFrame(chapter,"প্রশ্ন লোড করা যায়নি।",'<div class="empty-bank">প্রশ্ন ব্যাংকের সঙ্গে সংযোগ করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।<br><br><button class="primary-btn" id="retryQuestions">আবার চেষ্টা করুন</button></div>');$("#retryQuestions").onclick=()=>{publishedQuestionsCache=null;openChapter(i)}}
 }
-function displayExamName(e){const raw=String(e?.name||"");const m=raw.match(/^(\d+)(?:st|nd|rd|th|তম)\\s*(BCS)$/i);if(!m)return raw;const bn=m[1].replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);return bn+"তম BCS"}
+function displayExamName(e){const raw=String(e?.name||"").trim();const m=raw.match(/^(\d+)(?:st|nd|rd|th|তম)?\s*(?:BCS|বিসিএস)$/i);if(!m)return raw;const bn=m[1].replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);return bn+"তম BCS"}
+function questionExamAppearances(q){const items=[...(Array.isArray(q?.examAppearances)?q.examAppearances:[]),...(q?.exam?[q.exam]:[])];return sortExamAppearances(items)}
+function examDateSortValue(e){const raw=String(e?.date||"").trim();let m;if((m=raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/)))return Date.UTC(+m[1],+m[2]-1,+m[3]);if((m=raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)))return Date.UTC(+m[3],+m[1]-1,+m[2]);const year=Number(e?.year);return Number.isFinite(year)&&year>0?Date.UTC(year,0,1):0}
 function displayExamYear(e){const knownBcsYears={"10":1989,"12":1991,"13":1992};const ordinal=String(e?.name||"").match(/^(\d+)(?:st|nd|rd|th|তম)?\\s*BCS$/i);return e?.year||(ordinal?knownBcsYears[ordinal[1]]:null)||""}
 function sortExamAppearances(items){const seen=new Set();return (Array.isArray(items)?items:[]).filter(e=>{const key=String(e.appearanceId||[e.categoryId||"",e.name||"",e.year||"",e.stage||"",e.set||""].join("|")).toLocaleLowerCase();if(seen.has(key))return false;seen.add(key);return true}).sort((a,b)=>{const av=String(a.date||displayExamYear(a)||"");const bv=String(b.date||displayExamYear(b)||"");return bv.localeCompare(av,undefined,{numeric:true})||String(b.name||"").localeCompare(String(a.name||""),"bn",{numeric:true})})}
 function renderQuestion(chapter,items,index){
@@ -267,11 +269,11 @@ async function loadPreviousQuestions(){
  try{
   const all=await loadPublishedQuestions(),groups=new Map();
   all.forEach(q=>{
-   const appearances=q.examAppearances?.length?q.examAppearances:(q.exam?[q.exam]:[]);
+   const appearances=questionExamAppearances(q);
    appearances.forEach(e=>{
     if(!e||!e.name)return;
-    const k=[q.examCategory||"uncategorized",e.name,e.year||"",e.stage||"",e.set||"",q.subjectId].join("|");
-    if(!groups.has(k))groups.set(k,{exam:e,categoryId:q.examCategory||"",subjectId:q.subjectId,questions:[]});
+    const k=[e.categoryId||q.examCategory||"uncategorized",e.name,e.year||"",e.stage||"",e.set||"",q.subjectId].join("|");
+    if(!groups.has(k))groups.set(k,{exam:e,categoryId:e.categoryId||q.examCategory||"",subjectId:q.subjectId,questions:[]});
     if(!groups.get(k).questions.some(x=>x.id===q.id))groups.get(k).questions.push(q);
    });
   });
