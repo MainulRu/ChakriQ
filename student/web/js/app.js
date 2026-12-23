@@ -7,7 +7,7 @@ const subjects=[
 {id:"ict",name:"কম্পিউটার",sub:"ICT ও প্রযুক্তি",icon:"⌘",chapters:["কম্পিউটার বেসিক","তথ্য ও যোগাযোগ প্রযুক্তি"]}
 ];
 let publishedQuestionsCache=null;
-const bengaliOne=new Intl.NumberFormat("bn-BD").format(1);function formatOnlyOne(value){const n=Number(value);return n===1?bengaliOne:String(value??0)}
+const bengaliOne=new Intl.NumberFormat("bn-BD").format(1);function formatOnlyOne(value){const n=Number(value);return (n===1?bengaliOne:String(value??0)).replace(/১/g,bengaliOne)}
 const $=s=>document.querySelector(s),home=$("#homeView"),bank=$("#bankView"),toast=$("#toast");let activeSubject=null,toastTimer;
 function notify(t){toast.textContent=t;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2200)}
 $("#todayDate").textContent=new Intl.DateTimeFormat("bn-BD",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
@@ -225,7 +225,7 @@ function formatMathHTML(value){
   return escapeHTML(s);
  }).join("");
 }
-function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escapeHTML(value){return String(value??"").replace(/১/g,bengaliOne).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function loadPublishedQuestions(subjectIdFilter="",chapterFilter=""){
  if(!cqDb)throw new Error("প্রশ্ন ব্যাংকের ডেটাবেস সংযোগ পাওয়া যায়নি।");
  const cacheKey=[subjectIdFilter,chapterFilter].join("|");
