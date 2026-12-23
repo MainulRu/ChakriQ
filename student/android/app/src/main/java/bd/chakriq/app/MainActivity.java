@@ -24,6 +24,11 @@ public class MainActivity extends Activity {
             .build();
 
         webView = new WebView(this);
+        // Keep normal text selection/copy, but disable Android smart text classification
+        // that adds the Google “Tap to see search results” overlay on selected MathJax text.
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            webView.setTextClassifier(null);
+        }
         webView.setBackgroundColor(Color.WHITE);
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
