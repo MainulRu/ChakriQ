@@ -84,7 +84,61 @@ $("#latestGithubCsvLink")?.addEventListener("click",async e=>{e.preventDefault()
 $("#sheetFile").onchange=async e=>{try{bulkExamMeta=null;$("#saveBulk").textContent="বৈধ প্রশ্নগুলো খসড়া করুন";const file=e.target.files[0];if(!file)return;const wb=XLSX.read(await file.arrayBuffer(),{type:"array"});const data=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""});const normalized=data.map(normalize),invalidRows=normalized.map((q,i)=>({q,row:i+2,reasons:invalidReasons(q)})).filter(x=>x.reasons.length);bulkInvalidCount=invalidRows.length;bulkRows=normalized.filter(valid);$("#bulkPreview").innerHTML='<p>মোট '+data.length+'টি row · বৈধ '+bulkRows.length+'টি · অবৈধ '+bulkInvalidCount+'টি</p><div class="preview"><table><thead><tr><th>বিষয়</th><th>অধ্যায়</th><th>প্রশ্ন</th><th>উত্তর</th></tr></thead><tbody>'+bulkRows.slice(0,8).map(q=>'<tr><td>'+esc(q.subject)+'</td><td>'+esc(q.chapter)+'</td><td>'+esc(q.question)+'</td><td>'+q.correctOptionKey+'</td></tr>').join("")+'</tbody></table></div>'+(invalidRows.length?'<h4>অবৈধ row-এর কারণ</h4><div class="preview"><table><thead><tr><th>Excel row</th><th>প্রশ্ন</th><th>সমস্যা</th></tr></thead><tbody>'+invalidRows.map(x=>'<tr><td>'+x.row+'</td><td>'+esc(x.q.question||"(প্রশ্ন ফাঁকা)")+'</td><td>'+esc(x.reasons.join(", "))+"</td></tr>").join("")+'</tbody></table></div>':"");$("#saveBulk").disabled=!bulkRows.length;msg("#bulkMsg","ফাইল যাচাই হয়েছে। অবৈধ row-এর কারণ Preview-তে দেখানো হয়েছে। আমদানির আগে নমুনা দেখে নিন।")}catch(err){msg("#bulkMsg",err.message,true)}};
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 $("#downloadTemplate").onclick=()=>{const ws=XLSX.utils.aoa_to_sheet([headers,["বাংলা","ব্যাকরণ","বাংলা ভাষার আদি নিদর্শন কোনটি?","চর্যাপদ","শ্রীকৃষ্ণকীর্তন","মঙ্গলকাব্য","গীতগোবিন্দ","A","চর্যাপদ প্রাচীন নিদর্শন।","easy","1"]]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Questions");XLSX.writeFile(wb,"chakriq-questions-template.xlsx")};
-$("#saveBulk").onclick=async()=>{const b=$("#saveBulk");b.disabled=true;let saved=0,duplicates=0,failed=0;try{const subjectIds=[...new Set(bulkRows.map(q=>subjectId(q.subject)))],known=new Map();for(const sid of subjectIds)known.set(sid,await existingQuestionKeys(sid));const pending=[];for(const q of bulkRows){const sid=subjectId(q.subject),key=normText(q.question),keys=known.get(sid);if(keys.has(key)){duplicates++;continue}keys.add(key);pending.push(docData({...q,source:q.source||"bulk-import"}))}for(let i=0;i<pending.length;i+=225){const chunk=pending.slice(i,i+225),batch=db.batch();for(const data of chunk){const ref=db.collection("questions").doc();batch.set(ref,data);const original=bulkRows.find(q=>subjectId(q.subject)===data.subjectId&&normText(q.question)===normText(data.questionText));if(original)batch.set(db.collection("questionAnswers").doc(ref.id),answerData(original));}try{await batch.commit();saved+=chunk.length}catch(err){failed+=chunk.length;console.error("Bulk import batch failed:",err)}}msg("#bulkMsg",saved+"টি খসড়া সংরক্ষিত, "+duplicates+"টি একই প্রশ্ন বাদ, "+bulkInvalidCount+"টি অবৈধ row, "+failed+"টি সংরক্ষণ ব্যর্থ।",failed>0)}catch(err){msg("#bulkMsg","আমদানি করা যায়নি: "+err.message,true)}finally{bulkRows=[];bulkInvalidCount=0;bulkExamMeta=null;$("#saveBulk").disabled=true;$("#saveBulk").textContent="বৈধ প্রশ্নগুলো খসড়া করুন";$("#bulkPreview").innerHTML="";$("#sheetFile").value=""}};
+$("#saveBulk").onclick=async()=>{
+ const b=$("#saveBulk");b.disabled=true;
+ let saved=0,historyUpdated=0,duplicates=0,failed=0;
+ try{
+  const subjectIds=[...new Set(bulkRows.map(q=>subjectId(q.subject)))],existingBySubject=new Map();
+  for(const sid of subjectIds)existingBySubject.set(sid,await existingQuestionDocs(sid));
+  const seenInFile=new Set(),pending=[],historyJobs=[];
+  for(const q of bulkRows){
+   const sid=subjectId(q.subject),key=normText(q.question),uniqueKey=sid+"|"+key;
+   if(seenInFile.has(uniqueKey)){duplicates++;continue}
+   seenInFile.add(uniqueKey);
+   const existing=existingBySubject.get(sid).get(key);
+   if(existing){
+    const meta=q.importMetadata||bulkExamMeta||examMeta||{},appearance=appearanceFor(meta);
+    if(appearance)historyJobs.push({id:existing.id,appearance});
+    else duplicates++;
+    continue;
+   }
+   pending.push({question:q,data:docData({...q,source:q.source||"bulk-import"})});
+  }
+  for(let i=0;i<pending.length;i+=225){
+   const chunk=pending.slice(i,i+225),batch=db.batch();
+   for(const item of chunk){
+    const ref=db.collection("questions").doc();
+    batch.set(ref,item.data);
+    batch.set(db.collection("questionAnswers").doc(ref.id),answerData(item.question));
+   }
+   try{await batch.commit();saved+=chunk.length}
+   catch(err){failed+=chunk.length;console.error("Bulk import batch failed:",err)}
+  }
+  let nextJob=0;
+  const workers=Array.from({length:Math.min(8,historyJobs.length)},async()=>{
+   while(nextJob<historyJobs.length){
+    const job=historyJobs[nextJob++];
+    try{
+     const ref=db.collection("questions").doc(job.id);
+     const added=await db.runTransaction(async tx=>{
+      const snap=await tx.get(ref);
+      if(!snap.exists)return false;
+      const current=snap.data()||{};
+      const base=Array.isArray(current.examAppearances)?current.examAppearances:(current.exam?[current.exam]:[]);
+      const merged=mergeAppearanceList(base,job.appearance);
+      if(!merged.added)return false;
+      tx.update(ref,{examAppearances:merged.list});
+      return true;
+     });
+     if(added)historyUpdated++;else duplicates++;
+    }catch(err){failed++;console.error("Exam appearance update failed:",job.id,err)}
+   }
+  });
+  await Promise.all(workers);
+  msg("#bulkMsg",saved+"টি নতুন প্রশ্ন খসড়া সংরক্ষিত, "+historyUpdated+"টি পুরোনো প্রশ্নের পরীক্ষার ইতিহাস আপডেট, "+duplicates+"টি পুনরাবৃত্তি বাদ, "+bulkInvalidCount+"টি অবৈধ row, "+failed+"টি সংরক্ষণ ব্যর্থ।",failed>0);
+ }catch(err){msg("#bulkMsg","আমদানি করা যায়নি: "+err.message,true)}
+ finally{bulkRows=[];bulkInvalidCount=0;bulkExamMeta=null;$("#saveBulk").disabled=true;$("#saveBulk").textContent="বৈধ প্রশ্নগুলো খসড়া করুন";$("#bulkPreview").innerHTML="";$("#sheetFile").value=""}
+};
 async function loadInstitutions(){
  const box=$("#institutionList"),select=$("#examCategory");if(!box)return;
  try{
