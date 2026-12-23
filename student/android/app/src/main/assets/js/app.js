@@ -47,17 +47,14 @@ async function renderSubjects(){
 async function openSubject(id){
  activeSubject=publishedSubjectCatalog.find(s=>s.id===id)||subjects.find(s=>s.id===id);
  if(!activeSubject){renderSubjects();return}
- bank.innerHTML='<div class="empty-bank">অধ্যায় লোড হচ্ছে…</div>';
+ bank.innerHTML='<div class="empty-bank">প্রশ্ন লোড হচ্ছে…</div>';
  try{
-  const all=await loadPublishedQuestions(),items=all.filter(q=>q.subjectId===id),chapters=new Map();
-  items.forEach(q=>{const name=String(q.chapter||"").trim()||"অন্যান্য";chapters.set(name,(chapters.get(name)||0)+1)});
-  activeSubject.chapters=[...chapters.keys()].sort((x,y)=>x.localeCompare(y,"bn"));
-  const cards=activeSubject.chapters.map((name,i)=>'<button class="chapter-tile" type="button" data-open-chapter="'+i+'"><span class="tile-symbol">'+(i+1)+'</span><span class="chapter-meta"><b>'+escapeHTML(name)+'</b><small>'+chapters.get(name)+'টি প্রশ্ন</small></span><span class="arrow">›</span></button>').join("");
-  bank.innerHTML=head(escapeHTML(activeSubject.name),items.length+'টি প্রকাশিত প্রশ্ন · '+chapters.size+'টি অধ্যায়',true)+(cards?'<div class="chapter-list">'+cards+'</div>':'<div class="empty-bank">এই বিষয়ে এখনো কোনো প্রকাশিত MCQ নেই।</div>');
-  $("#goBack").onclick=renderSubjects;
-  bank.querySelectorAll("[data-open-chapter]").forEach(b=>b.onclick=()=>openChapter(Number(b.dataset.openChapter)));
- }catch(error){console.error("Subject chapter list load failed:",error);bank.innerHTML=head(escapeHTML(activeSubject.name),"অধ্যায় লোড করা যায়নি",true)+'<div class="empty-bank">আবার চেষ্টা করুন।<br><br><button class="primary-btn" id="retrySubjectQuestions">আবার চেষ্টা করুন</button></div>';$("#goBack").onclick=renderSubjects;$("#retrySubjectQuestions").onclick=()=>{publishedQuestionsCache=null;openSubject(id)}}
+  const all=await loadPublishedQuestions(),items=all.filter(q=>q.subjectId===id);
+  if(!items.length){bank.innerHTML=head(escapeHTML(activeSubject.name),"০টি প্রকাশিত প্রশ্ন",true)+'<div class="empty-bank">এই বিষয়ে এখনো কোনো প্রকাশিত MCQ নেই।</div>';$("#goBack").onclick=renderSubjects;return}
+  renderSubjectQuestionList(items);
+ }catch(error){console.error("Subject questions load failed:",error);bank.innerHTML=head(escapeHTML(activeSubject.name),"প্রশ্ন লোড করা যায়নি",true)+'<div class="empty-bank">আবার চেষ্টা করুন।<br><br><button class="primary-btn" id="retrySubjectQuestions">আবার চেষ্টা করুন</button></div>';$("#goBack").onclick=renderSubjects;$("#retrySubjectQuestions").onclick=()=>{publishedQuestionsCache=null;openSubject(id)}}
 }
+
 function renderSubjectQuestionList(items){
  const labels={A:"ক",B:"খ",C:"গ",D:"ঘ"};
  const cards=items.map((q,i)=>'<article class="mcq-card cq-bank-mcq" data-subject-question="'+escapeHTML(q.id)+'"><div class="question-meta"><span class="meta-chip">'+(i+1)+'.</span><span class="meta-chip">'+escapeHTML(q.chapter)+'</span><span class="meta-chip">'+escapeHTML(q.difficulty||"সাধারণ")+'</span></div><h2 class="question-text">'+escapeHTML(q.question)+'</h2><div class="answer-list">'+Object.entries(q.options).map(([k,v])=>'<button class="answer-option" type="button" data-subject-answer="'+k+'"><span class="option-key">'+labels[k]+'</span>'+escapeHTML(v)+'</button>').join("")+'</div><div class="answer-feedback" data-subject-feedback></div></article>').join("");
