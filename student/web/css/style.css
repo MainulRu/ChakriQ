@@ -467,3 +467,9 @@ html[data-theme="dark"] .home-topic-row{border-color:#403651}
 .subject-grid,.subject-grid .subject-card{min-width:0;max-width:100%}
 .subject-grid .subject-card>span:nth-child(2){flex:1 1 0%;min-width:0;overflow-wrap:normal;word-break:normal}.subject-grid .subject-card>span:nth-child(2) b{white-space:normal;overflow-wrap:normal;word-break:keep-all}
 .subject-grid .subject-card .subject-count{flex:0 1 58px;min-width:0;max-width:58px;white-space:normal;overflow-wrap:anywhere;text-align:right;line-height:1.25}
+
+/* Keep subject names on one line; place question count below the card content. */
+.subject-grid .subject-card{position:relative;align-items:center;padding-bottom:29px}
+.subject-grid .subject-card>span:nth-child(2){flex:1 1 auto;min-width:0;overflow:hidden}
+.subject-grid .subject-card>span:nth-child(2) b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:normal;font-size:clamp(11px,3.2vw,14px);line-height:1.35}
+.subject-grid .subject-card .subject-count{position:absolute;right:10px;bottom:7px;margin:0;max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;font-size:9px;line-height:1.2}
