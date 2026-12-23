@@ -230,13 +230,26 @@ async function loadPublishedQuestions(subjectIdFilter="",chapterFilter=""){
  const cacheKey=[subjectIdFilter,chapterFilter].join("|");
  if(!publishedQuestionsCache)publishedQuestionsCache=new Map();
  if(publishedQuestionsCache.has(cacheKey))return publishedQuestionsCache.get(cacheKey);
- let query=cqDb.collection("questions").where("status","==","published").where("answerKeySeparated","==",true);
- if(subjectIdFilter)query=query.where("subjectId","==",subjectIdFilter);
- if(chapterFilter)query=query.where("chapter","==",chapterFilter);
- query=query.orderBy(firebase.firestore.FieldPath.documentId()).limit(1000);
- const docs=[];let snap;
- do{snap=await query.get();docs.push(...snap.docs);if(snap.size===1000)query=query.startAfter(snap.docs[snap.docs.length-1]);}while(snap.size===1000);
- const result=docs.map(doc=>{const d=doc.data()||{},o=d.options||{};return{id:doc.id,subjectId:String(d.subjectId||""),subjectName:String(d.subject||""),chapter:String(d.chapter||""),question:String(d.questionText||""),options:{A:String(o.A||""),B:String(o.B||""),C:String(o.C||""),D:String(o.D||"")},explanation:String(d.explanation||""),difficulty:String(d.difficulty||""),exam:d.exam||null,examCategory:String(d.examCategory||""),examAppearances:Array.isArray(d.examAppearances)?d.examAppearances:(d.exam?[d.exam]:[]),questionNumber:String(d.questionNumber||"")}}).filter(q=>q.subjectId&&q.chapter&&q.question&&["A","B","C","D"].every(k=>q.options[k]));
+ let result;
+ try{
+  let query=cqDb.collection("questions").where("status","==","published").where("answerKeySeparated","==",true);
+  if(subjectIdFilter)query=query.where("subjectId","==",subjectIdFilter);
+  if(chapterFilter)query=query.where("chapter","==",chapterFilter);
+  query=query.orderBy(firebase.firestore.FieldPath.documentId()).limit(1000);
+  const docs=[];let snap;
+  do{snap=await query.get();docs.push(...snap.docs);if(snap.size===1000)query=query.startAfter(snap.docs[snap.docs.length-1]);}while(snap.size===1000);
+  result=docs.map(doc=>{const d=doc.data()||{},o=d.options||{};return{id:doc.id,subjectId:String(d.subjectId||""),subjectName:String(d.subject||""),chapter:String(d.chapter||""),question:String(d.questionText||""),options:{A:String(o.A||""),B:String(o.B||""),C:String(o.C||""),D:String(o.D||"")},explanation:String(d.explanation||""),difficulty:String(d.difficulty||""),exam:d.exam||null,examCategory:String(d.examCategory||""),examAppearances:Array.isArray(d.examAppearances)?d.examAppearances:(d.exam?[d.exam]:[]),questionNumber:String(d.questionNumber||"")}}).filter(q=>q.subjectId&&q.chapter&&q.question&&["A","B","C","D"].every(k=>q.options[k]));
+ }catch(error){
+  const code=String(error?.code||"").toLowerCase(),message=String(error?.message||"");
+  const quota429=code==="resource-exhausted"||code==="8"||error?.status===429||/RESOURCE_EXHAUSTED|HTTP\\s*429|status.?[:=]?\\s*429/i.test(message);
+  if(!quota429)throw error;
+  if(!cqUser)throw error;
+  const idToken=await cqUser.getIdToken();
+  const response=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/list",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({subjectId:subjectIdFilter,chapter:chapterFilter})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||!data.success||!Array.isArray(data.rows))throw Error(data.message||"Cloudflare D1 থেকে প্রশ্ন লোড করা যায়নি।");
+  result=data.rows;
+ }
  publishedQuestionsCache.set(cacheKey,result);return result;
 }
 function chapterFrame(chapter,description,content){bank.innerHTML='<div class="crumbs"><button id="crumbBank">প্রশ্ন ব্যাংক</button> / <button id="crumbSubject">'+escapeHTML(activeSubject.name)+'</button> / '+escapeHTML(chapter)+'</div>'+head(escapeHTML(chapter),description)+content;$("#goBack").onclick=()=>openSubject(activeSubject.id);$("#crumbBank").onclick=renderSubjects;$("#crumbSubject").onclick=()=>openSubject(activeSubject.id)}
