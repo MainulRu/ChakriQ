@@ -407,6 +407,7 @@ html[data-theme="dark"] .answer-option.wrong .option-key{background:#c66b79!impo
 .cq-answer-hint{display:block;margin:18px 0 16px;padding:0;border:0;background:transparent;color:#145a91;font:inherit;font-weight:750;text-align:left}
 .cq-exam-history{margin-top:10px;color:#15558d}
 .cq-exam-history h4{font-size:16px;margin:0 0 7px;font-weight:800}
+.cq-exam-history-number{font-family:Roboto,"Noto Sans Bengali",sans-serif;font-weight:700;font-variant-numeric:lining-nums;letter-spacing:.01em}
 .cq-exam-history-item{padding:8px 0;border-bottom:1px dashed #c8d5e2;font-size:15px;line-height:1.5}
 .cq-exam-history-empty{font-size:13px;color:var(--muted);padding:7px 0}
 .cq-more-exams{margin-top:10px;padding:0;border:0;background:transparent;color:#15558d;text-decoration:underline;font:inherit;font-weight:700}
