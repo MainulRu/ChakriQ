@@ -20,7 +20,7 @@ function showTests(){home.classList.add("view-hidden");bank.classList.add("view-
 function showNotices(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#noticesView").classList.remove("view-hidden");setNav("");loadStudentNotices();window.scrollTo(0,0)}
 function setNav(key){document.querySelectorAll(".bottom-nav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===key))}
 let publishedSubjectCatalog=[];
-async async function renderHomeSubjects(){
+async function renderHomeSubjects(){
  const host=$("#homeSubjects");if(!host)return;host.innerHTML='<div class="empty-bank">বিষয় লোড হচ্ছে…</div>';
  try{
   const all=await loadPublishedQuestions(),groups=new Map();
