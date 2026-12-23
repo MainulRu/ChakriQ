@@ -571,7 +571,7 @@
     },
     {
       "question_number": 38,
-      "question": "হলে x এর মান কত?",
+      "question": "\\(\\log_{\\sqrt{8}} x = 3\\frac{1}{3}\\) হলে x এর মান কত?",
       "option_a": "32",
       "option_b": "8",
       "option_c": "3",
@@ -580,7 +580,7 @@
       "answer_text": "32",
       "explanation": "",
       "review_status": "needs_human_review",
-      "raw_block": "৩৮. হলে x এর মান কত?\nক) 32                                                                খ) 8\nগ) 3                                                                 ঘ) √8\nসঠিক উত্তর: ক) 32",
+      "raw_block": "৩৮. \\(\\log_{\\sqrt{8}} x = 3\\frac{1}{3}\\) হলে x এর মান কত?\nক) 32                                                                খ) 8\nগ) 3                                                                 ঘ) √8\nসঠিক উত্তর: ক) 32",
       "subject": "বাংলা"
     },
     {
