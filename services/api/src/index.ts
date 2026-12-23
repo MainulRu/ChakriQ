@@ -1,4 +1,4 @@
-export interface Env{APP_ENV:string;OTP_DB:D1Database;BREVO_API_KEY:string;BREVO_SENDER_EMAIL:string;FIREBASE_SERVICE_ACCOUNT:string;OPENAI_API_KEY?:string;OPENAI_MODEL?:string;GROQ_API_KEY?:string;GEMINI_API_KEY?:string;AI?:{run:(model:string,input:unknown)=>Promise<any>}}
+export interface Env{APP_ENV:string;OTP_DB:D1Database;CONTENT_DB:D1Database;BREVO_API_KEY:string;BREVO_SENDER_EMAIL:string;FIREBASE_SERVICE_ACCOUNT:string;OPENAI_API_KEY?:string;OPENAI_MODEL?:string;GROQ_API_KEY?:string;GEMINI_API_KEY?:string;AI?:{run:(model:string,input:unknown)=>Promise<any>}}
 const TTL=300,WAIT=60,MAX=5,TOKEN_TTL=600;
 const ALLOWED_ORIGINS=["https://mainulru.github.io","https://appassets.androidplatform.net"];
 const ALLOWED_ORIGIN=ALLOWED_ORIGINS[0];
@@ -46,6 +46,44 @@ async function firestoreGet(env:Env,path:string){
  return await r.json() as any
 }
 function fsString(doc:any,key:string){return doc?.fields?.[key]?.stringValue||""}
+let contentReady:Promise<void>|null=null;
+async function ensureContentSchema(env:Env){
+ if(!contentReady)contentReady=(async()=>{await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS content_questions (id TEXT PRIMARY KEY,question_json TEXT NOT NULL,status TEXT NOT NULL,updated_at TEXT NOT NULL)").run();await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS content_answers (question_id TEXT PRIMARY KEY REFERENCES content_questions(id) ON DELETE CASCADE,correct_option_key TEXT NOT NULL CHECK(correct_option_key IN ('A','B','C','D')),updated_at TEXT NOT NULL)").run();await env.CONTENT_DB.prepare("CREATE INDEX IF NOT EXISTS idx_content_questions_status ON content_questions(status)").run()})();
+ await contentReady;
+}
+async function syncContent(req:Request,env:Env){
+ const who=await firebaseUser(env,bearerToken(req.headers.get("Authorization")||"")||"");
+ if(!who)return respond(req,{success:false,message:"লগইন সেশন মেয়াদোত্তীর্ণ।"},401);
+ if(!who.admin)return respond(req,{success:false,message:"শুধু অনুমোদিত Admin প্রশ্ন সিঙ্ক করতে পারবেন।"},403);
+ const b=await body(req),action=String(b.action||"upsert"),id=String(b.id||"");
+ if(!/^[A-Za-z0-9_-]{1,150}$/.test(id))return respond(req,{success:false,message:"প্রশ্নের ID সঠিক নয়।"},400);
+ await ensureContentSchema(env);
+ if(action==="delete"||action==="unpublish"){
+  await env.CONTENT_DB.prepare("DELETE FROM content_questions WHERE id=?").bind(id).run();
+  return respond(req,{success:true,action});
+ }
+ const q=b.question as any,key=String(b.correctOptionKey||"");
+ if(!q||typeof q!=="object"||Array.isArray(q)||q.status!=="published"||q.answerKeySeparated!==true||Object.prototype.hasOwnProperty.call(q,"correctOptionKey")||!["A","B","C","D"].includes(key)||typeof q.questionText!=="string"||!q.questionText.trim()||typeof q.subjectId!=="string"||typeof q.chapter!=="string"||!q.options||!["A","B","C","D"].every(k=>typeof q.options[k]==="string"&&q.options[k].trim()))return respond(req,{success:false,message:"প্রকাশিত প্রশ্ন বা আলাদা উত্তরমালার তথ্য সঠিক নয়।"},400);
+ const updatedAt=new Date().toISOString();
+ await env.CONTENT_DB.batch([
+  env.CONTENT_DB.prepare("INSERT INTO content_questions(id,question_json,status,updated_at) VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET question_json=excluded.question_json,status=excluded.status,updated_at=excluded.updated_at").bind(id,JSON.stringify({questionText:q.questionText,subjectId:q.subjectId,subject:String(q.subject||""),chapter:q.chapter,options:q.options,explanation:String(q.explanation||""),status:"published",answerKeySeparated:true}),"published",updatedAt),
+  env.CONTENT_DB.prepare("INSERT INTO content_answers(question_id,correct_option_key,updated_at) VALUES(?,?,?) ON CONFLICT(question_id) DO UPDATE SET correct_option_key=excluded.correct_option_key,updated_at=excluded.updated_at").bind(id,key,updatedAt)
+ ]);
+ return respond(req,{success:true,action:"upsert",id});
+}
+async function d1Question(env:Env,id:string){
+ await ensureContentSchema(env);
+ const row=await env.CONTENT_DB.prepare("SELECT question_json FROM content_questions WHERE id=? AND status='published'").bind(id).first<{question_json:string}>();
+ if(!row)return null;
+ const q=JSON.parse(row.question_json);
+ return {fields:{status:{stringValue:"published"},answerKeySeparated:{booleanValue:true},subjectId:{stringValue:q.subjectId||""},chapter:{stringValue:q.chapter||""}}};
+}
+async function d1Answer(env:Env,id:string){
+ await ensureContentSchema(env);
+ const row=await env.CONTENT_DB.prepare("SELECT correct_option_key FROM content_answers WHERE question_id=?").bind(id).first<{correct_option_key:string}>();
+ return row?.correct_option_key||"";
+}
+
 export function bearerToken(header:string){const match=header.match(/^Bearer\s+(.+)$/i);return match?.[1]||null}
 async function checkAnswer(req:Request,env:Env){
  let stage="auth";
@@ -67,10 +105,16 @@ async function checkAnswer(req:Request,env:Env){
    if(!quota.allowed)return respond(req,{success:false,code:"DAILY_LIMIT_REACHED",message:"আজকের Free MCQ সীমা শেষ। Premium নিলে আনলিমিটেড অনুশীলন করতে পারবেন।"},429);
   }
   stage="question-read";
-  const question=await firestoreGet(env,"questions/"+encodeURIComponent(id));
+  let question:any;
+  try{question=await firestoreGet(env,"questions/"+encodeURIComponent(id))}
+  catch(error){if(!(error instanceof Error)||error.message!=="FIRESTORE_READ_FAILED:429")throw error;question=await d1Question(env,id);if(!question)return respond(req,{success:false,message:"প্রশ্নটি Cloudflare বিকল্প ডেটাবেসেও পাওয়া যায়নি।"},404)}
+
   if(!question||fsString(question,"status")!=="published"||question.fields?.answerKeySeparated?.booleanValue!==true)return respond(req,{success:false,message:"প্রশ্নটি পাওয়া যায়নি বা এখনো নিরাপদভাবে প্রস্তুত নয়।"},404);
   stage="answer-key-read";
-  const answer=await firestoreGet(env,"questionAnswers/"+encodeURIComponent(id)),correct=fsString(answer,"correctOptionKey");
+  let answer:any,correct="";
+  try{answer=await firestoreGet(env,"questionAnswers/"+encodeURIComponent(id));correct=fsString(answer,"correctOptionKey")}
+  catch(error){if(!(error instanceof Error)||error.message!=="FIRESTORE_READ_FAILED:429")throw error;correct=await d1Answer(env,id)}
+
   if(!["A","B","C","D"].includes(correct))return respond(req,{success:false,message:"এই প্রশ্নের উত্তর এখনো নিরাপদভাবে সংরক্ষিত হয়নি।"},409);
   const isCorrect=selected===correct;
   stage="practice-attempt-auth";
@@ -305,4 +349,4 @@ async function paymentRequest(req:Request,env:Env){
  return respond(req,{success:false,message:"অনুরোধের ধরন সঠিক নয়।"},400);
 }
 
-export default {async fetch(req:Request,env:Env){const u=new URL(req.url);if(req.method==="OPTIONS"){const origin=req.headers.get("Origin");return origin&&ALLOWED_ORIGINS.includes(origin)?respond(req,{success:true}):out({success:false,error:"ORIGIN_NOT_ALLOWED"},403);}const origin=req.headers.get("Origin");if(origin&&!ALLOWED_ORIGINS.includes(origin))return respond(req,{success:false,error:"ORIGIN_NOT_ALLOWED"},403);if(req.method==="GET"&&u.pathname==="/health")return respond(req,{success:true,service:"chakriq-auth-otp",environment:env.APP_ENV||"development",status:"running",passwordReset:"email-otp"});const route=u.pathname==="/auth/password-reset/send-otp"?"send":u.pathname==="/auth/password-reset/verify-otp"?"verify":u.pathname==="/auth/password-reset/complete"?"complete":u.pathname==="/questions/check-answer"?"answer":u.pathname==="/tests/start"?"teststart":u.pathname==="/tests/submit"?"test":u.pathname==="/questions/smart-import"?"import":u.pathname==="/admin/students"?"students":u.pathname==="/admin/roles"?"roles":u.pathname==="/payments"?"payments":null;if(req.method!=="POST"||!route)return respond(req,{success:false,error:"NOT_FOUND"},404);try{if(!await limited(req,env,route==="send"?"send":route==="verify"?"verify":route==="import"?"import":"answer"))return respond(req,{success:false,message:"Too many requests. Please wait and try again."},429);if(route==="send")return await sendOtp(req,env);if(route==="verify")return await verifyOtp(req,env);if(route==="answer")return await checkAnswer(req,env);if(route==="import")return await smartImport(req,env);if(route==="teststart")return await startModelTest(req,env);if(route==="test")return await submitModelTest(req,env);if(route==="students")return await adminStudentRequest(req,env);if(route==="roles")return await adminRoleRequest(req,env);if(route==="payments")return await paymentRequest(req,env);return await complete(req,env)}catch(e){console.error("ChakriQ API error",e);const m=e instanceof Error?e.message:"";if(m==="BODY_SIZE")return respond(req,{success:false,message:"Request body is too large."},413);if(m==="BAD_JSON")return respond(req,{success:false,message:"Invalid JSON."},400);return respond(req,{success:false,message:"The request could not be completed. Please try again later."},500)}}};
+export default {async fetch(req:Request,env:Env){const u=new URL(req.url);if(req.method==="OPTIONS"){const origin=req.headers.get("Origin");return origin&&ALLOWED_ORIGINS.includes(origin)?respond(req,{success:true}):out({success:false,error:"ORIGIN_NOT_ALLOWED"},403);}const origin=req.headers.get("Origin");if(origin&&!ALLOWED_ORIGINS.includes(origin))return respond(req,{success:false,error:"ORIGIN_NOT_ALLOWED"},403);if(req.method==="GET"&&u.pathname==="/health")return respond(req,{success:true,service:"chakriq-auth-otp",environment:env.APP_ENV||"development",status:"running",passwordReset:"email-otp"});const route=u.pathname==="/auth/password-reset/send-otp"?"send":u.pathname==="/auth/password-reset/verify-otp"?"verify":u.pathname==="/auth/password-reset/complete"?"complete":u.pathname==="/questions/check-answer"?"answer":u.pathname==="/tests/start"?"teststart":u.pathname==="/tests/submit"?"test":u.pathname==="/questions/smart-import"?"import":u.pathname==="/content/sync"?"content":u.pathname==="/admin/students"?"students":u.pathname==="/admin/roles"?"roles":u.pathname==="/payments"?"payments":null;if(req.method!=="POST"||!route)return respond(req,{success:false,error:"NOT_FOUND"},404);try{if(!await limited(req,env,route==="send"?"send":route==="verify"?"verify":route==="import"||route==="content"?"import":"answer"))return respond(req,{success:false,message:"Too many requests. Please wait and try again."},429);if(route==="send")return await sendOtp(req,env);if(route==="verify")return await verifyOtp(req,env);if(route==="answer")return await checkAnswer(req,env);if(route==="import")return await smartImport(req,env);if(route==="content")return await syncContent(req,env);if(route==="teststart")return await startModelTest(req,env);if(route==="test")return await submitModelTest(req,env);if(route==="students")return await adminStudentRequest(req,env);if(route==="roles")return await adminRoleRequest(req,env);if(route==="payments")return await paymentRequest(req,env);return await complete(req,env)}catch(e){console.error("ChakriQ API error",e);const m=e instanceof Error?e.message:"";if(m==="BODY_SIZE")return respond(req,{success:false,message:"Request body is too large."},413);if(m==="BAD_JSON")return respond(req,{success:false,message:"Invalid JSON."},400);return respond(req,{success:false,message:"The request could not be completed. Please try again later."},500)}}};
