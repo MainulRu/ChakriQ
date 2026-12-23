@@ -557,7 +557,7 @@ $("#questionEditForm")?.addEventListener("submit",async e=>{
   const id=editingQuestionId,ref=db.collection("questions").doc(id),batch=db.batch(),now=firebase.firestore.FieldValue.serverTimestamp();
   batch.update(ref,{subject,subjectId:subjectId(subject),chapter,questionText:question,options,explanation,difficulty,updatedAt:now});
   batch.set(db.collection("questionAnswers").doc(id),answerData({correctOptionKey}));
-  await batch.commit();closeQuestionEditor();await loadReview();
+  await batch.commit();const updatedSnap=await ref.get();if(updatedSnap.exists&&updatedSnap.data().status==="published")await syncPublishedQuestions([id]);closeQuestionEditor();await loadReview();
   msg("#globalMsg","প্রশ্ন সম্পাদনা সংরক্ষণ হয়েছে।");
  }catch(error){msg("#editQuestionMsg","সংরক্ষণ হয়নি: "+error.message,true)}
  finally{button.disabled=false;button.textContent="পরিবর্তন সংরক্ষণ"}
@@ -574,7 +574,7 @@ async function bulkDeleteExam(groupIndex){
   for(let offset=0;offset<group.items.length;offset+=10){
    const chunk=group.items.slice(offset,offset+10),batch=db.batch();
    chunk.forEach(item=>{batch.delete(item.ref);batch.delete(db.collection("questionAnswers").doc(item.id))});
-   await batch.commit();deleted+=chunk.length;if(button)button.textContent="মুছে ফেলা হচ্ছে… "+deleted+"/"+count;
+   await batch.commit();await removeMirroredQuestions(chunk.map(item=>item.id));deleted+=chunk.length;if(button)button.textContent="মুছে ফেলা হচ্ছে… "+deleted+"/"+count;
   }
   alert(deleted+"টি প্রশ্ন মুছে ফেলা হয়েছে।");await loadReview();
  }catch(e){alert(deleted?deleted+"টি প্রশ্ন মুছে ফেলা হয়েছে, বাকিগুলো মুছতে সমস্যা হয়েছে: "+e.message:"মুছে ফেলা যায়নি: "+e.message);await loadReview()}
@@ -639,7 +639,7 @@ function renderAdminPreviousQuestions(){
  box.querySelectorAll("[data-prev-select]").forEach(x=>x.addEventListener("change",sync));
  $("#prevSelectAll")?.addEventListener("change",e=>{box.querySelectorAll("[data-prev-select]").forEach(x=>x.checked=e.target.checked);sync()});
  $("#prevBulkReview")?.addEventListener("click",async()=>{const ids=selected();if(!ids.length)return;if(!confirm(ids.length+"টি প্রশ্ন পর্যালোচনায় পাঠাবেন?"))return;try{for(let i=0;i<ids.length;i+=400){const batch=db.batch();ids.slice(i,i+400).forEach(id=>batch.update(db.collection("questions").doc(id),{status:"review",updatedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:user.uid}));await batch.commit()}await loadAdminPreviousQuestions();await loadReview();alert(ids.length+"টি প্রশ্ন পর্যালোচনায় পাঠানো হয়েছে।")}catch(e){alert("পর্যালোচনায় পাঠানো যায়নি: "+e.message)}});
- $("#prevBulkDelete")?.addEventListener("click",async()=>{const ids=selected();if(!ids.length)return;if(!confirm("সতর্কতা: নির্বাচিত "+ids.length+"টি প্রকাশিত প্রশ্ন ও তাদের উত্তর স্থায়ীভাবে মুছে যাবে। চালিয়ে যাবেন?"))return;try{for(let i=0;i<ids.length;i+=200){const batch=db.batch();ids.slice(i,i+200).forEach(id=>{batch.delete(db.collection("questions").doc(id));batch.delete(db.collection("questionAnswers").doc(id))});await batch.commit()}await loadAdminPreviousQuestions();alert(ids.length+"টি প্রশ্ন ও উত্তর মুছে ফেলা হয়েছে।")}catch(e){alert("মুছে ফেলা যায়নি: "+e.message)}});
+ $("#prevBulkDelete")?.addEventListener("click",async()=>{const ids=selected();if(!ids.length)return;if(!confirm("সতর্কতা: নির্বাচিত "+ids.length+"টি প্রকাশিত প্রশ্ন ও তাদের উত্তর স্থায়ীভাবে মুছে যাবে। চালিয়ে যাবেন?"))return;try{for(let i=0;i<ids.length;i+=200){const batch=db.batch();ids.slice(i,i+200).forEach(id=>{batch.delete(db.collection("questions").doc(id));batch.delete(db.collection("questionAnswers").doc(id))});await batch.commit()}await removeMirroredQuestions(ids);await loadAdminPreviousQuestions();alert(ids.length+"টি প্রশ্ন ও উত্তর মুছে ফেলা হয়েছে।")}catch(e){alert("মুছে ফেলা যায়নি: "+e.message)}});
  box.querySelectorAll("[data-prev-delete-exam]").forEach(b=>b.onclick=async()=>{
   const group=previousExamGroups[Number(b.dataset.prevDeleteExam)];if(!group||!group.items.length)return;
   const e=group.exam,identity=[e.name||"",e.year||"",e.stage||"",e.set||"",e.categoryId||""].map(x=>String(x).trim());
@@ -657,7 +657,7 @@ function renderAdminPreviousQuestions(){
   }catch(e){alert("পরীক্ষার সব প্রশ্ন মুছে ফেলা যায়নি: "+e.message);await loadAdminPreviousQuestions()}
  });
  box.querySelectorAll("[data-prev-review]").forEach(b=>b.onclick=async()=>{try{await db.collection("questions").doc(b.dataset.prevReview).update({status:"review",updatedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:user.uid});await loadAdminPreviousQuestions();await loadReview()}catch(e){alert("পর্যালোচনায় পাঠানো যায়নি: "+e.message)}});
- box.querySelectorAll("[data-prev-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("প্রশ্ন ও তার উত্তর মুছে ফেলবেন?"))return;try{const id=b.dataset.prevDelete,batch=db.batch();batch.delete(db.collection("questions").doc(id));batch.delete(db.collection("questionAnswers").doc(id));await batch.commit();await loadAdminPreviousQuestions()}catch(e){alert("মুছে ফেলা যায়নি: "+e.message)}});
+ box.querySelectorAll("[data-prev-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("প্রশ্ন ও তার উত্তর মুছে ফেলবেন?"))return;try{const id=b.dataset.prevDelete,batch=db.batch();batch.delete(db.collection("questions").doc(id));batch.delete(db.collection("questionAnswers").doc(id));await batch.commit();await removeMirroredQuestions([id]);await loadAdminPreviousQuestions()}catch(e){alert("মুছে ফেলা যায়নি: "+e.message)}});
 }
 $("#filterPreviousQuestions")?.addEventListener("click",renderAdminPreviousQuestions);
 $("#clearPreviousFilter")?.addEventListener("click",()=>{$("#previousExamFilter").value="";$("#previousYearFilter").value="";renderAdminPreviousQuestions()});
