@@ -98,7 +98,7 @@ $("#saveBulk").onclick=async()=>{
    const existing=existingBySubject.get(sid).get(key);
    if(existing){
     const meta=q.importMetadata||bulkExamMeta||examMeta||{},appearance=appearanceFor(meta);
-    if(appearance)historyJobs.push({id:existing.id,appearance});
+    if(appearance)historyJobs.push({doc:existing,appearance});
     else duplicates++;
     continue;
    }
@@ -114,27 +114,22 @@ $("#saveBulk").onclick=async()=>{
    try{await batch.commit();saved+=chunk.length}
    catch(err){failed+=chunk.length;failureDetails.push("নতুন প্রশ্নের batch: "+(err.code||"")+" "+err.message);console.error("Bulk import batch failed:",err)}
   }
-  let nextJob=0;
-  const workers=Array.from({length:Math.min(8,historyJobs.length)},async()=>{
-   while(nextJob<historyJobs.length){
-    const job=historyJobs[nextJob++];
-    try{
-     const ref=db.collection("questions").doc(job.id);
-     const added=await db.runTransaction(async tx=>{
-      const snap=await tx.get(ref);
-      if(!snap.exists)return false;
-      const current=snap.data()||{};
-      const base=Array.isArray(current.examAppearances)?current.examAppearances:(current.exam?[current.exam]:[]);
-      const merged=mergeAppearanceList(base,job.appearance);
-      if(!merged.added)return false;
-      tx.update(ref,{examAppearances:merged.list});
-      return true;
-     });
-     if(added)historyUpdated++;else duplicates++;
-    }catch(err){failed++;failureDetails.push("পুরোনো প্রশ্ন "+job.id+": "+(err.code||"")+" "+err.message);console.error("Exam appearance update failed:",job.id,err)}
-   }
-  });
-  await Promise.all(workers);
+  const historyUpdates=[];
+  for(const job of historyJobs){
+   try{
+    const current=job.doc.data()||{};
+    const base=Array.isArray(current.examAppearances)?current.examAppearances:(current.exam?[current.exam]:[]);
+    const merged=mergeAppearanceList(base,job.appearance);
+    if(merged.added)historyUpdates.push({ref:job.doc.ref,list:merged.list});
+    else duplicates++;
+   }catch(err){failed++;failureDetails.push("পুরোনো প্রশ্ন "+job.doc.id+": "+(err.code||"")+" "+err.message);console.error("Exam appearance preparation failed:",job.doc.id,err)}
+  }
+  for(let i=0;i<historyUpdates.length;i+=400){
+   const chunk=historyUpdates.slice(i,i+400),batch=db.batch();
+   chunk.forEach(item=>batch.update(item.ref,{examAppearances:item.list}));
+   try{await batch.commit();historyUpdated+=chunk.length}
+   catch(err){failed+=chunk.length;failureDetails.push("পুরোনো প্রশ্নের ইতিহাস batch: "+(err.code||"")+" "+err.message);console.error("Exam appearance batch failed:",err)}
+  }
   msg("#bulkMsg",saved+"টি নতুন প্রশ্ন খসড়া সংরক্ষিত, "+historyUpdated+"টি পুরোনো প্রশ্নের পরীক্ষার ইতিহাস আপডেট, "+duplicates+"টি পুনরাবৃত্তি বাদ, "+bulkInvalidCount+"টি অবৈধ row, "+failed+"টি সংরক্ষণ ব্যর্থ।"+(failureDetails.length?" ব্যর্থতার কারণ: "+failureDetails.slice(0,6).join(" | "):""),failed>0);
  }catch(err){msg("#bulkMsg","আমদানি করা যায়নি: "+err.message,true)}
  finally{bulkRows=[];bulkInvalidCount=0;bulkExamMeta=null;$("#saveBulk").disabled=true;$("#saveBulk").textContent="বৈধ প্রশ্নগুলো খসড়া করুন";$("#bulkPreview").innerHTML="";$("#sheetFile").value=""}
