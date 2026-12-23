@@ -69,22 +69,22 @@ function formatMathHTML(value){
  let source=String(value??"").trim();
  // Remove accidental Markdown heading markers and unmatched closing math tokens
  // commonly introduced by PDF/CSV question imports.
- source=source.replace(/^#{1,6}\\s*/,"");
- if(source.startsWith("}"))source=source.replace(/^}+\\s*/,"");
- if(!source.includes("\\\\("))source=source.replace(/\\\\\\)/g,"");
- if(!source.includes("\\\\["))source=source.replace(/\\\\\\]/g,"");
- const parts=source.split(/(\\\\\\([\\s\\S]*?\\\\\\)|\\\\\\[[\\s\\S]*?\\\\\\]|\\$\\$[\\s\\S]*?\\$\\$|\\$[^\\$\\n]+\\$)/g);
+ source=source.replace(/^#{1,6}\s*/,"");
+ if(source.startsWith("}"))source=source.replace(/^}+\s*/,"");
+ if(!source.includes("\\("))source=source.replace(/\\\)/g,"");
+ if(!source.includes("\\["))source=source.replace(/\\\]/g,"");
+ const parts=source.split(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$|\$[^$\n]+\$)/g);
  return parts.map((part,index)=>{
   if(index%2)return escapeHTML(part);
   let s=part;
-  s=s.replace(/√(\\d+)\\s*ভিত্তিক\\s*log\\s*([A-Za-z])/gi,(_,base,v)=>"\\\\(\\\\log_{\\\\sqrt{"+base+"}}"+v+"\\\\)");
-  s=s.replace(/√\\s*(\\d+|[A-Za-z]|\\([^)]*\\))/g,(_,v)=>"\\\\(\\\\sqrt{"+v.replace(/^\\((.*)\\)$/,"$1")+"}\\\\)");
-  s=s.replace(/(\\d+)\\s*\\/\\s*(\\d+)/g,(_,a,b)=>"\\\\(\\\\frac{"+a+"}{"+b+"}\\\\)");
-  s=s.replace(/([A-Za-z])\\s*\\^\\s*\\{?(\\d+)\\}?/g,(_,v,p)=>"\\\\("+v+"^{"+p+"}\\\\)");
-  s=s.replace(/\\(([^()\\n]+)\\)\\s*(\\d+)/g,(_,expr,p)=>"\\\\(("+expr+")^{"+p+"}\\\\)");
-  s=s.replace(/\\b([A-Za-z])(\\d+)\\b/g,(_,v,p)=>"\\\\("+v+"^{"+p+"}\\\\)");
-  s=s.replace(/\\blog\\s*_\\s*(\\{[^}]+\\}|\\w+)\\s*([A-Za-z])?/gi,(_,base,v="")=>"\\\\(\\\\log_{"+base.replace(/[{}]/g,"")+"}"+v+"\\\\)");
-  s=s.replace(/\\blog\\s+([A-Za-z])/gi,(_,v)=>"\\\\(\\\\log "+v+"\\\\)");
+  s=s.replace(/√(\d+)\s*ভিত্তিক\s*log\s*([A-Za-z])/gi,(_,base,v)=>"\\(\\log_{\\sqrt{"+base+"}}"+v+"\\)");
+  s=s.replace(/√\s*(\d+|[A-Za-z]|\([^)]*\))/g,(_,v)=>"\\(\\sqrt{"+v.replace(/^\((.*)\)$/,"$1")+"}\\)");
+  s=s.replace(/(\d+)\s*\/\s*(\d+)/g,(_,a,b)=>"\\(\\frac{"+a+"}{"+b+"}\\)");
+  s=s.replace(/([A-Za-z])\s*\^\s*\{?(\d+)\}?/g,(_,v,p)=>"\\("+v+"^{"+p+"}\\)");
+  s=s.replace(/\(([^()\n]+)\)\s*(\d+)/g,(_,expr,p)=>"\\(("+expr+")^{"+p+"}\\)");
+  s=s.replace(/\b([A-Za-z])(\d+)\b/g,(_,v,p)=>"\\("+v+"^{"+p+"}\\)");
+  s=s.replace(/\blog\s*_\s*(\{[^}]+\}|\w+)\s*([A-Za-z])?/gi,(_,base,v="")=>"\\(\\log_{"+base.replace(/[{}]/g,"")+"}"+v+"\\)");
+  s=s.replace(/\blog\s+([A-Za-z])/gi,(_,v)=>"\\(\\log "+v+"\\)");
   return escapeHTML(s);
  }).join("");
 }
