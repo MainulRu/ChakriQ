@@ -135,7 +135,7 @@ $("#saveBulk").onclick=async()=>{
    }
   });
   await Promise.all(workers);
-  msg("#bulkMsg",saved+"টি নতুন প্রশ্ন খসড়া সংরক্ষিত, "+historyUpdated+"টি পুরোনো প্রশ্নের পরীক্ষার ইতিহাস আপডেট, "+duplicates+"টি পুনরাবৃত্তি বাদ, "+bulkInvalidCount+"টি অবৈধ row, "+failed+"টি সংরক্ষণ ব্যর্থ।"+(failureDetails.length?"\nব্যর্থতার কারণ:\n"+failureDetails.slice(0,6).join("\n"):""),failed>0);
+  msg("#bulkMsg",saved+"টি নতুন প্রশ্ন খসড়া সংরক্ষিত, "+historyUpdated+"টি পুরোনো প্রশ্নের পরীক্ষার ইতিহাস আপডেট, "+duplicates+"টি পুনরাবৃত্তি বাদ, "+bulkInvalidCount+"টি অবৈধ row, "+failed+"টি সংরক্ষণ ব্যর্থ।"+(failureDetails.length?" ব্যর্থতার কারণ: "+failureDetails.slice(0,6).join(" | "):""),failed>0);
  }catch(err){msg("#bulkMsg","আমদানি করা যায়নি: "+err.message,true)}
  finally{bulkRows=[];bulkInvalidCount=0;bulkExamMeta=null;$("#saveBulk").disabled=true;$("#saveBulk").textContent="বৈধ প্রশ্নগুলো খসড়া করুন";$("#bulkPreview").innerHTML="";$("#sheetFile").value=""}
 };
