@@ -23,7 +23,28 @@ async function verifyOtp(req:Request,env:Env){const b=await body(req),email=Stri
 async function complete(req:Request,env:Env){const b=await body(req),email=String(b.email||"").trim().toLowerCase(),t=String(b.resetToken||""),password=String(b.newPassword||"");if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||t.length<32||password.length<6||password.length>128)return respond(req,{success:false,message:"Invalid reset request. Password must be at least 6 characters."},400);await schema(env.OTP_DB);const row=await env.OTP_DB.prepare("SELECT uid,reset_token_hash,reset_token_expires_at FROM password_reset_otps WHERE email=?").bind(email).first<{uid:string;reset_token_hash:string|null;reset_token_expires_at:number|null}>(),now=Math.floor(Date.now()/1000);if(!row?.reset_token_hash||!row.reset_token_expires_at||Number(row.reset_token_expires_at)<=now)return respond(req,{success:false,message:"Password reset session is invalid or expired. Verify a new code."},400);const h=await hash(row.uid+":password-reset-token:"+email+":"+t),used=await env.OTP_DB.prepare("UPDATE password_reset_otps SET reset_token_hash=NULL,reset_token_expires_at=NULL WHERE email=? AND uid=? AND reset_token_hash=? AND reset_token_expires_at>? RETURNING uid").bind(email,row.uid,h,now).first<{uid:string}>();if(!used)return respond(req,{success:false,message:"Password reset session is invalid or expired. Verify a new code."},400);const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT) as any,r=await fetch("https://identitytoolkit.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/accounts:update",{method:"POST",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({localId:used.uid,password})}),d=await r.json().catch(()=>({})) as any;if(!r.ok){console.error("Firebase password update failed",r.status,d.error?.message);return respond(req,{success:false,message:"Firebase password could not be updated. Request a new code and try again."},502)}await env.OTP_DB.prepare("DELETE FROM password_reset_otps WHERE email=? AND uid=?").bind(email,used.uid).run();return respond(req,{success:true,message:"Password updated successfully."})}
 
 async function firebaseUser(env:Env,idToken:string){if(!idToken||idToken.length>5000)return null;const key=(env as any).FIREBASE_WEB_API_KEY;if(!key)return null;const r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key="+encodeURIComponent(key),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({idToken})}),d=await r.json().catch(()=>({})) as any;if(!r.ok)return null;const u=d.users?.[0];let claims:any={};try{claims=JSON.parse(u?.customAttributes||"{}")}catch{}return u?.localId?{uid:String(u.localId),email:String(u.email||"").toLowerCase(),admin:claims.admin===true,role:String(claims.role||"")}:null}
-async function firestoreGet(env:Env,path:string){const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT) as any,url="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/"+path,r=await fetch(url,{headers:{authorization:"Bearer "+access}});if(r.status===404)return null;if(!r.ok)throw Error("FIRESTORE_READ_FAILED");return await r.json() as any}
+async function firestoreGet(env:Env,path:string){
+ const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT) as any,
+ url="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/"+path,
+ r=await fetch(url,{headers:{authorization:"Bearer "+access}});
+ if(r.status===404)return null;
+ if(!r.ok){
+  const raw=await r.text().catch(()=>"");
+  let detail:any={};
+  try{detail=JSON.parse(raw)}catch{}
+  const googleError=detail?.error||{};
+  console.error("FIRESTORE_READ_FAILED",JSON.stringify({
+   resource:path.split("/")[0]||"unknown",
+   status:r.status,
+   statusText:r.statusText,
+   googleStatus:String(googleError.status||""),
+   googleCode:Number(googleError.code||0),
+   message:String(googleError.message||raw||"").slice(0,300)
+  }));
+  throw Error("FIRESTORE_READ_FAILED:"+r.status);
+ }
+ return await r.json() as any
+}
 function fsString(doc:any,key:string){return doc?.fields?.[key]?.stringValue||""}
 export function bearerToken(header:string){const match=header.match(/^Bearer\s+(.+)$/i);return match?.[1]||null}
 async function checkAnswer(req:Request,env:Env){
