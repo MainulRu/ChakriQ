@@ -15,6 +15,11 @@ binding = "OTP_DB"
 database_name = "chakriq-auth-otp-db"
 database_id = "84cdcc63-22a7-4906-b83e-8f2d9282f8b7"
 
+[[d1_databases]]
+binding = "CONTENT_DB"
+database_name = "chakriq-content-db"
+database_id = "e3085ba2-56ad-41bc-a127-6e9c2162f606"
+
 [observability]
 enabled = true
 head_sampling_rate = 1
