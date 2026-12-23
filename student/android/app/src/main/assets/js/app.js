@@ -425,27 +425,3 @@ document.addEventListener("copy",event=>{
   event.preventDefault();
  }catch(error){console.warn("Clean math copy failed:",error)}
 },true);
-
-
-/* Render only Bengali digit ১ with a distinct glyph; preserve Hind Siliguri for all other text. */
-(function installBengaliOneGlyph(){
- const excluded="script,style,textarea,input,select,option,code,pre,.cq-digit-one";
- function process(root){
-  if(!root)return;
-  if(root.nodeType===Node.TEXT_NODE){
-   const parent=root.parentElement;
-   if(!parent||parent.closest(excluded)||!root.nodeValue.includes("১"))return;
-   const parts=root.nodeValue.split("১"),fragment=document.createDocumentFragment();
-   parts.forEach((part,index)=>{if(part)fragment.appendChild(document.createTextNode(part));if(index<parts.length-1){const digit=document.createElement("span");digit.className="cq-digit-one";digit.textContent="১";fragment.appendChild(digit)}});
-   root.parentNode.replaceChild(fragment,root);
-   return;
-  }
-  if(root.nodeType!==Node.ELEMENT_NODE&&root.nodeType!==Node.DOCUMENT_FRAGMENT_NODE&&root.nodeType!==Node.DOCUMENT_NODE)return;
-  if(root.nodeType===Node.ELEMENT_NODE&&root.matches(excluded))return;
-  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
-  nodes.forEach(process);
- }
- function start(){process(document.body);new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(process))).observe(document.body,{childList:true,subtree:true})}
- if(document.body){start()}else document.addEventListener("DOMContentLoaded",start,{once:true});
-})();
