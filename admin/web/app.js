@@ -86,7 +86,7 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 $("#downloadTemplate").onclick=()=>{const ws=XLSX.utils.aoa_to_sheet([headers,["বাংলা","ব্যাকরণ","বাংলা ভাষার আদি নিদর্শন কোনটি?","চর্যাপদ","শ্রীকৃষ্ণকীর্তন","মঙ্গলকাব্য","গীতগোবিন্দ","A","চর্যাপদ প্রাচীন নিদর্শন।","easy","1"]]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Questions");XLSX.writeFile(wb,"chakriq-questions-template.xlsx")};
 $("#saveBulk").onclick=async()=>{
  const b=$("#saveBulk");b.disabled=true;
- let saved=0,historyUpdated=0,duplicates=0,failed=0;
+ let saved=0,historyUpdated=0,duplicates=0,failed=0;const failureDetails=[];
  try{
   const subjectIds=[...new Set(bulkRows.map(q=>subjectId(q.subject)))],existingBySubject=new Map();
   for(const sid of subjectIds)existingBySubject.set(sid,await existingQuestionDocs(sid));
@@ -112,7 +112,7 @@ $("#saveBulk").onclick=async()=>{
     batch.set(db.collection("questionAnswers").doc(ref.id),answerData(item.question));
    }
    try{await batch.commit();saved+=chunk.length}
-   catch(err){failed+=chunk.length;console.error("Bulk import batch failed:",err)}
+   catch(err){failed+=chunk.length;failureDetails.push("নতুন প্রশ্নের batch: "+(err.code||"")+" "+err.message);console.error("Bulk import batch failed:",err)}
   }
   let nextJob=0;
   const workers=Array.from({length:Math.min(8,historyJobs.length)},async()=>{
@@ -131,11 +131,11 @@ $("#saveBulk").onclick=async()=>{
       return true;
      });
      if(added)historyUpdated++;else duplicates++;
-    }catch(err){failed++;console.error("Exam appearance update failed:",job.id,err)}
+    }catch(err){failed++;failureDetails.push("পুরোনো প্রশ্ন "+job.id+": "+(err.code||"")+" "+err.message);console.error("Exam appearance update failed:",job.id,err)}
    }
   });
   await Promise.all(workers);
-  msg("#bulkMsg",saved+"টি নতুন প্রশ্ন খসড়া সংরক্ষিত, "+historyUpdated+"টি পুরোনো প্রশ্নের পরীক্ষার ইতিহাস আপডেট, "+duplicates+"টি পুনরাবৃত্তি বাদ, "+bulkInvalidCount+"টি অবৈধ row, "+failed+"টি সংরক্ষণ ব্যর্থ।",failed>0);
+  msg("#bulkMsg",saved+"টি নতুন প্রশ্ন খসড়া সংরক্ষিত, "+historyUpdated+"টি পুরোনো প্রশ্নের পরীক্ষার ইতিহাস আপডেট, "+duplicates+"টি পুনরাবৃত্তি বাদ, "+bulkInvalidCount+"টি অবৈধ row, "+failed+"টি সংরক্ষণ ব্যর্থ।"+(failureDetails.length?"\nব্যর্থতার কারণ:\n"+failureDetails.slice(0,6).join("\n"):""),failed>0);
  }catch(err){msg("#bulkMsg","আমদানি করা যায়নি: "+err.message,true)}
  finally{bulkRows=[];bulkInvalidCount=0;bulkExamMeta=null;$("#saveBulk").disabled=true;$("#saveBulk").textContent="বৈধ প্রশ্নগুলো খসড়া করুন";$("#bulkPreview").innerHTML="";$("#sheetFile").value=""}
 };
