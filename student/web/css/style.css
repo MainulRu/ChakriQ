@@ -465,5 +465,5 @@ html[data-theme="dark"] .home-topic-row{border-color:#403651}
 
 /* Prevent subject question-count text from widening the home page on small screens. */
 .subject-grid,.subject-grid .subject-card{min-width:0;max-width:100%}
-.subject-grid .subject-card>span:nth-child(2){flex:1 1 0%;min-width:0;overflow-wrap:anywhere}
+.subject-grid .subject-card>span:nth-child(2){flex:1 1 0%;min-width:0;overflow-wrap:normal;word-break:normal}.subject-grid .subject-card>span:nth-child(2) b{white-space:normal;overflow-wrap:normal;word-break:keep-all}
 .subject-grid .subject-card .subject-count{flex:0 1 58px;min-width:0;max-width:58px;white-space:normal;overflow-wrap:anywhere;text-align:right;line-height:1.25}
