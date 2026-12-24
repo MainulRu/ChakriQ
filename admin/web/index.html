@@ -61,7 +61,7 @@
 </section>
 <section id="page-previous" class="page-view panel" hidden>
 <div class="heading"><div><small>PREVIOUS YEAR QUESTIONS</small><h1>বিগত বছরের প্রশ্ন</h1><p>প্রতিষ্ঠানভিত্তিক প্রকাশিত প্রশ্ন খুঁজুন ও পর্যালোচনায় পাঠান।</p></div></div>
-<div class="formgrid"><label>পরীক্ষার নাম<input id="previousExamFilter" placeholder="যেমন: ৪৬তম BCS"></label><label>সাল<input id="previousYearFilter" type="number" placeholder="2025"></label><div class="wide actions"><button class="primary" id="filterPreviousQuestions">খুঁজুন</button><button class="secondary" id="clearPreviousFilter">সব দেখুন</button></div></div>
+<div class="formgrid previous-filters"><label>পরীক্ষার নাম<input id="previousExamFilter" placeholder="যেমন: ৪৬তম BCS"></label><label>সাল<input id="previousYearFilter" type="number" min="1900" max="2100" placeholder="2025"></label><label class="wide">প্রশ্ন, বিষয় বা অধ্যায় দিয়ে খুঁজুন<input id="previousQuestionSearch" type="search" placeholder="প্রশ্নের লেখা, বিষয় বা অধ্যায়"></label><div class="wide actions"><button type="button" class="primary" id="filterPreviousQuestions">খুঁজুন</button><button type="button" class="secondary" id="clearPreviousFilter">সব দেখুন</button><button type="button" class="secondary" id="refreshPreviousQuestions">রিফ্রেশ</button></div></div><div class="previous-list-heading"><p id="previousQuestionSummary" class="msg">প্রশ্ন লোড হচ্ছে…</p></div>
 <div id="previousQuestionList">তথ্য লোড হচ্ছে…</div>
 </section>
 <section id="page-exams" class="page-view panel" hidden>
