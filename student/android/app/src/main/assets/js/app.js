@@ -21,16 +21,7 @@ function showTests(){home.classList.add("view-hidden");bank.classList.add("view-
 function showNotices(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#noticesView").classList.remove("view-hidden");setNav("");loadStudentNotices();window.scrollTo(0,0)}
 function setNav(key){document.querySelectorAll(".bottom-nav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===key))}
 let publishedSubjectCatalog=[];
-function renderHomeSubjects(){
- const host=$("#homeSubjects");if(!host)return;
- const items=[["bn","১. বাংলা","৮০২টি প্রশ্ন"],["en","২. English","১১৫৪৫টি প্রশ্ন"],["gk","৩. সাধারণ জ্ঞান","১৪৯৫টি প্রশ্ন"],["math","৪. গণিত","৮৪৩৬টি প্রশ্ন"],["science","৫. বিজ্ঞান","৮০৯টি প্রশ্ন"],["ict","৬. কম্পিউটার","৬৬৩টি প্রশ্ন"],["mental","৭. মানসিক দক্ষতা","১৬৮টি প্রশ্ন"],["other","অন্যান্য","৮৯১টি প্রশ্ন"]];
- host.innerHTML=items.map((x,i)=>'<button type="button" class="subject-picker-card tone-'+i+'" data-home-subject="'+x[0]+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></button>').join("");
- host.querySelectorAll("[data-home-subject]").forEach(b=>b.onclick=async()=>{
-  const id=b.dataset.homeSubject;if(id==="bn"){showBanglaIndex();return}
-  home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();setNav("bank");await renderSubjects();
-  const target=bank.querySelector('[data-sub="'+id+'"]');if(target)target.click();
- });
-}
+async function renderHomeSubjects(){const host=$("#homeSubjects");if(!host)return;host.innerHTML='<div class="empty-bank">বিষয় লোড হচ্ছে…</div>';try{const all=await loadPublishedQuestions(),groups=new Map();all.forEach(q=>{if(!groups.has(q.subjectId))groups.set(q.subjectId,{id:q.subjectId,name:q.subjectName||q.subjectId,count:0});groups.get(q.subjectId).count++});publishedSubjectCatalog=[...groups.values()].map(g=>{const base=subjects.find(x=>x.id===g.id);return{...(base||{}),...g,icon:base?.icon||"📘",sub:base?.sub||"প্রকাশিত প্রশ্ন",chapters:[...new Set(all.filter(q=>q.subjectId===g.id).map(q=>q.chapter))]}});host.innerHTML=publishedSubjectCatalog.map((g,i)=>'<button class="subject-card tone-card tone-'+(i%6)+'" data-home-sub="'+escapeHTML(g.id)+'"><span class="subject-icon">'+g.icon+'</span><span><b title="'+escapeHTML(g.name)+'">'+escapeHTML(g.name)+'</b><small>'+escapeHTML(g.sub)+'</small></span><span class="subject-count">'+formatOnlyOne(g.count)+' টি প্রশ্ন</span></button>').join("")||'<div class="empty-bank">এখনো কোনো বিষয়ে প্রকাশিত প্রশ্ন নেই।</div>';host.querySelectorAll("[data-home-sub]").forEach(b=>b.onclick=()=>{showBank();renderSubjects().then(()=>openSubject(b.dataset.homeSub))})}catch(error){console.error("Home subjects load failed:",error);host.innerHTML='<div class="empty-bank">বিষয় লোড করা যায়নি। আবার চেষ্টা করুন।</div>'}}
 function renderChapterSubjects(){
  const host=$("#chapterSubjects");if(!host)return;
  const items=[["bn","১. বাংলা","৮০২টি প্রশ্ন"],["en","২. English","১১৫৪৫টি প্রশ্ন"],["gk","৩. সাধারণ জ্ঞান","১৪৯৫টি প্রশ্ন"],["math","৪. গণিত","৮৪৩৬টি প্রশ্ন"],["science","৫. বিজ্ঞান","৮০৯টি প্রশ্ন"],["ict","৬. কম্পিউটার","৬৬৩টি প্রশ্ন"],["mental","৭. মানসিক দক্ষতা","১৬৮টি প্রশ্ন"],["other","অন্যান্য","৮৯১টি প্রশ্ন"]];
