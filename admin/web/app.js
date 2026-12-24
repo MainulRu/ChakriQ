@@ -978,13 +978,13 @@ async function loadAdminOverview(){
  if(refresh)refresh.disabled=true;
  if(stamp)stamp.textContent="সর্বশেষ তথ্য আনা হচ্ছে…";
  metrics.forEach(([id])=>{const n=$("#"+id);if(n)n.textContent="…"});
- const results=await Promise.all(metrics.map(async([id,run])=>{try{return [id,await run()]}catch(e){console.warn("Dashboard metric unavailable: "+id,e);return [id,null]}}));
+ const failures=[];const results=await Promise.all(metrics.map(async([id,run])=>{try{return [id,await run()]}catch(e){const detail=String(e?.message||e||"Unknown error");failures.push({id,detail});console.warn("Dashboard metric unavailable: "+id,e);return [id,null]}}));
  const values=Object.fromEntries(results);
  results.forEach(([id,value])=>{const n=$("#"+id);if(n)n.textContent=value===null?"—":Number(value).toLocaleString("bn-BD")});
  const pendingIds=["dashDraftQuestions","dashReviewQuestions","dashDraftTests","dashDraftCirculars","dashDraftNotices"];
  const pendingNode=$("#dashPending");if(pendingNode){const pendingKnown=pendingIds.every(id=>values[id]!==null);pendingNode.textContent=pendingKnown?pendingIds.reduce((sum,id)=>sum+Number(values[id]),0).toLocaleString("bn-BD"):"—";}
  const failed=results.filter(([,value])=>value===null).length;
- if(stamp)stamp.textContent=(failed?"আংশিক তথ্য · "+failed+"টি হিসাব পাওয়া যায়নি":"সব হিসাব আপডেট হয়েছে")+" · সর্বশেষ: "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date());
+ if(stamp){const status=(failed?"আংশিক তথ্য · "+failed+"টি হিসাব পাওয়া যায়নি":"সব হিসাব আপডেট হয়েছে");const cause=failures.length?" · কারণ ("+failures[0].id+"): "+failures[0].detail.slice(0,180):"";stamp.textContent=status+cause+" · সর্বশেষ: "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date());}
  if(refresh)refresh.disabled=false;
 }
 $("#refreshDashboard")?.addEventListener("click",loadAdminOverview);
