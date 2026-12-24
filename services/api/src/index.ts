@@ -77,6 +77,10 @@ async function ensureContentSchema(env:Env){
   await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS content_questions (id TEXT PRIMARY KEY,question_json TEXT NOT NULL,status TEXT NOT NULL,updated_at TEXT NOT NULL)").run();
   await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS content_answers (question_id TEXT PRIMARY KEY REFERENCES content_questions(id) ON DELETE CASCADE,correct_option_key TEXT NOT NULL CHECK(correct_option_key IN ('A','B','C','D')),updated_at TEXT NOT NULL)").run();
   await env.CONTENT_DB.prepare("CREATE INDEX IF NOT EXISTS idx_content_questions_status ON content_questions(status)").run();
+  await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS dashboard_content_items (collection_name TEXT NOT NULL CHECK(collection_name IN ('modelTests','jobCirculars','notices')), document_id TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('draft','published')), payload_json TEXT NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY(collection_name,document_id))").run();
+  await env.CONTENT_DB.prepare("CREATE INDEX IF NOT EXISTS idx_dashboard_content_status ON dashboard_content_items(collection_name,status)").run();
+  await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS dashboard_content_sync_state (collection_name TEXT PRIMARY KEY, complete INTEGER NOT NULL DEFAULT 0, synced_at TEXT NOT NULL, document_count INTEGER NOT NULL DEFAULT 0)").run();
+
   await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS chapter_practice_nodes (id TEXT PRIMARY KEY,parent_id TEXT,type TEXT NOT NULL CHECK(type IN ('subject','chapter','topic','subtopic')),subject_id TEXT NOT NULL,title TEXT NOT NULL,sort_order INTEGER NOT NULL DEFAULT 0,status TEXT NOT NULL DEFAULT 'published' CHECK(status IN ('draft','published')),updated_at TEXT NOT NULL)").run();
   await env.CONTENT_DB.prepare("CREATE INDEX IF NOT EXISTS idx_chapter_practice_parent ON chapter_practice_nodes(parent_id,type,status,sort_order)").run();
   await env.CONTENT_DB.prepare("CREATE UNIQUE INDEX IF NOT EXISTS idx_chapter_practice_unique_node ON chapter_practice_nodes(COALESCE(parent_id,''),type,subject_id,title)").run();
@@ -378,15 +382,75 @@ async function adminDashboardStatsRequest(req:Request,env:Env){
  const actor=await firebaseUser(env,idToken);
  if(!actor?.admin||!(actor.role==="super_admin"||actor.role==="admin"||actor.email==="mainul.ru.ac.bd@gmail.com"))return respond(req,{success:false,message:"Dashboard statistics দেখার অনুমতি নেই।"},403);
  await ensureContentSchema(env);
- const [questions,nodes]=await Promise.all([
+ const [questions,nodes,content]=await Promise.all([
   env.CONTENT_DB.prepare("SELECT status,COUNT(*) AS total FROM content_questions GROUP BY status").all<any>(),
-  env.CONTENT_DB.prepare("SELECT type,status,COUNT(*) AS total FROM chapter_practice_nodes GROUP BY type,status").all<any>()
+  env.CONTENT_DB.prepare("SELECT type,status,COUNT(*) AS total FROM chapter_practice_nodes GROUP BY type,status").all<any>(),
+  env.CONTENT_DB.prepare("SELECT collection_name,status,COUNT(*) AS total FROM dashboard_content_items GROUP BY collection_name,status").all<any>()
  ]);
- const qRows=questions.results||[],nRows=nodes.results||[];
+ const qRows=questions.results||[],nRows=nodes.results||[],cRows=content.results||[];
  const qCount=(status:string)=>{const row=qRows.find((x:any)=>String(x.status)===status);return row?Number(row.total):null};
  const nodeCount=(type:string)=>{const rows=nRows.filter((x:any)=>String(x.type)===type);return rows.reduce((sum:number,x:any)=>sum+Number(x.total||0),0)};
- const stats:any={dashPublishedQuestions:qCount("published"),dashDraftQuestions:null,dashReviewQuestions:null,dashPublishedTests:null,dashDraftTests:null,dashPublishedCirculars:null,dashDraftCirculars:null,dashPublishedNotices:null,dashDraftNotices:null,dashSubjects:nodeCount("subject"),dashChapters:nodeCount("chapter")};
- return respond(req,{success:true,source:"cloudflare-d1",stats,unavailable:["প্রশ্নের খসড়া/যাচাই","মডেল টেস্ট","চাকরির বিজ্ঞপ্তি","নোটিশ"],message:"D1-এ বর্তমানে mirror করা তথ্যই দেখানো হয়েছে; অনুপস্থিত collection-এর জন্য অনুমান করা হয়নি।"});
+ const synced=(name:string)=>cRows.filter((x:any)=>String(x.collection_name)===name);
+ const state=await env.CONTENT_DB.prepare("SELECT collection_name,complete FROM dashboard_content_sync_state").all<any>();
+ const complete=(name:string)=>(state.results||[]).some((x:any)=>x.collection_name===name&&Number(x.complete)===1);
+ const count=(name:string,status:string)=>{if(!complete(name))return null;const row=synced(name).find((x:any)=>String(x.status)===status);return Number(row?.total||0)};
+ const stats:any={dashPublishedQuestions:qCount("published"),dashDraftQuestions:null,dashReviewQuestions:null,dashPublishedTests:count("modelTests","published"),dashDraftTests:count("modelTests","draft"),dashPublishedCirculars:count("jobCirculars","published"),dashDraftCirculars:count("jobCirculars","draft"),dashPublishedNotices:count("notices","published"),dashDraftNotices:count("notices","draft"),dashSubjects:nodeCount("subject"),dashChapters:nodeCount("chapter")};
+ const unavailable=["প্রশ্নের খসড়া/যাচাই"];
+ for(const name of ["modelTests","jobCirculars","notices"])if(!complete(name))unavailable.push(name==="modelTests"?"মডেল টেস্ট (পূর্ণ ব্যাকফিল বাকি)":name==="jobCirculars"?"চাকরির বিজ্ঞপ্তি (পূর্ণ ব্যাকফিল বাকি)":"নোটিশ (পূর্ণ ব্যাকফিল বাকি)");
+ return respond(req,{success:true,source:"cloudflare-d1",stats,unavailable,message:"D1 mirror সম্পূর্ণ ব্যাকফিল না হওয়া পর্যন্ত অসম্পূর্ণ collection-এর সংখ্যা দেখানো হচ্ছে না।"});
+}
+async function syncDashboardContentRequest(req:Request,env:Env){
+ const idToken=bearerToken(req.headers.get("Authorization")||"");
+ if(!idToken)return respond(req,{success:false,message:"প্রশাসনিক সেশন প্রয়োজন।"},401);
+ const actor=await firebaseUser(env,idToken);
+ if(!actor?.admin)return respond(req,{success:false,message:"শুধু অনুমোদিত Admin সিঙ্ক করতে পারবেন।"},403);
+ const b=await largeBody(req),collection=String(b.collection||""),id=String(b.id||""),action=String(b.action||"upsert");
+ if(!["modelTests","jobCirculars","notices"].includes(collection)||!/^[A-Za-z0-9_-]{1,150}$/.test(id)||!["upsert","delete"].includes(action))return respond(req,{success:false,message:"সিঙ্কের তথ্য সঠিক নয়।"},400);
+ await ensureContentSchema(env);
+ if(action==="delete"){
+  await env.CONTENT_DB.prepare("DELETE FROM dashboard_content_items WHERE collection_name=? AND document_id=?").bind(collection,id).run();
+  return respond(req,{success:true});
+ }
+ const data=b.data;
+ if(!data||typeof data!=="object"||Array.isArray(data))return respond(req,{success:false,message:"ডকুমেন্টের তথ্য পাওয়া যায়নি।"},400);
+ const status=String(data.status||"draft");
+ if(!["draft","published"].includes(status))return respond(req,{success:false,message:"প্রকাশের অবস্থা সঠিক নয়।"},400);
+ const updatedAt=new Date().toISOString();
+ await env.CONTENT_DB.prepare("INSERT INTO dashboard_content_items(collection_name,document_id,status,payload_json,updated_at) VALUES(?,?,?,?,?) ON CONFLICT(collection_name,document_id) DO UPDATE SET status=excluded.status,payload_json=excluded.payload_json,updated_at=excluded.updated_at").bind(collection,id,status,JSON.stringify(data),updatedAt).run();
+ return respond(req,{success:true});
+}
+async function backfillDashboardContentRequest(req:Request,env:Env){
+ const idToken=bearerToken(req.headers.get("Authorization")||"");
+ if(!idToken)return respond(req,{success:false,message:"প্রশাসনিক সেশন প্রয়োজন।"},401);
+ const actor=await firebaseUser(env,idToken);
+ if(!actor?.admin||!(actor.role==="super_admin"||actor.email==="mainul.ru.ac.bd@gmail.com"))return respond(req,{success:false,message:"পূর্ণ ব্যাকফিলের অনুমতি নেই।"},403);
+ await ensureContentSchema(env);
+ const sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT||"{}") as any;
+ if(!sa.project_id)return respond(req,{success:false,message:"Firebase project configuration পাওয়া যায়নি।"},500);
+ const access=await admin(env),base="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/";
+ const totals:any={};
+ for(const collection of ["modelTests","jobCirculars","notices"]){
+  let pageToken="",count=0,done=false;
+  while(!done){
+   const url=base+collection+"?pageSize=100"+(pageToken?"&pageToken="+encodeURIComponent(pageToken):"");
+   const response=await fetch(url,{headers:{authorization:"Bearer "+access}});
+   const payload=await response.json().catch(()=>({})) as any;
+   if(!response.ok)return respond(req,{success:false,message:"Firestore থেকে "+collection+" ব্যাকফিল করা যায়নি ("+response.status+")। D1-এ অসম্পূর্ণ হিসাব প্রকাশ করা হয়নি।",collection,partialCount:count},502);
+   const docs=Array.isArray(payload.documents)?payload.documents:[];
+   const statements:any[]=[];
+   for(const doc of docs){
+    const id=String(doc.name||"").split("/").pop()||"";
+    const fields=doc.fields||{},status=String(fields.status?.stringValue||"draft");
+    if(!/^[A-Za-z0-9_-]{1,150}$/.test(id)||!["draft","published"].includes(status))continue;
+    statements.push(env.CONTENT_DB.prepare("INSERT INTO dashboard_content_items(collection_name,document_id,status,payload_json,updated_at) VALUES(?,?,?,?,?) ON CONFLICT(collection_name,document_id) DO UPDATE SET status=excluded.status,payload_json=excluded.payload_json,updated_at=excluded.updated_at").bind(collection,id,status,JSON.stringify(fields),new Date().toISOString()));
+   }
+   for(let i=0;i<statements.length;i+=50)await env.CONTENT_DB.batch(statements.slice(i,i+50));
+   count+=docs.length;pageToken=String(payload.nextPageToken||"");done=!pageToken;
+  }
+  await env.CONTENT_DB.prepare("INSERT INTO dashboard_content_sync_state(collection_name,complete,synced_at,document_count) VALUES(?,1,?,?) ON CONFLICT(collection_name) DO UPDATE SET complete=1,synced_at=excluded.synced_at,document_count=excluded.document_count").bind(collection,new Date().toISOString(),count).run();
+  totals[collection]=count;
+ }
+ return respond(req,{success:true,source:"cloudflare-d1",counts:totals,message:"পূর্ণ ব্যাকফিল সম্পন্ন হয়েছে।"});
 }
 async function adminStudentRequest(req:Request,env:Env){
  const idToken=bearerToken(req.headers.get("Authorization")||"");
@@ -510,4 +574,4 @@ async function paymentRequest(req:Request,env:Env){
  return respond(req,{success:false,message:"অনুরোধের ধরন সঠিক নয়।"},400);
 }
 
-export default {async fetch(req:Request,env:Env){const u=new URL(req.url);if(req.method==="OPTIONS"){const origin=req.headers.get("Origin");return origin&&ALLOWED_ORIGINS.includes(origin)?respond(req,{success:true}):out({success:false,error:"ORIGIN_NOT_ALLOWED"},403);}const origin=req.headers.get("Origin");if(origin&&!ALLOWED_ORIGINS.includes(origin))return respond(req,{success:false,error:"ORIGIN_NOT_ALLOWED"},403);if(req.method==="GET"&&u.pathname==="/health")return respond(req,{success:true,service:"chakriq-auth-otp",environment:env.APP_ENV||"development",status:"running",passwordReset:"email-otp"});const route=u.pathname==="/auth/password-reset/send-otp"?"send":u.pathname==="/auth/password-reset/verify-otp"?"verify":u.pathname==="/auth/password-reset/complete"?"complete":u.pathname==="/questions/check-answer"?"answer":u.pathname==="/questions/answer-key"?"answerkey":u.pathname==="/practice/history"?"history":u.pathname==="/questions/list"?"questionlist":u.pathname==="/tests/start"?"teststart":u.pathname==="/tests/submit"?"test":u.pathname==="/questions/smart-import"?"import":u.pathname==="/content/sync"?"content":u.pathname==="/chapter-practice/catalog"?"catalog":u.pathname==="/admin/dashboard/stats"?"dashstats":u.pathname==="/admin/students"?"students":u.pathname==="/admin/roles"?"roles":u.pathname==="/payments"?"payments":null;if(req.method!=="POST"||!route)return respond(req,{success:false,error:"NOT_FOUND"},404);try{if(!await limited(req,env,route==="send"?"send":route==="verify"?"verify":route==="content"||route==="questionlist"||route==="catalog"?"content":route==="import"?"import":"answer"))return respond(req,{success:false,message:"Too many requests. Please wait and try again."},429);if(route==="send")return await sendOtp(req,env);if(route==="verify")return await verifyOtp(req,env);if(route==="answer")return await checkAnswer(req,env);if(route==="answerkey")return await questionAnswerKeyRequest(req,env);if(route==="history")return await practiceHistoryRequest(req,env);if(route==="questionlist")return await publishedQuestionsRequest(req,env);if(route==="catalog")return await chapterPracticeCatalogRequest(req,env);if(route==="import")return await smartImport(req,env);if(route==="content")return await syncContent(req,env);if(route==="teststart")return await startModelTest(req,env);if(route==="test")return await submitModelTest(req,env);if(route==="dashstats")return await adminDashboardStatsRequest(req,env);if(route==="students")return await adminStudentRequest(req,env);if(route==="roles")return await adminRoleRequest(req,env);if(route==="payments")return await paymentRequest(req,env);return await complete(req,env)}catch(e){const detail=e instanceof Error?{name:e.name,message:e.message,stack:e.stack}:String(e);console.error("ChakriQ API error",JSON.stringify(detail));const m=e instanceof Error?e.message:"";if(m==="BODY_SIZE")return respond(req,{success:false,message:"Request body is too large."},413);if(m==="BAD_JSON")return respond(req,{success:false,message:"Invalid JSON."},400);return respond(req,{success:false,message:"The request could not be completed. Please try again later."},500)}}};
+export default {async fetch(req:Request,env:Env){const u=new URL(req.url);if(req.method==="OPTIONS"){const origin=req.headers.get("Origin");return origin&&ALLOWED_ORIGINS.includes(origin)?respond(req,{success:true}):out({success:false,error:"ORIGIN_NOT_ALLOWED"},403);}const origin=req.headers.get("Origin");if(origin&&!ALLOWED_ORIGINS.includes(origin))return respond(req,{success:false,error:"ORIGIN_NOT_ALLOWED"},403);if(req.method==="GET"&&u.pathname==="/health")return respond(req,{success:true,service:"chakriq-auth-otp",environment:env.APP_ENV||"development",status:"running",passwordReset:"email-otp"});const route=u.pathname==="/auth/password-reset/send-otp"?"send":u.pathname==="/auth/password-reset/verify-otp"?"verify":u.pathname==="/auth/password-reset/complete"?"complete":u.pathname==="/questions/check-answer"?"answer":u.pathname==="/questions/answer-key"?"answerkey":u.pathname==="/practice/history"?"history":u.pathname==="/questions/list"?"questionlist":u.pathname==="/tests/start"?"teststart":u.pathname==="/tests/submit"?"test":u.pathname==="/questions/smart-import"?"import":u.pathname==="/content/sync"?"content":u.pathname==="/chapter-practice/catalog"?"catalog":u.pathname==="/admin/dashboard/stats"?"dashstats":u.pathname==="/admin/dashboard/sync"?"dashsync":u.pathname==="/admin/dashboard/backfill"?"dashbackfill":u.pathname==="/admin/students"?"students":u.pathname==="/admin/roles"?"roles":u.pathname==="/payments"?"payments":null;if(req.method!=="POST"||!route)return respond(req,{success:false,error:"NOT_FOUND"},404);try{if(!await limited(req,env,route==="send"?"send":route==="verify"?"verify":route==="content"||route==="questionlist"||route==="catalog"?"content":route==="import"?"import":"answer"))return respond(req,{success:false,message:"Too many requests. Please wait and try again."},429);if(route==="send")return await sendOtp(req,env);if(route==="verify")return await verifyOtp(req,env);if(route==="answer")return await checkAnswer(req,env);if(route==="answerkey")return await questionAnswerKeyRequest(req,env);if(route==="history")return await practiceHistoryRequest(req,env);if(route==="questionlist")return await publishedQuestionsRequest(req,env);if(route==="catalog")return await chapterPracticeCatalogRequest(req,env);if(route==="import")return await smartImport(req,env);if(route==="content")return await syncContent(req,env);if(route==="teststart")return await startModelTest(req,env);if(route==="test")return await submitModelTest(req,env);if(route==="dashstats")return await adminDashboardStatsRequest(req,env);if(route==="dashsync")return await syncDashboardContentRequest(req,env);if(route==="dashbackfill")return await backfillDashboardContentRequest(req,env);if(route==="students")return await adminStudentRequest(req,env);if(route==="roles")return await adminRoleRequest(req,env);if(route==="payments")return await paymentRequest(req,env);return await complete(req,env)}catch(e){const detail=e instanceof Error?{name:e.name,message:e.message,stack:e.stack}:String(e);console.error("ChakriQ API error",JSON.stringify(detail));const m=e instanceof Error?e.message:"";if(m==="BODY_SIZE")return respond(req,{success:false,message:"Request body is too large."},413);if(m==="BAD_JSON")return respond(req,{success:false,message:"Invalid JSON."},400);return respond(req,{success:false,message:"The request could not be completed. Please try again later."},500)}}};
