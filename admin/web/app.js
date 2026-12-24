@@ -921,7 +921,7 @@ $("#refreshCatalog")?.addEventListener("click",loadChapterCatalog);
 const STUDENT_ADMIN_API="https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/admin/students";
 let studentRows=[],studentNextPage="";
 function studentDate(value){const n=Number(value);if(!n)return "তথ্য নেই";const d=new Date(n);return Number.isNaN(d.getTime())?"তথ্য নেই":new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(d)}
-async function studentApi(payload){const idToken=await user.getIdToken(),r=await fetch(STUDENT_ADMIN_API,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+idToken},body:JSON.stringify(payload)}),d=await r.json().catch(()=>({}));if(!r.ok||!d.success)throw Error(d.message||"অনুরোধ সম্পন্ন হয়নি।");return d}
+async function studentApi(payload){const idToken=await user.getIdToken(),controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);try{const r=await fetch(STUDENT_ADMIN_API,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+idToken},body:JSON.stringify(payload),signal:controller.signal}),d=await r.json().catch(()=>({}));if(!r.ok||!d.success)throw Error(d.message||"অনুরোধ সম্পন্ন হয়নি।");return d}catch(e){if(e.name==="AbortError")throw Error("Worker অনুরোধ ১২ সেকেন্ডে উত্তর দেয়নি।");throw e}finally{clearTimeout(timer)}}
 function renderStudents(){
  const box=$("#studentList"),term=clean($("#studentSearch").value).toLocaleLowerCase(),filter=$("#studentStatusFilter")?.value||"all";
  const rows=studentRows.filter(x=>{
@@ -951,19 +951,17 @@ async function firestoreCount(collectionId,status=null,allDescendants=false){
  if(status)structuredQuery.where={fieldFilter:{field:{fieldPath:"status"},op:"EQUAL",value:{stringValue:status}}};
  const endpoint="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(CFG.projectId)+"/databases/(default)/documents:runAggregationQuery";
  const body=JSON.stringify({structuredAggregationQuery:{structuredQuery,aggregations:[{count:{},alias:"total"}]}});
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
  let response,payload;
- for(let attempt=0;attempt<4;attempt++){
-  response=await fetch(endpoint,{method:"POST",headers:{"Authorization":"Bearer "+idToken,"Content-Type":"application/json"},body});
+ try{
+  response=await fetch(endpoint,{method:"POST",headers:{"Authorization":"Bearer "+idToken,"Content-Type":"application/json"},body,signal:controller.signal});
   payload=await response.json().catch(()=>null);
-  if(response.ok)break;
-  if(response.status!==429||attempt===3){
-   const apiError=payload?.error||{};
-   const reasons=(apiError.details||[]).map(x=>x.reason||x.quotaLimit||x.message).filter(Boolean).join(", ");
-   throw Error("Firestore count failed: HTTP "+response.status+(apiError.status?" "+apiError.status:"")+(apiError.message?" · "+apiError.message:"")+(reasons?" · "+reasons:""));
-  }
-  const retryAfter=Number(response.headers.get("Retry-After"));
-  const waitMs=Number.isFinite(retryAfter)&&retryAfter>0?retryAfter*1000:1000*Math.pow(2,attempt);
-  await new Promise(resolve=>setTimeout(resolve,Math.min(waitMs,8000)));
+ }catch(e){if(e.name==="AbortError")throw Error("Firestore অনুরোধ ১২ সেকেন্ডে উত্তর দেয়নি।");throw e}
+ finally{clearTimeout(timer)}
+ if(!response.ok){
+  const apiError=payload?.error||{};
+  const reasons=(apiError.details||[]).map(x=>x.reason||x.quotaLimit||x.message).filter(Boolean).join(", ");
+  throw Error("Firestore count failed: HTTP "+response.status+(apiError.status?" "+apiError.status:"")+(apiError.message?" · "+apiError.message:"")+(reasons?" · "+reasons:""));
  }
  const result=Array.isArray(payload)?payload.find(x=>x.result?.aggregateFields?.total):payload;
  const raw=result?.result?.aggregateFields?.total?.integerValue??result?.result?.aggregateFields?.total?.doubleValue;
@@ -990,14 +988,18 @@ async function loadAdminOverview(){
  if(refresh)refresh.disabled=true;
  if(stamp)stamp.textContent="সর্বশেষ তথ্য আনা হচ্ছে…";
  metrics.forEach(([id])=>{const n=$("#"+id);if(n)n.textContent="…"});
- const failures=[];const results=[];for(const [id,run] of metrics){try{results.push([id,await run()])}catch(e){const detail=String(e?.message||e||"Unknown error");failures.push({id,detail});console.warn("Dashboard metric unavailable: "+id,e);results.push([id,null])}}
- const values=Object.fromEntries(results);
- results.forEach(([id,value])=>{const n=$("#"+id);if(n)n.textContent=value===null?"—":Number(value).toLocaleString("bn-BD")});
- const pendingIds=["dashDraftQuestions","dashReviewQuestions","dashDraftTests","dashDraftCirculars","dashDraftNotices"];
- const pendingNode=$("#dashPending");if(pendingNode){const pendingKnown=pendingIds.every(id=>values[id]!==null);pendingNode.textContent=pendingKnown?pendingIds.reduce((sum,id)=>sum+Number(values[id]),0).toLocaleString("bn-BD"):"—";}
- const failed=results.filter(([,value])=>value===null).length;
- if(stamp){const status=(failed?"আংশিক তথ্য · "+failed+"টি হিসাব পাওয়া যায়নি":"সব হিসাব আপডেট হয়েছে");const cause=failures.length?" · কারণ ("+failures[0].id+"): "+failures[0].detail.slice(0,180):"";stamp.textContent=status+cause+" · সর্বশেষ: "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date());}
- if(refresh)refresh.disabled=false;
+ const failures=[];const results=new Array(metrics.length);let cursor=0;
+ async function worker(){while(true){const index=cursor++;if(index>=metrics.length)return;const [id,run]=metrics[index];try{results[index]=[id,await run()]}catch(e){const detail=String(e?.message||e||"Unknown error");failures.push({id,detail});console.warn("Dashboard metric unavailable: "+id,e);results[index]=[id,null]}}}
+ try{
+  await Promise.all([worker(),worker()]);
+  const values=Object.fromEntries(results);
+  results.forEach(([id,value])=>{const n=$("#"+id);if(n)n.textContent=value===null?"—":Number(value).toLocaleString("bn-BD")});
+  const pendingIds=["dashDraftQuestions","dashReviewQuestions","dashDraftTests","dashDraftCirculars","dashDraftNotices"];
+  const pendingNode=$("#dashPending");if(pendingNode){const pendingKnown=pendingIds.every(id=>values[id]!==null);pendingNode.textContent=pendingKnown?pendingIds.reduce((sum,id)=>sum+Number(values[id]),0).toLocaleString("bn-BD"):"—";}
+  const failed=results.filter(([,value])=>value===null).length;
+  if(stamp){const status=(failed?"আংশিক তথ্য · "+failed+"টি হিসাব পাওয়া যায়নি":"সব হিসাব আপডেট হয়েছে");const cause=failures.length?" · কারণ ("+failures[0].id+"): "+failures[0].detail.slice(0,180):"";stamp.textContent=status+cause+" · সর্বশেষ: "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date());}
+ }finally{if(refresh)refresh.disabled=false}
+
 }
 $("#refreshDashboard")?.addEventListener("click",loadAdminOverview);
 function reportCard(label,value,description){
