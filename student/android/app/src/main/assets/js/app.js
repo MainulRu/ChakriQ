@@ -72,6 +72,32 @@ function renderHomeChapters(){
     ["২.২.৪","বিশ শতক ও বাংলাদেশের সাহিত্য","ভেতরে আছে: শরৎচন্দ্র, জীবনানন্দ, অসীমউদ্দীন থেকে ভাষা আন্দোলন ও মুক্তিযুদ্ধের সাহিত্য · পরীক্ষায় আসা ৮৭৩টি + আসতে পারে ২১টি · সঠিক ০/৮৯৪"]
    ]},
    {no:"২.৩",title:"পত্রপত্রিকা, ছদ্মনাম ও ছন্দ-অলংকার",desc:"ভেতরে আছে: সাহিত্য পত্রিকা ও সম্পাদক, ছদ্মনাম, ছন্দ, অলংকার · পরীক্ষায় আসা ২২১টি + আসতে পারে ১৭টি · সঠিক ০/২৩৮"}
+  ]},
+  {title:"English Grammar",count:"৬টি সাব টপিক · ৮৩০৬টি প্রশ্ন",chapters:[
+   {no:"১.১",title:"Parts of Speech",desc:"৬টি টপিক",topics:[
+    ["১.১.১","Parts of Speech ও শব্দের রূপ","ভেতরে আছে: noun-pronoun-adjective-adverb চর্চা, noun/verb/adjective form, gerund, participle · পরীক্ষায় আসা ৩০৬টি + আসতে পারে ৫টি · সঠিক ০/৩১১"],
+    ["১.১.২","Article","ভেতরে আছে: a, an, the — কোথায় কোনটি · পরীক্ষায় আসা ৪৮টি + আসতে পারে ০টি · সঠিক ০/৪৮"],
+    ["১.১.৩","Preposition","ভেতরে আছে: সঠিক preposition, appropriate preposition, since-for, between-among · পরীক্ষায় আসা ৬৮৮টি + আসতে পারে ২২টি · সঠিক ০/৭১০"]
+   ]},
+   {no:"১.২",title:"Verb ও Tense",desc:"ভেতরে আছে: right form of verb, tense, conditional, agreement · পরীক্ষায় আসা ১১৯৮টি + আসতে পারে ২২টি · সঠিক ০/১২২০"},
+   {no:"১.৩",title:"Number ও Gender",desc:"ভেতরে আছে: singular-plural, masculine-feminine-common gender · পরীক্ষায় আসা ২৬০টি + আসতে পারে ১৪টি · সঠিক ০/২৭৪"},
+   {no:"১.৪",title:"Sentence, Voice ও Narration",desc:"৩টি টপিক",topics:[
+    ["১.৪.১","Sentence ও Transformation","ভেতরে আছে: simple-complex-compound, degree, tag question, sentence-এর প্রকার · পরীক্ষায় আসা ৩৬৩টি + আসতে পারে ২৮টি · সঠিক ০/৩৯১"],
+    ["১.৪.২","Voice","ভেতরে আছে: active থেকে passive, passive থেকে active · পরীক্ষায় আসা ২৯৬টি + আসতে পারে ১৩টি · সঠিক ০/৩০৯"],
+    ["১.৪.৩","Narration","ভেতরে আছে: direct থেকে indirect, indirect থেকে direct · পরীক্ষায় আসা ১৭৮টি + আসতে পারে ২১টি · সঠিক ০/১৯৯"]
+   ]},
+   {no:"১.৫",title:"শুদ্ধ বাক্য ও ভুল নির্ণয়",desc:"ভেতরে আছে: correct sentence, error detection, সাধারণ ভুল · পরীক্ষায় আসা ২০৬টি + আসতে পারে ১৬টি · সঠিক ০/২২২"}
+  ]},
+  {title:"Vocabulary",count:"৩টি সাব টপিক · ২৫৬৮টি প্রশ্ন",chapters:[
+   {no:"২.১",title:"শব্দ ও অর্থ",desc:"২টি টপিক",topics:[
+    ["২.১.১","Synonym, Antonym ও শব্দার্থ","ভেতরে আছে: সমার্থক, বিপরীত, শব্দের অর্থ, প্রাসঙ্গিক সঠিক শব্দ · পরীক্ষায় আসা ১০৯৬টি + আসতে পারে ৪৮টি · সঠিক ০/১১৪৪"],
+    ["২.১.২","বানান, One-word ও Analogy","ভেতরে আছে: শুদ্ধ বানান, এক কথায় প্রকাশ, analogy, odd word · পরীক্ষায় আসা ৩২৬টি + আসতে পারে ১৫টি · সঠিক ০/৩৪১"]
+   ]},
+   {no:"২.২",title:"Idioms & Phrases",desc:"ভেতরে আছে: idiom, phrase, প্রবাদ-প্রবচন, বাগধারা · পরীক্ষায় আসা ৭১৬টি + আসতে পারে ৮০টি · সঠিক ০/৭৯৬"},
+   {no:"২.৩",title:"Translation",desc:"ভেতরে আছে: বাংলা থেকে ইংরেজি, ইংরেজি থেকে বাংলা · পরীক্ষায় আসা ৮৪টি + আসতে পারে ১৬টি · সঠিক ০/১০০"}
+  ]},
+  {title:"English Literature",count:"১টি সাব টপিক · ৪৫৭টি প্রশ্ন",chapters:[
+   {no:"৩.১",title:"লেখক ও সাহিত্যকর্ম",desc:"ভেতরে আছে: লেখক ও কবি, রচনা, যুগ, সাহিত্যকর্মের রূপ · পরীক্ষায় আসা ৪৫৭টি + আসতে পারে ১৭টি · সঠিক ০/৪৭৪"}
   ]}
  ];
  const topicHTML=(t)=>'<details class="home-subtopic-card"><summary><span class="home-chapter-symbol">'+t[0]+'</span><span class="home-subtopic-copy"><b>'+t[1]+'</b><small>'+t[2]+'</small></span><span class="home-chapter-chevron">›</span></summary></details>';
