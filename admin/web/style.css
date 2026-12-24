@@ -830,3 +830,24 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
 .admin-cq-bank .cq-latest-card:hover,.admin-cq-bank .cq-category-card:hover,.admin-cq-bank .chapter-tile:hover{transform:translateY(-2px);box-shadow:0 12px 26px #4d2bb81a;border-color:#cbbcf4}
 @media(max-width:900px){.admin-cq-bank .cq-latest-grid,.admin-cq-bank .cq-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.admin-cq-bank .cq-bank-toolbar{top:60px!important;padding:8px 0 10px!important;margin-bottom:18px!important}.admin-cq-bank .cq-bank-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;align-self:stretch!important}.admin-cq-bank .cq-bank-tabs button{padding:10px 4px;font-size:11px}.admin-cq-bank .cq-bank-section-head{align-items:flex-end}.admin-cq-bank .cq-bank-section-head h2{font-size:19px}.admin-cq-bank .cq-latest-grid,.admin-cq-bank .cq-category-grid,.admin-cq-bank .chapter-list{grid-template-columns:1fr}.admin-cq-bank .cq-bank-toolbar input#adminBankSearch{height:50px!important;min-height:50px!important;max-height:50px!important}}
+
+
+/* Student Question Bank MCQ card — same structure and visual treatment, admin-only Edit action. */
+#previousQuestionList .cq-question-stack{display:grid;gap:12px;width:100%;max-width:none;margin:16px 0}
+#previousQuestionList .mcq-card{background:#fff;border:1px solid #e1e8f2;border-radius:15px;padding:14px 15px;min-width:0}
+#previousQuestionList .cq-bank-mcq{padding:14px 15px}
+#previousQuestionList .cq-mcq-top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+#previousQuestionList .cq-mcq-top .cq-question-number{flex:0 0 auto;font-size:20px;font-weight:800;color:#168bd8}
+#previousQuestionList .cq-appearance-count{display:inline-flex;align-items:center;padding:7px 12px;border-radius:24px;background:#e8f7f1;color:#07875b;font-size:13px;font-weight:700}
+#previousQuestionList .cq-mcq-edit{margin-left:auto;border:2px solid #d8cafa;background:#f5f0ff;color:#6542d8;border-radius:24px;padding:7px 13px;font:inherit;font-size:13px;font-weight:700;white-space:nowrap}
+#previousQuestionList .cq-mcq-edit:hover{background:#ece4ff}
+#previousQuestionList .cq-question-title{display:block;margin:0 0 18px;font-size:20px;line-height:1.55;font-weight:750;color:#172b4d;overflow-wrap:anywhere}
+#previousQuestionList .cq-question-content{padding-top:8px}
+#previousQuestionList .answer-list{display:grid;gap:10px}
+#previousQuestionList .answer-option{display:flex;align-items:center;gap:11px;border:1px solid #e1e8f2;border-radius:11px;padding:12px 14px;background:#fff;color:#334a68;font:inherit;text-align:left;overflow-wrap:anywhere}
+#previousQuestionList .answer-option .option-key{width:28px;height:28px;flex:0 0 28px;border-radius:8px;background:#f0f4f9;display:grid;place-items:center;font-weight:700;font-size:12px}
+#previousQuestionList .cq-exam-history{margin-top:10px;color:#15558d}
+#previousQuestionList .cq-exam-history h4{font-size:16px;margin:0 0 7px;font-weight:800}
+#previousQuestionList .cq-exam-history-item{padding:8px 0;border-bottom:1px dashed #c8d5e2;font-size:15px;line-height:1.5}
+#previousQuestionList .cq-exam-history-empty{font-size:13px;color:#64748b;padding:7px 0}
+@media(max-width:700px){#previousQuestionList .cq-question-title{font-size:19px}#previousQuestionList .cq-appearance-count{font-size:12px;padding:6px 10px}#previousQuestionList .cq-mcq-edit{padding:6px 10px;font-size:13px}#previousQuestionList .cq-exam-history-item{font-size:14px}}
