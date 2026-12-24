@@ -716,16 +716,20 @@ function renderAdminPreviousQuestions(){
     if(!questionText||!["A","B","C","D"].every(k=>options[k])){status.textContent="প্রশ্ন ও চারটি অপশন পূরণ করুন।";return}
     if(!correctOptionKey){status.textContent="সঠিক উত্তর নির্বাচন করুন।";return}
     save.disabled=true;status.textContent="সংরক্ষণ হচ্ছে…";
+    let firestoreSaved=false;
     try{
      const batch=db.batch(),now=firebase.firestore.FieldValue.serverTimestamp();
      batch.update(db.collection("questions").doc(q.id),{questionText,options,explanation,updatedAt:now,updatedBy:user.uid});
      batch.set(db.collection("questionAnswers").doc(q.id),{correctOptionKey,updatedAt:now,updatedBy:user.uid},{merge:true});
-     await batch.commit();
+     await batch.commit();firestoreSaved=true;
      q.questionText=questionText;q.options=options;q.explanation=explanation;
      const freshQuestion=await db.collection("questions").doc(q.id).get();
      await contentMirrorApi({action:"upsert",items:[{id:q.id,question:freshQuestion.data(),correctOptionKey}]});
      alert("প্রশ্ন সফলভাবে আপডেট হয়েছে।");await loadAdminPreviousQuestions();
-    }catch(err){status.textContent="সংরক্ষণ হয়নি: "+err.message;save.disabled=false}
+    }catch(err){
+     if(firestoreSaved){alert("প্রশ্ন Firestore-এ সংরক্ষিত হয়েছে, তবে Cloudflare D1 সিঙ্ক হয়নি: "+err.message);await loadAdminPreviousQuestions()}
+     else{status.textContent="সংরক্ষণ হয়নি: "+err.message;save.disabled=false}
+    }
    };
   }catch(err){b.textContent="✎ Edit";alert("প্রশ্নের উত্তর লোড হয়নি: "+err.message)}
  });
