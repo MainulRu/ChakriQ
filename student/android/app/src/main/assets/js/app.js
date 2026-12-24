@@ -24,61 +24,25 @@ let publishedSubjectCatalog=[];
 async function renderHomeSubjects(){const host=$("#homeSubjects");if(!host)return;host.innerHTML='<div class="empty-bank">বিষয় লোড হচ্ছে…</div>';try{const all=await loadPublishedQuestions(),groups=new Map();all.forEach(q=>{if(!groups.has(q.subjectId))groups.set(q.subjectId,{id:q.subjectId,name:q.subjectName||q.subjectId,count:0});groups.get(q.subjectId).count++});publishedSubjectCatalog=[...groups.values()].map(g=>{const base=subjects.find(x=>x.id===g.id);return{...(base||{}),...g,icon:base?.icon||"📘",sub:base?.sub||"প্রকাশিত প্রশ্ন",chapters:[...new Set(all.filter(q=>q.subjectId===g.id).map(q=>q.chapter))]}});host.innerHTML=publishedSubjectCatalog.map((g,i)=>'<button class="subject-card tone-card tone-'+(i%6)+'" data-home-sub="'+escapeHTML(g.id)+'"><span class="subject-icon">'+g.icon+'</span><span><b title="'+escapeHTML(g.name)+'">'+escapeHTML(g.name)+'</b><small>'+escapeHTML(g.sub)+'</small></span><span class="subject-count">'+formatOnlyOne(g.count)+' টি প্রশ্ন</span></button>').join("")||'<div class="empty-bank">এখনো কোনো বিষয়ে প্রকাশিত প্রশ্ন নেই।</div>';host.querySelectorAll("[data-home-sub]").forEach(b=>b.onclick=()=>{showBank();renderSubjects().then(()=>openSubject(b.dataset.homeSub))})}catch(error){console.error("Home subjects load failed:",error);host.innerHTML='<div class="empty-bank">বিষয় লোড করা যায়নি। আবার চেষ্টা করুন।</div>'}}
 
 
-async function renderHomeChapters(){
+function renderHomeChapters(){
  const host=$("#homeChapters");if(!host)return;
- host.innerHTML='<div class="empty-bank">অধ্যায় লোড হচ্ছে…</div>';
- try{
-  const all=await loadPublishedQuestions(),groups=new Map();
-  all.forEach(q=>{
-   if(!groups.has(q.subjectId))groups.set(q.subjectId,{id:q.subjectId,name:q.subjectName||q.subjectId,questions:0,chapters:new Map()});
-   const subject=groups.get(q.subjectId);subject.questions++;
-   subject.chapters.set(q.chapter,(subject.chapters.get(q.chapter)||0)+1);
-  });
-  const ordered=[...groups.values()].sort((a,b)=>{
-   const ai=subjects.findIndex(s=>s.id===a.id),bi=subjects.findIndex(s=>s.id===b.id);
-   if(ai>=0||bi>=0)return (ai<0?999:ai)-(bi<0?999:bi);
-   return a.name.localeCompare(b.name,"bn");
-  });
-  if(!ordered.length){host.innerHTML='<div class="empty-bank">এখনো কোনো অধ্যায়ে প্রকাশিত প্রশ্ন নেই।</div>';return}
-  host.innerHTML=ordered.map((subject,si)=>{
-   const chapters=[...subject.chapters.entries()].sort((a,b)=>a[0].localeCompare(b[0],"bn"));
-   const base=subjects.find(s=>s.id===subject.id),icon=base?.icon||"📘";
-   return '<section class="home-chapter-subject">'+
-    '<button class="home-chapter-subject-head" type="button" aria-expanded="'+(si===0?'true':'false')+'" data-home-chapter-subject="'+escapeHTML(subject.id)+'">'+
-     '<span class="home-chapter-subject-icon">'+icon+'</span>'+
-     '<span class="home-chapter-subject-title"><b>'+escapeHTML(subject.name)+'</b><small>'+formatOnlyOne(chapters.length)+'টি অধ্যায় · '+formatOnlyOne(subject.questions)+'টি প্রশ্ন</small></span>'+
-     '<span class="home-chapter-chevron">⌄</span></button>'+
-    '<div class="home-chapter-subject-body" '+(si===0?'':'hidden')+'>'+
-     chapters.map(([chapter,count],ci)=>'<button class="home-chapter-live-item" type="button" data-home-chapter-subject-id="'+escapeHTML(subject.id)+'" data-home-chapter-name="'+escapeHTML(chapter)+'">'+
-      '<span class="home-chapter-symbol">'+String(ci+1).toLocaleString("bn-BD")+'</span>'+
-      '<span class="home-chapter-copy"><b>'+escapeHTML(chapter)+'</b><small>প্রকাশিত MCQ অনুশীলন করুন</small></span>'+
-      '<span class="home-chapter-count">'+formatOnlyOne(count)+'টি প্রশ্ন</span><span class="home-chapter-chevron">›</span></button>').join("")+
-    '</div></section>';
-  }).join("");
-  host.querySelectorAll("[data-home-chapter-subject]").forEach(button=>button.addEventListener("click",()=>{
-   const body=button.nextElementSibling,open=button.getAttribute("aria-expanded")==="true";
-   button.setAttribute("aria-expanded",String(!open));body.hidden=open;
-  }));
-  host.querySelectorAll("[data-home-chapter-name]").forEach(button=>button.addEventListener("click",async()=>{
-   const subjectId=button.dataset.homeChapterSubjectId,chapter=button.dataset.homeChapterName;
-   home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();setNav("bank");window.scrollTo(0,0);
-   try{
-    await renderSubjects();
-    const subject=publishedSubjectCatalog.find(item=>item.id===subjectId);
-    if(!subject){notify("বিষয়টি পাওয়া যায়নি।");return}
-    activeSubject=subject;
-    subject.chapters=[...subject.chapters].sort((a,b)=>a.localeCompare(b,"bn"));
-    const index=subject.chapters.indexOf(chapter);
-    if(index<0){notify("অধ্যায়টি পাওয়া যায়নি।");return}
-    openChapter(index);
-   }catch(error){console.error("Home chapter navigation failed:",error);notify("অধ্যায় লোড করা যায়নি। আবার চেষ্টা করুন।")}
-  }));
- }catch(error){
-  console.error("Home chapters load failed:",error);
-  host.innerHTML='<div class="empty-bank">অধ্যায় লোড করা যায়নি। আবার চেষ্টা করুন।</div>';
- }
+ const subjects=[
+  {title:"বাংলা ব্যাকরণ",count:"৬টি সাব টপিক · ৫২৯টি প্রশ্ন",chapters:[
+   {no:"১.১",title:"ভাষা ও ব্যাকরণের ধারণা",desc:"ভেতরে আছে: ভাষার উৎপত্তি, সাধু-চলিত রীতি, উপভাষা, ব্যাকরণের ভাগ"},
+   {no:"১.২",title:"ধ্বনিতত্ত্ব",desc:"২টি টপিক",topics:[["১.২.১","ধ্বনি ও বর্ণ","ভেতরে আছে: স্বর-বর্ণ, উচ্চারণের স্থান, মূলধ্বনি, ধ্বনি পরিবর্তন"],["১.২.২","সন্ধি","ভেতরে আছে: স্বরসন্ধি, ব্যঞ্জনসন্ধি, বিসর্গসন্ধি"]]},
+   {no:"১.৩",title:"শব্দতত্ত্ব — শব্দ ও পদ",desc:"৪টি টপিক",topics:[["১.৩.১","শব্দ","ভেতরে আছে: উৎস, গঠন, অর্থ ও ব্যবহার"],["১.৩.২","প্রকৃতি-প্রত্যয় ও উপসর্গ","ভেতরে আছে: প্রকৃতি, প্রত্যয়, উপসর্গ"],["১.৩.৩","সমাস","ভেতরে আছে: দ্বন্দ্ব, কর্মধারয়, তৎপুরুষ, বহুব্রীহি"],["১.৩.৪","পদ, কারক ও ক্রিয়া","ভেতরে আছে: বিশেষ্য, সর্বনাম, বিশেষণ, ক্রিয়া ও কারক-বিভক্তি"]]},
+   {no:"১.৪",title:"বাক্যতত্ত্ব",desc:"ভেতরে আছে: বাক্যের গঠন, শ্রেণিবিভাগ ও শুদ্ধ বাক্য"},
+   {no:"১.৫",title:"শব্দের অর্থ ও প্রয়োগ",desc:"৪টি টপিক",topics:[["১.৫.১","সমার্থক ও বিপরীত শব্দ","ভেতরে আছে: সমার্থক শব্দ, বিপরীতার্থক শব্দ"],["১.৫.২","বাগধারা ও প্রবাদ","ভেতরে আছে: বাগধারা, প্রবাদ-প্রবচন"],["১.৫.৩","এক কথায় প্রকাশ","ভেতরে আছে: বাক্যাংশের এক কথায় প্রকাশ"],["১.৫.৪","প্রয়োগ ও অপপ্রয়োগ","ভেতরে আছে: শুদ্ধ ও অশুদ্ধ শব্দের ব্যবহার"]]},
+   {no:"১.৬",title:"বানান ও উচ্চারণ",desc:"ভেতরে আছে: শুদ্ধ বানান, উচ্চারণ ও বিরামচিহ্ন"}
+  ]},
+  {title:"বাংলা সাহিত্য",count:"৬টি সাব টপিক · ২০১৫টি প্রশ্ন",chapters:[
+   {no:"২.১",title:"প্রাচীন ও মধ্যযুগ",desc:"ভেতরে আছে: চর্যাপদ, শ্রীকৃষ্ণকীর্তন, মঙ্গলকাব্য, বৈষ্ণব পদাবলি"},
+   {no:"২.২",title:"আধুনিক যুগ",desc:"আধুনিক বাংলা সাহিত্যের গুরুত্বপূর্ণ লেখক ও রচনা"}
+  ]}
+ ];
+ const topicHTML=(t)=>'<details class="home-subtopic-card"><summary><span class="home-chapter-symbol">'+t[0]+'</span><span class="home-subtopic-copy"><b>'+t[1]+'</b><small>'+t[2]+'</small></span><span class="home-chapter-chevron">›</span></summary></details>';
+ host.innerHTML=subjects.map((subject,si)=>'<section class="home-chapter-subject parbei-subject"><details '+(si===0?'open':'')+'><summary class="home-chapter-subject-head"><span class="home-chapter-subject-icon">▤</span><span class="home-chapter-subject-title"><b>'+subject.title+'</b><small>'+subject.count+'</small></span><span class="home-chapter-chevron">⌄</span></summary><div class="home-chapter-subject-body">'+subject.chapters.map(ch=>'<details class="home-chapter-item" '+(ch.no==="১.১"?'open':'')+'><summary><span class="home-chapter-symbol">'+ch.no+'</span><span class="home-chapter-copy"><b>'+ch.title+'</b><small>'+ch.desc+'</small></span><span class="home-chapter-chevron">›</span></summary>'+(ch.topics?'<div class="home-subtopic-topics">'+ch.topics.map(topicHTML).join("")+'</div>':'')+'</details>').join("")+'</div></details></section>').join("");
 }
-
 function head(title,desc,back=true,extraClass=""){return '<div class="view-head '+extraClass+'">'+(back?'<button class="back-btn" id="goBack" type="button" aria-label="ফিরে যান">‹</button>':'')+'<div><h1>'+title+'</h1><p>'+desc+'</p></div></div>'}
 const cqAnswerKeyCache=new Map(),cqAnswerKeyPending=new Map(),cqAnswerKeyQueue=[];
 let cqAnswerKeyActive=0;
