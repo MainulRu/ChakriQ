@@ -123,7 +123,6 @@ function renderSubjectQuestionList(items){
  });
 
 }
-}
 
 function typesetMath(root=document.body){if(!window.MathJax||!window.MathJax.typesetPromise)return;if(root&&root.nodeType===1&&root.querySelectorAll){try{window.MathJax.typesetClear([root])}catch(_){}window.MathJax.typesetPromise([root]).catch(error=>console.warn("MathJax render failed:",error))}}
 (function observeMathContent(){const target=document.body;if(!target||!window.MutationObserver)return;let queued=false;const observer=new MutationObserver(records=>{const relevant=records.some(record=>{if(record.target.closest&&record.target.closest("mjx-container"))return false;return [...record.addedNodes].some(node=>!(node.nodeType===1&&node.matches&&node.matches("mjx-container")))});if(!relevant||queued)return;queued=true;requestAnimationFrame(()=>{queued=false;typesetMath(target)})});observer.observe(target,{childList:true,subtree:true,characterData:true});if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>typesetMath(target),{once:true});else typesetMath(target);window.addEventListener("load",()=>typesetMath(target),{once:true})})();
