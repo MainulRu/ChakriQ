@@ -30,7 +30,7 @@ async function renderHomeChapters(){
  try{
   const all=await loadPublishedQuestions(),groups=new Map();
   all.forEach(q=>{
-   if(!groups.has(q.subjectId))groups.set(q.subjectId,{id:q.subjectId,name:subjectLabels?.[q.subjectId]||q.subjectName||q.subjectId,questions:0,chapters:new Map()});
+   if(!groups.has(q.subjectId))groups.set(q.subjectId,{id:q.subjectId,name:q.subjectName||q.subjectId,questions:0,chapters:new Map()});
    const subject=groups.get(q.subjectId);subject.questions++;
    subject.chapters.set(q.chapter,(subject.chapters.get(q.chapter)||0)+1);
   });
@@ -67,6 +67,7 @@ async function renderHomeChapters(){
     const subject=publishedSubjectCatalog.find(item=>item.id===subjectId);
     if(!subject){notify("বিষয়টি পাওয়া যায়নি।");return}
     activeSubject=subject;
+    subject.chapters=[...subject.chapters].sort((a,b)=>a.localeCompare(b,"bn"));
     const index=subject.chapters.indexOf(chapter);
     if(index<0){notify("অধ্যায়টি পাওয়া যায়নি।");return}
     openChapter(index);
