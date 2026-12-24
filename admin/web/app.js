@@ -949,6 +949,7 @@ async function firestoreCount(query){
  const result=await query.count().get();
  return Number(result.data().count||0);
 }
+async function countAllStudents(){let total=0,pageToken="";do{const data=await studentApi({action:"list",...(pageToken?{pageToken}:{})});total+=data.students.filter(student=>!student.admin).length;pageToken=data.nextPageToken||"";}while(pageToken);return total;}
 async function loadAdminOverview(){
  const metrics=[
   ["dashPublishedQuestions",()=>firestoreCount(db.collection("questions").where("status","==","published"))],
@@ -962,7 +963,7 @@ async function loadAdminOverview(){
   ["dashDraftNotices",()=>firestoreCount(db.collection("notices").where("status","==","draft"))],
   ["dashSubjects",()=>firestoreCount(db.collection("subjects"))],
   ["dashChapters",()=>firestoreCount(db.collectionGroup("chapters"))],
-  ["dashStudents",()=>studentApi({action:"list"}).then(x=>x.students.length)]
+  ["dashStudents",countAllStudents]
  ];
  const stamp=$("#dashboardUpdatedAt"),refresh=$("#refreshDashboard");
  if(refresh)refresh.disabled=true;
