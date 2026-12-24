@@ -223,7 +223,7 @@ async function openSubject(id){
  bank.innerHTML='<div class="empty-bank">প্রশ্ন লোড হচ্ছে…</div>';
  try{
   const all=await loadPublishedQuestions(),items=all.filter(q=>q.subjectId===id);
-  if(!items.length){bank.innerHTML=head(escapeHTML(activeSubject.name),"০টি প্রকাশিত প্রশ্ন",true)+'<div class="empty-bank">এই বিষয়ে এখনো কোনো প্রকাশিত MCQ নেই।</div>';$("#goBack").onclick=renderSubjects;return}
+  if(!items.length){bank.innerHTML=head(escapeHTML(activeSubject.name),"০টি প্রকাশিত প্রশ্ন",true)+'<div class="empty-bank">এই বিষয়ে এখনো কোনো প্রকাশিত MCQ নেই।</div>';bank.querySelector(".view-head .back-btn")?.addEventListener("click",renderSubjects);return}
   renderBankQuestionList(items,activeSubject.name,renderSubjects);
  }catch(error){console.error("Subject questions load failed:",error);bank.innerHTML=head(escapeHTML(activeSubject.name),"প্রশ্ন লোড করা যায়নি",true)+'<div class="empty-bank">আবার চেষ্টা করুন।<br><br><button class="primary-btn" id="retrySubjectQuestions">আবার চেষ্টা করুন</button></div>';$("#goBack").onclick=renderSubjects;$("#retrySubjectQuestions").onclick=()=>{publishedQuestionsCache=null;openSubject(id)}}
 }
@@ -282,7 +282,7 @@ async function loadPublishedQuestions(subjectIdFilter="",chapterFilter=""){
  }
  publishedQuestionsCache.set(cacheKey,result);return result;
 }
-function chapterFrame(chapter,description,content,backFn=renderSubjects){bank.innerHTML='<div class="crumbs"><button id="crumbBank">প্রশ্ন ব্যাংক</button> / <button id="crumbSubject">'+escapeHTML(activeSubject.name)+'</button> / '+escapeHTML(chapter)+'</div>'+head(escapeHTML(chapter),description,true,"chapter-view-head")+content;bank.querySelector(".chapter-view-head .back-btn")?.addEventListener("click",backFn);$("#crumbBank").onclick=renderSubjects;$("#crumbSubject").onclick=()=>openSubject(activeSubject.id)}
+function chapterFrame(chapter,description,content,backFn=renderSubjects){bank.innerHTML='<div class="crumbs"><button id="crumbBank">প্রশ্ন ব্যাংক</button> / <button id="crumbSubject">'+escapeHTML(activeSubject.name)+'</button> / '+escapeHTML(chapter)+'</div>'+head(escapeHTML(chapter),description,true,"chapter-view-head")+content;bank.querySelector(".chapter-view-head .back-btn")?.addEventListener("click",renderSubjects);$("#crumbBank").onclick=renderSubjects;$("#crumbSubject").onclick=()=>openSubject(activeSubject.id)}
 async function openChapter(i,backFn=renderSubjects){
  const chapter=activeSubject.chapters[i];
  chapterFrame(chapter,"প্রকাশিত প্রশ্ন লোড হচ্ছে…",'<div class="empty-bank" role="status">প্রশ্ন লোড হচ্ছে…</div>');
