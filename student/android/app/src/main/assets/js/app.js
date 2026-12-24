@@ -58,6 +58,16 @@ function renderHomeChapters(){
 }
 
 function head(title,desc,back=true,extraClass=""){return '<div class="view-head '+extraClass+'">'+(back?'<button class="back-btn" id="goBack" type="button" aria-label="ফিরে যান">‹</button>':'')+'<div><h1>'+title+'</h1><p>'+desc+'</p></div></div>'}
+async function loadQuestionAnswerKey(questionId){
+ if(!cqUser)throw new Error("সঠিক উত্তর দেখতে আগে লগইন করুন।");
+ const token=await cqUser.getIdToken();
+ const response=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/answer-key",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({questionId})});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok||!data.success)throw new Error(data.message||"সঠিক উত্তর লোড করা যায়নি।");
+ const correct=String(data.correctOption||"");
+ if(!["A","B","C","D"].includes(correct))throw new Error("সঠিক উত্তর পাওয়া যায়নি।");
+ return correct;
+}
 async function renderSubjects(){
  bank.innerHTML=head("প্রশ্ন ব্যাংক","বিষয় নির্বাচন করে অধ্যায়ভিত্তিক MCQ অনুশীলন করুন",false)+'<div class="empty-bank">প্রকাশিত প্রশ্নের বিষয় লোড হচ্ছে…</div>';
  try{
