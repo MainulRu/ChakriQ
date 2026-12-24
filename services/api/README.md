@@ -2,19 +2,53 @@
 
 Cloudflare Worker API foundation. The Worker is the trusted boundary for authentication checks, question delivery, answer validation, test submissions, admin permissions, imports, and audit logging.
 
+## Chapter Practice backend
+
+Chapter Practice uses the CONTENT_DB D1 database and a four-level catalog:
+
+subject → chapter → topic → subtopic
+
+### Read the published catalog
+
+Authenticated students and admins can call:
+
+POST /chapter-practice/catalog
+
+Header: Authorization: Bearer <Firebase ID token>
+
+Body:
+
+    {"action":"list"}
+
+The response contains a flat nodes list and nested tree. On first read, subject and chapter nodes are seeded from existing published questions. Topic/subtopic nodes are seeded when those fields exist on mirrored question records.
+
+### Manage catalog nodes
+
+Only a Firebase user with the trusted admin: true custom claim can write:
+
+    {"action":"upsert","type":"subject","subjectId":"en","title":"English","status":"published","sortOrder":1}
+    {"action":"upsert","type":"chapter","parentId":"<subject-node-id>","title":"Grammar"}
+    {"action":"upsert","type":"topic","parentId":"<chapter-node-id>","title":"Parts of Speech"}
+    {"action":"upsert","type":"subtopic","parentId":"<topic-node-id>","title":"Noun"}
+    {"action":"delete","id":"<node-id>"}
+
+Allowed parent levels are enforced by the API. Deleting a node deletes its descendants. Catalog writes do not alter the student UI.
+
+### Filter published questions
+
+POST /questions/list accepts optional subjectId, chapter, topicId, and subtopicId. Question mirror records keep topic metadata, but answer keys remain in the separate protected answer table.
+
+Practice attempts record topicId and subtopicId in Firestore and in the D1 fallback history store. Existing D1 attempt tables are upgraded additively when the Worker initializes.
+
 ## Local development
 
 Install Node.js 22+ and Wrangler 4, then run:
 
-```sh
-cd services/api
-npx wrangler dev --config wrangler.toml
-```
+    cd services/api
+    npx wrangler dev --config wrangler.toml
 
-Health check: `GET /health`.
+Health check: GET /health.
 
 ## Deployment
 
-The GitHub Actions workflow deploys from `main` when `services/api/**` changes. Configure repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` before enabling deployment.
-
-No production routes or Firebase credentials are configured yet.
+The GitHub Actions workflow deploys from main when services/api/** changes. Configure repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID before enabling deployment.
