@@ -404,7 +404,7 @@ html[data-theme="dark"] .answer-option.wrong .option-key{background:#c66b79!impo
 .cq-appearance-count{display:inline-flex;align-items:center;padding:7px 12px;border-radius:24px;background:#e8f7f1;color:#07875b;font-size:13px;font-weight:700}
 .cq-mcq-bookmark{margin-left:auto;border:2px solid #e6a000;background:#fffaf0;color:#986000;border-radius:24px;padding:7px 13px;font:inherit;font-weight:700;white-space:nowrap}
 .cq-question-title{display:block;margin:0 0 18px;font-size:20px;line-height:1.55;font-weight:750;color:var(--navy)}
-.cq-answer-hint{display:block;margin:18px 0 16px;padding:0;border:0;background:transparent;color:#145a91;font:inherit;font-weight:750;text-align:left}
+.cq-answer-hint[hidden]{display:none!important}.cq-answer-hint{display:block;margin:18px 0 16px;padding:0;border:0;background:transparent;color:#145a91;font:inherit;font-weight:750;text-align:left}
 .cq-exam-history{margin-top:10px;color:#15558d}
 .cq-exam-history h4{font-size:16px;margin:0 0 7px;font-weight:800}
 .cq-exam-history-item{padding:8px 0;border-bottom:1px dashed #c8d5e2;font-size:15px;line-height:1.5}
