@@ -488,3 +488,6 @@ html[data-theme="dark"] .home-topic-row{border-color:#403651}
  
  .cq-subject-scroll:not(.has-overflow) .cq-subject-arrow{display:none}
 }
+
+/* Match the chapter back control to the subject previous-arrow button. */
+.chapter-view-head>.back-btn{flex:0 0 28px;width:28px;height:28px;min-width:28px;padding:0;display:grid;place-items:center;border:1px solid var(--border, #d7dce5);border-radius:50%;background:var(--card, #fff);color:inherit;font-size:22px;font-weight:400;line-height:1;}
