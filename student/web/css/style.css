@@ -508,3 +508,5 @@ html[data-theme="dark"] .home-topic-row{border-color:#403651}
 .cq-reveal-answer{display:block;margin:10px 0 0;padding:9px 13px;border:1px solid #cfe4f6;border-radius:9px;background:#eff8ff;color:#145a91;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 html[data-theme="dark"] .cq-answer-privacy{background:#142235;border-color:#293b50;color:#e5efff}
 html[data-theme="dark"] .cq-reveal-answer{background:#17304a;border-color:#31506d;color:#a9d8ff}
+
+.cq-reveal-answer[hidden]{display:none!important}
