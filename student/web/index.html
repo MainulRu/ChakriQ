@@ -11,27 +11,31 @@
 <body>
 <header class="topbar"><a class="brand" href="#home" aria-label="ChakriQ"><span class="brand-mark">Q</span><span>ChakriQ</span></a><div class="top-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="ডার্ক মোড চালু করুন" title="ডার্ক মোড">☾</button><button class="icon-button" id="notificationBtn" aria-label="নোটিফিকেশন">♧<i></i></button><button class="profile-avatar" id="profileBtn" aria-label="প্রোফাইল">শি</button></div></header>
 <main id="homeView" class="dashboard">
-<section class="subject-picker-section">
- <div class="subject-picker-heading"><span class="subject-picker-mark">▌</span><h1>📑 বিষয় বেছে নিন</h1></div>
- <div class="subject-picker-grid" id="homeSubjects"></div>
- <div class="subject-extra-grid">
-  <button class="subject-extra-card live-exam-card" id="openLiveExam"><span class="extra-card-icon">🔴</span><span><b>লাইভ পরীক্ষা</b><small>আজ রাত ৯টা থেকে</small></span></button>
-  <button class="subject-extra-card syllabus-card" id="openFullSyllabus"><span class="extra-card-icon">📚</span><span><b>পূর্ণ প্রস্তুতি</b><small>বিসিএস, প্রাইমারি, ব্যাংক ...</small></span></button>
- </div>
- <div class="subject-news-note">📰 এখন হতে সকল চাকরির খবর সবার আগে অ্যাপে পেয়ে যাবেন। <b>নিচে দেখুন 👇</b></div>
- <button class="more-prep-card" id="openMorePreparation"><span>➕</span><b>আরও প্রস্তুতি — Grammar, কারি-সাহিত্য, আজকের ১০টি, মডেল টেস্ট, ব্লগের খাতা ...</b><span class="more-prep-arrow">›</span></button>
-</section>
-<section class="section-block home-more-links"><div class="feature-grid">
- <button class="feature-card prep-card tone-0 question-card" id="openBank"><span class="feature-icon">📚</span><span class="feature-copy"><b>প্রশ্ন ব্যাংক</b><small>বিষয়, অধ্যায় ও পরীক্ষাভিত্তিক MCQ</small><em>অনুশীলন শুরু করুন →</em></span></button>
- <a class="feature-card prep-card tone-1 model-card" href="#model-test"><span class="feature-icon">⏱️</span><span class="feature-copy"><b>মডেল টেস্ট</b><small>সময় ধরে পূর্ণাঙ্গ পরীক্ষার প্রস্তুতি</small><em>টেস্ট দিন →</em></span></a>
- <a class="feature-card prep-card tone-2 previous-card" href="#previous"><span class="feature-icon">📋</span><span class="feature-copy"><b>বিগত প্রশ্ন</b><small>নিয়োগ পরীক্ষার প্রশ্ন ও সমাধান</small><em>প্রশ্ন দেখুন →</em></span></a>
- <a class="feature-card prep-card tone-3 jobs-card" href="#jobs"><span class="feature-icon">💼</span><span class="feature-copy"><b>চাকরির সার্কুলার</b><small>নতুন নিয়োগ বিজ্ঞপ্তি</small><em>সার্কুলার দেখুন →</em></span></a>
-</div></section>
+<section class="welcome"><div><div class="eyebrow">STUDENT DASHBOARD</div><h1>স্বাগতম, শিক্ষার্থী! 👋</h1><p>আজকের প্রস্তুতি শুরু হোক আপনার লক্ষ্যের পথে।</p></div><div class="date-chip" id="todayDate"></div></section>
+<section class="search-wrap"><span class="search-icon">⌕</span><input id="globalSearch" type="search" placeholder="বিষয়, অধ্যায় বা প্রশ্ন খুঁজুন..." autocomplete="off"></section>
+<section class="stats-grid"><article class="stat-card"><span class="stat-icon blue">▤</span><div><strong id="statAttempts">০</strong><small>অনুশীলন করা প্রশ্ন</small></div></article><article class="stat-card"><span class="stat-icon cyan">✓</span><div><strong id="statCorrect">০</strong><small>সঠিক উত্তর</small></div></article><article class="stat-card"><span class="stat-icon violet">◎</span><div><strong id="statAccuracy">০%</strong><small>সঠিক উত্তরের হার</small></div></article></section>
+<section class="section-block"><div class="section-heading"><div><span class="eyebrow">LEARN & PRACTICE</span><h2>আপনার প্রস্তুতি</h2></div></div><div class="feature-grid">
+<button class="feature-card prep-card tone-0 question-card searchable-card" id="openBank"><span class="feature-icon">📚</span><span class="feature-copy"><b>প্রশ্ন ব্যাংক</b><small>বিষয়, অধ্যায় ও পরীক্ষাভিত্তিক MCQ</small><em>অনুশীলন শুরু করুন →</em></span></button>
+<a class="feature-card prep-card tone-1 model-card" href="#model-test"><span class="feature-icon">⏱️</span><span class="feature-copy"><b>মডেল টেস্ট</b><small>সময় ধরে পূর্ণাঙ্গ পরীক্ষার প্রস্তুতি</small><em>টেস্ট দিন →</em></span></a>
+<a class="feature-card prep-card tone-2 previous-card" href="#previous"><span class="feature-icon">📋</span><span class="feature-copy"><b>বিগত প্রশ্ন</b><small>নিয়োগ পরীক্ষার প্রশ্ন ও সমাধান</small><em>প্রশ্ন দেখুন →</em></span></a>
+<a class="feature-card prep-card tone-3 jobs-card" href="#jobs"><span class="feature-icon">💼</span><span class="feature-copy"><b>চাকরির সার্কুলার</b><small>নতুন নিয়োগ বিজ্ঞপ্তি</small><em>সার্কুলার দেখুন →</em></span></a></div></section>
+<section class="section-block"><div class="section-heading"><div><span class="eyebrow">SUBJECT PRACTICE</span><h2>বিষয়ভিত্তিক অনুশীলন</h2></div><span class="muted-label">বিষয় নির্বাচন করুন</span></div><div class="subject-grid" id="homeSubjectPractice"></div></section>
+
 <section class="lower-grid"><article class="panel" id="model-test"><div class="section-heading compact"><h2>মডেল টেস্ট</h2><span class="pill">প্রস্তুতি</span></div><div class="empty-state"><span>🎯</span><b>সময় ধরে পরীক্ষা দিন</b><p>প্রকাশিত মডেল টেস্টে অংশ নিন এবং ফলাফল দেখুন।</p><button class="primary-btn" id="openModelTests">মডেল টেস্ট দেখুন</button></div></article><article class="panel" id="previous"><div class="section-heading compact"><h2>বিগত পরীক্ষার প্রশ্ন</h2><span class="pill">পরীক্ষাভিত্তিক</span></div><div class="empty-state"><span>📑</span><b>পরীক্ষা ও সাল অনুযায়ী অনুশীলন</b><p>প্রকাশিত Exam-wise প্রশ্ন থেকে অনুশীলন করুন।</p><button class="primary-btn" id="openPrevious">বিগত প্রশ্ন দেখুন</button></div></article></section>
 <section class="section-block" id="jobs"><div class="section-heading"><h2>চাকরির সার্কুলার</h2><button class="text-link" id="openJobs">সব বিজ্ঞপ্তি দেখুন →</button></div><div class="job-placeholder"><span>💼</span><div><b>নতুন চাকরির খবর</b><p>সর্বশেষ প্রকাশিত নিয়োগ বিজ্ঞপ্তি দেখতে চাকরি মেনু নির্বাচন করুন।</p></div></div></section>
 </main>
 <main id="banglaIndexView" class="view-shell view-hidden bangla-index-view">
- <button class="bangla-index-back" id="backToSubjects">‹ বিষয় নির্বাচন</button>
+ <button class="bangla-index-back" id="backToSubjects">‹ ফিরে যান</button>
+ <section class="subject-picker-section">
+  <div class="subject-picker-heading"><span class="subject-picker-mark">▌</span><h1>📑 বিষয় বেছে নিন</h1></div>
+  <div class="subject-picker-grid" id="homeSubjects"></div>
+  <div class="subject-extra-grid">
+   <button class="subject-extra-card live-exam-card" id="openLiveExam"><span class="extra-card-icon">🔴</span><span><b>লাইভ পরীক্ষা</b><small>আজ রাত ৯টা থেকে</small></span></button>
+   <button class="subject-extra-card syllabus-card" id="openFullSyllabus"><span class="extra-card-icon">📚</span><span><b>পূর্ণ প্রস্তুতি</b><small>বিসিএস, প্রাইমারি, ব্যাংক ...</small></span></button>
+  </div>
+  <div class="subject-news-note">📰 এখন হতে সকল চাকরির খবর সবার আগে অ্যাপে পেয়ে যাবেন। <b>নিচে দেখুন 👇</b></div>
+  <button class="more-prep-card" id="openMorePreparation"><span>➕</span><b>আরও প্রস্তুতি — Grammar, কারি-সাহিত্য, আজকের ১০টি, মডেল টেস্ট, ব্লগের খাতা ...</b><span class="more-prep-arrow">›</span></button>
+ </section>
  <section class="section-block home-chapter-section"><div class="parbei-index-heading"><span class="parbei-index-mark">▤</span><div><h2>১. বাংলা — সূচিপত্র</h2><p>মূল টপিক → সাব টপিক → টপিকা। টপিকে চাপ দিলে: ১ পড়া (মূল কথা) → ২ অনুশীলন → ৩ পরীক্ষায় আসা প্রশ্ন → ৪ টপিকের পরীক্ষা</p></div></div><div class="parbei-free-note">✅ ফ্রি ট্রায়ালেও সব টপিক আর সব প্রশ্ন খোলা — কোনো তালা নেই</div><div class="home-chapter-groups" id="homeChapters"></div></section>
 </main>
 <main id="bankView" class="view-shell view-hidden" aria-live="polite"></main><main id="historyView" class="view-shell view-hidden" aria-live="polite"></main><main id="jobsView" class="view-shell view-hidden" aria-live="polite"></main><main id="previousView" class="view-shell view-hidden" aria-live="polite"></main><main id="testsView" class="view-shell view-hidden" aria-live="polite"></main><main id="noticesView" class="view-shell view-hidden" aria-live="polite"></main><main id="profileView" class="view-shell view-hidden" aria-live="polite"></main>
