@@ -733,6 +733,58 @@ $("#resetSubject")?.addEventListener("click",()=>{$("#subjectForm").reset();$("#
 $("#chapterSubject")?.addEventListener("change",e=>loadChapters(e.target.value));
 $("#chapterForm")?.addEventListener("submit",async e=>{e.preventDefault();const sid=$("#chapterSubject").value,name=clean($("#chapterName").value);if(!sid||!name)return;const id=subjectSlug(name);try{await db.collection("subjects").doc(sid).collection("chapters").doc(id).set({name,active:true,createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid});$("#chapterName").value="";msg("#chapterMsg","অধ্যায় যোগ হয়েছে।");await loadChapters(sid)}catch(err){msg("#chapterMsg","অধ্যায় যোগ করা যায়নি: "+err.message,true)}});
 
+const CHAPTER_CATALOG_API="https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/chapter-practice/catalog";
+let chapterCatalogNodes=[];
+async function chapterCatalogApi(payload){
+ const idToken=await user.getIdToken(),r=await fetch(CHAPTER_CATALOG_API,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+idToken},body:JSON.stringify(payload)}),d=await r.json().catch(()=>({}));
+ if(!r.ok||!d.success)throw Error(d.message||"Chapter Practice সূচিপত্রের অনুরোধ ব্যর্থ হয়েছে।");
+ return d;
+}
+function catalogParentType(type){return ({chapter:"subject",topic:"chapter",subtopic:"topic"})[type]||""}
+function updateCatalogParentOptions(selected=""){
+ const type=$("#catalogNodeType")?.value||"subject",expected=catalogParentType(type),wrap=$("#catalogParentWrap"),subjectWrap=$("#catalogSubjectIdWrap"),select=$("#catalogParentId");
+ if(!wrap||!select)return;
+ wrap.hidden=!expected;subjectWrap.hidden=type!=="subject";
+ const options=chapterCatalogNodes.filter(n=>n.type===expected);
+ select.innerHTML='<option value="">নির্বাচন করুন</option>'+options.map(n=>'<option value="'+esc(n.id)+'">'+esc(n.title)+' · '+esc(n.subjectId||"")+'</option>').join("");
+ select.value=selected;
+}
+function renderChapterCatalog(){
+ const box=$("#chapterCatalogTree");if(!box)return;
+ const byParent=new Map();chapterCatalogNodes.forEach(n=>{const k=n.parentId||"";if(!byParent.has(k))byParent.set(k,[]);byParent.get(k).push(n)});
+ const label={subject:"বিষয়",chapter:"অধ্যায়",topic:"টপিক",subtopic:"সাবটপিক"};
+ const render=(parentId,depth=0)=> (byParent.get(parentId||"")||[]).map(n=>'<article class="reviewitem" style="margin-left:'+Math.min(depth,3)*12+'px"><span class="tag">'+label[n.type]+'</span> <span class="tag">'+(n.status==="draft"?"খসড়া":"প্রকাশিত")+'</span><h3>'+esc(n.title)+'</h3><p>Subject ID: '+esc(n.subjectId)+' · ক্রম: '+Number(n.sortOrder||0)+'</p><div class="actions"><button class="secondary" data-catalog-edit="'+esc(n.id)+'">সম্পাদনা</button><button class="secondary" data-catalog-hide="'+esc(n.id)+'">খসড়া করুন</button></div>'+render(n.id,depth+1)+'</article>').join("");
+ box.innerHTML=render("");
+ if(!box.innerHTML)box.innerHTML='<div class="empty">এখনো কোনো সূচিপত্র নেই। প্রথমে বিষয় যোগ করুন।</div>';
+ box.querySelectorAll("[data-catalog-edit]").forEach(b=>b.onclick=()=>{
+  const n=chapterCatalogNodes.find(x=>x.id===b.dataset.catalogEdit);if(!n)return;
+  $("#catalogNodeId").value=n.id;$("#catalogNodeType").value=n.type;updateCatalogParentOptions(n.parentId||"");
+  $("#catalogSubjectId").value=n.type==="subject"?n.subjectId:"";$("#catalogNodeTitle").value=n.title;$("#catalogSortOrder").value=n.sortOrder||0;$("#catalogNodeStatus").value=n.status||"published";$("#saveCatalogNode").textContent="পরিবর্তন সংরক্ষণ";
+ });
+ box.querySelectorAll("[data-catalog-hide]").forEach(b=>b.onclick=async()=>{
+  const n=chapterCatalogNodes.find(x=>x.id===b.dataset.catalogHide);if(!n||n.status==="draft")return;
+  if(!confirm("এই node এবং এর অধীন সূচিপত্র খসড়া করবেন?"))return;
+  try{await chapterCatalogApi({action:"upsert",id:n.id,type:n.type,parentId:n.parentId,subjectId:n.type==="subject"?n.subjectId:undefined,title:n.title,sortOrder:n.sortOrder,status:"draft"});await loadChapterCatalog();msg("#catalogMsg","সূচিপত্র খসড়া হয়েছে।")}
+  catch(e){msg("#catalogMsg",e.message,true)}
+ });
+}
+async function loadChapterCatalog(){
+ const box=$("#chapterCatalogTree");if(!box)return;box.textContent="সূচিপত্র লোড হচ্ছে…";
+ try{const d=await chapterCatalogApi({action:"list"});chapterCatalogNodes=Array.isArray(d.nodes)?d.nodes:[];updateCatalogParentOptions();renderChapterCatalog()}
+ catch(e){box.textContent="সূচিপত্র লোড হয়নি: "+e.message;msg("#catalogMsg","Admin access ও Worker API যাচাই করুন।",true)}
+}
+$("#catalogNodeType")?.addEventListener("change",()=>updateCatalogParentOptions());
+$("#chapterCatalogForm")?.addEventListener("submit",async e=>{
+ e.preventDefault();const type=$("#catalogNodeType").value,parentId=$("#catalogParentId").value||null,title=clean($("#catalogNodeTitle").value),status=$("#catalogNodeStatus").value,id=$("#catalogNodeId").value||undefined,subjectId=type==="subject"?clean($("#catalogSubjectId").value):undefined;
+ if(!title||(type==="subject"&&!subjectId)||(type!=="subject"&&!parentId)){msg("#catalogMsg","সব প্রয়োজনীয় তথ্য পূরণ করুন।",true);return}
+ const button=$("#saveCatalogNode");button.disabled=true;
+ try{await chapterCatalogApi({action:"upsert",id,type,parentId,subjectId,title,sortOrder:Number($("#catalogSortOrder").value)||0,status});msg("#catalogMsg","সূচিপত্র সংরক্ষিত হয়েছে।");$("#chapterCatalogForm").reset();$("#catalogNodeId").value="";$("#saveCatalogNode").textContent="সংরক্ষণ";updateCatalogParentOptions();await loadChapterCatalog()}
+ catch(err){msg("#catalogMsg",err.message,true)}finally{button.disabled=false}
+});
+$("#resetCatalogNode")?.addEventListener("click",()=>{$("#chapterCatalogForm").reset();$("#catalogNodeId").value="";$("#saveCatalogNode").textContent="সংরক্ষণ";updateCatalogParentOptions()});
+$("#refreshCatalog")?.addEventListener("click",loadChapterCatalog);
+
+
 
 const STUDENT_ADMIN_API="https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/admin/students";
 let studentRows=[],studentNextPage="";
