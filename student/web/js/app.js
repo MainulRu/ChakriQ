@@ -79,6 +79,16 @@ function sortExamAppearances(items){const seen=new Set();return (Array.isArray(i
 function groupExamKey(q){const e=q.exam||{};return [q.examCategory||"other",e.name||"নামহীন পরীক্ষা",e.year||"",e.stage||"",e.set||""].join("|")}
 function examTitle(q){const e=q.exam||{};return [e.name||"নাম উল্লেখ নেই",e.year,e.stage,e.set].filter(Boolean).join(" · ")}
 function bankQuestionCard(q,index){return '<article class="previous-group"><h3>'+escapeHTML(q.question.slice(0,115))+(q.question.length>115?"…":"")+'</h3><p>'+escapeHTML(subjectLabels[q.subjectId]||q.subjectName||q.subjectId)+' · '+escapeHTML(q.chapter)+' · '+escapeHTML(examTitle(q)||"প্রকাশিত প্রশ্ন")+'</p><button class="primary-btn" data-practice-q="'+escapeHTML(q.id)+'">প্রশ্ন অনুশীলন করুন</button></article>'}
+async function loadQuestionAnswerKey(questionId){
+ if(!cqUser)throw new Error("সঠিক উত্তর দেখতে আগে লগইন করুন।");
+ const token=await cqUser.getIdToken();
+ const response=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/answer-key",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({questionId})});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok||!data.success)throw new Error(data.message||"সঠিক উত্তর লোড করা যায়নি।");
+ const correct=String(data.correctOption||"");
+ if(!["A","B","C","D"].includes(correct))throw new Error("সঠিক উত্তর পাওয়া যায়নি।");
+ return correct;
+}
 async function renderSubjects(){
  bank.innerHTML='<div class="empty-bank">প্রশ্ন ব্যাংক সাজানো হচ্ছে…</div>';
  try{
