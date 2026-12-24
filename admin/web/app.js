@@ -945,7 +945,7 @@ $("#studentSearch")?.addEventListener("input",renderStudents);
 $("#studentStatusFilter")?.addEventListener("change",renderStudents);
 
 
-async async function syncDashboardDoc(collection,id,data,action="upsert"){
+async function syncDashboardDoc(collection,id,data,action="upsert"){
  try{
   const token=await user.getIdToken();
   const response=await fetch("https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/admin/dashboard/sync",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+token},body:JSON.stringify({collection,id,data,action})});
@@ -960,7 +960,7 @@ async function backfillDashboardContentApi(){
  if(!response.ok||!result.success)throw Error(result.message||"D1 backfill সম্পন্ন হয়নি।");
  return result;
 }
-function dashboardStatsApi(){
+async function dashboardStatsApi(){
  const idToken=await user.getIdToken(),controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
  try{
   const response=await fetch("https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/admin/dashboard/stats",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+idToken},body:"{}",signal:controller.signal});
