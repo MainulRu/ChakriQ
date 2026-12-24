@@ -80,6 +80,13 @@ async function ensureContentSchema(env:Env){
   await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS dashboard_content_items (collection_name TEXT NOT NULL CHECK(collection_name IN ('modelTests','jobCirculars','notices')), document_id TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('draft','published')), payload_json TEXT NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY(collection_name,document_id))").run();
   await env.CONTENT_DB.prepare("CREATE INDEX IF NOT EXISTS idx_dashboard_content_status ON dashboard_content_items(collection_name,status)").run();
   await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS dashboard_content_sync_state (collection_name TEXT PRIMARY KEY CHECK(collection_name IN ('questions','modelTests','jobCirculars','notices')), complete INTEGER NOT NULL DEFAULT 0, synced_at TEXT NOT NULL, document_count INTEGER NOT NULL DEFAULT 0)").run();
+  const syncStateSql=await env.CONTENT_DB.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='dashboard_content_sync_state'").first<{sql:string}>();
+  if(syncStateSql?.sql&&!syncStateSql.sql.includes("'questions'")){
+   await env.CONTENT_DB.prepare("ALTER TABLE dashboard_content_sync_state RENAME TO dashboard_content_sync_state_legacy").run();
+   await env.CONTENT_DB.prepare("CREATE TABLE dashboard_content_sync_state (collection_name TEXT PRIMARY KEY CHECK(collection_name IN ('questions','modelTests','jobCirculars','notices')), complete INTEGER NOT NULL DEFAULT 0, synced_at TEXT NOT NULL, document_count INTEGER NOT NULL DEFAULT 0)").run();
+   await env.CONTENT_DB.prepare("INSERT OR IGNORE INTO dashboard_content_sync_state(collection_name,complete,synced_at,document_count) SELECT collection_name,complete,synced_at,document_count FROM dashboard_content_sync_state_legacy WHERE collection_name IN ('modelTests','jobCirculars','notices')").run();
+   await env.CONTENT_DB.prepare("DROP TABLE dashboard_content_sync_state_legacy").run();
+  }
   await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS dashboard_question_items (document_id TEXT PRIMARY KEY,status TEXT NOT NULL CHECK(status IN ('draft','review','published')),payload_json TEXT NOT NULL,updated_at TEXT NOT NULL)").run();
   await env.CONTENT_DB.prepare("CREATE INDEX IF NOT EXISTS idx_dashboard_question_status ON dashboard_question_items(status)").run();
 
