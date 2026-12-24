@@ -310,4 +310,3 @@ html[data-theme="dark"] .home-topic-row{border-color:#403651}
 html[data-theme="dark"] .cq-answer-privacy{background:#142235;border-color:#293b50;color:#e5efff}
 html[data-theme="dark"] .cq-reveal-answer{background:#17304a;border-color:#31506d;color:#a9d8ff}
 
-.cq-reveal-answer[hidden]{display:none!important}
