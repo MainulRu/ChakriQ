@@ -326,26 +326,33 @@ function renderQuestion(chapter,items,index){
  const q=items[index],optionLabels={A:"ক",B:"খ",C:"গ",D:"ঘ"},safeOptions=Object.entries(q.options).map(([k,v])=>'<button class="answer-option" data-answer="'+k+'"><span class="option-key">'+(optionLabels[k]||k)+'</span>'+formatMathHTML(v)+'</button>').join("");
  bank.innerHTML='<div class="crumbs"><button id="crumbBank">প্রশ্ন ব্যাংক</button> / <button id="crumbSubject">'+escapeHTML(activeSubject.name)+'</button> / '+escapeHTML(chapter)+'</div>'+head("MCQ অনুশীলন","প্রকাশিত প্রশ্ন · "+formatBengaliNumber(index+1)+" / "+formatBengaliNumber(items.length))+'<label class="cq-answer-privacy"><input type="checkbox" id="cqHideAnswers"><span>🙈 উত্তর লুকিয়ে পড়ুন</span><small>নিজে ভেবে উত্তর দিন, পরে মিলিয়ে নিন</small></label><article class="mcq-card"><div class="question-meta"><span class="meta-chip">'+escapeHTML(activeSubject.name)+'</span><span class="meta-chip">'+escapeHTML(chapter)+'</span><span class="meta-chip">'+escapeHTML(q.difficulty||"সাধারণ")+'</span></div><h2 class="question-text">'+formatMathHTML(q.question)+'</h2><div class="answer-list">'+safeOptions+'</div><div id="feedback" class="answer-feedback"></div><div class="question-actions"><button class="secondary-btn" id="bookmarkQuestion" type="button">☆ দাগান</button><button class="secondary-btn" id="backChapter">← অধ্যায়</button><button class="primary-btn" id="nextQuestion" hidden>'+(index+1<items.length?"পরের প্রশ্ন →":"শেষ হয়েছে")+'</button></div></article>';
  const bookmarkButton=$("#bookmarkQuestion");if(bookmarkButton)refreshBookmarkButton(q.id,bookmarkButton);bookmarkButton?.addEventListener("click",()=>toggleBookmark(q,bookmarkButton));$("#goBack").onclick=renderSubjects;$("#crumbBank").onclick=renderSubjects;$("#crumbSubject").onclick=()=>openSubject(activeSubject.id);$("#backChapter").onclick=()=>openSubject(activeSubject.id);$("#nextQuestion").onclick=()=>{if(index+1<items.length)renderQuestion(chapter,items,index+1);else openSubject(activeSubject.id)};
- let hideAnswers=false,answerResult=null,selectedAnswerButton=null;
+ let hideAnswers=false,answerResult=null,selectedAnswerButton=null,correctAnswerKey="";
  const privacyToggle=bank.querySelector("#cqHideAnswers"),feedback=$("#feedback");
  const showAnswer=()=>{
-  if(!answerResult||!selectedAnswerButton)return;
-  const {right,correct}=answerResult;
-  selectedAnswerButton.classList.add(right?"correct":"wrong");
-  if(!right&&correct)bank.querySelector('[data-answer="'+correct+'"]')?.classList.add("correct");
-  feedback.className="answer-feedback show "+(right?"good":"bad");
-  feedback.innerHTML=(right?"সঠিক উত্তর!":correct?"সঠিক উত্তর: "+escapeHTML(({A:"ক",B:"খ",C:"গ",D:"ঘ"})[correct]||correct)+" — "+escapeHTML(q.options[correct]||""):"উত্তরটি সঠিক হয়নি। সঠিক উত্তর দেখতে লগইন করুন.")+'<div class="explanation"><b>ব্যাখ্যা:</b> '+formatMathHTML(q.explanation||"এই প্রশ্নের ব্যাখ্যা এখনো যোগ করা হয়নি.")+'</div>';
+  const correct=answerResult?.correct||correctAnswerKey;
+  if(!correct)return;
+  const right=answerResult?.right;
+  bank.querySelectorAll("[data-answer]").forEach(x=>x.classList.remove("correct","wrong"));
+  if(selectedAnswerButton&&answerResult)selectedAnswerButton.classList.add(right?"correct":"wrong");
+  bank.querySelector('[data-answer="'+correct+'"]')?.classList.add("correct");
+  feedback.className="answer-feedback show"+(answerResult?(right?" good":" bad"):"");
+  feedback.innerHTML=(answerResult?(right?"সঠিক উত্তর!":"আপনার নির্বাচিত উত্তর সঠিক নয়।"):"সঠিক উত্তর: "+escapeHTML(({A:"ক",B:"খ",C:"গ",D:"ঘ"})[correct]||correct)+" — "+escapeHTML(q.options[correct]||""))+'<div class="explanation"><b>ব্যাখ্যা:</b> '+formatMathHTML(q.explanation||"এই প্রশ্নের ব্যাখ্যা এখনো যোগ করা হয়নি।")+'</div>';
  };
  const hideAnswer=()=>{
-  if(!answerResult)return;
   bank.querySelectorAll("[data-answer]").forEach(x=>x.classList.remove("correct","wrong"));
-  feedback.className="answer-feedback show";
-  feedback.textContent="আপনার উত্তর নির্বাচন করা হয়েছে। উপরের “উত্তর লুকিয়ে পড়ুন” বন্ধ করলে সঠিক উত্তর ও ব্যাখ্যা দেখা যাবে।";
+  feedback.className="answer-feedback"+(answerResult?" show":"");
+  feedback.textContent=answerResult?"আপনার উত্তর নির্বাচন করা হয়েছে। উপরের “উত্তর লুকিয়ে পড়ুন” বন্ধ করলে সঠিক উত্তর ও ব্যাখ্যা দেখা যাবে।":"";
+ };
+ const loadAndShowAnswer=async()=>{
+  if(hideAnswers||correctAnswerKey)return;
+  try{correctAnswerKey=await loadQuestionAnswerKey(q.id);if(!hideAnswers)showAnswer()}
+  catch(error){feedback.className="answer-feedback show bad";feedback.textContent=error.message}
  };
  privacyToggle?.addEventListener("change",()=>{
   hideAnswers=privacyToggle.checked;
-  if(answerResult){if(hideAnswers)hideAnswer();else showAnswer()}
+  if(hideAnswers)hideAnswer();else if(correctAnswerKey||answerResult)showAnswer();else loadAndShowAnswer();
  });
+ if(!hideAnswers)loadAndShowAnswer();
  bank.querySelectorAll("[data-answer]").forEach(b=>b.onclick=async()=>{
   const f=$("#feedback");
   if(!cqUser){f.className="answer-feedback show bad";f.textContent="উত্তর যাচাই ও ইতিহাস সংরক্ষণ করতে আগে লগইন করুন।";openAuth();return}
@@ -356,6 +363,7 @@ function renderQuestion(chapter,items,index){
    const idToken=await cqUser.getIdToken(),r=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/check-answer",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({questionId:q.id,selectedOption:b.dataset.answer})}),data=await r.json().catch(()=>({}));
    if(!r.ok||!data.success)throw Error(data.message||"উত্তর যাচাই করা যায়নি।");
    answerResult={right:!!data.isCorrect,correct:data.correctOption||""};
+   correctAnswerKey=answerResult.correct;
    $("#nextQuestion").hidden=false;
    if(hideAnswers)hideAnswer();else showAnswer();
   }catch(error){
