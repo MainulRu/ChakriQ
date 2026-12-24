@@ -43,12 +43,18 @@ function renderHomeChapters(){
    {no:"১.৬",title:"বানান ও উচ্চারণ",desc:"ভেতরে আছে: শুদ্ধ বানান, উচ্চারণ ও বিরামচিহ্ন"}
   ]},
   {title:"বাংলা সাহিত্য",count:"৬টি সাব টপিক · ২০১৫টি প্রশ্ন",chapters:[
-   {no:"২.১",title:"প্রাচীন ও মধ্যযুগ",desc:"ভেতরে আছে: চর্যাপদ, শ্রীকৃষ্ণকীর্তন, মঙ্গলকাব্য, বৈষ্ণব পদাবলি"},
-   {no:"২.২",title:"আধুনিক যুগ",desc:"আধুনিক বাংলা সাহিত্যের গুরুত্বপূর্ণ লেখক ও রচনা"}
+   {no:"২.১",title:"প্রাচীন ও মধ্যযুগ",desc:"ভেতরে আছে: চর্যাপদ, শ্রীকৃষ্ণকীর্তন, মঙ্গলকাব্য, বৈষ্ণব পদাবলি, আরাকান রাজসভা, লোকসাহিত্য · পরীক্ষায় আসা ৪২১টি + আসতে পারে ১৯টি · সঠিক ০/৪৪০"},
+   {no:"২.২",title:"আধুনিক যুগ",desc:"৪টি টপিক",topics:[
+    ["২.২.১","উনিশ শতক","ভেতরে আছে: ফোর্ট উইলিয়াম কলেজ, বিদ্যাসাগর, মধুসূদন, বঙ্কিম, মীর মশাররফ · পরীক্ষায় আসা ৩৮১টি + আসতে পারে ২০টি · সঠিক ০/৪০১"],
+    ["২.২.২","রবীন্দ্রনাথ ঠাকুর","ভেতরে আছে: রবীন্দ্রনাথের কাব্য, উপন্যাস, নাটক, গল্প ও জীবন · পরীক্ষায় আসা ২৫১টি + আসতে পারে ২২টি · সঠিক ০/২৭৩"],
+    ["২.২.৩","কাজী নজরুল ইসলাম","ভেতরে আছে: নজরুলের কাব্য, উপন্যাস, প্রবন্ধ ও জীবন · পরীক্ষায় আসা ১৬৮টি + আসতে পারে ২০টি · সঠিক ০/১৮৮"],
+    ["২.২.৪","বিশ শতক ও বাংলাদেশের সাহিত্য","ভেতরে আছে: শরৎচন্দ্র, জীবনানন্দ, অসীমউদ্দীন থেকে ভাষা আন্দোলন ও মুক্তিযুদ্ধের সাহিত্য · পরীক্ষায় আসা ৮৭৩টি + আসতে পারে ২১টি · সঠিক ০/৮৯৪"]
+   ]},
+   {no:"২.৩",title:"পত্রপত্রিকা, ছদ্মনাম ও ছন্দ-অলংকার",desc:"ভেতরে আছে: সাহিত্য পত্রিকা ও সম্পাদক, ছদ্মনাম, ছন্দ, অলংকার · পরীক্ষায় আসা ২২১টি + আসতে পারে ১৭টি · সঠিক ০/২৩৮"}
   ]}
  ];
  const topicHTML=(t)=>'<details class="home-subtopic-card"><summary><span class="home-chapter-symbol">'+t[0]+'</span><span class="home-subtopic-copy"><b>'+t[1]+'</b><small>'+t[2]+'</small></span><span class="home-chapter-chevron">›</span></summary></details>';
- host.innerHTML=subjects.map((subject,si)=>'<section class="home-chapter-subject parbei-subject"><details '+(si===0?'open':'')+'><summary class="home-chapter-subject-head"><span class="home-chapter-subject-icon">▤</span><span class="home-chapter-subject-title"><b>'+subject.title+'</b><small>'+subject.count+'</small></span><span class="home-chapter-chevron">⌄</span></summary><div class="home-chapter-subject-body">'+subject.chapters.map(ch=>'<details class="home-chapter-item" '+(ch.no==="১.১"?'open':'')+'><summary><span class="home-chapter-symbol">'+ch.no+'</span><span class="home-chapter-copy"><b>'+ch.title+'</b><small>'+ch.desc+'</small></span><span class="home-chapter-chevron">›</span></summary>'+(ch.topics?'<div class="home-subtopic-topics">'+ch.topics.map(topicHTML).join("")+'</div>':'')+'</details>').join("")+'</div></details></section>').join("");
+ host.innerHTML=subjects.map((subject,si)=>'<section class="home-chapter-subject parbei-subject"><details '+(si<=1?'open':'')+'><summary class="home-chapter-subject-head"><span class="home-chapter-subject-icon">▤</span><span class="home-chapter-subject-title"><b>'+subject.title+'</b><small>'+subject.count+'</small></span><span class="home-chapter-chevron">⌄</span></summary><div class="home-chapter-subject-body">'+subject.chapters.map(ch=>'<details class="home-chapter-item" '+(["১.১","২.২"].includes(ch.no)?'open':'')+'><summary><span class="home-chapter-symbol">'+ch.no+'</span><span class="home-chapter-copy"><b>'+ch.title+'</b><small>'+ch.desc+'</small></span><span class="home-chapter-chevron">›</span></summary>'+(ch.topics?'<div class="home-subtopic-topics">'+ch.topics.map(topicHTML).join("")+'</div>':'')+'</details>').join("")+'</div></details></section>').join("");
 }
 function head(title,desc,back=true,extraClass=""){return '<div class="view-head '+extraClass+'">'+(back?'<button class="back-btn" id="goBack" type="button" aria-label="ফিরে যান">‹</button>':'')+'<div><h1>'+title+'</h1><p>'+desc+'</p></div></div>'}
 const institutionLabels={bcs_preliminary:"বিসিএস প্রিলিমিনারি",bcs_written:"বিসিএস লিখিত",bcs:"বিসিএস",primary:"প্রাইমারি",ntrca:"শিক্ষক নিবন্ধন",bank:"ব্যাংক",ministry:"মন্ত্রণালয় ও অধিদপ্তর",railway:"বাংলাদেশ রেলওয়ে",police:"বাংলাদেশ পুলিশ",armed_forces:"সশস্ত্র বাহিনী",health:"স্বাস্থ্য অধিদপ্তর",dpe:"প্রাথমিক শিক্ষা অধিদপ্তর",food:"খাদ্য অধিদপ্তর",lged:"স্থানীয় সরকার প্রকৌশল অধিদপ্তর",acc:"দুর্নীতি দমন কমিশন",election:"নির্বাচন কমিশন",agriculture:"কৃষি সম্প্রসারণ অধিদপ্তর",social_services:"সমাজসেবা অধিদপ্তর",postal:"ডাক অধিদপ্তর",education:"শিক্ষা অধিদপ্তর"};
