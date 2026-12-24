@@ -57,7 +57,7 @@ function renderHomeChapters(){
  host.querySelectorAll("[data-home-chapter-subject]").forEach(button=>button.addEventListener("click",()=>{const body=button.nextElementSibling,open=button.getAttribute("aria-expanded")==="true";button.setAttribute("aria-expanded",String(!open));body.hidden=open}));
 }
 
-function head(title,desc,back=true,extraClass=""){return '<div class="view-head '+extraClass+'">'+(back?'<button class="back-btn" id="goBack">← ফিরে যান</button>':'')+'<div><h1>'+title+'</h1><p>'+desc+'</p></div></div>'}
+function head(title,desc,back=true,extraClass=""){return '<div class="view-head '+extraClass+'">'+(back?'<button class="back-btn" id="goBack" type="button" aria-label="ফিরে যান">‹</button>':'')+'<div><h1>'+title+'</h1><p>'+desc+'</p></div></div>'}
 async function renderSubjects(){
  bank.innerHTML=head("প্রশ্ন ব্যাংক","বিষয় নির্বাচন করে অধ্যায়ভিত্তিক MCQ অনুশীলন করুন",false)+'<div class="empty-bank">প্রকাশিত প্রশ্নের বিষয় লোড হচ্ছে…</div>';
  try{
