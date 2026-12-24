@@ -124,30 +124,6 @@ export function bearerToken(header:string){const match=header.match(/^Bearer\s+(
 
 
 
-async function seedChapterPracticeCatalog(env:Env){
- const result=await env.CONTENT_DB.prepare("SELECT DISTINCT json_extract(question_json,'$.subjectId') AS subject_id,json_extract(question_json,'$.subject') AS subject_title,json_extract(question_json,'$.chapter') AS chapter_title,json_extract(question_json,'$.topic') AS topic_title,json_extract(question_json,'$.subtopic') AS subtopic_title FROM content_questions WHERE status='published'").all<any>();
- const statements:any[]=[];
- for(const row of result.results||[]){
-  const subjectId=String(row.subject_id||"").trim(),subjectTitle=String(row.subject_title||subjectId).trim(),chapterTitle=String(row.chapter_title||"").trim();
-  if(!subjectId||!chapterTitle)continue;
-  const subjectNodeId="cp_s_"+(await hash("subject|"+subjectId)).slice(0,24);
-  const chapterNodeId="cp_c_"+(await hash("chapter|"+subjectId+"|"+chapterTitle)).slice(0,24);
-  const now=new Date().toISOString();
-  statements.push(env.CONTENT_DB.prepare("INSERT OR IGNORE INTO chapter_practice_nodes(id,parent_id,type,subject_id,title,sort_order,status,updated_at) VALUES(?,NULL,'subject',?,?,0,'published',?)").bind(subjectNodeId,subjectId,subjectTitle||subjectId,now));
-  statements.push(env.CONTENT_DB.prepare("INSERT OR IGNORE INTO chapter_practice_nodes(id,parent_id,type,subject_id,title,sort_order,status,updated_at) VALUES(?,?,'chapter',?,?,0,'published',?)").bind(chapterNodeId,subjectNodeId,subjectId,chapterTitle,now));
-  const topicTitle=String(row.topic_title||"").trim();
-  if(topicTitle){
-   const topicNodeId="cp_t_"+(await hash("topic|"+subjectId+"|"+chapterTitle+"|"+topicTitle)).slice(0,24);
-   statements.push(env.CONTENT_DB.prepare("INSERT OR IGNORE INTO chapter_practice_nodes(id,parent_id,type,subject_id,title,sort_order,status,updated_at) VALUES(?,?,'topic',?,?,0,'published',?)").bind(topicNodeId,chapterNodeId,subjectId,topicTitle,now));
-   const subtopicTitle=String(row.subtopic_title||"").trim();
-   if(subtopicTitle){
-    const subtopicNodeId="cp_st_"+(await hash("subtopic|"+subjectId+"|"+chapterTitle+"|"+topicTitle+"|"+subtopicTitle)).slice(0,24);
-    statements.push(env.CONTENT_DB.prepare("INSERT OR IGNORE INTO chapter_practice_nodes(id,parent_id,type,subject_id,title,sort_order,status,updated_at) VALUES(?,?,'subtopic',?,?,0,'published',?)").bind(subtopicNodeId,topicNodeId,subjectId,subtopicTitle,now));
-   }
-  }
- }
- if(statements.length)await env.CONTENT_DB.batch(statements);
-}
 async function chapterPracticeCatalogRequest(req:Request,env:Env){
  const token=bearerToken(req.headers.get("Authorization")||"");
  if(!token)return respond(req,{success:false,message:"লগইন প্রয়োজন।"},401);
@@ -156,7 +132,6 @@ async function chapterPracticeCatalogRequest(req:Request,env:Env){
  const b=await body(req),action=String(b.action||"list");
  await ensureContentSchema(env);
  if(action==="list"){
-  await seedChapterPracticeCatalog(env);
   const result=await env.CONTENT_DB.prepare(who.admin?"SELECT id,parent_id,type,subject_id,title,sort_order,status FROM chapter_practice_nodes ORDER BY type,sort_order,title":"SELECT id,parent_id,type,subject_id,title,sort_order,status FROM chapter_practice_nodes WHERE status='published' ORDER BY type,sort_order,title").all<any>();
   const nodes=(result.results||[]).map((x:any)=>({id:String(x.id),parentId:x.parent_id?String(x.parent_id):null,type:String(x.type),subjectId:String(x.subject_id),title:String(x.title),sortOrder:Number(x.sort_order)||0,status:String(x.status||"published")}));
   const byId=new Map<string,any>();
