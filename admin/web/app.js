@@ -708,20 +708,46 @@ $("#modelTestForm")?.addEventListener("submit",async e=>{
 });
 $("#resetModelTest")?.addEventListener("click",()=>{$("#modelTestForm").reset();$("#modelTestId").value="";$("#modelTestDuration").value=30;$("#saveModelTest").textContent="মডেল টেস্ট খসড়া করুন";loadModelQuestionPicker()});
 
+let circularRows=[];
+function renderCirculars(){
+ const box=$("#circularList"),summary=$("#circularSummary");if(!box)return;
+ const term=clean($("#circularSearch")?.value||"").toLocaleLowerCase();
+ const status=$("#circularStatusFilter")?.value||"all";
+ const deadlineFilter=$("#circularDeadlineFilter")?.value||"all";
+ const today=new Date();today.setHours(0,0,0,0);
+ const filtered=circularRows.filter(({x})=>{
+  const text=[x.title,x.organization,x.location].map(v=>String(v||"").toLocaleLowerCase()).join(" ");
+  if(term&&!text.includes(term))return false;
+  if(status!=="all"&&(x.status||"draft")!==status)return false;
+  const deadline=String(x.deadline||"").trim();
+  if(deadlineFilter==="none"&&deadline)return false;
+  if(deadlineFilter==="upcoming"&&(!deadline||new Date(deadline+"T00:00:00")<today))return false;
+  if(deadlineFilter==="expired"&&(!deadline||new Date(deadline+"T00:00:00")>=today))return false;
+  return true;
+ });
+ const published=circularRows.filter(r=>r.x.status==="published").length;
+ const drafts=circularRows.length-published;
+ if(summary)summary.textContent="মোট "+circularRows.length+"টি · প্রকাশিত "+published+"টি · খসড়া "+drafts+"টি · দেখানো হচ্ছে "+filtered.length+"টি";
+ if(!filtered.length){box.innerHTML='<div class="empty">এই অনুসন্ধান বা ফিল্টারে কোনো বিজ্ঞপ্তি পাওয়া যায়নি।</div>';return}
+ box.innerHTML=filtered.map(({id,x})=>'<article class="reviewitem circular-item"><span class="tag">'+(x.status==="published"?"প্রকাশিত":"খসড়া")+'</span><h3>'+esc(x.title||"নাম নেই")+'</h3><p>'+esc(x.organization||"প্রতিষ্ঠান উল্লেখ নেই")+' · '+esc(x.location||"কর্মস্থল উল্লেখ নেই")+'</p><p>শেষ তারিখ: '+esc(x.deadline||"উল্লেখ নেই")+'</p><div class="actions"><button class="secondary" data-edit-circular="'+esc(id)+'">সম্পাদনা</button><button class="primary" data-publish-circular="'+esc(id)+'">'+(x.status==="published"?"খসড়া করুন":"প্রকাশ করুন")+'</button><button class="danger" data-delete-circular="'+esc(id)+'">মুছুন</button></div></article>').join("");
+ filtered.forEach(({id,x,ref})=>{
+  box.querySelector('[data-edit-circular="'+CSS.escape(id)+'"]').onclick=()=>{$("#circularId").value=id;$("#circularTitle").value=x.title||"";$("#circularOrg").value=x.organization||"";$("#circularLocation").value=x.location||"";$("#circularDeadline").value=x.deadline||"";$("#circularDescription").value=x.description||"";$("#circularUrl").value=x.applyUrl||"";$("#saveCircular").textContent="পরিবর্তন সংরক্ষণ";$("#circularForm").scrollIntoView({behavior:"smooth"})};
+  box.querySelector('[data-publish-circular="'+CSS.escape(id)+'"]').onclick=async()=>{const next=x.status==="published"?"draft":"published";if(!confirm(next==="published"?"এই বিজ্ঞপ্তিটি প্রকাশ করবেন?":"এই বিজ্ঞপ্তিটি খসড়া করবেন?"))return;try{await ref.update({status:next,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await loadCirculars()}catch(e){msg("#circularMsg","পরিবর্তন ব্যর্থ: "+e.message,true)}};
+  box.querySelector('[data-delete-circular="'+CSS.escape(id)+'"]').onclick=async()=>{if(!confirm("এই বিজ্ঞপ্তিটি মুছে ফেলবেন?"))return;try{await ref.delete();await loadCirculars()}catch(e){msg("#circularMsg",e.message,true)}};
+ });
+}
 async function loadCirculars(){
  const box=$("#circularList");if(!box)return;box.textContent="তথ্য আনা হচ্ছে…";
  try{
   const snap=await db.collection("jobCirculars").orderBy("updatedAt","desc").limit(100).get();
-  if(!snap.size){box.innerHTML='<div class="empty">এখনো কোনো চাকরির বিজ্ঞপ্তি যোগ করা হয়নি।</div>';return}
-  box.innerHTML=snap.docs.map(d=>{const x=d.data();return '<article class="reviewitem"><span class="tag">'+(x.status==="published"?"প্রকাশিত":"খসড়া")+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.organization)+' · '+esc(x.location||"কর্মস্থল উল্লেখ নেই")+'</p><p>শেষ তারিখ: '+esc(x.deadline||"উল্লেখ নেই")+'</p><div class="actions"><button class="secondary" data-edit-circular="'+d.id+'">সম্পাদনা</button><button class="primary" data-publish-circular="'+d.id+'">'+(x.status==="published"?"খসড়া করুন":"প্রকাশ করুন")+'</button><button class="danger" data-delete-circular="'+d.id+'">মুছুন</button></div></article>'}).join("");
-  snap.docs.forEach(d=>{
-   const x=d.data();
-   box.querySelector('[data-edit-circular="'+d.id+'"]').onclick=()=>{$("#circularId").value=d.id;$("#circularTitle").value=x.title||"";$("#circularOrg").value=x.organization||"";$("#circularLocation").value=x.location||"";$("#circularDeadline").value=x.deadline||"";$("#circularDescription").value=x.description||"";$("#circularUrl").value=x.applyUrl||"";$("#saveCircular").textContent="পরিবর্তন সংরক্ষণ";$("#circularForm").scrollIntoView({behavior:"smooth"})};
-   box.querySelector('[data-publish-circular="'+d.id+'"]').onclick=async()=>{try{await d.ref.update({status:x.status==="published"?"draft":"published",updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await loadCirculars()}catch(e){msg("#circularMsg",e.message,true)}};
-   box.querySelector('[data-delete-circular="'+d.id+'"]').onclick=async()=>{if(!confirm("এই বিজ্ঞপ্তিটি মুছে ফেলবেন?"))return;try{await d.ref.delete();await loadCirculars()}catch(e){msg("#circularMsg",e.message,true)}};
-  });
- }catch(e){box.textContent="বিজ্ঞপ্তি লোড হয়নি: "+e.message}
+  circularRows=snap.docs.map(d=>({id:d.id,x:d.data(),ref:d.ref}));
+  renderCirculars();
+ }catch(e){box.textContent="বিজ্ঞপ্তি লোড হয়নি: "+e.message;if($("#circularSummary"))$("#circularSummary").textContent="তথ্য আনা যায়নি"}
 }
+$("#circularSearch")?.addEventListener("input",renderCirculars);
+$("#circularStatusFilter")?.addEventListener("change",renderCirculars);
+$("#circularDeadlineFilter")?.addEventListener("change",renderCirculars);
+$("#refreshCirculars")?.addEventListener("click",loadCirculars);
 $("#circularForm")?.addEventListener("submit",async e=>{
  e.preventDefault();const id=$("#circularId").value,title=clean($("#circularTitle").value),organization=clean($("#circularOrg").value),applyUrl=clean($("#circularUrl").value);
  if(!title||!organization){msg("#circularMsg","পদের নাম ও প্রতিষ্ঠানের নাম দিন।",true);return}
@@ -730,7 +756,6 @@ $("#circularForm")?.addEventListener("submit",async e=>{
  try{if(id)await db.collection("jobCirculars").doc(id).update(data);else await db.collection("jobCirculars").add({...data,createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid});msg("#circularMsg","বিজ্ঞপ্তি খসড়া হিসেবে সংরক্ষিত হয়েছে।");e.target.reset();$("#circularId").value="";$("#saveCircular").textContent="খসড়া সংরক্ষণ";await loadCirculars()}catch(err){msg("#circularMsg","সংরক্ষণ ব্যর্থ: "+err.message,true)}
 });
 $("#resetCircular")?.addEventListener("click",()=>{$("#circularForm").reset();$("#circularId").value="";$("#saveCircular").textContent="খসড়া সংরক্ষণ"});
-
 
 function subjectSlug(s){const value=clean(s),m={"বাংলা":"bn","Bangla":"bn","English":"en","ইংরেজি":"en","গণিত":"math","Mathematics":"math","সাধারণ জ্ঞান":"gk","General Knowledge":"gk","সাধারণ বিজ্ঞান":"science","বিজ্ঞান":"science","কম্পিউটার":"ict","ICT":"ict"};return m[value]||encodeURIComponent(value.toLowerCase()).replace(/%/g,"").slice(0,80)||"subject"}
 async function loadSubjects(){
