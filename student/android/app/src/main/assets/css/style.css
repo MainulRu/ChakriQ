@@ -310,3 +310,36 @@ html[data-theme="dark"] .home-topic-row{border-color:#403651}
 html[data-theme="dark"] .cq-answer-privacy{background:#142235;border-color:#293b50;color:#e5efff}
 html[data-theme="dark"] .cq-reveal-answer{background:#17304a;border-color:#31506d;color:#a9d8ff}
 
+
+
+/* Previous exam explorer — isolated from Question Bank cards */
+.previous-explorer{display:grid;gap:14px;margin-top:16px}
+.previous-search{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--muted)}
+.previous-search span{font-size:22px;line-height:1}
+.previous-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--navy);font:inherit;font-size:13px}
+.previous-filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 5px;scrollbar-width:thin}
+.previous-filters button{flex:0 0 auto;padding:8px 13px;border:1px solid var(--line);border-radius:22px;background:var(--surface,#fff);color:var(--muted);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.previous-filters button.active{border-color:var(--brand,#6542d8);background:var(--brand-soft,#f0ebff);color:var(--brand,#6542d8)}
+.previous-year-group{margin:18px 0}
+.previous-year-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 9px}
+.previous-year-heading b{font-size:16px;color:var(--navy)}
+.previous-year-heading small{font-size:11px;color:var(--muted)}
+.previous-exam-item{overflow:hidden;margin:9px 0;border:1px solid var(--line);border-radius:14px;background:#fff}
+.previous-exam-toggle{display:flex;align-items:center;gap:10px;width:100%;min-height:68px;padding:13px 14px;border:0;background:transparent;color:var(--navy);text-align:left;font:inherit;cursor:pointer}
+.previous-exam-main{display:grid;gap:4px;flex:1;min-width:0}
+.previous-exam-main b{font-size:14px;font-weight:800}
+.previous-exam-main small{font-size:11px;color:var(--muted)}
+.previous-exam-count{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--brand,#6542d8);white-space:nowrap}
+.previous-exam-chevron{color:var(--muted);font-size:20px;transition:transform .2s}
+.previous-exam-toggle[aria-expanded="true"] .previous-exam-chevron{transform:rotate(180deg)}
+.previous-subject-list{padding:0 12px 10px;border-top:1px solid var(--line)}
+.previous-subject-item{display:flex;align-items:center;gap:10px;width:100%;padding:11px 4px;border:0;border-bottom:1px dashed var(--line);background:transparent;color:var(--navy);text-align:left;font:inherit;font-size:12px;cursor:pointer}
+.previous-subject-item:last-child{border-bottom:0}
+.previous-subject-item span:first-child{flex:1;font-weight:700}
+.previous-subject-item small{color:var(--muted);white-space:nowrap}
+.previous-subject-item span:last-child{font-size:19px;color:var(--brand,#6542d8)}
+html[data-theme="dark"] .previous-search,html[data-theme="dark"] .previous-exam-item{background:#1b162b;border-color:#34294c}
+html[data-theme="dark"] .previous-filters button{background:#1b162b;border-color:#34294c;color:#aaa2c2}
+html[data-theme="dark"] .previous-filters button.active{background:#30244b;border-color:#8b6bea;color:#c7b5ff}
+html[data-theme="dark"] .previous-subject-list{border-color:#34294c}
+@media(max-width:520px){.previous-exam-toggle{gap:7px;padding:12px 10px}.previous-exam-count{font-size:10px}.previous-exam-main b{font-size:13px}}
