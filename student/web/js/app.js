@@ -587,7 +587,7 @@ try{
 
 renderHomeSubjects();
 renderHomeChapters();
-$("#backToSubjects")?.addEventListener("click",showHome);
+$("#backToSubjects")?.addEventListener("click",()=>{showHome();$("#homeSubjects")?.scrollIntoView({block:"center",behavior:"smooth"})});
 $("#openLiveExam")?.addEventListener("click",showTests);
 $("#openFullSyllabus")?.addEventListener("click",showBank);
 $("#openMorePreparation")?.addEventListener("click",showBank);
