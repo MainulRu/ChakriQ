@@ -225,7 +225,6 @@ function renderBankQuestionList(items,title,backFn=renderSubjects){
  });
 
 }
-}
 
 async function openSubject(id){
  if(!activeSubject||activeSubject.id!==id)activeSubject=subjects.find(s=>s.id===id)||activeSubject;
