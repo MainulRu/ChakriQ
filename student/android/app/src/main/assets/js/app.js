@@ -157,13 +157,15 @@ async function openChapter(i){
  const chapter=activeSubject.chapters[i];
  chapterFrame(chapter,"প্রকাশিত প্রশ্ন লোড হচ্ছে…",'<div class="empty-bank" role="status">প্রশ্ন লোড হচ্ছে…</div>');
  try{
-  const items=await loadPublishedQuestions(activeSubject.id,chapter);
+  const items=sortQuestionsByAppearance(await loadPublishedQuestions(activeSubject.id,chapter));
   if(!items.length){chapterFrame(chapter,"এই অধ্যায়ে এখনো কোনো প্রকাশিত প্রশ্ন নেই।",'<div class="empty-bank">📘<br><br>যাচাইকৃত প্রশ্ন প্রকাশিত হলে এখানে MCQ ও ব্যাখ্যা দেখা যাবে।</div>');return}
   renderQuestion(chapter,items,0);
  }catch(error){console.error("Question bank load failed:",error);chapterFrame(chapter,"প্রশ্ন লোড করা যায়নি।",'<div class="empty-bank">প্রশ্ন ব্যাংকের সঙ্গে সংযোগ করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।<br><br><button class="primary-btn" id="retryQuestions">আবার চেষ্টা করুন</button></div>');$("#retryQuestions").onclick=()=>{publishedQuestionsCache=null;openChapter(i)}}
 }
 function displayExamName(e){const raw=String(e?.name||"").trim();const m=raw.match(/^(\d+)(?:st|nd|rd|th|তম)?\s*(?:BCS|বিসিএস)$/i);if(!m)return raw;const bn=m[1].replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);return bn+"তম BCS"}
 function questionExamAppearances(q){const items=[...(Array.isArray(q?.examAppearances)?q.examAppearances:[]),...(q?.exam?[q.exam]:[])];return sortExamAppearances(items)}
+function questionAppearanceCount(q){return questionExamAppearances(q).length}
+function sortQuestionsByAppearance(items){return items.map((q,index)=>({q,index,count:questionAppearanceCount(q)})).sort((a,b)=>b.count-a.count||a.index-b.index).map(x=>x.q)}
 function examDateSortValue(e){const raw=String(e?.date||"").trim();let m;if((m=raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/)))return Date.UTC(+m[1],+m[2]-1,+m[3]);if((m=raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)))return Date.UTC(+m[3],+m[1]-1,+m[2]);const year=Number(e?.year);return Number.isFinite(year)&&year>0?Date.UTC(year,0,1):0}
 
 function displayExamYear(e){const knownBcsYears={"10":1989,"11":1991,"12":1991,"13":1992};const name=String(e?.name||"").trim().replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d));const ordinal=name.match(/^(\d+)(?:st|nd|rd|th|তম)?\s*(?:BCS|বিসিএস)(?:\s*[-–·(].*)?$/i);const year=e?.year||(ordinal?knownBcsYears[ordinal[1]]:null)||"";return String(year).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)])}
