@@ -746,3 +746,13 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
 .circular-item{min-width:0}
 .circular-item h3,.circular-item p{overflow-wrap:anywhere}
 @media(max-width:600px){.circular-section-title{align-items:center}.circular-section-title button{flex:0 0 auto}.circular-filters{grid-template-columns:1fr}.circular-filters .wide{grid-column:1}}
+
+/* Previous-year question management */
+.previous-list-heading{display:flex;align-items:center;justify-content:space-between;margin:10px 0}
+.previous-list-heading p{margin:0}
+.previous-filters{margin-bottom:12px}
+.previous-question-select{display:inline-flex;align-items:center;gap:6px;margin-bottom:8px}
+.previous-exam-group{margin:14px 0}
+.previous-exam-group .reviewgrouphead{gap:12px;flex-wrap:wrap}
+.previous-exam-group .reviewgrouphead h3,.previous-exam-group .reviewgrouphead p{overflow-wrap:anywhere}
+@media(max-width:600px){.previous-filters{grid-template-columns:1fr}.previous-filters .wide{grid-column:1}.previous-exam-group .reviewgrouphead{align-items:flex-start}}
