@@ -289,3 +289,6 @@ html[data-theme="dark"] .home-topic-row{border-color:#403651}
 .cq-exam-history-empty{font-size:13px;color:var(--muted,#718096);padding:7px 0}
 .cq-appearance-count{display:inline-flex;align-items:center;padding:4px 9px;border-radius:20px;background:#e8f7f1;color:#07875b;font-size:12px;font-weight:700}
 
+
+/* Match the chapter back control to the subject previous-arrow button. */
+.chapter-view-head>.back-btn{flex:0 0 28px;width:28px;height:28px;min-width:28px;padding:0;display:grid;place-items:center;border:1px solid var(--border, #d7dce5);border-radius:50%;background:var(--card, #fff);color:inherit;font-size:22px;font-weight:400;line-height:1;}
