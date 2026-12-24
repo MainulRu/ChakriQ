@@ -950,23 +950,34 @@ async function firestoreCount(query){
  return Number(result.data().count||0);
 }
 async function loadAdminOverview(){
- const ids=["#dashPublishedQuestions","#dashDraftQuestions","#dashReviewQuestions","#dashPublishedTests","#dashPublishedCirculars","#dashPublishedNotices"];
- const nodes=ids.map(id=>$(id));
- if(!nodes.some(Boolean))return;
- nodes.forEach(n=>{if(n)n.textContent="…"});
- try{
-  const queries=[
-   db.collection("questions").where("status","==","published"),
-   db.collection("questions").where("status","==","draft"),
-   db.collection("questions").where("status","==","review"),
-   db.collection("modelTests").where("status","==","published"),
-   db.collection("jobCirculars").where("status","==","published"),
-   db.collection("notices").where("status","==","published")
-  ];
-  const values=await Promise.all(queries.map(q=>firestoreCount(q).catch(e=>{console.warn("Dashboard count unavailable",e);return null})));
-  nodes.forEach((n,i)=>{if(n)n.textContent=values[i]===null?"—":values[i].toLocaleString("bn-BD")});
- }catch(e){console.warn("Admin dashboard summary unavailable",e);nodes.forEach(n=>{if(n)n.textContent="—"})}
+ const metrics=[
+  ["dashPublishedQuestions",()=>firestoreCount(db.collection("questions").where("status","==","published"))],
+  ["dashDraftQuestions",()=>firestoreCount(db.collection("questions").where("status","==","draft"))],
+  ["dashReviewQuestions",()=>firestoreCount(db.collection("questions").where("status","==","review"))],
+  ["dashPublishedTests",()=>firestoreCount(db.collection("modelTests").where("status","==","published"))],
+  ["dashDraftTests",()=>firestoreCount(db.collection("modelTests").where("status","==","draft"))],
+  ["dashPublishedCirculars",()=>firestoreCount(db.collection("jobCirculars").where("status","==","published"))],
+  ["dashDraftCirculars",()=>firestoreCount(db.collection("jobCirculars").where("status","==","draft"))],
+  ["dashPublishedNotices",()=>firestoreCount(db.collection("notices").where("status","==","published"))],
+  ["dashDraftNotices",()=>firestoreCount(db.collection("notices").where("status","==","draft"))],
+  ["dashSubjects",()=>firestoreCount(db.collection("subjects"))],
+  ["dashChapters",()=>firestoreCount(db.collectionGroup("chapters"))],
+  ["dashStudents",()=>studentApi({action:"list"}).then(x=>x.students.length)]
+ ];
+ const stamp=$("#dashboardUpdatedAt"),refresh=$("#refreshDashboard");
+ if(refresh)refresh.disabled=true;
+ if(stamp)stamp.textContent="সর্বশেষ তথ্য আনা হচ্ছে…";
+ metrics.forEach(([id])=>{const n=$("#"+id);if(n)n.textContent="…"});
+ const results=await Promise.all(metrics.map(async([id,run])=>{try{return [id,await run()]}catch(e){console.warn("Dashboard metric unavailable: "+id,e);return [id,null]}}));
+ const values=Object.fromEntries(results);
+ results.forEach(([id,value])=>{const n=$("#"+id);if(n)n.textContent=value===null?"—":Number(value).toLocaleString("bn-BD")});
+ const pending=["dashDraftQuestions","dashReviewQuestions","dashDraftTests","dashDraftCirculars","dashDraftNotices"].reduce((sum,id)=>sum+(values[id]===null?0:Number(values[id])),0);
+ const pendingNode=$("#dashPending");if(pendingNode)pendingNode.textContent=pending.toLocaleString("bn-BD");
+ const failed=results.filter(([,value])=>value===null).length;
+ if(stamp)stamp.textContent=(failed?"আংশিক তথ্য · "+failed+"টি হিসাব পাওয়া যায়নি":"সব হিসাব আপডেট হয়েছে")+" · সর্বশেষ: "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date());
+ if(refresh)refresh.disabled=false;
 }
+$("#refreshDashboard")?.addEventListener("click",loadAdminOverview);
 function reportCard(label,value,description){
  return '<article class="overview-card report-card"><div><small>'+esc(label)+'</small><h3>'+(value===null?"—":Number(value).toLocaleString("bn-BD"))+'</h3><p>'+esc(description)+'</p></div></article>';
 }
