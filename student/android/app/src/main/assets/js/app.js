@@ -98,7 +98,7 @@ function renderSubjectQuestionList(items){
  $("#goBack").onclick=renderSubjects;$("#crumbBank").onclick=renderSubjects;
  let hideAnswers=false;
  const privacyToggle=bank.querySelector("#cqHideAnswers");
- privacyToggle?.addEventListener("change",()=>{hideAnswers=privacyToggle.checked;if(!hideAnswers)bank.querySelectorAll("[data-subject-question]").forEach(card=>card.__revealAnswer?.())});
+ privacyToggle?.addEventListener("change",()=>{hideAnswers=privacyToggle.checked;bank.querySelectorAll("[data-subject-question]").forEach(card=>{if(hideAnswers)card.__hideAnswer?.();else card.__revealAnswer?.()})});
  bank.querySelectorAll("[data-subject-question]").forEach(card=>card.querySelectorAll("[data-subject-answer]").forEach(button=>button.onclick=async()=>{
   const q=items.find(x=>x.id===card.dataset.subjectQuestion),feedback=card.querySelector("[data-subject-feedback]");
   if(!q||!feedback)return;
@@ -109,8 +109,9 @@ function renderSubjectQuestionList(items){
    card.querySelectorAll("[data-subject-answer]").forEach(x=>{x.classList.remove("correct","wrong");if(x.dataset.subjectAnswer===correct)x.classList.add("correct")});
    feedback.className="answer-feedback show "+(right?"good":"bad");
    feedback.innerHTML=(right?"সঠিক উত্তর!":"আপনার নির্বাচিত উত্তর সঠিক নয়।")+'<div class="explanation"><b>সঠিক উত্তর: '+escapeHTML(labels[correct]||correct)+'</b><br><b>ব্যাখ্যা:</b> '+formatMathHTML(q.explanation||"এই প্রশ্নের ব্যাখ্যা এখনো যোগ করা হয়নি।")+'</div>';
-   card.__revealAnswer=null;
+   card.__revealAnswer=revealResult;
   };
+  card.__hideAnswer=()=>{card.querySelectorAll("[data-subject-answer]").forEach(x=>x.classList.remove("correct","wrong"));feedback.className="answer-feedback show";feedback.textContent="আপনার উত্তর নির্বাচন করা হয়েছে। উপরের “উত্তর লুকিয়ে পড়ুন” বন্ধ করলে সঠিক উত্তর ও ব্যাখ্যা দেখা যাবে।"};
   try{
    const token=await cqUser.getIdToken(),response=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/check-answer",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({questionId:q.id,selectedOption:button.dataset.subjectAnswer})}),data=await response.json().catch(()=>({}));
    if(!response.ok||!data.success)throw Error(data.message||"উত্তর যাচাই করা যায়নি।");
