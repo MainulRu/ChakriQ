@@ -11,7 +11,7 @@
 <button class="side-link" data-page="questions">▤ <span>প্রশ্নব্যাংক</span></button>
 <button class="side-link" data-page="exams">▣ <span>পরীক্ষা ও মডেল টেস্ট</span></button>
 <button class="side-link" data-page="subjects">◈ <span>বিষয় ও অধ্যায়</span></button>
-<button class="side-link" data-page="previous">◷ <span>বিগত বছরের প্রশ্ন</span></button>
+<button class="side-link" data-page="previous">◷ <span>প্রশ্ন ব্যবস্থাপনা (MCQ Management)</span></button>
 <button class="side-link" data-page="circulars">▱ <span>চাকরির বিজ্ঞপ্তি</span></button>
 <button class="side-link" data-page="notices">♧ <span>নোটিশ ও বিজ্ঞপ্তি</span></button>
 <div class="side-label">সিস্টেম</div>
@@ -44,7 +44,7 @@
 <article class="overview-card"><span class="overview-icon">▣</span><div><small>EXAM ব্যবস্থাপনা</small><h3>পরীক্ষা ও Model Test</h3><p>প্রকাশিত প্রশ্ন বেছে সময়সীমাসহ মডেল টেস্ট তৈরি ও প্রকাশ।</p><button class="primary" data-go="exams">মডেল টেস্ট পরিচালনা</button></div></article>
 <article class="overview-card"><span class="overview-icon">▱</span><div><small>চাকরির বিজ্ঞপ্তি</small><h3>চাকরির বিজ্ঞপ্তি</h3><p>চাকরির বিজ্ঞপ্তি তৈরি, সম্পাদনা, প্রকাশ ও মেয়াদ পরিচালনা।</p><button class="primary" data-go="circulars">বিজ্ঞপ্তি পরিচালনা</button></div></article><article class="overview-card"><span class="overview-icon">🏛</span><div><small>INSTITUTION</small><h3>প্রতিষ্ঠান ব্যবস্থাপনা</h3><p>পরীক্ষা ও প্রশ্নের প্রতিষ্ঠানভিত্তিক তথ্য পরিচালনা করুন।</p><button class="primary" data-go="institutions">প্রতিষ্ঠান পরিচালনা</button></div></article>
 <article class="overview-card"><span class="overview-icon">◈</span><div><small>SUBJECT & CHAPTER</small><h3>বিষয় ও অধ্যায়</h3><p>বিষয়, অধ্যায় ও প্রশ্নের ক্যাটালগ পরিচালনা করুন।</p><button class="primary" data-go="subjects">বিষয় পরিচালনা</button></div></article>
-<article class="overview-card"><span class="overview-icon">◷</span><div><small>PREVIOUS QUESTIONS</small><h3>বিগত বছরের প্রশ্ন</h3><p>পরীক্ষা ও সাল অনুযায়ী পূর্ববর্তী প্রশ্ন খুঁজুন।</p><button class="primary" data-go="previous">বিগত প্রশ্ন দেখুন</button></div></article>
+<article class="overview-card"><span class="overview-icon">◷</span><div><small>MCQ MANAGEMENT</small><h3>প্রশ্ন ব্যবস্থাপনা</h3><p>প্রকাশিত MCQ খুঁজুন, সম্পাদনা ও পর্যালোচনা করুন।</p><button class="primary" data-go="previous">প্রশ্ন ব্যবস্থাপনা খুলুন</button></div></article>
 <article class="overview-card"><span class="overview-icon">♧</span><div><small>NOTICE CENTER</small><h3>নোটিশ ও বিজ্ঞপ্তি</h3><p>শিক্ষার্থীদের নোটিশ ও গুরুত্বপূর্ণ আপডেট প্রকাশ করুন।</p><button class="primary" data-go="notices">নোটিশ পরিচালনা</button></div></article>
 </div>
 <div class="panel overview-note"><div class="overview-note-head"><div><h2>সিস্টেম ও নিরাপত্তা</h2><p>প্রশাসনিক পরিবেশের গুরুত্বপূর্ণ তথ্য।</p></div><span class="module-state">সুরক্ষিত অ্যাডমিন প্রবেশ</span></div><div class="overview-health-grid"><div><b>প্রশাসক প্রবেশাধিকার</b><span>Firebase custom claim যাচাই</span></div><div><b>প্রশ্ন ব্যবস্থাপনা</b><span>Draft → Review → Published</span></div><div><b>কনটেন্ট স্টোরেজ</b><span>Firestore ও Cloudflare সমন্বয়</span></div></div><button class="secondary" data-go="reports">বিস্তারিত প্রতিবেদন দেখুন</button></div>
@@ -66,7 +66,7 @@
 <div class="notice-section-title"><div><h2>নোটিশ তালিকা</h2><p id="noticeSummary" class="msg">তালিকা লোড হচ্ছে…</p></div><button type="button" class="secondary" id="refreshNotices">রিফ্রেশ</button></div><div class="formgrid notice-filters"><label class="wide">শিরোনাম বা বিস্তারিত দিয়ে খুঁজুন<input id="noticeSearch" type="search" placeholder="নোটিশের শিরোনাম বা লেখা"></label><label>প্রকাশের অবস্থা<select id="noticeStatusFilter"><option value="all">সব নোটিশ</option><option value="published">প্রকাশিত</option><option value="draft">খসড়া</option></select></label></div><div id="noticeList">তথ্য লোড হচ্ছে…</div>
 </section>
 <section id="page-previous" class="page-view panel" hidden>
-<div class="heading"><div><small>PREVIOUS YEAR QUESTIONS</small><h1>বিগত বছরের প্রশ্ন</h1><p>প্রতিষ্ঠানভিত্তিক প্রকাশিত প্রশ্ন খুঁজুন ও পর্যালোচনায় পাঠান।</p></div></div>
+<div class="heading"><div><small>MCQ MANAGEMENT</small><h1>প্রশ্ন ব্যবস্থাপনা (MCQ Management)</h1><p>প্রকাশিত MCQ খুঁজুন, সম্পাদনা ও পর্যালোচনা করুন।</p></div></div>
 <div class="formgrid previous-filters"><label>পরীক্ষার নাম<input id="previousExamFilter" placeholder="যেমন: ৪৬তম BCS"></label><label>সাল<input id="previousYearFilter" type="number" min="1900" max="2100" placeholder="2025"></label><label class="wide">প্রশ্ন, বিষয় বা অধ্যায় দিয়ে খুঁজুন<input id="previousQuestionSearch" type="search" placeholder="প্রশ্নের লেখা, বিষয় বা অধ্যায়"></label><div class="wide actions"><button type="button" class="primary" id="filterPreviousQuestions">খুঁজুন</button><button type="button" class="secondary" id="clearPreviousFilter">সব দেখুন</button><button type="button" class="secondary" id="refreshPreviousQuestions">রিফ্রেশ</button></div></div><div class="previous-list-heading"><p id="previousQuestionSummary" class="msg">প্রশ্ন লোড হচ্ছে…</p></div>
 <div id="previousQuestionList">তথ্য লোড হচ্ছে…</div>
 </section>
