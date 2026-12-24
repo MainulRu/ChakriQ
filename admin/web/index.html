@@ -22,14 +22,26 @@
 <button class="side-link" data-page="settings">⚙ <span>সেটিংস</span></button>
 </aside><div class="admin-main">
 <section id="page-overview" class="page-view">
-<div class="heading"><div><small>চাকরিউ নিয়ন্ত্রণ কেন্দ্র</small><h1>প্রশাসনিক ড্যাশবোর্ড</h1><p>প্রশাসনিক কার্যক্রমের সংক্ষিপ্ত চিত্র।</p></div><div class="counts"><b id="dashPending">০</b><span>খসড়া / পর্যালোচনা</span></div></div>
+<div class="heading"><div><small>CHAKRIQ CONTROL CENTER</small><h1>প্রশাসনিক ড্যাশবোর্ড</h1><p>এক জায়গা থেকে ChakriQ-এর গুরুত্বপূর্ণ কার্যক্রম পর্যবেক্ষণ ও পরিচালনা করুন।</p></div><div class="counts"><b id="dashPending">০</b><span>খসড়া / পর্যালোচনা</span></div></div>
+<div class="dashboard-stats" aria-label="সিস্টেমের সারসংক্ষেপ">
+<article class="dashboard-stat stat-blue"><span>প্রকাশিত প্রশ্ন</span><b id="dashPublishedQuestions">—</b><small>Question Bank</small></article>
+<article class="dashboard-stat stat-amber"><span>খসড়া প্রশ্ন</span><b id="dashDraftQuestions">—</b><small>প্রকাশের অপেক্ষায়</small></article>
+<article class="dashboard-stat stat-rose"><span>যাচাই বাকি</span><b id="dashReviewQuestions">—</b><small>Admin review</small></article>
+<article class="dashboard-stat stat-green"><span>প্রকাশিত মডেল টেস্ট</span><b id="dashPublishedTests">—</b><small>শিক্ষার্থীদের জন্য</small></article>
+<article class="dashboard-stat stat-violet"><span>প্রকাশিত বিজ্ঞপ্তি</span><b id="dashPublishedCirculars">—</b><small>চাকরির বিজ্ঞপ্তি</small></article>
+<article class="dashboard-stat stat-teal"><span>প্রকাশিত নোটিশ</span><b id="dashPublishedNotices">—</b><small>শিক্ষার্থী আপডেট</small></article>
+</div>
+<div class="overview-section-title"><div><h2>দ্রুত ব্যবস্থাপনা</h2><p>প্রয়োজনীয় মডিউলে সরাসরি প্রবেশ করুন।</p></div><span>ADMIN TOOLS</span></div>
 <div class="overview-grid">
 <article class="overview-card"><span class="overview-icon">▤</span><div><small>প্রশ্নব্যাংক</small><h3>প্রশ্ন ব্যবস্থাপনা</h3><p>প্রশ্ন যোগ, তথ্য সংরক্ষণ, যাচাই ও প্রকাশ করুন।</p><button class="primary" data-go="questions">প্রশ্ন ব্যবস্থাপনা খুলুন</button></div></article>
 <article class="overview-card"><span class="overview-icon">♙</span><div><small>STUDENT ব্যবস্থাপনা</small><h3>শিক্ষার্থী ব্যবস্থাপনা</h3><p>শিক্ষার্থী তালিকা ও অ্যাকাউন্ট নিয়ন্ত্রণ।</p><button class="primary" data-go="students">শিক্ষার্থী পরিচালনা</button></div></article>
 <article class="overview-card"><span class="overview-icon">▣</span><div><small>EXAM ব্যবস্থাপনা</small><h3>পরীক্ষা ও Model Test</h3><p>প্রকাশিত প্রশ্ন বেছে সময়সীমাসহ মডেল টেস্ট তৈরি ও প্রকাশ।</p><button class="primary" data-go="exams">মডেল টেস্ট পরিচালনা</button></div></article>
-<article class="overview-card"><span class="overview-icon">▱</span><div><small>চাকরির বিজ্ঞপ্তি</small><h3>চাকরির বিজ্ঞপ্তি</h3><p>চাকরির বিজ্ঞপ্তি তৈরি, সম্পাদনা, প্রকাশ ও মেয়াদ পরিচালনা।</p><button class="primary" data-go="circulars">বিজ্ঞপ্তি পরিচালনা</button></div></article>
+<article class="overview-card"><span class="overview-icon">▱</span><div><small>চাকরির বিজ্ঞপ্তি</small><h3>চাকরির বিজ্ঞপ্তি</h3><p>চাকরির বিজ্ঞপ্তি তৈরি, সম্পাদনা, প্রকাশ ও মেয়াদ পরিচালনা।</p><button class="primary" data-go="circulars">বিজ্ঞপ্তি পরিচালনা</button></div></article><article class="overview-card"><span class="overview-icon">🏛</span><div><small>INSTITUTION</small><h3>প্রতিষ্ঠান ব্যবস্থাপনা</h3><p>পরীক্ষা ও প্রশ্নের প্রতিষ্ঠানভিত্তিক তথ্য পরিচালনা করুন।</p><button class="primary" data-go="institutions">প্রতিষ্ঠান পরিচালনা</button></div></article>
+<article class="overview-card"><span class="overview-icon">◈</span><div><small>SUBJECT & CHAPTER</small><h3>বিষয় ও অধ্যায়</h3><p>বিষয়, অধ্যায় ও প্রশ্নের ক্যাটালগ পরিচালনা করুন।</p><button class="primary" data-go="subjects">বিষয় পরিচালনা</button></div></article>
+<article class="overview-card"><span class="overview-icon">◷</span><div><small>PREVIOUS QUESTIONS</small><h3>বিগত বছরের প্রশ্ন</h3><p>পরীক্ষা ও সাল অনুযায়ী পূর্ববর্তী প্রশ্ন খুঁজুন।</p><button class="primary" data-go="previous">বিগত প্রশ্ন দেখুন</button></div></article>
+<article class="overview-card"><span class="overview-icon">♧</span><div><small>NOTICE CENTER</small><h3>নোটিশ ও বিজ্ঞপ্তি</h3><p>শিক্ষার্থীদের নোটিশ ও গুরুত্বপূর্ণ আপডেট প্রকাশ করুন।</p><button class="primary" data-go="notices">নোটিশ পরিচালনা</button></div></article>
 </div>
-<div class="panel overview-note"><h2>সিস্টেম অবস্থা</h2><p><b>সক্রিয় মডিউল:</b> প্রশ্নব্যাংক (দ্রুত যোগ, Excel/CSV, PDF/Image OCR, প্রতিষ্ঠানভিত্তিক, পর্যালোচনা & প্রকাশ)।</p><p><b>নিরাপত্তা:</b> প্রশাসক custom claim যাচাই করে প্রবেশাধিকার দেওয়া হয়।</p><p class="msg">প্রশ্নব্যাংক, শিক্ষার্থী, মডেল টেস্ট, বিষয়-অধ্যায়, বিগত প্রশ্ন, চাকরির বিজ্ঞপ্তি, নোটিশ ও প্রতিবেদন মডিউল সক্রিয়।</p><button class="primary" data-go="reports">প্রতিবেদন দেখুন</button></div>
+<div class="panel overview-note"><div class="overview-note-head"><div><h2>সিস্টেম ও নিরাপত্তা</h2><p>প্রশাসনিক পরিবেশের গুরুত্বপূর্ণ তথ্য।</p></div><span class="module-state">সুরক্ষিত অ্যাডমিন প্রবেশ</span></div><div class="overview-health-grid"><div><b>প্রশাসক প্রবেশাধিকার</b><span>Firebase custom claim যাচাই</span></div><div><b>প্রশ্ন ব্যবস্থাপনা</b><span>Draft → Review → Published</span></div><div><b>কনটেন্ট স্টোরেজ</b><span>Firestore ও Cloudflare সমন্বয়</span></div></div><button class="secondary" data-go="reports">বিস্তারিত প্রতিবেদন দেখুন</button></div>
 </section>
 
 
