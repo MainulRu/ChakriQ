@@ -787,3 +787,8 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
 .report-progress-track i.review{background:#0f766e}
 .report-footnote{margin-top:18px;line-height:1.6}
 @media(max-width:520px){.report-section-head{align-items:flex-start}.report-progress{padding:12px}.report-card{min-height:0}}
+
+/* Live dashboard controls */
+#refreshDashboard{margin-top:8px;min-height:34px;padding:7px 12px;font-size:12px}
+#refreshDashboard:disabled{opacity:.55;cursor:wait}
+#dashboardUpdatedAt{margin:8px 0 0;font-size:11px;color:#64748b}
