@@ -740,9 +740,19 @@ function renderAdminPreviousQuestions(){
   const appearances=adminQuestionAppearances(q),shown=appearances.slice(0,3),extra=Math.max(0,appearances.length-shown.length),opts=q.options||{};
   const options=["A","B","C","D"].map(k=>'<div class="answer-option"><span class="option-key">'+optionLabels[k]+'</span>'+esc(opts[k]??opts[k.toLowerCase()]??"")+'</div>').join("");
   const history=shown.length?shown.map(e=>'<div class="cq-exam-history-item">'+esc([e.name||"নাম উল্লেখ নেই",e.year||"",e.stage||""].filter(Boolean).join(" - "))+'</div>').join(""):'<div class="cq-exam-history-empty">পরীক্ষার তথ্য যোগ করা হয়নি</div>';
-  return '<article class="mcq-card cq-bank-mcq" data-prev-card="'+esc(q.id)+'"><div class="cq-mcq-top"><span class="cq-question-number">'+(i+1).toLocaleString("bn-BD")+'.</span><span class="cq-appearance-count">📌 '+appearances.length.toLocaleString("bn-BD")+' টি পরীক্ষায়</span><button type="button" class="cq-mcq-edit" data-prev-edit="'+esc(q.id)+'">✎ Edit</button></div><h3 class="cq-question-title">'+esc(q.questionText||"")+'</h3><div class="cq-question-content"><div class="answer-list">'+options+'</div><section class="cq-exam-history"><h4>📋 যে পরীক্ষায় এসেছে:</h4>'+history+(extra?'<div class="cq-exam-history-empty">আরও '+extra.toLocaleString("bn-BD")+'টি পরীক্ষায় এসেছে</div>':"")+'</section></div></article>';
+  return '<article class="mcq-card cq-bank-mcq" data-prev-card="'+esc(q.id)+'"><div class="cq-mcq-top"><span class="cq-question-number">'+(i+1).toLocaleString("bn-BD")+'.</span><span class="cq-appearance-count">📌 '+appearances.length.toLocaleString("bn-BD")+' টি পরীক্ষায়</span><div class="cq-mcq-admin-actions"><button type="button" class="cq-mcq-edit" data-prev-edit="'+esc(q.id)+'">✎ Edit</button><button type="button" class="secondary" data-prev-review="'+esc(q.id)+'">পর্যালোচনা</button><button type="button" class="danger" data-prev-delete="'+esc(q.id)+'">মুছুন</button></div></div><h3 class="cq-question-title">'+esc(q.questionText||"")+'</h3><div class="cq-question-content"><div class="answer-list">'+options+'</div><section class="cq-exam-history"><h4>📋 যে পরীক্ষায় এসেছে:</h4>'+history+(extra?'<div class="cq-exam-history-empty">আরও '+extra.toLocaleString("bn-BD")+'টি পরীক্ষায় এসেছে</div>':"")+'</section></div></article>';
  }).join("");
  box.innerHTML=questionCards?'<div class="cq-question-stack">'+questionCards+'</div>':previousBankScope.type==="none"?'<div class="empty">শিক্ষার্থীর মতো প্রশ্ন দেখতে উপরের প্রশ্ন ব্যাংক থেকে পরীক্ষা, প্রতিষ্ঠান, বিষয় বা অধ্যায় নির্বাচন করুন।</div>':'<div class="empty">এই ফিল্টারে কোনো বিগত প্রশ্ন পাওয়া যায়নি।</div>';
+ box.querySelectorAll("[data-prev-review]").forEach(b=>b.onclick=async()=>{
+  if(!confirm("প্রশ্নটি পর্যালোচনার জন্য পাঠাবেন?"))return;
+  try{await db.collection("questions").doc(b.dataset.prevReview).update({status:"review",updatedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:user.uid});await syncDashboardDoc("questions",b.dataset.prevReview,{status:"review"});await loadAdminPreviousQuestions();await loadReview()}
+  catch(e){alert("পর্যালোচনায় পাঠানো যায়নি: "+e.message)}
+ });
+ box.querySelectorAll("[data-prev-delete]").forEach(b=>b.onclick=async()=>{
+  if(!confirm("প্রশ্ন ও তার উত্তর স্থায়ীভাবে মুছে ফেলবেন?"))return;
+  try{const id=b.dataset.prevDelete,batch=db.batch();batch.delete(db.collection("questions").doc(id));batch.delete(db.collection("questionAnswers").doc(id));await batch.commit();await removeMirroredQuestions([id]);await syncDashboardDoc("questions",id,null,"delete");await loadAdminPreviousQuestions()}
+  catch(e){alert("মুছে ফেলা যায়নি: "+e.message)}
+ });
  box.querySelectorAll("[data-prev-edit]").forEach(b=>b.onclick=async()=>{
   const q=previousQuestionCache.find(x=>x.id===b.dataset.prevEdit),card=b.closest("[data-prev-card]");if(!q||!card)return;
   const existing=card.querySelector(".previous-inline-editor");if(existing){existing.remove();b.textContent="✎ Edit";return}
