@@ -158,7 +158,7 @@ async function chapterPracticeCatalogRequest(req:Request,env:Env){
  if(action==="list"){
   await seedChapterPracticeCatalog(env);
   const result=await env.CONTENT_DB.prepare(who.admin?"SELECT id,parent_id,type,subject_id,title,sort_order,status FROM chapter_practice_nodes ORDER BY type,sort_order,title":"SELECT id,parent_id,type,subject_id,title,sort_order,status FROM chapter_practice_nodes WHERE status='published' ORDER BY type,sort_order,title").all<any>();
-  const nodes=(result.results||[]).map((x:any)=>({id:String(x.id),parentId:x.parent_id?String(x.parent_id):null,type:String(x.type),subjectId:String(x.subject_id),title:String(x.title),sortOrder:Number(x.sort_order)||0}));
+  const nodes=(result.results||[]).map((x:any)=>({id:String(x.id),parentId:x.parent_id?String(x.parent_id):null,type:String(x.type),subjectId:String(x.subject_id),title:String(x.title),sortOrder:Number(x.sort_order)||0,status:String(x.status||"published")}));
   const byId=new Map<string,any>();
   for(const node of nodes)byId.set(node.id,{...node,children:[]});
   const tree:any[]=[];
