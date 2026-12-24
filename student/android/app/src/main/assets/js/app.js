@@ -93,21 +93,30 @@ async function openSubject(id){
 
 function renderSubjectQuestionList(items){
  const labels={A:"ক",B:"খ",C:"গ",D:"ঘ"};
- const cards=items.map((q,i)=>'<article class="mcq-card cq-bank-mcq" data-subject-question="'+escapeHTML(q.id)+'"><div class="question-meta"><span class="meta-chip">'+(i+1)+'.</span><span class="meta-chip">'+escapeHTML(q.chapter)+'</span><span class="meta-chip">'+escapeHTML(q.difficulty||"সাধারণ")+'</span></div><h2 class="question-text">'+formatMathHTML(q.question)+'</h2><div class="answer-list">'+Object.entries(q.options).map(([k,v])=>'<button class="answer-option" type="button" data-subject-answer="'+k+'"><span class="option-key">'+labels[k]+'</span>'+formatMathHTML(v)+'</button>').join("")+'</div><div class="answer-feedback" data-subject-feedback></div></article>').join("");
- bank.innerHTML='<div class="crumbs"><button id="crumbBank">প্রশ্ন ব্যাংক</button> / '+escapeHTML(activeSubject.name)+'</div>'+head(escapeHTML(activeSubject.name),formatBengaliNumber(items.length)+'টি প্রকাশিত MCQ · সব প্রশ্ন',true)+'<div class="cq-question-stack">'+cards+'</div>';
+ const cards=items.map((q,i)=>'<article class="mcq-card cq-bank-mcq" data-subject-question="'+escapeHTML(q.id)+'"><div class="question-meta"><span class="meta-chip">'+(i+1)+'.</span><span class="meta-chip">'+escapeHTML(q.chapter)+'</span><span class="meta-chip">'+escapeHTML(q.difficulty||"সাধারণ")+'</span></div><h2 class="question-text">'+formatMathHTML(q.question)+'</h2><div class="answer-list">'+Object.entries(q.options).map(([k,v])=>'<button class="answer-option" type="button" data-subject-answer="'+k+'"><span class="option-key">'+labels[k]+'</span>'+formatMathHTML(v)+'</button>').join("")+'</div><div class="answer-feedback" data-subject-feedback></div><button class="cq-reveal-answer" type="button" hidden>উত্তর দেখুন</button></article>').join("");
+ bank.innerHTML='<div class="crumbs"><button id="crumbBank">প্রশ্ন ব্যাংক</button> / '+escapeHTML(activeSubject.name)+'</div>'+head(escapeHTML(activeSubject.name),formatBengaliNumber(items.length)+'টি প্রকাশিত MCQ · সব প্রশ্ন',true)+'<label class="cq-answer-privacy"><input type="checkbox" id="cqHideAnswers"><span>🙈 উত্তর লুকিয়ে পড়ুন</span><small>নিজে ভেবে উত্তর দিন, পরে মিলিয়ে নিন</small></label><div class="cq-question-stack">'+cards+'</div>';
  $("#goBack").onclick=renderSubjects;$("#crumbBank").onclick=renderSubjects;
+ let hideAnswers=false;
+ const privacyToggle=bank.querySelector("#cqHideAnswers");
+ privacyToggle?.addEventListener("change",()=>{hideAnswers=privacyToggle.checked;if(!hideAnswers)bank.querySelectorAll("[data-subject-question]").forEach(card=>card.__revealAnswer?.())});
  bank.querySelectorAll("[data-subject-question]").forEach(card=>card.querySelectorAll("[data-subject-answer]").forEach(button=>button.onclick=async()=>{
-  const q=items.find(x=>x.id===card.dataset.subjectQuestion),feedback=card.querySelector("[data-subject-feedback]");
+  const q=items.find(x=>x.id===card.dataset.subjectQuestion),feedback=card.querySelector("[data-subject-feedback]"),reveal=card.querySelector(".cq-reveal-answer");
   if(!q||!feedback)return;
   if(!cqUser){feedback.className="answer-feedback show bad";feedback.textContent="উত্তর যাচাই ও ইতিহাস সংরক্ষণ করতে আগে লগইন করুন।";openAuth();return}
   card.querySelectorAll("[data-subject-answer]").forEach(x=>x.disabled=true);feedback.className="answer-feedback show";feedback.textContent="উত্তর যাচাই হচ্ছে…";
+  const revealResult=()=>{
+   const correct=card.__correctOption||"",right=!!card.__answerRight;
+   card.querySelectorAll("[data-subject-answer]").forEach(x=>{x.classList.remove("correct","wrong");if(x.dataset.subjectAnswer===correct)x.classList.add("correct")});
+   feedback.className="answer-feedback show "+(right?"good":"bad");
+   feedback.innerHTML=(right?"সঠিক উত্তর!":"আপনার নির্বাচিত উত্তর সঠিক নয়।")+'<div class="explanation"><b>সঠিক উত্তর: '+escapeHTML(labels[correct]||correct)+'</b><br><b>ব্যাখ্যা:</b> '+formatMathHTML(q.explanation||"এই প্রশ্নের ব্যাখ্যা এখনো যোগ করা হয়নি।")+'</div>';
+   if(reveal)reveal.hidden=true;card.__revealAnswer=null;
+  };
   try{
    const token=await cqUser.getIdToken(),response=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/check-answer",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({questionId:q.id,selectedOption:button.dataset.subjectAnswer})}),data=await response.json().catch(()=>({}));
    if(!response.ok||!data.success)throw Error(data.message||"উত্তর যাচাই করা যায়নি।");
-   const right=!!data.isCorrect,correct=data.correctOption||"";
-   button.classList.add(right?"correct":"wrong");if(!right&&correct)card.querySelector('[data-subject-answer="'+correct+'"]')?.classList.add("correct");
-   feedback.className="answer-feedback show "+(right?"good":"bad");
-   feedback.innerHTML=(right?"সঠিক উত্তর!":correct?"সঠিক উত্তর: "+escapeHTML(labels[correct]||correct)+" — "+escapeHTML(q.options[correct]||""):"উত্তরটি সঠিক হয়নি।")+'<div class="explanation"><b>ব্যাখ্যা:</b> '+formatMathHTML(q.explanation||"এই প্রশ্নের ব্যাখ্যা এখনো যোগ করা হয়নি।")+'</div>';
+   card.__answerRight=!!data.isCorrect;card.__correctOption=data.correctOption||"";
+   if(hideAnswers){feedback.className="answer-feedback show";feedback.textContent="আপনার উত্তর নির্বাচন করা হয়েছে। সঠিক উত্তর দেখতে “উত্তর দেখুন” চাপুন।";if(reveal){reveal.hidden=false;reveal.disabled=false;reveal.textContent="উত্তর দেখুন";reveal.onclick=revealResult}card.__revealAnswer=revealResult}
+   else revealResult();
   }catch(error){console.error("Subject answer check failed:",error);feedback.className="answer-feedback show bad";feedback.textContent=error.message;card.querySelectorAll("[data-subject-answer]").forEach(x=>x.disabled=false)}
  }));
 
