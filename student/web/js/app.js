@@ -203,20 +203,28 @@ function renderBankQuestionList(items,title,backFn=renderSubjects){
  bank.querySelectorAll("[data-bookmark-q]").forEach(b=>{const q=list.find(x=>x.id===b.dataset.bookmarkQ);if(q){refreshBookmarkButton(q.id,b);b.onclick=()=>toggleBookmark(q,b)}});
  bank.querySelectorAll("[data-answer-hint]").forEach(b=>b.onclick=()=>{const card=b.closest(".cq-bank-mcq");const feedback=card?.querySelector(".answer-feedback");if(!feedback)return;feedback.className="answer-feedback show";feedback.textContent="সঠিক উত্তর ও ব্যাখ্যা দেখতে নিচের অপশন থেকে একটি উত্তর নির্বাচন করুন।";card.querySelector(".answer-list")?.scrollIntoView({behavior:"smooth",block:"center"})});
  bank.querySelectorAll("[data-more-exams]").forEach(b=>b.onclick=()=>{const q=list.find(x=>x.id===b.dataset.moreExams);if(!q)return;const history=b.closest(".cq-exam-history");history.querySelectorAll(".cq-exam-history-item").forEach(x=>x.remove());history.insertAdjacentHTML("beforeend",sortExamAppearances(q.examAppearances?.length?q.examAppearances:(q.exam?[q.exam]:[])).slice(3).map(e=>'<div class="cq-exam-history-item">'+escapeHTML([displayExamName(e),displayExamYear(e),e.stage].filter(Boolean).join(" - ").replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]))+'</div>').join(""));b.remove()});
- bank.querySelectorAll(".cq-bank-mcq [data-answer]").forEach(b=>b.onclick=async()=>{
-  const card=b.closest(".cq-bank-mcq"),q=list.find(x=>x.id===card?.dataset.qid),feedback=card?.querySelector(".answer-feedback");
+ bank.querySelectorAll(".cq-bank-mcq [data-answer]").forEach(b=>b.onclick=()=>{
+  const card=b.closest(".cq-bank-mcq"),q=list.find(x=>x.id===card?.dataset.qid),feedback=card?.querySelector(".answer-feedback"),reveal=card?.querySelector(".cq-reveal-answer");
   if(!q||!feedback)return;
-  if(!cqUser){feedback.className="answer-feedback show bad";feedback.textContent="উত্তর যাচাই ও ইতিহাস সংরক্ষণ করতে আগে লগইন করুন।";openAuth();return}
-  card.querySelectorAll("[data-answer]").forEach(x=>x.disabled=true);feedback.className="answer-feedback show";feedback.textContent="উত্তর যাচাই হচ্ছে…";
-  try{
-   const idToken=await cqUser.getIdToken(),r=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/check-answer",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({questionId:q.id,selectedOption:b.dataset.answer})}),data=await r.json().catch(()=>({}));
-   if(!r.ok||!data.success)throw Error(data.message||"উত্তর যাচাই করা যায়নি।");
-   const right=!!data.isCorrect,correct=data.correctOption||"",reveal=card.querySelector(".cq-reveal-answer");
-   const revealResult=()=>{b.classList.add(right?"correct":"wrong");if(!right&&correct)card.querySelector('[data-answer="'+correct+'"]')?.classList.add("correct");feedback.className="answer-feedback show "+(right?"good":"bad");feedback.innerHTML=(right?"সঠিক উত্তর!":correct?"সঠিক উত্তর: "+escapeHTML(optionLabels[correct]||correct)+" — "+escapeHTML(q.options[correct]||""):"উত্তরটি সঠিক হয়নি।")+'<div class="explanation"><b>ব্যাখ্যা:</b> '+formatMathHTML(q.explanation||"এই প্রশ্নের ব্যাখ্যা এখনো যোগ করা হয়নি।")+'</div>';if(reveal)reveal.hidden=true;card.__revealAnswer=null};
-   if(hideAnswers){feedback.className="answer-feedback show";feedback.textContent="উত্তর জমা হয়েছে। উত্তর ও ব্যাখ্যা দেখতে “উত্তর দেখুন” চাপুন।";if(reveal){reveal.hidden=false;reveal.onclick=revealResult}card.__revealAnswer=revealResult}else revealResult();
-   card.dataset.read="read";try{readSet.add(q.id);localStorage.setItem(readKey,JSON.stringify([...readSet]))}catch(_){}
-  }catch(error){console.error("Answer check failed:",error);feedback.className="answer-feedback show bad";feedback.textContent=error.message;card.querySelectorAll("[data-answer]").forEach(x=>x.disabled=false)}
+  card.querySelectorAll("[data-answer]").forEach(x=>x.classList.toggle("selected",x===b));
+  const revealResult=async()=>{
+   if(!cqUser){feedback.className="answer-feedback show bad";feedback.textContent="সঠিক উত্তর দেখতে আগে লগইন করুন।";return}
+   if(reveal){reveal.disabled=true;reveal.textContent="উত্তর দেখা হচ্ছে…"}
+   try{
+    const token=await cqUser.getIdToken(),response=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/answer-key",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({questionId:q.id})}),data=await response.json().catch(()=>({}));
+    if(!response.ok||!data.success)throw Error(data.message||"সঠিক উত্তর পাওয়া যায়নি।");
+    const correct=data.correctOption||"",right=b.dataset.answer===correct;
+    card.querySelectorAll("[data-answer]").forEach(x=>{x.classList.remove("correct","wrong");if(x.dataset.answer===correct)x.classList.add("correct")});
+    feedback.className="answer-feedback show "+(right?"good":"bad");
+    feedback.innerHTML=(right?"আপনার নির্বাচিত উত্তর সঠিক।":"আপনার নির্বাচিত উত্তর সঠিক নয়।")+'<div class="explanation"><b>সঠিক উত্তর: '+escapeHTML(optionLabels[correct]||correct)+'</b><br><b>ব্যাখ্যা:</b> '+formatMathHTML(q.explanation||"এই প্রশ্নের ব্যাখ্যা এখনো যোগ করা হয়নি।")+'</div>';
+    if(reveal)reveal.hidden=true;card.__revealAnswer=null;
+   }catch(error){console.error("Answer key read failed:",error);feedback.className="answer-feedback show bad";feedback.textContent=error.message;if(reveal){reveal.disabled=false;reveal.textContent="উত্তর দেখুন"}}
+  };
+  if(hideAnswers){feedback.className="answer-feedback show";feedback.textContent="আপনার উত্তর নির্বাচন করা হয়েছে। সঠিক উত্তর দেখতে “উত্তর দেখুন” চাপুন।";if(reveal){reveal.hidden=false;reveal.disabled=false;reveal.textContent="উত্তর দেখুন";reveal.onclick=revealResult}card.__revealAnswer=revealResult}
+  else revealResult();
  });
+
+}
 }
 
 async function openSubject(id){
