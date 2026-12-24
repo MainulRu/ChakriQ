@@ -722,7 +722,8 @@ function renderAdminPreviousQuestions(){
      batch.set(db.collection("questionAnswers").doc(q.id),{correctOptionKey,updatedAt:now,updatedBy:user.uid},{merge:true});
      await batch.commit();
      q.questionText=questionText;q.options=options;q.explanation=explanation;
-     await contentMirrorApi({action:"upsert",items:[{id:q.id,question:{...q,ref:undefined},correctOptionKey}]});
+     const freshQuestion=await db.collection("questions").doc(q.id).get();
+     await contentMirrorApi({action:"upsert",items:[{id:q.id,question:freshQuestion.data(),correctOptionKey}]});
      alert("প্রশ্ন সফলভাবে আপডেট হয়েছে।");await loadAdminPreviousQuestions();
     }catch(err){status.textContent="সংরক্ষণ হয়নি: "+err.message;save.disabled=false}
    };
