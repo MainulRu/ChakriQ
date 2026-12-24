@@ -113,7 +113,7 @@
 
 <section id="page-students" class="page-view panel" hidden>
 <div class="heading"><div><small>STUDENT ACCOUNT MANAGEMENT</small><h1>শিক্ষার্থী ব্যবস্থাপনা</h1><p>Firebase Authentication-এর অ্যাকাউন্ট তালিকা, যাচাইকরণ ও Block/Unblock পরিচালনা করুন।</p></div></div>
-<div class="formgrid"><label class="wide">নাম বা ইমেইল দিয়ে খুঁজুন<input id="studentSearch" type="search" placeholder="নাম / ইমেইল / UID"></label><div class="wide actions"><button type="button" class="primary" id="refreshStudents">তালিকা রিফ্রেশ</button><span id="studentSummary" class="msg"></span></div></div>
+<div class="formgrid"><label class="wide">নাম বা ইমেইল দিয়ে খুঁজুন<input id="studentSearch" type="search" placeholder="নাম / ইমেইল / UID"></label><label>অ্যাকাউন্টের অবস্থা<select id="studentStatusFilter"><option value="all">সব অ্যাকাউন্ট</option><option value="active">সক্রিয়</option><option value="blocked">Blocked</option><option value="unverified">ইমেইল যাচাই হয়নি</option><option value="admin">প্রশাসক</option></select></label><div class="wide actions"><button type="button" class="primary" id="refreshStudents">তালিকা রিফ্রেশ</button><span id="studentSummary" class="msg"></span></div></div>
 <div id="studentList" aria-live="polite">শিক্ষার্থী তালিকা লোড হচ্ছে…</div>
 <div class="actions"><button type="button" class="secondary" id="loadMoreStudents" hidden>আরও শিক্ষার্থী দেখুন</button><span id="studentMsg" class="msg"></span></div>
 <p class="msg">প্রশাসক অ্যাকাউন্ট পরিবর্তন করা যাবে না। Block করলে ওই শিক্ষার্থী Firebase Authentication-এ সাইন ইন করতে পারবে না।</p>
