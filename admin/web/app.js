@@ -661,9 +661,67 @@ async function loadAdminPreviousQuestions(){
  }catch(e){box.textContent="বিগত প্রশ্ন লোড হয়নি: "+e.message}
 }
 function previousExamKey(q){const e=q.exam||{};return [e.name||"",e.year||"",e.stage||"",e.set||"",e.categoryId||""].map(x=>String(x).trim().toLocaleLowerCase()).join("|")}
+
+let previousBankScope={type:"all",value:""};
+const adminInstitutionLabels={bcs_preliminary:"বিসিএস প্রিলিমিনারি",bcs_written:"বিসিএস লিখিত",bcs:"বিসিএস",primary:"প্রাইমারি",ntrca:"শিক্ষক নিবন্ধন",bank:"ব্যাংক",ministry:"মন্ত্রণালয় ও অধিদপ্তর",railway:"বাংলাদেশ রেলওয়ে",police:"বাংলাদেশ পুলিশ",armed_forces:"সশস্ত্র বাহিনী",health:"স্বাস্থ্য অধিদপ্তর",dpe:"প্রাথমিক শিক্ষা অধিদপ্তর",food:"খাদ্য অধিদপ্তর",lged:"স্থানীয় সরকার প্রকৌশল অধিদপ্তর",acc:"দুর্নীতি দমন কমিশন",election:"নির্বাচন কমিশন",agriculture:"কৃষি সম্প্রসারণ অধিদপ্তর",social_services:"সমাজসেবা অধিদপ্তর",postal:"ডাক অধিদপ্তর",education:"শিক্ষা অধিদপ্তর"};
+const adminInstitutionOrder=Object.keys(adminInstitutionLabels);
+const adminSubjectLabels={bn:"বাংলা",en:"English",math:"গাণিতিক যুক্তি ও গণিত",gk:"সাধারণ জ্ঞান",science:"সাধারণ বিজ্ঞান",ict:"কম্পিউটার ও ICT",mental:"মানসিক দক্ষতা",mental_ability:"মানসিক দক্ষতা",ethics:"নৈতিকতা ও মূল্যবোধ",geography:"ভূগোল ও পরিবেশ"};
+function adminQuestionAppearances(q){const a=[...(Array.isArray(q.examAppearances)?q.examAppearances:[]),...(q.exam?[q.exam]:[])],seen=new Set();return a.filter(e=>{const k=[e.categoryId||"",e.name||"",e.year||"",e.stage||"",e.set||""].join("|").toLowerCase();if(seen.has(k))return false;seen.add(k);return true})}
+function adminQuestionInstitution(q,e){
+ const base=String(e?.categoryId||q.examCategory||"").toLowerCase(),txt=[e?.name,e?.stage,q.examName].filter(Boolean).join(" ").toLowerCase();
+ if((base==="bcs"||/bcs|বিসিএস/.test(txt))&&/written|লিখিত/.test(String(e?.stage||txt).toLowerCase()))return "bcs_written";
+ if((base==="bcs"||/bcs|বিসিএস/.test(txt))&&/preliminary|প্রিলিমিনারি|প্রিলি/.test(String(e?.stage||txt).toLowerCase()))return "bcs_preliminary";
+ if(base==="primary"||/প্রাইমারি|প্রাথমিক/.test(txt))return "primary";
+ if(base==="ntrca"||/ntrca|শিক্ষক নিবন্ধন|নিবন্ধন/.test(txt))return "ntrca";
+ if(base==="bank"||/ব্যাংক|bank/.test(txt))return "bank";
+ const rules=[["railway",/রেলওয়ে|railway/],["police",/পুলিশ|police/],["armed_forces",/সেনাবাহিনী|নৌবাহিনী|বিমানবাহিনী|সশস্ত্র বাহিনী|army|navy|air force/],["health",/স্বাস্থ্য অধিদপ্তর|স্বাস্থ্য সেবা|dghs/],["dpe",/প্রাথমিক শিক্ষা অধিদপ্তর|dpe/],["food",/খাদ্য অধিদপ্তর|food directorate/],["lged",/স্থানীয় সরকার প্রকৌশল|lged/],["acc",/দুর্নীতি দমন|দুদক|acc/],["election",/নির্বাচন কমিশন|election commission/],["agriculture",/কৃষি সম্প্রসারণ|dae/],["social_services",/সমাজসেবা অধিদপ্তর|dss/],["postal",/ডাক অধিদপ্তর|postal department/],["education",/মাধ্যমিক ও উচ্চশিক্ষা|শিক্ষা অধিদপ্তর|dshe/],["ministry",/মন্ত্রণালয়|অধিদপ্তর|directorate/]];
+ for(const [id,re] of rules)if(re.test(txt))return id;
+ return adminInstitutionLabels[base]?base:"ministry";
+}
+function renderAdminQuestionBankLayout(){
+ const host=$("#previousBankDashboard");if(!host)return;
+ const all=previousQuestionCache,examMap=new Map(),instMap=new Map(),subjectMap=new Map(),chapterMap=new Map();
+ all.forEach(q=>{
+  const appearances=adminQuestionAppearances(q),examList=appearances.length?appearances:[{name:"অন্যান্য প্রকাশিত প্রশ্ন"}];
+  examList.forEach(e=>{
+   const category=e.categoryId||q.examCategory||"other",key=[category,e.name||"নামহীন পরীক্ষা",e.year||"",e.stage||"",e.set||""].join("|");
+   if(!examMap.has(key))examMap.set(key,{exam:e,category,items:[]});
+   if(!examMap.get(key).items.some(x=>x.id===q.id))examMap.get(key).items.push(q);
+   const iid=adminQuestionInstitution(q,e);if(!instMap.has(iid))instMap.set(iid,{id:iid,items:[],exams:new Set()});
+   const ig=instMap.get(iid);if(!ig.items.some(x=>x.id===q.id))ig.items.push(q);ig.exams.add(key);
+  });
+  const sid=String(q.subjectId||q.subject||"unknown"),sname=String(q.subject||adminSubjectLabels[sid]||sid);
+  if(!subjectMap.has(sid))subjectMap.set(sid,{id:sid,name:sname,items:[],chapters:new Set()});
+  subjectMap.get(sid).items.push(q);if(q.chapter)subjectMap.get(sid).chapters.add(q.chapter);
+  const ck=sid+"|"+String(q.chapter||"");if(q.chapter&&!chapterMap.has(ck))chapterMap.set(ck,{id:ck,subjectId:sid,subjectName:sname,chapter:q.chapter,items:[]});if(q.chapter)chapterMap.get(ck).items.push(q);
+ });
+ const exams=[...examMap.values()].sort((a,b)=>Number(b.exam.year||0)-Number(a.exam.year||0)||String(b.exam.date||"").localeCompare(String(a.exam.date||""))||String(b.exam.name||"").localeCompare(String(a.exam.name||""),"bn",{numeric:true}));
+ const latest=exams.slice(0,6),institutions=adminInstitutionOrder.map(id=>instMap.get(id)||{id,items:[],exams:new Set()}),subjects=[...subjectMap.values()].sort((a,b)=>a.name.localeCompare(b.name,"bn")),chapters=[...chapterMap.values()].sort((a,b)=>a.subjectName.localeCompare(b.subjectName,"bn")||a.chapter.localeCompare(b.chapter,"bn"));
+ const latestHtml=latest.map((g,i)=>'<button type="button" class="admin-cq-latest" data-bank-latest="'+i+'"><b>'+esc(g.exam.name||"নাম উল্লেখ নেই")+(g.exam.stage?" · "+esc(g.exam.stage):"")+'</b><span><small>MCQ: '+g.items.length.toLocaleString("bn-BD")+'</small><small>'+esc(g.exam.year||g.exam.date||"তারিখ নেই")+'</small><em>প্রশ্ন দেখুন</em></span></button>').join("")||'<p class="msg">সর্বশেষ প্রকাশিত পরীক্ষার প্রশ্ন পাওয়া যায়নি।</p>';
+ const instHtml=institutions.map(g=>'<button type="button" class="admin-cq-category" data-bank-institution="'+esc(g.id)+'"><b>'+esc(adminInstitutionLabels[g.id])+'</b><small>পরীক্ষা: '+g.exams.size.toLocaleString("bn-BD")+' · MCQ: '+g.items.length.toLocaleString("bn-BD")+'</small></button>').join("");
+ const subjectHtml=subjects.map(g=>'<button type="button" class="admin-cq-category" data-bank-subject="'+esc(g.id)+'"><b>'+esc(g.name)+'</b><small>মোট প্রশ্ন: '+g.items.length.toLocaleString("bn-BD")+'টি</small><small>মোট অধ্যায়: '+g.chapters.size.toLocaleString("bn-BD")+'টি</small></button>').join("")||'<p class="msg">বিষয়ভিত্তিক প্রশ্ন পাওয়া যায়নি।</p>';
+ const chapterHtml=chapters.map((g,i)=>'<button type="button" class="admin-cq-chapter" data-bank-chapter="'+esc(g.id)+'"><span>'+String(i+1).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[+d])+'</span><b>'+esc(g.chapter)+'</b><small>'+esc(g.subjectName)+' · '+g.items.length.toLocaleString("bn-BD")+'টি প্রশ্ন</small><i>›</i></button>').join("")||'<p class="msg">প্রকাশিত অধ্যায় পাওয়া যায়নি।</p>';
+ host.innerHTML='<div class="admin-cq-toolbar"><input id="adminBankSearch" type="search" placeholder="প্রশ্ন / প্রতিষ্ঠান / বিষয় খুঁজুন..."><nav><button class="active" data-bank-jump="latest">প্রশ্ন ব্যাংক</button><button data-bank-jump="institutions">প্রতিষ্ঠান ভিত্তিক</button><button data-bank-jump="subjects">বিষয় ভিত্তিক</button><button data-bank-jump="chapters">অধ্যায় ভিত্তিক</button></nav></div>'+
+ '<section class="admin-cq-section" id="adminBankLatest"><header><div><h2>সর্বশেষ প্রশ্ন ব্যাংক</h2><p>সর্বশেষ প্রকাশিত পরীক্ষার প্রশ্ন</p></div><button type="button" data-bank-jump="latest">View All ↗</button></header><div class="admin-cq-latest-grid">'+latestHtml+'</div></section>'+
+ '<section class="admin-cq-section" id="adminBankInstitutions"><header><div><h2>প্রতিষ্ঠান ভিত্তিক ↗</h2><p>সকল প্রতিষ্ঠানের প্রশ্নব্যাংক</p></div><button type="button" data-bank-jump="institutions">View All ↗</button></header><div class="admin-cq-category-grid">'+instHtml+'</div></section>'+
+ '<section class="admin-cq-section" id="adminBankSubjects"><header><div><h2>বিষয় ভিত্তিক ↗</h2><p>সকল বিষয়ের প্রশ্নব্যাংক</p></div><button type="button" data-bank-jump="subjects">View All ↗</button></header><div class="admin-cq-category-grid">'+subjectHtml+'</div></section>'+
+ '<section class="admin-cq-section" id="adminBankChapters"><header><div><h2>অধ্যায় ভিত্তিক ↗</h2><p>সকল বিষয়ের প্রকাশিত অধ্যায়</p></div></header><div class="admin-cq-chapter-grid">'+chapterHtml+'</div></section>'+
+ '<p class="admin-cq-loaded-note">বর্তমানে '+all.length.toLocaleString("bn-BD")+'টি প্রকাশিত MCQ থেকে তালিকা তৈরি হয়েছে।</p>';
+ const jump={latest:"#adminBankLatest",institutions:"#adminBankInstitutions",subjects:"#adminBankSubjects",chapters:"#adminBankChapters"};
+ host.querySelectorAll("[data-bank-jump]").forEach(b=>b.onclick=()=>host.querySelector(jump[b.dataset.bankJump])?.scrollIntoView({behavior:"smooth",block:"start"}));
+ host.querySelectorAll("[data-bank-latest]").forEach(b=>b.onclick=()=>{const g=latest[Number(b.dataset.bankLatest)];if(!g)return;$("#previousExamFilter").value=g.exam.name||"";$("#previousYearFilter").value=g.exam.year||"";previousBankScope={type:"all",value:""};renderAdminPreviousQuestions();$("#previousQuestionList").scrollIntoView({behavior:"smooth",block:"start"})});
+ host.querySelectorAll("[data-bank-institution]").forEach(b=>b.onclick=()=>{previousBankScope={type:"institution",value:b.dataset.bankInstitution};$("#previousExamFilter").value="";$("#previousYearFilter").value="";$("#previousQuestionSearch").value="";renderAdminPreviousQuestions();$("#previousQuestionList").scrollIntoView({behavior:"smooth",block:"start"})});
+ host.querySelectorAll("[data-bank-subject]").forEach(b=>b.onclick=()=>{previousBankScope={type:"subject",value:b.dataset.bankSubject};$("#previousExamFilter").value="";$("#previousYearFilter").value="";$("#previousQuestionSearch").value="";renderAdminPreviousQuestions();$("#previousQuestionList").scrollIntoView({behavior:"smooth",block:"start"})});
+ host.querySelectorAll("[data-bank-chapter]").forEach(b=>b.onclick=()=>{const [subjectId,chapter]=b.dataset.bankChapter.split("|");previousBankScope={type:"chapter",value:b.dataset.bankChapter};$("#previousExamFilter").value="";$("#previousYearFilter").value="";$("#previousQuestionSearch").value="";renderAdminPreviousQuestions();$("#previousQuestionList").scrollIntoView({behavior:"smooth",block:"start"})});
+ const search=host.querySelector("#adminBankSearch");search.oninput=()=>{const term=search.value.trim().toLowerCase();host.querySelectorAll(".admin-cq-latest,.admin-cq-category,.admin-cq-chapter").forEach(card=>{card.hidden=!!term&&!card.textContent.toLowerCase().includes(term)});};
+}
 function renderAdminPreviousQuestions(){
- const box=$("#previousQuestionList"),name=clean($("#previousExamFilter").value).toLocaleLowerCase(),year=clean($("#previousYearFilter").value),term=clean($("#previousQuestionSearch")?.value||"").toLocaleLowerCase();
- const rows=previousQuestionCache.filter(q=>(!name||String(q.exam?.name||"").toLocaleLowerCase().includes(name))&&(!year||String(q.exam?.year||"")===year)&&(!term||[q.questionText,q.subject,q.subjectId,q.chapter,q.exam?.name,q.exam?.stage,q.exam?.set].some(v=>String(v||"").toLocaleLowerCase().includes(term))));
+ const box=$("#previousQuestionList");renderAdminQuestionBankLayout();
+ const name=clean($("#previousExamFilter").value).toLocaleLowerCase(),year=clean($("#previousYearFilter").value),term=clean($("#previousQuestionSearch")?.value||"").toLocaleLowerCase();
+ const rows=previousQuestionCache.filter(q=>{
+  const appearances=adminQuestionAppearances(q),institutionMatch=previousBankScope.type!=="institution"||appearances.some(e=>adminQuestionInstitution(q,e)===previousBankScope.value),subjectMatch=previousBankScope.type!=="subject"||String(q.subjectId||q.subject||"")===previousBankScope.value,chapterMatch=previousBankScope.type!=="chapter"||(String(q.subjectId||q.subject||"")+"|"+String(q.chapter||""))===previousBankScope.value;
+  return institutionMatch&&subjectMatch&&chapterMatch&&(!name||String(q.exam?.name||"").toLocaleLowerCase().includes(name))&&(!year||String(q.exam?.year||"")===year)&&(!term||[q.questionText,q.subject,q.subjectId,q.chapter,q.topic,q.subtopic,q.exam?.name,q.exam?.stage,q.exam?.set].some(v=>String(v||"").toLocaleLowerCase().includes(term)));
+ });
  const groupsMap=new Map();
  rows.forEach(q=>{const key=previousExamKey(q);if(!groupsMap.has(key))groupsMap.set(key,{key,exam:q.exam||{},items:[]});groupsMap.get(key).items.push(q)});
  previousExamGroups=[...groupsMap.values()];
