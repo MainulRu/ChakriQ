@@ -971,8 +971,8 @@ async function loadAdminOverview(){
  const results=await Promise.all(metrics.map(async([id,run])=>{try{return [id,await run()]}catch(e){console.warn("Dashboard metric unavailable: "+id,e);return [id,null]}}));
  const values=Object.fromEntries(results);
  results.forEach(([id,value])=>{const n=$("#"+id);if(n)n.textContent=value===null?"—":Number(value).toLocaleString("bn-BD")});
- const pending=["dashDraftQuestions","dashReviewQuestions","dashDraftTests","dashDraftCirculars","dashDraftNotices"].reduce((sum,id)=>sum+(values[id]===null?0:Number(values[id])),0);
- const pendingNode=$("#dashPending");if(pendingNode)pendingNode.textContent=pending.toLocaleString("bn-BD");
+ const pendingIds=["dashDraftQuestions","dashReviewQuestions","dashDraftTests","dashDraftCirculars","dashDraftNotices"];
+ const pendingNode=$("#dashPending");if(pendingNode){const pendingKnown=pendingIds.every(id=>values[id]!==null);pendingNode.textContent=pendingKnown?pendingIds.reduce((sum,id)=>sum+Number(values[id]),0).toLocaleString("bn-BD"):"—";}
  const failed=results.filter(([,value])=>value===null).length;
  if(stamp)stamp.textContent=(failed?"আংশিক তথ্য · "+failed+"টি হিসাব পাওয়া যায়নি":"সব হিসাব আপডেট হয়েছে")+" · সর্বশেষ: "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date());
  if(refresh)refresh.disabled=false;
