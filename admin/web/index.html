@@ -82,6 +82,21 @@
 <h2>অধ্যায় পরিচালনা</h2>
 <form id="chapterForm" class="formgrid"><label>বিষয় নির্বাচন<select id="chapterSubject" required><option value="">বিষয় নির্বাচন করুন</option></select></label><label>অধ্যায়ের নাম<input id="chapterName" maxlength="100" required placeholder="যেমন: ব্যাকরণ"></label><div class="wide actions"><button class="primary">অধ্যায় যোগ করুন</button><span id="chapterMsg" class="msg"></span></div></form>
 <div id="chapterList">আগে একটি বিষয় নির্বাচন করুন।</div>
+
+<div class="divider"></div>
+<h2>Chapter Practice সূচিপত্র (D1)</h2>
+<p class="msg">এখানে Subject → Chapter → Topic → Subtopic পরিচালনা হবে। প্রকাশিত সূচিপত্র শিক্ষার্থীদের অ্যাপে দেখানো হবে।</p>
+<form id="chapterCatalogForm" class="formgrid">
+<input type="hidden" id="catalogNodeId">
+<label>স্তর<select id="catalogNodeType" required><option value="subject">বিষয়</option><option value="chapter">অধ্যায়</option><option value="topic">টপিক</option><option value="subtopic">সাবটপিক</option></select></label>
+<label id="catalogSubjectIdWrap">Subject ID<input id="catalogSubjectId" maxlength="100" placeholder="যেমন: bn / en"></label>
+<label id="catalogParentWrap" class="wide" hidden>Parent নির্বাচন<select id="catalogParentId"><option value="">নির্বাচন করুন</option></select></label>
+<label>নাম<input id="catalogNodeTitle" maxlength="120" required placeholder="সূচিপত্রের নাম"></label>
+<label>ক্রম<input id="catalogSortOrder" type="number" min="-100000" max="100000" value="0"></label>
+<label>অবস্থা<select id="catalogNodeStatus"><option value="published">প্রকাশিত</option><option value="draft">খসড়া</option></select></label>
+<div class="wide actions"><button class="primary" id="saveCatalogNode">সংরক্ষণ</button><button type="button" class="secondary" id="resetCatalogNode">নতুন এন্ট্রি</button><button type="button" class="secondary" id="refreshCatalog">রিফ্রেশ</button><span id="catalogMsg" class="msg"></span></div>
+</form>
+<div id="chapterCatalogTree">সূচিপত্র লোড হচ্ছে…</div>
 </section>
 
 <section id="page-students" class="page-view panel" hidden>
