@@ -80,6 +80,8 @@ async function ensureContentSchema(env:Env){
   await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS dashboard_content_items (collection_name TEXT NOT NULL CHECK(collection_name IN ('modelTests','jobCirculars','notices')), document_id TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('draft','published')), payload_json TEXT NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY(collection_name,document_id))").run();
   await env.CONTENT_DB.prepare("CREATE INDEX IF NOT EXISTS idx_dashboard_content_status ON dashboard_content_items(collection_name,status)").run();
   await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS dashboard_content_sync_state (collection_name TEXT PRIMARY KEY, complete INTEGER NOT NULL DEFAULT 0, synced_at TEXT NOT NULL, document_count INTEGER NOT NULL DEFAULT 0)").run();
+  await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS dashboard_question_items (document_id TEXT PRIMARY KEY,status TEXT NOT NULL CHECK(status IN ('draft','review','published')),payload_json TEXT NOT NULL,updated_at TEXT NOT NULL)").run();
+  await env.CONTENT_DB.prepare("CREATE INDEX IF NOT EXISTS idx_dashboard_question_status ON dashboard_question_items(status)").run();
 
   await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS chapter_practice_nodes (id TEXT PRIMARY KEY,parent_id TEXT,type TEXT NOT NULL CHECK(type IN ('subject','chapter','topic','subtopic')),subject_id TEXT NOT NULL,title TEXT NOT NULL,sort_order INTEGER NOT NULL DEFAULT 0,status TEXT NOT NULL DEFAULT 'published' CHECK(status IN ('draft','published')),updated_at TEXT NOT NULL)").run();
   await env.CONTENT_DB.prepare("CREATE INDEX IF NOT EXISTS idx_chapter_practice_parent ON chapter_practice_nodes(parent_id,type,status,sort_order)").run();
@@ -382,20 +384,24 @@ async function adminDashboardStatsRequest(req:Request,env:Env){
  const actor=await firebaseUser(env,idToken);
  if(!actor?.admin||!(actor.role==="super_admin"||actor.role==="admin"||actor.email==="mainul.ru.ac.bd@gmail.com"))return respond(req,{success:false,message:"Dashboard statistics দেখার অনুমতি নেই।"},403);
  await ensureContentSchema(env);
- const [questions,nodes,content]=await Promise.all([
+ const [questions,nodes,content,questionMirror]=await Promise.all([
   env.CONTENT_DB.prepare("SELECT status,COUNT(*) AS total FROM content_questions GROUP BY status").all<any>(),
   env.CONTENT_DB.prepare("SELECT type,status,COUNT(*) AS total FROM chapter_practice_nodes GROUP BY type,status").all<any>(),
-  env.CONTENT_DB.prepare("SELECT collection_name,status,COUNT(*) AS total FROM dashboard_content_items GROUP BY collection_name,status").all<any>()
+  env.CONTENT_DB.prepare("SELECT collection_name,status,COUNT(*) AS total FROM dashboard_content_items GROUP BY collection_name,status").all<any>(),
+  env.CONTENT_DB.prepare("SELECT status,COUNT(*) AS total FROM dashboard_question_items GROUP BY status").all<any>()
  ]);
- const qRows=questions.results||[],nRows=nodes.results||[],cRows=content.results||[];
+ const qRows=questions.results||[],nRows=nodes.results||[],cRows=content.results||[],qmRows=questionMirror.results||[];
  const qCount=(status:string)=>{const row=qRows.find((x:any)=>String(x.status)===status);return row?Number(row.total):null};
  const nodeCount=(type:string)=>{const rows=nRows.filter((x:any)=>String(x.type)===type);return rows.reduce((sum:number,x:any)=>sum+Number(x.total||0),0)};
  const synced=(name:string)=>cRows.filter((x:any)=>String(x.collection_name)===name);
  const state=await env.CONTENT_DB.prepare("SELECT collection_name,complete FROM dashboard_content_sync_state").all<any>();
  const complete=(name:string)=>(state.results||[]).some((x:any)=>x.collection_name===name&&Number(x.complete)===1);
  const count=(name:string,status:string)=>{if(!complete(name))return null;const row=synced(name).find((x:any)=>String(x.status)===status);return Number(row?.total||0)};
- const stats:any={dashPublishedQuestions:qCount("published"),dashDraftQuestions:null,dashReviewQuestions:null,dashPublishedTests:count("modelTests","published"),dashDraftTests:count("modelTests","draft"),dashPublishedCirculars:count("jobCirculars","published"),dashDraftCirculars:count("jobCirculars","draft"),dashPublishedNotices:count("notices","published"),dashDraftNotices:count("notices","draft"),dashSubjects:nodeCount("subject"),dashChapters:nodeCount("chapter")};
- const unavailable=["প্রশ্নের খসড়া/যাচাই"];
+ const questionMirrorComplete=complete("questions");
+ const questionMirrorCount=(status:string)=>{if(!questionMirrorComplete)return null;const row=qmRows.find((x:any)=>String(x.status)===status);return Number(row?.total||0)};
+ const stats:any={dashPublishedQuestions:qCount("published"),dashDraftQuestions:questionMirrorCount("draft"),dashReviewQuestions:questionMirrorCount("review"),dashPublishedTests:count("modelTests","published"),dashDraftTests:count("modelTests","draft"),dashPublishedCirculars:count("jobCirculars","published"),dashDraftCirculars:count("jobCirculars","draft"),dashPublishedNotices:count("notices","published"),dashDraftNotices:count("notices","draft"),dashSubjects:nodeCount("subject"),dashChapters:nodeCount("chapter")};
+ const unavailable:string[]=[];
+ if(!questionMirrorComplete)unavailable.push("প্রশ্নের খসড়া/যাচাই (পূর্ণ ব্যাকফিল বাকি)");
  for(const name of ["modelTests","jobCirculars","notices"])if(!complete(name))unavailable.push(name==="modelTests"?"মডেল টেস্ট (পূর্ণ ব্যাকফিল বাকি)":name==="jobCirculars"?"চাকরির বিজ্ঞপ্তি (পূর্ণ ব্যাকফিল বাকি)":"নোটিশ (পূর্ণ ব্যাকফিল বাকি)");
  return respond(req,{success:true,source:"cloudflare-d1",stats,unavailable,message:"D1 mirror সম্পূর্ণ ব্যাকফিল না হওয়া পর্যন্ত অসম্পূর্ণ collection-এর সংখ্যা দেখানো হচ্ছে না।"});
 }
@@ -405,15 +411,21 @@ async function syncDashboardContentRequest(req:Request,env:Env){
  const actor=await firebaseUser(env,idToken);
  if(!actor?.admin)return respond(req,{success:false,message:"শুধু অনুমোদিত Admin সিঙ্ক করতে পারবেন।"},403);
  const b=await largeBody(req),collection=String(b.collection||""),id=String(b.id||""),action=String(b.action||"upsert");
- if(!["modelTests","jobCirculars","notices"].includes(collection)||!/^[A-Za-z0-9_-]{1,150}$/.test(id)||!["upsert","delete"].includes(action))return respond(req,{success:false,message:"সিঙ্কের তথ্য সঠিক নয়।"},400);
+ if(!["questions","modelTests","jobCirculars","notices"].includes(collection)||!/^[A-Za-z0-9_-]{1,150}$/.test(id)||!["upsert","delete"].includes(action))return respond(req,{success:false,message:"সিঙ্কের তথ্য সঠিক নয়।"},400);
  await ensureContentSchema(env);
  if(action==="delete"){
-  await env.CONTENT_DB.prepare("DELETE FROM dashboard_content_items WHERE collection_name=? AND document_id=?").bind(collection,id).run();
+  if(collection==="questions")await env.CONTENT_DB.prepare("DELETE FROM dashboard_question_items WHERE document_id=?").bind(id).run();
+  else await env.CONTENT_DB.prepare("DELETE FROM dashboard_content_items WHERE collection_name=? AND document_id=?").bind(collection,id).run();
   return respond(req,{success:true});
  }
  const data=b.data;
  if(!data||typeof data!=="object"||Array.isArray(data))return respond(req,{success:false,message:"ডকুমেন্টের তথ্য পাওয়া যায়নি।"},400);
  const status=String(data.status||"draft");
+ if(collection==="questions"){
+  if(!["draft","review","published"].includes(status))return respond(req,{success:false,message:"প্রশ্নের অবস্থা সঠিক নয়।"},400);
+  await env.CONTENT_DB.prepare("INSERT INTO dashboard_question_items(document_id,status,payload_json,updated_at) VALUES(?,?,?,?) ON CONFLICT(document_id) DO UPDATE SET status=excluded.status,payload_json=excluded.payload_json,updated_at=excluded.updated_at").bind(id,status,JSON.stringify(data),new Date().toISOString()).run();
+  return respond(req,{success:true});
+ }
  if(!["draft","published"].includes(status))return respond(req,{success:false,message:"প্রকাশের অবস্থা সঠিক নয়।"},400);
  const updatedAt=new Date().toISOString();
  await env.CONTENT_DB.prepare("INSERT INTO dashboard_content_items(collection_name,document_id,status,payload_json,updated_at) VALUES(?,?,?,?,?) ON CONFLICT(collection_name,document_id) DO UPDATE SET status=excluded.status,payload_json=excluded.payload_json,updated_at=excluded.updated_at").bind(collection,id,status,JSON.stringify(data),updatedAt).run();
@@ -429,7 +441,7 @@ async function backfillDashboardContentRequest(req:Request,env:Env){
  if(!sa.project_id)return respond(req,{success:false,message:"Firebase project configuration পাওয়া যায়নি।"},500);
  const access=await admin(env),base="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/";
  const totals:any={};
- for(const collection of ["modelTests","jobCirculars","notices"]){
+ for(const collection of ["questions","modelTests","jobCirculars","notices"]){
   let pageToken="",count=0,done=false;
   while(!done){
    const url=base+collection+"?pageSize=100"+(pageToken?"&pageToken="+encodeURIComponent(pageToken):"");
@@ -441,8 +453,14 @@ async function backfillDashboardContentRequest(req:Request,env:Env){
    for(const doc of docs){
     const id=String(doc.name||"").split("/").pop()||"";
     const fields=doc.fields||{},status=String(fields.status?.stringValue||"draft");
-    if(!/^[A-Za-z0-9_-]{1,150}$/.test(id)||!["draft","published"].includes(status))continue;
-    statements.push(env.CONTENT_DB.prepare("INSERT INTO dashboard_content_items(collection_name,document_id,status,payload_json,updated_at) VALUES(?,?,?,?,?) ON CONFLICT(collection_name,document_id) DO UPDATE SET status=excluded.status,payload_json=excluded.payload_json,updated_at=excluded.updated_at").bind(collection,id,status,JSON.stringify(fields),new Date().toISOString()));
+    if(!/^[A-Za-z0-9_-]{1,150}$/.test(id))continue;
+    if(collection==="questions"){
+     if(!["draft","review","published"].includes(status))continue;
+     statements.push(env.CONTENT_DB.prepare("INSERT INTO dashboard_question_items(document_id,status,payload_json,updated_at) VALUES(?,?,?,?) ON CONFLICT(document_id) DO UPDATE SET status=excluded.status,payload_json=excluded.payload_json,updated_at=excluded.updated_at").bind(id,status,JSON.stringify(fields),new Date().toISOString()));
+    }else{
+     if(!["draft","published"].includes(status))continue;
+     statements.push(env.CONTENT_DB.prepare("INSERT INTO dashboard_content_items(collection_name,document_id,status,payload_json,updated_at) VALUES(?,?,?,?,?) ON CONFLICT(collection_name,document_id) DO UPDATE SET status=excluded.status,payload_json=excluded.payload_json,updated_at=excluded.updated_at").bind(collection,id,status,JSON.stringify(fields),new Date().toISOString()));
+    }
    }
    for(let i=0;i<statements.length;i+=50)await env.CONTENT_DB.batch(statements.slice(i,i+50));
    count+=docs.length;pageToken=String(payload.nextPageToken||"");done=!pageToken;
