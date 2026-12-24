@@ -31,37 +31,58 @@ async function renderHomeSubjects(){
 }
 
 
-const homeChapterDesignData=[
- {name:"বাংলা",icon:"📘",chapters:[
-  {name:"বাংলা ব্যাকরণ",subtopics:[
-   {name:"ভাষা ও ব্যাকরণের ধারণা",topics:["ভাষা","ব্যাকরণ","বাংলা ভাষার উৎপত্তি ও বিকাশ"]},
-   {name:"ধ্বনি ও বর্ণ",topics:["ধ্বনি","বর্ণ","স্বরধ্বনি ও ব্যঞ্জনধ্বনি"]},
-   {name:"শব্দ ও পদ",topics:["শব্দের শ্রেণিবিভাগ","পদ পরিচয়","বিশেষ্য ও বিশেষণ"]}
-  ]},
-  {name:"বাংলা সাহিত্য",subtopics:[
-   {name:"প্রাচীন যুগ",topics:["চর্যাপদ","শ্রীকৃষ্ণকীর্তন"]},
-   {name:"মধ্যযুগ",topics:["মঙ্গলকাব্য","বৈষ্ণব পদাবলি"]},
-   {name:"আধুনিক যুগ",topics:["গদ্য সাহিত্য","কবিতা ও উপন্যাস"]}
-  ]},
-  {name:"অন্যান্য",subtopics:[
-   {name:"বাংলা বানান ও প্রয়োগ",topics:["শুদ্ধ বানান","বাক্য শুদ্ধি"]}
-  ]}
- ]},
- {name:"English",icon:"🔤",chapters:[
-  {name:"Grammar",subtopics:[{name:"Parts of Speech",topics:["Noun","Pronoun","Adjective"]},{name:"Tense",topics:["Present Tense","Past Tense","Future Tense"]},{name:"Sentence",topics:["Sentence Structure","Transformation"]}]},
-  {name:"Literature",subtopics:[{name:"Poetry",topics:["Poets and Poems"]},{name:"Prose",topics:["Writers and Works"]}]}
- ]},
- {name:"সাধারণ জ্ঞান",icon:"🌍",chapters:[
-  {name:"বাংলাদেশ বিষয়াবলি",subtopics:[{name:"ইতিহাস ও মুক্তিযুদ্ধ",topics:["ভাষা আন্দোলন","মুক্তিযুদ্ধ","স্বাধীনতা"]},{name:"সংবিধান ও সরকার",topics:["সংবিধান","জাতীয় সংসদ"]}]},
-  {name:"আন্তর্জাতিক বিষয়াবলি",subtopics:[{name:"বিশ্ব ও সংস্থা",topics:["জাতিসংঘ","আন্তর্জাতিক সংস্থা"]}]}
- ]}
-];
-function renderHomeChapters(){
+async function renderHomeChapters(){
  const host=$("#homeChapters");if(!host)return;
- const topicRows=(items)=>items.map((topic,i)=>'<div class="home-topic-row"><span class="home-topic-dot"></span><span class="home-topic-name">'+escapeHTML(topic)+'</span><small>প্রশ্নসংখ্যা পরে যুক্ত হবে</small></div>').join("");
- const subtopics=(items)=>items.map((sub,i)=>'<details class="home-subtopic-card" '+(i===0?'open':'')+'><summary><span class="home-subtopic-icon">'+String(i+1).toLocaleString("bn-BD")+'</span><span class="home-subtopic-copy"><b>'+escapeHTML(sub.name)+'</b><small>উপবিষয় ও টপিকের তালিকা</small></span><span class="home-chapter-chevron">⌄</span></summary><div class="home-subtopic-topics">'+topicRows(sub.topics)+'</div></details>').join("");
- host.innerHTML=homeChapterDesignData.map((subject,si)=>'<section class="home-chapter-subject"><button class="home-chapter-subject-head" type="button" aria-expanded="'+(si===0?'true':'false')+'" data-home-chapter-subject="'+si+'"><span class="home-chapter-subject-icon">'+subject.icon+'</span><span class="home-chapter-subject-title"><b>'+escapeHTML(subject.name)+'</b><small>অধ্যায়ভিত্তিক সূচিপত্র</small></span><span class="home-chapter-chevron">⌄</span></button><div class="home-chapter-subject-body" '+(si===0?'':'hidden')+'>'+subject.chapters.map((chapter,ci)=>'<details class="home-chapter-item" '+(si===0&&ci===0?'open':'')+'><summary><span class="home-chapter-symbol">'+String(ci+1).toLocaleString("bn-BD")+'</span><span class="home-chapter-copy"><b>'+escapeHTML(chapter.name)+'</b><small>'+chapter.subtopics.length.toLocaleString("bn-BD")+'টি উপবিষয় · প্রশ্নসংখ্যা পরে যুক্ত হবে</small></span><span class="home-chapter-chevron">⌄</span></summary><div class="home-chapter-detail"><div class="home-chapter-intro"><span>সূচিপত্র</span><b>'+escapeHTML(chapter.name)+'</b><small>উপবিষয় নির্বাচন করে টপিকগুলো দেখুন</small></div>'+subtopics(chapter.subtopics)+'</div></details>').join("")+'</div></section>').join("");
- host.querySelectorAll("[data-home-chapter-subject]").forEach(button=>button.addEventListener("click",()=>{const body=button.nextElementSibling,open=button.getAttribute("aria-expanded")==="true";button.setAttribute("aria-expanded",String(!open));body.hidden=open}));
+ host.innerHTML='<div class="empty-bank">অধ্যায় লোড হচ্ছে…</div>';
+ try{
+  const all=await loadPublishedQuestions(),groups=new Map();
+  all.forEach(q=>{
+   if(!groups.has(q.subjectId))groups.set(q.subjectId,{id:q.subjectId,name:subjectLabels?.[q.subjectId]||q.subjectName||q.subjectId,questions:0,chapters:new Map()});
+   const subject=groups.get(q.subjectId);subject.questions++;
+   subject.chapters.set(q.chapter,(subject.chapters.get(q.chapter)||0)+1);
+  });
+  const ordered=[...groups.values()].sort((a,b)=>{
+   const ai=subjects.findIndex(s=>s.id===a.id),bi=subjects.findIndex(s=>s.id===b.id);
+   if(ai>=0||bi>=0)return (ai<0?999:ai)-(bi<0?999:bi);
+   return a.name.localeCompare(b.name,"bn");
+  });
+  if(!ordered.length){host.innerHTML='<div class="empty-bank">এখনো কোনো অধ্যায়ে প্রকাশিত প্রশ্ন নেই।</div>';return}
+  host.innerHTML=ordered.map((subject,si)=>{
+   const chapters=[...subject.chapters.entries()].sort((a,b)=>a[0].localeCompare(b[0],"bn"));
+   const base=subjects.find(s=>s.id===subject.id),icon=base?.icon||"📘";
+   return '<section class="home-chapter-subject">'+
+    '<button class="home-chapter-subject-head" type="button" aria-expanded="'+(si===0?'true':'false')+'" data-home-chapter-subject="'+escapeHTML(subject.id)+'">'+
+     '<span class="home-chapter-subject-icon">'+icon+'</span>'+
+     '<span class="home-chapter-subject-title"><b>'+escapeHTML(subject.name)+'</b><small>'+formatOnlyOne(chapters.length)+'টি অধ্যায় · '+formatOnlyOne(subject.questions)+'টি প্রশ্ন</small></span>'+
+     '<span class="home-chapter-chevron">⌄</span></button>'+
+    '<div class="home-chapter-subject-body" '+(si===0?'':'hidden')+'>'+
+     chapters.map(([chapter,count],ci)=>'<button class="home-chapter-live-item" type="button" data-home-chapter-subject-id="'+escapeHTML(subject.id)+'" data-home-chapter-name="'+escapeHTML(chapter)+'">'+
+      '<span class="home-chapter-symbol">'+String(ci+1).toLocaleString("bn-BD")+'</span>'+
+      '<span class="home-chapter-copy"><b>'+escapeHTML(chapter)+'</b><small>প্রকাশিত MCQ অনুশীলন করুন</small></span>'+
+      '<span class="home-chapter-count">'+formatOnlyOne(count)+'টি প্রশ্ন</span><span class="home-chapter-chevron">›</span></button>').join("")+
+    '</div></section>';
+  }).join("");
+  host.querySelectorAll("[data-home-chapter-subject]").forEach(button=>button.addEventListener("click",()=>{
+   const body=button.nextElementSibling,open=button.getAttribute("aria-expanded")==="true";
+   button.setAttribute("aria-expanded",String(!open));body.hidden=open;
+  }));
+  host.querySelectorAll("[data-home-chapter-name]").forEach(button=>button.addEventListener("click",async()=>{
+   const subjectId=button.dataset.homeChapterSubjectId,chapter=button.dataset.homeChapterName;
+   home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();setNav("bank");window.scrollTo(0,0);
+   try{
+    await renderSubjects();
+    const subject=publishedSubjectCatalog.find(item=>item.id===subjectId);
+    if(!subject){notify("বিষয়টি পাওয়া যায়নি।");return}
+    activeSubject=subject;
+    const index=subject.chapters.indexOf(chapter);
+    if(index<0){notify("অধ্যায়টি পাওয়া যায়নি।");return}
+    openChapter(index);
+   }catch(error){console.error("Home chapter navigation failed:",error);notify("অধ্যায় লোড করা যায়নি। আবার চেষ্টা করুন।")}
+  }));
+ }catch(error){
+  console.error("Home chapters load failed:",error);
+  host.innerHTML='<div class="empty-bank">অধ্যায় লোড করা যায়নি। আবার চেষ্টা করুন।</div>';
+ }
 }
 
 function head(title,desc,back=true,extraClass=""){return '<div class="view-head '+extraClass+'">'+(back?'<button class="back-btn" id="goBack" type="button" aria-label="ফিরে যান">‹</button>':'')+'<div><h1>'+title+'</h1><p>'+desc+'</p></div></div>'}
