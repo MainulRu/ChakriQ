@@ -171,7 +171,7 @@ function renderBankQuestionList(items,title,backFn=renderSubjects){
  $("#backBankDashboard").onclick=backFn;
  let hideAnswers=false;
  const privacyToggle=bank.querySelector("#cqHideAnswers");
- privacyToggle?.addEventListener("change",()=>{hideAnswers=privacyToggle.checked;if(!hideAnswers)bank.querySelectorAll(".cq-bank-mcq").forEach(card=>card.__revealAnswer?.())});
+ privacyToggle?.addEventListener("change",()=>{hideAnswers=privacyToggle.checked;bank.querySelectorAll(".cq-bank-mcq").forEach(card=>{if(hideAnswers)card.__hideAnswer?.();else card.__revealAnswer?.()})});
  const subjectNav=bank.querySelector(".cq-question-subjects");
  if(subjectNav){
   const rail=document.createElement("div");
@@ -213,8 +213,9 @@ function renderBankQuestionList(items,title,backFn=renderSubjects){
    b.classList.add(right?"correct":"wrong");if(!right&&correct)card.querySelector('[data-answer="'+correct+'"]')?.classList.add("correct");
    feedback.className="answer-feedback show "+(right?"good":"bad");
    feedback.innerHTML=(right?"সঠিক উত্তর!":correct?"সঠিক উত্তর: "+escapeHTML(optionLabels[correct]||correct)+" — "+escapeHTML(q.options[correct]||""):"উত্তরটি সঠিক হয়নি।")+'<div class="explanation"><b>ব্যাখ্যা:</b> '+formatMathHTML(q.explanation||"এই প্রশ্নের ব্যাখ্যা এখনো যোগ করা হয়নি।")+'</div>';
-   card.__revealAnswer=null;
+   card.__revealAnswer=revealResult;
   };
+  card.__hideAnswer=()=>{b.classList.remove("correct","wrong");card.querySelectorAll("[data-answer]").forEach(x=>x.classList.remove("correct","wrong"));feedback.className="answer-feedback show";feedback.textContent="আপনার উত্তর নির্বাচন করা হয়েছে। উপরের “উত্তর লুকিয়ে পড়ুন” বন্ধ করলে সঠিক উত্তর ও ব্যাখ্যা দেখা যাবে।"};
   try{
    const idToken=await cqUser.getIdToken(),r=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/check-answer",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({questionId:q.id,selectedOption:b.dataset.answer})}),data=await r.json().catch(()=>({}));
    if(!r.ok||!data.success)throw Error(data.message||"উত্তর যাচাই করা যায়নি।");
