@@ -756,3 +756,12 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
 .previous-exam-group .reviewgrouphead{gap:12px;flex-wrap:wrap}
 .previous-exam-group .reviewgrouphead h3,.previous-exam-group .reviewgrouphead p{overflow-wrap:anywhere}
 @media(max-width:600px){.previous-filters{grid-template-columns:1fr}.previous-filters .wide{grid-column:1}.previous-exam-group .reviewgrouphead{align-items:flex-start}}
+
+/* Notice management list controls */
+.notice-section-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:20px 0 12px}
+.notice-section-title h2{margin:0 0 3px}
+.notice-section-title p{margin:0}
+.notice-filters{margin-bottom:14px}
+.notice-item{min-width:0}
+.notice-item h3,.notice-item p{overflow-wrap:anywhere}
+@media(max-width:600px){.notice-section-title{align-items:center}.notice-section-title button{flex:0 0 auto}.notice-filters{grid-template-columns:1fr}.notice-filters .wide{grid-column:1}}
