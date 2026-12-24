@@ -797,8 +797,8 @@ function fillQuestionCatalogSelect(prefix,subject,chapter,topicId="",subtopicId=
  refreshQuestionCatalogSubtopics(prefix,subtopicId);
 }
 function refreshQuestionCatalogSelects(){
- fillQuestionCatalogSelect("manual",$("#manualSubject")?.value||"",$ ("#manualChapter")?.value||"");
- fillQuestionCatalogSelect("edit",$("#editSubject")?.value||"",$ ("#editChapter")?.value||"");
+ fillQuestionCatalogSelect("manual",$("#manualSubject")?.value||"",$("#manualChapter")?.value||"");
+ fillQuestionCatalogSelect("edit",$("#editSubject")?.value||"",$("#editChapter")?.value||"");
 }
 function selectedCatalogQuestionTags(prefix){
  const topicId=$("#"+prefix+"TopicId")?.value||"",subtopicId=$("#"+prefix+"SubtopicId")?.value||"";
