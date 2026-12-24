@@ -950,9 +950,21 @@ async function firestoreCount(collectionId,status=null,allDescendants=false){
  const structuredQuery={from:[{collectionId,...(allDescendants?{allDescendants:true}:{})}]};
  if(status)structuredQuery.where={fieldFilter:{field:{fieldPath:"status"},op:"EQUAL",value:{stringValue:status}}};
  const endpoint="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(CFG.projectId)+"/databases/(default)/documents:runAggregationQuery";
- const response=await fetch(endpoint,{method:"POST",headers:{"Authorization":"Bearer "+idToken,"Content-Type":"application/json"},body:JSON.stringify({structuredAggregationQuery:{structuredQuery,aggregations:[{count:{},alias:"total"}]}})});
- const payload=await response.json().catch(()=>null);
- if(!response.ok){const detail=payload?.error?.message||("HTTP "+response.status);throw Error("Firestore count failed: "+detail)}
+ const body=JSON.stringify({structuredAggregationQuery:{structuredQuery,aggregations:[{count:{},alias:"total"}]}});
+ let response,payload;
+ for(let attempt=0;attempt<4;attempt++){
+  response=await fetch(endpoint,{method:"POST",headers:{"Authorization":"Bearer "+idToken,"Content-Type":"application/json"},body});
+  payload=await response.json().catch(()=>null);
+  if(response.ok)break;
+  if(response.status!==429||attempt===3){
+   const apiError=payload?.error||{};
+   const reasons=(apiError.details||[]).map(x=>x.reason||x.quotaLimit||x.message).filter(Boolean).join(", ");
+   throw Error("Firestore count failed: HTTP "+response.status+(apiError.status?" "+apiError.status:"")+(apiError.message?" · "+apiError.message:"")+(reasons?" · "+reasons:""));
+  }
+  const retryAfter=Number(response.headers.get("Retry-After"));
+  const waitMs=Number.isFinite(retryAfter)&&retryAfter>0?retryAfter*1000:1000*Math.pow(2,attempt);
+  await new Promise(resolve=>setTimeout(resolve,Math.min(waitMs,8000)));
+ }
  const result=Array.isArray(payload)?payload.find(x=>x.result?.aggregateFields?.total):payload;
  const raw=result?.result?.aggregateFields?.total?.integerValue??result?.result?.aggregateFields?.total?.doubleValue;
  if(raw===undefined)throw Error("Firestore count response is invalid");
@@ -978,7 +990,7 @@ async function loadAdminOverview(){
  if(refresh)refresh.disabled=true;
  if(stamp)stamp.textContent="সর্বশেষ তথ্য আনা হচ্ছে…";
  metrics.forEach(([id])=>{const n=$("#"+id);if(n)n.textContent="…"});
- const failures=[];const results=await Promise.all(metrics.map(async([id,run])=>{try{return [id,await run()]}catch(e){const detail=String(e?.message||e||"Unknown error");failures.push({id,detail});console.warn("Dashboard metric unavailable: "+id,e);return [id,null]}}));
+ const failures=[];const results=[];for(const [id,run] of metrics){try{results.push([id,await run()])}catch(e){const detail=String(e?.message||e||"Unknown error");failures.push({id,detail});console.warn("Dashboard metric unavailable: "+id,e);results.push([id,null])}}
  const values=Object.fromEntries(results);
  results.forEach(([id,value])=>{const n=$("#"+id);if(n)n.textContent=value===null?"—":Number(value).toLocaleString("bn-BD")});
  const pendingIds=["dashDraftQuestions","dashReviewQuestions","dashDraftTests","dashDraftCirculars","dashDraftNotices"];
