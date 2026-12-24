@@ -673,15 +673,33 @@ async function loadModelQuestionPicker(selected=[]){
   box.innerHTML=modelQuestionCache.length?modelQuestionCache.map(q=>'<label class="model-question-choice"><input type="checkbox" value="'+q.id+'" '+(selected.includes(q.id)?"checked":"")+'><span><b>'+esc(q.subject||q.subjectId)+' · '+esc(q.chapter)+'</b><small>'+esc(q.questionText)+'</small></span></label>').join(""):'<div class="empty">এখনো কোনো প্রকাশিত নিরাপদ প্রশ্ন পাওয়া যায়নি।</div>';
  }catch(e){box.textContent="প্রশ্ন আনা যায়নি: "+e.message}
 }
+let modelTestRows=[];
+function renderModelTests(){
+ const box=$("#modelTestList"),term=clean($("#modelTestSearch")?.value||"").toLocaleLowerCase(),filter=$("#modelTestStatusFilter")?.value||"all";
+ const rows=modelTestRows.filter(x=>(filter==="all"||x.status===filter)&&(x.title||"").toLocaleLowerCase().includes(term));
+ const published=modelTestRows.filter(x=>x.status==="published").length,drafts=modelTestRows.length-published;
+ const summary=$("#modelTestSummary");
+ if(summary)summary.textContent=modelTestRows.length.toLocaleString("bn-BD")+"টি পরীক্ষা · "+published.toLocaleString("bn-BD")+"টি প্রকাশিত · "+drafts.toLocaleString("bn-BD")+"টি খসড়া · "+rows.length.toLocaleString("bn-BD")+"টি দেখানো হচ্ছে";
+ if(!rows.length){box.innerHTML='<div class="empty">এই ফিল্টারে কোনো মডেল টেস্ট পাওয়া যায়নি।</div>';return}
+ box.innerHTML=rows.map(x=>'<article class="reviewitem"><span class="tag">'+(x.status==="published"?"প্রকাশিত":"খসড়া")+'</span><h3>'+esc(x.title)+'</h3><p>'+Number(x.questionIds?.length||0)+'টি প্রশ্ন · '+Number(x.durationMinutes||0)+' মিনিট</p><div class="actions"><button class="secondary" data-edit-test="'+esc(x.id)+'">সম্পাদনা</button><button class="primary" data-publish-test="'+esc(x.id)+'">'+(x.status==="published"?"খসড়া করুন":"প্রকাশ করুন")+'</button><button class="danger" data-delete-test="'+esc(x.id)+'">মুছুন</button></div></article>').join("");
+ rows.forEach(x=>{
+  box.querySelector('[data-edit-test="'+CSS.escape(x.id)+'"]').onclick=async()=>{$("#modelTestId").value=x.id;$("#modelTestTitle").value=x.title||"";$("#modelTestDuration").value=x.durationMinutes||30;$("#modelTestDescription").value=x.description||"";await loadModelQuestionPicker(x.questionIds||[]);$("#saveModelTest").textContent="পরিবর্তন সংরক্ষণ";$("#modelTestForm").scrollIntoView({behavior:"smooth"})};
+  box.querySelector('[data-publish-test="'+CSS.escape(x.id)+'"]').onclick=async()=>{const next=x.status==="published"?"draft":"published";if(!confirm(next==="published"?"মডেল টেস্টটি শিক্ষার্থীদের জন্য প্রকাশ করবেন?":"মডেল টেস্টটি আবার খসড়া করবেন?"))return;try{await db.collection("modelTests").doc(x.id).update({status:next,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await loadModelTests()}catch(e){msg("#modelTestMsg",e.message,true)}};
+  box.querySelector('[data-delete-test="'+CSS.escape(x.id)+'"]').onclick=async()=>{if(!confirm("মডেল টেস্টটি মুছে ফেলবেন?"))return;try{await db.collection("modelTests").doc(x.id).delete();await loadModelTests()}catch(e){msg("#modelTestMsg",e.message,true)}};
+ });
+}
 async function loadModelTests(){
  const box=$("#modelTestList");if(!box)return;box.textContent="তথ্য আনা হচ্ছে…";
  try{
   const snap=await db.collection("modelTests").orderBy("createdAt","desc").limit(100).get();
-  if(!snap.size){box.innerHTML='<div class="empty">এখনো কোনো মডেল টেস্ট তৈরি হয়নি।</div>';return}
-  box.innerHTML=snap.docs.map(d=>{const x=d.data();return '<article class="reviewitem"><span class="tag">'+(x.status==="published"?"প্রকাশিত":"খসড়া")+'</span><h3>'+esc(x.title)+'</h3><p>'+Number(x.questionIds?.length||0)+'টি প্রশ্ন · '+Number(x.durationMinutes||0)+' মিনিট</p><div class="actions"><button class="secondary" data-edit-test="'+d.id+'">সম্পাদনা</button><button class="primary" data-publish-test="'+d.id+'">'+(x.status==="published"?"খসড়া করুন":"প্রকাশ করুন")+'</button><button class="danger" data-delete-test="'+d.id+'">মুছুন</button></div></article>'}).join("");
-  snap.docs.forEach(d=>{const x=d.data();box.querySelector('[data-edit-test="'+d.id+'"]').onclick=async()=>{$("#modelTestId").value=d.id;$("#modelTestTitle").value=x.title||"";$("#modelTestDuration").value=x.durationMinutes||30;$("#modelTestDescription").value=x.description||"";await loadModelQuestionPicker(x.questionIds||[]);$("#saveModelTest").textContent="পরিবর্তন সংরক্ষণ";$("#modelTestForm").scrollIntoView({behavior:"smooth"})};box.querySelector('[data-publish-test="'+d.id+'"]').onclick=async()=>{try{await d.ref.update({status:x.status==="published"?"draft":"published",updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await loadModelTests()}catch(e){msg("#modelTestMsg",e.message,true)}};box.querySelector('[data-delete-test="'+d.id+'"]').onclick=async()=>{if(!confirm("মডেল টেস্টটি মুছে ফেলবেন?"))return;try{await d.ref.delete();await loadModelTests()}catch(e){msg("#modelTestMsg",e.message,true)}}});
- }catch(e){box.textContent="মডেল টেস্ট লোড হয়নি: "+e.message}
+  modelTestRows=snap.docs.map(d=>({id:d.id,...d.data()}));
+  renderModelTests();
+ }catch(e){box.textContent="মডেল টেস্ট লোড হয়নি: "+e.message;const summary=$("#modelTestSummary");if(summary)summary.textContent="তথ্য লোড করা যায়নি";}
 }
+$("#refreshModelTests")?.addEventListener("click",loadModelTests);
+$("#modelTestSearch")?.addEventListener("input",renderModelTests);
+$("#modelTestStatusFilter")?.addEventListener("change",renderModelTests);
+
 $("#modelTestForm")?.addEventListener("submit",async e=>{
  e.preventDefault();const id=$("#modelTestId").value,title=clean($("#modelTestTitle").value),durationMinutes=Number($("#modelTestDuration").value),questionIds=[...$("#modelQuestionPicker").querySelectorAll('input[type="checkbox"]:checked')].map(x=>x.value);
  if(!title||!Number.isInteger(durationMinutes)||durationMinutes<1||durationMinutes>240||!questionIds.length||questionIds.length>100){msg("#modelTestMsg","নাম, ১–২৪০ মিনিট সময় এবং ১–১০০টি প্রশ্ন নির্বাচন করুন।",true);return}
