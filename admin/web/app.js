@@ -945,61 +945,36 @@ $("#studentSearch")?.addEventListener("input",renderStudents);
 $("#studentStatusFilter")?.addEventListener("change",renderStudents);
 
 
-async function firestoreCount(collectionId,status=null,allDescendants=false){
- const idToken=await user.getIdToken();
- const structuredQuery={from:[{collectionId,...(allDescendants?{allDescendants:true}:{})}]};
- if(status)structuredQuery.where={fieldFilter:{field:{fieldPath:"status"},op:"EQUAL",value:{stringValue:status}}};
- const endpoint="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(CFG.projectId)+"/databases/(default)/documents:runAggregationQuery";
- const body=JSON.stringify({structuredAggregationQuery:{structuredQuery,aggregations:[{count:{},alias:"total"}]}});
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
- let response,payload;
+async function dashboardStatsApi(){
+ const idToken=await user.getIdToken(),controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
  try{
-  response=await fetch(endpoint,{method:"POST",headers:{"Authorization":"Bearer "+idToken,"Content-Type":"application/json"},body,signal:controller.signal});
-  payload=await response.json().catch(()=>null);
- }catch(e){if(e.name==="AbortError")throw Error("Firestore অনুরোধ ১২ সেকেন্ডে উত্তর দেয়নি।");throw e}
+  const response=await fetch("https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/admin/dashboard/stats",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+idToken},body:"{}",signal:controller.signal});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||!data.success)throw Error(data.message||"Cloudflare D1 পরিসংখ্যান পাওয়া যায়নি।");
+  return data.stats||{};
+ }catch(e){if(e.name==="AbortError")throw Error("Dashboard statistics অনুরোধ ১২ সেকেন্ডে উত্তর দেয়নি।");throw e}
  finally{clearTimeout(timer)}
- if(!response.ok){
-  const apiError=payload?.error||{};
-  const reasons=(apiError.details||[]).map(x=>x.reason||x.quotaLimit||x.message).filter(Boolean).join(", ");
-  throw Error("Firestore count failed: HTTP "+response.status+(apiError.status?" "+apiError.status:"")+(apiError.message?" · "+apiError.message:"")+(reasons?" · "+reasons:""));
- }
- const result=Array.isArray(payload)?payload.find(x=>x.result?.aggregateFields?.total):payload;
- const raw=result?.result?.aggregateFields?.total?.integerValue??result?.result?.aggregateFields?.total?.doubleValue;
- if(raw===undefined)throw Error("Firestore count response is invalid");
- return Number(raw);
 }
 async function countAllStudents(){let total=0,pageToken="";do{const data=await studentApi({action:"list",...(pageToken?{pageToken}:{})});total+=data.students.filter(student=>!student.admin).length;pageToken=data.nextPageToken||"";}while(pageToken);return total;}
 async function loadAdminOverview(){
- const metrics=[
-  ["dashPublishedQuestions",()=>firestoreCount("questions","published")],
-  ["dashDraftQuestions",()=>firestoreCount("questions","draft")],
-  ["dashReviewQuestions",()=>firestoreCount("questions","review")],
-  ["dashPublishedTests",()=>firestoreCount("modelTests","published")],
-  ["dashDraftTests",()=>firestoreCount("modelTests","draft")],
-  ["dashPublishedCirculars",()=>firestoreCount("jobCirculars","published")],
-  ["dashDraftCirculars",()=>firestoreCount("jobCirculars","draft")],
-  ["dashPublishedNotices",()=>firestoreCount("notices","published")],
-  ["dashDraftNotices",()=>firestoreCount("notices","draft")],
-  ["dashSubjects",()=>firestoreCount("subjects")],
-  ["dashChapters",()=>firestoreCount("chapters",null,true)],
-  ["dashStudents",countAllStudents]
- ];
+ const ids=["dashPublishedQuestions","dashDraftQuestions","dashReviewQuestions","dashPublishedTests","dashDraftTests","dashPublishedCirculars","dashDraftCirculars","dashPublishedNotices","dashDraftNotices","dashSubjects","dashChapters","dashStudents"];
  const stamp=$("#dashboardUpdatedAt"),refresh=$("#refreshDashboard");
  if(refresh)refresh.disabled=true;
- if(stamp)stamp.textContent="সর্বশেষ তথ্য আনা হচ্ছে…";
- metrics.forEach(([id])=>{const n=$("#"+id);if(n)n.textContent="…"});
- const failures=[];const results=new Array(metrics.length);let cursor=0;
- async function worker(){while(true){const index=cursor++;if(index>=metrics.length)return;const [id,run]=metrics[index];try{results[index]=[id,await run()]}catch(e){const detail=String(e?.message||e||"Unknown error");failures.push({id,detail});console.warn("Dashboard metric unavailable: "+id,e);results[index]=[id,null]}}}
+ if(stamp)stamp.textContent="Cloudflare D1 থেকে সর্বশেষ তথ্য আনা হচ্ছে…";
+ ids.forEach(id=>{const n=$("#"+id);if(n)n.textContent="…"});
+ const values=Object.fromEntries(ids.map(id=>[id,null]));let failure="";
  try{
-  await Promise.all([worker(),worker()]);
-  const values=Object.fromEntries(results);
-  results.forEach(([id,value])=>{const n=$("#"+id);if(n)n.textContent=value===null?"—":Number(value).toLocaleString("bn-BD")});
-  const pendingIds=["dashDraftQuestions","dashReviewQuestions","dashDraftTests","dashDraftCirculars","dashDraftNotices"];
-  const pendingNode=$("#dashPending");if(pendingNode){const pendingKnown=pendingIds.every(id=>values[id]!==null);pendingNode.textContent=pendingKnown?pendingIds.reduce((sum,id)=>sum+Number(values[id]),0).toLocaleString("bn-BD"):"—";}
-  const failed=results.filter(([,value])=>value===null).length;
-  if(stamp){const status=(failed?"আংশিক তথ্য · "+failed+"টি হিসাব পাওয়া যায়নি":"সব হিসাব আপডেট হয়েছে");const cause=failures.length?" · কারণ ("+failures[0].id+"): "+failures[0].detail.slice(0,180):"";stamp.textContent=status+cause+" · সর্বশেষ: "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date());}
+  const [stats,students]=await Promise.all([dashboardStatsApi(),countAllStudents().catch(e=>{failure="শিক্ষার্থী: "+(e.message||e);return null})]);
+  Object.assign(values,stats);values.dashStudents=students;
+  ids.forEach(id=>{const n=$("#"+id);if(n)n.textContent=values[id]===null||values[id]===undefined?"—":Number(values[id]).toLocaleString("bn-BD")});
+  const pendingIds=["dashDraftQuestions","dashReviewQuestions","dashDraftTests","dashDraftCirculars","dashDraftNotices"],pendingNode=$("#dashPending");
+  if(pendingNode)pendingNode.textContent=pendingIds.every(id=>values[id]!==null&&values[id]!==undefined)?pendingIds.reduce((sum,id)=>sum+Number(values[id]),0).toLocaleString("bn-BD"):"—";
+  const missing=ids.filter(id=>values[id]===null||values[id]===undefined).length,unavailable=stats.unavailable||[];
+  if(stamp)stamp.textContent=(missing?"আংশিক তথ্য · "+missing+"টি হিসাব D1-এ নেই":"সব হিসাব আপডেট হয়েছে")+" · উৎস: Cloudflare D1"+(unavailable.length?" · অনুপলব্ধ: "+unavailable.join(", "):"")+(failure?" · "+failure:"")+" · সর্বশেষ: "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date());
+ }catch(e){
+  ids.forEach(id=>{const n=$("#"+id);if(n)n.textContent="—"});
+  if(stamp)stamp.textContent="Dashboard statistics পাওয়া যায়নি: "+(e.message||e)+" · সর্বশেষ: "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date());
  }finally{if(refresh)refresh.disabled=false}
-
 }
 $("#refreshDashboard")?.addEventListener("click",loadAdminOverview);
 function reportCard(label,value,description){
