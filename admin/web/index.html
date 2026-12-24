@@ -22,14 +22,20 @@
 <button class="side-link" data-page="settings">⚙ <span>সেটিংস</span></button>
 </aside><div class="admin-main">
 <section id="page-overview" class="page-view">
-<div class="heading"><div><small>CHAKRIQ CONTROL CENTER</small><h1>প্রশাসনিক ড্যাশবোর্ড</h1><p>এক জায়গা থেকে ChakriQ-এর গুরুত্বপূর্ণ কার্যক্রম পর্যবেক্ষণ ও পরিচালনা করুন।</p></div><div class="counts"><b id="dashPending">০</b><span>খসড়া / পর্যালোচনা</span></div></div>
+<div class="heading"><div><small>CHAKRIQ CONTROL CENTER</small><h1>প্রশাসনিক ড্যাশবোর্ড</h1><p>এক জায়গা থেকে ChakriQ-এর গুরুত্বপূর্ণ কার্যক্রম পর্যবেক্ষণ ও পরিচালনা করুন।</p><p id="dashboardUpdatedAt" class="msg" role="status">সর্বশেষ তথ্য লোড হচ্ছে…</p></div><div class="counts"><b id="dashPending">—</b><span>খসড়া / পর্যালোচনা</span><button type="button" class="secondary" id="refreshDashboard">রিফ্রেশ</button></div></div>
 <div class="dashboard-stats" aria-label="সিস্টেমের সারসংক্ষেপ">
 <article class="dashboard-stat stat-blue"><span>প্রকাশিত প্রশ্ন</span><b id="dashPublishedQuestions">—</b><small>Question Bank</small></article>
 <article class="dashboard-stat stat-amber"><span>খসড়া প্রশ্ন</span><b id="dashDraftQuestions">—</b><small>প্রকাশের অপেক্ষায়</small></article>
 <article class="dashboard-stat stat-rose"><span>যাচাই বাকি</span><b id="dashReviewQuestions">—</b><small>Admin review</small></article>
 <article class="dashboard-stat stat-green"><span>প্রকাশিত মডেল টেস্ট</span><b id="dashPublishedTests">—</b><small>শিক্ষার্থীদের জন্য</small></article>
-<article class="dashboard-stat stat-violet"><span>প্রকাশিত বিজ্ঞপ্তি</span><b id="dashPublishedCirculars">—</b><small>চাকরির বিজ্ঞপ্তি</small></article>
-<article class="dashboard-stat stat-teal"><span>প্রকাশিত নোটিশ</span><b id="dashPublishedNotices">—</b><small>শিক্ষার্থী আপডেট</small></article>
+<article class="dashboard-stat stat-violet"><span>খসড়া মডেল টেস্ট</span><b id="dashDraftTests">—</b><small>প্রকাশের অপেক্ষায়</small></article>
+<article class="dashboard-stat stat-teal"><span>প্রকাশিত বিজ্ঞপ্তি</span><b id="dashPublishedCirculars">—</b><small>চাকরির বিজ্ঞপ্তি</small></article>
+<article class="dashboard-stat stat-amber"><span>খসড়া বিজ্ঞপ্তি</span><b id="dashDraftCirculars">—</b><small>চাকরির বিজ্ঞপ্তি</small></article>
+<article class="dashboard-stat stat-blue"><span>প্রকাশিত নোটিশ</span><b id="dashPublishedNotices">—</b><small>শিক্ষার্থী আপডেট</small></article>
+<article class="dashboard-stat stat-rose"><span>খসড়া নোটিশ</span><b id="dashDraftNotices">—</b><small>প্রকাশের অপেক্ষায়</small></article>
+<article class="dashboard-stat stat-green"><span>মোট বিষয়</span><b id="dashSubjects">—</b><small>Subject catalog</small></article>
+<article class="dashboard-stat stat-violet"><span>মোট অধ্যায়</span><b id="dashChapters">—</b><small>সব বিষয়ের অধ্যায়</small></article>
+<article class="dashboard-stat stat-teal"><span>শিক্ষার্থী (প্রথম ১০০)</span><b id="dashStudents">—</b><small>Student API-এর প্রথম পৃষ্ঠা</small></article>
 </div>
 <div class="overview-section-title"><div><h2>দ্রুত ব্যবস্থাপনা</h2><p>প্রয়োজনীয় মডিউলে সরাসরি প্রবেশ করুন।</p></div><span>ADMIN TOOLS</span></div>
 <div class="overview-grid">
