@@ -945,24 +945,33 @@ $("#studentSearch")?.addEventListener("input",renderStudents);
 $("#studentStatusFilter")?.addEventListener("change",renderStudents);
 
 
-async function firestoreCount(query){
- const result=await query.count().get();
- return Number(result.data().count||0);
+async function firestoreCount(collectionId,status=null,allDescendants=false){
+ const idToken=await user.getIdToken();
+ const structuredQuery={from:[{collectionId,...(allDescendants?{allDescendants:true}:{})}]};
+ if(status)structuredQuery.where={fieldFilter:{field:{fieldPath:"status"},op:"EQUAL",value:{stringValue:status}}};
+ const endpoint="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(CFG.projectId)+"/databases/(default)/documents:runAggregationQuery";
+ const response=await fetch(endpoint,{method:"POST",headers:{"Authorization":"Bearer "+idToken,"Content-Type":"application/json"},body:JSON.stringify({structuredAggregationQuery:{structuredQuery,aggregations:[{count:{},alias:"total"}]}})});
+ const payload=await response.json().catch(()=>null);
+ if(!response.ok){const detail=payload?.error?.message||("HTTP "+response.status);throw Error("Firestore count failed: "+detail)}
+ const result=Array.isArray(payload)?payload.find(x=>x.result?.aggregateFields?.total):payload;
+ const raw=result?.result?.aggregateFields?.total?.integerValue??result?.result?.aggregateFields?.total?.doubleValue;
+ if(raw===undefined)throw Error("Firestore count response is invalid");
+ return Number(raw);
 }
 async function countAllStudents(){let total=0,pageToken="";do{const data=await studentApi({action:"list",...(pageToken?{pageToken}:{})});total+=data.students.filter(student=>!student.admin).length;pageToken=data.nextPageToken||"";}while(pageToken);return total;}
 async function loadAdminOverview(){
  const metrics=[
-  ["dashPublishedQuestions",()=>firestoreCount(db.collection("questions").where("status","==","published"))],
-  ["dashDraftQuestions",()=>firestoreCount(db.collection("questions").where("status","==","draft"))],
-  ["dashReviewQuestions",()=>firestoreCount(db.collection("questions").where("status","==","review"))],
-  ["dashPublishedTests",()=>firestoreCount(db.collection("modelTests").where("status","==","published"))],
-  ["dashDraftTests",()=>firestoreCount(db.collection("modelTests").where("status","==","draft"))],
-  ["dashPublishedCirculars",()=>firestoreCount(db.collection("jobCirculars").where("status","==","published"))],
-  ["dashDraftCirculars",()=>firestoreCount(db.collection("jobCirculars").where("status","==","draft"))],
-  ["dashPublishedNotices",()=>firestoreCount(db.collection("notices").where("status","==","published"))],
-  ["dashDraftNotices",()=>firestoreCount(db.collection("notices").where("status","==","draft"))],
-  ["dashSubjects",()=>firestoreCount(db.collection("subjects"))],
-  ["dashChapters",()=>firestoreCount(db.collectionGroup("chapters"))],
+  ["dashPublishedQuestions",()=>firestoreCount("questions","published")],
+  ["dashDraftQuestions",()=>firestoreCount("questions","draft")],
+  ["dashReviewQuestions",()=>firestoreCount("questions","review")],
+  ["dashPublishedTests",()=>firestoreCount("modelTests","published")],
+  ["dashDraftTests",()=>firestoreCount("modelTests","draft")],
+  ["dashPublishedCirculars",()=>firestoreCount("jobCirculars","published")],
+  ["dashDraftCirculars",()=>firestoreCount("jobCirculars","draft")],
+  ["dashPublishedNotices",()=>firestoreCount("notices","published")],
+  ["dashDraftNotices",()=>firestoreCount("notices","draft")],
+  ["dashSubjects",()=>firestoreCount("subjects")],
+  ["dashChapters",()=>firestoreCount("chapters",null,true)],
   ["dashStudents",countAllStudents]
  ];
  const stamp=$("#dashboardUpdatedAt"),refresh=$("#refreshDashboard");
