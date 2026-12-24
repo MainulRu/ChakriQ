@@ -396,26 +396,54 @@ async function loadStudentJobs(){
  }catch(e){console.error(e);view.innerHTML=head("চাকরির সার্কুলার","লোড করা যায়নি",false)+'<div class="empty-bank">বিজ্ঞপ্তি আনতে সমস্যা হয়েছে। আবার চেষ্টা করুন।</div>'}
 }
 async function loadPreviousQuestions(){
- const view=$("#previousView");view.innerHTML=head("বিগত পরীক্ষার প্রশ্ন","পরীক্ষা, সাল ও সেট অনুযায়ী প্রকাশিত প্রশ্ন",false)+'<div class="empty-bank">প্রশ্ন লোড হচ্ছে…</div>';
+ const view=$("#previousView");
+ view.innerHTML=head("বিগত পরীক্ষার প্রশ্ন","বছর অনুযায়ী পরীক্ষার প্রশ্ন খুঁজুন",false)+'<div class="empty-bank">প্রশ্ন লোড হচ্ছে…</div>';
  try{
-  const all=await loadPublishedQuestions(),groups=new Map();
+  const all=await loadPublishedQuestions(),examMap=new Map();
+  const categoryOf=(q,e)=>{
+   const raw=String(e.categoryId||q.examCategory||"").toLowerCase();
+   const name=String(e.name||"").toLowerCase();
+   if(raw==="bcs"||raw==="bcs_preliminary"||raw==="bcs_written"||/bcs|বিসিএস/.test(name))return "bcs";
+   if(raw==="primary"||raw==="ntrca"||raw==="bank"||raw==="ministry"||/প্রাইমারি|প্রাথমিক|নিবন্ধন|ntrca|ব্যাংক|রেলওয়ে|পুলিশ|অধিদপ্তর|মন্ত্রণালয়/.test(name))return "recruitment";
+   return "other";
+  };
   all.forEach(q=>{
-   const appearances=questionExamAppearances(q);
-   appearances.forEach(e=>{
+   questionExamAppearances(q).forEach(e=>{
     if(!e||!e.name)return;
-    const k=[e.categoryId||q.examCategory||"uncategorized",e.name,e.year||"",e.stage||"",e.set||"",q.subjectId].join("|");
-    if(!groups.has(k))groups.set(k,{exam:e,categoryId:e.categoryId||q.examCategory||"",subjectId:q.subjectId,questions:[]});
-    if(!groups.get(k).questions.some(x=>x.id===q.id))groups.get(k).questions.push(q);
+    const category=e.categoryId||q.examCategory||"other";
+    const key=[category,e.name,e.year||"",e.stage||"",e.set||""].join("|").toLowerCase();
+    if(!examMap.has(key))examMap.set(key,{key,exam:e,categoryId:category,filterCategory:categoryOf(q,e),questions:[]});
+    const group=examMap.get(key);
+    if(!group.questions.some(x=>x.id===q.id))group.questions.push(q);
    });
   });
-  const list=[...groups.values()].sort((a,b)=>Number(b.exam.year||0)-Number(a.exam.year||0));
-  const uniqueQuestions=new Set(list.flatMap(g=>g.questions.map(q=>q.id)));
-  view.innerHTML=head("বিগত পরীক্ষার প্রশ্ন",uniqueQuestions.size+"টি প্রশ্ন · "+list.length+"টি পরীক্ষা",false)+(list.length?list.map((g,i)=>{
-   const repeats=Math.max(1,...g.questions.map(q=>q.examAppearances?.length||1));
-   return '<section class="previous-group"><h3>'+escapeHTML(g.exam.name)+'</h3><p>'+escapeHTML([{bcs:"BCS",primary:"প্রাথমিক শিক্ষক",ntrca:"NTRCA",bank:"ব্যাংক",ministry:"মন্ত্রণালয় / অধিদপ্তর"}[g.categoryId]||"অন্যান্য",g.exam.year,g.exam.stage,g.exam.set,subjects.find(s=>s.id===g.subjectId)?.name].filter(Boolean).join(" · "))+' · '+g.questions.length+'টি প্রশ্ন · পুনরাবৃত্তি সর্বোচ্চ '+formatOnlyOne(repeats)+' টি পরীক্ষায়</p><button class="primary-btn" data-prev-group="'+i+'">প্রশ্নগুলো অনুশীলন করুন</button></section>'
-  }).join(""):'<div class="empty-bank">পরীক্ষার তথ্যসহ প্রশ্ন প্রকাশিত হলে এখানে দেখা যাবে।</div>');
-  [...view.querySelectorAll("[data-prev-group]")].forEach((b,i)=>b.onclick=()=>{const g=list[i],first=g.questions[0],sub=subjects.find(x=>x.id===first.subjectId);if(!sub){notify("এই প্রশ্নের বিষয় শনাক্ত করা যায়নি।");return}activeSubject=sub;showBank();renderQuestion(first.chapter,g.questions,0)});
- }catch(e){console.error(e);view.innerHTML=head("বিগত পরীক্ষার প্রশ্ন","",false)+'<div class="empty-bank">প্রশ্ন লোড করা যায়নি।</div>'}
+  const exams=[...examMap.values()].map(g=>{
+   const subjectsMap=new Map();
+   g.questions.forEach(q=>{const sid=q.subjectId||q.subjectName||"other";if(!subjectsMap.has(sid))subjectsMap.set(sid,{id:sid,name:subjectLabels[sid]||q.subjectName||sid,questions:[]});subjectsMap.get(sid).questions.push(q)});
+   g.subjects=[...subjectsMap.values()].sort((a,b)=>a.name.localeCompare(b.name,"bn"));
+   g.questionCount=new Set(g.questions.map(q=>q.id)).size;
+   return g;
+  }).sort((a,b)=>Number(b.exam.year||0)-Number(a.exam.year||0)||String(a.exam.name).localeCompare(String(b.exam.name),"bn",{numeric:true}));
+  const total=new Set(exams.flatMap(g=>g.questions.map(q=>q.id))).size;
+  const years=[...new Set(exams.map(g=>String(g.exam.year||"অন্যান্য")))];
+  view.innerHTML=head("বিগত পরীক্ষার প্রশ্ন",formatOnlyOne(total)+"টি প্রশ্ন · "+formatOnlyOne(exams.length)+"টি পরীক্ষা",false)+
+   '<div class="previous-explorer"><label class="previous-search"><span>⌕</span><input id="previousSearch" type="search" placeholder="পরীক্ষার নাম বা সাল লিখে খুঁজুন…" autocomplete="off"></label>'+
+   '<div class="previous-filters" role="group" aria-label="পরীক্ষার ধরন"><button type="button" class="active" data-prev-filter="all">সব পরীক্ষা</button><button type="button" data-prev-filter="bcs">বিসিএস</button><button type="button" data-prev-filter="recruitment">নিয়োগ পরীক্ষা</button><button type="button" data-prev-filter="other">অন্যান্য</button></div>'+
+   '<div id="previousExamList"></div></div>';
+  const listHost=$("#previousExamList"),search=$("#previousSearch");let activeFilter="all";
+  const render=()=>{
+   const term=String(search.value||"").trim().toLowerCase();
+   const filtered=exams.filter(g=>(activeFilter==="all"||g.filterCategory===activeFilter)&&[g.exam.name,g.exam.year,g.exam.stage,g.exam.set].join(" ").toLowerCase().includes(term));
+   if(!filtered.length){listHost.innerHTML='<div class="empty-bank">কোনো পরীক্ষা পাওয়া যায়নি।</div>';return}
+   const byYear=new Map();filtered.forEach(g=>{const year=String(g.exam.year||"অন্যান্য");if(!byYear.has(year))byYear.set(year,[]);byYear.get(year).push(g)});
+   listHost.innerHTML=[...byYear.entries()].map(([year,items])=>'<section class="previous-year-group"><div class="previous-year-heading"><b>'+escapeHTML(formatBengaliNumber(year))+'</b><small>'+formatOnlyOne(items.length)+'টি পরীক্ষা</small></div>'+items.map(g=>'<article class="previous-exam-item"><button type="button" class="previous-exam-toggle" data-prev-exam="'+escapeHTML(g.key)+'" aria-expanded="false"><span class="previous-exam-main"><b>'+escapeHTML(g.exam.name)+'</b><small>'+escapeHTML([g.exam.stage,g.exam.set].filter(Boolean).join(" · ")||"বিগত নিয়োগ পরীক্ষা")+' · '+g.subjects.length+'টি বিষয়</small></span><span class="previous-exam-count">'+formatOnlyOne(g.questionCount)+'টি প্রশ্ন</span><span class="previous-exam-chevron">⌄</span></button><div class="previous-subject-list" data-prev-subjects="'+escapeHTML(g.key)+'" hidden>'+g.subjects.map(s=>'<button type="button" class="previous-subject-item" data-prev-subject="'+escapeHTML(g.key)+'" data-subject-id="'+escapeHTML(s.id)+'"><span>'+escapeHTML(s.name)+'</span><small>'+formatOnlyOne(s.questions.length)+'টি প্রশ্ন</small><span>›</span></button>').join("")+'</div></article>').join("")+'</section>').join("");
+   listHost.querySelectorAll("[data-prev-exam]").forEach(button=>button.addEventListener("click",()=>{const panel=listHost.querySelector('[data-prev-subjects="'+CSS.escape(button.dataset.prevExam)+'"]');const open=button.getAttribute("aria-expanded")==="true";button.setAttribute("aria-expanded",String(!open));panel.hidden=open}));
+   listHost.querySelectorAll("[data-prev-subject]").forEach(button=>button.addEventListener("click",()=>{const g=exams.find(x=>x.key===button.dataset.prevSubject),s=g?.subjects.find(x=>x.id===button.dataset.subjectId);if(!s||!s.questions.length){notify("এই বিষয়ের প্রশ্ন পাওয়া যায়নি।");return}const sub=subjects.find(x=>x.id===s.id)||{id:s.id,name:s.name,sub:"বিগত পরীক্ষার প্রশ্ন",icon:"📘",chapters:[]};activeSubject=sub;showBank();renderQuestion(s.questions[0].chapter,s.questions,0)}));
+  };
+  search.addEventListener("input",render);
+  view.querySelectorAll("[data-prev-filter]").forEach(button=>button.addEventListener("click",()=>{activeFilter=button.dataset.prevFilter;view.querySelectorAll("[data-prev-filter]").forEach(x=>x.classList.toggle("active",x===button));render()}));
+  render();
+ }catch(e){console.error("Previous questions load failed:",e);view.innerHTML=head("বিগত পরীক্ষার প্রশ্ন","",false)+'<div class="empty-bank">প্রশ্ন লোড করা যায়নি।</div>'}
 }
 
 function formatAttemptDate(value){try{const d=value?.toDate?value.toDate():new Date(value);return Number.isNaN(d.getTime())?"তারিখ পাওয়া যায়নি":new Intl.DateTimeFormat("bn-BD",{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"}).format(d)}catch(_){return "তারিখ পাওয়া যায়নি"}}
