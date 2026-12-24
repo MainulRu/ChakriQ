@@ -157,7 +157,7 @@ async function chapterPracticeCatalogRequest(req:Request,env:Env){
  await ensureContentSchema(env);
  if(action==="list"){
   await seedChapterPracticeCatalog(env);
-  const result=await env.CONTENT_DB.prepare("SELECT id,parent_id,type,subject_id,title,sort_order,status FROM chapter_practice_nodes WHERE status='published' ORDER BY type,sort_order,title").all<any>();
+  const result=await env.CONTENT_DB.prepare(who.admin?"SELECT id,parent_id,type,subject_id,title,sort_order,status FROM chapter_practice_nodes ORDER BY type,sort_order,title":"SELECT id,parent_id,type,subject_id,title,sort_order,status FROM chapter_practice_nodes WHERE status='published' ORDER BY type,sort_order,title").all<any>();
   const nodes=(result.results||[]).map((x:any)=>({id:String(x.id),parentId:x.parent_id?String(x.parent_id):null,type:String(x.type),subjectId:String(x.subject_id),title:String(x.title),sortOrder:Number(x.sort_order)||0}));
   const byId=new Map<string,any>();
   for(const node of nodes)byId.set(node.id,{...node,children:[]});
@@ -192,6 +192,7 @@ async function chapterPracticeCatalogRequest(req:Request,env:Env){
  if(!/^cp_[A-Za-z0-9_-]{8,80}$/.test(id))return respond(req,{success:false,message:"Node ID সঠিক নয়।"},400);
  const now=new Date().toISOString();
  await env.CONTENT_DB.prepare("INSERT INTO chapter_practice_nodes(id,parent_id,type,subject_id,title,sort_order,status,updated_at) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET parent_id=excluded.parent_id,type=excluded.type,subject_id=excluded.subject_id,title=excluded.title,sort_order=excluded.sort_order,status=excluded.status,updated_at=excluded.updated_at").bind(id,parentId||null,type,subjectId,title,sortOrder,status,now).run();
+ if(status==="draft")await env.CONTENT_DB.prepare("WITH RECURSIVE descendants(id) AS (SELECT id FROM chapter_practice_nodes WHERE parent_id=? UNION ALL SELECT n.id FROM chapter_practice_nodes n JOIN descendants d ON n.parent_id=d.id) UPDATE chapter_practice_nodes SET status='draft',updated_at=? WHERE id IN (SELECT id FROM descendants)").bind(id,now).run();
  return respond(req,{success:true,action:"upsert",node:{id,parentId:parentId||null,type,subjectId,title,sortOrder,status}});
 }
 
