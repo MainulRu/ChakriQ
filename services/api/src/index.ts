@@ -79,7 +79,7 @@ async function ensureContentSchema(env:Env){
   await env.CONTENT_DB.prepare("CREATE INDEX IF NOT EXISTS idx_content_questions_status ON content_questions(status)").run();
   await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS dashboard_content_items (collection_name TEXT NOT NULL CHECK(collection_name IN ('modelTests','jobCirculars','notices')), document_id TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('draft','published')), payload_json TEXT NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY(collection_name,document_id))").run();
   await env.CONTENT_DB.prepare("CREATE INDEX IF NOT EXISTS idx_dashboard_content_status ON dashboard_content_items(collection_name,status)").run();
-  await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS dashboard_content_sync_state (collection_name TEXT PRIMARY KEY, complete INTEGER NOT NULL DEFAULT 0, synced_at TEXT NOT NULL, document_count INTEGER NOT NULL DEFAULT 0)").run();
+  await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS dashboard_content_sync_state (collection_name TEXT PRIMARY KEY CHECK(collection_name IN ('questions','modelTests','jobCirculars','notices')), complete INTEGER NOT NULL DEFAULT 0, synced_at TEXT NOT NULL, document_count INTEGER NOT NULL DEFAULT 0)").run();
   await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS dashboard_question_items (document_id TEXT PRIMARY KEY,status TEXT NOT NULL CHECK(status IN ('draft','review','published')),payload_json TEXT NOT NULL,updated_at TEXT NOT NULL)").run();
   await env.CONTENT_DB.prepare("CREATE INDEX IF NOT EXISTS idx_dashboard_question_status ON dashboard_question_items(status)").run();
 
@@ -440,35 +440,43 @@ async function backfillDashboardContentRequest(req:Request,env:Env){
  const sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT||"{}") as any;
  if(!sa.project_id)return respond(req,{success:false,message:"Firebase project configuration পাওয়া যায়নি।"},500);
  const access=await admin(env),base="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/";
- const totals:any={};
+ const totals:any={},failures:any[]=[];
  for(const collection of ["questions","modelTests","jobCirculars","notices"]){
   let pageToken="",count=0,done=false;
-  while(!done){
-   const url=base+collection+"?pageSize=100"+(pageToken?"&pageToken="+encodeURIComponent(pageToken):"");
-   const response=await fetch(url,{headers:{authorization:"Bearer "+access}});
-   const payload=await response.json().catch(()=>({})) as any;
-   if(!response.ok)return respond(req,{success:false,message:"Firestore থেকে "+collection+" ব্যাকফিল করা যায়নি ("+response.status+")। D1-এ অসম্পূর্ণ হিসাব প্রকাশ করা হয়নি।",collection,partialCount:count},502);
-   const docs=Array.isArray(payload.documents)?payload.documents:[];
-   const statements:any[]=[];
-   for(const doc of docs){
-    const id=String(doc.name||"").split("/").pop()||"";
-    const fields=doc.fields||{},status=String(fields.status?.stringValue||"draft");
-    if(!/^[A-Za-z0-9_-]{1,150}$/.test(id))continue;
-    if(collection==="questions"){
-     if(!["draft","review","published"].includes(status))continue;
-     statements.push(env.CONTENT_DB.prepare("INSERT INTO dashboard_question_items(document_id,status,payload_json,updated_at) VALUES(?,?,?,?) ON CONFLICT(document_id) DO UPDATE SET status=excluded.status,payload_json=excluded.payload_json,updated_at=excluded.updated_at").bind(id,status,JSON.stringify(fields),new Date().toISOString()));
-    }else{
-     if(!["draft","published"].includes(status))continue;
-     statements.push(env.CONTENT_DB.prepare("INSERT INTO dashboard_content_items(collection_name,document_id,status,payload_json,updated_at) VALUES(?,?,?,?,?) ON CONFLICT(collection_name,document_id) DO UPDATE SET status=excluded.status,payload_json=excluded.payload_json,updated_at=excluded.updated_at").bind(collection,id,status,JSON.stringify(fields),new Date().toISOString()));
+  try{
+   while(!done){
+    const url=base+collection+"?pageSize=100"+(pageToken?"&pageToken="+encodeURIComponent(pageToken):"");
+    const response=await fetch(url,{headers:{authorization:"Bearer "+access}});
+    const payload=await response.json().catch(()=>({})) as any;
+    if(!response.ok)throw Error("Firestore HTTP "+response.status);
+    const docs=Array.isArray(payload.documents)?payload.documents:[];
+    const statements:any[]=[];
+    for(const doc of docs){
+     const id=String(doc.name||"").split("/").pop()||"";
+     const fields=doc.fields||{},status=String(fields.status?.stringValue||"draft");
+     if(!/^[A-Za-z0-9_-]{1,150}$/.test(id))continue;
+     if(collection==="questions"){
+      if(!["draft","review","published"].includes(status))continue;
+      statements.push(env.CONTENT_DB.prepare("INSERT INTO dashboard_question_items(document_id,status,payload_json,updated_at) VALUES(?,?,?,?) ON CONFLICT(document_id) DO UPDATE SET status=excluded.status,payload_json=excluded.payload_json,updated_at=excluded.updated_at").bind(id,status,JSON.stringify(fields),new Date().toISOString()));
+     }else{
+      if(!["draft","published"].includes(status))continue;
+      statements.push(env.CONTENT_DB.prepare("INSERT INTO dashboard_content_items(collection_name,document_id,status,payload_json,updated_at) VALUES(?,?,?,?,?) ON CONFLICT(collection_name,document_id) DO UPDATE SET status=excluded.status,payload_json=excluded.payload_json,updated_at=excluded.updated_at").bind(collection,id,status,JSON.stringify(fields),new Date().toISOString()));
+     }
     }
+    for(let i=0;i<statements.length;i+=50)await env.CONTENT_DB.batch(statements.slice(i,i+50));
+    count+=docs.length;pageToken=String(payload.nextPageToken||"");done=!pageToken;
    }
-   for(let i=0;i<statements.length;i+=50)await env.CONTENT_DB.batch(statements.slice(i,i+50));
-   count+=docs.length;pageToken=String(payload.nextPageToken||"");done=!pageToken;
+   await env.CONTENT_DB.prepare("INSERT INTO dashboard_content_sync_state(collection_name,complete,synced_at,document_count) VALUES(?,1,?,?) ON CONFLICT(collection_name) DO UPDATE SET complete=1,synced_at=excluded.synced_at,document_count=excluded.document_count").bind(collection,new Date().toISOString(),count).run();
+   totals[collection]=count;
+  }catch(error){
+   const reason=error instanceof Error?error.message:"ব্যাকফিল ব্যর্থ";
+   failures.push({collection,partialCount:count,message:reason});
+   console.error("DASHBOARD_BACKFILL_COLLECTION_FAILED",JSON.stringify({collection,count,message:reason}));
+   // A collection is marked complete only after every page is imported successfully.
   }
-  await env.CONTENT_DB.prepare("INSERT INTO dashboard_content_sync_state(collection_name,complete,synced_at,document_count) VALUES(?,1,?,?) ON CONFLICT(collection_name) DO UPDATE SET complete=1,synced_at=excluded.synced_at,document_count=excluded.document_count").bind(collection,new Date().toISOString(),count).run();
-  totals[collection]=count;
  }
- return respond(req,{success:true,source:"cloudflare-d1",counts:totals,message:"পূর্ণ ব্যাকফিল সম্পন্ন হয়েছে।"});
+ const complete=Object.keys(totals).length===4;
+ return respond(req,{success:true,source:"cloudflare-d1",complete,counts:totals,failures,message:complete?"পূর্ণ ব্যাকফিল সম্পন্ন হয়েছে।":"যে Collection-গুলো সফল হয়েছে সেগুলো D1-এ সংরক্ষিত; ব্যর্থ Collection-গুলো অসম্পূর্ণ হিসেবেই রাখা হয়েছে।"});
 }
 async function adminStudentRequest(req:Request,env:Env){
  const idToken=bearerToken(req.headers.get("Authorization")||"");
