@@ -1,5 +1,5 @@
 const CFG={apiKey:"AIzaSyCRQfCSb9NyZTqo9XMqZ57SS_iQn220ydk",authDomain:"chakriq.firebaseapp.com",projectId:"chakriq",storageBucket:"chakriq.firebasestorage.app",messagingSenderId:"62193649570",appId:"1:62193649570:web:2af01a658f9e574ae814fb"};firebase.initializeApp(CFG);const auth=firebase.auth(),db=firebase.firestore(),$=s=>document.querySelector(s);const DEFAULT_INSTITUTIONS=[{"id":"bcs","name":"বাংলাদেশ সরকারি কর্ম কমিশন (BCS)"},{"id":"primary","name":"প্রাথমিক শিক্ষা অধিদপ্তর (প্রাথমিক শিক্ষক)"},{"id":"ntrca","name":"বেসরকারি শিক্ষক নিবন্ধন ও প্রত্যয়ন কর্তৃপক্ষ (NTRCA)"},{"id":"bank","name":"বাংলাদেশ ব্যাংক ও অন্যান্য ব্যাংক"},{"id":"ministry","name":"বিভিন্ন মন্ত্রণালয় ও অধিদপ্তর"},{"id":"railway","name":"বাংলাদেশ রেলওয়ে"},{"id":"police","name":"বাংলাদেশ পুলিশ"},{"id":"armed_forces","name":"সশস্ত্র বাহিনী"},{"id":"health","name":"স্বাস্থ্য অধিদপ্তর"},{"id":"dpe","name":"প্রাথমিক শিক্ষা অধিদপ্তর (DPE)"},{"id":"food","name":"খাদ্য অধিদপ্তর"},{"id":"lged","name":"স্থানীয় সরকার প্রকৌশল অধিদপ্তর (LGED)"},{"id":"acc","name":"দুর্নীতি দমন কমিশন (দুদক)"},{"id":"election","name":"নির্বাচন কমিশন"},{"id":"agriculture","name":"কৃষি সম্প্রসারণ অধিদপ্তর"},{"id":"social_services","name":"সমাজসেবা অধিদপ্তর"},{"id":"postal","name":"ডাক অধিদপ্তর"},{"id":"education","name":"মাধ্যমিক ও উচ্চশিক্ষা অধিদপ্তর"}];let institutionRows=[],institutionEditId=null;let user=null,token=null,bulkRows=[],bulkInvalidCount=0,examMeta=null,examMetaDocId=null,bulkExamMeta=null,examMetaTouchedFields=new Set(),examMetaExplicitForImport=false,reviewCursor=null,reviewHasMore=false,reviewExamGroups=[];
-const headers=["subject","chapter","question","option_a","option_b","option_c","option_d","correct_option","explanation","difficulty","question_number"];
+const headers=["subject","chapter","topic","subtopic","question","option_a","option_b","option_c","option_d","correct_option","explanation","difficulty","question_number"];
 function msg(id,t,bad=false){const e=$(id);if(e){e.textContent=t;e.style.color=bad?"#b91c1c":"#0f766e"}}
 function clean(v){return String(v??"").trim()}
 function optionKey(v){const x=clean(v).toUpperCase().replace(/[).ঃ:]/g,"").trim();return ({A:"A",B:"B",C:"C",D:"D","ক":"A","খ":"B","গ":"C","ঘ":"D","১":"A","২":"B","৩":"C","৪":"D","1":"A","2":"B","3":"C","4":"D"})[x]||""}
@@ -8,12 +8,12 @@ function optionKey(v){const x=clean(v).toUpperCase().replace(/[).ঃ:]/g,"").tri
 function optionLabel(k){return ({A:"ক",B:"খ",C:"গ",D:"ঘ"})[k]||k}
 function valid(q){return q.subject&&q.chapter&&q.question&&["A","B","C","D"].every(k=>q.options[k])&&["A","B","C","D"].includes(q.correctOptionKey)}
 function invalidReasons(q){const missing=[];if(!q.subject)missing.push("বিষয়");if(!q.chapter)missing.push("অধ্যায়");if(!q.question)missing.push("প্রশ্ন");({A:"অপশন ক",B:"অপশন খ",C:"অপশন গ",D:"অপশন ঘ"}&&["A","B","C","D"].forEach(k=>{if(!q.options[k])missing.push(({A:"অপশন ক",B:"অপশন খ",C:"অপশন গ",D:"অপশন ঘ"})[k])}));if(!["A","B","C","D"].includes(q.correctOptionKey))missing.push("সঠিক উত্তর");return missing}
-function normalize(r){const get=(...keys)=>{for(const k of keys){const x=Object.keys(r||{}).find(y=>y.replace(/^\uFEFF/,"").toLowerCase().replace(/[ _-]/g,"")===k.toLowerCase().replace(/[ _-]/g,""));if(x!==undefined)return clean(r[x])}return""};const folder=get("exam_folder","examfolder");const exam=folder?csvExamInfo("data/question-csv/"+folder+"/questions.csv"):null;return{subject:get("subject","বিষয়"),chapter:get("chapter","অধ্যায়")||(exam?(exam.name+(exam.year?" "+exam.year:"")+" · "+exam.stage):""),question:get("question","questiontext","প্রশ্ন"),options:{A:get("option_a","a","optiona","ক"),B:get("option_b","b","optionb","খ"),C:get("option_c","c","optionc","গ"),D:get("option_d","d","optiond","ঘ")},correctOptionKey:optionKey(get("correct_option","correctoption","correct_answer","answer_key","answer","সঠিকউত্তর")),explanation:get("explanation","ব্যাখ্যা","answer_explanation"),difficulty:get("difficulty")||"medium",questionNumber:get("question_number","number"),importMetadata:exam||null}}
+function normalize(r){const get=(...keys)=>{for(const k of keys){const x=Object.keys(r||{}).find(y=>y.replace(/^\uFEFF/,"").toLowerCase().replace(/[ _-]/g,"")===k.toLowerCase().replace(/[ _-]/g,""));if(x!==undefined)return clean(r[x])}return""};const folder=get("exam_folder","examfolder");const exam=folder?csvExamInfo("data/question-csv/"+folder+"/questions.csv"):null;return{subject:get("subject","বিষয়"),chapter:get("chapter","অধ্যায়")||(exam?(exam.name+(exam.year?" "+exam.year:"")+" · "+exam.stage):""),topic:get("topic","টপিক"),subtopic:get("subtopic","sub_topic","সাবটপিক"),topicId:get("topic_id","topicid"),subtopicId:get("subtopic_id","subtopicid"),question:get("question","questiontext","প্রশ্ন"),options:{A:get("option_a","a","optiona","ক"),B:get("option_b","b","optionb","খ"),C:get("option_c","c","optionc","গ"),D:get("option_d","d","optiond","ঘ")},correctOptionKey:optionKey(get("correct_option","correctoption","correct_answer","answer_key","answer","সঠিকউত্তর")),explanation:get("explanation","ব্যাখ্যা","answer_explanation"),difficulty:get("difficulty")||"medium",questionNumber:get("question_number","number"),importMetadata:exam||null}}
 function importExamMetaForQuestion(q){const result={...(examMetaExplicitForImport&&examMeta?examMeta:(bulkExamMeta||q?.importMetadata||examMeta||{}))};for(const id of examMetaTouchedFields){const v=clean($("#"+id)?.value);if(!v)continue;const key=({examCategory:"categoryId",examName:"name",examYear:"year",examStage:"stage",examSet:"set",examDate:"date",examSource:"source",examSourceTitle:"sourceTitle",examSourceUrl:"sourceUrl",examRightsStatus:"rightsStatus",examRightsReference:"rightsReference",examNotes:"notes"})[id];if(key)result[key]=key==="year"?Number(v):v}return result.name?result:null}
 ["examCategory","examName","examYear","examStage","examSet","examDate","examSource","examSourceTitle","examSourceUrl","examRightsStatus","examRightsReference","examNotes"].forEach(id=>{const el=$("#"+id);if(el){el.addEventListener("input",()=>examMetaTouchedFields.add(id));el.addEventListener("change",()=>examMetaTouchedFields.add(id))}});
 function appearanceFor(meta){if(!meta||!meta.name)return null;const identity=[meta.categoryId||"",meta.name||"",meta.year||"",meta.stage||"",meta.set||""].map(x=>clean(x).toLocaleLowerCase()).join("|");return{appearanceId:identity,categoryId:meta.categoryId||"",name:clean(meta.name),year:meta.year||null,stage:clean(meta.stage),set:clean(meta.set),date:clean(meta.date),sourceTitle:clean(meta.sourceTitle),sourceUrl:clean(meta.sourceUrl)}}
 function mergeAppearanceList(current,appearance){const list=Array.isArray(current)?current.slice():[];if(!appearance)return{list,added:false};const exists=list.some(x=>{const oldId=clean(x.appearanceId);if(oldId)return oldId.toLocaleLowerCase()===appearance.appearanceId.toLocaleLowerCase();return [x.categoryId||"",x.name||"",x.year||"",x.stage||"",x.set||""].map(v=>clean(v).toLocaleLowerCase()).join("|")===appearance.appearanceId});if(exists)return{list,added:false};list.push(appearance);return{list,added:true}}
-function docData(q,status="draft"){const meta=importExamMetaForQuestion(q)||{},appearance=appearanceFor(meta);return{subjectId:subjectId(q.subject),subject:q.subject,chapter:q.chapter,questionText:q.question,questionNumber:q.questionNumber||"",options:q.options,answerKeySeparated:true,explanation:q.explanation||"",difficulty:q.difficulty||"medium",status,exam:meta.name?meta:null,examCategory:meta.categoryId||"",examAppearances:appearance?[appearance]:[],source:q.source||"manual",sourceMetadata:{title:meta.sourceTitle||"",url:meta.sourceUrl||"",rightsStatus:meta.rightsStatus||"pending",rightsReference:meta.rightsReference||"",sourceType:meta.source||""},verificationStatus:"pending",verifiedBy:null,verifiedAt:null,createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}}
+function docData(q,status="draft"){const meta=importExamMetaForQuestion(q)||{},appearance=appearanceFor(meta),tags=resolveCatalogQuestionTags(q);return{subjectId:subjectId(q.subject),subject:q.subject,chapter:q.chapter,topicId:tags.topicId,topic:tags.topic,subtopicId:tags.subtopicId,subtopic:tags.subtopic,questionText:q.question,questionNumber:q.questionNumber||"",options:q.options,answerKeySeparated:true,explanation:q.explanation||"",difficulty:q.difficulty||"medium",status,exam:meta.name?meta:null,examCategory:meta.categoryId||"",examAppearances:appearance?[appearance]:[],source:q.source||"manual",sourceMetadata:{title:meta.sourceTitle||"",url:meta.sourceUrl||"",rightsStatus:meta.rightsStatus||"pending",rightsReference:meta.rightsReference||"",sourceType:meta.source||""},verificationStatus:"pending",verifiedBy:null,verifiedAt:null,createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}}
 function answerData(q){return{correctOptionKey:q.correctOptionKey,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:user.uid}}
 function subjectId(s){const value=clean(s),m={"বাংলা":"bn","Bangla":"bn","English":"en","ইংরেজি":"en","গণিত":"math","Mathematics":"math","সাধারণ জ্ঞান":"gk","General Knowledge":"gk","সাধারণ বিজ্ঞান":"science","বিজ্ঞান":"science","কম্পিউটার":"ict","ICT":"ict"};return m[value]||encodeURIComponent(value.toLowerCase()).replace(/%/g,"").slice(0,80)||"other"}
 function normText(s){return clean(s).toLocaleLowerCase().replace(/[\s\p{P}\p{S}]+/gu,"")}
@@ -22,7 +22,7 @@ async function existingQuestionKeys(sid){const keys=new Set();let query=db.colle
 async function existingQuestionDocs(sid){const map=new Map();let query=db.collection("questions").where("subjectId","==",sid).orderBy(firebase.firestore.FieldPath.documentId()).limit(500),snap;do{snap=await query.get();snap.docs.forEach(d=>{const data=d.data(),key=questionIdentity(data.questionText,data.options);if(key&&!map.has(key))map.set(key,d)});if(snap.size===500)query=query.startAfter(snap.docs[snap.docs.length-1]);}while(snap.size===500);return map}
 async function duplicate(q){return (await existingQuestionKeys(subjectId(q.subject))).has(questionIdentity(q.question,q.options))}
 async function saveDraft(q,source){if(!valid(q))throw Error("প্রশ্ন, বিষয়, অধ্যায়, চারটি অপশন এবং সঠিক উত্তর পূরণ করুন।");if(await duplicate(q))throw Error("একই বিষয়ের একই প্রশ্ন আগে থেকেই আছে—সম্ভাব্য একই প্রশ্ন।");const ref=db.collection("questions").doc(),batch=db.batch();batch.set(ref,docData({...q,source:source||q.source}));batch.set(db.collection("questionAnswers").doc(ref.id),answerData(q));await batch.commit()}
-function activate(name){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".tab").forEach(x=>x.hidden=x.id!==name);if(name==="review")loadReview()}
+function activate(name){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".tab").forEach(x=>x.hidden=x.id!==name);if(name==="review")loadReview();if(name==="manual"||name==="bulk")loadChapterCatalog().then(()=>refreshQuestionCatalogSelects())}
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>activate(b.dataset.tab));
 // Fail open to a usable login screen if Firebase Auth never resolves its initial session.
 const authStartupFallback=setTimeout(()=>{const loading=$("#authLoading");if(loading&&!loading.hidden){loading.hidden=true;$("#loginPanel").hidden=false;msg("#loginMsg","সেশন যাচাই করতে বেশি সময় লাগছে। ইন্টারনেট সংযোগ পরীক্ষা করে আবার লগইন করুন।",true)}},12000);
@@ -30,7 +30,7 @@ auth.onAuthStateChanged(async u=>{user=u;$("#authLoading").hidden=true;if(!u){$(
 $("#loginForm").onsubmit=async e=>{e.preventDefault();msg("#loginMsg","লগইন হচ্ছে…");try{await auth.signInWithEmailAndPassword(clean($("#email").value),$("#password").value)}catch(err){msg("#loginMsg",err.message,true)}};
 $("#logout").onclick=()=>auth.signOut();
 setInterval(()=>{if(user)discoverLatestGithubCsv()},60000);
-$("#manualForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),q={subject:clean(f.get("subject")),chapter:clean(f.get("chapter")),question:clean(f.get("question")),options:{A:clean(f.get("A")),B:clean(f.get("B")),C:clean(f.get("C")),D:clean(f.get("D"))},correctOptionKey:clean(f.get("correct")),difficulty:clean(f.get("difficulty")),explanation:clean(f.get("explanation"))};try{await saveDraft(q,"manual");e.target.reset();msg("#manualMsg","খসড়া সংরক্ষিত হয়েছে।")}catch(err){msg("#manualMsg",err.message,true)}};
+$("#manualForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),q={subject:clean(f.get("subject")),chapter:clean(f.get("chapter")),topicId:clean(f.get("topicId")),subtopicId:clean(f.get("subtopicId")),question:clean(f.get("question")),options:{A:clean(f.get("A")),B:clean(f.get("B")),C:clean(f.get("C")),D:clean(f.get("D"))},correctOptionKey:clean(f.get("correct")),difficulty:clean(f.get("difficulty")),explanation:clean(f.get("explanation"))};try{await saveDraft(q,"manual");e.target.reset();msg("#manualMsg","খসড়া সংরক্ষিত হয়েছে।")}catch(err){msg("#manualMsg",err.message,true)}};
 function parseRows(rows){return rows.map(normalize).filter(valid)}
 const GITHUB_LATEST_CSV_MANIFEST_URL="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/question-csv/latest.json";
 let latestGithubCsv=null;
@@ -524,6 +524,7 @@ async function editQuestion(id){
   if(!reviewPermissions().canEdit)throw Error("প্রশ্ন সম্পাদনার অনুমতি নেই।");
   const ref=db.collection("questions").doc(id),snap=await ref.get();if(!snap.exists)throw Error("প্রশ্ন পাওয়া যায়নি।");
   const q=snap.data(),answerSnap=await db.collection("questionAnswers").doc(id).get();
+  await loadChapterCatalog();
   editingQuestionId=id;
   $("#editSubject").value=q.subject||q.subjectId||"";
   $("#editChapter").value=q.chapter||"";
@@ -535,6 +536,7 @@ async function editQuestion(id){
   document.querySelectorAll('input[name="editCorrectAnswer"]').forEach(input=>input.checked=input.value===(answerSnap.exists?answerSnap.data().correctOptionKey:"A"));
   $("#editExplanation").value=q.explanation||"";
   $("#editDifficulty").value=q.difficulty||"medium";
+  refreshQuestionCatalogSelects();$("#editTopicId").value=q.topicId||"";refreshQuestionCatalogSubtopics("edit",q.subtopicId||"");
   msg("#editQuestionMsg","");
   $("#questionEditModal").hidden=false;
   $("#editQuestionText").focus();
@@ -549,13 +551,13 @@ $("#questionEditForm")?.addEventListener("submit",async e=>{
  const subject=clean($("#editSubject").value),chapter=clean($("#editChapter").value),question=clean($("#editQuestionText").value);
  const options={A:clean($("#editOptionA").value),B:clean($("#editOptionB").value),C:clean($("#editOptionC").value),D:clean($("#editOptionD").value)};
  const correctOptionKey=document.querySelector('input[name="editCorrectAnswer"]:checked')?.value||"";
- const explanation=clean($("#editExplanation").value),difficulty=$("#editDifficulty").value;
+ const explanation=clean($("#editExplanation").value),difficulty=$("#editDifficulty").value,tags=selectedCatalogQuestionTags("edit");
  if(!subject||!chapter||!question||!Object.values(options).every(Boolean)){msg("#editQuestionMsg","বিষয়, অধ্যায়, প্রশ্ন ও চারটি অপশন পূরণ করুন।",true);return}
  if(!["A","B","C","D"].includes(correctOptionKey)){msg("#editQuestionMsg","সঠিক উত্তর নির্বাচন করুন।",true);return}
  button.disabled=true;button.textContent="সংরক্ষণ হচ্ছে…";
  try{
   const id=editingQuestionId,ref=db.collection("questions").doc(id),batch=db.batch(),now=firebase.firestore.FieldValue.serverTimestamp();
-  batch.update(ref,{subject,subjectId:subjectId(subject),chapter,questionText:question,options,explanation,difficulty,updatedAt:now});
+  batch.update(ref,{subject,subjectId:subjectId(subject),chapter,topicId:tags.topicId,topic:tags.topic,subtopicId:tags.subtopicId,subtopic:tags.subtopic,questionText:question,options,explanation,difficulty,updatedAt:now});
   batch.set(db.collection("questionAnswers").doc(id),answerData({correctOptionKey}));
   await batch.commit();const updatedSnap=await ref.get();if(updatedSnap.exists&&updatedSnap.data().status==="published")await syncPublishedQuestions([id]);closeQuestionEditor();await loadReview();
   msg("#globalMsg","প্রশ্ন সম্পাদনা সংরক্ষণ হয়েছে।");
@@ -773,6 +775,54 @@ async function loadChapterCatalog(){
  try{const d=await chapterCatalogApi({action:"list"});chapterCatalogNodes=Array.isArray(d.nodes)?d.nodes:[];updateCatalogParentOptions();renderChapterCatalog()}
  catch(e){box.textContent="সূচিপত্র লোড হয়নি: "+e.message;msg("#catalogMsg","Admin access ও Worker API যাচাই করুন।",true)}
 }
+
+function questionCatalogNodes(subject,chapter){
+ const sid=subjectId(subject),subjectNode=chapterCatalogNodes.find(n=>n.type==="subject"&&n.subjectId===sid&&n.status==="published");
+ if(!subjectNode)return [];
+ const chapterNode=chapterCatalogNodes.find(n=>n.type==="chapter"&&n.parentId===subjectNode.id&&n.title===clean(chapter)&&n.status==="published");
+ return chapterNode?chapterCatalogNodes.filter(n=>n.type==="topic"&&n.parentId===chapterNode.id&&n.status==="published"):[];
+}
+function refreshQuestionCatalogSubtopics(prefix,selected=""){
+ const topicSelect=$("#"+prefix+"TopicId"),subSelect=$("#"+prefix+"SubtopicId");if(!topicSelect||!subSelect)return;
+ const topic=chapterCatalogNodes.find(n=>n.id===topicSelect.value&&n.type==="topic");
+ const items=topic?chapterCatalogNodes.filter(n=>n.type==="subtopic"&&n.parentId===topic.id&&n.status==="published"):[];
+ subSelect.innerHTML='<option value="">ঐচ্ছিক</option>'+items.map(n=>'<option value="'+esc(n.id)+'">'+esc(n.title)+'</option>').join("");
+ subSelect.value=selected;
+}
+function fillQuestionCatalogSelect(prefix,subject,chapter,topicId="",subtopicId=""){
+ const select=$("#"+prefix+"TopicId");if(!select)return;
+ const topics=questionCatalogNodes(subject,chapter);
+ select.innerHTML='<option value="">ঐচ্ছিক</option>'+topics.map(n=>'<option value="'+esc(n.id)+'">'+esc(n.title)+'</option>').join("");
+ select.value=topics.some(n=>n.id===topicId)?topicId:"";
+ refreshQuestionCatalogSubtopics(prefix,subtopicId);
+}
+function refreshQuestionCatalogSelects(){
+ fillQuestionCatalogSelect("manual",$("#manualSubject")?.value||"",$ ("#manualChapter")?.value||"");
+ fillQuestionCatalogSelect("edit",$("#editSubject")?.value||"",$ ("#editChapter")?.value||"");
+}
+function selectedCatalogQuestionTags(prefix){
+ const topicId=$("#"+prefix+"TopicId")?.value||"",subtopicId=$("#"+prefix+"SubtopicId")?.value||"";
+ const topic=chapterCatalogNodes.find(n=>n.id===topicId),subtopic=chapterCatalogNodes.find(n=>n.id===subtopicId);
+ return {topicId:topic?.id||"",topic:topic?.title||"",subtopicId:subtopic?.id||"",subtopic:subtopic?.title||""};
+}
+function resolveCatalogQuestionTags(q){
+ const direct=selectedCatalogQuestionTagsFromValues(q.topicId,q.subtopicId);
+ if(direct.topicId)return direct;
+ const topics=questionCatalogNodes(q.subject,q.chapter),topic=topics.find(n=>n.title===clean(q.topic));
+ const subtopic=topic&&chapterCatalogNodes.find(n=>n.type==="subtopic"&&n.parentId===topic.id&&n.title===clean(q.subtopic)&&n.status==="published");
+ return {topicId:topic?.id||"",topic:topic?.title||"",subtopicId:subtopic?.id||"",subtopic:subtopic?.title||""};
+}
+function selectedCatalogQuestionTagsFromValues(topicId,subtopicId){
+ const topic=chapterCatalogNodes.find(n=>n.id===topicId&&n.type==="topic"),subtopic=chapterCatalogNodes.find(n=>n.id===subtopicId&&n.type==="subtopic"&&n.parentId===topic?.id);
+ return {topicId:topic?.id||"",topic:topic?.title||"",subtopicId:subtopic?.id||"",subtopic:subtopic?.title||""};
+}
+$("#manualSubject")?.addEventListener("input",refreshQuestionCatalogSelects);
+$("#manualChapter")?.addEventListener("input",refreshQuestionCatalogSelects);
+$("#manualTopicId")?.addEventListener("change",()=>refreshQuestionCatalogSubtopics("manual"));
+$("#editSubject")?.addEventListener("change",refreshQuestionCatalogSelects);
+$("#editChapter")?.addEventListener("change",refreshQuestionCatalogSelects);
+$("#editTopicId")?.addEventListener("change",()=>refreshQuestionCatalogSubtopics("edit"));
+
 $("#catalogNodeType")?.addEventListener("change",()=>updateCatalogParentOptions());
 $("#chapterCatalogForm")?.addEventListener("submit",async e=>{
  e.preventDefault();const type=$("#catalogNodeType").value,parentId=$("#catalogParentId").value||null,title=clean($("#catalogNodeTitle").value),status=$("#catalogNodeStatus").value,id=$("#catalogNodeId").value||undefined,subjectId=type==="subject"?clean($("#catalogSubjectId").value):undefined;
