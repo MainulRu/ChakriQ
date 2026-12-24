@@ -51,8 +51,8 @@ function renderChapterSubjects(){
   const target=bank.querySelector('[data-subject-id="'+id+'"]');if(target)target.click();
  });
 }
-function showBanglaIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#banglaIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0)}
-function showEnglishIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#englishIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0)}
+function showBanglaIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#banglaIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0);bindChapterPracticeTopicCards()}
+function showEnglishIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#englishIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0);bindChapterPracticeTopicCards()}
 function renderHomeChapters(){
  const host=$("#homeChapters"),englishHost=$("#homeEnglishChapters");if(!host||!englishHost)return;
  const subjects=[
@@ -355,9 +355,9 @@ function formatMathHTML(value){
  }).join("");
 }
 function escapeHTML(value){return String(value??"").replace(/১/g,bengaliOne).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function loadPublishedQuestions(subjectIdFilter="",chapterFilter=""){
+async function loadPublishedQuestions(subjectIdFilter="",chapterFilter="",topicIdFilter="",subtopicIdFilter=""){
  if(!cqDb)throw new Error("প্রশ্ন ব্যাংকের ডেটাবেস সংযোগ পাওয়া যায়নি।");
- const cacheKey=[subjectIdFilter,chapterFilter].join("|");
+ const cacheKey=[subjectIdFilter,chapterFilter,topicIdFilter,subtopicIdFilter].join("|");
  if(!publishedQuestionsCache)publishedQuestionsCache=new Map();
  if(publishedQuestionsCache.has(cacheKey))return publishedQuestionsCache.get(cacheKey);
  let result;
@@ -365,23 +365,72 @@ async function loadPublishedQuestions(subjectIdFilter="",chapterFilter=""){
   let query=cqDb.collection("questions").where("status","==","published").where("answerKeySeparated","==",true);
   if(subjectIdFilter)query=query.where("subjectId","==",subjectIdFilter);
   if(chapterFilter)query=query.where("chapter","==",chapterFilter);
+  if(topicIdFilter)query=query.where("topicId","==",topicIdFilter);
+  if(subtopicIdFilter)query=query.where("subtopicId","==",subtopicIdFilter);
   query=query.orderBy(firebase.firestore.FieldPath.documentId()).limit(1000);
   const docs=[];let snap;
   do{snap=await query.get();docs.push(...snap.docs);if(snap.size===1000)query=query.startAfter(snap.docs[snap.docs.length-1]);}while(snap.size===1000);
-  result=docs.map(doc=>{const d=doc.data()||{},o=d.options||{};return{id:doc.id,subjectId:String(d.subjectId||""),subjectName:String(d.subject||""),chapter:String(d.chapter||""),question:String(d.questionText||""),options:{A:String(o.A||""),B:String(o.B||""),C:String(o.C||""),D:String(o.D||"")},explanation:String(d.explanation||""),difficulty:String(d.difficulty||""),exam:d.exam||null,examCategory:String(d.examCategory||""),examAppearances:Array.isArray(d.examAppearances)?d.examAppearances:(d.exam?[d.exam]:[]),questionNumber:String(d.questionNumber||"")}}).filter(q=>q.subjectId&&q.chapter&&q.question&&["A","B","C","D"].every(k=>q.options[k]));
+  result=docs.map(doc=>{const d=doc.data()||{},o=d.options||{};return{id:doc.id,subjectId:String(d.subjectId||""),subjectName:String(d.subject||""),chapter:String(d.chapter||""),topicId:String(d.topicId||""),topic:String(d.topic||""),subtopicId:String(d.subtopicId||""),subtopic:String(d.subtopic||""),question:String(d.questionText||""),options:{A:String(o.A||""),B:String(o.B||""),C:String(o.C||""),D:String(o.D||"")},explanation:String(d.explanation||""),difficulty:String(d.difficulty||""),exam:d.exam||null,examCategory:String(d.examCategory||""),examAppearances:Array.isArray(d.examAppearances)?d.examAppearances:(d.exam?[d.exam]:[]),questionNumber:String(d.questionNumber||"")}}).filter(q=>q.subjectId&&q.chapter&&q.question&&["A","B","C","D"].every(k=>q.options[k]));
  }catch(error){
   const code=String(error?.code||"").toLowerCase(),message=String(error?.message||"");
   const quota429=code==="resource-exhausted"||code==="8"||error?.status===429||/RESOURCE_EXHAUSTED|HTTP\\s*429|status.?[:=]?\\s*429/i.test(message);
   if(!quota429)throw error;
   if(!cqUser)throw error;
   const idToken=await cqUser.getIdToken();
-  const response=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/list",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({subjectId:subjectIdFilter,chapter:chapterFilter})});
+  const response=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/list",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({subjectId:subjectIdFilter,chapter:chapterFilter,topicId:topicIdFilter,subtopicId:subtopicIdFilter})});
   const data=await response.json().catch(()=>({}));
   if(!response.ok||!data.success||!Array.isArray(data.rows))throw Error(data.message||"Cloudflare D1 থেকে প্রশ্ন লোড করা যায়নি।");
   result=data.rows;
  }
  publishedQuestionsCache.set(cacheKey,result);return result;
 }
+
+let chapterPracticeCatalogCache=null,chapterPracticeCatalogRequest=null;
+async function getChapterPracticeCatalog(){
+ if(chapterPracticeCatalogCache)return chapterPracticeCatalogCache;
+ if(chapterPracticeCatalogRequest)return chapterPracticeCatalogRequest;
+ if(!cqUser)return [];
+ chapterPracticeCatalogRequest=(async()=>{
+  const token=await cqUser.getIdToken(),r=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/chapter-practice/catalog",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({action:"list"})}),d=await r.json().catch(()=>({}));
+  if(!r.ok||!d.success)throw Error(d.message||"Chapter Practice সূচিপত্র লোড হয়নি।");
+  chapterPracticeCatalogCache=Array.isArray(d.nodes)?d.nodes:[];
+  return chapterPracticeCatalogCache;
+ })();
+ try{return await chapterPracticeCatalogRequest}catch(e){chapterPracticeCatalogRequest=null;throw e}
+}
+async function openChapterPracticeTopic(topic,chapter){
+ if(!cqUser){notify("টপিকের প্রশ্ন অনুশীলন করতে আগে লগইন করুন।");openAuth();return}
+ activeSubject=subjects.find(s=>s.id===topic.subjectId)||{id:topic.subjectId,name:topic.subjectId,chapters:[]};
+ home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();setNav("bank");
+ bank.innerHTML=head(escapeHTML(topic.title),"টপিকভিত্তিক প্রকাশিত MCQ লোড হচ্ছে…",true)+'<div class="empty-bank">প্রশ্ন লোড হচ্ছে…</div>';
+ try{
+  const items=sortQuestionsByAppearance(await loadPublishedQuestions(topic.subjectId,chapter.title,topic.id));
+  if(!items.length){bank.innerHTML=head(escapeHTML(topic.title),"এই টপিকে এখনো প্রশ্ন প্রকাশিত হয়নি।",true)+'<div class="empty-bank">প্রশ্ন যোগ ও প্রকাশ হলে এখানে অনুশীলন করা যাবে।</div>';bank.querySelector(".view-head .back-btn")?.addEventListener("click",()=>openSubject(topic.subjectId));return}
+  renderQuestion(chapter.title,items,0);
+ }catch(e){bank.innerHTML=head(escapeHTML(topic.title),"প্রশ্ন লোড করা যায়নি",true)+'<div class="empty-bank">'+escapeHTML(e.message)+'</div>';bank.querySelector(".view-head .back-btn")?.addEventListener("click",()=>openSubject(topic.subjectId))}
+}
+async function bindChapterPracticeTopicCards(){
+ if(!cqUser)return;
+ try{
+  const nodes=await getChapterPracticeCatalog();
+  for(const config of [{host:"#homeChapters",subjectId:"bn"},{host:"#homeEnglishChapters",subjectId:"en"}]){
+   const host=$(config.host);if(!host)continue;
+   host.querySelectorAll("details.home-subtopic-card").forEach(card=>{
+    const title=card.querySelector(".home-subtopic-copy b")?.textContent?.trim()||"";
+    const chapterCard=card.closest(".home-chapter-item"),chapterTitle=chapterCard?.querySelector(".home-chapter-copy b")?.textContent?.trim()||"";
+    let candidates=nodes.filter(n=>n.type==="topic"&&n.subjectId===config.subjectId&&n.title===title&&n.status!=="draft");
+    if(chapterTitle)candidates=candidates.filter(n=>nodes.some(p=>p.id===n.parentId&&p.type==="chapter"&&p.title===chapterTitle));
+    if(candidates.length!==1)return;
+    const topic=candidates[0],chapter=nodes.find(n=>n.id===topic.parentId&&n.type==="chapter");
+    if(!chapter)return;
+    const summary=card.querySelector("summary");if(!summary||summary.dataset.chapterPracticeBound==="1")return;
+    summary.dataset.chapterPracticeBound="1";
+    summary.addEventListener("click",e=>{e.preventDefault();openChapterPracticeTopic(topic,chapter)});
+   });
+  }
+ }catch(e){console.warn("Chapter Practice catalog binding unavailable:",e.message)}
+}
+
 function chapterFrame(chapter,description,content,backFn=renderSubjects){bank.innerHTML='<div class="crumbs"><button id="crumbBank">প্রশ্ন ব্যাংক</button> / <button id="crumbSubject">'+escapeHTML(activeSubject.name)+'</button> / '+escapeHTML(chapter)+'</div>'+head(escapeHTML(chapter),description,true,"chapter-view-head")+content;bank.querySelector(".chapter-view-head .back-btn")?.addEventListener("click",renderSubjects);$("#crumbBank").onclick=renderSubjects;$("#crumbSubject").onclick=()=>openSubject(activeSubject.id)}
 async function openChapter(i,backFn=renderSubjects){
   const chapter=activeSubject.chapters[i],savedScrollY=window.scrollY;
