@@ -417,7 +417,7 @@ html[data-theme="dark"] .answer-option.wrong .option-key{background:#c66b79!impo
 
 /* Chapter index reference design — presentation only; live data will be connected later */
 .home-chapter-section{margin-top:28px}
-.home-chapter-groups{display:grid;gap:14px;max-width:900px}
+.home-chapter-groups{display:grid;gap:14px}
 .home-chapter-subject{overflow:hidden;border:1px solid #e7e0f4;border-radius:19px;background:#fff;box-shadow:0 7px 22px #30205b0b}
 .home-chapter-subject-head{display:flex;align-items:center;gap:13px;width:100%;padding:16px 17px;border:0;background:linear-gradient(110deg,#fbf9ff,#fff);color:#29213f;text-align:left;font:inherit;cursor:pointer}
 .home-chapter-subject-icon{display:grid;place-items:center;width:45px;height:45px;flex:0 0 45px;border-radius:14px;background:linear-gradient(145deg,#eee6ff,#e1d5ff);color:#6741c5;font-size:21px}
