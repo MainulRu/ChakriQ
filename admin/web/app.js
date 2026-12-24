@@ -794,9 +794,9 @@ function renderAdminPreviousQuestions(){
  box.querySelectorAll("[data-prev-review]").forEach(b=>b.onclick=async()=>{try{await db.collection("questions").doc(b.dataset.prevReview).update({status:"review",updatedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:user.uid});await syncDashboardDoc("questions",b.dataset.prevReview,{status:"review"});await loadAdminPreviousQuestions();await loadReview()}catch(e){alert("পর্যালোচনায় পাঠানো যায়নি: "+e.message)}});
  box.querySelectorAll("[data-prev-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("প্রশ্ন ও তার উত্তর মুছে ফেলবেন?"))return;try{const id=b.dataset.prevDelete,batch=db.batch();batch.delete(db.collection("questions").doc(id));batch.delete(db.collection("questionAnswers").doc(id));await batch.commit();await removeMirroredQuestions([id]);await syncDashboardDoc("questions",id,null,"delete");await loadAdminPreviousQuestions()}catch(e){alert("মুছে ফেলা যায়নি: "+e.message)}});
 }
-$("#filterPreviousQuestions")?.addEventListener("click",renderAdminPreviousQuestions);
+$("#filterPreviousQuestions")?.addEventListener("click",()=>{previousBankScope={type:"all",value:""};renderAdminPreviousQuestions()});
 $("#previousQuestionSearch")?.addEventListener("input",renderAdminPreviousQuestions);
-$("#clearPreviousFilter")?.addEventListener("click",()=>{$("#previousExamFilter").value="";$("#previousYearFilter").value="";$("#previousQuestionSearch").value="";renderAdminPreviousQuestions()});
+$("#clearPreviousFilter")?.addEventListener("click",()=>{previousBankScope={type:"all",value:""};$("#previousExamFilter").value="";$("#previousYearFilter").value="";$("#previousQuestionSearch").value="";renderAdminPreviousQuestions()});
 $("#refreshPreviousQuestions")?.addEventListener("click",loadAdminPreviousQuestions);
 
 let modelQuestionCache=[];
