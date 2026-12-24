@@ -20,7 +20,7 @@ Body:
 
     {"action":"list"}
 
-The response contains a flat nodes list and nested tree. On first read, subject and chapter nodes are seeded from existing published questions. Topic/subtopic nodes are seeded when those fields exist on mirrored question records.
+The response contains a flat nodes list and nested tree. Student accounts receive published nodes only; admins receive both published and draft nodes. On first read, subject and chapter nodes are seeded from existing published questions. Topic/subtopic nodes are seeded when those fields exist on mirrored question records.
 
 ### Manage catalog nodes
 
@@ -32,7 +32,7 @@ Only a Firebase user with the trusted admin: true custom claim can write:
     {"action":"upsert","type":"subtopic","parentId":"<topic-node-id>","title":"Noun"}
     {"action":"delete","id":"<node-id>"}
 
-Allowed parent levels are enforced by the API. Deleting a node deletes its descendants. Catalog writes do not alter the student UI.
+Allowed parent levels are enforced by the API. Deleting a node deletes its descendants. Setting a node to draft hides it and its descendants from the student catalog. The admin UI can edit existing nodes and assign optional topic/subtopic metadata to manual and CSV-imported questions. These fields are mirrored to D1 when the question is published.
 
 ### Filter published questions
 
