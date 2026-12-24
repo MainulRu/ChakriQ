@@ -200,8 +200,7 @@ function renderInstitutionExams(group){
  bank.querySelectorAll("[data-inst-exam]").forEach(b=>{const g=exams[Number(b.dataset.instExam)];b.onclick=()=>renderBankQuestionList(g.questions,g.exam.name||title,()=>renderInstitutionExams(group))});
 }
 function renderBankQuestionList(items,title,backFn=renderSubjects){
- const getQuestionOrder=q=>{const raw=String(q.questionNumber||"").replace(/[০-৯]/g,d=>String("০১২৩৪৫৬৭৮৯".indexOf(d)));const match=raw.match(/\d+/);return match?Number(match[0]):null};
- const list=items.slice().sort((a,b)=>{const an=getQuestionOrder(a),bn=getQuestionOrder(b);if(an!==null&&bn!==null&&an!==bn)return an-bn;if(an!==null&&bn===null)return -1;if(an===null&&bn!==null)return 1;return String(a.id||"").localeCompare(String(b.id||""),"en",{numeric:true,sensitivity:"base"})});
+ const list=sortQuestionsByAppearance(items.slice().sort((a,b)=>String(b.exam?.date||b.exam?.year||"").localeCompare(String(a.exam?.date||a.exam?.year||""))));
  const optionLabels={A:"ক",B:"খ",C:"গ",D:"ঘ"};
  const readKey="chakriq-read-questions";
  let readSet=new Set();try{readSet=new Set(JSON.parse(localStorage.getItem(readKey)||"[]"))}catch(_){}
