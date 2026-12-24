@@ -593,15 +593,51 @@ $("#syncContentDatabase")?.addEventListener("click",backfillContentDatabase);
 
 
 
+let noticeRows=[];
+function renderNotices(){
+ const box=$("#noticeList");if(!box)return;
+ const term=clean($("#noticeSearch")?.value||"").toLocaleLowerCase();
+ const status=$("#noticeStatusFilter")?.value||"all";
+ const rows=noticeRows.filter(row=>{
+  const x=row.data;
+  return (status==="all"||String(x.status||"draft")===status)&&(!term||[x.title,x.body].some(v=>String(v||"").toLocaleLowerCase().includes(term)));
+ });
+ const published=noticeRows.filter(r=>r.data.status==="published").length;
+ const draft=noticeRows.length-published;
+ const summary=$("#noticeSummary");
+ if(summary)summary.textContent=noticeRows.length.toLocaleString("bn-BD")+"টি নোটিশ · "+published.toLocaleString("bn-BD")+"টি প্রকাশিত · "+draft.toLocaleString("bn-BD")+"টি খসড়া · দেখানো হচ্ছে "+rows.length.toLocaleString("bn-BD")+"টি";
+ if(!rows.length){box.innerHTML='<div class="empty">'+(noticeRows.length?"এই ফিল্টারে কোনো নোটিশ পাওয়া যায়নি।":"এখনো কোনো নোটিশ তৈরি হয়নি।")+'</div>';return}
+ box.innerHTML=rows.map(({id,data:x})=>'<article class="reviewitem notice-item"><span class="tag">'+(x.status==="published"?"প্রকাশিত":"খসড়া")+'</span><h3>'+esc(x.title||"শিরোনাম নেই")+'</h3><p>'+esc((x.body||"").slice(0,240))+'</p><div class="actions"><button class="secondary" data-edit-notice="'+esc(id)+'">সম্পাদনা</button><button class="primary" data-publish-notice="'+esc(id)+'">'+(x.status==="published"?"খসড়া করুন":"প্রকাশ করুন")+'</button><button class="danger" data-delete-notice="'+esc(id)+'">মুছুন</button></div></article>').join("");
+ rows.forEach(({id,data:x,ref})=>{
+  box.querySelector('[data-edit-notice="'+CSS.escape(id)+'"]')?.addEventListener("click",()=>{
+   $("#noticeId").value=id;$("#noticeTitle").value=x.title||"";$("#noticeBody").value=x.body||"";
+   $("#saveNotice").textContent="পরিবর্তন সংরক্ষণ";$("#noticeForm").scrollIntoView({behavior:"smooth"});
+  });
+  box.querySelector('[data-publish-notice="'+CSS.escape(id)+'"]')?.addEventListener("click",async()=>{
+   const next=x.status==="published"?"draft":"published";
+   if(!confirm(next==="published"?"নোটিশটি প্রকাশ করবেন?":"নোটিশটি খসড়া করবেন?"))return;
+   try{await ref.update({status:next,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await loadNotices()}
+   catch(e){msg("#noticeMsg",e.message,true)}
+  });
+  box.querySelector('[data-delete-notice="'+CSS.escape(id)+'"]')?.addEventListener("click",async()=>{
+   if(!confirm("নোটিশটি মুছে ফেলবেন?"))return;
+   try{await ref.delete();await loadNotices()}
+   catch(e){msg("#noticeMsg",e.message,true)}
+  });
+ });
+}
 async function loadNotices(){
  const box=$("#noticeList");if(!box)return;box.textContent="নোটিশ লোড হচ্ছে…";
  try{
   const snap=await db.collection("notices").orderBy("updatedAt","desc").limit(100).get();
-  if(!snap.size){box.innerHTML='<div class="empty">এখনো কোনো নোটিশ তৈরি হয়নি।</div>';return}
-  box.innerHTML=snap.docs.map(d=>{const x=d.data();return '<article class="reviewitem"><span class="tag">'+(x.status==="published"?"প্রকাশিত":"খসড়া")+'</span><h3>'+esc(x.title)+'</h3><p>'+esc((x.body||"").slice(0,240))+'</p><div class="actions"><button class="secondary" data-edit-notice="'+d.id+'">সম্পাদনা</button><button class="primary" data-publish-notice="'+d.id+'">'+(x.status==="published"?"খসড়া করুন":"প্রকাশ করুন")+'</button><button class="danger" data-delete-notice="'+d.id+'">মুছুন</button></div></article>'}).join("");
-  snap.docs.forEach(d=>{const x=d.data();box.querySelector('[data-edit-notice="'+d.id+'"]').onclick=()=>{$("#noticeId").value=d.id;$("#noticeTitle").value=x.title||"";$("#noticeBody").value=x.body||"";$("#saveNotice").textContent="পরিবর্তন সংরক্ষণ";$("#noticeForm").scrollIntoView({behavior:"smooth"})};box.querySelector('[data-publish-notice="'+d.id+'"]').onclick=async()=>{try{await d.ref.update({status:x.status==="published"?"draft":"published",updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await loadNotices()}catch(e){msg("#noticeMsg",e.message,true)}};box.querySelector('[data-delete-notice="'+d.id+'"]').onclick=async()=>{if(!confirm("নোটিশটি মুছে ফেলবেন?"))return;try{await d.ref.delete();await loadNotices()}catch(e){msg("#noticeMsg",e.message,true)}}});
+  noticeRows=snap.docs.map(d=>({id:d.id,ref:d.ref,data:d.data()}));
+  renderNotices();
  }catch(e){box.textContent="নোটিশ লোড হয়নি: "+e.message}
 }
+$("#noticeSearch")?.addEventListener("input",renderNotices);
+$("#noticeStatusFilter")?.addEventListener("change",renderNotices);
+$("#refreshNotices")?.addEventListener("click",loadNotices);
+
 $("#noticeForm")?.addEventListener("submit",async e=>{e.preventDefault();const id=$("#noticeId").value,title=clean($("#noticeTitle").value),body=clean($("#noticeBody").value);if(!title||!body){msg("#noticeMsg","শিরোনাম ও বিস্তারিত লিখুন।",true);return}const data={title,body,status:"draft",updatedAt:firebase.firestore.FieldValue.serverTimestamp()};try{if(id)await db.collection("notices").doc(id).update(data);else await db.collection("notices").add({...data,createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid});msg("#noticeMsg","নোটিশ খসড়া হিসেবে সংরক্ষিত হয়েছে।");e.target.reset();$("#noticeId").value="";$("#saveNotice").textContent="খসড়া সংরক্ষণ";await loadNotices()}catch(err){msg("#noticeMsg","সংরক্ষণ ব্যর্থ: "+err.message,true)}});
 $("#resetNotice")?.addEventListener("click",()=>{$("#noticeForm").reset();$("#noticeId").value="";$("#saveNotice").textContent="খসড়া সংরক্ষণ"});
 
