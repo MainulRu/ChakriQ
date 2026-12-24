@@ -79,6 +79,7 @@ async function ensureContentSchema(env:Env){
   await env.CONTENT_DB.prepare("CREATE INDEX IF NOT EXISTS idx_content_questions_status ON content_questions(status)").run();
   await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS chapter_practice_nodes (id TEXT PRIMARY KEY,parent_id TEXT,type TEXT NOT NULL CHECK(type IN ('subject','chapter','topic','subtopic')),subject_id TEXT NOT NULL,title TEXT NOT NULL,sort_order INTEGER NOT NULL DEFAULT 0,status TEXT NOT NULL DEFAULT 'published' CHECK(status IN ('draft','published')),updated_at TEXT NOT NULL)").run();
   await env.CONTENT_DB.prepare("CREATE INDEX IF NOT EXISTS idx_chapter_practice_parent ON chapter_practice_nodes(parent_id,type,status,sort_order)").run();
+  await env.CONTENT_DB.prepare("CREATE UNIQUE INDEX IF NOT EXISTS idx_chapter_practice_unique_node ON chapter_practice_nodes(COALESCE(parent_id,''),type,subject_id,title)").run();
  })();
  await contentReady;
 }
@@ -183,6 +184,7 @@ async function chapterPracticeCatalogRequest(req:Request,env:Env){
   expectedParent=({chapter:"subject",topic:"chapter",subtopic:"topic"} as Record<string,string>)[type];
   const parent=await env.CONTENT_DB.prepare("SELECT type,subject_id,status FROM chapter_practice_nodes WHERE id=?").bind(parentId).first<any>();
   if(!parent||String(parent.type)!==expectedParent)return respond(req,{success:false,message:"Parent node পাওয়া যায়নি বা স্তর সঠিক নয়।"},400);
+  if(status==="published"&&String(parent.status)!=="published")return respond(req,{success:false,message:"প্রকাশিত node-এর parent-ও প্রকাশিত হতে হবে।"},409);
   subjectId=String(parent.subject_id);
  }
  const id=String(b.id||("cp_"+type[0]+"_"+(await hash(type+"|"+parentId+"|"+subjectId+"|"+title)).slice(0,24)));
