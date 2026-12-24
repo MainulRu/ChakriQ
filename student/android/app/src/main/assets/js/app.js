@@ -21,7 +21,14 @@ function showTests(){home.classList.add("view-hidden");bank.classList.add("view-
 function showNotices(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#noticesView").classList.remove("view-hidden");setNav("");loadStudentNotices();window.scrollTo(0,0)}
 function setNav(key){document.querySelectorAll(".bottom-nav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===key))}
 let publishedSubjectCatalog=[];
-async function renderHomeSubjects(){const host=$("#homeSubjects");if(!host)return;host.innerHTML='<div class="empty-bank">বিষয় লোড হচ্ছে…</div>';try{const all=await loadPublishedQuestions(),groups=new Map();all.forEach(q=>{if(!groups.has(q.subjectId))groups.set(q.subjectId,{id:q.subjectId,name:q.subjectName||q.subjectId,count:0});groups.get(q.subjectId).count++});publishedSubjectCatalog=[...groups.values()].map(g=>{const base=subjects.find(x=>x.id===g.id);return{...(base||{}),...g,icon:base?.icon||"📘",sub:base?.sub||"প্রকাশিত প্রশ্ন",chapters:[...new Set(all.filter(q=>q.subjectId===g.id).map(q=>q.chapter))]}});host.innerHTML=publishedSubjectCatalog.map((g,i)=>'<button class="subject-card tone-card tone-'+(i%6)+'" data-home-sub="'+escapeHTML(g.id)+'"><span class="subject-icon">'+g.icon+'</span><span><b title="'+escapeHTML(g.name)+'">'+escapeHTML(g.name)+'</b><small>'+escapeHTML(g.sub)+'</small></span><span class="subject-count">'+formatOnlyOne(g.count)+' টি প্রশ্ন</span></button>').join("")||'<div class="empty-bank">এখনো কোনো বিষয়ে প্রকাশিত প্রশ্ন নেই।</div>';host.querySelectorAll("[data-home-sub]").forEach(b=>b.onclick=()=>{showBank();renderSubjects().then(()=>openSubject(b.dataset.homeSub))})}catch(error){console.error("Home subjects load failed:",error);host.innerHTML='<div class="empty-bank">বিষয় লোড করা যায়নি। আবার চেষ্টা করুন।</div>'}}
+async function renderHomeSubjects(){
+ const host=$("#homeSubjects");if(!host)return;host.innerHTML='<div class="empty-bank">বিষয় লোড হচ্ছে…</div>';
+ try{
+  const published=await loadPublishedQuestions(),groups=new Map();published.forEach(q=>{if(!groups.has(q.subjectId))groups.set(q.subjectId,{id:q.subjectId,name:subjectLabels[q.subjectId]||q.subjectName||q.subjectId,questions:0}) ;groups.get(q.subjectId).questions++});const visible=[...groups.values()].sort((a,b)=>{const ai=subjects.findIndex(s=>s.id===a.id),bi=subjects.findIndex(s=>s.id===b.id);if(ai>=0||bi>=0)return (ai<0?999:ai)-(bi<0?999:bi);return a.name.localeCompare(b.name,"bn")});
+  host.innerHTML=visible.map((g,i)=>{const base=subjects.find(s=>s.id===g.id);return '<button class="subject-card tone-card tone-'+(i%6)+'" data-home-subject="'+escapeHTML(g.id)+'"><span class="subject-icon">'+(base?.icon||"📘")+'</span><span><b title="'+escapeHTML(g.name)+'">'+escapeHTML(g.name)+'</b><small>'+(base?escapeHTML(base.sub):"প্রকাশিত প্রশ্ন")+'</small></span><span class="subject-count">'+formatOnlyOne(g.questions)+' টি প্রশ্ন</span></button>'}).join("")||'<div class="empty-bank">এখনো কোনো প্রকাশিত প্রশ্নের বিষয় নেই।</div>';
+  host.querySelectorAll("[data-home-subject]").forEach(b=>b.onclick=async()=>{const id=b.dataset.homeSubject;home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();setNav("bank");await renderSubjects();bank.querySelector('[data-subject-id="'+id+'"]')?.click()});
+ }catch(error){console.error("Home subjects load failed:",error);host.innerHTML='<div class="empty-bank">বিষয় লোড করা যায়নি। আবার চেষ্টা করুন।</div>'}
+}
 function renderChapterSubjects(){
  const host=$("#chapterSubjects");if(!host)return;
  const items=[["bn","১. বাংলা","৮০২টি প্রশ্ন"],["en","২. English","১১৫৪৫টি প্রশ্ন"],["gk","৩. সাধারণ জ্ঞান","১৪৯৫টি প্রশ্ন"],["math","৪. গণিত","৮৪৩৬টি প্রশ্ন"],["science","৫. বিজ্ঞান","৮০৯টি প্রশ্ন"],["ict","৬. কম্পিউটার","৬৬৩টি প্রশ্ন"],["mental","৭. মানসিক দক্ষতা","১৬৮টি প্রশ্ন"],["other","অন্যান্য","৮৯১টি প্রশ্ন"]];
@@ -96,7 +103,7 @@ async function renderSubjects(){
    if(!chapterGroups.has(key))chapterGroups.set(key,{subjectId:q.subjectId,subjectName:q.subjectName||q.subjectId,chapter:q.chapter,count:0});
    chapterGroups.get(key).count++;
   });
-  publishedSubjectCatalog=[...groups.values()].map(g=>({...subjects.find(x=>x.id===g.id),...g,icon:subjects.find(x=>x.id===g.id)?.icon||"📘",sub:subjects.find(x=>x.id===g.id)?.sub||"প্রকাশিত প্রশ্ন",chapters:[...g.chapters].sort((x,y)=>x.localeCompare(y,"bn"))}));
+  publishedSubjectCatalog=[...groups.values()].map(g=>({...subjects.find(x=>x.id===g.id),...g,name:subjectLabels[g.id]||subjects.find(x=>x.id===g.id)?.name||g.name,icon:subjects.find(x=>x.id===g.id)?.icon||"📘",sub:subjects.find(x=>x.id===g.id)?.sub||"প্রকাশিত প্রশ্ন",chapters:[...g.chapters].sort((x,y)=>x.localeCompare(y,"bn"))})).sort((a,b)=>{const ai=subjects.findIndex(s=>s.id===a.id),bi=subjects.findIndex(s=>s.id===b.id);if(ai>=0||bi>=0)return (ai<0?999:ai)-(bi<0?999:bi);return a.name.localeCompare(b.name,"bn")});
   const chapterList=[...chapterGroups.values()].sort((x,y)=>x.subjectName.localeCompare(y.subjectName,"bn")||x.chapter.localeCompare(y.chapter,"bn"));
   const subjectHtml=publishedSubjectCatalog.map(g=>'<button class="bank-tile" data-sub="'+escapeHTML(g.id)+'"><span class="tile-symbol">'+g.icon+'</span><span><b>'+escapeHTML(g.name)+'</b><small>মোট প্রশ্ন: '+g.count+'টি</small><small>মোট অধ্যায়: '+g.chapters.size+'টি</small></span></button>').join("");
   const chapterHtml=chapterList.map((g,i)=>'<button class="chapter-tile" type="button" data-bank-chapter="'+i+'"><span class="tile-symbol">'+(i+1)+'</span><span class="chapter-meta"><b>'+escapeHTML(g.chapter)+'</b><small>'+escapeHTML(g.subjectName)+' · '+g.count+'টি প্রশ্ন</small></span><span class="arrow">›</span></button>').join("");
@@ -114,58 +121,94 @@ async function openSubject(id){
  try{
   const all=await loadPublishedQuestions(),items=all.filter(q=>q.subjectId===id);
   if(!items.length){bank.innerHTML=head(escapeHTML(activeSubject.name),"০টি প্রকাশিত প্রশ্ন",true)+'<div class="empty-bank">এই বিষয়ে এখনো কোনো প্রকাশিত MCQ নেই।</div>';bank.querySelector(".view-head .back-btn")?.addEventListener("click",renderSubjects);return}
-  renderSubjectQuestionList(items);
+  renderBankQuestionList(items,activeSubject.name,renderSubjects);
  }catch(error){console.error("Subject questions load failed:",error);bank.innerHTML=head(escapeHTML(activeSubject.name),"প্রশ্ন লোড করা যায়নি",true)+'<div class="empty-bank">আবার চেষ্টা করুন।<br><br><button class="primary-btn" id="retrySubjectQuestions">আবার চেষ্টা করুন</button></div>';$("#goBack").onclick=renderSubjects;$("#retrySubjectQuestions").onclick=()=>{publishedQuestionsCache=null;openSubject(id)}}
 }
 
-function renderSubjectQuestionList(items){
- const labels={A:"ক",B:"খ",C:"গ",D:"ঘ"};
- const cards=items.map((q,i)=>'<article class="mcq-card cq-bank-mcq" data-subject-question="'+escapeHTML(q.id)+'"><div class="question-meta"><span class="meta-chip">'+(i+1)+'.</span><span class="meta-chip">'+escapeHTML(q.chapter)+'</span><span class="meta-chip">'+escapeHTML(q.difficulty||"সাধারণ")+'</span></div><h2 class="question-text">'+formatMathHTML(q.question)+'</h2><div class="answer-list">'+Object.entries(q.options).map(([k,v])=>'<button class="answer-option" type="button" data-subject-answer="'+k+'"><span class="option-key">'+labels[k]+'</span>'+formatMathHTML(v)+'</button>').join("")+'</div><div class="answer-feedback" data-subject-feedback></div></article>').join("");
- bank.innerHTML='<div class="crumbs"><button id="crumbBank">প্রশ্ন ব্যাংক</button> / '+escapeHTML(activeSubject.name)+'</div>'+head(escapeHTML(activeSubject.name),formatBengaliNumber(items.length)+'টি প্রকাশিত MCQ · সব প্রশ্ন',true)+'<label class="cq-answer-privacy"><input type="checkbox" id="cqHideAnswers"><span>🙈 উত্তর লুকিয়ে পড়ুন</span><small>নিজে ভেবে উত্তর দিন, পরে মিলিয়ে নিন</small></label><div class="cq-question-stack">'+cards+'</div>';
- $("#goBack").onclick=renderSubjects;$("#crumbBank").onclick=renderSubjects;
+function renderBankQuestionList(items,title,backFn=renderSubjects){
+ const list=sortQuestionsByAppearance(items.slice().sort((a,b)=>String(b.exam?.date||b.exam?.year||"").localeCompare(String(a.exam?.date||a.exam?.year||""))));
+ const optionLabels={A:"ক",B:"খ",C:"গ",D:"ঘ"};
+ const readKey="chakriq-read-questions";
+ let readSet=new Set();try{readSet=new Set(JSON.parse(localStorage.getItem(readKey)||"[]"))}catch(_){}
+ const subjectsInList=[...new Set(list.map(q=>q.subjectId))];
+ const tabs='<div class="cq-question-filters"><nav class="cq-question-subjects"><button class="active" data-qsubject="all">সব</button>'+subjectsInList.map(id=>'<button data-qsubject="'+escapeHTML(id)+'">'+escapeHTML(subjectLabels[id]||list.find(q=>q.subjectId===id)?.subjectName||id)+'</button>').join("")+'</nav><nav class="cq-read-tabs"><button class="active" data-read-filter="all">All</button><button data-read-filter="read">Read</button><button data-read-filter="unread">Unread</button></nav></div>';
+ const cards=list.map((q,i)=>{const appearances=questionExamAppearances(q);const count=appearances.length;const shown=appearances.slice(0,3);const extra=Math.max(0,count-shown.length);return '<article class="mcq-card cq-bank-mcq" data-qid="'+escapeHTML(q.id)+'" data-subject="'+escapeHTML(q.subjectId)+'" data-read="'+(readSet.has(q.id)?"read":"unread")+'"><div class="cq-mcq-top"><span class="cq-question-number">'+formatBengaliNumber(i+1)+'.</span><span class="cq-appearance-count">📌 '+formatOnlyOne(count)+' টি পরীক্ষায়</span></div><h3 class="cq-question-title">'+formatMathHTML(q.question)+'</h3><div class="cq-question-content"><div class="answer-list">'+Object.entries(q.options).map(([k,v])=>'<button class="answer-option" type="button" data-answer="'+k+'"><span class="option-key">'+optionLabels[k]+'</span>'+formatMathHTML(v)+'</button>').join("")+'</div><button class="cq-answer-hint" type="button" data-answer-hint="'+escapeHTML(q.id)+'" hidden>👁️ উত্তর দেখতে চাপুন</button><div class="answer-feedback" data-feedback-for="'+escapeHTML(q.id)+'"></div><section class="cq-exam-history"><h4>📋 যে পরীক্ষায় এসেছে:</h4>'+(shown.length?shown.map((e,ei)=>'<div class="cq-exam-history-item">'+escapeHTML([displayExamName(e),displayExamYear(e),e.stage].filter(Boolean).join(' - ').replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]))+'</div>').join(""):'<div class="cq-exam-history-empty">পরীক্ষার তথ্য যোগ করা হয়নি</div>')+(extra?'<button class="cq-more-exams" type="button" data-more-exams="'+escapeHTML(q.id)+'">+ আরও '+formatOnlyOne(extra)+' টি পরীক্ষা</button>':'')+'</section></div></article>'}).join("");
+ bank.innerHTML='<div class="crumbs"><button id="backBankDashboard">প্রশ্ন ব্যাংক</button> / '+escapeHTML(title)+'</div>'+head(escapeHTML(title),formatBengaliNumber(list.length)+"টি প্রকাশিত MCQ · সব অপশন খোলা আছে") + tabs + '<label class="cq-answer-privacy"><input type="checkbox" id="cqHideAnswers"><span>🙈 উত্তর লুকিয়ে পড়ুন</span><small>নিজে ভেবে উত্তর দিন, পরে মিলিয়ে নিন</small></label>' +(list.length?'<div class="cq-question-stack">'+cards+'</div>':'<div class="empty-bank">এই বিভাগে প্রশ্ন নেই।</div>');
+ $("#backBankDashboard").onclick=backFn;
  let hideAnswers=false;
  const privacyToggle=bank.querySelector("#cqHideAnswers");
- const revealDirectAnswer=async card=>{
-  if(hideAnswers||card.__answerKeyLoading)return;
-  const q=items.find(x=>x.id===card.dataset.subjectQuestion),feedback=card.querySelector("[data-subject-feedback]");
+ const revealDirectAnswer=async (card,forceReveal=false)=>{
+  if((hideAnswers&&!forceReveal)||card.__answerKeyLoading)return;
+  const q=list.find(x=>x.id===card.dataset.qid),feedback=card.querySelector(".answer-feedback");
   if(!q||!feedback)return;
   if(!cqUser){feedback.className="answer-feedback show bad";feedback.textContent="সঠিক উত্তর দেখতে আগে লগইন করুন।";return}
   card.__answerKeyLoading=true;
   try{
    const correct=card.__correctOption||await loadQuestionAnswerKey(q.id);card.__correctOption=correct;
-   if(hideAnswers||!card.isConnected)return;
-   card.querySelectorAll("[data-subject-answer]").forEach(x=>x.classList.remove("correct","wrong"));
-   card.querySelector('[data-subject-answer="'+correct+'"]')?.classList.add("correct");
+   if((hideAnswers&&!forceReveal)||!card.isConnected)return;
+   card.querySelectorAll("[data-answer]").forEach(x=>x.classList.remove("correct","wrong"));
+   card.querySelector('[data-answer="'+correct+'"]')?.classList.add("correct");
    feedback.className="answer-feedback show";
-   feedback.innerHTML="সঠিক উত্তর: "+escapeHTML(labels[correct]||correct)+" — "+escapeHTML(q.options[correct]||"")+'<div class="explanation"><b>ব্যাখ্যা:</b> '+formatMathHTML(q.explanation||"এই প্রশ্নের ব্যাখ্যা এখনো যোগ করা হয়নি।")+'</div>';
-   card.__hideAnswer=()=>{card.querySelectorAll("[data-subject-answer]").forEach(x=>x.classList.remove("correct","wrong"));feedback.className="answer-feedback";feedback.textContent=""};
+   feedback.innerHTML="সঠিক উত্তর: "+escapeHTML(optionLabels[correct]||correct)+" — "+escapeHTML(q.options[correct]||"")+'<div class="explanation"><b>ব্যাখ্যা:</b> '+formatMathHTML(q.explanation||"এই প্রশ্নের ব্যাখ্যা এখনো যোগ করা হয়নি।")+'</div>';
+   card.__hideAnswer=()=>{card.querySelectorAll("[data-answer]").forEach(x=>x.classList.remove("correct","wrong"));feedback.className="answer-feedback";feedback.textContent=""};
    card.__revealDirectAnswer=revealDirectAnswer;
   }catch(error){if(!hideAnswers&&card.isConnected){feedback.className="answer-feedback show bad";feedback.textContent=error.message}}
   finally{card.__answerKeyLoading=false}
  };
- privacyToggle?.addEventListener("change",()=>{hideAnswers=privacyToggle.checked;bank.querySelectorAll("[data-subject-question]").forEach(card=>{if(hideAnswers)card.__hideAnswer?.();else if(card.__revealAnswer)card.__revealAnswer();else card.__revealDirectAnswer?.(card)})});
+ privacyToggle?.addEventListener("change",()=>{hideAnswers=privacyToggle.checked;bank.querySelectorAll(".cq-bank-mcq").forEach(card=>{const hint=card.querySelector("[data-answer-hint]");if(hint)hint.hidden=!hideAnswers;if(hideAnswers)card.__hideAnswer?.();else if(card.__revealAnswer)card.__revealAnswer();else card.__revealDirectAnswer?.(card)})});
  // Unchecked mode: start loading every answer immediately; do not wait for scroll visibility.
- bank.querySelectorAll("[data-subject-question]").forEach(card=>{card.__revealDirectAnswer=revealDirectAnswer;revealDirectAnswer(card)});
- bank.querySelectorAll("[data-subject-question]").forEach(card=>card.querySelectorAll("[data-subject-answer]").forEach(button=>button.onclick=async()=>{
-  const q=items.find(x=>x.id===card.dataset.subjectQuestion),feedback=card.querySelector("[data-subject-feedback]");
+ bank.querySelectorAll(".cq-bank-mcq").forEach(card=>{card.__revealDirectAnswer=revealDirectAnswer;revealDirectAnswer(card)});
+ const subjectNav=bank.querySelector(".cq-question-subjects");
+ if(subjectNav){
+  const rail=document.createElement("div");
+  rail.className="cq-subject-scroll";
+  const prev=document.createElement("button"),next=document.createElement("button");
+  prev.type=next.type="button";
+  prev.className="cq-subject-arrow cq-subject-prev";next.className="cq-subject-arrow cq-subject-next";
+  prev.setAttribute("aria-label","আগের বিষয়");next.setAttribute("aria-label","পরের বিষয়");
+  prev.textContent="‹";next.textContent="›";
+  subjectNav.before(rail);rail.append(prev,subjectNav,next);
+  const sync=()=>{
+   if(!rail.isConnected){observer?.disconnect();return;}
+   const max=Math.max(0,subjectNav.scrollWidth-subjectNav.clientWidth);
+   const mobile=window.matchMedia("(max-width: 580px)").matches;
+   rail.classList.toggle("has-overflow",mobile&&max>2);
+   prev.hidden=!mobile||max<=2||subjectNav.scrollLeft<=1;
+   next.hidden=!mobile||max<=2||subjectNav.scrollLeft>=max-1;
+  };
+  const move=direction=>subjectNav.scrollBy({left:direction*subjectNav.clientWidth*.65,behavior:"smooth"});
+  prev.addEventListener("click",()=>move(-1));next.addEventListener("click",()=>move(1));
+  subjectNav.addEventListener("scroll",sync,{passive:true});
+  const observer=typeof ResizeObserver!=="undefined"?new ResizeObserver(sync):null;
+  observer?.observe(rail);observer?.observe(subjectNav);
+  requestAnimationFrame(sync);
+ }
+ const applyFilters=()=>{const subject=bank.querySelector("[data-qsubject].active")?.dataset.qsubject||"all",read=bank.querySelector("[data-read-filter].active")?.dataset.readFilter||"all";bank.querySelectorAll(".cq-bank-mcq").forEach(card=>{card.hidden=(subject!=="all"&&card.dataset.subject!==subject)||(read!=="all"&&card.dataset.read!==read)})};
+ bank.querySelectorAll("[data-qsubject]").forEach(b=>b.onclick=()=>{bank.querySelectorAll("[data-qsubject]").forEach(x=>x.classList.toggle("active",x===b));applyFilters()});
+ bank.querySelectorAll("[data-read-filter]").forEach(b=>b.onclick=()=>{bank.querySelectorAll("[data-read-filter]").forEach(x=>x.classList.toggle("active",x===b));applyFilters()});
+ bank.querySelectorAll("[data-answer-hint]").forEach(b=>b.onclick=()=>{const card=b.closest(".cq-bank-mcq");if(card)revealDirectAnswer(card,true)});
+ bank.querySelectorAll("[data-more-exams]").forEach(b=>b.onclick=()=>{const q=list.find(x=>x.id===b.dataset.moreExams);if(!q)return;const history=b.closest(".cq-exam-history");history.querySelectorAll(".cq-exam-history-item").forEach(x=>x.remove());history.insertAdjacentHTML("beforeend",sortExamAppearances(q.examAppearances?.length?q.examAppearances:(q.exam?[q.exam]:[])).slice(3).map(e=>'<div class="cq-exam-history-item">'+escapeHTML([displayExamName(e),displayExamYear(e),e.stage].filter(Boolean).join(" - ").replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]))+'</div>').join(""));b.remove()});
+ bank.querySelectorAll(".cq-bank-mcq [data-answer]").forEach(b=>b.onclick=async()=>{
+  const card=b.closest(".cq-bank-mcq"),q=list.find(x=>x.id===card?.dataset.qid),feedback=card?.querySelector(".answer-feedback");
   if(!q||!feedback)return;
   if(!cqUser){feedback.className="answer-feedback show bad";feedback.textContent="উত্তর যাচাই ও ইতিহাস সংরক্ষণ করতে আগে লগইন করুন।";openAuth();return}
-  card.querySelectorAll("[data-subject-answer]").forEach(x=>x.disabled=true);feedback.className="answer-feedback show";feedback.textContent="উত্তর যাচাই হচ্ছে…";
+  card.querySelectorAll("[data-answer]").forEach(x=>x.disabled=true);feedback.className="answer-feedback show";feedback.textContent="উত্তর যাচাই হচ্ছে…";
   const revealResult=()=>{
-   const correct=card.__correctOption||"",right=!!card.__answerRight;
-   card.querySelectorAll("[data-subject-answer]").forEach(x=>{x.classList.remove("correct","wrong");if(x.dataset.subjectAnswer===correct)x.classList.add("correct")});
+   const right=!!card.__answerRight,correct=card.__correctOption||"";
+   b.classList.add(right?"correct":"wrong");if(!right&&correct)card.querySelector('[data-answer="'+correct+'"]')?.classList.add("correct");
    feedback.className="answer-feedback show "+(right?"good":"bad");
-   feedback.innerHTML=(right?"সঠিক উত্তর!":"আপনার নির্বাচিত উত্তর সঠিক নয়।")+'<div class="explanation"><b>সঠিক উত্তর: '+escapeHTML(labels[correct]||correct)+'</b><br><b>ব্যাখ্যা:</b> '+formatMathHTML(q.explanation||"এই প্রশ্নের ব্যাখ্যা এখনো যোগ করা হয়নি।")+'</div>';
+   feedback.innerHTML=(right?"সঠিক উত্তর!":correct?"সঠিক উত্তর: "+escapeHTML(optionLabels[correct]||correct)+" — "+escapeHTML(q.options[correct]||""):"উত্তরটি সঠিক হয়নি।")+'<div class="explanation"><b>ব্যাখ্যা:</b> '+formatMathHTML(q.explanation||"এই প্রশ্নের ব্যাখ্যা এখনো যোগ করা হয়নি।")+'</div>';
    card.__revealAnswer=revealResult;
   };
-  card.__hideAnswer=()=>{card.querySelectorAll("[data-subject-answer]").forEach(x=>x.classList.remove("correct","wrong"));feedback.className="answer-feedback show";feedback.textContent="আপনার উত্তর নির্বাচন করা হয়েছে। উপরের “উত্তর লুকিয়ে পড়ুন” বন্ধ করলে সঠিক উত্তর ও ব্যাখ্যা দেখা যাবে।"};
+  card.__hideAnswer=()=>{b.classList.remove("correct","wrong");card.querySelectorAll("[data-answer]").forEach(x=>x.classList.remove("correct","wrong"));feedback.className="answer-feedback show";feedback.textContent="আপনার উত্তর নির্বাচন করা হয়েছে। উপরের “উত্তর লুকিয়ে পড়ুন” বন্ধ করলে সঠিক উত্তর ও ব্যাখ্যা দেখা যাবে।"};
   try{
-   const token=await cqUser.getIdToken(),response=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/check-answer",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({questionId:q.id,selectedOption:button.dataset.subjectAnswer})}),data=await response.json().catch(()=>({}));
-   if(!response.ok||!data.success)throw Error(data.message||"উত্তর যাচাই করা যায়নি।");
+   const idToken=await cqUser.getIdToken(),r=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/check-answer",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({questionId:q.id,selectedOption:b.dataset.answer})}),data=await r.json().catch(()=>({}));
+   if(!r.ok||!data.success)throw Error(data.message||"উত্তর যাচাই করা যায়নি।");
    card.__answerRight=!!data.isCorrect;card.__correctOption=data.correctOption||"";if(card.__correctOption)cqAnswerKeyCache.set(q.id,card.__correctOption);
    revealResult();
-  }catch(error){console.error("Subject answer check failed:",error);feedback.className="answer-feedback show bad";feedback.textContent=error.message;card.querySelectorAll("[data-subject-answer]").forEach(x=>x.disabled=false)}
- }));
+   card.dataset.read="read";try{readSet.add(q.id);localStorage.setItem(readKey,JSON.stringify([...readSet]))}catch(_){}
+  }catch(error){console.error("Answer check failed:",error);feedback.className="answer-feedback show bad";feedback.textContent=error.message;card.querySelectorAll("[data-answer]").forEach(x=>x.disabled=false)}
+ });
 
 }
 
