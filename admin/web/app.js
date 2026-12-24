@@ -971,6 +971,7 @@ function dashboardStatsApi(){
  finally{clearTimeout(timer)}
 }
 async function countAllStudents(){let total=0,pageToken="";do{const data=await studentApi({action:"list",...(pageToken?{pageToken}:{})});total+=data.students.filter(student=>!student.admin).length;pageToken=data.nextPageToken||"";}while(pageToken);return total;}
+let dashboardBackfillAttempted=false;
 async function loadAdminOverview(){
  const ids=["dashPublishedQuestions","dashDraftQuestions","dashReviewQuestions","dashPublishedTests","dashDraftTests","dashPublishedCirculars","dashDraftCirculars","dashPublishedNotices","dashDraftNotices","dashSubjects","dashChapters","dashStudents"];
  const stamp=$("#dashboardUpdatedAt"),refresh=$("#refreshDashboard");
@@ -979,7 +980,12 @@ async function loadAdminOverview(){
  ids.forEach(id=>{const n=$("#"+id);if(n)n.textContent="…"});
  const values=Object.fromEntries(ids.map(id=>[id,null]));let failure="";
  try{
-  const [stats,students]=await Promise.all([dashboardStatsApi(),countAllStudents().catch(e=>{failure="শিক্ষার্থী: "+(e.message||e);return null})]);
+  let stats=await dashboardStatsApi();
+  if(!dashboardBackfillAttempted&&["dashPublishedTests","dashDraftTests","dashPublishedCirculars","dashDraftCirculars","dashPublishedNotices","dashDraftNotices"].some(id=>stats[id]===null||stats[id]===undefined)){
+   dashboardBackfillAttempted=true;
+   try{await backfillDashboardContentApi();stats=await dashboardStatsApi()}catch(backfillError){failure="D1 পূর্ণ ব্যাকফিল হয়নি: "+(backfillError.message||backfillError)}
+  }
+  const students=await countAllStudents().catch(e=>{failure+=(failure?" · ":"")+"শিক্ষার্থী: "+(e.message||e);return null});
   Object.assign(values,stats);values.dashStudents=students;
   ids.forEach(id=>{const n=$("#"+id);if(n)n.textContent=values[id]===null||values[id]===undefined?"—":Number(values[id]).toLocaleString("bn-BD")});
   const pendingIds=["dashDraftQuestions","dashReviewQuestions","dashDraftTests","dashDraftCirculars","dashDraftNotices"],pendingNode=$("#dashPending");
