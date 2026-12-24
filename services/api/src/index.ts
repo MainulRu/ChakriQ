@@ -69,7 +69,13 @@ async function firestoreGet(env:Env,path:string){
 function fsString(doc:any,key:string){return doc?.fields?.[key]?.stringValue||""}
 let contentReady:Promise<void>|null=null;
 async function ensureContentSchema(env:Env){
- if(!contentReady)contentReady=(async()=>{await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS content_questions (id TEXT PRIMARY KEY,question_json TEXT NOT NULL,status TEXT NOT NULL,updated_at TEXT NOT NULL)").run();await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS content_answers (question_id TEXT PRIMARY KEY REFERENCES content_questions(id) ON DELETE CASCADE,correct_option_key TEXT NOT NULL CHECK(correct_option_key IN ('A','B','C','D')),updated_at TEXT NOT NULL)").run();await env.CONTENT_DB.prepare("CREATE INDEX IF NOT EXISTS idx_content_questions_status ON content_questions(status)").run()})();
+ if(!contentReady)contentReady=(async()=>{
+  await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS content_questions (id TEXT PRIMARY KEY,question_json TEXT NOT NULL,status TEXT NOT NULL,updated_at TEXT NOT NULL)").run();
+  await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS content_answers (question_id TEXT PRIMARY KEY REFERENCES content_questions(id) ON DELETE CASCADE,correct_option_key TEXT NOT NULL CHECK(correct_option_key IN ('A','B','C','D')),updated_at TEXT NOT NULL)").run();
+  await env.CONTENT_DB.prepare("CREATE INDEX IF NOT EXISTS idx_content_questions_status ON content_questions(status)").run();
+  await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS chapter_practice_nodes (id TEXT PRIMARY KEY,parent_id TEXT,type TEXT NOT NULL CHECK(type IN ('subject','chapter','topic','subtopic')),subject_id TEXT NOT NULL,title TEXT NOT NULL,sort_order INTEGER NOT NULL DEFAULT 0,status TEXT NOT NULL DEFAULT 'published' CHECK(status IN ('draft','published')),updated_at TEXT NOT NULL)").run();
+  await env.CONTENT_DB.prepare("CREATE INDEX IF NOT EXISTS idx_chapter_practice_parent ON chapter_practice_nodes(parent_id,type,status,sort_order)").run();
+ })();
  await contentReady;
 }
 async function syncContent(req:Request,env:Env){
@@ -89,7 +95,7 @@ async function syncContent(req:Request,env:Env){
   }
   const q=item.question,key=String(item.correctOptionKey||"");
   if(!q||typeof q!=="object"||Array.isArray(q)||q.status!=="published"||q.answerKeySeparated!==true||Object.prototype.hasOwnProperty.call(q,"correctOptionKey")||!["A","B","C","D"].includes(key)||typeof q.questionText!=="string"||!q.questionText.trim()||typeof q.subjectId!=="string"||typeof q.chapter!=="string"||!q.options||!["A","B","C","D"].every(k=>typeof q.options[k]==="string"&&q.options[k].trim()))return respond(req,{success:false,message:"প্রকাশিত প্রশ্ন বা আলাদা উত্তরমালার তথ্য সঠিক নয়।"},400);
-  const updatedAt=new Date().toISOString(),safeQuestion={questionText:q.questionText,subjectId:q.subjectId,subject:String(q.subject||""),chapter:q.chapter,options:q.options,explanation:String(q.explanation||""),difficulty:String(q.difficulty||""),exam:q.exam&&typeof q.exam==="object"?q.exam:null,examCategory:String(q.examCategory||""),examAppearances:Array.isArray(q.examAppearances)?q.examAppearances:[],questionNumber:String(q.questionNumber||""),status:"published",answerKeySeparated:true};
+  const updatedAt=new Date().toISOString(),safeQuestion={questionText:q.questionText,subjectId:q.subjectId,subject:String(q.subject||""),chapter:q.chapter,topicId:String(q.topicId||""),topic:String(q.topic||""),subtopicId:String(q.subtopicId||""),subtopic:String(q.subtopic||""),options:q.options,explanation:String(q.explanation||""),difficulty:String(q.difficulty||""),exam:q.exam&&typeof q.exam==="object"?q.exam:null,examCategory:String(q.examCategory||""),examAppearances:Array.isArray(q.examAppearances)?q.examAppearances:[],questionNumber:String(q.questionNumber||""),status:"published",answerKeySeparated:true};
   statements.push(env.CONTENT_DB.prepare("INSERT INTO content_questions(id,question_json,status,updated_at) VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET question_json=excluded.question_json,status=excluded.status,updated_at=excluded.updated_at").bind(id,JSON.stringify(safeQuestion),"published",updatedAt));
   statements.push(env.CONTENT_DB.prepare("INSERT INTO content_answers(question_id,correct_option_key,updated_at) VALUES(?,?,?) ON CONFLICT(question_id) DO UPDATE SET correct_option_key=excluded.correct_option_key,updated_at=excluded.updated_at").bind(id,key,updatedAt));
  }
@@ -112,21 +118,93 @@ async function d1Answer(env:Env,id:string){
 export function bearerToken(header:string){const match=header.match(/^Bearer\s+(.+)$/i);return match?.[1]||null}
 
 
+
+async function seedChapterPracticeCatalog(env:Env){
+ const result=await env.CONTENT_DB.prepare("SELECT DISTINCT json_extract(question_json,'$.subjectId') AS subject_id,json_extract(question_json,'$.subject') AS subject_title,json_extract(question_json,'$.chapter') AS chapter_title,json_extract(question_json,'$.topic') AS topic_title,json_extract(question_json,'$.subtopic') AS subtopic_title FROM content_questions WHERE status='published'").all<any>();
+ const statements:any[]=[];
+ for(const row of result.results||[]){
+  const subjectId=String(row.subject_id||"").trim(),subjectTitle=String(row.subject_title||subjectId).trim(),chapterTitle=String(row.chapter_title||"").trim();
+  if(!subjectId||!chapterTitle)continue;
+  const subjectNodeId="cp_s_"+(await hash("subject|"+subjectId)).slice(0,24);
+  const chapterNodeId="cp_c_"+(await hash("chapter|"+subjectId+"|"+chapterTitle)).slice(0,24);
+  const now=new Date().toISOString();
+  statements.push(env.CONTENT_DB.prepare("INSERT OR IGNORE INTO chapter_practice_nodes(id,parent_id,type,subject_id,title,sort_order,status,updated_at) VALUES(?,NULL,'subject',?,?,0,'published',?)").bind(subjectNodeId,subjectId,subjectTitle||subjectId,now));
+  statements.push(env.CONTENT_DB.prepare("INSERT OR IGNORE INTO chapter_practice_nodes(id,parent_id,type,subject_id,title,sort_order,status,updated_at) VALUES(?,?,'chapter',?,?,0,'published',?)").bind(chapterNodeId,subjectNodeId,subjectId,chapterTitle,now));
+  const topicTitle=String(row.topic_title||"").trim();
+  if(topicTitle){
+   const topicNodeId="cp_t_"+(await hash("topic|"+subjectId+"|"+chapterTitle+"|"+topicTitle)).slice(0,24);
+   statements.push(env.CONTENT_DB.prepare("INSERT OR IGNORE INTO chapter_practice_nodes(id,parent_id,type,subject_id,title,sort_order,status,updated_at) VALUES(?,?,'topic',?,?,0,'published',?)").bind(topicNodeId,chapterNodeId,subjectId,topicTitle,now));
+   const subtopicTitle=String(row.subtopic_title||"").trim();
+   if(subtopicTitle){
+    const subtopicNodeId="cp_st_"+(await hash("subtopic|"+subjectId+"|"+chapterTitle+"|"+topicTitle+"|"+subtopicTitle)).slice(0,24);
+    statements.push(env.CONTENT_DB.prepare("INSERT OR IGNORE INTO chapter_practice_nodes(id,parent_id,type,subject_id,title,sort_order,status,updated_at) VALUES(?,?,'subtopic',?,?,0,'published',?)").bind(subtopicNodeId,topicNodeId,subjectId,subtopicTitle,now));
+   }
+  }
+ }
+ if(statements.length)await env.CONTENT_DB.batch(statements);
+}
+async function chapterPracticeCatalogRequest(req:Request,env:Env){
+ const token=bearerToken(req.headers.get("Authorization")||"");
+ if(!token)return respond(req,{success:false,message:"লগইন প্রয়োজন।"},401);
+ const who=await firebaseUser(env,token);
+ if(!who)return respond(req,{success:false,message:"লগইন সেশন মেয়াদোত্তীর্ণ।"},401);
+ const b=await body(req),action=String(b.action||"list");
+ await ensureContentSchema(env);
+ if(action==="list"){
+  await seedChapterPracticeCatalog(env);
+  const result=await env.CONTENT_DB.prepare("SELECT id,parent_id,type,subject_id,title,sort_order,status FROM chapter_practice_nodes WHERE status='published' ORDER BY type,sort_order,title").all<any>();
+  const nodes=(result.results||[]).map((x:any)=>({id:String(x.id),parentId:x.parent_id?String(x.parent_id):null,type:String(x.type),subjectId:String(x.subject_id),title:String(x.title),sortOrder:Number(x.sort_order)||0}));
+  const byId=new Map(nodes.map((x:any)=>[x.id,{...x,children:[]} ]));
+  const tree:any[]=[];
+  for(const node of nodes){const item=byId.get(node.id);if(node.parentId&&byId.has(node.parentId))byId.get(node.parentId).children.push(item);else if(node.type==="subject")tree.push(item)}
+  return respond(req,{success:true,nodes,tree,source:"cloudflare-d1"});
+ }
+ if(!who.admin)return respond(req,{success:false,message:"শুধু অনুমোদিত Admin সূচিপত্র পরিবর্তন করতে পারবেন।"},403);
+ if(action==="delete"){
+  const id=String(b.id||"");
+  if(!/^cp_[A-Za-z0-9_-]{8,80}$/.test(id))return respond(req,{success:false,message:"সূচিপত্রের ID সঠিক নয়।"},400);
+  await env.CONTENT_DB.prepare("WITH RECURSIVE descendants(id) AS (SELECT id FROM chapter_practice_nodes WHERE id=? UNION ALL SELECT n.id FROM chapter_practice_nodes n JOIN descendants d ON n.parent_id=d.id) DELETE FROM chapter_practice_nodes WHERE id IN (SELECT id FROM descendants)").bind(id).run();
+  return respond(req,{success:true,action:"delete",id});
+ }
+ if(action!=="upsert")return respond(req,{success:false,message:"অনুরোধের ধরন সঠিক নয়।"},400);
+ const type=String(b.type||""),title=String(b.title||"").trim(),parentId=b.parentId==null?"":String(b.parentId),status=String(b.status||"published"),sortOrder=Number(b.sortOrder)||0;
+ if(!["subject","chapter","topic","subtopic"].includes(type)||!title||title.length>120||!["draft","published"].includes(status)||!Number.isInteger(sortOrder)||Math.abs(sortOrder)>100000)return respond(req,{success:false,message:"বিষয়/অধ্যায়/টপিকের তথ্য সঠিক নয়।"},400);
+ let subjectId="",expectedParent="";
+ if(type==="subject"){
+  if(parentId)return respond(req,{success:false,message:"বিষয়ের parent থাকবে না।"},400);
+  subjectId=String(b.subjectId||"").trim();
+  if(!/^[A-Za-z0-9_-]{1,100}$/.test(subjectId))return respond(req,{success:false,message:"Subject ID সঠিক নয়।"},400);
+ }else{
+  if(!/^cp_[A-Za-z0-9_-]{8,80}$/.test(parentId))return respond(req,{success:false,message:"Parent ID প্রয়োজন।"},400);
+  expectedParent=({chapter:"subject",topic:"chapter",subtopic:"topic"} as Record<string,string>)[type];
+  const parent=await env.CONTENT_DB.prepare("SELECT type,subject_id,status FROM chapter_practice_nodes WHERE id=?").bind(parentId).first<any>();
+  if(!parent||String(parent.type)!==expectedParent)return respond(req,{success:false,message:"Parent node পাওয়া যায়নি বা স্তর সঠিক নয়।"},400);
+  subjectId=String(parent.subject_id);
+ }
+ const id=String(b.id||("cp_"+type[0]+"_"+(await hash(type+"|"+parentId+"|"+subjectId+"|"+title)).slice(0,24)));
+ if(!/^cp_[A-Za-z0-9_-]{8,80}$/.test(id))return respond(req,{success:false,message:"Node ID সঠিক নয়।"},400);
+ const now=new Date().toISOString();
+ await env.CONTENT_DB.prepare("INSERT INTO chapter_practice_nodes(id,parent_id,type,subject_id,title,sort_order,status,updated_at) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET parent_id=excluded.parent_id,type=excluded.type,subject_id=excluded.subject_id,title=excluded.title,sort_order=excluded.sort_order,status=excluded.status,updated_at=excluded.updated_at").bind(id,parentId||null,type,subjectId,title,sortOrder,status,now).run();
+ return respond(req,{success:true,action:"upsert",node:{id,parentId:parentId||null,type,subjectId,title,sortOrder,status}});
+}
+
 async function publishedQuestionsRequest(req:Request,env:Env){
  const idToken=bearerToken(req.headers.get("Authorization")||"");
  if(!idToken)return respond(req,{success:false,message:"প্রশ্ন দেখতে লগইন করুন।"},401);
  const who=await firebaseUser(env,idToken);
  if(!who)return respond(req,{success:false,message:"লগইন সেশন মেয়াদোত্তীর্ণ। আবার লগইন করুন।"},401);
- const b=await body(req),subjectId=String(b.subjectId||""),chapter=String(b.chapter||"");
- if(subjectId.length>100||chapter.length>200)return respond(req,{success:false,message:"বিষয় বা অধ্যায়ের নাম সঠিক নয়।"},400);
+ const b=await body(req),subjectId=String(b.subjectId||""),chapter=String(b.chapter||""),topicId=String(b.topicId||""),subtopicId=String(b.subtopicId||"");
+ if(subjectId.length>100||chapter.length>200||topicId.length>100||subtopicId.length>100)return respond(req,{success:false,message:"বিষয়, অধ্যায় বা টপিকের নাম সঠিক নয়।"},400);
  await ensureContentSchema(env);
  let sql="SELECT id,question_json FROM content_questions WHERE status='published'";
  const args:any[]=[];
  if(subjectId){sql+=" AND json_extract(question_json,'$.subjectId')=?";args.push(subjectId)}
  if(chapter){sql+=" AND json_extract(question_json,'$.chapter')=?";args.push(chapter)}
+ if(topicId){sql+=" AND json_extract(question_json,'$.topicId')=?";args.push(topicId)}
+ if(subtopicId){sql+=" AND json_extract(question_json,'$.subtopicId')=?";args.push(subtopicId)}
  sql+=" ORDER BY id LIMIT 1000";
  const result=await env.CONTENT_DB.prepare(sql).bind(...args).all<any>();
- const rows=(result.results||[]).map((row:any)=>{const q=JSON.parse(row.question_json||"{}");return{id:String(row.id),subjectId:String(q.subjectId||""),subjectName:String(q.subject||""),chapter:String(q.chapter||""),question:String(q.questionText||""),options:{A:String(q.options?.A||""),B:String(q.options?.B||""),C:String(q.options?.C||""),D:String(q.options?.D||"")},explanation:String(q.explanation||""),difficulty:String(q.difficulty||""),exam:q.exam||null,examCategory:String(q.examCategory||""),examAppearances:Array.isArray(q.examAppearances)?q.examAppearances:(q.exam?[q.exam]:[]),questionNumber:String(q.questionNumber||"")}}).filter((q:any)=>q.subjectId&&q.chapter&&q.question&&["A","B","C","D"].every(k=>q.options[k]));
+ const rows=(result.results||[]).map((row:any)=>{const q=JSON.parse(row.question_json||"{}");return{id:String(row.id),subjectId:String(q.subjectId||""),subjectName:String(q.subject||""),chapter:String(q.chapter||""),topicId:String(q.topicId||""),topic:String(q.topic||""),subtopicId:String(q.subtopicId||""),subtopic:String(q.subtopic||""),question:String(q.questionText||""),options:{A:String(q.options?.A||""),B:String(q.options?.B||""),C:String(q.options?.C||""),D:String(q.options?.D||"")},explanation:String(q.explanation||""),difficulty:String(q.difficulty||""),exam:q.exam||null,examCategory:String(q.examCategory||""),examAppearances:Array.isArray(q.examAppearances)?q.examAppearances:(q.exam?[q.exam]:[]),questionNumber:String(q.questionNumber||"")}}).filter((q:any)=>q.subjectId&&q.chapter&&q.question&&["A","B","C","D"].every(k=>q.options[k]));
  return respond(req,{success:true,rows,source:"cloudflare-d1"});
 }
 
@@ -433,7 +511,7 @@ async function paymentRequest(req:Request,env:Env){
  return respond(req,{success:false,message:"অনুরোধের ধরন সঠিক নয়।"},400);
 }
 
-export default {async fetch(req:Request,env:Env){const u=new URL(req.url);if(req.method==="OPTIONS"){const origin=req.headers.get("Origin");return origin&&ALLOWED_ORIGINS.includes(origin)?respond(req,{success:true}):out({success:false,error:"ORIGIN_NOT_ALLOWED"},403);}const origin=req.headers.get("Origin");if(origin&&!ALLOWED_ORIGINS.includes(origin))return respond(req,{success:false,error:"ORIGIN_NOT_ALLOWED"},403);if(req.method==="GET"&&u.pathname==="/health")return respond(req,{success:true,service:"chakriq-auth-otp",environment:env.APP_ENV||"development",status:"running",passwordReset:"email-otp"});const route=u.pathname==="/auth/password-reset/send-otp"?"send":u.pathname==="/auth/password-reset/verify-otp"?"verify":u.pathname==="/auth/password-reset/complete"?"complete":u.pathname==="/questions/check-answer"?"answer":u.pathname==="/questions/answer-key"?"answerkey":u.pathname==="/practice/history"?"history":u.pathname==="/questions/list"?"questionlist":u.pathname==="/tests/start"?"teststart":u.pathname==="/tests/submit"?"test":u.pathname==="/questions/smart-import"?"import":u.pathname==="/content/sync"?"content":u.pathname==="/admin/students"?"students":u.pathname==="/admin/roles"?"roles":u.pathname==="/payments"?"payments":null;if(req.method!=="POST"||!route)return respond(req,{success:false,error:"NOT_FOUND"},404);try{// TEMPORARY TAIL DEBUG: original rate-limit guard (restore after testing):
+export default {async fetch(req:Request,env:Env){const u=new URL(req.url);if(req.method==="OPTIONS"){const origin=req.headers.get("Origin");return origin&&ALLOWED_ORIGINS.includes(origin)?respond(req,{success:true}):out({success:false,error:"ORIGIN_NOT_ALLOWED"},403);}const origin=req.headers.get("Origin");if(origin&&!ALLOWED_ORIGINS.includes(origin))return respond(req,{success:false,error:"ORIGIN_NOT_ALLOWED"},403);if(req.method==="GET"&&u.pathname==="/health")return respond(req,{success:true,service:"chakriq-auth-otp",environment:env.APP_ENV||"development",status:"running",passwordReset:"email-otp"});const route=u.pathname==="/auth/password-reset/send-otp"?"send":u.pathname==="/auth/password-reset/verify-otp"?"verify":u.pathname==="/auth/password-reset/complete"?"complete":u.pathname==="/questions/check-answer"?"answer":u.pathname==="/questions/answer-key"?"answerkey":u.pathname==="/practice/history"?"history":u.pathname==="/questions/list"?"questionlist":u.pathname==="/tests/start"?"teststart":u.pathname==="/tests/submit"?"test":u.pathname==="/questions/smart-import"?"import":u.pathname==="/content/sync"?"content":u.pathname==="/chapter-practice/catalog"?"catalog":u.pathname==="/admin/students"?"students":u.pathname==="/admin/roles"?"roles":u.pathname==="/payments"?"payments":null;if(req.method!=="POST"||!route)return respond(req,{success:false,error:"NOT_FOUND"},404);try{// TEMPORARY TAIL DEBUG: original rate-limit guard (restore after testing):
 // if(!await limited(req,env,route==="send"?"send":route==="verify"?"verify":route==="content"||route==="questionlist"?"content":route==="import"?"import":"answer"))return respond(req,{success:false,message:"Too many requests. Please wait and try again."},429);
 // TEMPORARY: rate limiting disabled for testing; restore the guard above after verification.
-if(route==="send")return await sendOtp(req,env);if(route==="verify")return await verifyOtp(req,env);if(route==="answer")return await checkAnswer(req,env);if(route==="answerkey")return await questionAnswerKeyRequest(req,env);if(route==="history")return await practiceHistoryRequest(req,env);if(route==="questionlist")return await publishedQuestionsRequest(req,env);if(route==="import")return await smartImport(req,env);if(route==="content")return await syncContent(req,env);if(route==="teststart")return await startModelTest(req,env);if(route==="test")return await submitModelTest(req,env);if(route==="students")return await adminStudentRequest(req,env);if(route==="roles")return await adminRoleRequest(req,env);if(route==="payments")return await paymentRequest(req,env);return await complete(req,env)}catch(e){const detail=e instanceof Error?{name:e.name,message:e.message,stack:e.stack}:String(e);console.error("ChakriQ API error",JSON.stringify(detail));const m=e instanceof Error?e.message:"";if(m==="BODY_SIZE")return respond(req,{success:false,message:"Request body is too large."},413);if(m==="BAD_JSON")return respond(req,{success:false,message:"Invalid JSON."},400);return respond(req,{success:false,message:"The request could not be completed. Please try again later."},500)}}};
+if(route==="send")return await sendOtp(req,env);if(route==="verify")return await verifyOtp(req,env);if(route==="answer")return await checkAnswer(req,env);if(route==="answerkey")return await questionAnswerKeyRequest(req,env);if(route==="history")return await practiceHistoryRequest(req,env);if(route==="questionlist")return await publishedQuestionsRequest(req,env);if(route==="catalog")return await chapterPracticeCatalogRequest(req,env);if(route==="import")return await smartImport(req,env);if(route==="content")return await syncContent(req,env);if(route==="teststart")return await startModelTest(req,env);if(route==="test")return await submitModelTest(req,env);if(route==="students")return await adminStudentRequest(req,env);if(route==="roles")return await adminRoleRequest(req,env);if(route==="payments")return await paymentRequest(req,env);return await complete(req,env)}catch(e){const detail=e instanceof Error?{name:e.name,message:e.message,stack:e.stack}:String(e);console.error("ChakriQ API error",JSON.stringify(detail));const m=e instanceof Error?e.message:"";if(m==="BODY_SIZE")return respond(req,{success:false,message:"Request body is too large."},413);if(m==="BAD_JSON")return respond(req,{success:false,message:"Invalid JSON."},400);return respond(req,{success:false,message:"The request could not be completed. Please try again later."},500)}}};
