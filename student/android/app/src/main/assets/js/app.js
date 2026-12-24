@@ -275,6 +275,7 @@ async function openChapter(i,backFn=renderSubjects){
   renderQuestion(chapter,items,0);
  }catch(error){console.error("Question bank load failed:",error);chapterFrame(chapter,"প্রশ্ন লোড করা যায়নি।",'<div class="empty-bank">প্রশ্ন ব্যাংকের সঙ্গে সংযোগ করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।<br><br><button class="primary-btn" id="retryQuestions">আবার চেষ্টা করুন</button></div>' ,backFn);$("#retryQuestions").onclick=()=>{publishedQuestionsCache=null;openChapter(i,backFn)}}
 }
+const subjectLabels={bn:"বাংলা",en:"English",math:"গণিত",gk:"সাধারণ জ্ঞান",science:"সাধারণ বিজ্ঞান",ict:"কম্পিউটার ও ICT",mental:"মানসিক দক্ষতা",mental_ability:"মানসিক দক্ষতা",ethics:"নৈতিকতা ও মূল্যবোধ",geography:"ভূগোল ও পরিবেশ",aptitude:"Aptitude",iq:"IQ"};
 function displayExamName(e){const raw=String(e?.name||"").trim();const m=raw.match(/^(\d+)(?:st|nd|rd|th|তম)?\s*(?:BCS|বিসিএস)$/i);if(!m)return raw;const bn=m[1].replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);return bn+"তম BCS"}
 function questionExamAppearances(q){const items=[...(Array.isArray(q?.examAppearances)?q.examAppearances:[]),...(q?.exam?[q.exam]:[])];return sortExamAppearances(items)}
 function questionAppearanceCount(q){return questionExamAppearances(q).length}
