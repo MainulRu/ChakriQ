@@ -639,13 +639,8 @@ html[data-theme="dark"] .home-chapter-section .home-chapter-subject-title small,
 .subject-grid .subject-card small{display:none!important}
 .subject-grid .subject-card{gap:0}
 
-/* Match home subject question-count placement to chapter cards. */
-.subject-grid .subject-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-height:70px;padding:12px 14px}
-.subject-grid .subject-card .subject-count{position:static;display:block;margin:0;max-width:100%;min-width:0;white-space:normal;overflow:visible;text-overflow:clip;text-align:left;font-size:11px;font-weight:500;line-height:1.35;color:#5f6878}
-@media(max-width:520px){.subject-grid .subject-card{min-height:69px;padding:11px 12px}.subject-grid .subject-card .subject-count{font-size:11px}}
-
-
-/* Keep homepage practice cards compact; prevent grid row stretching. */
+/* Restore the original home practice-card layout: question count at the bottom. */
 .subject-grid{align-items:start;grid-auto-rows:min-content}
-.subject-grid .subject-card{height:auto;min-height:70px;align-self:start;box-sizing:border-box}
-@media(max-width:520px){.subject-grid .subject-card{height:auto;min-height:69px}}
+.subject-grid .subject-card{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:0;height:auto;min-height:70px;padding:12px 13px 29px;align-self:start;box-sizing:border-box}
+.subject-grid .subject-card .subject-count{position:absolute;right:10px;bottom:7px;display:block;margin:0;max-width:calc(100% - 20px);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;font-size:10px;font-weight:700;line-height:1.3;color:var(--cq-accent)}
+@media(max-width:520px){.subject-grid .subject-card{min-height:69px;padding:11px 9px 27px}.subject-grid .subject-card .subject-count{right:9px;bottom:6px;font-size:9px}}
