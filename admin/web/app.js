@@ -841,9 +841,13 @@ let studentRows=[],studentNextPage="";
 function studentDate(value){const n=Number(value);if(!n)return "তথ্য নেই";const d=new Date(n);return Number.isNaN(d.getTime())?"তথ্য নেই":new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(d)}
 async function studentApi(payload){const idToken=await user.getIdToken(),r=await fetch(STUDENT_ADMIN_API,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+idToken},body:JSON.stringify(payload)}),d=await r.json().catch(()=>({}));if(!r.ok||!d.success)throw Error(d.message||"অনুরোধ সম্পন্ন হয়নি।");return d}
 function renderStudents(){
- const box=$("#studentList"),term=clean($("#studentSearch").value).toLocaleLowerCase();
- const rows=studentRows.filter(x=>[x.email,x.displayName,x.uid].join(" ").toLocaleLowerCase().includes(term));
- $("#studentSummary").textContent=studentRows.length.toLocaleString("bn-BD")+" জন অ্যাকাউন্ট লোড হয়েছে";
+ const box=$("#studentList"),term=clean($("#studentSearch").value).toLocaleLowerCase(),filter=$("#studentStatusFilter")?.value||"all";
+ const rows=studentRows.filter(x=>{
+  const matchesText=[x.email,x.displayName,x.uid].join(" ").toLocaleLowerCase().includes(term);
+  const matchesStatus=filter==="all"||(filter==="admin"&&x.admin)||(filter==="blocked"&&!x.admin&&x.disabled)||(filter==="active"&&!x.admin&&!x.disabled)||(filter==="unverified"&&!x.admin&&!x.emailVerified);
+  return matchesText&&matchesStatus;
+ });
+ $("#studentSummary").textContent=rows.length.toLocaleString("bn-BD")+" / "+studentRows.length.toLocaleString("bn-BD")+" জন দেখানো হচ্ছে";
  box.innerHTML=rows.length?rows.map(x=>'<article class="reviewitem"><span class="tag">'+(x.admin?"প্রশাসক · সুরক্ষিত":x.disabled?"Blocked":"সক্রিয়")+'</span><h3>'+esc(x.displayName||x.email||"নাম নেই")+'</h3><p>'+esc(x.email||"ইমেইল নেই")+' · '+(x.emailVerified?"ইমেইল যাচাইকৃত":"ইমেইল যাচাই হয়নি")+'</p><p>অ্যাকাউন্ট: '+esc(studentDate(x.createdAt))+' · সর্বশেষ লগইন: '+esc(studentDate(x.lastLoginAt))+'</p><small>UID: '+esc(x.uid)+'</small><div class="actions">'+(x.admin?'': '<button class="'+(x.disabled?"primary":"danger")+'" data-student-status="'+esc(x.uid)+'" data-disabled="'+(!x.disabled)+'">'+(x.disabled?"আনব্লক করুন":"Block করুন")+'</button>')+'</div></article>').join(""):'<div class="empty">এই অনুসন্ধানে কোনো অ্যাকাউন্ট পাওয়া যায়নি।</div>';
  box.querySelectorAll("[data-student-status]").forEach(b=>b.onclick=async()=>{const x=studentRows.find(v=>v.uid===b.dataset.studentStatus),next=b.dataset.disabled==="true";if(!x||!confirm((next?"এই শিক্ষার্থীর লগইন বন্ধ করবেন?":"এই শিক্ষার্থীর লগইন আবার চালু করবেন?")+" "+(x.email||x.uid)))return;b.disabled=true;try{await studentApi({action:"status",uid:x.uid,disabled:next});x.disabled=next;msg("#studentMsg",next?"শিক্ষার্থী অ্যাকাউন্ট Block হয়েছে।":"শিক্ষার্থী অ্যাকাউন্ট Unblock হয়েছে।");renderStudents()}catch(e){msg("#studentMsg",e.message,true);b.disabled=false}});
  $("#loadMoreStudents").hidden=!studentNextPage;
@@ -856,6 +860,7 @@ async function loadStudents(reset=true){
 $("#refreshStudents")?.addEventListener("click",()=>loadStudents(true));
 $("#loadMoreStudents")?.addEventListener("click",()=>loadStudents(false));
 $("#studentSearch")?.addEventListener("input",renderStudents);
+$("#studentStatusFilter")?.addEventListener("change",renderStudents);
 
 
 async function firestoreCount(query){
