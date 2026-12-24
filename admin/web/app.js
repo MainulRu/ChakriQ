@@ -616,12 +616,12 @@ function renderNotices(){
   box.querySelector('[data-publish-notice="'+CSS.escape(id)+'"]')?.addEventListener("click",async()=>{
    const next=x.status==="published"?"draft":"published";
    if(!confirm(next==="published"?"নোটিশটি প্রকাশ করবেন?":"নোটিশটি খসড়া করবেন?"))return;
-   try{await ref.update({status:next,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await loadNotices()}
+   try{await ref.update({status:next,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await syncDashboardDoc("notices",id,{...x,status:next});await loadNotices()}
    catch(e){msg("#noticeMsg",e.message,true)}
   });
   box.querySelector('[data-delete-notice="'+CSS.escape(id)+'"]')?.addEventListener("click",async()=>{
    if(!confirm("নোটিশটি মুছে ফেলবেন?"))return;
-   try{await ref.delete();await loadNotices()}
+   try{await ref.delete();await syncDashboardDoc("notices",id,null,"delete");await loadNotices()}
    catch(e){msg("#noticeMsg",e.message,true)}
   });
  });
@@ -638,7 +638,7 @@ $("#noticeSearch")?.addEventListener("input",renderNotices);
 $("#noticeStatusFilter")?.addEventListener("change",renderNotices);
 $("#refreshNotices")?.addEventListener("click",loadNotices);
 
-$("#noticeForm")?.addEventListener("submit",async e=>{e.preventDefault();const id=$("#noticeId").value,title=clean($("#noticeTitle").value),body=clean($("#noticeBody").value);if(!title||!body){msg("#noticeMsg","শিরোনাম ও বিস্তারিত লিখুন।",true);return}const data={title,body,status:"draft",updatedAt:firebase.firestore.FieldValue.serverTimestamp()};try{if(id)await db.collection("notices").doc(id).update(data);else await db.collection("notices").add({...data,createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid});msg("#noticeMsg","নোটিশ খসড়া হিসেবে সংরক্ষিত হয়েছে।");e.target.reset();$("#noticeId").value="";$("#saveNotice").textContent="খসড়া সংরক্ষণ";await loadNotices()}catch(err){msg("#noticeMsg","সংরক্ষণ ব্যর্থ: "+err.message,true)}});
+$("#noticeForm")?.addEventListener("submit",async e=>{e.preventDefault();const id=$("#noticeId").value,title=clean($("#noticeTitle").value),body=clean($("#noticeBody").value);if(!title||!body){msg("#noticeMsg","শিরোনাম ও বিস্তারিত লিখুন।",true);return}const data={title,body,status:"draft",updatedAt:firebase.firestore.FieldValue.serverTimestamp()};try{if(id){await db.collection("notices").doc(id).update(data);const existing=noticeRows.find(row=>row.id===id)?.data||{};await syncDashboardDoc("notices",id,{...existing,...data})}else{const ref=await db.collection("notices").add({...data,createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid});await syncDashboardDoc("notices",ref.id,data)}msg("#noticeMsg","নোটিশ খসড়া হিসেবে সংরক্ষিত হয়েছে।");e.target.reset();$("#noticeId").value="";$("#saveNotice").textContent="খসড়া সংরক্ষণ";await loadNotices()}catch(err){msg("#noticeMsg","সংরক্ষণ ব্যর্থ: "+err.message,true)}});
 $("#resetNotice")?.addEventListener("click",()=>{$("#noticeForm").reset();$("#noticeId").value="";$("#saveNotice").textContent="খসড়া সংরক্ষণ"});
 
 $("#notificationForm")?.addEventListener("submit",async e=>{
@@ -723,8 +723,8 @@ function renderModelTests(){
  box.innerHTML=rows.map(x=>'<article class="reviewitem"><span class="tag">'+(x.status==="published"?"প্রকাশিত":"খসড়া")+'</span><h3>'+esc(x.title)+'</h3><p>'+Number(x.questionIds?.length||0)+'টি প্রশ্ন · '+Number(x.durationMinutes||0)+' মিনিট</p><div class="actions"><button class="secondary" data-edit-test="'+esc(x.id)+'">সম্পাদনা</button><button class="primary" data-publish-test="'+esc(x.id)+'">'+(x.status==="published"?"খসড়া করুন":"প্রকাশ করুন")+'</button><button class="danger" data-delete-test="'+esc(x.id)+'">মুছুন</button></div></article>').join("");
  rows.forEach(x=>{
   box.querySelector('[data-edit-test="'+CSS.escape(x.id)+'"]').onclick=async()=>{$("#modelTestId").value=x.id;$("#modelTestTitle").value=x.title||"";$("#modelTestDuration").value=x.durationMinutes||30;$("#modelTestDescription").value=x.description||"";await loadModelQuestionPicker(x.questionIds||[]);$("#saveModelTest").textContent="পরিবর্তন সংরক্ষণ";$("#modelTestForm").scrollIntoView({behavior:"smooth"})};
-  box.querySelector('[data-publish-test="'+CSS.escape(x.id)+'"]').onclick=async()=>{const next=x.status==="published"?"draft":"published";if(!confirm(next==="published"?"মডেল টেস্টটি শিক্ষার্থীদের জন্য প্রকাশ করবেন?":"মডেল টেস্টটি আবার খসড়া করবেন?"))return;try{await db.collection("modelTests").doc(x.id).update({status:next,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await loadModelTests()}catch(e){msg("#modelTestMsg",e.message,true)}};
-  box.querySelector('[data-delete-test="'+CSS.escape(x.id)+'"]').onclick=async()=>{if(!confirm("মডেল টেস্টটি মুছে ফেলবেন?"))return;try{await db.collection("modelTests").doc(x.id).delete();await loadModelTests()}catch(e){msg("#modelTestMsg",e.message,true)}};
+  box.querySelector('[data-publish-test="'+CSS.escape(x.id)+'"]').onclick=async()=>{const next=x.status==="published"?"draft":"published";if(!confirm(next==="published"?"মডেল টেস্টটি শিক্ষার্থীদের জন্য প্রকাশ করবেন?":"মডেল টেস্টটি আবার খসড়া করবেন?"))return;try{await db.collection("modelTests").doc(x.id).update({status:next,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await syncDashboardDoc("modelTests",x.id,{...x,status:next});await loadModelTests()}catch(e){msg("#modelTestMsg",e.message,true)}};
+  box.querySelector('[data-delete-test="'+CSS.escape(x.id)+'"]').onclick=async()=>{if(!confirm("মডেল টেস্টটি মুছে ফেলবেন?"))return;try{await db.collection("modelTests").doc(x.id).delete();await syncDashboardDoc("modelTests",x.id,null,"delete");await loadModelTests()}catch(e){msg("#modelTestMsg",e.message,true)}};
  });
 }
 async function loadModelTests(){
@@ -743,7 +743,7 @@ $("#modelTestForm")?.addEventListener("submit",async e=>{
  e.preventDefault();const id=$("#modelTestId").value,title=clean($("#modelTestTitle").value),durationMinutes=Number($("#modelTestDuration").value),questionIds=[...$("#modelQuestionPicker").querySelectorAll('input[type="checkbox"]:checked')].map(x=>x.value);
  if(!title||!Number.isInteger(durationMinutes)||durationMinutes<1||durationMinutes>240||!questionIds.length||questionIds.length>100){msg("#modelTestMsg","নাম, ১–২৪০ মিনিট সময় এবং ১–১০০টি প্রশ্ন নির্বাচন করুন।",true);return}
  const data={title,durationMinutes,description:clean($("#modelTestDescription").value),questionIds,status:"draft",updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
- try{if(id)await db.collection("modelTests").doc(id).update(data);else await db.collection("modelTests").add({...data,createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid});msg("#modelTestMsg","মডেল টেস্ট খসড়া হিসেবে সংরক্ষিত হয়েছে।");e.target.reset();$("#modelTestId").value="";$("#modelTestDuration").value=30;$("#saveModelTest").textContent="মডেল টেস্ট খসড়া করুন";await loadModelQuestionPicker();await loadModelTests()}catch(err){msg("#modelTestMsg","সংরক্ষণ ব্যর্থ: "+err.message,true)}
+ try{if(id){await db.collection("modelTests").doc(id).update(data);await syncDashboardDoc("modelTests",id,{...(modelTestRows.find(x=>x.id===id)||{}),...data})}else{const ref=await db.collection("modelTests").add({...data,createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid});await syncDashboardDoc("modelTests",ref.id,{...data,status:"draft"})}msg("#modelTestMsg","মডেল টেস্ট খসড়া হিসেবে সংরক্ষিত হয়েছে।");e.target.reset();$("#modelTestId").value="";$("#modelTestDuration").value=30;$("#saveModelTest").textContent="মডেল টেস্ট খসড়া করুন";await loadModelQuestionPicker();await loadModelTests()}catch(err){msg("#modelTestMsg","সংরক্ষণ ব্যর্থ: "+err.message,true)}
 });
 $("#resetModelTest")?.addEventListener("click",()=>{$("#modelTestForm").reset();$("#modelTestId").value="";$("#modelTestDuration").value=30;$("#saveModelTest").textContent="মডেল টেস্ট খসড়া করুন";loadModelQuestionPicker()});
 
@@ -771,8 +771,8 @@ function renderCirculars(){
  box.innerHTML=filtered.map(({id,x})=>'<article class="reviewitem circular-item"><span class="tag">'+(x.status==="published"?"প্রকাশিত":"খসড়া")+'</span><h3>'+esc(x.title||"নাম নেই")+'</h3><p>'+esc(x.organization||"প্রতিষ্ঠান উল্লেখ নেই")+' · '+esc(x.location||"কর্মস্থল উল্লেখ নেই")+'</p><p>শেষ তারিখ: '+esc(x.deadline||"উল্লেখ নেই")+'</p><div class="actions"><button class="secondary" data-edit-circular="'+esc(id)+'">সম্পাদনা</button><button class="primary" data-publish-circular="'+esc(id)+'">'+(x.status==="published"?"খসড়া করুন":"প্রকাশ করুন")+'</button><button class="danger" data-delete-circular="'+esc(id)+'">মুছুন</button></div></article>').join("");
  filtered.forEach(({id,x,ref})=>{
   box.querySelector('[data-edit-circular="'+CSS.escape(id)+'"]').onclick=()=>{$("#circularId").value=id;$("#circularTitle").value=x.title||"";$("#circularOrg").value=x.organization||"";$("#circularLocation").value=x.location||"";$("#circularDeadline").value=x.deadline||"";$("#circularDescription").value=x.description||"";$("#circularUrl").value=x.applyUrl||"";$("#saveCircular").textContent="পরিবর্তন সংরক্ষণ";$("#circularForm").scrollIntoView({behavior:"smooth"})};
-  box.querySelector('[data-publish-circular="'+CSS.escape(id)+'"]').onclick=async()=>{const next=x.status==="published"?"draft":"published";if(!confirm(next==="published"?"এই বিজ্ঞপ্তিটি প্রকাশ করবেন?":"এই বিজ্ঞপ্তিটি খসড়া করবেন?"))return;try{await ref.update({status:next,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await loadCirculars()}catch(e){msg("#circularMsg","পরিবর্তন ব্যর্থ: "+e.message,true)}};
-  box.querySelector('[data-delete-circular="'+CSS.escape(id)+'"]').onclick=async()=>{if(!confirm("এই বিজ্ঞপ্তিটি মুছে ফেলবেন?"))return;try{await ref.delete();await loadCirculars()}catch(e){msg("#circularMsg",e.message,true)}};
+  box.querySelector('[data-publish-circular="'+CSS.escape(id)+'"]').onclick=async()=>{const next=x.status==="published"?"draft":"published";if(!confirm(next==="published"?"এই বিজ্ঞপ্তিটি প্রকাশ করবেন?":"এই বিজ্ঞপ্তিটি খসড়া করবেন?"))return;try{await ref.update({status:next,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await syncDashboardDoc("jobCirculars",id,{...x,status:next});await loadCirculars()}catch(e){msg("#circularMsg","পরিবর্তন ব্যর্থ: "+e.message,true)}};
+  box.querySelector('[data-delete-circular="'+CSS.escape(id)+'"]').onclick=async()=>{if(!confirm("এই বিজ্ঞপ্তিটি মুছে ফেলবেন?"))return;try{await ref.delete();await syncDashboardDoc("jobCirculars",id,null,"delete");await loadCirculars()}catch(e){msg("#circularMsg",e.message,true)}};
  });
 }
 async function loadCirculars(){
@@ -792,7 +792,7 @@ $("#circularForm")?.addEventListener("submit",async e=>{
  if(!title||!organization){msg("#circularMsg","পদের নাম ও প্রতিষ্ঠানের নাম দিন।",true);return}
  if(applyUrl&&!/^https:\/\//i.test(applyUrl)){msg("#circularMsg","আবেদনের লিংক অবশ্যই https দিয়ে শুরু হতে হবে।",true);return}
  const data={title,organization,location:clean($("#circularLocation").value),deadline:clean($("#circularDeadline").value),description:clean($("#circularDescription").value),applyUrl,status:"draft",updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
- try{if(id)await db.collection("jobCirculars").doc(id).update(data);else await db.collection("jobCirculars").add({...data,createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid});msg("#circularMsg","বিজ্ঞপ্তি খসড়া হিসেবে সংরক্ষিত হয়েছে।");e.target.reset();$("#circularId").value="";$("#saveCircular").textContent="খসড়া সংরক্ষণ";await loadCirculars()}catch(err){msg("#circularMsg","সংরক্ষণ ব্যর্থ: "+err.message,true)}
+ try{if(id){await db.collection("jobCirculars").doc(id).update(data);const existing=circularRows.find(row=>row.id===id)?.x||{};await syncDashboardDoc("jobCirculars",id,{...existing,...data})}else{const ref=await db.collection("jobCirculars").add({...data,createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:user.uid});await syncDashboardDoc("jobCirculars",ref.id,data)}msg("#circularMsg","বিজ্ঞপ্তি খসড়া হিসেবে সংরক্ষিত হয়েছে।");e.target.reset();$("#circularId").value="";$("#saveCircular").textContent="খসড়া সংরক্ষণ";await loadCirculars()}catch(err){msg("#circularMsg","সংরক্ষণ ব্যর্থ: "+err.message,true)}
 });
 $("#resetCircular")?.addEventListener("click",()=>{$("#circularForm").reset();$("#circularId").value="";$("#saveCircular").textContent="খসড়া সংরক্ষণ"});
 
@@ -945,7 +945,22 @@ $("#studentSearch")?.addEventListener("input",renderStudents);
 $("#studentStatusFilter")?.addEventListener("change",renderStudents);
 
 
-async function dashboardStatsApi(){
+async async function syncDashboardDoc(collection,id,data,action="upsert"){
+ try{
+  const token=await user.getIdToken();
+  const response=await fetch("https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/admin/dashboard/sync",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+token},body:JSON.stringify({collection,id,data,action})});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||!result.success)console.warn("D1 dashboard sync pending",collection,id,result.message||response.status);
+ }catch(error){console.warn("D1 dashboard sync pending",collection,id,error)}
+}
+async function backfillDashboardContentApi(){
+ const token=await user.getIdToken();
+ const response=await fetch("https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/admin/dashboard/backfill",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+token},body:"{}"});
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok||!result.success)throw Error(result.message||"D1 backfill সম্পন্ন হয়নি।");
+ return result;
+}
+function dashboardStatsApi(){
  const idToken=await user.getIdToken(),controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
  try{
   const response=await fetch("https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/admin/dashboard/stats",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+idToken},body:"{}",signal:controller.signal});
