@@ -500,3 +500,11 @@ html[data-theme="dark"] .home-topic-row{border-color:#403651}
 .chapter-view-head>div{gap:0;justify-content:center;min-width:0}
 .chapter-view-head>div>h1{margin:0;line-height:1.15}
 .chapter-view-head>div>p{margin:0;line-height:1.25}
+
+/* Answer privacy toggle */
+.cq-answer-privacy{display:flex;align-items:center;gap:9px;flex-wrap:wrap;width:100%;max-width:820px;margin:12px auto 14px;padding:10px 13px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--navy);font-size:13px;font-weight:700;cursor:pointer}
+.cq-answer-privacy input{width:17px;height:17px;margin:0;accent-color:#168bd8;flex:0 0 auto}
+.cq-answer-privacy small{width:100%;padding-left:26px;color:var(--muted);font-size:11px;font-weight:400}
+.cq-reveal-answer{display:block;margin:10px 0 0;padding:9px 13px;border:1px solid #cfe4f6;border-radius:9px;background:#eff8ff;color:#145a91;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+html[data-theme="dark"] .cq-answer-privacy{background:#142235;border-color:#293b50;color:#e5efff}
+html[data-theme="dark"] .cq-reveal-answer{background:#17304a;border-color:#31506d;color:#a9d8ff}
