@@ -46,14 +46,15 @@ function renderChapterSubjects(){
  const items=[["bn","১. বাংলা","৮০২টি প্রশ্ন"],["en","২. English","১১৫৪৫টি প্রশ্ন"],["gk","৩. সাধারণ জ্ঞান","১৪৯৫টি প্রশ্ন"],["math","৪. গণিত","৮৪৩৬টি প্রশ্ন"],["science","৫. বিজ্ঞান","৮০৯টি প্রশ্ন"],["ict","৬. কম্পিউটার","৬৬৩টি প্রশ্ন"],["mental","৭. মানসিক দক্ষতা","১৬৮টি প্রশ্ন"],["other","অন্যান্য","৮৯১টি প্রশ্ন"]];
  host.innerHTML=items.map((x,i)=>'<button type="button" class="subject-picker-card tone-'+i+'" data-chapter-subject="'+x[0]+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></button>').join("");
  host.querySelectorAll("[data-chapter-subject]").forEach(b=>b.onclick=async()=>{
-  const id=b.dataset.chapterSubject;if(id==="bn"){showBanglaIndex();return}
+  const id=b.dataset.chapterSubject;if(id==="bn"){showBanglaIndex();return}if(id==="en"){showEnglishIndex();return}
   home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();setNav("bank");await renderSubjects();
   const target=bank.querySelector('[data-subject-id="'+id+'"]');if(target)target.click();
  });
 }
 function showBanglaIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#banglaIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0)}
+function showEnglishIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#englishIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0)}
 function renderHomeChapters(){
- const host=$("#homeChapters");if(!host)return;
+ const host=$("#homeChapters"),englishHost=$("#homeEnglishChapters");if(!host||!englishHost)return;
  const subjects=[
   {title:"বাংলা ব্যাকরণ",count:"৬টি সাব টপিক · ৫২৯টি প্রশ্ন",chapters:[
    {no:"১.১",title:"ভাষা ও ব্যাকরণের ধারণা",desc:"৪টি টপিক",topics:[["১.১.১","ভাষার উৎপত্তি",""],["১.১.২","সাধু-চলিত রীতি",""],["১.১.৩","উপভাষা",""],["১.১.৪","ব্যাকরণের ভাগ",""]]},
@@ -101,7 +102,9 @@ function renderHomeChapters(){
   ]}
  ];
  const topicHTML=(t)=>'<details class="home-subtopic-card"><summary><span class="home-chapter-symbol">'+t[0]+'</span><span class="home-subtopic-copy"><b>'+t[1]+'</b><small>'+t[2]+'</small></span><span class="home-chapter-chevron">›</span></summary></details>';
- host.innerHTML=subjects.map((subject,si)=>'<section class="home-chapter-subject parbei-subject"><details '+(si<=1?'open':'')+'><summary class="home-chapter-subject-head"><span class="home-chapter-subject-icon">▤</span><span class="home-chapter-subject-title"><b>'+subject.title+'</b><small>'+subject.count+'</small></span><span class="home-chapter-chevron">⌄</span></summary><div class="home-chapter-subject-body">'+subject.chapters.map(ch=>'<details class="home-chapter-item" '+(["১.১","২.২"].includes(ch.no)?'open':'')+'><summary><span class="home-chapter-symbol">'+ch.no+'</span><span class="home-chapter-copy"><b>'+ch.title+'</b><small>'+ch.desc+'</small></span><span class="home-chapter-chevron">›</span></summary>'+(ch.topics?'<div class="home-subtopic-topics">'+ch.topics.map(topicHTML).join("")+'</div>':'')+'</details>').join("")+'</div></details></section>').join("");
+ const renderGroups=(groups)=>groups.map((subject,si)=>'<section class="home-chapter-subject parbei-subject"><details '+(si<=1?'open':'')+'><summary class="home-chapter-subject-head"><span class="home-chapter-subject-icon">▤</span><span class="home-chapter-subject-title"><b>'+subject.title+'</b><small>'+subject.count+'</small></span><span class="home-chapter-chevron">⌄</span></summary><div class="home-chapter-subject-body">'+subject.chapters.map(ch=>'<details class="home-chapter-item" '+(["১.১","২.২"].includes(ch.no)?'open':'')+'><summary><span class="home-chapter-symbol">'+ch.no+'</span><span class="home-chapter-copy"><b>'+ch.title+'</b><small>'+ch.desc+'</small></span><span class="home-chapter-chevron">›</span></summary>'+(ch.topics?'<div class="home-subtopic-topics">'+ch.topics.map(topicHTML).join("")+'</div>':'')+'</details>').join("")+'</div></details></section>').join("");
+ host.innerHTML=renderGroups(subjects.slice(0,2));
+ englishHost.innerHTML=renderGroups(subjects.slice(2));
 }
 function head(title,desc,back=true,extraClass=""){return '<div class="view-head '+extraClass+'">'+(back?'<button class="back-btn" id="goBack" type="button" aria-label="ফিরে যান">‹</button>':'')+'<div><h1>'+title+'</h1><p>'+desc+'</p></div></div>'}
 const cqAnswerKeyCache=new Map(),cqAnswerKeyPending=new Map(),cqAnswerKeyQueue=[];
@@ -552,6 +555,7 @@ renderHomeSubjects();
 renderChapterSubjects();
 renderHomeChapters();
 $("#backToSubjects")?.addEventListener("click",()=>{showHome();$("#homeSubjects")?.scrollIntoView({block:"center",behavior:"smooth"})});
+$("#backToSubjectsEnglish")?.addEventListener("click",()=>{showHome();$("#chapterSubjects")?.scrollIntoView({block:"center",behavior:"smooth"})});
 $("#openLiveExam")?.addEventListener("click",showTests);
 $("#openFullSyllabus")?.addEventListener("click",showBank);
 $("#openMorePreparation")?.addEventListener("click",showBank);
