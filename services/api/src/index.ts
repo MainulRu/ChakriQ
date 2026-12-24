@@ -132,13 +132,11 @@ async function questionAnswerKeyRequest(req:Request,env:Env){
  let question:any;
  try{question=await firestoreGet(env,"questions/"+encodeURIComponent(id))}
  catch(error){if(!(error instanceof Error)||error.message!=="FIRESTORE_READ_FAILED:429")throw error;question=await d1Question(env,id)}
- if(!question)question=await d1Question(env,id);
  if(!question||fsString(question,"status")!=="published"||question.fields?.answerKeySeparated?.booleanValue!==true)return respond(req,{success:false,message:"প্রকাশিত প্রশ্নটি পাওয়া যায়নি।"},404);
  let answer:any,correct="";
  try{answer=await firestoreGet(env,"questionAnswers/"+encodeURIComponent(id));correct=fsString(answer,"correctOptionKey")}
  catch(error){if(!(error instanceof Error)||error.message!=="FIRESTORE_READ_FAILED:429")throw error;correct=await d1Answer(env,id)}
- if(!correct)correct=await d1Answer(env,id);
- if(!["A","B","C","D"].includes(correct))return respond(req,{success:false,message:"এই প্রশ্নের উত্তর এখনো পাওয়া যায়নি। Admin-কে উত্তর key sync করতে হবে।"},404);
+ if(!["A","B","C","D"].includes(correct))return respond(req,{success:false,message:"এই প্রশ্নের উত্তর এখনো পাওয়া যায়নি।"},404);
  return respond(req,{success:true,correctOption:correct});
 }
 
