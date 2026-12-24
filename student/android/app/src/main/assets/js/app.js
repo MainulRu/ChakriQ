@@ -31,6 +31,16 @@ function renderHomeSubjects(){
   const target=bank.querySelector('[data-sub="'+id+'"]');if(target)target.click();
  });
 }
+function renderChapterSubjects(){
+ const host=$("#chapterSubjects");if(!host)return;
+ const items=[["bn","১. বাংলা","৮০২টি প্রশ্ন"],["en","২. English","১১৫৪৫টি প্রশ্ন"],["gk","৩. সাধারণ জ্ঞান","১৪৯৫টি প্রশ্ন"],["math","৪. গণিত","৮৪৩৬টি প্রশ্ন"],["science","৫. বিজ্ঞান","৮০৯টি প্রশ্ন"],["ict","৬. কম্পিউটার","৬৬৩টি প্রশ্ন"],["mental","৭. মানসিক দক্ষতা","১৬৮টি প্রশ্ন"],["other","অন্যান্য","৮৯১টি প্রশ্ন"]];
+ host.innerHTML=items.map((x,i)=>'<button type="button" class="subject-picker-card tone-'+i+'" data-chapter-subject="'+x[0]+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></button>').join("");
+ host.querySelectorAll("[data-chapter-subject]").forEach(b=>b.onclick=async()=>{
+  const id=b.dataset.chapterSubject;if(id==="bn"){showBanglaIndex();return}
+  home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();setNav("bank");await renderSubjects();
+  const target=bank.querySelector('[data-sub="'+id+'"]');if(target)target.click();
+ });
+}
 function showBanglaIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#banglaIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0)}
 function renderHomeChapters(){
  const host=$("#homeChapters");if(!host)return;
@@ -463,6 +473,7 @@ try{
 }catch(error){console.error("ChakriQ Firebase initialization failed:",error);notify("Firebase সংযোগ স্থাপন করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।")}
 
 renderHomeSubjects();
+renderChapterSubjects();
 renderHomeChapters();
 $("#backToSubjects")?.addEventListener("click",()=>{showHome();$("#homeSubjects")?.scrollIntoView({block:"center",behavior:"smooth"})});
 $("#openLiveExam")?.addEventListener("click",showTests);
