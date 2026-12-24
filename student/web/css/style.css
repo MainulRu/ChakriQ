@@ -494,3 +494,9 @@ html[data-theme="dark"] .home-topic-row{border-color:#403651}
 
 /* Tighten the chapter title-to-details spacing. */
 .chapter-view-head>div>p{margin-top:0;}
+
+/* Final chapter header alignment and compact title/details spacing. */
+.chapter-view-head{align-items:center;gap:10px}
+.chapter-view-head>div{gap:0;justify-content:center;min-width:0}
+.chapter-view-head>div>h1{margin:0;line-height:1.15}
+.chapter-view-head>div>p{margin:0;line-height:1.25}
