@@ -21,15 +21,13 @@ function showPrevious(){home.classList.add("view-hidden");bank.classList.add("vi
 function showTests(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#testsView").classList.remove("view-hidden");setNav("test");loadModelTests();window.scrollTo(0,0)}
 function showNotices(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#noticesView").classList.remove("view-hidden");setNav("");loadStudentNotices();window.scrollTo(0,0)}
 function setNav(key){document.querySelectorAll(".bottom-nav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===key))}
-function renderHomeSubjects(){
- const host=$("#homeSubjects");if(!host)return;
- const items=[["bn","১. বাংলা","৮০২টি প্রশ্ন"],["en","২. English","১১৫৪৫টি প্রশ্ন"],["gk","৩. সাধারণ জ্ঞান","১৪৯৫টি প্রশ্ন"],["math","৪. গণিত","৮৪৩৬টি প্রশ্ন"],["science","৫. বিজ্ঞান","৮০৯টি প্রশ্ন"],["ict","৬. কম্পিউটার","৬৬৩টি প্রশ্ন"],["mental","৭. মানসিক দক্ষতা","১৬৮টি প্রশ্ন"],["other","অন্যান্য","৮৯১টি প্রশ্ন"]];
- host.innerHTML=items.map((x,i)=>'<button type="button" class="subject-picker-card tone-'+i+'" data-home-subject="'+x[0]+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></button>').join("");
- host.querySelectorAll("[data-home-subject]").forEach(b=>b.onclick=async()=>{
-  const id=b.dataset.homeSubject;if(id==="bn"){showBanglaIndex();return}
-  home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();setNav("bank");await renderSubjects();
-  const target=bank.querySelector('[data-sub="'+id+'"]');if(target)target.click();
- });
+async function renderHomeSubjects(){
+ const host=$("#homeSubjects");if(!host)return;host.innerHTML='<div class="empty-bank">বিষয় লোড হচ্ছে…</div>';
+ try{
+  const published=await loadPublishedQuestions(),groups=new Map();published.forEach(q=>{if(!groups.has(q.subjectId))groups.set(q.subjectId,{id:q.subjectId,name:subjectLabels[q.subjectId]||q.subjectName||q.subjectId,questions:0}) ;groups.get(q.subjectId).questions++});const visible=[...groups.values()].sort((a,b)=>{const ai=subjects.findIndex(s=>s.id===a.id),bi=subjects.findIndex(s=>s.id===b.id);if(ai>=0||bi>=0)return (ai<0?999:ai)-(bi<0?999:bi);return a.name.localeCompare(b.name,"bn")});
+  host.innerHTML=visible.map((g,i)=>{const base=subjects.find(s=>s.id===g.id);return '<button class="subject-card tone-card tone-'+(i%6)+'" data-home-subject="'+escapeHTML(g.id)+'"><span class="subject-icon">'+(base?.icon||"📘")+'</span><span><b title="'+escapeHTML(g.name)+'">'+escapeHTML(g.name)+'</b><small>'+(base?escapeHTML(base.sub):"প্রকাশিত প্রশ্ন")+'</small></span><span class="subject-count">'+formatOnlyOne(g.questions)+' টি প্রশ্ন</span></button>'}).join("")||'<div class="empty-bank">এখনো কোনো প্রকাশিত প্রশ্নের বিষয় নেই।</div>';
+  host.querySelectorAll("[data-home-subject]").forEach(b=>b.onclick=async()=>{const id=b.dataset.homeSubject;home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();setNav("bank");await renderSubjects();bank.querySelector('[data-subject-id="'+id+'"]')?.click()});
+ }catch(error){console.error("Home subjects load failed:",error);host.innerHTML='<div class="empty-bank">বিষয় লোড করা যায়নি। আবার চেষ্টা করুন।</div>'}
 }
 function renderChapterSubjects(){
  const host=$("#chapterSubjects");if(!host)return;
