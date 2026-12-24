@@ -968,45 +968,55 @@ async function loadAdminOverview(){
  }catch(e){console.warn("Admin dashboard summary unavailable",e);nodes.forEach(n=>{if(n)n.textContent="—"})}
 }
 function reportCard(label,value,description){
- return '<article class="overview-card"><div><small>'+esc(label)+'</small><h3>'+(value===null?"—":Number(value).toLocaleString("bn-BD"))+'</h3><p>'+esc(description)+'</p></div></article>';
+ return '<article class="overview-card report-card"><div><small>'+esc(label)+'</small><h3>'+(value===null?"—":Number(value).toLocaleString("bn-BD"))+'</h3><p>'+esc(description)+'</p></div></article>';
+}
+async function reportCount(query,label){
+ try{return await firestoreCount(query)}
+ catch(e){console.warn("Report count unavailable: "+label,e);return null}
 }
 async function loadAdminReports(){
- const status=$("#reportStatus"),cards=$("#reportCards"),questions=$("#questionReport");
+ const status=$("#reportStatus"),cards=$("#reportCards"),questions=$("#questionReport"),progress=$("#questionReportSummary");
  if(!status||!cards||!questions)return;
- status.textContent="প্রকৃত তথ্য গণনা করা হচ্ছে…";cards.innerHTML="";questions.innerHTML="";
- try{
-  const [students,draftQuestions,reviewQuestions,publishedQuestions,publishedTests,draftTests,publishedCirculars,draftCirculars,publishedNotices,draftNotices,subjects,chapters]=await Promise.all([
-   studentApi({action:"list"}).then(x=>x.students.length).catch(e=>{console.warn("Student report unavailable",e);return null}),
-   firestoreCount(db.collection("questions").where("status","==","draft")),
-   firestoreCount(db.collection("questions").where("status","==","review")),
-   firestoreCount(db.collection("questions").where("status","==","published")),
-   firestoreCount(db.collection("modelTests").where("status","==","published")),
-   firestoreCount(db.collection("modelTests").where("status","==","draft")),
-   firestoreCount(db.collection("jobCirculars").where("status","==","published")),
-   firestoreCount(db.collection("jobCirculars").where("status","==","draft")),
-   firestoreCount(db.collection("notices").where("status","==","published")),
-   firestoreCount(db.collection("notices").where("status","==","draft")),
-   firestoreCount(db.collection("subjects")),
-   firestoreCount(db.collectionGroup("chapters"))
-  ]);
-  cards.innerHTML=reportCard("শিক্ষার্থী (প্রথম পৃষ্ঠা)",students,"সর্বোচ্চ ১০০টি অ্যাকাউন্ট; সম্পূর্ণ তালিকায় Pagination")+
-   reportCard("প্রকাশিত মডেল টেস্ট",publishedTests,"শিক্ষার্থীদের জন্য দৃশ্যমান")+
-   reportCard("খসড়া মডেল টেস্ট",draftTests,"প্রকাশের অপেক্ষায়")+
-   reportCard("প্রকাশিত চাকরির বিজ্ঞপ্তি",publishedCirculars,"শিক্ষার্থী পোর্টালে দৃশ্যমান")+
-   reportCard("খসড়া চাকরির বিজ্ঞপ্তি",draftCirculars,"সম্পাদনা বা প্রকাশের অপেক্ষায়")+
-   reportCard("প্রকাশিত নোটিশ",publishedNotices,"শিক্ষার্থী পোর্টালে দৃশ্যমান")+
-   reportCard("খসড়া নোটিশ",draftNotices,"প্রকাশের অপেক্ষায়")+
-   reportCard("মোট বিষয়",subjects,"বিষয় মাস্টার তালিকা")+
-   reportCard("মোট অধ্যায়",chapters,"সব বিষয়ের অধ্যায়");
-  questions.innerHTML=reportCard("প্রকাশিত প্রশ্ন",publishedQuestions,"Question Bank-এ প্রকাশিত")+
-   reportCard("খসড়া প্রশ্ন",draftQuestions,"এখনো প্রকাশিত নয়")+
-   reportCard("পর্যালোচনাধীন প্রশ্ন",reviewQuestions,"Admin review প্রয়োজন");
-  status.textContent="রিপোর্ট আপডেট: "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date());
- }catch(e){
-  console.error("Admin reports failed",e);
-  status.textContent="রিপোর্ট লোড করা যায়নি: "+e.message;
-  cards.innerHTML='<div class="empty">Firebase Authentication ও Firestore read permission যাচাই করুন।</div>';
+ status.textContent="প্রকৃত তথ্য গণনা করা হচ্ছে…";cards.innerHTML="";questions.innerHTML="";if(progress){progress.hidden=true;progress.innerHTML=""}
+ const tasks=[
+  ["students",()=>studentApi({action:"list"}).then(x=>x.students.length)],
+  ["publishedQuestions",()=>reportCount(db.collection("questions").where("status","==","published"),"published questions")],
+  ["draftQuestions",()=>reportCount(db.collection("questions").where("status","==","draft"),"draft questions")],
+  ["reviewQuestions",()=>reportCount(db.collection("questions").where("status","==","review"),"review questions")],
+  ["publishedTests",()=>reportCount(db.collection("modelTests").where("status","==","published"),"published tests")],
+  ["draftTests",()=>reportCount(db.collection("modelTests").where("status","==","draft"),"draft tests")],
+  ["publishedCirculars",()=>reportCount(db.collection("jobCirculars").where("status","==","published"),"published circulars")],
+  ["draftCirculars",()=>reportCount(db.collection("jobCirculars").where("status","==","draft"),"draft circulars")],
+  ["publishedNotices",()=>reportCount(db.collection("notices").where("status","==","published"),"published notices")],
+  ["draftNotices",()=>reportCount(db.collection("notices").where("status","==","draft"),"draft notices")],
+  ["subjects",()=>reportCount(db.collection("subjects"),"subjects")],
+  ["chapters",()=>reportCount(db.collectionGroup("chapters"),"chapters")]
+ ];
+ const results=await Promise.all(tasks.map(async([key,run])=>{try{return [key,await run()]}catch(e){console.warn("Report metric unavailable: "+key,e);return [key,null]}}));
+ const data=Object.fromEntries(results),failed=results.filter(([,v])=>v===null).length;
+ cards.innerHTML=
+  reportCard("শিক্ষার্থী",data.students,"Student API-এর প্রথম ১০০টি অ্যাকাউন্ট")+
+  reportCard("প্রকাশিত মডেল টেস্ট",data.publishedTests,"শিক্ষার্থীদের জন্য দৃশ্যমান")+
+  reportCard("খসড়া মডেল টেস্ট",data.draftTests,"প্রকাশের অপেক্ষায়")+
+  reportCard("প্রকাশিত চাকরির বিজ্ঞপ্তি",data.publishedCirculars,"শিক্ষার্থী পোর্টালে দৃশ্যমান")+
+  reportCard("খসড়া চাকরির বিজ্ঞপ্তি",data.draftCirculars,"সম্পাদনা বা প্রকাশের অপেক্ষায়")+
+  reportCard("প্রকাশিত নোটিশ",data.publishedNotices,"শিক্ষার্থী পোর্টালে দৃশ্যমান")+
+  reportCard("খসড়া নোটিশ",data.draftNotices,"প্রকাশের অপেক্ষায়")+
+  reportCard("মোট বিষয়",data.subjects,"বিষয় মাস্টার তালিকা")+
+  reportCard("মোট অধ্যায়",data.chapters,"সব বিষয়ের অধ্যায়");
+ questions.innerHTML=
+  reportCard("প্রকাশিত প্রশ্ন",data.publishedQuestions,"Question Bank-এ প্রকাশিত")+
+  reportCard("খসড়া প্রশ্ন",data.draftQuestions,"এখনো প্রকাশিত নয়")+
+  reportCard("পর্যালোচনাধীন প্রশ্ন",data.reviewQuestions,"Admin review প্রয়োজন");
+ const qValues=[data.publishedQuestions,data.draftQuestions,data.reviewQuestions];
+ if(progress&&qValues.every(v=>v!==null)){
+  const total=qValues.reduce((a,b)=>a+b,0);
+  const rows=[["প্রকাশিত",qValues[0],"published"],["খসড়া",qValues[1],"draft"],["পর্যালোচনাধীন",qValues[2],"review"]];
+  progress.innerHTML='<div class="report-progress-title"><b>মোট প্রশ্ন: '+total.toLocaleString("bn-BD")+'</b><span>অবস্থাভিত্তিক বণ্টন</span></div>'+rows.map(([label,value,kind])=>'<div class="report-progress-row"><div><span>'+label+'</span><b>'+value.toLocaleString("bn-BD")+' · '+(total?Math.round(value/total*100):0)+'%</b></div><div class="report-progress-track"><i class="'+kind+'" style="width:'+(total?value/total*100:0)+'%"></i></div></div>').join("");
+  progress.hidden=false;
  }
+ const stamp=new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date());
+ status.textContent=(failed?"আংশিক রিপোর্ট · "+failed+"টি তথ্য আনা যায়নি":"সব রিপোর্ট সফলভাবে আপডেট হয়েছে")+" · সর্বশেষ: "+stamp;
 }
 $("#refreshReports")?.addEventListener("click",loadAdminReports);
 
