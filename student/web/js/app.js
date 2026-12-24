@@ -282,7 +282,7 @@ async function loadPublishedQuestions(subjectIdFilter="",chapterFilter=""){
  }
  publishedQuestionsCache.set(cacheKey,result);return result;
 }
-function chapterFrame(chapter,description,content){bank.innerHTML='<div class="crumbs"><button id="crumbBank">প্রশ্ন ব্যাংক</button> / <button id="crumbSubject">'+escapeHTML(activeSubject.name)+'</button> / '+escapeHTML(chapter)+'</div>'+head(escapeHTML(chapter),description,true,"chapter-view-head")+content;$("#goBack").onclick=()=>openSubject(activeSubject.id);$("#crumbBank").onclick=renderSubjects;$("#crumbSubject").onclick=()=>openSubject(activeSubject.id)}
+function chapterFrame(chapter,description,content){bank.innerHTML='<div class="crumbs"><button id="crumbBank">প্রশ্ন ব্যাংক</button> / <button id="crumbSubject">'+escapeHTML(activeSubject.name)+'</button> / '+escapeHTML(chapter)+'</div>'+head(escapeHTML(chapter),description,true,"chapter-view-head")+content;bank.querySelector(".chapter-view-head .back-btn")?.addEventListener("click",()=>openSubject(activeSubject.id));$("#crumbBank").onclick=renderSubjects;$("#crumbSubject").onclick=()=>openSubject(activeSubject.id)}
 async function openChapter(i){
  const chapter=activeSubject.chapters[i];
  chapterFrame(chapter,"প্রকাশিত প্রশ্ন লোড হচ্ছে…",'<div class="empty-bank" role="status">প্রশ্ন লোড হচ্ছে…</div>');
