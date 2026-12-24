@@ -626,11 +626,12 @@ async function loadAdminPreviousQuestions(){
 }
 function previousExamKey(q){const e=q.exam||{};return [e.name||"",e.year||"",e.stage||"",e.set||"",e.categoryId||""].map(x=>String(x).trim().toLocaleLowerCase()).join("|")}
 function renderAdminPreviousQuestions(){
- const box=$("#previousQuestionList"),name=clean($("#previousExamFilter").value).toLocaleLowerCase(),year=clean($("#previousYearFilter").value);
- const rows=previousQuestionCache.filter(q=>(!name||String(q.exam?.name||"").toLocaleLowerCase().includes(name))&&(!year||String(q.exam?.year||"")===year));
+ const box=$("#previousQuestionList"),name=clean($("#previousExamFilter").value).toLocaleLowerCase(),year=clean($("#previousYearFilter").value),term=clean($("#previousQuestionSearch")?.value||"").toLocaleLowerCase();
+ const rows=previousQuestionCache.filter(q=>(!name||String(q.exam?.name||"").toLocaleLowerCase().includes(name))&&(!year||String(q.exam?.year||"")===year)&&(!term||[q.questionText,q.subject,q.subjectId,q.chapter,q.exam?.name,q.exam?.stage,q.exam?.set].some(v=>String(v||"").toLocaleLowerCase().includes(term))));
  const groupsMap=new Map();
  rows.forEach(q=>{const key=previousExamKey(q);if(!groupsMap.has(key))groupsMap.set(key,{key,exam:q.exam||{},items:[]});groupsMap.get(key).items.push(q)});
  previousExamGroups=[...groupsMap.values()];
+ const summary=$("#previousQuestionSummary");if(summary)summary.textContent=previousQuestionCache.length.toLocaleString("bn-BD")+"টি প্রকাশিত প্রশ্ন · "+new Set(previousQuestionCache.map(previousExamKey)).size.toLocaleString("bn-BD")+"টি পরীক্ষার সেট · ফিল্টারে "+rows.length.toLocaleString("bn-BD")+"টি প্রশ্ন / "+previousExamGroups.length.toLocaleString("bn-BD")+"টি সেট";
  box.innerHTML=rows.length?'<div class="actions previous-bulk-actions"><label><input type="checkbox" id="prevSelectAll"> সব নির্বাচন</label><button type="button" class="secondary" id="prevBulkReview">নির্বাচিতগুলো পর্যালোচনায় পাঠান</button><button type="button" class="danger" id="prevBulkDelete">নির্বাচিতগুলো মুছুন</button><span id="prevBulkCount">'+rows.length+'টি প্রশ্ন</span></div>'+previousExamGroups.map((g,gi)=>{
   const e=g.exam,meta=[e.year||"সাল নেই",e.stage,e.set].filter(Boolean).join(" · ");
   const questionCards=g.items.map(q=>'<article class="reviewitem"><label class="previous-question-select"><input type="checkbox" data-prev-select="'+esc(q.id)+'"> নির্বাচন</label><span class="tag">প্রকাশিত</span><p>'+esc(q.subject||q.subjectId)+' · '+esc(q.chapter)+'</p><h3>'+esc(q.questionText)+'</h3><div class="actions"><button class="secondary" data-prev-review="'+esc(q.id)+'">পর্যালোচনায় পাঠান</button><button class="danger" data-prev-delete="'+esc(q.id)+'">মুছুন</button></div></article>').join("");
@@ -662,7 +663,9 @@ function renderAdminPreviousQuestions(){
  box.querySelectorAll("[data-prev-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("প্রশ্ন ও তার উত্তর মুছে ফেলবেন?"))return;try{const id=b.dataset.prevDelete,batch=db.batch();batch.delete(db.collection("questions").doc(id));batch.delete(db.collection("questionAnswers").doc(id));await batch.commit();await removeMirroredQuestions([id]);await loadAdminPreviousQuestions()}catch(e){alert("মুছে ফেলা যায়নি: "+e.message)}});
 }
 $("#filterPreviousQuestions")?.addEventListener("click",renderAdminPreviousQuestions);
-$("#clearPreviousFilter")?.addEventListener("click",()=>{$("#previousExamFilter").value="";$("#previousYearFilter").value="";renderAdminPreviousQuestions()});
+$("#previousQuestionSearch")?.addEventListener("input",renderAdminPreviousQuestions);
+$("#clearPreviousFilter")?.addEventListener("click",()=>{$("#previousExamFilter").value="";$("#previousYearFilter").value="";$("#previousQuestionSearch").value="";renderAdminPreviousQuestions()});
+$("#refreshPreviousQuestions")?.addEventListener("click",loadAdminPreviousQuestions);
 
 let modelQuestionCache=[];
 async function loadModelQuestionPicker(selected=[]){
