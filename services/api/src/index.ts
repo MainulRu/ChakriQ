@@ -26,6 +26,10 @@ async function schema(db:D1Database){
     ["idx_mcq_practice_attempts_uid_time","CREATE INDEX IF NOT EXISTS idx_mcq_practice_attempts_uid_time ON mcq_practice_attempts(uid,attempted_at)"]
    ] as const;
    for(const [name,sql] of steps){try{await db.prepare(sql).run()}catch(error){const detail=error instanceof Error?{name:error.name,message:error.message,stack:error.stack}:String(error);console.error("D1_SCHEMA_STEP_FAILED",JSON.stringify({step:name,error:detail}));throw error}}
+   const attemptColumns=await db.prepare("PRAGMA table_info(mcq_practice_attempts)").all<any>();
+   const columnNames=new Set((attemptColumns.results||[]).map((x:any)=>String(x.name)));
+   if(!columnNames.has("topic_id"))await db.prepare("ALTER TABLE mcq_practice_attempts ADD COLUMN topic_id TEXT NOT NULL DEFAULT ''").run();
+   if(!columnNames.has("subtopic_id"))await db.prepare("ALTER TABLE mcq_practice_attempts ADD COLUMN subtopic_id TEXT NOT NULL DEFAULT ''").run();
   })();
   schemaReady.set(db,pending);
   pending.catch(()=>{if(schemaReady.get(db)===pending)schemaReady.delete(db)});
@@ -107,7 +111,7 @@ async function d1Question(env:Env,id:string){
  const row=await env.CONTENT_DB.prepare("SELECT question_json FROM content_questions WHERE id=? AND status='published'").bind(id).first<{question_json:string}>();
  if(!row)return null;
  const q=JSON.parse(row.question_json);
- return {fields:{status:{stringValue:"published"},answerKeySeparated:{booleanValue:true},subjectId:{stringValue:q.subjectId||""},chapter:{stringValue:q.chapter||""}}};
+ return {fields:{status:{stringValue:"published"},answerKeySeparated:{booleanValue:true},subjectId:{stringValue:q.subjectId||""},chapter:{stringValue:q.chapter||""},topicId:{stringValue:q.topicId||""},subtopicId:{stringValue:q.subtopicId||""}}};
 }
 async function d1Answer(env:Env,id:string){
  await ensureContentSchema(env);
@@ -215,8 +219,8 @@ async function practiceHistoryRequest(req:Request,env:Env){
  if(!who)return respond(req,{success:false,message:"লগইন সেশন মেয়াদোত্তীর্ণ। আবার লগইন করুন।"},401);
  await schema(env.OTP_DB);
  const limit=Math.min(200,Math.max(1,Number((await body(req)).limit)||100));
- const result=await env.OTP_DB.prepare("SELECT id,question_id,subject_id,chapter,selected_option,correct_option,is_correct,attempted_at FROM mcq_practice_attempts WHERE uid=? ORDER BY created_at DESC LIMIT ?").bind(who.uid,limit).all<any>();
- const rows=(result.results||[]).map((x:any)=>({id:x.id,questionId:x.question_id,subjectId:x.subject_id,chapter:x.chapter,selectedOption:x.selected_option,correctOption:x.correct_option,isCorrect:Number(x.is_correct)===1,attemptedAt:x.attempted_at,historyStore:"cloudflare"}));
+ const result=await env.OTP_DB.prepare("SELECT id,question_id,subject_id,chapter,topic_id,subtopic_id,selected_option,correct_option,is_correct,attempted_at FROM mcq_practice_attempts WHERE uid=? ORDER BY created_at DESC LIMIT ?").bind(who.uid,limit).all<any>();
+ const rows=(result.results||[]).map((x:any)=>({id:x.id,questionId:x.question_id,subjectId:x.subject_id,chapter:x.chapter,topicId:x.topic_id||"",subtopicId:x.subtopic_id||"",selectedOption:x.selected_option,correctOption:x.correct_option,isCorrect:Number(x.is_correct)===1,attemptedAt:x.attempted_at,historyStore:"cloudflare"}));
  return respond(req,{success:true,rows,historyStore:"cloudflare"});
 }
 
@@ -273,7 +277,7 @@ async function checkAnswer(req:Request,env:Env){
   stage="practice-attempt-auth";
   const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT) as any;
   stage="practice-attempt-write";
-  const attemptedAt=new Date().toISOString(),subjectId=fsString(question,"subjectId"),chapter=fsString(question,"chapter"),base="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/users/"+encodeURIComponent(who.uid)+"/practiceAttempts",fields={questionId:{stringValue:id},subjectId:{stringValue:subjectId},chapter:{stringValue:chapter},selectedOption:{stringValue:selected},correctOption:{stringValue:correct},isCorrect:{booleanValue:isCorrect},attemptedAt:{timestampValue:attemptedAt}},write=await fetch(base,{method:"POST",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({fields})});
+  const attemptedAt=new Date().toISOString(),subjectId=fsString(question,"subjectId"),chapter=fsString(question,"chapter"),topicId=fsString(question,"topicId"),subtopicId=fsString(question,"subtopicId"),base="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/users/"+encodeURIComponent(who.uid)+"/practiceAttempts",fields={questionId:{stringValue:id},subjectId:{stringValue:subjectId},chapter:{stringValue:chapter},topicId:{stringValue:topicId},subtopicId:{stringValue:subtopicId},selectedOption:{stringValue:selected},correctOption:{stringValue:correct},isCorrect:{booleanValue:isCorrect},attemptedAt:{timestampValue:attemptedAt}},write=await fetch(base,{method:"POST",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({fields})});
   let historyStore="firebase";
   if(!write.ok){
    const detail=await write.text().catch(()=> "");
@@ -281,7 +285,7 @@ async function checkAnswer(req:Request,env:Env){
    if(write.status!==429)return respond(req,{success:false,message:"উত্তর যাচাই হয়েছে, কিন্তু অনুশীলনের ইতিহাস সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503);
    stage="practice-attempt-d1-fallback";
    await schema(env.OTP_DB);
-   await env.OTP_DB.prepare("INSERT INTO mcq_practice_attempts(id,uid,question_id,subject_id,chapter,selected_option,correct_option,is_correct,attempted_at,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)").bind(crypto.randomUUID(),who.uid,id,subjectId,chapter,selected,correct,isCorrect?1:0,attemptedAt,Date.now()).run();
+   await env.OTP_DB.prepare("INSERT INTO mcq_practice_attempts(id,uid,question_id,subject_id,chapter,selected_option,correct_option,is_correct,attempted_at,created_at,topic_id,subtopic_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)").bind(crypto.randomUUID(),who.uid,id,subjectId,chapter,selected,correct,isCorrect?1:0,attemptedAt,Date.now(),topicId,subtopicId).run();
    historyStore="cloudflare";
   }
   return respond(req,{success:true,isCorrect,correctOption:correct,historyStore});
