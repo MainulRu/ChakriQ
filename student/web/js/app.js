@@ -90,7 +90,7 @@ function loadQuestionAnswerKey(questionId){
  return job;
 }
 function pumpAnswerKeys(){
- while(cqAnswerKeyActive<4&&cqAnswerKeyQueue.length){
+ while(cqAnswerKeyActive<8&&cqAnswerKeyQueue.length){
   const job=cqAnswerKeyQueue.shift();cqAnswerKeyActive++;
   fetchQuestionAnswerKey(job.questionId).then(value=>{cqAnswerKeyCache.set(job.questionId,value);job.resolve(value)},job.reject).finally(()=>{cqAnswerKeyActive--;pumpAnswerKeys()});
  }
@@ -216,8 +216,8 @@ function renderBankQuestionList(items,title,backFn=renderSubjects){
   finally{card.__answerKeyLoading=false}
  };
  privacyToggle?.addEventListener("change",()=>{hideAnswers=privacyToggle.checked;bank.querySelectorAll(".cq-bank-mcq").forEach(card=>{if(hideAnswers)card.__hideAnswer?.();else if(card.__revealAnswer)card.__revealAnswer();else card.__revealDirectAnswer?.(card)})});
- const answerObserver=typeof IntersectionObserver!=="undefined"?new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting&&!hideAnswers){const card=entry.target;revealDirectAnswer(card)}}),{rootMargin:"160px"}):null;
- bank.querySelectorAll(".cq-bank-mcq").forEach(card=>{card.__revealDirectAnswer=revealDirectAnswer;if(answerObserver)answerObserver.observe(card);else revealDirectAnswer(card)});
+ // Unchecked mode: start loading every answer immediately; do not wait for scroll visibility.
+ bank.querySelectorAll(".cq-bank-mcq").forEach(card=>{card.__revealDirectAnswer=revealDirectAnswer;revealDirectAnswer(card)});
  const subjectNav=bank.querySelector(".cq-question-subjects");
  if(subjectNav){
   const rail=document.createElement("div");
