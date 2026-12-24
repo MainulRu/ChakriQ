@@ -638,3 +638,8 @@ html[data-theme="dark"] .home-chapter-section .home-chapter-subject-title small,
 .subject-grid .subject-card .subject-icon,
 .subject-grid .subject-card small{display:none!important}
 .subject-grid .subject-card{gap:0}
+
+/* Match home subject question-count placement to chapter cards. */
+.subject-grid .subject-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-height:70px;padding:12px 14px}
+.subject-grid .subject-card .subject-count{position:static;display:block;margin:0;max-width:100%;min-width:0;white-space:normal;overflow:visible;text-overflow:clip;text-align:left;font-size:11px;font-weight:500;line-height:1.35;color:#5f6878}
+@media(max-width:520px){.subject-grid .subject-card{min-height:69px;padding:11px 12px}.subject-grid .subject-card .subject-count{font-size:11px}}
