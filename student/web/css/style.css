@@ -156,7 +156,7 @@ html[data-theme="dark"] .subject-grid .subject-count{
 .auth-reset-panel .auth-error{min-height:20px;margin:10px 0;font-size:13px}
 
 /* Unified six-color dashboard card system */
-:root{--topic-1:#9f1239;--topic-2:#0f766e;--topic-3:#0d5d2e;--topic-4:#c2410c;--topic-5:#1d4ed8;--topic-6:#6d28d9}
+:root{--topic-1:#9f1239;--topic-2:#0f766e;--topic-3:#c2410c;--topic-4:#c2410c;--topic-5:#1d4ed8;--topic-6:#6d28d9}
 .tone-card{--tone:var(--topic-1);border-color:color-mix(in srgb,var(--tone) 24%,var(--line))}
 .tone-0{--tone:var(--topic-1)}.tone-1{--tone:var(--topic-2)}.tone-2{--tone:var(--topic-3)}.tone-3{--tone:var(--topic-4)}.tone-4{--tone:var(--topic-5)}.tone-5{--tone:var(--topic-6)}
 .tone-card .subject-icon,.prep-card .feature-icon{background:color-mix(in srgb,var(--tone) 11%,white);color:var(--tone)}
