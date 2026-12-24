@@ -29,7 +29,7 @@ function renderChapterSubjects(){
  host.querySelectorAll("[data-chapter-subject]").forEach(b=>b.onclick=async()=>{
   const id=b.dataset.chapterSubject;if(id==="bn"){showBanglaIndex();return}
   home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();setNav("bank");await renderSubjects();
-  const target=bank.querySelector('[data-sub="'+id+'"]');if(target)target.click();
+  const target=bank.querySelector('[data-subject-id="'+id+'"]');if(target)target.click();
  });
 }
 function showBanglaIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#banglaIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0)}
