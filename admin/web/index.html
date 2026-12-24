@@ -123,10 +123,10 @@
 <section id="page-reports" class="page-view panel" hidden>
 <div class="heading"><div><small>LIVE ADMIN REPORTS</small><h1>প্রতিবেদন ও বিশ্লেষণ</h1><p>Firestore-এ সংরক্ষিত প্রকৃত তথ্যের সারসংক্ষেপ।</p></div><button type="button" class="primary" id="refreshReports">রিপোর্ট রিফ্রেশ</button></div>
 <div id="reportStatus" class="msg" role="status">তথ্য আনা হচ্ছে…</div>
-<div class="overview-grid" id="reportCards"></div>
+<div class="report-section"><div class="report-section-head"><div><h2>শিক্ষার্থী ও প্রকাশিত কনটেন্ট</h2><p>প্রকৃত Firestore/API তথ্যের গণনা</p></div><span class="report-live-label">LIVE DATA</span></div><div class="overview-grid" id="reportCards"></div></div>
 <div class="divider"></div>
-<h2>প্রশ্নব্যাংকের অবস্থা</h2><div id="questionReport" class="overview-grid"></div>
-<p class="msg">এই রিপোর্ট Firestore-এর document count থেকে তৈরি। শিক্ষার্থীর ব্যক্তিগত তথ্য বা উত্তরপত্র এখানে দেখানো হয় না।</p>
+<div class="report-section"><div class="report-section-head"><div><h2>প্রশ্নব্যাংকের অবস্থা</h2><p>প্রকাশ, খসড়া ও পর্যালোচনার অগ্রগতি</p></div></div><div id="questionReport" class="overview-grid"></div><div id="questionReportSummary" class="report-progress" hidden></div></div>
+<p class="msg report-footnote">রিপোর্টে শিক্ষার্থীর সংখ্যা Student API-এর প্রথম ১০০টি অ্যাকাউন্ট থেকে দেখানো হয়। অন্য সংখ্যা Firestore aggregation count। কোনো ব্যক্তিগত তথ্য বা উত্তরপত্র দেখানো হয় না।</p>
 </section>
 
 <section id="page-subscription" class="page-view panel" hidden>
