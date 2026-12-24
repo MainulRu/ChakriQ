@@ -793,35 +793,40 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
 #refreshDashboard:disabled{opacity:.55;cursor:wait}
 #dashboardUpdatedAt{margin:8px 0 0;font-size:11px;color:#64748b}
 
-/* Admin MCQ Management — mirror the student Question Bank layout */
-.admin-cq-bank{margin:18px 0 24px;color:var(--text,#172033)}
-.admin-cq-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px}
-.admin-cq-toolbar input{flex:1 1 220px;min-width:0;height:40px;padding:0 14px;border:1px solid #e2e5eb;border-radius:22px;background:#fff;color:#263247;font:inherit;font-size:13px}
-.admin-cq-toolbar nav{display:flex;gap:8px;flex-wrap:wrap}
-.admin-cq-toolbar nav button,.admin-cq-section>header>button{border:1px solid #e3e5eb;border-radius:22px;padding:8px 13px;background:#fff;color:#344054;font:inherit;font-size:12px;cursor:pointer}
-.admin-cq-toolbar nav button.active{background:#1675e8;border-color:#1675e8;color:#fff}
-.admin-cq-section{margin:0 0 28px;scroll-margin-top:18px}
-.admin-cq-section>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
-.admin-cq-section>header h2{margin:0 0 3px;font-size:20px;font-weight:750}
-.admin-cq-section>header p{margin:0;color:#929aa7;font-size:12px}
-.admin-cq-section>header>button{color:#1675e8;border-color:#dce9f7}
-.admin-cq-latest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.admin-cq-latest{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0;min-height:94px;padding:12px 13px;border:1px solid #edf0f3;border-left:3px solid #51c58a;border-radius:7px;background:#fff;text-align:left;color:#171b24;font:inherit;cursor:pointer}
-.admin-cq-latest>b{font-size:14px;line-height:1.5}
-.admin-cq-latest>span{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.admin-cq-latest small,.admin-cq-latest em{padding:4px 7px;border-radius:3px;background:#f5f7f9;color:#667085;font-size:10px;font-style:normal}
-.admin-cq-latest em{margin-left:auto;color:#1675e8}
-.admin-cq-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
-.admin-cq-category{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;padding:13px 14px;border:1px solid #edf0f3;border-radius:7px;background:#fff;color:#172033;text-align:left;font:inherit;cursor:pointer}
-.admin-cq-category>b{font-size:13px}
-.admin-cq-category>small{font-size:11px;color:#929aa7}
-.admin-cq-chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.admin-cq-chapter{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;padding:11px;border:1px solid #e5eaf0;border-radius:11px;background:#fff;color:#172033;text-align:left;font:inherit;cursor:pointer}
-.admin-cq-chapter>span{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#eaf4ff;color:#168bd8;font-weight:700}
-.admin-cq-chapter>b{font-size:12px}
-.admin-cq-chapter>small{grid-column:2;color:#7b8797;font-size:10px}
-.admin-cq-chapter>i{grid-column:3;grid-row:1/3;color:#168bd8;font-size:20px;font-style:normal}
-.admin-cq-loaded-note{margin:0 0 16px;color:#8993a2;font-size:11px}
+
+/* Exact Question Bank dashboard presentation reused from student/web/css/style.css */
+.admin-cq-bank{margin:18px 0 24px;color:#172b4d;font-family:'Hind Siliguri',sans-serif}
+.admin-cq-bank .cq-bank-toolbar{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;position:sticky!important;top:68px!important;z-index:9!important;background:#f4f7fc!important;padding:10px 0 12px!important;margin:0 0 22px!important;box-shadow:0 8px 14px -14px #172b4d80!important}
+.admin-cq-bank .cq-bank-tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;order:0!important;align-self:stretch!important}
+.admin-cq-bank .cq-bank-tabs button{border:1px solid #e3e5eb;border-radius:11px;padding:10px 14px;background:#fff;color:#102a56;font:inherit;font-size:13px;cursor:pointer}
+.admin-cq-bank .cq-bank-tabs button.active{background:linear-gradient(110deg,#5632c1,#805ce8);border-color:#6542d8;color:#fff;box-shadow:0 5px 13px #6542d82b}
+.admin-cq-bank .cq-bank-toolbar input,.admin-cq-bank .cq-bank-toolbar input#adminBankSearch{order:1!important;display:block!important;width:100%!important;min-width:0!important;max-width:none!important;height:50px!important;min-height:50px!important;max-height:50px!important;box-sizing:border-box!important;padding:0 15px!important;border:1px solid #e5ebf4;border-radius:15px!important;background:#fff;color:#172b4d;font:inherit;font-size:14px;line-height:normal!important}
+.admin-cq-bank .cq-bank-section{margin:0 0 34px;scroll-margin-top:0!important}
+.admin-cq-bank .cq-bank-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:13px}
+.admin-cq-bank .cq-bank-section-head h2{margin:0 0 3px;color:#102a56;font-size:21px;font-weight:750}
+.admin-cq-bank .cq-bank-section-head p{margin:0;color:#98a0ad;font-size:13px}
+.admin-cq-bank .cq-view-all{padding:10px 17px;border:0;border-radius:10px;background:linear-gradient(110deg,#5632c1,#805ce8);box-shadow:0 5px 13px #6542d82b;color:#fff;font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.admin-cq-bank .cq-latest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px}
+.admin-cq-bank .cq-latest-card{--tone:#6542d8;position:relative;box-sizing:border-box!important;min-width:0;min-height:112px;padding:15px;background:#fff;border:1px solid #e9e3f4!important;border-radius:14px!important;box-shadow:0 2px 8px #19365c0a;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;overflow:hidden!important}
+.admin-cq-bank .cq-latest-card h3{margin:0 0 9px;color:var(--tone);font-size:15px;font-weight:650;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.admin-cq-bank .cq-card-footer{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.admin-cq-bank .cq-count{display:inline-flex;padding:4px 7px;background:#f5f7f9;border-radius:3px;color:#667085;font-size:10px;white-space:nowrap}
+.admin-cq-bank .cq-date{display:inline-flex;padding:4px 7px;background:#f5f7f9;border-radius:3px;color:#667085;font-size:10px;white-space:nowrap}
+.admin-cq-bank .cq-create{margin-left:auto;padding:5px 8px;border:0;border-radius:8px;background:#f0ebff;color:#6542d8;font:inherit;font-size:10px;font-weight:700;white-space:nowrap}
+.admin-cq-bank .cq-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.admin-cq-bank .cq-category-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;padding:16px;background:#fff;border:1px solid #e9e3f4;border-radius:13px;text-align:left;color:#102a56;font:inherit;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.admin-cq-bank .cq-category-card b{font-size:14px}
+.admin-cq-bank .cq-category-card small{font-size:11px;color:#929aa7}
+.admin-cq-bank .chapter-list{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.admin-cq-bank .chapter-tile{background:#fff;border:1px solid #e5ebf4;border-radius:13px;padding:17px;text-align:left;color:#102a56;cursor:pointer;font:inherit;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.admin-cq-bank .tile-symbol{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:12px;background:#eaf4ff;color:#168bd8;font-weight:700;font-size:18px}
+.admin-cq-bank .chapter-meta{flex:1}
+.admin-cq-bank .chapter-meta b,.admin-cq-bank .chapter-meta small{display:block}
+.admin-cq-bank .chapter-meta b{font-size:13px}
+.admin-cq-bank .chapter-meta small{margin-top:3px;color:#718096;font-size:11px}
+.admin-cq-bank .arrow{color:#168bd8;font-size:18px}
+.admin-cq-bank .empty-bank{padding:30px;text-align:center;background:#fff;border:1px dashed #d5deea;border-radius:13px;color:#718096;font-size:13px;grid-column:1/-1}
 .admin-cq-bank [hidden]{display:none!important}
-@media(max-width:900px){.admin-cq-latest-grid,.admin-cq-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.admin-cq-toolbar{align-items:stretch}.admin-cq-toolbar input{flex-basis:100%;width:100%}.admin-cq-toolbar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.admin-cq-toolbar nav button{padding:9px 7px}.admin-cq-latest-grid,.admin-cq-category-grid,.admin-cq-chapter-grid{grid-template-columns:1fr}.admin-cq-latest{min-height:82px}.admin-cq-section>header h2{font-size:18px}}
+.admin-cq-bank .cq-latest-card:hover,.admin-cq-bank .cq-category-card:hover,.admin-cq-bank .chapter-tile:hover{transform:translateY(-2px);box-shadow:0 12px 26px #4d2bb81a;border-color:#cbbcf4}
+@media(max-width:900px){.admin-cq-bank .cq-latest-grid,.admin-cq-bank .cq-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.admin-cq-bank .cq-bank-toolbar{top:60px!important;padding:8px 0 10px!important;margin-bottom:18px!important}.admin-cq-bank .cq-bank-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;align-self:stretch!important}.admin-cq-bank .cq-bank-tabs button{padding:10px 4px;font-size:11px}.admin-cq-bank .cq-bank-section-head{align-items:flex-end}.admin-cq-bank .cq-bank-section-head h2{font-size:19px}.admin-cq-bank .cq-latest-grid,.admin-cq-bank .cq-category-grid,.admin-cq-bank .chapter-list{grid-template-columns:1fr}.admin-cq-bank .cq-bank-toolbar input#adminBankSearch{height:50px!important;min-height:50px!important;max-height:50px!important}}
