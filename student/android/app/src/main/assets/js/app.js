@@ -98,7 +98,25 @@ function renderSubjectQuestionList(items){
  $("#goBack").onclick=renderSubjects;$("#crumbBank").onclick=renderSubjects;
  let hideAnswers=false;
  const privacyToggle=bank.querySelector("#cqHideAnswers");
- privacyToggle?.addEventListener("change",()=>{hideAnswers=privacyToggle.checked;bank.querySelectorAll("[data-subject-question]").forEach(card=>{if(hideAnswers)card.__hideAnswer?.();else card.__revealAnswer?.()})});
+ const revealDirectAnswer=async card=>{
+  if(hideAnswers||card.__answerKeyLoading||card.__correctOption)return;
+  const q=items.find(x=>x.id===card.dataset.subjectQuestion),feedback=card.querySelector("[data-subject-feedback]");
+  if(!q||!feedback)return;
+  if(!cqUser){feedback.className="answer-feedback show bad";feedback.textContent="সঠিক উত্তর দেখতে আগে লগইন করুন।";return}
+  card.__answerKeyLoading=true;
+  try{
+   const correct=await loadQuestionAnswerKey(q.id);card.__correctOption=correct;
+   if(hideAnswers)return;
+   card.querySelector('[data-subject-answer="'+correct+'"]')?.classList.add("correct");
+   feedback.className="answer-feedback show";
+   feedback.innerHTML="সঠিক উত্তর: "+escapeHTML(labels[correct]||correct)+" — "+escapeHTML(q.options[correct]||"")+'<div class="explanation"><b>ব্যাখ্যা:</b> '+formatMathHTML(q.explanation||"এই প্রশ্নের ব্যাখ্যা এখনো যোগ করা হয়নি।")+'</div>';
+   card.__revealDirectAnswer=revealDirectAnswer;
+  }catch(error){feedback.className="answer-feedback show bad";feedback.textContent=error.message}
+  finally{card.__answerKeyLoading=false}
+ };
+ privacyToggle?.addEventListener("change",()=>{hideAnswers=privacyToggle.checked;bank.querySelectorAll("[data-subject-question]").forEach(card=>{if(hideAnswers)card.__hideAnswer?.();else if(card.__correctOption)card.__revealAnswer?.();else card.__revealDirectAnswer?.(card)})});
+ const answerObserver=typeof IntersectionObserver!=="undefined"?new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting&&!hideAnswers){const card=entry.target;revealDirectAnswer(card);answerObserver.unobserve(card)}}),{rootMargin:"160px"}):null;
+ bank.querySelectorAll("[data-subject-question]").forEach(card=>{card.__revealDirectAnswer=revealDirectAnswer;if(answerObserver)answerObserver.observe(card);else revealDirectAnswer(card)});
  bank.querySelectorAll("[data-subject-question]").forEach(card=>card.querySelectorAll("[data-subject-answer]").forEach(button=>button.onclick=async()=>{
   const q=items.find(x=>x.id===card.dataset.subjectQuestion),feedback=card.querySelector("[data-subject-feedback]");
   if(!q||!feedback)return;
