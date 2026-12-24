@@ -166,6 +166,31 @@ function renderBankQuestionList(items,title,backFn=renderSubjects){
  const cards=list.map((q,i)=>{const appearances=questionExamAppearances(q);const count=appearances.length;const shown=appearances.slice(0,3);const extra=Math.max(0,count-shown.length);return '<article class="mcq-card cq-bank-mcq" data-qid="'+escapeHTML(q.id)+'" data-subject="'+escapeHTML(q.subjectId)+'" data-read="'+(readSet.has(q.id)?"read":"unread")+'"><div class="cq-mcq-top"><span class="cq-question-number">'+(i+1)+'.</span><span class="cq-appearance-count">📌 '+formatOnlyOne(count)+' টি পরীক্ষায়</span><button class="cq-mcq-bookmark" type="button" data-bookmark-q="'+escapeHTML(q.id)+'">☆ দাগান</button></div><h3 class="cq-question-title">'+formatMathHTML(q.question)+'</h3><div class="cq-question-content"><div class="answer-list">'+Object.entries(q.options).map(([k,v])=>'<button class="answer-option" type="button" data-answer="'+k+'"><span class="option-key">'+optionLabels[k]+'</span>'+formatMathHTML(v)+'</button>').join("")+'</div><button class="cq-answer-hint" type="button" data-answer-hint="'+escapeHTML(q.id)+'">👁️ উত্তর দেখতে চাপুন</button><div class="answer-feedback" data-feedback-for="'+escapeHTML(q.id)+'"></div><section class="cq-exam-history"><h4>📋 যে পরীক্ষায় এসেছে:</h4>'+(shown.length?shown.map((e,ei)=>'<div class="cq-exam-history-item">'+escapeHTML([displayExamName(e),displayExamYear(e),e.stage].filter(Boolean).join(' - ').replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]))+'</div>').join(""):'<div class="cq-exam-history-empty">পরীক্ষার তথ্য যোগ করা হয়নি</div>')+(extra?'<button class="cq-more-exams" type="button" data-more-exams="'+escapeHTML(q.id)+'">+ আরও '+formatOnlyOne(extra)+' টি পরীক্ষা</button>':'')+'</section></div></article>'}).join("");
  bank.innerHTML='<div class="crumbs"><button id="backBankDashboard">প্রশ্ন ব্যাংক</button> / '+escapeHTML(title)+'</div>'+head(escapeHTML(title),list.length+"টি প্রকাশিত MCQ · সব অপশন খোলা আছে") + tabs +(list.length?'<div class="cq-question-stack">'+cards+'</div>':'<div class="empty-bank">এই বিভাগে প্রশ্ন নেই।</div>');
  $("#backBankDashboard").onclick=backFn;
+ const subjectNav=bank.querySelector(".cq-question-subjects");
+ if(subjectNav){
+  const rail=document.createElement("div");
+  rail.className="cq-subject-scroll";
+  const prev=document.createElement("button"),next=document.createElement("button");
+  prev.type=next.type="button";
+  prev.className="cq-subject-arrow cq-subject-prev";next.className="cq-subject-arrow cq-subject-next";
+  prev.setAttribute("aria-label","আগের বিষয়");next.setAttribute("aria-label","পরের বিষয়");
+  prev.textContent="‹";next.textContent="›";
+  subjectNav.before(rail);rail.append(prev,subjectNav,next);
+  const sync=()=>{
+   if(!rail.isConnected){observer?.disconnect();return;}
+   const max=Math.max(0,subjectNav.scrollWidth-subjectNav.clientWidth);
+   const mobile=window.matchMedia("(max-width: 580px)").matches;
+   rail.classList.toggle("has-overflow",mobile&&max>2);
+   prev.hidden=!mobile||max<=2||subjectNav.scrollLeft<=1;
+   next.hidden=!mobile||max<=2||subjectNav.scrollLeft>=max-1;
+  };
+  const move=direction=>subjectNav.scrollBy({left:direction*subjectNav.clientWidth*.65,behavior:"smooth"});
+  prev.addEventListener("click",()=>move(-1));next.addEventListener("click",()=>move(1));
+  subjectNav.addEventListener("scroll",sync,{passive:true});
+  const observer=typeof ResizeObserver!=="undefined"?new ResizeObserver(sync):null;
+  observer?.observe(rail);observer?.observe(subjectNav);
+  requestAnimationFrame(sync);
+ }
  const applyFilters=()=>{const subject=bank.querySelector("[data-qsubject].active")?.dataset.qsubject||"all",read=bank.querySelector("[data-read-filter].active")?.dataset.readFilter||"all";bank.querySelectorAll(".cq-bank-mcq").forEach(card=>{card.hidden=(subject!=="all"&&card.dataset.subject!==subject)||(read!=="all"&&card.dataset.read!==read)})};
  bank.querySelectorAll("[data-qsubject]").forEach(b=>b.onclick=()=>{bank.querySelectorAll("[data-qsubject]").forEach(x=>x.classList.toggle("active",x===b));applyFilters()});
  bank.querySelectorAll("[data-read-filter]").forEach(b=>b.onclick=()=>{bank.querySelectorAll("[data-read-filter]").forEach(x=>x.classList.toggle("active",x===b));applyFilters()});
