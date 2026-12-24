@@ -282,15 +282,15 @@ async function loadPublishedQuestions(subjectIdFilter="",chapterFilter=""){
  }
  publishedQuestionsCache.set(cacheKey,result);return result;
 }
-function chapterFrame(chapter,description,content){bank.innerHTML='<div class="crumbs"><button id="crumbBank">প্রশ্ন ব্যাংক</button> / <button id="crumbSubject">'+escapeHTML(activeSubject.name)+'</button> / '+escapeHTML(chapter)+'</div>'+head(escapeHTML(chapter),description,true,"chapter-view-head")+content;const subjectId=activeSubject.id;bank.querySelector(".chapter-view-head .back-btn")?.addEventListener("click",()=>openSubject(subjectId));$("#crumbBank").onclick=renderSubjects;$("#crumbSubject").onclick=()=>openSubject(activeSubject.id)}
-async function openChapter(i){
+function chapterFrame(chapter,description,content,backFn=renderSubjects){bank.innerHTML='<div class="crumbs"><button id="crumbBank">প্রশ্ন ব্যাংক</button> / <button id="crumbSubject">'+escapeHTML(activeSubject.name)+'</button> / '+escapeHTML(chapter)+'</div>'+head(escapeHTML(chapter),description,true,"chapter-view-head")+content;bank.querySelector(".chapter-view-head .back-btn")?.addEventListener("click",backFn);$("#crumbBank").onclick=renderSubjects;$("#crumbSubject").onclick=()=>openSubject(activeSubject.id)}
+async function openChapter(i,backFn=renderSubjects){
  const chapter=activeSubject.chapters[i];
  chapterFrame(chapter,"প্রকাশিত প্রশ্ন লোড হচ্ছে…",'<div class="empty-bank" role="status">প্রশ্ন লোড হচ্ছে…</div>');
  try{
   const items=sortQuestionsByAppearance(await loadPublishedQuestions(activeSubject.id,chapter));
   if(!items.length){chapterFrame(chapter,"এই অধ্যায়ে এখনো কোনো প্রকাশিত প্রশ্ন নেই।",'<div class="empty-bank">📘<br><br>যাচাইকৃত প্রশ্ন প্রকাশিত হলে এখানে MCQ ও ব্যাখ্যা দেখা যাবে।</div>');return}
   renderQuestion(chapter,items,0);
- }catch(error){console.error("Question bank load failed:",error);chapterFrame(chapter,"প্রশ্ন লোড করা যায়নি।",'<div class="empty-bank">প্রশ্ন ব্যাংকের সঙ্গে সংযোগ করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।<br><br><button class="primary-btn" id="retryQuestions">আবার চেষ্টা করুন</button></div>');$("#retryQuestions").onclick=()=>{publishedQuestionsCache=null;openChapter(i)}}
+ }catch(error){console.error("Question bank load failed:",error);chapterFrame(chapter,"প্রশ্ন লোড করা যায়নি।",'<div class="empty-bank">প্রশ্ন ব্যাংকের সঙ্গে সংযোগ করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।<br><br><button class="primary-btn" id="retryQuestions">আবার চেষ্টা করুন</button></div>' ,backFn);$("#retryQuestions").onclick=()=>{publishedQuestionsCache=null;openChapter(i,backFn)}}
 }
 function renderQuestion(chapter,items,index){
  const q=items[index],optionLabels={A:"ক",B:"খ",C:"গ",D:"ঘ"},safeOptions=Object.entries(q.options).map(([k,v])=>'<button class="answer-option" data-answer="'+k+'"><span class="option-key">'+(optionLabels[k]||k)+'</span>'+formatMathHTML(v)+'</button>').join("");
