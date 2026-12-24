@@ -670,7 +670,7 @@ function renderAdminPreviousQuestions(){
  const summary=$("#previousQuestionSummary");if(summary)summary.textContent=previousQuestionCache.length.toLocaleString("bn-BD")+"টি প্রকাশিত প্রশ্ন · "+new Set(previousQuestionCache.map(previousExamKey)).size.toLocaleString("bn-BD")+"টি পরীক্ষার সেট · ফিল্টারে "+rows.length.toLocaleString("bn-BD")+"টি প্রশ্ন / "+previousExamGroups.length.toLocaleString("bn-BD")+"টি সেট";
  box.innerHTML=rows.length?'<div class="actions previous-bulk-actions"><label><input type="checkbox" id="prevSelectAll"> সব নির্বাচন</label><button type="button" class="secondary" id="prevBulkReview">নির্বাচিতগুলো পর্যালোচনায় পাঠান</button><button type="button" class="danger" id="prevBulkDelete">নির্বাচিতগুলো মুছুন</button><span id="prevBulkCount">'+rows.length+'টি প্রশ্ন</span></div>'+previousExamGroups.map((g,gi)=>{
   const e=g.exam,meta=[e.year||"সাল নেই",e.stage,e.set].filter(Boolean).join(" · ");
-  const questionCards=g.items.map(q=>'<article class="reviewitem"><label class="previous-question-select"><input type="checkbox" data-prev-select="'+esc(q.id)+'"> নির্বাচন</label><span class="tag">প্রকাশিত</span><p>'+esc(q.subject||q.subjectId)+' · '+esc(q.chapter)+'</p><h3>'+esc(q.questionText)+'</h3><div class="actions"><button class="secondary" data-prev-review="'+esc(q.id)+'">পর্যালোচনায় পাঠান</button><button class="danger" data-prev-delete="'+esc(q.id)+'">মুছুন</button></div></article>').join("");
+  const questionCards=g.items.map(q=>'<article class="reviewitem" data-prev-card="'+esc(q.id)+'"><label class="previous-question-select"><input type="checkbox" data-prev-select="'+esc(q.id)+'"> নির্বাচন</label><span class="tag">প্রকাশিত</span><p>'+esc(q.subject||q.subjectId)+' · '+esc(q.chapter)+'</p><h3>'+esc(q.questionText)+'</h3><div class="actions"><button type="button" class="secondary" data-prev-edit="'+esc(q.id)+'">✎ Edit</button><button class="secondary" data-prev-review="'+esc(q.id)+'">পর্যালোচনায় পাঠান</button><button class="danger" data-prev-delete="'+esc(q.id)+'">মুছুন</button></div></article>').join("");
   return '<section class="reviewgroup previous-exam-group"><div class="reviewgrouphead"><div><h3>'+esc(e.name||"পরীক্ষার নাম নেই")+'</h3><p>'+esc(meta||"পরীক্ষার সেট")+' · মোট '+g.items.length.toLocaleString("bn-BD")+'টি প্রশ্ন</p></div><button type="button" class="danger" data-prev-delete-exam="'+gi+'">এই পরীক্ষার সব প্রশ্ন মুছুন</button></div>'+questionCards+'</section>';
  }).join(""):'<div class="empty">এই ফিল্টারে কোনো বিগত প্রশ্ন পাওয়া যায়নি।</div>';
  const selected=()=>[...box.querySelectorAll("[data-prev-select]:checked")].map(x=>x.dataset.prevSelect);
@@ -694,6 +694,39 @@ function renderAdminPreviousQuestions(){
    }
    alert(label+" পরীক্ষার "+matches.length+"টি প্রশ্ন ও সংশ্লিষ্ট উত্তর মুছে ফেলা হয়েছে।");await loadAdminPreviousQuestions();
   }catch(e){alert("পরীক্ষার সব প্রশ্ন মুছে ফেলা যায়নি: "+e.message);await loadAdminPreviousQuestions()}
+ });
+ box.querySelectorAll("[data-prev-edit]").forEach(b=>b.onclick=async()=>{
+  const q=previousQuestionCache.find(x=>x.id===b.dataset.prevEdit),card=b.closest("[data-prev-card]");if(!q||!card)return;
+  const existing=card.querySelector(".previous-inline-editor");if(existing){existing.remove();b.textContent="✎ Edit";return}
+  card.querySelectorAll(".previous-inline-editor").forEach(x=>x.remove());
+  b.textContent="বন্ধ করুন";
+  try{
+   const answerSnap=await db.collection("questionAnswers").doc(q.id).get(),answer=answerSnap.exists?answerSnap.data():{};
+   const opts=q.options||{},correct=optionKey(answer.correctOptionKey)||"A";
+   const editor=document.createElement("div");editor.className="previous-inline-editor";
+   editor.innerHTML='<div class="field"><label>প্রশ্ন</label><textarea data-edit-question rows="3">'+esc(q.questionText||"")+'</textarea></div>'+["A","B","C","D"].map((k,i)=>'<div class="field"><label>অপশন '+optionLabel(k)+'</label><textarea data-edit-option="'+k+'" rows="2">'+esc(opts[k]??opts[k.toLowerCase()]??"")+'</textarea></div>').join("")+'<div class="field"><label>সঠিক উত্তর</label><div class="actions">'+["A","B","C","D"].map(k=>'<label><input type="radio" name="prev-correct-'+esc(q.id)+'" value="'+k+'" '+(correct===k?"checked":"")+'> '+optionLabel(k)+'</label>').join("")+'</div></div><div class="field"><label>ব্যাখ্যা</label><textarea data-edit-explanation rows="3">'+esc(q.explanation||"")+'</textarea></div><p class="muted">পরীক্ষা, সাল, বিষয়, অধ্যায় ও প্রশ্নের ID অপরিবর্তিত থাকবে।</p><div class="actions"><button type="button" class="primary" data-edit-save>Save</button><button type="button" class="secondary" data-edit-cancel>Cancel</button><span data-edit-status></span></div>';
+   card.appendChild(editor);
+   editor.querySelector("[data-edit-cancel]").onclick=()=>{editor.remove();b.textContent="✎ Edit"};
+   editor.querySelector("[data-edit-save]").onclick=async()=>{
+    const save=editor.querySelector("[data-edit-save]"),status=editor.querySelector("[data-edit-status]");
+    const questionText=clean(editor.querySelector("[data-edit-question]").value),options={};
+    ["A","B","C","D"].forEach(k=>options[k]=clean(editor.querySelector('[data-edit-option="'+k+'"]').value));
+    const correctOptionKey=editor.querySelector('input[name="prev-correct-'+q.id+'"]:checked')?.value||"";
+    const explanation=clean(editor.querySelector("[data-edit-explanation]").value);
+    if(!questionText||!["A","B","C","D"].every(k=>options[k])){status.textContent="প্রশ্ন ও চারটি অপশন পূরণ করুন।";return}
+    if(!correctOptionKey){status.textContent="সঠিক উত্তর নির্বাচন করুন।";return}
+    save.disabled=true;status.textContent="সংরক্ষণ হচ্ছে…";
+    try{
+     const batch=db.batch(),now=firebase.firestore.FieldValue.serverTimestamp();
+     batch.update(db.collection("questions").doc(q.id),{questionText,options,explanation,updatedAt:now,updatedBy:user.uid});
+     batch.set(db.collection("questionAnswers").doc(q.id),{correctOptionKey,updatedAt:now,updatedBy:user.uid},{merge:true});
+     await batch.commit();
+     q.questionText=questionText;q.options=options;q.explanation=explanation;
+     await contentMirrorApi({action:"upsert",items:[{id:q.id,question:{...q,ref:undefined},correctOptionKey}]});
+     alert("প্রশ্ন সফলভাবে আপডেট হয়েছে।");await loadAdminPreviousQuestions();
+    }catch(err){status.textContent="সংরক্ষণ হয়নি: "+err.message;save.disabled=false}
+   };
+  }catch(err){b.textContent="✎ Edit";alert("প্রশ্নের উত্তর লোড হয়নি: "+err.message)}
  });
  box.querySelectorAll("[data-prev-review]").forEach(b=>b.onclick=async()=>{try{await db.collection("questions").doc(b.dataset.prevReview).update({status:"review",updatedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:user.uid});await syncDashboardDoc("questions",b.dataset.prevReview,{status:"review"});await loadAdminPreviousQuestions();await loadReview()}catch(e){alert("পর্যালোচনায় পাঠানো যায়নি: "+e.message)}});
  box.querySelectorAll("[data-prev-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("প্রশ্ন ও তার উত্তর মুছে ফেলবেন?"))return;try{const id=b.dataset.prevDelete,batch=db.batch();batch.delete(db.collection("questions").doc(id));batch.delete(db.collection("questionAnswers").doc(id));await batch.commit();await removeMirroredQuestions([id]);await syncDashboardDoc("questions",id,null,"delete");await loadAdminPreviousQuestions()}catch(e){alert("মুছে ফেলা যায়নি: "+e.message)}});
