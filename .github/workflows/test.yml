@@ -17,6 +17,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Check student web JavaScript
         run: node --check student/web/js/app.js
       - name: Check admin JavaScript
@@ -29,3 +32,5 @@ jobs:
         run: npx --yes esbuild services/api/src/index.ts --bundle --platform=browser --format=esm --outfile=/tmp/chakriq-worker-check.js
       - name: Run API tests
         run: node --experimental-strip-types --test tests/*.test.mjs
+      - name: Run PDF subject assignment tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
