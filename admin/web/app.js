@@ -773,6 +773,61 @@ function populatePreviousSelectionFilters(){
   if(items.some(([value])=>value===current))select.value=current;
  });
 }
+function previousInlineAddContext(){
+ const institution=$("#previousInstitutionFilter")?.value||"",examValue=$("#previousExamFilter")?.value||"",year=$("#previousYearFilter")?.value||"",subject=$("#previousSubjectFilter")?.value||"",chapter=$("#previousChapterFilter")?.value||"";
+ let meta={};
+ if(examValue){try{const parts=JSON.parse(examValue);meta={categoryId:parts[0]||"",name:parts[1]||"",year:parts[2]?Number(parts[2]):null,stage:parts[3]||"",set:parts[4]||""}}catch(_){}}
+ if(!meta.name&&previousBankScope.type==="exam"){const p=previousBankScope.value.split("|");meta={categoryId:p[0]||"",name:p[1]||"",year:p[2]?Number(p[2]):null,stage:p[3]||"",set:p[4]||""}}
+ const institutionId=institution||(previousBankScope.type==="institution"?previousBankScope.value:"");
+ if(!meta.categoryId&&institutionId)meta.categoryId=({bcs_preliminary:"bcs",bcs_written:"bcs"})[institutionId]||institutionId;
+ const subjectIdValue=subject||(previousBankScope.type==="subject"?previousBankScope.value:"");
+ let chapterValue=chapter;
+ if(!chapterValue&&previousBankScope.type==="chapter")chapterValue=previousBankScope.value.split("|").slice(1).join("|");
+ return {meta,subjectId:subjectIdValue,chapter:chapterValue,year};
+}
+function openPreviousInlineAddForm(box){
+ const old=box.querySelector("#previousInlineAddForm");
+ if(old){old.remove();return}
+ const context=previousInlineAddContext(),subjectName=adminSubjectLabels[context.subjectId]||context.subjectId||"";
+ const host=document.createElement("section");host.id="previousInlineAddForm";host.className="previous-inline-add panel";
+ host.innerHTML='<div class="reviewhead"><div><h3>নতুন MCQ যোগ করুন</h3><p>এই ফিল্টারের তথ্য অনুযায়ী প্রশ্নটি সরাসরি প্রকাশ হবে।</p></div><button type="button" class="secondary" data-close-inline-add>বন্ধ করুন</button></div>'+
+ '<form class="formgrid" id="previousInlineMcqForm">'+
+ '<label>বিষয়<input name="subject" required value="'+esc(subjectName)+'" placeholder="বাংলা"></label><label>অধ্যায়<input name="chapter" required value="'+esc(context.chapter)+'" placeholder="ব্যাকরণ"></label>'+
+ '<label>টপিক<input name="topic" placeholder="ঐচ্ছিক"></label><label>সাবটপিক<input name="subtopic" placeholder="ঐচ্ছিক"></label>'+
+ '<label class="wide">প্রশ্ন<textarea name="question" required rows="3"></textarea></label>'+
+ '<label>অপশন ক<input name="A" required></label><label>অপশন খ<input name="B" required></label><label>অপশন গ<input name="C" required></label><label>অপশন ঘ<input name="D" required></label>'+
+ '<label>সঠিক উত্তর<select name="correct"><option value="A">ক</option><option value="B">খ</option><option value="C">গ</option><option value="D">ঘ</option></select></label>'+
+ '<label>কঠিনতার মাত্রা<select name="difficulty"><option value="medium">মাঝারি</option><option value="easy">সহজ</option><option value="hard">কঠিন</option></select></label>'+
+ '<label class="wide">ব্যাখ্যা<textarea name="explanation" rows="3"></textarea></label>'+
+ '<div class="wide actions"><button type="submit" class="primary" data-inline-save>সরাসরি প্রকাশ করুন</button><span class="msg" data-inline-status role="status"></span></div></form>';
+ box.appendChild(host);
+ host.querySelector("[data-close-inline-add]").onclick=()=>host.remove();
+ host.scrollIntoView({behavior:"smooth",block:"start"});
+ host.querySelector('input[name="subject"]').focus();
+ host.querySelector("#previousInlineMcqForm").onsubmit=async e=>{
+  e.preventDefault();const form=e.currentTarget,f=new FormData(form),status=host.querySelector("[data-inline-status]"),button=host.querySelector("[data-inline-save]");
+  const q={subject:clean(f.get("subject")),chapter:clean(f.get("chapter")),topic:clean(f.get("topic")),subtopic:clean(f.get("subtopic")),question:clean(f.get("question")),options:{A:clean(f.get("A")),B:clean(f.get("B")),C:clean(f.get("C")),D:clean(f.get("D"))},correctOptionKey:clean(f.get("correct")),difficulty:clean(f.get("difficulty")),explanation:clean(f.get("explanation")),source:"admin-inline-published"};
+  if(!reviewPermissions().canPublish){status.textContent="সরাসরি প্রকাশের অনুমতি নেই।";return}
+  if(!valid(q)){status.textContent="বিষয়, অধ্যায়, প্রশ্ন, চারটি অপশন ও সঠিক উত্তর পূরণ করুন।";return}
+  button.disabled=true;button.textContent="প্রকাশ হচ্ছে…";status.textContent="প্রশ্ন যাচাই ও সংরক্ষণ হচ্ছে…";
+  try{
+   if(await duplicate(q))throw Error("একই বিষয়ের একই প্রশ্ন আগে থেকেই আছে।");
+   const meta={...context.meta};
+   if(context.year&&!meta.year)meta.year=Number(context.year);
+   if(!meta.name&&meta.categoryId)meta.name=adminInstitutionLabels[meta.categoryId]||meta.categoryId;
+   q.importMetadata=meta.name?meta:null;
+   const data={...docData(q,"published"),verificationStatus:"verified",verifiedBy:user.uid,verifiedAt:firebase.firestore.FieldValue.serverTimestamp()};
+   const ref=db.collection("questions").doc(),batch=db.batch();
+   batch.set(ref,data);batch.set(db.collection("questionAnswers").doc(ref.id),answerData(q));
+   await batch.commit();
+   try{await syncDashboardDoc("questions",ref.id,{...data,status:"published"});await syncPublishedQuestions([ref.id])}
+   catch(syncError){console.warn("Published MCQ mirror sync failed:",syncError);status.textContent="Firestore-এ প্রকাশ হয়েছে; Cloudflare D1 সিঙ্ক বাকি: "+syncError.message}
+   await loadAdminPreviousQuestions();
+   if(!status.textContent.startsWith("Firestore-এ"))msg("#globalMsg","নতুন MCQ সরাসরি প্রকাশ হয়েছে।");
+  }catch(err){status.textContent=err.message;button.disabled=false;button.textContent="সরাসরি প্রকাশ করুন"}
+ };
+}
+
 function renderAdminPreviousQuestions(){
  const box=$("#previousQuestionList");renderAdminQuestionBankLayout();
  populatePreviousSelectionFilters();
@@ -803,7 +858,7 @@ function renderAdminPreviousQuestions(){
  }).join("");
  box.innerHTML=(questionCards?subjectTabs+'<div class="cq-question-stack">'+questionCards+'</div>':previousBankScope.type==="none"?'<div class="empty">শিক্ষার্থীর মতো প্রশ্ন দেখতে উপরের প্রশ্ন ব্যাংক থেকে পরীক্ষা, প্রতিষ্ঠান, বিষয় বা অধ্যায় নির্বাচন করুন।</div>':'<div class="empty">এই ফিল্টারে কোনো বিগত প্রশ্ন পাওয়া যায়নি।</div>')+'<div class="previous-add-question actions"><button type="button" class="primary" id="addMcqAfterFilteredList">＋ নতুন MCQ যোগ করুন</button></div>';
  box.querySelectorAll(".cq-read-tabs,[data-admin-read-filter]").forEach(el=>el.remove());
- const addMcqButton=box.querySelector("#addMcqAfterFilteredList");if(addMcqButton)addMcqButton.onclick=()=>showAdminPage("questions");
+ const addMcqButton=box.querySelector("#addMcqAfterFilteredList");if(addMcqButton)addMcqButton.onclick=()=>openPreviousInlineAddForm(box);
  const mathScript=document.getElementById("adminMathJax");const renderAdminMath=()=>window.MathJax?.typesetPromise?.([box]).catch(e=>console.warn("Math rendering failed",e));if(window.MathJax?.typesetPromise)renderAdminMath();else mathScript?.addEventListener("load",renderAdminMath,{once:true});
  box.querySelectorAll("[data-admin-more-exams]").forEach(b=>b.onclick=()=>{const extra=b.previousElementSibling,open=b.getAttribute("aria-expanded")==="true";extra.hidden=open;b.setAttribute("aria-expanded",String(!open));b.textContent=open?"+ আরও "+extra.children.length.toLocaleString("bn-BD")+" টি পরীক্ষা":"কম দেখুন"});
  const applyAdminMcqFilters=()=>{const subject=box.querySelector("[data-admin-qsubject].active")?.dataset.adminQsubject||"all";box.querySelectorAll(".cq-bank-mcq").forEach(card=>{card.hidden=subject!=="all"&&card.dataset.subject!==subject})};
