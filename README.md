@@ -9,7 +9,7 @@
 - `student/web/` — Student Web (HTML, CSS, JavaScript)
 - `student/android/app/` — Student Android APK (স্বতন্ত্র HTML, CSS, JavaScript assets এবং Java WebView shell)
 - `admin/web/` — Admin Dashboard Web
-- `admin/android/` — ভবিষ্যতের স্বতন্ত্র Admin Android APK-এর জায়গা
+- `admin/android/app/` — স্বতন্ত্র Admin Android APK (Admin WebView shell; Admin Web Dashboard অপরিবর্তিত)
 - `services/api/` — Cloudflare Workers API
 - `firebase/` — Firestore rules ও index
 - `shared/` — reusable shared code
@@ -21,9 +21,13 @@
 
 Student Android debug APK: `gradle :student:android:app:assembleDebug`
 
+Admin Android debug APK: `gradle :admin:android:app:assembleDebug`
+
+Both APKs: `gradle assembleDebug`
+
 API tests: `node --experimental-strip-types --test tests/*.test.mjs`
 
-Student Web is deployed from `student/web/`. Admin Web is kept separate and is not included in the Student APK.
+Student Web is deployed from `student/web/`. Admin Web is kept separate and is loaded by the Admin APK at `https://mainulru.github.io/ChakriQ/admin/web/`. The Admin APK provides native text-selection filtering (Copy remains available; Google Search actions are removed) and file picking for admin imports.
 
 The current Student Web and APK UI are starter/demo implementations; production authentication, question delivery, timed exams, result calculation and Admin operations are not yet connected.
 
