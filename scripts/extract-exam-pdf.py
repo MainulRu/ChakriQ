@@ -199,10 +199,15 @@ SUBJECT_RULES: list[tuple[str, tuple[str, ...]]] = [
         r"কোনটি ভিন্ন|সম্পর্ক নির্ণয়|দিক নির্ণয়|পাজল|বিশ্লেষণী দক্ষতা)")),
 ]
 
-COMPILED_SUBJECT_RULES = [
-    (subject, tuple(re.compile(pattern, re.I) for pattern in patterns))
-    for subject, patterns in SUBJECT_RULES
-]
+COMPILED_SUBJECT_RULES = []
+for subject, patterns in SUBJECT_RULES:
+    compiled_patterns = []
+    for pattern in patterns:
+        try:
+            compiled_patterns.append(re.compile(pattern, re.I))
+        except re.error as exc:
+            raise ValueError(f"Invalid subject rule for {subject}: {pattern!r}: {exc}") from exc
+    COMPILED_SUBJECT_RULES.append((subject, tuple(compiled_patterns)))
 
 
 def classify_question_subject(question: dict) -> tuple[str, float, list[str]]:
