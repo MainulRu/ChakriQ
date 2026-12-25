@@ -1,0 +1,575 @@
+{
+  "schema_version": 1,
+  "source_pdf": "BCS_QBank_02_Bangla.pdf",
+  "generated_at": "2026-12-26",
+  "verification": {
+    "pdf_pages": 500,
+    "question_pages": "7-499",
+    "total_questions": 1021,
+    "chapter_count": 8,
+    "topic_count": 44,
+    "topic_heading_count_matches": true,
+    "topic_question_counts_sum": 1021,
+    "question_ranges_contiguous": true,
+    "home_design_changed": false
+  },
+  "id_policy": "These are proposed mapping IDs, not IDs embedded in the PDF. Keep the printed PDF topic number as the source key. BCS question references use exam_slug + _q + zero-padded question_number.",
+  "chapters": [
+    {
+      "id": "bn_ch_01",
+      "number": 1,
+      "title": "প্রাচীন ও মধ্যযুগের সাহিত্য",
+      "home_subject_id": "bn",
+      "bcs_subject_id": 1,
+      "topics": [
+        {
+          "id": "bn_ch_01_topic_01",
+          "number": "1.1",
+          "title": "প্রাচীন যুগ (চর্যাপদ)",
+          "question_count": 25,
+          "question_range": {
+            "start": 1,
+            "end": 25
+          },
+          "pdf_page_start": 7
+        },
+        {
+          "id": "bn_ch_01_topic_02",
+          "number": "1.2",
+          "title": "মধ্যযুগ (শ্রীকৃষ্ণকীর্তন, পদাবলি, মঙ্গলকাব্য, অনুবাদ ও রোমান্টিক কাব্য, আরাকান রাজসভা)",
+          "question_count": 59,
+          "question_range": {
+            "start": 26,
+            "end": 84
+          },
+          "pdf_page_start": 19
+        },
+        {
+          "id": "bn_ch_01_topic_03",
+          "number": "1.3",
+          "title": "লোকসাহিত্য, পুঁথি, গীতিকা, কবিগান ও বাউল",
+          "question_count": 24,
+          "question_range": {
+            "start": 85,
+            "end": 108
+          },
+          "pdf_page_start": 47
+        }
+      ]
+    },
+    {
+      "id": "bn_ch_02",
+      "number": 2,
+      "title": "আধুনিক যুগে: প্রধান সাহিত্যিক",
+      "home_subject_id": "bn",
+      "bcs_subject_id": 1,
+      "topics": [
+        {
+          "id": "bn_ch_02_topic_01",
+          "number": "2.1",
+          "title": "গদ্যের উদ্ভব ও বিকাশ (ফোর্ট উইলিয়াম কলেজ, রামমোহন, বিদ্যাসাগর, প্যারীচাঁদ)",
+          "question_count": 23,
+          "question_range": {
+            "start": 109,
+            "end": 131
+          },
+          "pdf_page_start": 61
+        },
+        {
+          "id": "bn_ch_02_topic_02",
+          "number": "2.2",
+          "title": "মাইকেল মধুসূদন দত্ত",
+          "question_count": 12,
+          "question_range": {
+            "start": 132,
+            "end": 143
+          },
+          "pdf_page_start": 74
+        },
+        {
+          "id": "bn_ch_02_topic_03",
+          "number": "2.3",
+          "title": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+          "question_count": 17,
+          "question_range": {
+            "start": 144,
+            "end": 160
+          },
+          "pdf_page_start": 82
+        },
+        {
+          "id": "bn_ch_02_topic_04",
+          "number": "2.4",
+          "title": "মীর মশাররফ হোসেন",
+          "question_count": 11,
+          "question_range": {
+            "start": 161,
+            "end": 171
+          },
+          "pdf_page_start": 91
+        },
+        {
+          "id": "bn_ch_02_topic_05",
+          "number": "2.5",
+          "title": "রবীন্দ্রনাথ ঠাকুর",
+          "question_count": 41,
+          "question_range": {
+            "start": 172,
+            "end": 212
+          },
+          "pdf_page_start": 99
+        },
+        {
+          "id": "bn_ch_02_topic_06",
+          "number": "2.6",
+          "title": "কাজী নজরুল ইসলাম",
+          "question_count": 36,
+          "question_range": {
+            "start": 213,
+            "end": 248
+          },
+          "pdf_page_start": 118
+        },
+        {
+          "id": "bn_ch_02_topic_07",
+          "number": "2.7",
+          "title": "শরৎচন্দ্র চট্টোপাধ্যায়",
+          "question_count": 5,
+          "question_range": {
+            "start": 249,
+            "end": 253
+          },
+          "pdf_page_start": 136
+        },
+        {
+          "id": "bn_ch_02_topic_08",
+          "number": "2.8",
+          "title": "রোকেয়া সাখাওয়াত হোসেন",
+          "question_count": 3,
+          "question_range": {
+            "start": 254,
+            "end": 256
+          },
+          "pdf_page_start": 138
+        },
+        {
+          "id": "bn_ch_02_topic_09",
+          "number": "2.9",
+          "title": "জীবনানন্দ দাশ",
+          "question_count": 8,
+          "question_range": {
+            "start": 257,
+            "end": 264
+          },
+          "pdf_page_start": 140
+        },
+        {
+          "id": "bn_ch_02_topic_10",
+          "number": "2.10",
+          "title": "জসীমউদ্দীন",
+          "question_count": 11,
+          "question_range": {
+            "start": 265,
+            "end": 275
+          },
+          "pdf_page_start": 145
+        }
+      ]
+    },
+    {
+      "id": "bn_ch_03",
+      "number": 3,
+      "title": "আধুনিক যুগে: অন্যান্য সাহিত্যিক",
+      "home_subject_id": "bn",
+      "bcs_subject_id": 1,
+      "topics": [
+        {
+          "id": "bn_ch_03_topic_01",
+          "number": "3.1",
+          "title": "উনিশ শতকের অন্যান্য সাহিত্যিক (ঈশ্বর গুপ্ত, দীনবন্ধু, কায়কোবাদ প্রমুখ)",
+          "question_count": 21,
+          "question_range": {
+            "start": 276,
+            "end": 296
+          },
+          "pdf_page_start": 152
+        },
+        {
+          "id": "bn_ch_03_topic_02",
+          "number": "3.2",
+          "title": "বিশ শতকের অন্যান্য সাহিত্যিক (প্রমথ চৌধুরী, বিভূতিভূষণ, মানিক, মুজতবা আলী প্রমুখ)",
+          "question_count": 42,
+          "question_range": {
+            "start": 297,
+            "end": 338
+          },
+          "pdf_page_start": 163
+        },
+        {
+          "id": "bn_ch_03_topic_03",
+          "number": "3.3",
+          "title": "বাংলাদেশের সাহিত্য (১৯৪৭-পরবর্তী)",
+          "question_count": 63,
+          "question_range": {
+            "start": 339,
+            "end": 401
+          },
+          "pdf_page_start": 183
+        },
+        {
+          "id": "bn_ch_03_topic_04",
+          "number": "3.4",
+          "title": "ভাষা আন্দোলন ও মুক্তিযুদ্ধভিত্তিক সাহিত্য",
+          "question_count": 29,
+          "question_range": {
+            "start": 402,
+            "end": 430
+          },
+          "pdf_page_start": 215
+        }
+      ]
+    },
+    {
+      "id": "bn_ch_04",
+      "number": 4,
+      "title": "সাহিত্য বিবিধ",
+      "home_subject_id": "bn",
+      "bcs_subject_id": 1,
+      "topics": [
+        {
+          "id": "bn_ch_04_topic_01",
+          "number": "4.1",
+          "title": "পত্রিকা ও সম্পাদক",
+          "question_count": 37,
+          "question_range": {
+            "start": 431,
+            "end": 467
+          },
+          "pdf_page_start": 231
+        },
+        {
+          "id": "bn_ch_04_topic_02",
+          "number": "4.2",
+          "title": "ছদ্মনাম ও উপাধি",
+          "question_count": 15,
+          "question_range": {
+            "start": 468,
+            "end": 482
+          },
+          "pdf_page_start": 248
+        },
+        {
+          "id": "bn_ch_04_topic_03",
+          "number": "4.3",
+          "title": "পঙ্‌ক্তি ও উদ্ধৃতি",
+          "question_count": 32,
+          "question_range": {
+            "start": 483,
+            "end": 514
+          },
+          "pdf_page_start": 255
+        },
+        {
+          "id": "bn_ch_04_topic_04",
+          "number": "4.4",
+          "title": "বিবিধ (সাহিত্যের ইতিহাস গ্রন্থ, সাহিত্যের রূপ, প্রতিষ্ঠান, পুরস্কার)",
+          "question_count": 50,
+          "question_range": {
+            "start": 515,
+            "end": 564
+          },
+          "pdf_page_start": 271
+        }
+      ]
+    },
+    {
+      "id": "bn_ch_05",
+      "number": 5,
+      "title": "ধ্বনি, বর্ণ ও বানান",
+      "home_subject_id": "bn",
+      "bcs_subject_id": 1,
+      "topics": [
+        {
+          "id": "bn_ch_05_topic_01",
+          "number": "5.1",
+          "title": "ধ্বনি ও বর্ণ (উচ্চারণ, ধ্বনি পরিবর্তন, যুক্তবর্ণ, অক্ষর)",
+          "question_count": 39,
+          "question_range": {
+            "start": 565,
+            "end": 603
+          },
+          "pdf_page_start": 296
+        },
+        {
+          "id": "bn_ch_05_topic_02",
+          "number": "5.2",
+          "title": "সন্ধি",
+          "question_count": 18,
+          "question_range": {
+            "start": 604,
+            "end": 621
+          },
+          "pdf_page_start": 315
+        },
+        {
+          "id": "bn_ch_05_topic_03",
+          "number": "5.3",
+          "title": "ণত্ব ও ষত্ব বিধান",
+          "question_count": 4,
+          "question_range": {
+            "start": 622,
+            "end": 625
+          },
+          "pdf_page_start": 323
+        },
+        {
+          "id": "bn_ch_05_topic_04",
+          "number": "5.4",
+          "title": "বানান",
+          "question_count": 35,
+          "question_range": {
+            "start": 626,
+            "end": 660
+          },
+          "pdf_page_start": 325
+        }
+      ]
+    },
+    {
+      "id": "bn_ch_06",
+      "number": 6,
+      "title": "শব্দ ও শব্দভাণ্ডার",
+      "home_subject_id": "bn",
+      "bcs_subject_id": 1,
+      "topics": [
+        {
+          "id": "bn_ch_06_topic_01",
+          "number": "6.1",
+          "title": "শব্দের শ্রেণিবিভাগ (উৎস, গঠন ও অর্থ অনুসারে)",
+          "question_count": 33,
+          "question_range": {
+            "start": 661,
+            "end": 693
+          },
+          "pdf_page_start": 340
+        },
+        {
+          "id": "bn_ch_06_topic_02",
+          "number": "6.2",
+          "title": "পারিভাষিক শব্দ",
+          "question_count": 16,
+          "question_range": {
+            "start": 694,
+            "end": 709
+          },
+          "pdf_page_start": 356
+        },
+        {
+          "id": "bn_ch_06_topic_03",
+          "number": "6.3",
+          "title": "সমার্থক শব্দ",
+          "question_count": 19,
+          "question_range": {
+            "start": 710,
+            "end": 728
+          },
+          "pdf_page_start": 362
+        },
+        {
+          "id": "bn_ch_06_topic_04",
+          "number": "6.4",
+          "title": "বিপরীতার্থক শব্দ",
+          "question_count": 15,
+          "question_range": {
+            "start": 729,
+            "end": 743
+          },
+          "pdf_page_start": 369
+        },
+        {
+          "id": "bn_ch_06_topic_05",
+          "number": "6.5",
+          "title": "শব্দার্থ",
+          "question_count": 24,
+          "question_range": {
+            "start": 744,
+            "end": 767
+          },
+          "pdf_page_start": 374
+        },
+        {
+          "id": "bn_ch_06_topic_06",
+          "number": "6.6",
+          "title": "এক কথায় প্রকাশ (বাক্য সংকোচন)",
+          "question_count": 16,
+          "question_range": {
+            "start": 768,
+            "end": 783
+          },
+          "pdf_page_start": 383
+        },
+        {
+          "id": "bn_ch_06_topic_07",
+          "number": "6.7",
+          "title": "বাগধারা ও প্রবাদ-প্রবচন",
+          "question_count": 31,
+          "question_range": {
+            "start": 784,
+            "end": 814
+          },
+          "pdf_page_start": 389
+        }
+      ]
+    },
+    {
+      "id": "bn_ch_07",
+      "number": 7,
+      "title": "শব্দগঠন ও পদ",
+      "home_subject_id": "bn",
+      "bcs_subject_id": 1,
+      "topics": [
+        {
+          "id": "bn_ch_07_topic_01",
+          "number": "7.1",
+          "title": "সমাস",
+          "question_count": 28,
+          "question_range": {
+            "start": 815,
+            "end": 842
+          },
+          "pdf_page_start": 402
+        },
+        {
+          "id": "bn_ch_07_topic_02",
+          "number": "7.2",
+          "title": "প্রকৃতি ও প্রত্যয়",
+          "question_count": 19,
+          "question_range": {
+            "start": 843,
+            "end": 861
+          },
+          "pdf_page_start": 415
+        },
+        {
+          "id": "bn_ch_07_topic_03",
+          "number": "7.3",
+          "title": "উপসর্গ",
+          "question_count": 19,
+          "question_range": {
+            "start": 862,
+            "end": 880
+          },
+          "pdf_page_start": 423
+        },
+        {
+          "id": "bn_ch_07_topic_04",
+          "number": "7.4",
+          "title": "কারক ও বিভক্তি",
+          "question_count": 12,
+          "question_range": {
+            "start": 881,
+            "end": 892
+          },
+          "pdf_page_start": 432
+        },
+        {
+          "id": "bn_ch_07_topic_05",
+          "number": "7.5",
+          "title": "পদ প্রকরণ (বিশেষ্য, বিশেষণ, সর্বনাম, অব্যয়, ক্রিয়া, ধাতু, কাল)",
+          "question_count": 32,
+          "question_range": {
+            "start": 893,
+            "end": 924
+          },
+          "pdf_page_start": 438
+        },
+        {
+          "id": "bn_ch_07_topic_06",
+          "number": "7.6",
+          "title": "লিঙ্গ, বচন, পুরুষ ও দ্বিরুক্ত শব্দ",
+          "question_count": 11,
+          "question_range": {
+            "start": 925,
+            "end": 935
+          },
+          "pdf_page_start": 454
+        }
+      ]
+    },
+    {
+      "id": "bn_ch_08",
+      "number": 8,
+      "title": "বাক্য ও ভাষা",
+      "home_subject_id": "bn",
+      "bcs_subject_id": 1,
+      "topics": [
+        {
+          "id": "bn_ch_08_topic_01",
+          "number": "8.1",
+          "title": "বাক্য প্রকরণ (গঠন, প্রকার, রূপান্তর, বাচ্য, উক্তি)",
+          "question_count": 24,
+          "question_range": {
+            "start": 936,
+            "end": 959
+          },
+          "pdf_page_start": 460
+        },
+        {
+          "id": "bn_ch_08_topic_02",
+          "number": "8.2",
+          "title": "বাক্য শুদ্ধি ও প্রয়োগ-অপপ্রয়োগ",
+          "question_count": 21,
+          "question_range": {
+            "start": 960,
+            "end": 980
+          },
+          "pdf_page_start": 472
+        },
+        {
+          "id": "bn_ch_08_topic_03",
+          "number": "8.3",
+          "title": "বিরাম চিহ্ন",
+          "question_count": 2,
+          "question_range": {
+            "start": 981,
+            "end": 982
+          },
+          "pdf_page_start": 481
+        },
+        {
+          "id": "bn_ch_08_topic_04",
+          "number": "8.4",
+          "title": "ভাষা, ব্যাকরণ ও অভিধান (ভাষার ইতিহাস, সাধু-চলিত, উপভাষা, লিপি)",
+          "question_count": 29,
+          "question_range": {
+            "start": 983,
+            "end": 1011
+          },
+          "pdf_page_start": 482
+        },
+        {
+          "id": "bn_ch_08_topic_05",
+          "number": "8.5",
+          "title": "ছন্দ ও অলংকার",
+          "question_count": 9,
+          "question_range": {
+            "start": 1012,
+            "end": 1020
+          },
+          "pdf_page_start": 496
+        },
+        {
+          "id": "bn_ch_08_topic_06",
+          "number": "8.6",
+          "title": "অনুবাদ",
+          "question_count": 1,
+          "question_range": {
+            "start": 1021,
+            "end": 1021
+          },
+          "pdf_page_start": 499
+        }
+      ]
+    }
+  ]
+}
