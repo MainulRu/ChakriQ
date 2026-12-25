@@ -792,22 +792,29 @@ function previousExamFilterKey(q,e){
  const category=e?.categoryId||q.examCategory||"other";
  return JSON.stringify([category,e?.name||"",String(e?.year||""),e?.stage||"",e?.set||""]);
 }
-function refreshPreviousExamPicker(){
- const select=$("#previousExamFilter");if(!select)return;
- let wrap=$("#previousExamPicker");if(!wrap){
-  wrap=document.createElement("div");wrap.id="previousExamPicker";wrap.className="cq-filter-picker";
-  select.insertAdjacentElement("afterend",wrap);
- }
- const selected=select.options[select.selectedIndex];
- wrap.innerHTML='<button type="button" class="cq-filter-picker-trigger" aria-haspopup="listbox" aria-expanded="false"><span>'+esc(selected?.textContent||"সব পরীক্ষা")+'</span><span class="cq-filter-picker-chevron">⌄</span></button><div class="cq-filter-picker-backdrop" hidden></div><div class="cq-filter-picker-panel" hidden role="dialog" aria-label="পরীক্ষা নির্বাচন"><div class="cq-filter-picker-head"><strong>পরীক্ষা নির্বাচন করুন</strong><button type="button" class="cq-filter-picker-close" aria-label="বন্ধ করুন">×</button></div><input class="cq-filter-picker-search" type="search" placeholder="পরীক্ষার নাম লিখে খুঁজুন…" autocomplete="off"><div class="cq-filter-picker-options" role="listbox"></div></div>';
- const trigger=wrap.querySelector(".cq-filter-picker-trigger"),panel=wrap.querySelector(".cq-filter-picker-panel"),backdrop=wrap.querySelector(".cq-filter-picker-backdrop"),search=wrap.querySelector(".cq-filter-picker-search"),options=wrap.querySelector(".cq-filter-picker-options");
- const close=()=>{panel.hidden=true;backdrop.hidden=true;trigger.setAttribute("aria-expanded","false");document.body.classList.remove("cq-filter-picker-open")};
- const paint=()=>{const term=search.value.trim().toLocaleLowerCase();options.innerHTML=[...select.options].filter(o=>!term||o.textContent.toLocaleLowerCase().includes(term)).map(o=>'<button type="button" role="option" aria-selected="'+(o.value===select.value)+'" data-value="'+esc(o.value)+'">'+esc(o.textContent)+'</button>').join("")||'<p class="cq-filter-picker-empty">কোনো পরীক্ষা পাওয়া যায়নি।</p>';};
- const open=()=>{paint();panel.hidden=false;backdrop.hidden=false;trigger.setAttribute("aria-expanded","true");document.body.classList.add("cq-filter-picker-open");search.value="";paint();search.focus()};
- trigger.onclick=()=>panel.hidden?open():close();wrap.querySelector(".cq-filter-picker-close").onclick=close;backdrop.onclick=close;search.oninput=paint;
- options.onclick=e=>{const item=e.target.closest("[data-value]");if(!item)return;select.value=item.dataset.value;select.dispatchEvent(new Event("change",{bubbles:true}));close();refreshPreviousExamPicker()};
- options.onkeydown=e=>{if(e.key==="Escape")close()};
+const PREVIOUS_FILTER_PICKERS=[
+ ["previousInstitutionFilter","previousInstitutionPicker","প্রতিষ্ঠান নির্বাচন করুন","প্রতিষ্ঠানের নাম লিখে খুঁজুন…","কোনো প্রতিষ্ঠান পাওয়া যায়নি।"],
+ ["previousExamFilter","previousExamPicker","পরীক্ষা নির্বাচন করুন","পরীক্ষার নাম লিখে খুঁজুন…","কোনো পরীক্ষা পাওয়া যায়নি।"],
+ ["previousYearFilter","previousYearPicker","সাল নির্বাচন করুন","সাল লিখে খুঁজুন…","কোনো সাল পাওয়া যায়নি।"],
+ ["previousSubjectFilter","previousSubjectPicker","বিষয় নির্বাচন করুন","বিষয়ের নাম লিখে খুঁজুন…","কোনো বিষয় পাওয়া যায়নি।"],
+ ["previousChapterFilter","previousChapterPicker","অধ্যায় নির্বাচন করুন","অধ্যায়ের নাম লিখে খুঁজুন…","কোনো অধ্যায় পাওয়া যায়নি।"]
+];
+function refreshPreviousFilterPickers(){
+ PREVIOUS_FILTER_PICKERS.forEach(([selectId,wrapId,title,placeholder,empty])=>{
+  const select=$("#"+selectId);if(!select)return;
+  let wrap=$("#"+wrapId);if(!wrap){wrap=document.createElement("div");wrap.id=wrapId;wrap.className="cq-filter-picker";select.insertAdjacentElement("afterend",wrap)}
+  const selected=select.options[select.selectedIndex];
+  wrap.innerHTML='<button type="button" class="cq-filter-picker-trigger" aria-haspopup="listbox" aria-expanded="false"><span>'+esc(selected?.textContent||"সব")+'</span><span class="cq-filter-picker-chevron">⌄</span></button><div class="cq-filter-picker-backdrop" hidden></div><div class="cq-filter-picker-panel" hidden role="dialog" aria-label="'+esc(title)+'"><div class="cq-filter-picker-head"><strong>'+esc(title)+'</strong><button type="button" class="cq-filter-picker-close" aria-label="বন্ধ করুন">×</button></div><input class="cq-filter-picker-search" type="search" placeholder="'+esc(placeholder)+'" autocomplete="off"><div class="cq-filter-picker-options" role="listbox"></div></div>';
+  const trigger=wrap.querySelector(".cq-filter-picker-trigger"),panel=wrap.querySelector(".cq-filter-picker-panel"),backdrop=wrap.querySelector(".cq-filter-picker-backdrop"),search=wrap.querySelector(".cq-filter-picker-search"),options=wrap.querySelector(".cq-filter-picker-options");
+  const close=()=>{panel.hidden=true;backdrop.hidden=true;trigger.setAttribute("aria-expanded","false");document.body.classList.remove("cq-filter-picker-open")};
+  const paint=()=>{const term=search.value.trim().toLocaleLowerCase();options.innerHTML=[...select.options].filter(o=>!term||o.textContent.toLocaleLowerCase().includes(term)).map(o=>'<button type="button" role="option" aria-selected="'+(o.value===select.value)+'" data-value="'+esc(o.value)+'">'+esc(o.textContent)+'</button>').join("")||'<p class="cq-filter-picker-empty">'+empty+'</p>'};
+  const open=()=>{search.value="";paint();panel.hidden=false;backdrop.hidden=false;trigger.setAttribute("aria-expanded","true");document.body.classList.add("cq-filter-picker-open")};
+  trigger.onclick=()=>panel.hidden?open():close();wrap.querySelector(".cq-filter-picker-close").onclick=close;backdrop.onclick=close;search.oninput=paint;
+  options.onclick=e=>{const item=e.target.closest("[data-value]");if(!item)return;select.value=item.dataset.value;select.dispatchEvent(new Event("change",{bubbles:true}));close();refreshPreviousFilterPickers()};
+  options.onkeydown=e=>{if(e.key==="Escape")close()};
+ });
 }
+function refreshPreviousExamPicker(){refreshPreviousFilterPickers()}
 function populatePreviousSelectionFilters(){
  const definitions=[
   ["previousInstitutionFilter",[...new Set(previousQuestionCache.flatMap(q=>adminQuestionAppearances(q).map(e=>adminQuestionInstitution(q,e))))].sort((a,b)=>adminInstitutionOrder.indexOf(a)-adminInstitutionOrder.indexOf(b)).map(id=>[id,adminInstitutionLabels[id]||id]),"সব প্রতিষ্ঠান"],
