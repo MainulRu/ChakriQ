@@ -856,3 +856,25 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
 #previousQuestionList .cq-mcq-admin-actions .cq-mcq-edit{margin-left:0}
 #previousQuestionList .cq-mcq-admin-actions button{white-space:nowrap}
 @media(max-width:520px){#previousQuestionList .cq-mcq-top{align-items:flex-start;flex-wrap:wrap}#previousQuestionList .cq-mcq-admin-actions{width:100%;justify-content:flex-start}}
+
+
+/* Admin MCQ subject filter — match student Question Bank navigation */
+#previousQuestionList .cq-question-filters{display:flex;flex-direction:column;gap:10px;margin:14px 0 16px}
+#previousQuestionList .cq-question-subjects,#previousQuestionList .cq-read-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#previousQuestionList .cq-question-subjects button,#previousQuestionList .cq-read-tabs button{border:1px solid var(--line);border-radius:20px;padding:7px 13px;background:var(--surface,#fff);color:var(--navy);font:inherit;font-size:12px;cursor:pointer}
+#previousQuestionList .cq-question-subjects button.active,#previousQuestionList .cq-read-tabs button.active{background:#102a56;border-color:#102a56;color:#fff}
+#previousQuestionList .cq-read-tabs{padding-bottom:9px;border-bottom:1px solid var(--line)}
+#previousQuestionList .cq-bank-mcq[hidden]{display:none!important}
+#previousQuestionList .cq-subject-scroll{min-width:0;display:contents}
+#previousQuestionList .cq-subject-arrow[hidden]{display:none!important}
+@media(max-width:580px){
+ #previousQuestionList .cq-question-filters{gap:8px}
+ #previousQuestionList .cq-subject-scroll{display:flex;align-items:center;gap:4px;min-width:0;width:100%}
+ #previousQuestionList .cq-subject-scroll .cq-question-subjects{flex:1 1 0;min-width:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth}
+ #previousQuestionList .cq-subject-scroll .cq-question-subjects::-webkit-scrollbar{display:none}
+ #previousQuestionList .cq-subject-scroll .cq-question-subjects button{white-space:nowrap}
+ #previousQuestionList .cq-subject-scroll .cq-subject-arrow{flex:0 0 28px;width:28px;height:28px;display:grid;place-items:center;padding:0;border:1px solid var(--line,#d7dce5);border-radius:50%;background:var(--surface,#fff);color:inherit;font-size:22px;line-height:1;cursor:pointer}
+ #previousQuestionList .cq-subject-scroll:not(.has-overflow) .cq-subject-arrow{display:none}
+}
+html[data-theme="dark"] #previousQuestionList .cq-question-subjects button,html[data-theme="dark"] #previousQuestionList .cq-read-tabs button{background:#1b162b;color:#eeeaff;border-color:#34294c}
+html[data-theme="dark"] #previousQuestionList .cq-question-subjects button.active,html[data-theme="dark"] #previousQuestionList .cq-read-tabs button.active{background:#244574;border-color:#244574;color:#fff}
