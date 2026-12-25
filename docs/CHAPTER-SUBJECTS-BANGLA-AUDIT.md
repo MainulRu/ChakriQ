@@ -477,3 +477,44 @@ Backup base: \`backup/before-bangla-topic-mapping-2026-12-26\`
 - \`student/web/index.html\`, Web/Android \`app.js\`, Home design, Firebase ও Worker-এ কোনো পরিবর্তন করা হয়নি।
 
 **বর্তমান সিদ্ধান্ত:** ১,০২১ প্রশ্নের কাঠামো ও ৪৪ topic range যাচাই হয়েছে; mapping file branch-এ যোগ হয়েছে। Question text-এর OCR correction, ১৯১ unmatched review, ১৮ answer conflict review এবং cross-exam duplicate confirmation বাকি। Import অনুমোদিত নয়।
+
+
+### ১৩.৬ Matching পদ্ধতির সংশোধন — ২৬ ডিসেম্বর ২০২৬
+
+আগের ১৩.৩-এর প্রথম হিসাবের দুটি সীমাবদ্ধতা সংশোধন করা হলো:
+
+1. PDF exam badge থেকে প্রথমে সব slug-এ \`th\` suffix বসানো হয়েছিল। কিন্তু repository-তে \`11st_bcs\`, \`12nd_bcs\`, \`13rd_bcs\`, \`21st_bcs\` ইত্যাদি suffix আছে। তাই একই exam শনাক্ত করতে slug string নয়, exam number তুলনা করা হয়েছে।
+2. শুধু answer letter তুলনা করা ভুল, কারণ PDF ও BCS JSON-এ একই প্রশ্নের option order আলাদা হতে পারে। এখন BCS-এর সঠিক option text-কে PDF-এর চারটি option text-এর সঙ্গে মিলিয়ে দেখা হচ্ছে।
+
+সংশোধিত প্রাথমিক ফল:
+
+| ফল | সংখ্যা |
+|---|---:|
+| Candidate match pair | ৮৩৫ |
+| আলাদা PDF question matched | ৮৩০ |
+| একই exam number-এ candidate pair | ৮০১ |
+| ভিন্ন exam number-এ candidate pair | ৩৪ |
+| Candidate match নেই | ১৯১ |
+| Selected option text consistent | ৬৯২ |
+| Answer text conflict candidate | ৯ |
+| Option text OCR/encoding review | ১২৯ |
+| Matched pair-এ PDF answer অনুপস্থিত | ৪ |
+
+এখানে ৯টি conflict-ও এখনো candidate; high-resolution OCR ও manual review-এর আগে final conflict বলা যাবে না। Candidate question নম্বর: ২, ৭৮, ২৩৫, ৫০৬, ৬৫০, ৭৪৫, ৮৫৮, ৯০৪, ৯৫১। প্রশ্ন ২৩৫ PDF-এ নিজেই problematic; ৯৫১, ৯০৪ ও ৭৪৫-এ OCR/option-text review বিশেষভাবে দরকার। আগের letter-only ১৮ conflict সংখ্যাটি ব্যবহার করা যাবে না।
+
+### ১৩.৭ BCS DB-তে repeated question — যাচাইকৃত উদাহরণ
+
+একাধিক BCS JSON-এ একই question ও options পুনরাবৃত্তির ৬টি group সরাসরি প্রশ্ন, option ও answer মিলিয়ে যাচাই করা হয়েছে:
+
+| BCS reference | পুনরাবৃত্তি |
+|---|---|
+| \`10th_bcs_q007\` ↔ \`12nd_bcs_q001\` | একই প্রশ্ন, option ও answer |
+| \`13rd_bcs_q029\` ↔ \`29th_bcs_q012\` | একই প্রশ্ন, option ও answer |
+| \`24th_bcs_q009\` ↔ \`26th_bcs_q034\` | একই প্রশ্ন, option ও answer |
+| \`30th_bcs_q008\` ↔ \`48th_bcs_q062\` | একই প্রশ্ন, option ও answer |
+| \`39th_bcs_q075\` ↔ \`45th_bcs_q044\` | একই প্রশ্ন; option order আলাদা, correct answer text একই |
+| \`17th_bcs_q019\` ↔ \`24th_bcs_q018\` | একই প্রশ্ন, option ও answer |
+
+PDF-এর প্রশ্ন ৮৭৪ ও ৮৭৫ শেষের group-এর একই প্রশ্ন; একটিমাত্র question record রেখে দুই exam appearance সংরক্ষণ করা উচিত। অন্য পাঁচটি group-ও একাধিক exam appearance হিসেবে link করতে হবে, নতুন MCQ হিসেবে duplicate করা যাবে না।
+
+**নীতি:** answer letter নয়, নির্বাচিত answer option-এর text তুলনা করতে হবে। option order আলাদা হলে answer text একই থাকলে সেটি conflict নয়। একই প্রশ্নের BCS reference একাধিক হলে একটি canonical question record এবং সব exam reference রাখতে হবে।
