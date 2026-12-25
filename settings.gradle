@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = 'ChakriQ'
-include ':student:android:app'
+include ':student:android:app', ':admin:android:app'
