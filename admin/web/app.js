@@ -671,7 +671,7 @@ async function loadAdminPreviousQuestions(){
 }
 function previousExamKey(q){const e=q.exam||{};return [e.name||"",e.year||"",e.stage||"",e.set||"",e.categoryId||""].map(x=>String(x).trim().toLocaleLowerCase()).join("|")}
 
-let previousBankScope={type:"none",value:""};
+let previousBankScope={type:"all",value:""};
 const adminInstitutionLabels={bcs_preliminary:"বিসিএস প্রিলিমিনারি",bcs_written:"বিসিএস লিখিত",bcs:"বিসিএস",primary:"প্রাইমারি",ntrca:"শিক্ষক নিবন্ধন",bank:"ব্যাংক",ministry:"মন্ত্রণালয় ও অধিদপ্তর",railway:"বাংলাদেশ রেলওয়ে",police:"বাংলাদেশ পুলিশ",armed_forces:"সশস্ত্র বাহিনী",health:"স্বাস্থ্য অধিদপ্তর",dpe:"প্রাথমিক শিক্ষা অধিদপ্তর",food:"খাদ্য অধিদপ্তর",lged:"স্থানীয় সরকার প্রকৌশল অধিদপ্তর",acc:"দুর্নীতি দমন কমিশন",election:"নির্বাচন কমিশন",agriculture:"কৃষি সম্প্রসারণ অধিদপ্তর",social_services:"সমাজসেবা অধিদপ্তর",postal:"ডাক অধিদপ্তর",education:"শিক্ষা অধিদপ্তর"};
 const adminInstitutionOrder=Object.keys(adminInstitutionLabels);
 const adminSubjectLabels={bn:"বাংলা",en:"English",math:"গাণিতিক যুক্তি ও গণিত",gk:"সাধারণ জ্ঞান",science:"সাধারণ বিজ্ঞান",ict:"কম্পিউটার ও ICT",mental:"মানসিক দক্ষতা",mental_ability:"মানসিক দক্ষতা",ethics:"নৈতিকতা ও মূল্যবোধ",geography:"ভূগোল ও পরিবেশ"};
