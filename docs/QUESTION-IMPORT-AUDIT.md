@@ -22,6 +22,25 @@ Audit scope: Admin Web import code, Student Web/Android question loading, Firest
 6. Review queue is limited to the first 100 draft/review documents and needs cursor pagination for a large backlog.
 7. Duplicate matching is best-effort normalized text matching; it can flag near-identical questions and cannot establish legal provenance.
 
+## CSV import code audit (2026-12-26)
+
+Scope: Current `admin/web/app.js` CSV normalization, validation, duplicate detection, bulk save and exam-history merge logic. This was a read-only audit; **no application code was changed**.
+
+### Confirmed behavior
+- The `valid(q)` check requires a non-empty subject, chapter and question, all four options, and a correct-option key of A/B/C/D.
+- The literal placeholder subject `বিষয় শনাক্ত হয়নি` is non-empty, so it passes the current subject validation. Such rows can therefore be imported under that placeholder unless reviewed or rejected separately.
+- Duplicate identity is built from normalized question text plus all four normalized options (A-D), and the lookup is scoped to the same `subjectId`.
+- As a result, the same question with changed options may not be detected as a duplicate; a matching question assigned to a different subject is also outside the current duplicate lookup.
+- When an existing question matches and exam metadata is available, the importer merges the exam appearance/history. It updates exam-history-related fields (`examAppearances`, `exam`, and `examCategory`) without replacing the existing question text, options, answer key or explanation.
+- New questions are written to the `questions` collection and their answer data to `questionAnswers`, using batched writes.
+- The PDF extraction script can emit `বিষয় শনাক্ত হয়নি` when it cannot classify a question. Its subject-distribution summary is not a safe way to infer each question's subject because the summary counts do not represent question order.
+
+### Risks and follow-up
+1. Add an explicit import validation/review rule for placeholder or unrecognized subjects before saving/publishing.
+2. Consider broader duplicate detection for changed options and cross-subject matches, but design it carefully to avoid false-positive merges.
+3. Preserve the current rule that a matched existing question's original content and answer remain unchanged when only exam history is being added.
+4. Test CSVs containing blank subjects, placeholder subjects, changed options, cross-subject repeated questions, repeated rows within one file, and multiple exam appearances before changing import behavior.
+
 ## Changes made in this implementation pass
 - Added fixed Exam Category choices and source/rights fields to Admin Exam-wise import metadata.
 - New question documents now retain `examCategory`, `sourceMetadata` and a default `verificationStatus: pending`.
