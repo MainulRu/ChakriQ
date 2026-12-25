@@ -1,0 +1,31 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'bd.chakriq.admin'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'bd.chakriq.admin'
+        minSdk 23
+        targetSdk 35
+        versionCode providers.gradleProperty('adminVersionCode').getOrElse('1').toInteger()
+        versionName providers.gradleProperty('adminVersionName').getOrElse('1.0.0')
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-debug'
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'androidx.core:core:1.15.0'
+}
