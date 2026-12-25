@@ -757,13 +757,35 @@ function renderAdminQuestionBankLayout(){
  const search=host.querySelector("#adminBankSearch");search.oninput=()=>{const term=search.value.trim().toLowerCase();host.querySelectorAll("[data-search]").forEach(card=>{card.hidden=!!term&&!card.dataset.search.toLowerCase().includes(term)})};
 }
 
+function previousExamFilterKey(q,e){
+ const category=e?.categoryId||q.examCategory||"other";
+ return JSON.stringify([category,e?.name||"",String(e?.year||""),e?.stage||"",e?.set||""]);
+}
+function populatePreviousSelectionFilters(){
+ const definitions=[
+  ["previousInstitutionFilter",[...new Set(previousQuestionCache.flatMap(q=>adminQuestionAppearances(q).map(e=>adminQuestionInstitution(q,e))))].sort((a,b)=>adminInstitutionOrder.indexOf(a)-adminInstitutionOrder.indexOf(b)).map(id=>[id,adminInstitutionLabels[id]||id]),"সব প্রতিষ্ঠান"],
+  ["previousExamFilter",[...new Map(previousQuestionCache.flatMap(q=>adminQuestionAppearances(q).map(e=>[previousExamFilterKey(q,e),[previousExamFilterKey(q,e),adminExamText(e)]]))).values()].sort((a,b)=>a[1].localeCompare(b[1],"bn",{numeric:true})),"সব পরীক্ষা"],
+  ["previousYearFilter",[...new Set(previousQuestionCache.flatMap(q=>adminQuestionAppearances(q).map(e=>String(e.year||"")).filter(Boolean)))].sort((a,b)=>Number(b)-Number(a)).map(y=>[y,y.replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)])]),"সব সাল"],
+  ["previousSubjectFilter",[...new Map(previousQuestionCache.map(q=>{const id=String(q.subjectId||q.subject||"unknown");return [id,[id,adminSubjectLabels[id]||q.subject||id]]})).values()].sort((a,b)=>a[1].localeCompare(b[1],"bn")),"সব বিষয়"],
+  ["previousChapterFilter",[...new Set(previousQuestionCache.map(q=>String(q.chapter||"")).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"bn")).map(x=>[x,x]),"সব অধ্যায়"]
+ ];
+ definitions.forEach(([id,items,placeholder])=>{
+  const select=$("#"+id);if(!select)return;const current=select.value;
+  select.innerHTML='<option value="">'+placeholder+'</option>'+items.map(([value,label])=>'<option value="'+esc(value)+'">'+esc(label)+'</option>').join("");
+  if(items.some(([value])=>value===current))select.value=current;
+ });
+}
 function renderAdminPreviousQuestions(){
  const box=$("#previousQuestionList");renderAdminQuestionBankLayout();
- const name=clean($("#previousExamFilter").value).toLocaleLowerCase(),year=clean($("#previousYearFilter").value),term=clean($("#previousQuestionSearch")?.value||"").toLocaleLowerCase();
+ populatePreviousSelectionFilters();
+ const institution=$("#previousInstitutionFilter")?.value||"",exam=$("#previousExamFilter")?.value||"",year=$("#previousYearFilter")?.value||"",subject=$("#previousSubjectFilter")?.value||"",chapter=$("#previousChapterFilter")?.value||"",term=clean($("#previousQuestionSearch")?.value||"").toLocaleLowerCase();
  const rows=previousQuestionCache.filter(q=>{
   const appearances=adminQuestionAppearances(q),institutionMatch=previousBankScope.type!=="institution"||appearances.some(e=>adminQuestionInstitution(q,e)===previousBankScope.value),subjectMatch=previousBankScope.type!=="subject"||String(q.subjectId||q.subject||"")===previousBankScope.value,chapterMatch=previousBankScope.type!=="chapter"||(String(q.subjectId||q.subject||"")+"|"+String(q.chapter||""))===previousBankScope.value,examMatch=previousBankScope.type!=="exam"||appearances.some(e=>[e.categoryId||q.examCategory||"other",e.name||"",e.year||"",e.stage||"",e.set||""].join("|").toLocaleLowerCase()===previousBankScope.value);
-  const selectedScope=previousBankScope.type!=="none";
-  return selectedScope&&institutionMatch&&subjectMatch&&chapterMatch&&examMatch&&(!name||String(q.exam?.name||"").toLocaleLowerCase().includes(name))&&(!year||String(q.exam?.year||"")===year)&&(!term||[q.questionText,q.subject,q.subjectId,q.chapter,q.topic,q.subtopic,q.exam?.name,q.exam?.stage,q.exam?.set].some(v=>String(v||"").toLocaleLowerCase().includes(term)));
+  const appearancesMatch=(!institution||appearances.some(e=>adminQuestionInstitution(q,e)===institution))&&(!exam||appearances.some(e=>previousExamFilterKey(q,e)===exam))&&(!year||appearances.some(e=>String(e.year||"")===year));
+  const subjectFilterMatch=!subject||String(q.subjectId||q.subject||"")===subject;
+  const chapterFilterMatch=!chapter||String(q.chapter||"")===chapter;
+  const selectedScope=previousBankScope.type!=="none"||!!institution||!!exam||!!year||!!subject||!!chapter||!!term;
+  return selectedScope&&institutionMatch&&subjectMatch&&chapterMatch&&examMatch&&appearancesMatch&&subjectFilterMatch&&chapterFilterMatch&&(!term||[q.questionText,q.subject,q.subjectId,q.chapter,q.topic,q.subtopic,...appearances.flatMap(e=>[e.name,e.stage,e.set,e.year])].some(v=>String(v||"").toLocaleLowerCase().includes(term)));
  });
  const groupsMap=new Map();
  rows.forEach(q=>{const key=previousExamKey(q);if(!groupsMap.has(key))groupsMap.set(key,{key,exam:q.exam||{},items:[]});groupsMap.get(key).items.push(q)});
@@ -867,9 +889,9 @@ function renderAdminPreviousQuestions(){
   }catch(err){b.textContent="✎ Edit";alert("প্রশ্নের উত্তর লোড হয়নি: "+err.message)}
  });
 }
-$("#filterPreviousQuestions")?.addEventListener("click",()=>{previousBankScope={type:"all",value:""};renderAdminPreviousQuestions()});
-$("#previousQuestionSearch")?.addEventListener("input",renderAdminPreviousQuestions);
-$("#clearPreviousFilter")?.addEventListener("click",()=>{previousBankScope={type:"all",value:""};$("#previousExamFilter").value="";$("#previousYearFilter").value="";$("#previousQuestionSearch").value="";renderAdminPreviousQuestions()});
+$("#previousQuestionSearch")?.addEventListener("input",()=>{if(previousBankScope.type==="none")previousBankScope={type:"all",value:""};renderAdminPreviousQuestions()});
+["previousInstitutionFilter","previousExamFilter","previousYearFilter","previousSubjectFilter","previousChapterFilter"].forEach(id=>$("#"+id)?.addEventListener("change",()=>{previousBankScope={type:"all",value:""};renderAdminPreviousQuestions()}));
+$("#clearPreviousFilter")?.addEventListener("click",()=>{previousBankScope={type:"all",value:""};["previousInstitutionFilter","previousExamFilter","previousYearFilter","previousSubjectFilter","previousChapterFilter","previousQuestionSearch"].forEach(id=>{const el=$("#"+id);if(el)el.value=""});renderAdminPreviousQuestions()});
 $("#refreshPreviousQuestions")?.addEventListener("click",loadAdminPreviousQuestions);
 
 let modelQuestionCache=[];
