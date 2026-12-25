@@ -22,3 +22,9 @@
 
 ## Before implementation
 Inspect the exact JSON field shapes and current Firestore question document schema. Do not assume source keys or publication fields. Do not create a separate student-facing question bank.
+
+## Resume phrase
+
+**“BCS DB Audit থেকে কাজ শুরু করো।”**
+
+When this phrase is used, resume from this audit: treat `data/bcs_db/` as the trusted reference, continue with the integration findings and recommended import flow above, and inspect the relevant schemas before changing code.
