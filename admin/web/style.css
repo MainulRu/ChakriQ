@@ -878,3 +878,13 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
 }
 html[data-theme="dark"] #previousQuestionList .cq-question-subjects button,html[data-theme="dark"] #previousQuestionList .cq-read-tabs button{background:#1b162b;color:#eeeaff;border-color:#34294c}
 html[data-theme="dark"] #previousQuestionList .cq-question-subjects button.active,html[data-theme="dark"] #previousQuestionList .cq-read-tabs button.active{background:#244574;border-color:#244574;color:#fff}
+
+/* Keep each MCQ answer radio and its option letter on the same baseline. */
+#previousQuestionList .previous-inline-editor .cq-edit-answer-choice{
+ display:inline-flex;align-items:center;justify-content:center;gap:5px;
+ width:auto;min-width:0;white-space:nowrap;cursor:pointer;line-height:1.4;
+}
+#previousQuestionList .previous-inline-editor .cq-edit-answer-choice input[type="radio"]{
+ display:inline-block;flex:0 0 auto;width:16px;height:16px;margin:0;vertical-align:middle;
+}
+#previousQuestionList .previous-inline-editor .cq-edit-answer-choice span{display:inline-block;line-height:1.4}
