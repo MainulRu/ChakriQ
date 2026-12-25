@@ -408,3 +408,72 @@ OCR/text extraction সম্পন্ন হয়নি। PDF-এর ১,০২�
 - [ ] ব্যবহারকারীর অনুমোদনের পরই production migration/import।
 
 শেষ সিদ্ধান্ত: **প্রথমে clean PDF extraction; এরপর stable topic mapping; এরপর duplicate-safe dry run। Home-এর বর্তমান design অপরিবর্তিত থাকবে।**
+
+
+## ১৩. ২৬ ডিসেম্বর ২০২৬ — মূল PDF থেকে পুনরায় extraction ও matching-এর অগ্রগতি
+
+কাজের branch: \`feature/bangla-qbank-pdf-extraction\`  
+Backup base: \`backup/before-bangla-topic-mapping-2026-12-26\`  
+মূল Home design ও student app files অপরিবর্তিত।
+
+### ১৩.১ প্রশ্নসংখ্যা ও ক্রম — কাঠামোগত যাচাই
+
+- PDF-এর প্রশ্ন অংশ ৭–৪৯৯ পৃষ্ঠা; মোট ৪৯৩ পৃষ্ঠা পড়া হয়েছে।
+- PDF text-এর দৃশ্যমান reading order ধরে ১,০২১টি প্রশ্নের শুরু শনাক্ত হয়েছে।
+- প্রশ্ন নম্বর ১–১,০২১: ১,০২১টি unique number; কোনো missing number নেই।
+- প্রশ্ন ৯০৪-এর আগে \`★\` চিহ্ন থাকায় সাধারণ digit-only pattern দিয়ে ধরা যাচ্ছিল না; starred pattern যোগ করে সেটি উদ্ধার করা হয়েছে।
+- ব্যাখ্যার ভেতরের ১৮০০, ১৯১৯, ১৯৭৯-এর মতো সালকে প্রশ্ন নম্বর হিসেবে বাদ দেওয়া হয়েছে।
+- প্রতিটি question block-এ চারটি option ও explanation field পাওয়া গেছে।
+- ১,০১৬টি answer entry পাওয়া গেছে; ৫টি প্রশ্নে answer entry নেই। এর মধ্যে ২টিতে PDF বলেছে সঠিক উত্তর option-এ নেই (প্রশ্ন ১৮৯, ৪৩১), ৩টি প্রশ্ন সমস্যাযুক্ত হিসেবে চিহ্নিত (প্রশ্ন ৫২৬, ৫৩৬, ৯২২)। প্রশ্ন ২৩৫-এ উত্তর থাকলেও ব্যাখ্যায় প্রশ্নটিকে সমস্যাযুক্ত বলা হয়েছে।
+- PDF-এর selectable text-এ custom font/spacing artifact আছে। তাই এই ধাপটি structure/order extraction; OCR/text correction এবং manual review শেষ না হওয়া পর্যন্ত extracted wording-কে clean final content বলা যাবে না।
+
+### ১৩.২ Topic count ও range — যাচাইকৃত
+
+- PDF-এর ৪৪টি topic heading পাওয়া গেছে।
+- সব heading-এর printed question count যোগফল ১,০২১।
+- প্রতিটি heading থেকে পরবর্তী heading পর্যন্ত question number গুনেও সংশ্লিষ্ট heading-এর count-এর সঙ্গে মিলেছে; ৪৪টির একটিতেও অমিল নেই।
+- Topic range ধারাবাহিকভাবে ১–১,০২১ কভার করে।
+- ৮টি chapter, ৪৪টি topic, question range, page start এবং proposed stable ID-সহ mapping file যোগ করা হয়েছে:
+  \`data/chapterSubjects/BCS_QBank_02_Bangla_Topic_Mapping.json\`
+- Commit: \`ce747e3c991122cc32e435add8af63140574de17\`
+- এই ID-গুলো PDF-এর embedded ID নয়; এগুলো mapping-এর proposed ID। PDF-এর printed topic number (যেমন ১.১, ৮.৬) source key হিসেবে রাখা হয়েছে।
+
+### ১৩.৩ BCS DB duplicate matching — প্রাথমিক fuzzy candidate report
+
+৪১টি \`data/bcs_db/*.json\` ফাইলে \`subject_id=1\` বাংলা প্রশ্ন মিলিয়ে মোট ১,০০৮টি reference question পাওয়া গেছে। প্রশ্নের text এবং চারটি option normalize করে fuzzy similarity-তে:
+
+| ফল | সংখ্যা |
+|---|---:|
+| BCS reference-এর candidate match pair | ৮৩৫ |
+| আলাদা PDF question যেগুলোর অন্তত একটি candidate match আছে | ৮৩০ |
+| একই exam slug-এ candidate match | ৫৮২ |
+| অন্য exam slug-এ candidate match | ২৫৩ |
+| বর্তমান threshold-এ candidate match না পাওয়া PDF question | ১৯১ |
+| non-empty answer থাকা candidate pair-এ answer conflict | ১৮ |
+| PDF answer অনুপস্থিত এমন candidate pair | ৪ |
+
+এগুলো fuzzy candidate; confirmed duplicate count নয়। ২৫৩টি cross-exam candidate-এর ক্ষেত্রে একই প্রশ্ন অন্য BCS-এ এসেছে কি না, নাকি text similarity ভুল match করেছে, তা আলাদা করে যাচাই করতে হবে। ১৯১টি unmatched-এর মধ্যে OCR/font extraction noise-এর কারণে false negative থাকতে পারে।
+
+কয়েকটি sample:
+- PDF প্রশ্ন ১ ↔ \`50th_bcs_q173\`: answer A/A মিলে।
+- PDF প্রশ্ন ২ ↔ \`49th_bcs_q088\`: PDF answer D, BCS DB answer B — conflict; কোনো merge/overwrite নয়।
+- PDF প্রশ্ন ৩ ↔ \`47th_bcs_q001\`: answer A/A মিলে।
+
+১৮টি answer conflict manual review queue-তে যাবে। PDF ও BCS DB-এর কোনো answer স্বয়ংক্রিয়ভাবে অন্যটির ওপর লেখা যাবে না।
+
+### ১৩.৪ PDF-এর ভেতরে duplicate পরীক্ষা
+
+- normalized question text-এ ১৯টি repeated-text group পাওয়া গেছে; এর অনেকগুলো generic stem (যেমন “কোন বানানটি শুদ্ধ?”), কিন্তু options আলাদা। শুধু question text দিয়ে merge করা যাবে না।
+- question text + চারটি option একই এমন ১টি exact duplicate group পাওয়া গেছে: PDF প্রশ্ন ৮৭৪ ও ৮৭৫। দুইটির answer ও explanation-ও মিলে; exam badge আলাদা (২৪তম ও ১৭তম BCS)। এটি একটি question record এবং একাধিক exam appearance হিসেবে রাখার শক্তিশালী merge candidate।
+- এই ফলেও বাকি fuzzy near-duplicate বা OCR-missed duplicate পুরোপুরি বাদ গেছে—এমন দাবি করা হচ্ছে না।
+
+### ১৩.৫ ID নীতি ও পরবর্তী ধাপ
+
+- \`bcs_db\` question object-এ explicit unique \`id\` field নেই; \`exam_slug\` ও \`question_number\` আছে।
+- BCS reference ID তৈরির নিয়ম: \`<exam_slug>_q<zero-padded question_number>\`, যেমন \`50th_bcs_q173\`।
+- PDF source question-এর provisional ID হতে পারে \`bn_pdf_q0001\`; BCS match নিশ্চিত হলে canonical BCS reference-এ link হবে। PDF topic ID আলাদা থাকবে।
+- বর্তমানে ১৬৫টি unmatched-question-যুক্ত পৃষ্ঠা উচ্চ resolution-এ পুনরায় OCR করে পরীক্ষা চলছে। OCR ফলের পর fuzzy matching, unmatched ও conflict list আবার গণনা করতে হবে।
+- Topic mapping JSON ছাড়া এখনো কোনো question JSON/CSV production file তৈরি বা import করা হয়নি।
+- \`student/web/index.html\`, Web/Android \`app.js\`, Home design, Firebase ও Worker-এ কোনো পরিবর্তন করা হয়নি।
+
+**বর্তমান সিদ্ধান্ত:** ১,০২১ প্রশ্নের কাঠামো ও ৪৪ topic range যাচাই হয়েছে; mapping file branch-এ যোগ হয়েছে। Question text-এর OCR correction, ১৯১ unmatched review, ১৮ answer conflict review এবং cross-exam duplicate confirmation বাকি। Import অনুমোদিত নয়।
