@@ -675,6 +675,31 @@ let previousBankScope={type:"none",value:""};
 const adminInstitutionLabels={bcs_preliminary:"বিসিএস প্রিলিমিনারি",bcs_written:"বিসিএস লিখিত",bcs:"বিসিএস",primary:"প্রাইমারি",ntrca:"শিক্ষক নিবন্ধন",bank:"ব্যাংক",ministry:"মন্ত্রণালয় ও অধিদপ্তর",railway:"বাংলাদেশ রেলওয়ে",police:"বাংলাদেশ পুলিশ",armed_forces:"সশস্ত্র বাহিনী",health:"স্বাস্থ্য অধিদপ্তর",dpe:"প্রাথমিক শিক্ষা অধিদপ্তর",food:"খাদ্য অধিদপ্তর",lged:"স্থানীয় সরকার প্রকৌশল অধিদপ্তর",acc:"দুর্নীতি দমন কমিশন",election:"নির্বাচন কমিশন",agriculture:"কৃষি সম্প্রসারণ অধিদপ্তর",social_services:"সমাজসেবা অধিদপ্তর",postal:"ডাক অধিদপ্তর",education:"শিক্ষা অধিদপ্তর"};
 const adminInstitutionOrder=Object.keys(adminInstitutionLabels);
 const adminSubjectLabels={bn:"বাংলা",en:"English",math:"গাণিতিক যুক্তি ও গণিত",gk:"সাধারণ জ্ঞান",science:"সাধারণ বিজ্ঞান",ict:"কম্পিউটার ও ICT",mental:"মানসিক দক্ষতা",mental_ability:"মানসিক দক্ষতা",ethics:"নৈতিকতা ও মূল্যবোধ",geography:"ভূগোল ও পরিবেশ"};
+function adminFormatMathHTML(value){
+ let source=String(value??"").trim();
+ // Remove accidental Markdown heading markers and unmatched closing math tokens
+ // commonly introduced by PDF/CSV question imports.
+ source=source.replace(/^#{1,6}\s*/,"");
+ if(source.startsWith("}"))source=source.replace(/^}+\s*/,"");
+ if(!source.includes("\\("))source=source.replace(/\\\)/g,"");
+ if(!source.includes("\\["))source=source.replace(/\\\]/g,"");
+ const parts=source.split(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$|\$[^$\n]+\$)/g);
+ return parts.map((part,index)=>{
+  if(index%2)return esc(part);
+  let s=part;
+  s=s.replace(/√(\d+)\s*ভিত্তিক\s*log\s*([A-Za-z])/gi,(_,base,v)=>"\\(\\log_{\\sqrt{"+base+"}}"+v+"\\)");
+  s=s.replace(/√\s*(\d+|[A-Za-z]|\([^)]*\))/g,(_,v)=>"\\(\\sqrt{"+v.replace(/^\((.*)\)$/,"$1")+"}\\)");
+  s=s.replace(/(\d+)\s*\/\s*(\d+)/g,(_,a,b)=>"\\(\\frac{"+a+"}{"+b+"}\\)");
+  s=s.replace(/([A-Za-z])\s*\^\s*\{?(\d+)\}?/g,(_,v,p)=>"\\("+v+"^{"+p+"}\\)");
+  s=s.replace(/\(([^()\n]+)\)\s*(\d+)/g,(_,expr,p)=>"\\(("+expr+")^{"+p+"}\\)");
+  s=s.replace(/\b([A-Za-z])(\d+)\b/g,(_,v,p)=>"\\("+v+"^{"+p+"}\\)");
+  s=s.replace(/\blog\s*_\s*(\{[^}]+\}|\w+)\s*([A-Za-z])?/gi,(_,base,v="")=>"\\(\\log_{"+base.replace(/[{}]/g,"")+"}"+v+"\\)");
+  s=s.replace(/\blog\s+([A-Za-z])/gi,(_,v)=>"\\(\\log "+v+"\\)");
+  return esc(s);
+ }).join("");
+}
+function adminDisplayExamName(e){const raw=String(e?.name||"").trim();const m=raw.match(/^([0-9০-৯]+)(?:st|nd|rd|th|তম)?\s*(?:BCS|বিসিএস)$/i);return m?m[1].replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)])+"তম BCS":raw}
+function adminExamText(e){return [adminDisplayExamName(e)||"নাম উল্লেখ নেই",e.year||"",e.stage||""].filter(Boolean).join(" - ").replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)])}
 function adminQuestionAppearances(q){const a=[...(Array.isArray(q.examAppearances)?q.examAppearances:[]),...(q.exam?[q.exam]:[])],seen=new Set();return a.filter(e=>{const k=[e.categoryId||"",e.name||"",e.year||"",e.stage||"",e.set||""].join("|").toLowerCase();if(seen.has(k))return false;seen.add(k);return true})}
 function adminQuestionInstitution(q,e){
  const base=String(e?.categoryId||q.examCategory||"").toLowerCase(),txt=[e?.name,e?.stage,q.examName].filter(Boolean).join(" ").toLowerCase();
@@ -750,12 +775,13 @@ function renderAdminPreviousQuestions(){
  const subjectTabs='<div class="cq-question-filters"><nav class="cq-question-subjects" aria-label="বিষয় ফিল্টার"><button class="active" data-admin-qsubject="all">সব</button>'+subjectsInList.map(id=>'<button data-admin-qsubject="'+esc(id)+'">'+esc(adminSubjectLabels[id]||rows.find(q=>String(q.subjectId||q.subject||"unknown")===id)?.subject||id)+'</button>').join("")+'</nav><nav class="cq-read-tabs" aria-label="পঠিত প্রশ্ন ফিল্টার"><button class="active" data-admin-read-filter="all">All</button><button data-admin-read-filter="read">Read</button><button data-admin-read-filter="unread">Unread</button></nav></div>';
  const questionCards=rows.map((q,i)=>{
   const appearances=adminQuestionAppearances(q),shown=appearances.slice(0,3),extra=Math.max(0,appearances.length-shown.length),opts=q.options||{};
-  const options=["A","B","C","D"].map(k=>'<div class="answer-option"><span class="option-key">'+optionLabels[k]+'</span>'+esc(opts[k]??opts[k.toLowerCase()]??"")+'</div>').join("");
-  const historyItem=e=>'<div class="cq-exam-history-item">'+esc([e.name||"নাম উল্লেখ নেই",e.year||"",e.stage||""].filter(Boolean).join(" - "))+'</div>';
+  const options=["A","B","C","D"].map(k=>'<div class="answer-option"><span class="option-key">'+optionLabels[k]+'</span>'+adminFormatMathHTML(opts[k]??opts[k.toLowerCase()]??"")+'</div>').join("");
+  const historyItem=e=>'<div class="cq-exam-history-item">'+esc(adminExamText(e))+'</div>';
   const history=shown.length?shown.map(historyItem).join("")+(extra?'<div data-admin-extra-exams hidden>'+appearances.slice(3).map(historyItem).join("")+'</div><button class="cq-more-exams" type="button" data-admin-more-exams aria-expanded="false">+ আরও '+extra.toLocaleString("bn-BD")+' টি পরীক্ষা</button>':""):'<div class="cq-exam-history-empty">পরীক্ষার তথ্য যোগ করা হয়নি</div>';
-  return '<article class="mcq-card cq-bank-mcq" data-prev-card="'+esc(q.id)+'" data-subject="'+esc(String(q.subjectId||q.subject||"unknown"))+'" data-read="'+(readSet.has(q.id)?"read":"unread")+'"><div class="cq-mcq-top"><span class="cq-question-number">'+(i+1).toLocaleString("bn-BD")+'.</span><span class="cq-appearance-count">📌 '+appearances.length.toLocaleString("bn-BD")+' টি পরীক্ষায়</span><div class="cq-mcq-admin-actions"><button type="button" class="cq-mcq-edit" data-prev-edit="'+esc(q.id)+'">✎ Edit</button>'+'<button type="button" class="secondary" data-prev-review="'+esc(q.id)+'">পর্যালোচনা</button><button type="button" class="danger" data-prev-delete="'+esc(q.id)+'">মুছুন</button></div></div><h3 class="cq-question-title">'+esc(q.questionText||"")+'</h3><div class="cq-question-content"><div class="answer-list">'+options+'</div><div class="answer-feedback"></div><section class="cq-exam-history"><h4>📋 যে পরীক্ষায় এসেছে:</h4>'+history+'</section></div></article>';
+  return '<article class="mcq-card cq-bank-mcq" data-prev-card="'+esc(q.id)+'" data-subject="'+esc(String(q.subjectId||q.subject||"unknown"))+'" data-read="'+(readSet.has(q.id)?"read":"unread")+'"><div class="cq-mcq-top"><span class="cq-question-number">'+(i+1).toLocaleString("bn-BD")+'.</span><span class="cq-appearance-count">📌 '+appearances.length.toLocaleString("bn-BD")+' টি পরীক্ষায়</span><div class="cq-mcq-admin-actions"><button type="button" class="cq-mcq-edit" data-prev-edit="'+esc(q.id)+'">✎ Edit</button>'+'<button type="button" class="secondary" data-prev-review="'+esc(q.id)+'">পর্যালোচনা</button><button type="button" class="danger" data-prev-delete="'+esc(q.id)+'">মুছুন</button></div></div><h3 class="cq-question-title">'+adminFormatMathHTML(q.questionText||"")+'</h3><div class="cq-question-content"><div class="answer-list">'+options+'</div><div class="answer-feedback"></div><section class="cq-exam-history"><h4>📋 যে পরীক্ষায় এসেছে:</h4>'+history+'</section></div></article>';
  }).join("");
  box.innerHTML=questionCards?subjectTabs+'<div class="cq-question-stack">'+questionCards+'</div>':previousBankScope.type==="none"?'<div class="empty">শিক্ষার্থীর মতো প্রশ্ন দেখতে উপরের প্রশ্ন ব্যাংক থেকে পরীক্ষা, প্রতিষ্ঠান, বিষয় বা অধ্যায় নির্বাচন করুন।</div>':'<div class="empty">এই ফিল্টারে কোনো বিগত প্রশ্ন পাওয়া যায়নি।</div>';
+ const mathScript=document.getElementById("adminMathJax");const renderAdminMath=()=>window.MathJax?.typesetPromise?.([box]).catch(e=>console.warn("Math rendering failed",e));if(window.MathJax?.typesetPromise)renderAdminMath();else mathScript?.addEventListener("load",renderAdminMath,{once:true});
  box.querySelectorAll("[data-admin-more-exams]").forEach(b=>b.onclick=()=>{const extra=b.previousElementSibling,open=b.getAttribute("aria-expanded")==="true";extra.hidden=open;b.setAttribute("aria-expanded",String(!open));b.textContent=open?"+ আরও "+extra.children.length.toLocaleString("bn-BD")+" টি পরীক্ষা":"কম দেখুন"});
  const applyAdminMcqFilters=()=>{const subject=box.querySelector("[data-admin-qsubject].active")?.dataset.adminQsubject||"all",read=box.querySelector("[data-admin-read-filter].active")?.dataset.adminReadFilter||"all";box.querySelectorAll(".cq-bank-mcq").forEach(card=>{card.hidden=(subject!=="all"&&card.dataset.subject!==subject)||(read!=="all"&&card.dataset.read!==read)})};
  box.querySelectorAll("[data-admin-qsubject]").forEach(b=>b.onclick=()=>{box.querySelectorAll("[data-admin-qsubject]").forEach(x=>x.classList.toggle("active",x===b));applyAdminMcqFilters()});
