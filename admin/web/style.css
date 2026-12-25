@@ -975,3 +975,25 @@ body.cq-filter-picker-open{overflow:hidden}
   -webkit-overflow-scrolling:touch!important;
  }
 }
+
+
+/* Desktop exam picker: keep the panel compact and scroll long option lists internally. */
+@media screen and (min-width:701px){
+ .cq-filter-picker-panel{
+  display:flex!important;
+  flex-direction:column!important;
+  height:auto!important;
+  max-height:min(420px,60vh)!important;
+  overflow:hidden!important;
+ }
+ .cq-filter-picker-head,
+ .cq-filter-picker-search{flex:0 0 auto!important}
+ .cq-filter-picker-options{
+  flex:0 1 auto!important;
+  min-height:0!important;
+  max-height:calc(min(420px,60vh) - 100px)!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior:contain!important;
+ }
+}
