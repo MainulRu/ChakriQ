@@ -655,8 +655,17 @@ let previousExamGroups=[];
 async function loadAdminPreviousQuestions(){
  const box=$("#previousQuestionList");if(!box)return;box.textContent="বিগত প্রশ্ন লোড হচ্ছে…";
  try{
-  const snap=await db.collection("questions").where("status","==","published").where("answerKeySeparated","==",true).limit(500).get();
-  previousQuestionCache=snap.docs.map(d=>({id:d.id,ref:d.ref,...d.data()})).filter(q=>q.exam&&q.exam.name);
+  // Load every published question, not just the first Firestore page.
+  const all=[];let cursor=null;
+  while(true){
+   let query=db.collection("questions").where("status","==","published").orderBy(firebase.firestore.FieldPath.documentId()).limit(250);
+   if(cursor)query=query.startAfter(cursor);
+   const snap=await query.get();
+   all.push(...snap.docs.map(d=>({...d.data(),id:d.id,ref:d.ref})));
+   if(snap.size<250)break;
+   cursor=snap.docs[snap.docs.length-1];
+  }
+  previousQuestionCache=all;
   renderAdminPreviousQuestions();
  }catch(e){box.textContent="বিগত প্রশ্ন লোড হয়নি: "+e.message}
 }
