@@ -533,3 +533,14 @@ PDF-এর প্রশ্ন ৮৭৪ ও ৮৭৫ শেষের group-এ�
 Topic range-গুলো \`pdf_sequence\`-এর ওপর ভিত্তি করে; এগুলো BCS JSON-এর \`question_number\` নয়। \`bn_pdf_q0001\`-এর মতো PDF source ID-ও sequence থেকে তৈরি হবে। Native text-এর আগের \`question_number\` field-কে unique বা authoritative ID হিসেবে ব্যবহার করা যাবে না।
 
 **যা এখনো ঠিক আছে:** ৪৪টি topic heading-এর count যোগফল ১,০২১; প্রতিটি heading segment-এ question block count-ও তার printed count-এর সঙ্গে মিলে। ফলে ৮ chapter/৪৪ topic-এর sequence range ঠিক আছে। তবে mapping JSON-এর field name-এ \`question_range\` বদলে \`pdf_sequence_range\` করতে হবে।
+
+
+### ১৩.৯ PDF serial যাচাইয়ের পুনঃসংশোধন
+
+১৩.৮-এর সতর্কতাটি আবার visual verification দিয়ে পরীক্ষা করা হয়েছে। Native selectable text-এর ১,০২১টি question block-এর serial আসলে ১–১,০২১ পর্যন্ত unique ও ধারাবাহিক; কোনো serial missing বা duplicate নেই। Page ৪৪৩-এর image-এ ৯০৩ ও ৯০৪ দেখা যায় এবং native extraction-ও ৯০৩/৯০৪ দিয়েছে। OCR ওই leading digit বাদ দিয়ে ১০৩/১০৪ পড়েছিল। Page ২৬৭-এ image/native text ৫০৬ দেখায়, OCR ৩০৬ পড়েছিল।
+
+অতএব:
+- Native PDF text থেকে পাওয়া \`question_number\` এই PDF-এর global serial; এটিকে \`pdf_sequence\` হিসেবে ব্যবহার করা যাবে।
+- OCR output-এর digit-কে একা authoritative ধরা যাবে না; native text ও page visual মিলিয়ে নিতে হবে।
+- \`pdf_sequence\` এবং BCS JSON-এর per-exam \`question_number\` আলাদা field থাকবে।
+- ১৩.৮-এর “native text ৯০৪/৯০৫ পড়েছিল” উদাহরণটি ভুল ছিল; সেটি বাতিল। ১৩.৮-এর বাকি নীতি—PDF serial ও BCS question number আলাদা রাখা—বহাল।
