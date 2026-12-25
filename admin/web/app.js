@@ -792,6 +792,22 @@ function previousExamFilterKey(q,e){
  const category=e?.categoryId||q.examCategory||"other";
  return JSON.stringify([category,e?.name||"",String(e?.year||""),e?.stage||"",e?.set||""]);
 }
+function refreshPreviousExamPicker(){
+ const select=$("#previousExamFilter");if(!select)return;
+ let wrap=$("#previousExamPicker");if(!wrap){
+  wrap=document.createElement("div");wrap.id="previousExamPicker";wrap.className="cq-filter-picker";
+  select.insertAdjacentElement("afterend",wrap);
+ }
+ const selected=select.options[select.selectedIndex];
+ wrap.innerHTML='<button type="button" class="cq-filter-picker-trigger" aria-haspopup="listbox" aria-expanded="false"><span>'+esc(selected?.textContent||"সব পরীক্ষা")+'</span><span class="cq-filter-picker-chevron">⌄</span></button><div class="cq-filter-picker-backdrop" hidden></div><div class="cq-filter-picker-panel" hidden role="dialog" aria-label="পরীক্ষা নির্বাচন"><div class="cq-filter-picker-head"><strong>পরীক্ষা নির্বাচন করুন</strong><button type="button" class="cq-filter-picker-close" aria-label="বন্ধ করুন">×</button></div><input class="cq-filter-picker-search" type="search" placeholder="পরীক্ষার নাম লিখে খুঁজুন…" autocomplete="off"><div class="cq-filter-picker-options" role="listbox"></div></div>';
+ const trigger=wrap.querySelector(".cq-filter-picker-trigger"),panel=wrap.querySelector(".cq-filter-picker-panel"),backdrop=wrap.querySelector(".cq-filter-picker-backdrop"),search=wrap.querySelector(".cq-filter-picker-search"),options=wrap.querySelector(".cq-filter-picker-options");
+ const close=()=>{panel.hidden=true;backdrop.hidden=true;trigger.setAttribute("aria-expanded","false");document.body.classList.remove("cq-filter-picker-open")};
+ const paint=()=>{const term=search.value.trim().toLocaleLowerCase();options.innerHTML=[...select.options].filter(o=>!term||o.textContent.toLocaleLowerCase().includes(term)).map(o=>'<button type="button" role="option" aria-selected="'+(o.value===select.value)+'" data-value="'+esc(o.value)+'">'+esc(o.textContent)+'</button>').join("")||'<p class="cq-filter-picker-empty">কোনো পরীক্ষা পাওয়া যায়নি।</p>';};
+ const open=()=>{paint();panel.hidden=false;backdrop.hidden=false;trigger.setAttribute("aria-expanded","true");document.body.classList.add("cq-filter-picker-open");search.value="";paint();search.focus()};
+ trigger.onclick=()=>panel.hidden?open():close();wrap.querySelector(".cq-filter-picker-close").onclick=close;backdrop.onclick=close;search.oninput=paint;
+ options.onclick=e=>{const item=e.target.closest("[data-value]");if(!item)return;select.value=item.dataset.value;select.dispatchEvent(new Event("change",{bubbles:true}));close();refreshPreviousExamPicker()};
+ options.onkeydown=e=>{if(e.key==="Escape")close()};
+}
 function populatePreviousSelectionFilters(){
  const definitions=[
   ["previousInstitutionFilter",[...new Set(previousQuestionCache.flatMap(q=>adminQuestionAppearances(q).map(e=>adminQuestionInstitution(q,e))))].sort((a,b)=>adminInstitutionOrder.indexOf(a)-adminInstitutionOrder.indexOf(b)).map(id=>[id,adminInstitutionLabels[id]||id]),"সব প্রতিষ্ঠান"],
@@ -805,6 +821,7 @@ function populatePreviousSelectionFilters(){
   select.innerHTML='<option value="">'+placeholder+'</option>'+items.map(([value,label])=>'<option value="'+esc(value)+'">'+esc(label)+'</option>').join("");
   if(items.some(([value])=>value===current))select.value=current;
  });
+ refreshPreviousExamPicker();
 }
 function previousInlineAddContext(){
  const institution=$("#previousInstitutionFilter")?.value||"",examValue=$("#previousExamFilter")?.value||"",year=$("#previousYearFilter")?.value||"",subject=$("#previousSubjectFilter")?.value||"",chapter=$("#previousChapterFilter")?.value||"";
