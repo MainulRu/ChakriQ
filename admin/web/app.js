@@ -564,27 +564,19 @@ $("#questionEditForm")?.addEventListener("submit",async e=>{
  }catch(error){msg("#editQuestionMsg","সংরক্ষণ হয়নি: "+error.message,true)}
  finally{button.disabled=false;button.textContent="পরিবর্তন সংরক্ষণ"}
 });
-async function bulkDeleteAllQuestions(button){
+async function bulkDeleteAllQuestions(button,box){
  let deleted=0,ids=[];
  try{
-  if(!reviewPermissions().canDelete)throw Error("সব প্রশ্ন মুছে ফেলার অনুমতি শুধু Admin/Super Admin-এর আছে।");
-  button.disabled=true;button.textContent="প্রশ্ন গণনা হচ্ছে…";
-  let cursor=null;
-  while(true){
-   let query=db.collection("questions").orderBy(firebase.firestore.FieldPath.documentId()).limit(200);
-   if(cursor)query=query.startAfter(cursor);
-   const snap=await query.get();
-   if(!snap.size)break;
-   ids.push(...snap.docs.map(d=>d.id));cursor=snap.docs[snap.docs.length-1];
-   if(snap.size<200)break;
-  }
+  if(!reviewPermissions().canDelete)throw Error("ফিল্টারের প্রশ্ন মুছে ফেলার অনুমতি শুধু Admin/Super Admin-এর আছে।");
+  // Only collect cards currently visible after the page filters and subject tab.
+  ids=[...box.querySelectorAll(".cq-bank-mcq:not([hidden])")].map(card=>card.dataset.prevCard).filter(Boolean);
   const count=ids.length;
-  if(!count){alert("মুছে ফেলার মতো কোনো MCQ পাওয়া যায়নি।");return}
-  const first=confirm("সতর্কতা: মোট "+count.toLocaleString("bn-BD")+"টি MCQ পাওয়া গেছে।\n\nসব Published, Draft ও Review প্রশ্ন এবং প্রতিটির আলাদা সঠিক উত্তর স্থায়ীভাবে মুছে যাবে। এই কাজ ফেরত আনা যাবে না।\n\nআপনি কি এগোতে চান?");
+  if(!count)throw Error("বর্তমান ফিল্টারে মুছে ফেলার মতো কোনো প্রশ্ন নেই। আগে প্রতিষ্ঠান/পরীক্ষা/বিষয়/অধ্যায় নির্বাচন করুন।");
+  const first=confirm("বর্তমান ফিল্টারে "+count.toLocaleString("bn-BD")+"টি MCQ আছে।\n\nশুধু এই তালিকার প্রশ্নগুলো এবং তাদের আলাদা সঠিক উত্তর স্থায়ীভাবে মুছে যাবে। ফিল্টারের বাইরে থাকা প্রশ্ন অক্ষত থাকবে।\n\nআপনি কি এগোতে চান?");
   if(!first)return;
   const typed=prompt("নিশ্চিত করতে DELETE লিখুন।");
   if(typed!=="DELETE"){alert("নিশ্চিতকরণ মেলেনি। কোনো প্রশ্ন মুছে ফেলা হয়নি।");return}
-  button.textContent="মুছে ফেলা হচ্ছে… ০/"+count.toLocaleString("bn-BD");
+  button.disabled=true;button.textContent="মুছে ফেলা হচ্ছে… ০/"+count.toLocaleString("bn-BD");
   for(let offset=0;offset<ids.length;offset+=10){
    const chunk=ids.slice(offset,offset+10),batch=db.batch();
    chunk.forEach(id=>{batch.delete(db.collection("questions").doc(id));batch.delete(db.collection("questionAnswers").doc(id))});
@@ -596,13 +588,13 @@ async function bulkDeleteAllQuestions(button){
    await removeMirroredQuestions(chunk);
    for(const id of chunk)await syncDashboardDoc("questions",id,null,"delete");
   }
-  alert(deleted.toLocaleString("bn-BD")+"টি MCQ এবং তাদের উত্তর স্থায়ীভাবে মুছে ফেলা হয়েছে।");
+  alert(deleted.toLocaleString("bn-BD")+"টি ফিল্টার করা MCQ এবং তাদের উত্তর মুছে ফেলা হয়েছে।");
   await loadAdminPreviousQuestions();await loadReview();await loadAdminOverview();
  }catch(e){
-  alert(deleted?deleted.toLocaleString("bn-BD")+"টি MCQ ইতিমধ্যে Firestore থেকে মুছে গেছে। বাকি কাজ সম্পন্ন হয়নি: "+e.message:"সব প্রশ্ন মুছে ফেলা যায়নি: "+e.message);
+  alert(deleted?deleted.toLocaleString("bn-BD")+"টি MCQ ইতিমধ্যে Firestore থেকে মুছে গেছে। বাকি সিঙ্ক সম্পন্ন হয়নি: "+e.message:"মুছে ফেলা যায়নি: "+e.message);
   await loadAdminPreviousQuestions();await loadReview();
  }finally{
-  button.disabled=false;button.textContent="সব MCQ মুছুন";
+  button.disabled=false;button.textContent="ফিল্টারের MCQ মুছুন";
  }
 }
 async function bulkDeleteExam(groupIndex){
@@ -898,10 +890,10 @@ function renderAdminPreviousQuestions(){
   const history=shown.length?shown.map(historyItem).join("")+(extra?'<div data-admin-extra-exams hidden>'+appearances.slice(3).map(historyItem).join("")+'</div><button class="cq-more-exams" type="button" data-admin-more-exams aria-expanded="false">+ আরও '+extra.toLocaleString("bn-BD")+' টি পরীক্ষা</button>':""):'<div class="cq-exam-history-empty">পরীক্ষার তথ্য যোগ করা হয়নি</div>';
   return '<article class="mcq-card cq-bank-mcq" data-prev-card="'+esc(q.id)+'" data-subject="'+esc(String(q.subjectId||q.subject||"unknown"))+'" data-read="'+(readSet.has(q.id)?"read":"unread")+'"><div class="cq-mcq-top"><span class="cq-question-number">'+(i+1).toLocaleString("bn-BD")+'.</span><span class="cq-appearance-count">📌 '+appearances.length.toLocaleString("bn-BD")+' টি পরীক্ষায়</span><div class="cq-mcq-admin-actions">'+(permissions.canEdit?'<button type="button" class="cq-mcq-edit" data-prev-edit="'+esc(q.id)+'">✎ Edit</button>':"")+(permissions.canVerify?'<button type="button" class="cq-mcq-review" data-prev-review="'+esc(q.id)+'">পর্যালোচনা</button>':"")+(permissions.canDelete?'<button type="button" class="cq-mcq-delete" data-prev-delete="'+esc(q.id)+'">মুছুন</button>':"")+'</div></div><h3 class="cq-question-title">'+adminFormatMathHTML(q.questionText||"")+'</h3><div class="cq-question-content"><div class="answer-list">'+options+'</div><div class="answer-feedback"></div><section class="cq-exam-history"><h4>📋 যে পরীক্ষায় এসেছে:</h4>'+history+'</section></div></article>';
  }).join("");
- box.innerHTML=(questionCards?subjectTabs+'<div class="cq-question-stack">'+questionCards+'</div>':previousBankScope.type==="none"?'<div class="empty">শিক্ষার্থীর মতো প্রশ্ন দেখতে উপরের প্রশ্ন ব্যাংক থেকে পরীক্ষা, প্রতিষ্ঠান, বিষয় বা অধ্যায় নির্বাচন করুন।</div>':'<div class="empty">এই ফিল্টারে কোনো বিগত প্রশ্ন পাওয়া যায়নি।</div>')+'<div class="previous-add-question actions"><button type="button" class="primary" id="addMcqAfterFilteredList">＋ নতুন MCQ যোগ করুন</button>'+(reviewPermissions().canDelete?'<button type="button" class="danger" id="deleteAllMcqButton">সব MCQ মুছুন</button>':"")+'</div>';
+ box.innerHTML=(questionCards?subjectTabs+'<div class="cq-question-stack">'+questionCards+'</div>':previousBankScope.type==="none"?'<div class="empty">শিক্ষার্থীর মতো প্রশ্ন দেখতে উপরের প্রশ্ন ব্যাংক থেকে পরীক্ষা, প্রতিষ্ঠান, বিষয় বা অধ্যায় নির্বাচন করুন।</div>':'<div class="empty">এই ফিল্টারে কোনো বিগত প্রশ্ন পাওয়া যায়নি।</div>')+'<div class="previous-add-question actions"><button type="button" class="primary" id="addMcqAfterFilteredList">＋ নতুন MCQ যোগ করুন</button>'+(reviewPermissions().canDelete?'<button type="button" class="danger" id="deleteAllMcqButton">ফিল্টারের MCQ মুছুন</button>':"")+'</div>';
  box.querySelectorAll(".cq-read-tabs,[data-admin-read-filter]").forEach(el=>el.remove());
  const addMcqButton=box.querySelector("#addMcqAfterFilteredList");if(addMcqButton)addMcqButton.onclick=()=>openPreviousInlineAddForm(box);
- const deleteAllButton=box.querySelector("#deleteAllMcqButton");if(deleteAllButton)deleteAllButton.onclick=()=>bulkDeleteAllQuestions(deleteAllButton);
+ const deleteAllButton=box.querySelector("#deleteAllMcqButton");if(deleteAllButton)deleteAllButton.onclick=()=>bulkDeleteAllQuestions(deleteAllButton,box);
  const mathScript=document.getElementById("adminMathJax");const renderAdminMath=()=>window.MathJax?.typesetPromise?.([box]).catch(e=>console.warn("Math rendering failed",e));if(window.MathJax?.typesetPromise)renderAdminMath();else mathScript?.addEventListener("load",renderAdminMath,{once:true});
  box.querySelectorAll("[data-admin-more-exams]").forEach(b=>b.onclick=()=>{const extra=b.previousElementSibling,open=b.getAttribute("aria-expanded")==="true";extra.hidden=open;b.setAttribute("aria-expanded",String(!open));b.textContent=open?"+ আরও "+extra.children.length.toLocaleString("bn-BD")+" টি পরীক্ষা":"কম দেখুন"});
  const applyAdminMcqFilters=()=>{const subject=box.querySelector("[data-admin-qsubject].active")?.dataset.adminQsubject||"all";box.querySelectorAll(".cq-bank-mcq").forEach(card=>{card.hidden=subject!=="all"&&card.dataset.subject!==subject})};
