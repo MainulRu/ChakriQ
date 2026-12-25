@@ -63,7 +63,7 @@
  function optionCodeLocal(v){return({"ক":"A","খ":"B","গ":"C","ঘ":"D","A":"A","B":"B","C":"C","D":"D","১":"A","২":"B","৩":"C","৪":"D"})[String(v||"").trim().toUpperCase()]||""}
  function inferTopic(q,hintSubject,hintChapter){
   // Explicit whole-file hints are honored only when the Admin deliberately fills them.
-  if(clean(hintSubject)||clean(hintChapter))return{subject:clean(hintSubject),chapter:clean(hintChapter)||"অন্যান্য",confidence:1};
+  if(clean(hintSubject))return{subject:clean(hintSubject),chapter:clean(hintChapter)||"অন্যান্য",confidence:1};
   const t=String(q||"").normalize("NFC").toLocaleLowerCase();
   const has=(words)=>words.some(w=>t.includes(w));
   const rules=[
@@ -87,7 +87,7 @@
   const top=scored[0],second=scored[1]?.score||0;
   if(!top||top.score<2||top.score-second<1)return{subject:"",chapter:"",confidence:0};
   const chapterScores=top.chapters.map(([name,words])=>({name,score:words.reduce((n,w)=>n+(t.includes(w)?(w.length>=7?2:1):0),0)})).sort((a,b)=>b.score-a.score);
-  const chapter=chapterScores[0]?.score>0?chapterScores[0].name:"অন্যান্য";
+  const chapter=clean(hintChapter)||(chapterScores[0]?.score>0?chapterScores[0].name:"অন্যান্য");
   return{subject:top.subject,chapter,confidence:Math.min(.99,top.score/(top.score+second+1))};
  }
  function isPdfNoiseLine(line){
