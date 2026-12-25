@@ -932,3 +932,23 @@ body.cq-filter-picker-open{overflow:hidden}
  .cq-filter-picker-head strong{font-size:16px}
  .cq-filter-picker-options button{min-height:44px;font-size:14px}
 }
+
+
+/* Compact mobile exam picker: reduce the sheet footprint and option density. */
+@media screen and (max-width:700px){
+ .cq-filter-picker-panel{
+  left:22px!important;
+  right:22px!important;
+  bottom:12px!important;
+  max-height:min(48dvh,360px)!important;
+  padding:10px!important;
+  gap:7px!important;
+  border-radius:13px!important;
+ }
+ .cq-filter-picker-head strong{font-size:14px!important}
+ .cq-filter-picker-close{width:28px!important;height:28px!important;font-size:19px!important}
+ .cq-filter-picker-search{min-height:35px!important;height:35px!important;padding:6px 9px!important;font-size:12px!important}
+ .cq-filter-picker-options{gap:2px!important}
+ .cq-filter-picker-options button{min-height:35px!important;padding:6px 9px!important;font-size:12px!important}
+ .cq-filter-picker-empty{padding:8px!important;font-size:12px!important}
+}
