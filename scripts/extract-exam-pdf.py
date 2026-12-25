@@ -218,14 +218,21 @@ def classify_question_subject(question: dict) -> tuple[str, float, list[str]]:
         if hits:
             scores[subject] = len(hits)
             evidence[subject] = hits
+    # A short English title/name embedded in a Bengali question is a useful
+    # English-literature clue, but ordinary Latin digits/formulae are excluded.
+    question_text = str(question.get("question", "") or "")
+    latin_words = re.findall(r"[A-Za-z]{3,}", question_text)
+    if len(latin_words) >= 3:
+        scores["ইংরেজি"] = scores.get("ইংরেজি", 0) + 1
+        evidence.setdefault("ইংরেজি", []).append("english_title_or_stem")
     if not scores:
         return "বিষয় শনাক্ত হয়নি", 0.0, []
     ranked = sorted(scores.items(), key=lambda item: item[1], reverse=True)
     best_subject, best_score = ranked[0]
     second_score = ranked[1][1] if len(ranked) > 1 else 0
-    # Require more than one independent clue, or one highly specific clue.
+    # One unambiguous subject clue may be used as a provisional assignment.
     # Close scores are ambiguous and must be reviewed instead of guessed.
-    if best_score == second_score or (best_score < 2 and best_score == 1):
+    if best_score == second_score:
         return "বিষয় শনাক্ত হয়নি", 0.0, []
     confidence = min(0.95, 0.55 + 0.12 * best_score + 0.08 * (best_score - second_score))
     return best_subject, round(confidence, 2), evidence[best_subject]
