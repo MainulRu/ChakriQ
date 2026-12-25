@@ -891,3 +891,13 @@ html[data-theme="dark"] #previousQuestionList .cq-question-subjects button.activ
  display:inline-block;flex:0 0 auto;width:16px;height:16px;margin:0;vertical-align:middle;
 }
 #previousQuestionList .previous-inline-editor .cq-edit-answer-choice span{display:inline-block;line-height:1.4}
+
+/* Admin-only MCQ card actions: same pill shape as Edit, distinct action colors. */
+#previousQuestionList .cq-mcq-admin-actions .cq-mcq-review,
+#previousQuestionList .cq-mcq-admin-actions .cq-mcq-delete{border:2px solid;border-radius:24px;padding:7px 13px;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
+#previousQuestionList .cq-mcq-admin-actions .cq-mcq-review{border-color:#b9e3d5;background:#eaf8f2;color:#087653}
+#previousQuestionList .cq-mcq-admin-actions .cq-mcq-review:hover{background:#d8f2e6}
+#previousQuestionList .cq-mcq-admin-actions .cq-mcq-delete{border-color:#fecaca;background:#fff1f2;color:#b42335}
+#previousQuestionList .cq-mcq-admin-actions .cq-mcq-delete:hover{background:#ffe1e4}
+#previousQuestionList .cq-mcq-admin-actions button:disabled{opacity:.6;cursor:wait}
+@media(max-width:700px){#previousQuestionList .cq-mcq-admin-actions .cq-mcq-review,#previousQuestionList .cq-mcq-admin-actions .cq-mcq-delete{padding:6px 10px;font-size:13px}}
