@@ -743,7 +743,7 @@ function renderAdminPreviousQuestions(){
   const appearances=adminQuestionAppearances(q),shown=appearances.slice(0,3),extra=Math.max(0,appearances.length-shown.length),opts=q.options||{};
   const options=["A","B","C","D"].map(k=>'<div class="answer-option"><span class="option-key">'+optionLabels[k]+'</span>'+esc(opts[k]??opts[k.toLowerCase()]??"")+'</div>').join("");
   const history=shown.length?shown.map(e=>'<div class="cq-exam-history-item">'+esc([e.name||"নাম উল্লেখ নেই",e.year||"",e.stage||""].filter(Boolean).join(" - "))+'</div>').join(""):'<div class="cq-exam-history-empty">পরীক্ষার তথ্য যোগ করা হয়নি</div>';
-  return '<article class="mcq-card cq-bank-mcq" data-prev-card="'+esc(q.id)+'" data-subject="'+esc(String(q.subjectId||q.subject||"unknown"))+'" data-read="'+(readSet.has(q.id)?"read":"unread")+'"><div class="cq-mcq-top"><span class="cq-question-number">'+(i+1).toLocaleString("bn-BD")+'.</span><span class="cq-appearance-count">📌 '+appearances.length.toLocaleString("bn-BD")+' টি পরীক্ষায়</span><div class="cq-mcq-admin-actions"><button type="button" class="cq-mcq-edit" data-prev-edit="'+esc(q.id)+'">✎ Edit</button>'+(!["bn","bangla","bengali"].includes(String(q.subjectId||"").trim().toLowerCase()) && !["বাংলা","বাংলা ভাষা ও সাহিত্য"].includes(String(q.subject||"").trim()) ? '<button type="button" class="secondary" data-prev-transfer="'+esc(q.id)+'">বাংলায় স্থানান্তর</button>' : '')+'<button type="button" class="secondary" data-prev-review="'+esc(q.id)+'">পর্যালোচনা</button><button type="button" class="danger" data-prev-delete="'+esc(q.id)+'">মুছুন</button></div></div><h3 class="cq-question-title">'+esc(q.questionText||"")+'</h3><div class="cq-question-content"><div class="answer-list">'+options+'</div><section class="cq-exam-history"><h4>📋 যে পরীক্ষায় এসেছে:</h4>'+history+(extra?'<div class="cq-exam-history-empty">আরও '+extra.toLocaleString("bn-BD")+'টি পরীক্ষায় এসেছে</div>':"")+'</section></div></article>';
+  return '<article class="mcq-card cq-bank-mcq" data-prev-card="'+esc(q.id)+'" data-subject="'+esc(String(q.subjectId||q.subject||"unknown"))+'" data-read="'+(readSet.has(q.id)?"read":"unread")+'"><div class="cq-mcq-top"><span class="cq-question-number">'+(i+1).toLocaleString("bn-BD")+'.</span><span class="cq-appearance-count">📌 '+appearances.length.toLocaleString("bn-BD")+' টি পরীক্ষায়</span><div class="cq-mcq-admin-actions"><button type="button" class="cq-mcq-edit" data-prev-edit="'+esc(q.id)+'">✎ Edit</button>'+'<button type="button" class="secondary" data-prev-review="'+esc(q.id)+'">পর্যালোচনা</button><button type="button" class="danger" data-prev-delete="'+esc(q.id)+'">মুছুন</button></div></div><h3 class="cq-question-title">'+esc(q.questionText||"")+'</h3><div class="cq-question-content"><div class="answer-list">'+options+'</div><section class="cq-exam-history"><h4>📋 যে পরীক্ষায় এসেছে:</h4>'+history+(extra?'<div class="cq-exam-history-empty">আরও '+extra.toLocaleString("bn-BD")+'টি পরীক্ষায় এসেছে</div>':"")+'</section></div></article>';
  }).join("");
  box.innerHTML=questionCards?subjectTabs+'<div class="cq-question-stack">'+questionCards+'</div>':previousBankScope.type==="none"?'<div class="empty">শিক্ষার্থীর মতো প্রশ্ন দেখতে উপরের প্রশ্ন ব্যাংক থেকে পরীক্ষা, প্রতিষ্ঠান, বিষয় বা অধ্যায় নির্বাচন করুন।</div>':'<div class="empty">এই ফিল্টারে কোনো বিগত প্রশ্ন পাওয়া যায়নি।</div>';
  const applyAdminMcqFilters=()=>{const subject=box.querySelector("[data-admin-qsubject].active")?.dataset.adminQsubject||"all",read=box.querySelector("[data-admin-read-filter].active")?.dataset.adminReadFilter||"all";box.querySelectorAll(".cq-bank-mcq").forEach(card=>{card.hidden=(subject!=="all"&&card.dataset.subject!==subject)||(read!=="all"&&card.dataset.read!==read)})};
@@ -761,24 +761,6 @@ function renderAdminPreviousQuestions(){
   prev.addEventListener("click",()=>move(-1));next.addEventListener("click",()=>move(1));subjectNav.addEventListener("scroll",sync,{passive:true});
   const observer=typeof ResizeObserver!=="undefined"?new ResizeObserver(sync):null;observer?.observe(rail);observer?.observe(subjectNav);requestAnimationFrame(sync);
  }
- box.querySelectorAll("[data-prev-transfer]").forEach(b=>b.onclick=async()=>{
-  const q=previousQuestionCache.find(x=>x.id===b.dataset.prevTransfer);if(!q)return;
-  if(!confirm("এই প্রশ্নটি 'গণিত' থেকে 'বাংলা' বিষয়ে স্থানান্তর করবেন? প্রশ্ন, অপশন, উত্তর, ব্যাখ্যা ও পরীক্ষার তথ্য অপরিবর্তিত থাকবে।"))return;
-  b.disabled=true;
-  let firestoreSaved=false;
-  try{
-   await db.collection("questions").doc(q.id).update({subject:"বাংলা",subjectId:"bn",updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:user.uid});
-   firestoreSaved=true;
-   const fresh=await db.collection("questions").doc(q.id).get();
-   const answerSnap=await db.collection("questionAnswers").doc(q.id).get();
-   await contentMirrorApi({action:"upsert",items:[{id:q.id,question:fresh.data(),correctOptionKey:answerSnap.exists?answerSnap.data().correctOptionKey:""}]});
-   alert("প্রশ্নটি বাংলা Subject-এ স্থানান্তর হয়েছে।");
-   await loadAdminPreviousQuestions();
-  }catch(e){
-   if(firestoreSaved){alert("Firestore-এ Subject বাংলা হয়েছে, তবে D1 সিঙ্ক হয়নি: "+e.message);await loadAdminPreviousQuestions()}
-   else{alert("স্থানান্তর করা যায়নি: "+e.message);b.disabled=false}
-  }
- });
  box.querySelectorAll("[data-prev-review]").forEach(b=>b.onclick=async()=>{
   if(!confirm("প্রশ্নটি পর্যালোচনার জন্য পাঠাবেন?"))return;
   try{await db.collection("questions").doc(b.dataset.prevReview).update({status:"review",updatedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:user.uid});await syncDashboardDoc("questions",b.dataset.prevReview,{status:"review"});await loadAdminPreviousQuestions();await loadReview()}
@@ -798,7 +780,9 @@ function renderAdminPreviousQuestions(){
    const answerSnap=await db.collection("questionAnswers").doc(q.id).get(),answer=answerSnap.exists?answerSnap.data():{};
    const opts=q.options||{},correct=optionKey(answer.correctOptionKey)||"A";
    const editor=document.createElement("div");editor.className="previous-inline-editor";
-   editor.innerHTML='<div class="field"><label>প্রশ্ন</label><textarea data-edit-question rows="3">'+esc(q.questionText||"")+'</textarea></div>'+["A","B","C","D"].map((k,i)=>'<div class="field"><label>অপশন '+optionLabel(k)+'</label><textarea data-edit-option="'+k+'" rows="2">'+esc(opts[k]??opts[k.toLowerCase()]??"")+'</textarea></div>').join("")+'<div class="field"><label>সঠিক উত্তর</label><div class="actions">'+["A","B","C","D"].map(k=>'<label><input type="radio" name="prev-correct-'+esc(q.id)+'" value="'+k+'" '+(correct===k?"checked":"")+'> '+optionLabel(k)+'</label>').join("")+'</div></div><div class="field"><label>ব্যাখ্যা</label><textarea data-edit-explanation rows="3">'+esc(q.explanation||"")+'</textarea></div><p class="muted">পরীক্ষা, সাল, বিষয়, অধ্যায় ও প্রশ্নের ID অপরিবর্তিত থাকবে।</p><div class="actions"><button type="button" class="primary" data-edit-save>Save</button><button type="button" class="secondary" data-edit-cancel>Cancel</button><span data-edit-status></span></div>';
+   const subjectChoices=Object.entries(adminSubjectLabels).filter(([id])=>id!=="mental_ability"||q.subjectId==="mental_ability");
+   const subjectOptions=subjectChoices.map(([id,label])=>'<option value="'+esc(id)+'" '+(id===String(q.subjectId||"")?"selected":"")+'>'+esc(label)+'</option>').join("");
+   editor.innerHTML='<div class="field"><label>বিষয় পরিবর্তন করুন</label><select data-edit-subject>'+subjectOptions+'</select></div><div class="field"><label>প্রশ্ন</label><textarea data-edit-question rows="3">'+esc(q.questionText||"")+'</textarea></div>'+["A","B","C","D"].map((k,i)=>'<div class="field"><label>অপশন '+optionLabel(k)+'</label><textarea data-edit-option="'+k+'" rows="2">'+esc(opts[k]??opts[k.toLowerCase()]??"")+'</textarea></div>').join("")+'<div class="field"><label>সঠিক উত্তর</label><div class="actions">'+["A","B","C","D"].map(k=>'<label><input type="radio" name="prev-correct-'+esc(q.id)+'" value="'+k+'" '+(correct===k?"checked":"")+'> '+optionLabel(k)+'</label>').join("")+'</div></div><div class="field"><label>ব্যাখ্যা</label><textarea data-edit-explanation rows="3">'+esc(q.explanation||"")+'</textarea></div><p class="muted">পরীক্ষা, সাল, অধ্যায় ও প্রশ্নের ID অপরিবর্তিত থাকবে। বিষয় পরিবর্তন করলে প্রশ্নটি নতুন বিষয়ে যাবে।</p><div class="actions"><button type="button" class="primary" data-edit-save>Save</button><button type="button" class="secondary" data-edit-cancel>Cancel</button><span data-edit-status></span></div>';
    card.appendChild(editor);
    editor.querySelector("[data-edit-cancel]").onclick=()=>{editor.remove();b.textContent="✎ Edit"};
    editor.querySelector("[data-edit-save]").onclick=async()=>{
@@ -807,16 +791,18 @@ function renderAdminPreviousQuestions(){
     ["A","B","C","D"].forEach(k=>options[k]=clean(editor.querySelector('[data-edit-option="'+k+'"]').value));
     const correctOptionKey=editor.querySelector('input[name="prev-correct-'+q.id+'"]:checked')?.value||"";
     const explanation=clean(editor.querySelector("[data-edit-explanation]").value);
+    const subjectId=editor.querySelector("[data-edit-subject]").value,subject=adminSubjectLabels[subjectId];
+    if(!subject){status.textContent="বিষয় নির্বাচন করুন।";return}
     if(!questionText||!["A","B","C","D"].every(k=>options[k])){status.textContent="প্রশ্ন ও চারটি অপশন পূরণ করুন।";return}
     if(!correctOptionKey){status.textContent="সঠিক উত্তর নির্বাচন করুন।";return}
     save.disabled=true;status.textContent="সংরক্ষণ হচ্ছে…";
     let firestoreSaved=false;
     try{
      const batch=db.batch(),now=firebase.firestore.FieldValue.serverTimestamp();
-     batch.update(db.collection("questions").doc(q.id),{questionText,options,explanation,updatedAt:now,updatedBy:user.uid});
+     batch.update(db.collection("questions").doc(q.id),{questionText,options,explanation,subject,subjectId,updatedAt:now,updatedBy:user.uid});
      batch.set(db.collection("questionAnswers").doc(q.id),{correctOptionKey,updatedAt:now,updatedBy:user.uid},{merge:true});
      await batch.commit();firestoreSaved=true;
-     q.questionText=questionText;q.options=options;q.explanation=explanation;
+     q.questionText=questionText;q.options=options;q.explanation=explanation;q.subject=subject;q.subjectId=subjectId;
      const freshQuestion=await db.collection("questions").doc(q.id).get();
      await contentMirrorApi({action:"upsert",items:[{id:q.id,question:freshQuestion.data(),correctOptionKey}]});
      alert("প্রশ্ন সফলভাবে আপডেট হয়েছে।");await loadAdminPreviousQuestions();
