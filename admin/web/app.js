@@ -780,6 +780,7 @@ function previousInlineAddContext(){
  if(!meta.name&&previousBankScope.type==="exam"){const p=previousBankScope.value.split("|");meta={categoryId:p[0]||"",name:p[1]||"",year:p[2]?Number(p[2]):null,stage:p[3]||"",set:p[4]||""}}
  const institutionId=institution||(previousBankScope.type==="institution"?previousBankScope.value:"");
  if(!meta.categoryId&&institutionId)meta.categoryId=({bcs_preliminary:"bcs",bcs_written:"bcs"})[institutionId]||institutionId;
+ if(!meta.stage&&institutionId==="bcs_preliminary")meta.stage="প্রিলিমিনারি";if(!meta.stage&&institutionId==="bcs_written")meta.stage="লিখিত";
  const subjectIdValue=subject||(previousBankScope.type==="subject"?previousBankScope.value:"");
  let chapterValue=chapter;
  if(!chapterValue&&previousBankScope.type==="chapter")chapterValue=previousBankScope.value.split("|").slice(1).join("|");
