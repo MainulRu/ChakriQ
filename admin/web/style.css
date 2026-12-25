@@ -909,7 +909,7 @@ html[data-theme="dark"] #previousQuestionList .cq-question-subjects button.activ
 
 
 /* Responsive custom exam picker for MCQ Management */
-#previousExamFilter{display:none!important}
+#previousInstitutionFilter,#previousExamFilter,#previousYearFilter,#previousSubjectFilter,#previousChapterFilter{display:none!important}
 .cq-filter-picker{position:relative;width:100%;min-width:0}
 .cq-filter-picker-trigger{width:100%;min-height:42px;padding:9px 12px;border:1px solid #d9e2ef;border-radius:9px;background:#fff;color:#172033;font:inherit;font-size:13px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
 .cq-filter-picker-trigger span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
