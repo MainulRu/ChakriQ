@@ -147,21 +147,100 @@ def extract_subject_distribution(raw_text: str) -> list[tuple[str, int]]:
     return distribution
 
 
-def assign_subjects(questions: list[dict], raw_text: str) -> tuple[list[dict], list[tuple[str, int]], str]:
-    distribution = extract_subject_distribution(raw_text)
-    total = sum(count for _, count in distribution)
-    if distribution and total == len(questions):
-        cursor = 0
-        for subject, count in distribution:
-            for question in questions[cursor:cursor + count]:
-                question["subject"] = subject
-            cursor += count
-        return questions, distribution, "explicit_subject_distribution"
-    # Never guess from question wording; make uncertain classification visible for review.
-    for question in questions:
-        question["subject"] = "বিষয় শনাক্ত হয়নি"
-    return questions, distribution, "needs_manual_subject_review"
+# Question-level rules: the subject distribution printed on a PDF is only a
+# count summary. Its order is NOT the order of questions in the paper.
+SUBJECT_RULES: list[tuple[str, tuple[str, ...]]] = [
+    ("ইংরেজি", (
+        r"\b(?:synonym|antonym|idiom|phrase|preposition|article|voice|narration|tense|verb|adjective|adverb|spelling|"
+        r"grammar|vocabulary|sentence|clause|conjunction|pronoun|gerund|participle|infinitive|phrasal verb)\b",
+        r"(?:সঠিক বানান|ইংরেজি শব্দ|ইংরেজি বাক্য|ইংরেজি সাহিত্যে|english literature)",
+    )),
+    ("বাংলা", (
+        r"(?:বাংলা ব্যাকরণ|সমাস|সন্ধি|কারক|বিভক্তি|প্রত্যয়|উপসর্গ|বাগধারা|এক কথায় প্রকাশ|"
+        r"শুদ্ধ বানান|শব্দের অর্থ|ধ্বনি|বর্ণ|পদ প্রকরণ|বাক্য.?শুদ্ধি|ছন্দ|অলংকার|"
+        r"কোন কবি|কোন সাহিত্যিক|কোন ঔপন্যাসিক|কোন নাট্যকার|কাব্যগ্রন্থ|বাংলা সাহিত্যে|"
+        r"রবীন্দ্রনাথ|নজরুল|জীবনানন্দ|মাইকেল মধুসূদন|বঙ্কিমচন্দ্র|শরৎচন্দ্র|জসীমউদ্দীন)")),
+    ("গাণিতিক যুক্তি ও গণিত", (
+        r"(?:সমাধান সেট|সমীকরণ|অনুপাত|শতকরা|শতাংশ|লাভ.?ক্ষতি|সুদ|মুনাফা|চক্রবৃদ্ধি|"
+        r"গড় নির্ণয়|গসাগু|লসাগু|ভগ্নাংশ|পূর্ণসংখ্যা|বর্গমূল|ঘনমূল|ত্রিভুজ|বৃত্ত|"
+        r"ক্ষেত্রফল|পরিসীমা|আয়তন|ব্যাসার্ধ|উচ্চতা|কোণ|বিন্যাস সংখ্যা|সম্ভাবনা|"
+        r"মান কত|x এর মান|y এর মান|কত টাকা|কতটি সংখ্য|\\d\\s*[x×+−=<>≤≥/²³])")),
+    ("সাধারণ বিজ্ঞান", (
+        r"(?:পদার্থবিজ্ঞান|রসায়ন|জীববিজ্ঞান|জীবাণু|ব্যাকটেরিয়া|ভাইরাস|কোষ|"
+        r"পরমাণু|অণু|ইলেকট্রন|প্রোটন|নিউট্রন|মহাকর্ষ|আলোক|তাপ|শক্তি|বলবিদ্যা|"
+        r"অম্ল|ক্ষার|যৌগ|মৌল|রাসায়নিক|ভিটামিন|হরমোন|রক্ত|মানবদেহ|উদ্ভিদ|প্রাণী|"
+        r"জিন|ডিএনএ|রোগের জীবাণু)")),
+    ("কম্পিউটার ও আইসিটি", (
+        r"(?:কম্পিউটার|ইন্টারনেট|ওয়েবসাইট|সফটওয়্যার|হার্ডওয়্যার|প্রোগ্রামিং|"
+        r"ডেটাবেজ|অপারেটিং সিস্টেম|নেটওয়ার্ক|সাইবার|কৃত্রিম বুদ্ধিমত্তা|"
+        r"তথ্য ও যোগাযোগ প্রযুক্তি|আইসিটি|বাইট|বিট|অ্যালগরিদম|ডিজিটাল)")),
+    ("নৈতিকতা ও সুশাসন", (
+        r"(?:নৈতিকতা|সুশাসন|মূল্যবোধ|জবাবদিহি|স্বচ্ছতা|দুর্নীতি|সততা|"
+        r"মানবাধিকার|সুশাসনের|নৈতিক আদর্শ|আইনের শাসন)")),
+    ("আন্তর্জাতিক বিষয়াবলি", (
+        r"(?:জাতিসংঘ|ইউনেস্কো|ইউনিসেফ|বিশ্বব্যাংক|আন্তর্জাতিক মুদ্রা তহবিল|আইএমএফ|"
+        r"ন্যাটো|সার্ক|আসিয়ান|ওআইসি|ইউরোপীয় ইউনিয়ন|বিশ্ব বাণিজ্য সংস্থা|"
+        r"আন্তর্জাতিক আদালত|বিশ্বযুদ্ধ|শীতল যুদ্ধ|কোন দেশের রাজধানী|"
+        r"আন্তর্জাতিক সম্পর্ক|বিশ্বের কোন দেশ|কোন মহাদেশ|চুক্তি স্বাক্ষর)")),
+    ("ভূ গোল ও পরিবেশ", (
+        r"(?:ভূগোল|ভূ গোল|পরিবেশ|জলবায়ু|আবহাওয়া|মহাদেশ|মহাসাগর|অক্ষাংশ|দ্রাঘিমাংশ|"
+        r"ভূমিকম্প|আগ্নেয়গিরি|মরুভূমি|হিমবাহ|ব-দ্বীপ|নদীর উৎপত্তি|নদীর দৈর্ঘ্য|"
+        r"পাহাড়|পর্বত|সাগর|সমুদ্র|দ্বীপ|বনভূমি|বৃষ্টিপাত|ঘূর্ণিঝড়|"
+        r"জনসংখ্যার ঘনত্ব|প্রাকৃতিক সম্পদ|বায়ুমণ্ডল|ওজোন স্তর|বৈশ্বিক উষ্ণতা)")),
+    ("বাংলাদেশ বিষয়াবলি", (
+        r"(?:বাংলাদেশ|বঙ্গবন্ধু|মুক্তিযুদ্ধ|মুজিবনগর|ছয়.?দফা|৬.?দফা|সংবিধান|"
+        r"জাতীয় সংসদ|রাষ্ট্রপতি|প্রধানমন্ত্রী|বাংলাদেশের|বাংলার|পাল শাসন|পাহাড়পুর|"
+        r"সোমপুর মহাবিহার|প্রাচীন জনপদ|হরিকেল|ট্রেডিং কর্পোরেশন|রাজস্ব|"
+        r"অর্থবছর|রপ্তানি|আমদানি|বেগম রোকেয়া|বিসিএস|স্থানীয় সরকার|"
+        r"মন্ত্রণালয়|বাংলাদেশ সরকার|বাংলাদেশি|জাতীয় দিবস|জাতীয় স্মৃতিসৌধ)")),
+    ("মানসিক দক্ষতা ও অ্যানালিটিক্যাল", (
+        r"(?:ধারার পরবর্তী|পরবর্তী সংখ্যা|সংখ্যার ধারা|বর্ণের ধারা|যুক্তি|"
+        r"সাদৃশ্য|বেমানান|কোডিং|ডিকোডিং|বিন্যাস ও সমাবেশ|"
+        r"কোনটি ভিন্ন|সম্পর্ক নির্ণয়|দিক নির্ণয়|পাজল|বিশ্লেষণী দক্ষতা)")),
+]
 
+COMPILED_SUBJECT_RULES = [
+    (subject, tuple(re.compile(pattern, re.I) for pattern in patterns))
+    for subject, patterns in SUBJECT_RULES
+]
+
+
+def classify_question_subject(question: dict) -> tuple[str, float, list[str]]:
+    """Classify from the question itself; uncertain/tied results remain unassigned."""
+    text = " ".join(str(question.get(key, "") or "") for key in (
+        "question", "option_a", "option_b", "option_c", "option_d"
+    ))
+    text = unicodedata.normalize("NFC", text).casefold()
+    scores: dict[str, int] = {}
+    evidence: dict[str, list[str]] = {}
+    for subject, patterns in COMPILED_SUBJECT_RULES:
+        hits = [pattern.pattern for pattern in patterns if pattern.search(text)]
+        if hits:
+            scores[subject] = len(hits)
+            evidence[subject] = hits
+    if not scores:
+        return "বিষয় শনাক্ত হয়নি", 0.0, []
+    ranked = sorted(scores.items(), key=lambda item: item[1], reverse=True)
+    best_subject, best_score = ranked[0]
+    second_score = ranked[1][1] if len(ranked) > 1 else 0
+    # Require more than one independent clue, or one highly specific clue.
+    # Close scores are ambiguous and must be reviewed instead of guessed.
+    if best_score == second_score or (best_score < 2 and best_score == 1):
+        return "বিষয় শনাক্ত হয়নি", 0.0, []
+    confidence = min(0.95, 0.55 + 0.12 * best_score + 0.08 * (best_score - second_score))
+    return best_subject, round(confidence, 2), evidence[best_subject]
+
+
+def assign_subjects(questions: list[dict], raw_text: str) -> tuple[list[dict], list[tuple[str, int]], str]:
+    """Never assign a subject by slicing questions according to summary counts."""
+    distribution = extract_subject_distribution(raw_text)
+    for question in questions:
+        subject, confidence, evidence = classify_question_subject(question)
+        question["subject"] = subject
+        question["subject_confidence"] = confidence
+        question["subject_evidence"] = evidence
+        question["subject_review_required"] = subject == "বিষয় শনাক্ত হয়নি" or confidence < 0.7
+    return questions, distribution, "question_level_keyword_classifier_with_manual_review"
 
 def process_pdf(pdf: Path, force: bool = False) -> None:
     if not pdf.is_file() or pdf.suffix.lower() != ".pdf":
