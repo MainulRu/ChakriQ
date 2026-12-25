@@ -137,10 +137,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৬. You should <u>show good manners</u> in the company of young Iadies. –Which is the appropriate\nphrase for the underline expression above?\nA) behave gently                                       B) practise manners\nC) behave yourself                                     D) do not talk rudely\nসঠিক উত্তর: A) behave gently",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "phrase",
-        "english_title_or_stem"
+        "phrase"
       ],
       "subject_review_required": false
     },
@@ -157,10 +156,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৭. The invention of computer has <u>turned over a new leaf</u> in the history of modern technology. ––––\nWhich of the following is nearest in meaning to the italicized idiom above?\nA) created a new history                               B) began a new civiliztion\nC) opened a new chapter                                D) created a sensation\nসঠিক উত্তর: C) opened a new chapter",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "idiom",
-        "english_title_or_stem"
+        "idiom"
       ],
       "subject_review_required": false
     },
@@ -176,12 +174,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৮. Trying unitedly we were able to have our project approved against strong oppositions. -which of the\nfollowing says nearly the same as ‘against’ above?\nA) in the wake of                                      B) in the guise of\nC) in the plea of                                      D) in the teeth of\nসঠিক উত্তর: D) in the teeth of",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 9,
@@ -196,10 +192,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৯. Not many people can commit such a heinous crime <u>in cold blood</u>. -What does the italicized\nidiom above mean?\nA) in cool brain and calculated thought                B) so patiently and thoughtfully\nC) so impatintly and thoughtlessly                     D) stirred by sudden emotion\nসঠিক উত্তর: A) in cool brain and calculated thought",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "idiom",
-        "english_title_or_stem"
+        "idiom"
       ],
       "subject_review_required": false
     },
@@ -216,10 +211,9 @@
       "review_status": "needs_human_review",
       "raw_block": "১০. The condition of most slum dwellers is so miserable that it <u>cannot be described in words</u>. -\nWhich is the best phrase for the underlined expression above?\nA) beggars description                                 B) cuts to the quick\nC) boils down to this                                  D) keeps open house\nসঠিক উত্তর: A) beggars description",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "phrase",
-        "english_title_or_stem"
+        "phrase"
       ],
       "subject_review_required": false
     },
@@ -662,10 +656,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৩৫. A speech full of too many word is–\nA) A big speech                                               B) Maiden speech\nC) An unimportant speech                                      D) A verbose speech\nসঠিক উত্তর: D) A verbose speech",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "verb",
-        "english_title_or_stem"
+        "verb"
       ],
       "subject_review_required": false
     },
@@ -681,12 +674,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৬. To meet trouble half-way means–\nA) To be puzzled                                              B) To get nervous\nC) To be disappointed                                         D) To bear up\nসঠিক উত্তর: A) To be puzzled",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 37,
@@ -700,12 +691,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৭. ‘Paradise Lost’ attempted to–\nA) Justify the ways o man to God                              B) Justify the ways of God to man\nC) Show that the Satan and God have equal power               D) Explain why good and evil are necessary\nসঠিক উত্তর: B) Justify the ways of God to man",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 38,
@@ -720,10 +709,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৩৮. What is the meaning of the idiom ‘a round dozen’?\nA) a little less than a dozen                                 B) a little more than a dozen\nC) a full dozen                                               D) round about a dozen\nসঠিক উত্তর: C) a full dozen",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "idiom",
-        "english_title_or_stem"
+        "idiom"
       ],
       "subject_review_required": false
     },
@@ -739,12 +727,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৯. What is the meaning of ‘Soft Soap’?\nA) Flatter for self motives                                   B) To speak ill of others\nC) To speak high of others                                    D) To recognise other’s good deeds\nসঠিক উত্তর: A) Flatter for self motives",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 40,
@@ -900,12 +886,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪৮. প্রতি বছর অক্টোবর মাসের কোন দিন বিশ্ব প্রতিবেশ দিবস (World Habitat Day) পালিত হয়ে থাকে?\nক) প্রথম সোমবার                                            খ) দ্বিতীয় সোমবার\nগ) তৃ তীয় সোমবার                                           ঘ) চতু র্থ সোমবার\nসঠিক উত্তর: ক) প্রথম সোমবার",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 49,
@@ -1332,12 +1316,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭২. People who assume that no evil can befall them are foolishly–\nA) ardent                                                 B) complacent\nC) confident                                              D) apprehensive\nসঠিক উত্তর: B) complacent",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 73,
@@ -1351,12 +1333,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭৩. One who unduly forwards in rendering services for others is not generally liked in society. -Which of the\nfollowing words represents truely the character of the person mentioned above?\nA) Benevolent                                             B) Offical\nC) Officious                                              D) Bureaucratic\nসঠিক উত্তর: C) Officious",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 74,
@@ -1370,12 +1350,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭৪. What kind of man is quite the opposite type of ‘supercilious’?\nA) Affable                                              B) Haughty\nC) Disdainful                                           D) Wicked\nসঠিক উত্তর: A) Affable",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 75,
@@ -1390,10 +1368,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৭৫. How many eggs have your hens__ this month? ____ Which of the following words best completes the\nabove sentence?\nA) lain                                                   B) laid\nC) lay                                                    D) lied\nসঠিক উত্তর: B) laid",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -1410,10 +1387,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৭৬. The walls of our house have been painted ___ green. -Which is the correct preposition in the blank\nabove?\nA) no preposition                                         B) by\nC) in                                                     D) with\nসঠিক উত্তর: A) no preposition",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "preposition",
-        "english_title_or_stem"
+        "preposition"
       ],
       "subject_review_required": false
     },
@@ -1700,11 +1676,10 @@
       "review_status": "needs_human_review",
       "raw_block": "৯২. Can you tell me where____? -Which of the following is the best clause in the above sentence?\nA) Does Mr. Ali live                                  B) Mr. Ali does live\nC) Mr. Ali lives                                      D) Lives Mr. Ali\nসঠিক উত্তর: C) Mr. Ali lives",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.95,
+      "subject_confidence": 0.87,
       "subject_evidence": [
         "sentence",
-        "clause",
-        "english_title_or_stem"
+        "clause"
       ],
       "subject_review_required": false
     },
@@ -1720,12 +1695,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৯৩. What is the full name of the great American short story writer O’Henry?\nA) Walt Whitman                                         B) William Sydney Porter\nC) Marjorie Kinnan Rawlings                             D) Mark Twain\nসঠিক উত্তর: B) William Sydney Porter",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 94,
@@ -1740,10 +1713,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৯৪. Now-a-days many villages are lit____ electricity. -Which is the correct preposition in the above blank?\nA) With                                                 B) by\nC) from                                                 D) on\nসঠিক উত্তর: B) by",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "preposition",
-        "english_title_or_stem"
+        "preposition"
       ],
       "subject_review_required": false
     },
@@ -1760,10 +1732,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৯৫. The second anniversary celebration of our college will be held on December 15. -Which of the following\nis the correct phrase for ‘will be held’ above?\nA) takes off                                            B) comes off\nC) will bring about                                     D) will come round\nসঠিক উত্তর: B) comes off",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "phrase",
-        "english_title_or_stem"
+        "phrase"
       ],
       "subject_review_required": false
     },
@@ -1779,12 +1750,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৯৬. Dog days means –\nA) a period of being carefree                           B) a period of having youthful flings\nC) a period of misfortune                               D) hot weather\nসঠিক উত্তর: D) hot weather",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 97,

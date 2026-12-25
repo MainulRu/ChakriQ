@@ -151,9 +151,8 @@
       "review_status": "needs_human_review",
       "raw_block": "৭. ক্রিয়া পদের মূল অংশকে বলা হয়-\nক) বিভক্তি                                         খ) ধাতু\nগ) প্রত্যয়                                         ঘ) কৃ ৎ\nসঠিক উত্তর: খ) ধাতু",
       "subject": "বাংলা",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "বিভক্তি",
         "প্রত্যয়"
       ],
       "subject_review_required": false
@@ -370,10 +369,9 @@
       "review_status": "needs_human_review",
       "raw_block": "১৯. Choose the correct alternative to complete the sentence? ‘He _____ to see us if he had been able to.’\nA) would come                                          B) would have come\nC) may have come                                       D) may come\nসঠিক উত্তর: B) would have come",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -390,10 +388,9 @@
       "review_status": "needs_human_review",
       "raw_block": "২০. Choose the appropriate alternative to complete the sentence. ‘He had a– of fever.’\nA) strong attack                                          B) severe attack\nC) serious kind                                           D) bad attack\nসঠিক উত্তর: B) severe attack",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -410,10 +407,9 @@
       "review_status": "needs_human_review",
       "raw_block": "২১. Choose the correct sentence.\nA) I asked Javed had he passéd                            B) I asked Javed if he had passed\nC) I asked Javed if you had passed                        D) I asked Javed that had he passed\nসঠিক উত্তর: B) I asked Javed if he had passed",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -430,10 +426,9 @@
       "review_status": "needs_human_review",
       "raw_block": "২২. Choose the correct sentence.\nA) A few of the three boys got a prize                    B) Each of the three boys got a prize\nC) Every of the three boys got a prize                    D) All of the three boys got a prize\nসঠিক উত্তর: B) Each of the three boys got a prize",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -450,10 +445,9 @@
       "review_status": "needs_human_review",
       "raw_block": "২৩. Choose the correct sentence.\nA) The man that said that was a fool                      B) The man who said that was a fool\nC) The man whom said that was a fool                      D) The man which said that was a fool\nসঠিক উত্তর: B) The man who said that was a fool",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -469,12 +463,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৪. Choose the correct answer. How long did you wait?\nA) Till lunch time                                      B) Till he came\nC) Until six o’clock                                    D) Since this morning\nসঠিক উত্তর: B) Till he came",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 25,
@@ -489,11 +481,10 @@
       "review_status": "needs_human_review",
       "raw_block": "২৫. What will be correct preposition to complete the sentence? ‘I am not bad ____ tennis’.\nA) in                                                   B) at\nC) about                                                D) with\nসঠিক উত্তর: B) at",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.95,
+      "subject_confidence": 0.87,
       "subject_evidence": [
         "preposition",
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -510,10 +501,9 @@
       "review_status": "needs_human_review",
       "raw_block": "২৬. What is the antonym of ‘gentle’?\nA) harsh                                                B) modest\nC) clever                                               D) rude\nসঠিক উত্তর: D) rude",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "antonym",
-        "english_title_or_stem"
+        "antonym"
       ],
       "subject_review_required": false
     },
@@ -530,10 +520,9 @@
       "review_status": "needs_human_review",
       "raw_block": "২৭. What is the synonym of ‘Jovial’?\nA) Jolly                                                B) Gay\nC) Jealous                                              D) Happy\nসঠিক উত্তর: A) Jolly",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "synonym",
-        "english_title_or_stem"
+        "synonym"
       ],
       "subject_review_required": false
     },
@@ -550,10 +539,9 @@
       "review_status": "needs_human_review",
       "raw_block": "২৮. What is the synonym of ‘Competent’?\nA) Circumspect                                          B) Discrete\nC) Capable                                              D) Prudent\nসঠিক উত্তর: C) Capable",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "synonym",
-        "english_title_or_stem"
+        "synonym"
       ],
       "subject_review_required": false
     },
@@ -569,12 +557,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৯. Who is the author of ‘A Farewell to Arms’?\nA) H. G. Wells                                          B) George Orwel\nC) Thomas Hardy                                         D) Ernest Hemingway\nসঠিক উত্তর: D) Ernest Hemingway",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 30,
@@ -588,12 +574,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩০. Who is the author of ‘Animal Farm’?\nA) Thomas more                                          B) George Orwel\nC) Boris Pasternak                                      D) Charles Dickens\nসঠিক উত্তর: B) George Orwel",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 31,
@@ -607,12 +591,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩১. Who is the author of ‘India Wins Freedom’?\nA) Mahatma Gandhi                                       B) J. L. Nehru\nC) Abul Kalam Azad                                      D) Moulana Akram Khan\nসঠিক উত্তর: C) Abul Kalam Azad",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 32,
@@ -626,12 +608,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩২. What kind of noun is ‘Cattle’?\nA) Proper                                               B) Common\nC) Collective                                           D) Material\nসঠিক উত্তর: C) Collective",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 33,
@@ -645,12 +625,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৩. What kind of noun is ‘Girl’?\nA) Proper                                               B) Common\nC) Collective                                           D) Material\nসঠিক উত্তর: B) Common",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 34,
@@ -664,12 +642,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৪. What is the meaning of ‘White Elephant’?\nA) An elephant of white colour                               B) A very coslty or troublesome possession\nC) A black marketer                                          D) A hoarder\nসঠিক উত্তর: B) A very coslty or troublesome possession",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 35,
@@ -1404,10 +1380,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭৫. ত্রিভু জ ABC এর BE = FE = CF। AEC এর ক্ষেত্রফল ৪৮ বর্গফু ট হলে, ত্রিভু জ ABC এর ক্ষেত্রফল কত বর্গফু ট?\nক) ৭২                                                         খ) ৬০\nগ) ৪৮                                                         ঘ) ৬৪\nসঠিক উত্তর: ক) ৭২",
-      "subject": "বিষয় শনাক্ত হয়নি",
-      "subject_confidence": 0.0,
-      "subject_evidence": [],
-      "subject_review_required": true
+      "subject": "গাণিতিক যুক্তি ও গণিত",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "ক্ষেত্রফল"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 76,

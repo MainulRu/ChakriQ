@@ -107,12 +107,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪. The World Economic Forum কর্তৃ ক নির্ধারিত International Competitiveness Ranking –এ ১৯৯৩ সালে কোন দেশ\nসর্বোচ্চ স্থান অধিকার করেছে?\nক) যুক্তরাষ্ট্র                                                 খ) জাপান\nগ) জার্মানি                                                     ঘ) দক্ষিণ কোরিয়া\nসঠিক উত্তর: খ) জাপান",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 5,
@@ -201,10 +199,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৯. The speaker failed to make the audience__ to him patiently. - Which of the following is the correct verb\nform in the blank above?\nA) to listen                                                    B) listening\nC) listened                                                     D) listen\nসঠিক উত্তর: D) listen",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "verb",
-        "english_title_or_stem"
+        "verb"
       ],
       "subject_review_required": false
     },
@@ -220,12 +217,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১০. Which of the following ages in literary history is the latest?\nA) The Augustan Age                                        B) The Victorian Age\nC) The Georgian Age                                        D) The Restoration Age\nসঠিক উত্তর: C) The Georgian Age",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 11,
@@ -256,12 +251,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১২. The first English dictionary was completed by-\nA) Iazak Walton                                              B) Samuel Johnson\nC) Samuel Butler                                             D) Sir Thomas Browne\nসঠিক উত্তর: B) Samuel Johnson",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 13,
@@ -422,11 +415,10 @@
       "review_status": "needs_human_review",
       "raw_block": "২১. My uncle has three sons, ___ work in the same office. Which of the following is the best form of\npronoun in the above sentence?\nA) All of them                                          B) Who all\nC) They all                                             D) All of whom\nসঠিক উত্তর: D) All of whom",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.95,
+      "subject_confidence": 0.87,
       "subject_evidence": [
         "sentence",
-        "pronoun",
-        "english_title_or_stem"
+        "pronoun"
       ],
       "subject_review_required": false
     },
@@ -443,10 +435,9 @@
       "review_status": "needs_human_review",
       "raw_block": "২২. People always remember patriots. Which of the following is the best passive form of the above\nsentence?\nA) The patriots will always be remembered by people    B) The patriots are always being remembered\nC) People are always remembered by the patriots        D) The patriots are always remembered\nসঠিক উত্তর: D) The patriots are always remembered",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -643,12 +634,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৩. What is the meaning of the word ‘intrepid’?\nA) arrogant                                               B) belligerent\nC) questioning                                            D) fearless\nসঠিক উত্তর: D) fearless",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 34,
@@ -662,12 +651,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৪. What is the meaning of the expression ‘bottom line’?\nA) The final step                                      B) The end of a road\nC) The last line of a book                             D) The essential point\nসঠিক উত্তর: D) The essential point",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 35,
@@ -681,12 +668,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৫. The word ‘plurality’ means-\nA) The letter ‘S’                                         B) Men and women\nC) Chaos and confusion                                    D) The holding of more than one office at a time\nসঠিক উত্তর: D) The holding of more than one office at a time",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 36,
@@ -700,12 +685,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৬. ‘Paediatric’ relates to the treatment of-\nA) Adults                                                 B) Children\nC) Old people                                             D) Women\nসঠিক উত্তর: B) Children",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 37,
@@ -719,12 +702,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৭. ‘Boot leg’ means to-\nA) distribute                                             B) export\nC) import                                                 D) smuggle\nসঠিক উত্তর: D) smuggle",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 38,
@@ -793,10 +774,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪১. বিশ্বব্যাংক-এর কোন অঙ্গ সংগঠনটি ‘Soft loan Window’ নামে পরিচিত?\nক) IBRD                                                         খ) IDA\nগ) IFC                                                          ঘ) EDI\nসঠিক উত্তর: খ) IDA",
-      "subject": "বিষয় শনাক্ত হয়নি",
-      "subject_confidence": 0.0,
-      "subject_evidence": [],
-      "subject_review_required": true
+      "subject": "আন্তর্জাতিক বিষয়াবলি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "বিশ্বব্যাংক"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 42,
@@ -844,12 +827,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪৪. ১৯৯২ সালের Wimbledon টেনিস প্রতিযোগিতায় men’s singles –এ কে চ্যাম্পিয়ন হন?\nক) Boris Becker                                       খ) Mechael Stich\nগ) Andre Agassi                                       ঘ) Stefan Edberg\nসঠিক উত্তর: গ) Andre Agassi",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 45,
@@ -951,10 +932,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৫০. Are you doing anything special ___ the weekend? -Fill in the gap with appropriate preposition.\nA) in                                                         B) for\nC) on                                                         D) at\nসঠিক উত্তর: D) at",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "preposition",
-        "english_title_or_stem"
+        "preposition"
       ],
       "subject_review_required": false
     },
@@ -1156,10 +1136,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৬১. Whcih of the following is a correct sentence?\nA) He was too clever not to miss the point                                  B) He was so clever to miss the point\nC) He was too clever to miss the point                                      D) He was too clever to grasp the point\nসঠিক উত্তর: C) He was too clever to miss the point",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -1175,12 +1154,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬২. The ‘Poet Laureate’ is -\nA) the best poet of the country                                             B) a winner of the Noble Prize in poetry\nC) the Court Poet England                                                   D) a classicla poet\nসঠিক উত্তর: C) the Court Poet England",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 63,
@@ -1194,12 +1171,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬৩. Which of the following school of literary writings is connected with a medical theory?\nA) Comedy of Manners                                                        B) Theater of the Absurd\nC) Heroic Tragedy                                                           D) Comedy of Humours\nসঠিক উত্তর: D) Comedy of Humours",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 64,
@@ -1213,12 +1188,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬৪. Who of the following was both a poet and painter?\nA) Keats                                              B) Donne\nC) Blake                                              D) Spenser\nসঠিক উত্তর: C) Blake",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 65,
@@ -1356,10 +1329,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭২. নিত্য ব্যবহার্য বহু ‘এরোসোলের’ কৌটায় এখন লেখা থাকে ‘সিএফসি’ বিহীন। সিএফসি গ্যাস কেন ক্ষতিকারক?\nক) ফু সফু সে রোগ সৃষ্টি করে                                খ) গ্রিন হাউজ ইফেক্টে অবদান রাখে\nগ) ওজোনস্তরে ফু টো সৃষ্টি করে                              ঘ) দাহ্য বলে অগ্নিকাণ্ডের সম্ভাবনা ঘটায়\nসঠিক উত্তর: গ) ওজোনস্তরে ফু টো সৃষ্টি করে",
-      "subject": "বিষয় শনাক্ত হয়নি",
-      "subject_confidence": 0.0,
-      "subject_evidence": [],
-      "subject_review_required": true
+      "subject": "গাণিতিক যুক্তি ও গণিত",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "সম্ভাবনা"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 73,
@@ -1606,12 +1581,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৮৬. ‘League of Arab States’-এর বর্ত মান সদর দপ্তর কোথায় অবস্থিত?\nক) তিউনেসিয়া                                                    খ) কায়রো\nগ) রাবাত                                                        ঘ) জেদ্দা\nসঠিক উত্তর: খ) কায়রো",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 87,
@@ -1642,12 +1615,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৮৮. The United Nations University কোন শহরে অবস্থিত?\nক) লন্ডন                                                   খ) ব্রাসেলস\nগ) নিউইয়র্ক                                                ঘ) টোকিও\nসঠিক উত্তর: ঘ) টোকিও",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 89,
@@ -1736,10 +1707,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৯৩. What is the synonym of ‘incredible’?\nA) Unbelievable                                            B) Unthinkable\nC) Unlikely                                                D) Unthinking\nসঠিক উত্তর: A) Unbelievable",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "synonym",
-        "english_title_or_stem"
+        "synonym"
       ],
       "subject_review_required": false
     },
@@ -1756,10 +1726,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৯৪. What is the antonym of ‘famous’?\nA) Opaque                                                  B) Illiterate\nC) Obscure                                                 D) Immature\nসঠিক উত্তর: C) Obscure",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "antonym",
-        "english_title_or_stem"
+        "antonym"
       ],
       "subject_review_required": false
     },
@@ -1775,12 +1744,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৯৫. ‘Plebiscite’ is a term related to ____?\nA) Medicine                                                B) Technlogy\nC) Law                                                     D) Politics\nসঠিক উত্তর: D) Politics",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 96,
@@ -1794,12 +1761,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৯৬. Who wrote ‘beauty is truth, truth is beauty’?\nA) Shakespeare                                             B) Wordsworth\nC) Keats                                                   D) Eliot\nসঠিক উত্তর: C) Keats",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 97,
@@ -1813,12 +1778,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৯৭. Many islands make up ____.\nA) an isles                                        B) an archipelago\nC) a peninsula                                     D) a continent\nসঠিক উত্তর: B) an archipelago",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 98,

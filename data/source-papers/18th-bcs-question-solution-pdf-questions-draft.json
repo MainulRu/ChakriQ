@@ -153,12 +153,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭. বিভক্তিহীন নাম শব্দকে কি বলে?\nক) নামপদ                                                         খ) উপপদ\nগ) প্রাতিপদিক                                                    ঘ) উপমিত\nসঠিক উত্তর: গ) প্রাতিপদিক",
-      "subject": "বাংলা",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "বিভক্তি"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 8,
@@ -445,12 +443,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৩. Many companies now have employee assistance programs that enable emplyees, free of charge, to\nimprove their physical fitness, reduce stress, and learn ways to stop smoking. These programs increase\nworker productivity, reduce absenteeism and lessen insurance costs for employee health care, Therefore,\nthese programs benefit the company as well as the employee. Which of the following, if true, most\nsignificantly strengthens the conclusion above?\nA) Physical fitness programs are often the most          B) Studies have shown that training in stress,\npopular services offered to employees.                   management is not effective for many people.\nC) Regular exercise reduces people’s risk of heart       D) Employee assistance programs require companies\ndisease and provides them with increased energy.         to hire people to supervice the various programs\noffered.\nসঠিক উত্তর: A) Physical fitness programs are often the most popular services offered to employees.",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 24,
@@ -465,10 +461,9 @@
       "review_status": "needs_human_review",
       "raw_block": "২৪. Choose the answer that is closest in meaning of the following sentence: Despite thee great difference in\nsize, shape and function, all human cells have the same 46 chromosomes.\nA) All human cells are the same because the 46         B) Differnce in size, shape and functrion are not very\nchromosomes govern size, shape and function.           great because all human cells have the same 46\nchromosomes.\nC) The size, shape and function of human cells are the D) Although the 46 chromosomes are the same in\nsame, but the 46 Chromosomes are different.            all human cells, there are difference in the size,\nshape and function.\nসঠিক উত্তর: D) Although the 46 chromosomes are the same in all human cells, there are difference in the size,\nshape and function.",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -552,12 +547,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৯. In the following three questions, a related pair of words is followed by four pairs of words. Select the\npair that best expresses a relationship similar to that expressed in the original pair : CARPENTER : SAW\nA) Setenographer : typewriter                             B) Painter : brush\nC) Lawyer : brief                                         D) Seamstress : Scissors\nসঠিক উত্তর: D) Seamstress : Scissors",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 30,
@@ -571,12 +564,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩০. In the following three questions, a related pair of words is followed by four pairs of words. Select the\npair that best expresses a relationship similar to that expressed in the original pair: FIRE : ASHES\nA) Accident : delay                                       B) Water : waves\nC) Event : memories                                       D) Wood : splinters\nসঠিক উত্তর: C) Event : memories",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 31,
@@ -590,12 +581,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩১. In the following three questions, a related pair of words is followed by four pairs of words. Select the\npair that best expresses a relationship similar to that expressed in the original pair: STARE : GLANCE\nA) gulp : sip                                             B) confide : tell\nC) scorn : admire                                         D) participate : observe\nসঠিক উত্তর: A) gulp : sip",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 32,
@@ -609,12 +598,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩২. Although a few years ago the fundamental fact about the milky ___ way seemed fairly well ___ now\neven its mass and radius have come into–\nA) determined – resolution                            B) established – question\nC) ignored – danger                                   D) diminished – disrepute\nসঠিক উত্তর: B) established – question",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 33,
@@ -628,12 +615,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৩. Because she had reputation for – we were surprised and pleased when she greeted us so-\nA) insolence-irately                                        B) insouciance-cordially\nC) arrogance-disdainfully                                   D) querulousness-affably\nসঠিক উত্তর: D) querulousness-affably",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 34,
@@ -647,12 +632,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৪. A – Statement is an – comparison; it does not compare. Things explicitly but suggest a likeness between\nthem.\nA) sarcastic - unfair                                  B) metaphorical-implied\nC) sanguine - inherent                                 D) blatant - overt\nসঠিক উত্তর: D) blatant - overt",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 35,
@@ -666,12 +649,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৫. If a ruby is heated it – temporarily loose its color.\nA) would                                                    B) will\nC) does                                                     D) has\nসঠিক উত্তর: B) will",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 36,
@@ -685,12 +666,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৬. All of the people at the AAME conference are -\nA) Mathematic teachers                                      B) Mathematics teachers\nC) Mathematics teacher                                      D) Mathematic’s teacher\nসঠিক উত্তর: B) Mathematics teachers",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 37,
@@ -704,12 +683,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৭. Prices for bicycles can run ___ Tk. 2,00,00.\nA) as high as                                               B) so high as\nC) as high to                                               D) as high for\nসঠিক উত্তর: A) as high as",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 38,
@@ -723,12 +700,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৮. Travellers ___ their reservations well in advance if they want to fly during the Eid holidays.\nA) had better to get                                        B) had to get better\nC) had better get                                           D) had better got\nসঠিক উত্তর: C) had better get",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 39,
@@ -742,12 +717,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৯. A seventeen year old is not – to vote in an election.\nA) old enough                                               B) as old enough\nC) enough old                                               D) enough old as\nসঠিক উত্তর: A) old enough",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 40,
@@ -761,12 +734,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪০. Almost everyone fails ___ one the first try.\nA) in passing his driver’s test                             B) to his driver’s test\nC) to have passed his driver’s test                         D) Passing his driver’s test\nসঠিক উত্তর: C) to have passed his driver’s test",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 41,
@@ -780,12 +751,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪১. Throughout history, the search for salt has played an important role in society. Where it was scarce, salt\nwas traded ounce for ounce with gold. Rome’s major highway was called the via salaria, that is the Salt\nroad. Along the road, Roman soldiers transported salt crystals from the salt flats at Ostia up the Tiber River.\nIn return, they received a salarium or salary, which was literally money paid to soldiers to buy salt. The old\nsaying ‘worth their salt’. Which mean to be valuable derives from the custom of payment during the Empire.\nWhat does the passage mainly discuss?\nA) The old saying, “worth their salt”                     B) The Roman Empire\nC) Salt                                                   D) Ancient Trade\nসঠিক উত্তর: C) Salt",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 42,
@@ -799,12 +768,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪২. Throughout history, the search for salt has played an important role in society. Where it was scarce, salt\nwas traded ounce for ounce with gold. Rome’s major highway was called the via salaria, that is the Salt\nroad. Along the road, Roman soldiers transported salt crystals from the salt flats at Ostia up the Tiber River.\nIn return, they received a salarium or salary, which was literally money paid to soldiers to buy salt. The old\nsaying ‘worth their salt’. Which mean to be valuable derives from the custom of payment during the Empire.\nAccording to the passage salt flats were located in-\nA) Rome                                                     B) Tiber\nC) Ostia                                                    D) Salaria\nসঠিক উত্তর: C) Ostia",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 43,
@@ -818,12 +785,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪৩. Throughout history, the search for salt has played an important role in society. Where it was scarce, salt\nwas traded ounce for ounce with gold. Rome’s major highway was called the via salaria, that is the Salt\nroad. Along the road, Roman soldiers transported salt crystals from the salt flats at Ostia up the Tiber River.\nIn return, they received a salarium or salary, which was literally money paid to soldiers to buy salt. The old\nsaying ‘worth their salt’. Which mean to be valuable derives from the custom of payment during the Empire.\nSalarium is a Latin Word that means-\nA) Salt                                                     B) Salary\nC) Soldiers                                                 D) the Salt Road\nসঠিক উত্তর: B) Salary",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 44,
@@ -837,12 +802,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪৪. Throughout history, the search for salt has played an important role in society. Where it was scarce, salt\nwas traded ounce for ounce with gold. Rome’s major highway was called the via salaria, that is the Salt\nroad. Along the road, Roman soldiers transported salt crystals from the salt flats at Ostia up the Tiber River.\nIn return, they received a salarium or salary, which was literally money paid to soldiers to buy salt. The old\nsaying ‘worth their salt’. Which mean to be valuable derives from the custom of payment during the Empire.\nIf a man is, ‘worth his salt.’ he is-\nA) a soldier                                                B) a thirsty man\nC) a valuable employee                                      D) a highly paid worker\nসঠিক উত্তর: D) a highly paid worker",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 45,
@@ -972,10 +935,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫১. বাংলাদেশের কোন দেশ থেকে সবচেয়ে বেশি সরাসরি বৈদেশিক বিনিয়োগ (Direct Foreign Investment) হয়েছে?\nক) জাপান                                                           খ) যুক্তরাজ্য\nগ) দক্ষিণ কোরিয়া                                                   ঘ) মালয়েশিয়া\nসঠিক উত্তর: গ) দক্ষিণ কোরিয়া",
-      "subject": "বিষয় শনাক্ত হয়নি",
-      "subject_confidence": 0.0,
-      "subject_evidence": [],
-      "subject_review_required": true
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "বাংলাদেশ"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 52,
@@ -1062,10 +1027,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫৬. জাতিসংঘের সিডও (Convention on the Elimination of all forms of Discrimination Against Women) – এর\nMonitoring কমিটির চেয়ারপার্সন একজন বাঙালি মহিলা । তিনি কে?\nক) সালমা সোবহান                                               খ) সালমা খান\nগ) নাজমা চৌধুরী                                               ঘ) হামিদা হোসেন\nসঠিক উত্তর: খ) সালমা খান",
-      "subject": "বিষয় শনাক্ত হয়নি",
-      "subject_confidence": 0.0,
-      "subject_evidence": [],
-      "subject_review_required": true
+      "subject": "আন্তর্জাতিক বিষয়াবলি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "জাতিসংঘ"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 57,

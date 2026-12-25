@@ -44,9 +44,8 @@
       "review_status": "needs_human_review",
       "raw_block": "১. ক্রিয়া পদের মূল অংশকে বলা হয়?\nক) বিভক্তি                                                 খ) ধাতু\nগ) প্রত্যয়                                                 ঘ) কৃ ৎ\nসঠিক উত্তর: খ) ধাতু",
       "subject": "বাংলা",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "বিভক্তি",
         "প্রত্যয়"
       ],
       "subject_review_required": false
@@ -205,13 +204,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১০. নিম্নরেখ কোন শব্দে করণ কারকে শূন্য বিভক্তি ব্যবহৃত হয়েছে?\nক) ঘোড়াকে চাবুক মার                                             খ) ডাক্তার ডাক\nগ) গাড়ি স্টেশন ছেড়েছে                                           ঘ) মুষলধারে বৃষ্টি পড়ছে\nসঠিক উত্তর: ক) ঘোড়াকে চাবুক মার",
-      "subject": "বাংলা",
-      "subject_confidence": 0.87,
-      "subject_evidence": [
-        "কারক",
-        "বিভক্তি"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 11,
@@ -387,12 +383,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২০. ড. মুহম্মদ শহীদুল্লাহ ছিলেন প্রধানত-\nক) ভাষাতত্ত্ববিদ                                          খ) সাহিত্যের ইতিহাস রচয়িতা\nগ) ইসলাম প্রচারক                                          ঘ) সমাজ সংস্কারক\nসঠিক উত্তর: ক) ভাষাতত্ত্ববিদ",
-      "subject": "বাংলা",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "কারক"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 21,
@@ -407,10 +401,9 @@
       "review_status": "needs_human_review",
       "raw_block": "২১. What is the verb of the word ‘Shortly’?\nA) Short                                                  B) Shorter\nC) Shorten                                                D) Shortness\nসঠিক উত্তর: C) Shorten",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "verb",
-        "english_title_or_stem"
+        "verb"
       ],
       "subject_review_required": false
     },
@@ -427,10 +420,9 @@
       "review_status": "needs_human_review",
       "raw_block": "২২. Choose the correct sentence-\nA) Let he and you be witnesses                            B) Let you and him be witnesses\nC) Let you and he be witnesses                            D) Let you and he be witness\nসঠিক উত্তর: B) Let you and him be witnesses",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -447,10 +439,9 @@
       "review_status": "needs_human_review",
       "raw_block": "২৩. Choose the correct sentence-\nA) The matter was informed to the police.                 B) The matter has been informed of the police.\nC) The police was informed of the matter.                 D) The police were informed of the matter.\nসঠিক উত্তর: C) The police was informed of the matter.",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -467,10 +458,9 @@
       "review_status": "needs_human_review",
       "raw_block": "২৪. Who, Which, What are –\nA) Demonstrative pronoun                                 B) Relative pronoun\nC) Reflaxive Pronoun                                     D) Indefinite pronoun\nসঠিক উত্তর: B) Relative pronoun",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "pronoun",
-        "english_title_or_stem"
+        "pronoun"
       ],
       "subject_review_required": false
     },
@@ -486,12 +476,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৫. Choose the correct one–\nA) Mispel                                                B) Misspell\nC) Mispell                                               D) Misspel\nসঠিক উত্তর: B) Misspell",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 26,
@@ -505,12 +493,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৬. Fill in the blank ‘What is the time ____ your watch’?\nA) by                                                     B) in\nC) at                                                     D) with\nসঠিক উত্তর: A) by",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 27,
@@ -524,12 +510,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৭. Fill in the blanks ‘Give my ____ to him’.\nA) Warm compliment                                       B) Compliments\nC) Best compliment                                       D) Heartiest compliment\nসঠিক উত্তর: B) Compliments",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 28,
@@ -543,12 +527,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৮. ‘Caesar and Cleopatra’ is-\nA) a tragedy by Shakespeare                              B) a play By G.B. Shaw\nC) a poem by Lord Byron                                  D) a novel by S.T. Coleridge\nসঠিক উত্তর: B) a play By G.B. Shaw",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 29,
@@ -562,12 +544,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৯. Who is the greatest modern English dramatist?\nA) Verginia Woolf                                        B) George Bernard Shaw\nC) P.B. Shelley                                          D) S.T. Coleridge\nসঠিক উত্তর: B) George Bernard Shaw",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 30,
@@ -581,12 +561,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩০. Who is the modern philosopher who was awarded Nobel Prize for literature?\nA) James Baker                                           B) Dr. Kissinger\nC) Bertrand Russel                                       D) Lenin\nসঠিক উত্তর: C) Bertrand Russel",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 31,
@@ -600,12 +578,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩১. Who is the author of ‘A Farewell to Arms’?\nA) T.S.Eliot                                             B) John Milton\nC) Plato                                                 D) Ernest Hemingway\nসঠিক উত্তর: D) Ernest Hemingway",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 32,
@@ -619,12 +595,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩২. Who is the most famous satirist in English literature?\nA) Alexander Pope                                        B) Jonathan Swift\nC) William Wordsworth                                    D) Bulter\nসঠিক উত্তর: B) Jonathan Swift",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 33,
@@ -639,10 +613,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৩৩. What is the synonym of- ‘Delude’?\nA) Demand                                                B) Permit\nC) Aggravate                                             D) Deceive\nসঠিক উত্তর: D) Deceive",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "synonym",
-        "english_title_or_stem"
+        "synonym"
       ],
       "subject_review_required": false
     },
@@ -658,12 +631,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৪. What is the noun of the word ‘Waste’?\nA) Waste                                                       B) Wasting\nC) Wastage                                                     D) Wasteful\nসঠিক উত্তর: C) Wastage",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 35,
@@ -678,10 +649,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৩৫. What is the antonym of ‘Queer’?\nA) Integrated                                                  B) Orderly\nC) Abnormal                                                    D) Odd\nসঠিক উত্তর: B) Orderly",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "antonym",
-        "english_title_or_stem"
+        "antonym"
       ],
       "subject_review_required": false
     },
@@ -698,10 +668,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৩৬. What is the adjective of the word ‘Heart’?\nA) Heart                                                       B) Hearten\nC) Heartening                                                  D) Heartful\nসঠিক উত্তর: C) Heartening",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "adjective",
-        "english_title_or_stem"
+        "adjective"
       ],
       "subject_review_required": false
     },

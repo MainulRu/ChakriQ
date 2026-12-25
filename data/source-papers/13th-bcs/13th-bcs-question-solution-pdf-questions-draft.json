@@ -47,12 +47,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১. ১৯৯১ সালের Business International- এর সমীক্ষায় জীবনযাত্রার ব্যয়ভার (Living cost) সবচেয়ে বেশি-\nক) টোকিওতে                                              খ) নিউইয়র্কে\nগ) তেহরানে                                              ঘ) আবিদজানে\nসঠিক উত্তর: ক) টোকিওতে",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 2,
@@ -136,10 +134,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬. ১৯৮৯ সালের সমীক্ষা অনুসারে সবচেয়ে বেশি চাল রপ্তানিকারক দেশ-\nক) চীন                                                   খ) যুক্তরাষ্ট্র\nগ) পাকিস্তান                                             ঘ) থাইল্যান্ড\nসঠিক উত্তর: ঘ) থাইল্যান্ড",
-      "subject": "বিষয় শনাক্ত হয়নি",
-      "subject_confidence": 0.0,
-      "subject_evidence": [],
-      "subject_review_required": true
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "রপ্তানি"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 7,
@@ -276,12 +276,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৪. ‘International Institute on Ageing’ কোথায় প্রতিষ্ঠিত হয়েছে?\nক) জেনেভা                                                      খ) রোম\nগ) প্যারিস                                                     ঘ) ভ্যালেটা\nসঠিক উত্তর: ঘ) ভ্যালেটা",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 15,
@@ -897,12 +895,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪৯. পারমাণবিক বোমার আবিষ্কারক কে?\nক) আইনস্টাইন                                                   খ) ওপেনহাইমার\nগ) অটোহ্যান                                                   ঘ) রোজেনবার্গ\nসঠিক উত্তর: খ) ওপেনহাইমার",
-      "subject": "বাংলা",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "কারক"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 50,
@@ -1296,12 +1292,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭১. Select the answer of the word ‘stagflagation’.\nA) controlled prices                                         B) economic slow down\nC) a disintegrating government                               D) cultural dullness\nসঠিক উত্তর: B) economic slow down",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 72,
@@ -1315,12 +1309,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭২. What is the meaning of the word ‘scuttle’?\nA) to tease                                             B) abandon\nC) Pile up                                              D) gossip\nসঠিক উত্তর: B) abandon",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 73,
@@ -1334,12 +1326,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭৩. What is the meaning of the word‘stanch’?\nA) to reinforce                                         B) be weak\nC) smooth out                                           D) put an end to\nসঠিক উত্তর: D) put an end to",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 74,
@@ -1353,12 +1343,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭৪. What is the meaning of the word ‘belated’?\nA) complaining                                          B) off hand\nC) weak                                                 D) tardy\nসঠিক উত্তর: D) tardy",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 75,
@@ -1372,12 +1360,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭৫. What is the meaning of the word ‘sequences’?\nA) to follow                                            B) round up\nC) withdraw                                             D) question closely\nসঠিক উত্তর: A) to follow",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 76,
@@ -1392,10 +1378,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৭৬. What is the meaning of the word ‘euphemism’?\nA) vague idea                                           B) inoffensive expression\nC) verbal play                                          D) wise saying\nসঠিক উত্তর: B) inoffensive expression",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "verb",
-        "english_title_or_stem"
+        "verb"
       ],
       "subject_review_required": false
     },
@@ -1428,12 +1413,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭৮. ‘Tom Jones’ by Henry Fielding was first published in-\nA) the 1st half of 19th century                         B) the 2nd half of 18th century\nC) the 1st half of 18th century                         D) the 2nd half of 19th century\nসঠিক উত্তর: A) the 1st half of 19th century",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 79,
@@ -1447,12 +1430,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭৯. The literary work ‘Kubla Khan’ is-\nA) a history by Vincent Smith                           B) a verse by Coleridge\nC) a drama by Oscar Wilde                               D) a short story by Somerst Maugham\nসঠিক উত্তর: B) a verse by Coleridge",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 80,
@@ -1466,12 +1447,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৮০. T.S Eliot was born in-\nA) Ireland                                              B) England\nC) Wales                                                D) USA\nসঠিক উত্তর: D) USA",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 81,
@@ -1485,12 +1464,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৮১. What was the real name of the great American short writer, ‘O Henry?\nA) Samuel L.Clemen                                      B) William Sydney Porter\nC) Fitz-James O’Brien                                   D) William Huntington Wright\nসঠিক উত্তর: B) William Sydney Porter",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 82,
@@ -1504,12 +1481,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৮২. Anything ‘Pernicious’ tends to injure or destroy. Something which has no such harmful effect is-\nA) innocuous                                              B) innocent\nC) immaculate                                             D) salutary\nসঠিক উত্তর: A) innocuous",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 83,
@@ -1524,10 +1499,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৮৩. Do not worry, English grammar is not _____ to understand. Which of the following best fits in the blank\nspace?\nA) so difficult                                           B) very difficult\nC) too difficult                                          D) difficult enough\nসঠিক উত্তর: C) too difficult",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "grammar",
-        "english_title_or_stem"
+        "grammar"
       ],
       "subject_review_required": false
     },
@@ -1544,11 +1518,10 @@
       "review_status": "needs_human_review",
       "raw_block": "৮৪. We (not have) a holiday since the beginning of the year. -which of the following verb forms best\ncompletes the above sentence?\nA) did not have                                           B) have not had\nC) are not having                                         D) had not had\nসঠিক উত্তর: B) have not had",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.95,
+      "subject_confidence": 0.87,
       "subject_evidence": [
         "verb",
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -1565,11 +1538,10 @@
       "review_status": "needs_human_review",
       "raw_block": "৮৫. If I were you, I (handle) the situation more carefully. -Which of the following verb forms best completes\nthe above sentence?\nA) would handle                                           B) will handle\nC) handle                                                 D) would have handled\nসঠিক উত্তর: A) would handle",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.95,
+      "subject_confidence": 0.87,
       "subject_evidence": [
         "verb",
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -1586,11 +1558,10 @@
       "review_status": "needs_human_review",
       "raw_block": "৮৬. It’s time (you realize) your mistakes. Which of the following clause best fits in the above sentence?\nA) you realized                                           B) that you realize\nC) you would realize                                      D) you have realized\nসঠিক উত্তর: A) you realized",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.95,
+      "subject_confidence": 0.87,
       "subject_evidence": [
         "sentence",
-        "clause",
-        "english_title_or_stem"
+        "clause"
       ],
       "subject_review_required": false
     },
@@ -1607,10 +1578,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৮৭. We have recently entered __ an agreement with the Inland Co-operative Society. -Which of the\nfollowing best fits in the blank space?\nA) no preposition                                         B) upon\nC) in                                                     D) into\nসঠিক উত্তর: D) into",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "preposition",
-        "english_title_or_stem"
+        "preposition"
       ],
       "subject_review_required": false
     },
@@ -1627,10 +1597,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৮৮. The boy from the village said, “I __ starve than beg.” -Which of the following best completes the above\nsentence?\nA) better                                                 B) rather\nC) would rather                                           D) would better\nসঠিক উত্তর: C) would rather",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -1647,11 +1616,10 @@
       "review_status": "needs_human_review",
       "raw_block": "৮৯. It is too difficult to ‘tolearte’ bad temper for long. -Which of the following phrases best replaces\n‘tolerate’ in the above sentence?\nA) cope up with                                           B) put up with\nC) stand up for                                           D) pull on with\nসঠিক উত্তর: B) put up with",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.95,
+      "subject_confidence": 0.87,
       "subject_evidence": [
         "phrase",
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -1668,10 +1636,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৯০. I have never seen such a slow coach like you, this small work has taken you three full months. - What\ndoes the idiom’ a slow coach’ mean?\nA) an irrespomnsible person                                   B) a careless person\nC) an unthoughtful person                                     D) a very lazy person\nসঠিক উত্তর: D) a very lazy person",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "idiom",
-        "english_title_or_stem"
+        "idiom"
       ],
       "subject_review_required": false
     },

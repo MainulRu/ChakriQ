@@ -55,10 +55,13 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১. ‘ল্যাপটপ’ হলো এক ধরনের-\nক) পর্বতারোহণ সামগ্রী                                           খ) ছোট কু কু র\nগ) বাদ্যযন্ত্র                                                  ঘ) ছোট কম্পিউটার\nসঠিক উত্তর: ঘ) ছোট কম্পিউটার",
-      "subject": "বিষয় শনাক্ত হয়নি",
-      "subject_confidence": 0.0,
-      "subject_evidence": [],
-      "subject_review_required": true
+      "subject": "কম্পিউটার ও আইসিটি",
+      "subject_confidence": 0.79,
+      "subject_evidence": [
+        "কম্পিউটার",
+        "ল্যাপটপ"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 2,
@@ -324,12 +327,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৬. বাংলা ভাষার প্রথম কাব্য সংকলন ‘চর্যাপদ’ -এর আবিষ্কারক-\nক) ডক্টর মুহম্মদ শহীদুল্লাহ                                    খ) ডক্টর সুনীতিকু মার চট্টোপাধ্যায়\nগ) হরপ্রাসাদ শাস্ত্রী                                          ঘ) ডক্টর সুকু মার সেন\nসঠিক উত্তর: গ) হরপ্রাসাদ শাস্ত্রী",
-      "subject": "বাংলা",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "কারক"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 17,
@@ -415,10 +416,9 @@
       "review_status": "needs_human_review",
       "raw_block": "২১. The sentence with correct punctuations-\nA) Maria, my student, is on leave to-day                 B) Maria my student, is on leave to-day\nC) Maria my student is on leave to-day                   D) Maria my student is, on leave to-day\nসঠিক উত্তর: A) Maria, my student, is on leave to-day",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -435,10 +435,9 @@
       "review_status": "needs_human_review",
       "raw_block": "২২. The antonym for ‘inimical’-\nA) Hostile                                               B) Friendly\nC) Indifferent                                           D) Agnry\nসঠিক উত্তর: B) Friendly",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "antonym",
-        "english_title_or_stem"
+        "antonym"
       ],
       "subject_review_required": false
     },
@@ -455,10 +454,9 @@
       "review_status": "needs_human_review",
       "raw_block": "২৩. The synonym for ‘efface’-\nA) Improve                                               B) Exhaust\nC) Rub out                                               D) Cut out\nসঠিক উত্তর: C) Rub out",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "synonym",
-        "english_title_or_stem"
+        "synonym"
       ],
       "subject_review_required": false
     },
@@ -475,10 +473,9 @@
       "review_status": "needs_human_review",
       "raw_block": "২৪. The best passive form fo the sentence: ‘We don’t like idle people’-\nA) we are not liked by idle people                       B) Idle people are not like us\nC) Idle people are not liked by us                       D) Idle people are not of our liking\nসঠিক উত্তর: C) Idle people are not liked by us",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -495,10 +492,9 @@
       "review_status": "needs_human_review",
       "raw_block": "২৫. The correct sentence of the followings-\nA) The Nile is longest river in Africa                   B) The Nile is longest river in the Africa\nC) Nile is longest river in Africa                       D) The Nile is the longest river in Africa\nসঠিক উত্তর: D) The Nile is the longest river in Africa",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -879,12 +875,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪৭. পোলিও টিকা আবিষ্কারক জোনাস সাল্ক যুক্তরাষ্ট্রে এক শহরে মারা যান, শহরটির নাম-\nক) La Martini                                                খ) La Zola\nগ) San Antonio                                               ঘ) San Hose\nসঠিক উত্তর: খ) La Zola",
-      "subject": "বাংলা",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "কারক"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 48,
@@ -1041,10 +1035,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৫৬. Browning was the composer of any of the following poems-\nA) Two Voice                                                       B) The Scholar Gipsy\nC) Andreadel Sarto                                                 D) Oneone\nসঠিক উত্তর: C) Andreadel Sarto",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "voice",
-        "english_title_or_stem"
+        "voice"
       ],
       "subject_review_required": false
     },
@@ -1061,10 +1054,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৫৭. The right word to fill in the gap of the following sentence - ‘Give her a telephone number to ring ____\nshe gets lost’-\nA) Whether                                                       B) Incase\nC) Unless                                                        D) Perhaps\nসঠিক উত্তর: B) Incase",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -1081,10 +1073,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৫৮. The synonym of ‘Franchise’-\nA) Privilege                                                     B) Utility\nC) French                                                        D) Frankness\nসঠিক উত্তর: A) Privilege",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "synonym",
-        "english_title_or_stem"
+        "synonym"
       ],
       "subject_review_required": false
     },
@@ -1100,12 +1091,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫৯. The opposite word of ‘sluggish’-\nA) Animated                                                      B) Dull\nC) Heavy                                                         D) Slow\nসঠিক উত্তর: A) Animated",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 60,
@@ -1120,10 +1109,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৬০. The correct spelling is-\nA) Humourous                                                     B) Humourious\nC) Humorous                                                      D) Humorious\nসঠিক উত্তর: C) Humorous",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "spelling",
-        "english_title_or_stem"
+        "spelling"
       ],
       "subject_review_required": false
     },
@@ -1207,12 +1195,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬৫. Persona- non-grata শব্দসমষ্টি যে বিশেষ ব্যক্তির ক্ষেত্রে প্রযোজ্য-\nক) রাজনীতিবিদ                                                    খ) ক্রীড়াবিদ\nগ) ব্যবসায়ী                                                      ঘ) কূ টনীতিবিদ\nসঠিক উত্তর: ঘ) কূ টনীতিবিদ",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 66,
@@ -1226,12 +1212,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬৬. যে যুদ্ধের প্রেক্ষাপটে সাধারণ পরিষদে ‘Uniting for peace resolution’ গৃহীত হয়েছিল।\nক) সুয়েজ যুদ্ধ                                                খ) কোরীয় যুদ্ধ\nগ) পাক-ভারত যুদ্ধ ১৯৬৫                                        ঘ) ফকল্যান্ড যুদ্ধ\nসঠিক উত্তর: খ) কোরীয় যুদ্ধ",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 67,
@@ -1351,12 +1335,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭৩. When a person says he’s ‘all in’, it means-\nA) He is very tired                                           B) He has arrived\nC) He has finished packing                                    D) He has got everything\nসঠিক উত্তর: A) He is very tired",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 74,
@@ -1387,12 +1369,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭৫. A ‘bull market’ means, that share prices are-\nA) Falling                                                    B) Rising\nC) Moving                                                     D) Static\nসঠিক উত্তর: B) Rising",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 76,
@@ -1406,12 +1386,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭৬. ‘Blue chips’ are\nA) Securities issued by the government                         B) Industrial shares considered to be a safe\ninvestment\nC) Industrial shares considered to be a risky                  D) Flat plastic counters used as money tokens\ninvestment\nসঠিক উত্তর: B) Industrial shares considered to be a safe investment",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 77,
@@ -1654,12 +1632,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৯১. ‘Blockbuster’ means-\nA) A large solid piece of stone                               B) A device to cut off a person’s head as a\npunishment\nC) Something that makes movement difficult                    D) A powerful explosive to demolish buildings\nসঠিক উত্তর: D) A powerful explosive to demolish buildings",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 92,
@@ -1673,12 +1649,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৯২. Any one of the following pairs are literary collaborators-\nA) Eliot and Pound                                            B) Yeats and Eliot\nC) Pope and Dryden                                            D) Shelly and Keats\nসঠিক উত্তর: D) Shelly and Keats",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 93,
@@ -1693,10 +1667,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৯৩. The correct sentence of the followings-\nA) A new cabinet has been sworn in Dhaka                      B) A new cabinet has been sworn at Dhaka\nC) A new cabinet has been sworn by in Dhaka                   D) A new cabinet has sworn in Dhaka\nসঠিক উত্তর: A) A new cabinet has been sworn in Dhaka",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -1712,12 +1685,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৯৪. ‘To read between the lines’ means-\nA) To read carefully                                     B) To read only some lines\nC) To read quickly to save time                          D) To read carefully to find out any hidden meaning\nসঠিক উত্তর: D) To read carefully to find out any hidden meaning",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 95,
@@ -1732,10 +1703,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৯৫. The last word of the proverb, ‘Handsome is that handsome’–––.\nA) Works                                                        B) Thinks\nC) Says                                                         D) Does\nসঠিক উত্তর: D) Does",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "verb",
-        "english_title_or_stem"
+        "verb"
       ],
       "subject_review_required": false
     },

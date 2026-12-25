@@ -48,10 +48,9 @@
       "review_status": "needs_human_review",
       "raw_block": "১. Which of the following sentences is correct?\nA) I forbade him from going                                B) I forbade him to go\nC) I forbade him going                                     D) I forbade him not to go\nসঠিক উত্তর: A) I forbade him from going",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -68,10 +67,9 @@
       "review_status": "needs_human_review",
       "raw_block": "২. Which of the following is a correct proverb?\nA) Fools rush in where angels fear to tread.               B) Fools rush in where an angel fears to tread.\nC) A fools rushes in where an angle fears to tread         D) Fools rush in where the angels fear to tread.\nসঠিক উত্তর: A) Fools rush in where angels fear to tread.",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "verb",
-        "english_title_or_stem"
+        "verb"
       ],
       "subject_review_required": false
     },
@@ -88,10 +86,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৩. Which of the following sentences is correct ?\nA) Why you have done this?                                 B) Why did you have done this?\nC) Why have you done this?                                 D) why you had done this?\nসঠিক উত্তর: C) Why have you done this?",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -108,10 +105,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৪. Which of the following sentences is correct ?\nA) That shirt which he bought is blue in colour.           B) The shirt that which he bought is blue in colour.\nC) Which shirt he bought is blue in colour.                D) The shirt which he bought is blue in colour.\nসঠিক উত্তর: D) The shirt which he bought is blue in colour.",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -127,12 +123,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫. The correct passive of ‘Sheila was writing a letter’ is––\nA) A letter was writing by Sheila                          B) A letter was being writing by Sheila\nC) A letter was being written by Sheila                    D) A letter was been written by Sheila\nসঠিক উত্তর: C) A letter was being written by Sheila",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 6,
@@ -315,12 +309,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৫. Asia Pacific Economic Co-operation (APEC) ফোরামের নভেম্বর, ১৯৯৩-এ অনুষ্ঠিত বৈঠকে কোন সদস্য দেশের সরকার\nপ্রধান অনুপস্থিত ছিলেন?\nক) মালয়েশিয়া                                                  খ) ফিলিপাইন\nগ) অস্ট্রেলিয়া                                                ঘ) জাপান\nসঠিক উত্তর: ঘ) জাপান",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 16,
@@ -760,10 +752,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৪০. Which of the following sentences correct?\nA) One of my friends are a lawyer                          B) One of my friends is a lawyer\nC) One of my friend is a lawyer                            D) One of my friends are lawyers\nসঠিক উত্তর: B) One of my friends is a lawyer",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -779,12 +770,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪১. The word ‘ecological’ is related to––\nA) atmosphare                                                    B) pollusion\nC) environment                                                   D) demography\nসঠিক উত্তর: C) environment",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 42,
@@ -799,10 +788,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৪২. The synonym of ‘genesis’ is––\nA) introduction                                                  B) preface\nC) beginning                                                     D) foreword\nসঠিক উত্তর: C) beginning",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "synonym",
-        "english_title_or_stem"
+        "synonym"
       ],
       "subject_review_required": false
     },
@@ -818,12 +806,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪৩. The word ‘homogeneous’ means––\nA) of the same kind                                              B) of the same place\nC) of the same race                                              D) of the same density\nসঠিক উত্তর: A) of the same kind",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 44,
@@ -837,12 +823,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪৪. The word ‘imbibe’ means––\nA) to learn                                                      B) to tinge\nC) to drink                                                      D) to acquire\nসঠিক উত্তর: C) to drink",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 45,
@@ -1035,12 +1019,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫৫. Something which is obnoxious means that it is-\nA) very dangerous                                           B) very pleasant\nC) very ugly                                                D) very unpleasant\nসঠিক উত্তর: D) very unpleasant",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 56,
@@ -1054,12 +1036,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫৬. A pilgrim is a person who undertakes a journey to a-\nA) holy place                                           B) a mosque\nC) a bazar                                              D) a new country\nসঠিক উত্তর: A) holy place",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 57,
@@ -1073,12 +1053,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫৭. Shakespeare is known mostly for his-\nA) poetry                                                   B) novels\nC) autobiography                                            D) plays\nসঠিক উত্তর: D) plays",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 58,
@@ -1092,12 +1070,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫৮. A person who writes about his own life writes-\nA) a chronicle                                              B) an autobiography\nC) a diary                                                  D) a biography\nসঠিক উত্তর: B) an autobiography",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 59,
@@ -1111,12 +1087,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫৯. In which century was the Victorian period?\nA) 17th century                                             B) 18th century\nC) 19th century                                             D) 20th century\nসঠিক উত্তর: C) 19th century",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 60,
@@ -1661,10 +1635,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৯০. The antonym of ‘indifference’ is–\nA) ardour                                                      B) compassion\nC) anxiety                                                     D) concern\nসঠিক উত্তর: A) ardour",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "antonym",
-        "english_title_or_stem"
+        "antonym"
       ],
       "subject_review_required": false
     },
@@ -1731,12 +1704,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৯৪. Something that is ‘fresh’ is something–\nA) recently printed or published                               B) in fairly good condition\nC) disrespectful                                               D) pleasant\nসঠিক উত্তর: B) in fairly good condition",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 95,

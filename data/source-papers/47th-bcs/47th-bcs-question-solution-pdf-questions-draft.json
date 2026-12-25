@@ -692,12 +692,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৬. A speech made without any previous thought, preparation or practice is called a/an ______.\nA) free speech                                      B) extempore speech\nC) maiden speech                                    D) rousing speech\nসঠিক উত্তর: B) extempore speech",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 37,
@@ -711,12 +709,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৭. Which one has the identical singular and plural form?\nA) Memorandum                                           B) Stimulus\nC) Dice                                                 D) Oasis\nসঠিক উত্তর: C) Dice",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 38,
@@ -735,8 +731,7 @@
       "subject_evidence": [
         "verb",
         "adverb",
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -758,8 +753,7 @@
         "verb",
         "adjective",
         "adverb",
-        "conjunction",
-        "english_title_or_stem"
+        "conjunction"
       ],
       "subject_review_required": false
     },
@@ -780,8 +774,7 @@
       "subject_evidence": [
         "preposition",
         "verb",
-        "adverb",
-        "english_title_or_stem"
+        "adverb"
       ],
       "subject_review_required": false
     },
@@ -798,11 +791,10 @@
       "review_status": "needs_human_review",
       "raw_block": "৪১. 'Ihana sleeps only for four hours a night.' In this sentence the verb 'sleeps' is ______ .\nA) causative                                                     B) intransitive\nC) transitive                                                    D) factitive\nসঠিক উত্তর: B) intransitive",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.95,
+      "subject_confidence": 0.87,
       "subject_evidence": [
         "verb",
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -824,8 +816,7 @@
         "verb",
         "gerund",
         "participle",
-        "infinitive",
-        "english_title_or_stem"
+        "infinitive"
       ],
       "subject_review_required": false
     },
@@ -842,10 +833,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৪৩. Fill in the blank with the appropriate preposition: 'She was married _______ a rich man'.\nA) with                                                      B) to\nC) of                                                        D) off\nসঠিক উত্তর: B) to",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "preposition",
-        "english_title_or_stem"
+        "preposition"
       ],
       "subject_review_required": false
     },
@@ -861,12 +851,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪৪. Which gender is the word 'sibling\"?\nA) Masculine                                                 B) Feminine\nC) Neuter                                                    D) Common\nসঠিক উত্তর: D) Common",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 45,
@@ -880,12 +868,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪৫. Find out the correctly spelt word:\nA) reminiscence                                              B) reminescence\nC) remeniscence                                              D) reminicence\nসঠিক উত্তর: A) reminiscence",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 46,
@@ -900,10 +886,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৪৬. The idiom 'smell a rat' means to _______.\nA) detect bad smell                                          B) be in a bad mood\nC) suspect something wrong                                   D) see hidden meaning\nসঠিক উত্তর: C) suspect something wrong",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "idiom",
-        "english_title_or_stem"
+        "idiom"
       ],
       "subject_review_required": false
     },
@@ -920,10 +905,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৪৭. Select the synonym for 'inclement':\nA) affable                                                   B) mild\nC) rough                                                     D) genial\nসঠিক উত্তর: C) rough",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "synonym",
-        "english_title_or_stem"
+        "synonym"
       ],
       "subject_review_required": false
     },
@@ -946,8 +930,7 @@
         "verb",
         "adjective",
         "adverb",
-        "clause",
-        "english_title_or_stem"
+        "clause"
       ],
       "subject_review_required": false
     },
@@ -963,12 +946,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪৯. The prefix 'non' can be added to ______.\nA) office                                                    B) regular\nC) partisan                                                  D) obey\nসঠিক উত্তর: C) partisan",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 50,
@@ -982,12 +963,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫০. Identify the correct passive form: 'I heard her sing.'\nA) She was heard sing by me.                                 B) She was heard to be sung by me.\nC) She was heard sung by me.                                 D) She was heard to sing by me.\nসঠিক উত্তর: D) She was heard to sing by me.",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 51,
@@ -1002,10 +981,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৫১. Which sentence is correct?\nA) One of my sisters are a nurse.                            B) One of my sister is a nurse.\nC) One of my sisters is a nurse.                             D) One of my sister's are a nurse.\nসঠিক উত্তর: C) One of my sisters is a nurse.",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -1021,12 +999,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫২. Select the right determiner: 'She works as ______ FBI analyst.'\nA) a                                                      B) an\nC) the                                                    D) none of the above\nসঠিক উত্তর: B) an",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 53,
@@ -1046,8 +1022,7 @@
         "verb",
         "gerund",
         "participle",
-        "infinitive",
-        "english_title_or_stem"
+        "infinitive"
       ],
       "subject_review_required": false
     },
@@ -1064,10 +1039,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৫৪. 'Five years have passed since his father died'. Identify the correct simple form of the sentence from the\nfollowing options:\nA) His father has died five years ago.                    B) His father died five years ago.\nC) His father has died for five years.                    D) His father died since five years.\nসঠিক উত্তর: B) His father died five years ago.",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -1084,10 +1058,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৫৫. Choose the antonym of 'controversy':\nA) contention                                             B) bickering\nC) unanimity                                              D) dispute\nসঠিক উত্তর: C) unanimity",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "antonym",
-        "english_title_or_stem"
+        "antonym"
       ],
       "subject_review_required": false
     },
@@ -1103,12 +1076,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫৬. 'For God's sake hold your tongue, and let me love.' This line is taken from the poem ______.\nA) To His Coy Mistress                                    B) The Canonization\nC) The Definition of Love                                 D) The Sun Rising\nসঠিক উত্তর: B) The Canonization",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 57,
@@ -1122,12 +1093,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫৭. The one-act play 'Riders to the Sea' was written by ______.\nA) G. B. Shaw                                             B) Oscar Wilde\nC) J. M. Synge                                            D) John Galsworthy\nসঠিক উত্তর: C) J. M. Synge",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 58,
@@ -1141,12 +1110,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫৮. 'Neither a borrower nor a lender be, For loan oft loses both itself and friend.' This extract is taken from\nShakespeare's play _______ .\nA) Macbeth                                                B) King Lear\nC) Measure for Measure                                    D) Hamlet\nসঠিক উত্তর: D) Hamlet",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 59,
@@ -1160,12 +1127,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫৯. Who composed the elegiac poem 'Thyrsis'?\nA) Thomas Gray                                            B) Matthew Arnold\nC) John Milton                                            D) P. B. Shelley\nসঠিক উত্তর: B) Matthew Arnold",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 60,
@@ -1179,12 +1144,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬০. Who is the writer of the famous essay 'Tradition and the Individual Talent'?\nA) George Orwell                                          B) Aldous Leonard Huxley\nC) T. S. Eliot                                            D) Francis Bacon\nসঠিক উত্তর: C) T. S. Eliot",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 61,
@@ -1198,12 +1161,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬১. 'Our sweetest songs are those that tell of saddest thought.' -This oft-quoted line occurs in Shelley's\nnotable poem _____ .\nA) To a Skylark                                           B) Ode to the West Wind\nC) Adonais                                                D) The Cloud\nসঠিক উত্তর: A) To a Skylark",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 62,
@@ -1217,12 +1178,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬২. Who authored the futuristic novel 'Brave New World'?\nA) E. M. Forster                                          B) Virginia Woolf\nC) Aldous Leonard Huxley                                  D) Graham Greene\nসঠিক উত্তর: C) Aldous Leonard Huxley",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 63,
@@ -1236,12 +1195,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬৩. 'Good fences make good neighbors'. -The line was written by _______ .\nA) Robert Graves                                          B) Robert Frost\nC) Ezra Pound                                             D) Carl Sandburg\nসঠিক উত্তর: B) Robert Frost",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 64,
@@ -1255,12 +1212,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬৪. 'Cowards die many times before their deaths: The valiant never taste of death but once'. In which play\nof Shakespeare do you find this quote?\nA) Julius Caesar                                          B) Romeo and Juliet\nC) The Tempest                                            D) Twelfth Night\nসঠিক উত্তর: A) Julius Caesar",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 65,
@@ -1274,12 +1229,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬৫. 'Knowledge comes, but wisdom lingers.' This quote is extracted from Tennyson's poem titled ______ .\nA) Morte d' Arthur                                        B) The Lotos-Eaters\nC) Tithonus                                               D) Locksley Hall\nসঠিক উত্তর: D) Locksley Hall",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 66,
@@ -1293,12 +1246,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬৬. The tragedy 'Samson Agonistes' was penned by ______.\nA) Christopher Marlowe                                    B) Henrick Ibsen\nC) John Milton                                            D) Arthur Miller\nসঠিক উত্তর: C) John Milton",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 67,
@@ -1312,12 +1263,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬৭. Who is the playwright of the absurd drama 'Waiting for Godot'?\nA) Jean Genet                                             B) Samuel Beckett\nC) Harold Pinter                                          D) Tom Stoppard\nসঠিক উত্তর: B) Samuel Beckett",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 68,
@@ -1331,12 +1280,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬৮. 'It's strange - but true; for truth is always strange; Stranger than fiction. This quote is taken from a poem\nof _____. [Correct: Tis strange,- but true.....]\nA) Mark Twain                                             B) Robert Herrick\nC) Lord Byron                                             D) Franz Kafka\nসঠিক উত্তর: C) Lord Byron",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 69,
@@ -1350,12 +1297,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬৯. Who wrote the novella 'Heart of Darkness'?\nA) Joseph Conrad                                          B) Doris Lessing\nC) John Osborne                                           D) Thomas Hardy\nসঠিক উত্তর: A) Joseph Conrad",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 70,
@@ -1369,12 +1314,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭০. Who was the writer of the autobiographical as well as political essay 'Shooting and Elephant'? [Correct:\nShooting an Elephant]\nA) Francis Bacon                                                      B) George Orwell\nC) Joseph Addison                                                     D) Charles Lamb\nসঠিক উত্তর: B) George Orwell",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 71,
@@ -2075,12 +2018,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১১১. আফগানিস্তানের তালেবান সরকারকে বৈধ কর্তৃ পক্ষ হিসেবে স্বীকৃ তি প্রদানকারী প্রথম রাষ্ট্র কোনটি?\nক) ইরাক                                                           খ) চীন\nগ) রাশিয়া                                                        ঘ) পাকিস্তান\nসঠিক উত্তর: গ) রাশিয়া",
-      "subject": "বাংলা",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "কারক"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 112,
@@ -2094,12 +2035,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১১২. 'The One Big Beautifull Bill Act' এ USA হতে remittance প্রেরণ করতে কী পরিমাণ কর ধার্য করা হয়েছে?\nA) ৫%                                                             B) ৩%\nC) ১%                                                             D) ২%\nসঠিক উত্তর: C) ১%",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 113,
@@ -2149,12 +2088,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১১৫. Climate Vulnerable Form (CVF) কবে প্রতিষ্ঠিত হয়?\nA) ২০০৮                                                           B) ২০০৯\nC) ২০১১                                                           D) ২০১০\nসঠিক উত্তর: B) ২০০৯",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 116,
@@ -2500,12 +2437,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৩৪. বিরল ভূ তল খনিজ (Rare-Earth Minerals) সম্পর্কিত কোন তথ্যটি সঠিক?\nক) এর মধ্যে ১৫টি ধাতু রয়েছে                                খ) লিথিয়াম এই খনিজের মধ্যে অন্যতম সদস্য\nগ) এর অসাধারণ চৌম্বক ধর্ম রয়েছে                            ঘ) ইউক্রেন এ খনিজ উৎপাদনে শীর্ষ অবস্থানে আছে\nসঠিক উত্তর: গ) এর অসাধারণ চৌম্বক ধর্ম রয়েছে",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 135,
@@ -2930,12 +2865,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৫৮. ধরা যাক Algorithm A এর running time O(n2) এবং Algorithm B এর running time O(n)। তাহলে নিচের কোনটি\nসবচেয়ে সঠিক?\nA) Algorithm A, Algorithm B এর চেয়ে ধীর গতির                   B) Algorithm A, Algorithm B এর চেয়ে দ্রুত গতির\nC) Algorithm A, Algorithm B এর চেয়ে asymptotically             D) Algorithm B সর্বদা Algorithm A এর চেয়ে দ্রুত চলে\nধীর গতির\nসঠিক উত্তর: C) Algorithm A, Algorithm B এর চেয়ে asymptotically ধীর গতির",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 159,
@@ -3259,12 +3192,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৭৬. Seed : Sapling :: Egg : ?\nA) Omlette                                                    B) Chicken\nC) Yolk                                                       D) Chick\nসঠিক উত্তর: D) Chick",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 177,
@@ -3278,12 +3209,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৭৭. যদি MFNPO অর্থ 'Lemon' হয়, তবে NBOHP অর্থ কী?\nক) Mango                                                      খ) Table\nগ) Light                                                      ঘ) Shirt\nসঠিক উত্তর: ক) Mango",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 178,

@@ -310,13 +310,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৭. বিভক্তিযুক্ত শব্দ ও ধাতু কে বলে–\nক) শব্দ                                               খ) কারক\nগ) পদ                                                 ঘ) ক্রিয়াপদ\nসঠিক উত্তর: গ) পদ",
-      "subject": "বাংলা",
-      "subject_confidence": 0.87,
-      "subject_evidence": [
-        "কারক",
-        "বিভক্তি"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 18,
@@ -352,10 +349,9 @@
       "review_status": "needs_human_review",
       "raw_block": "১৯. What is the synonym of ‘Incite’?\nA) Instigate                                          B) Permit\nC) Urge                                               D) Deceive\nসঠিক উত্তর: A) Instigate",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "synonym",
-        "english_title_or_stem"
+        "synonym"
       ],
       "subject_review_required": false
     },
@@ -372,10 +368,9 @@
       "review_status": "needs_human_review",
       "raw_block": "২০. What is the antonym of ‘Honorary’?\nA) Offical                                            B) Honorable\nC) Salaried                                           D) Literary\nসঠিক উত্তর: C) Salaried",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "antonym",
-        "english_title_or_stem"
+        "antonym"
       ],
       "subject_review_required": false
     },
@@ -392,10 +387,9 @@
       "review_status": "needs_human_review",
       "raw_block": "২১. What is the verb of the word ‘Ability’?\nA) Ableness                                           B) Able\nC) Ably                                               D) Enable\nসঠিক উত্তর: D) Enable",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "verb",
-        "english_title_or_stem"
+        "verb"
       ],
       "subject_review_required": false
     },
@@ -411,12 +405,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২২. Who is the poet of the ‘Victorian Age’?\nA) Helen Keller                                       B) Mathew arnold\nC) Shakespeare                                        D) Robert Browning\nসঠিক উত্তর: B) Mathew arnold",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 23,
@@ -430,12 +422,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৩. Who is the author of ‘For Whom the Bell Tolls’?\nA) Charles Dickens                                    B) Homer\nC) Lord Tennison                                      D) Ernest Hemingway\nসঠিক উত্তর: D) Ernest Hemingway",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 24,
@@ -449,12 +439,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৪. Fill in blank ‘ He has assured me ____ safety’\nA) With                                               B) At\nC) For                                                D) of\nসঠিক উত্তর: D) of",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 25,
@@ -469,10 +457,9 @@
       "review_status": "needs_human_review",
       "raw_block": "২৫. ‘May Allah help you’ What kind of sentence is this?\nA) Optative                                                 B) Imperative\nC) Assertive                                                D) Exclamatory\nসঠিক উত্তর: A) Optative",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -494,8 +481,7 @@
         "verb",
         "adjective",
         "gerund",
-        "participle",
-        "english_title_or_stem"
+        "participle"
       ],
       "subject_review_required": false
     },
@@ -511,12 +497,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৭. ‘He has been ill ____ Friday last’ Fill in the blank.\nA) Since                                                    B) In\nC) From                                                     D) On\nসঠিক উত্তর: A) Since",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 28,
@@ -530,12 +514,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৮. Which is the noun of the word ‘beautiful’?\nA) Beautious                                                B) Beauty\nC) Beautifully                                              D) Beautify\nসঠিক উত্তর: B) Beauty",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 29,
@@ -549,12 +531,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৯. ‘Hold water’ means-\nA) Keep water                                               B) Drink water\nC) Bear examination                                         D) Store water\nসঠিক উত্তর: C) Bear examination",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 30,
@@ -568,12 +548,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩০. ‘Out and Out’ means–\nA) Not at all                                               B) Thoroughly\nC) To be last                                               D) Man of outside\nসঠিক উত্তর: B) Thoroughly",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 31,
@@ -588,10 +566,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৩১. Choose the correct sentence–\nA) Rice is not always happy                                 B) The rich is not always happy\nC) The rich is not happy always                             D) The rich are not always happy\nসঠিক উত্তর: D) The rich are not always happy",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -608,10 +585,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৩২. Choose the correct sentence–\nA) He had been hunged for murder                            B) He has been hunged for murder\nC) He was hanged for murder                                 D) He was hunged of murder\nসঠিক উত্তর: C) He was hanged for murder",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -646,12 +622,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৪. ‘Justice delayed is justice denied’ was stated by-\nA) Disraeli                                                 B) Emerson\nC) Gladstone                                                D) Shakespeare\nসঠিক উত্তর: C) Gladstone",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 36,

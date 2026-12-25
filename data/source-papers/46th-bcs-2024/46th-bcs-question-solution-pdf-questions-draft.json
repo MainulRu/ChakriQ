@@ -84,10 +84,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২. মুজিবনগর সরকারকে গার্ড অব অনার নেতৃ ত্ব দেন কে?\nক) মোহাম্মদ সোলায়মান                                               খ) আব্দুল খালেক\nগ) মাহবুব উদ্দিন আহমেদ                                              ঘ) শৈলেন্দ্র কিশোর চৌধুরী\nসঠিক উত্তর: গ) মাহবুব উদ্দিন আহমেদ",
-      "subject": "বিষয় শনাক্ত হয়নি",
-      "subject_confidence": 0.0,
-      "subject_evidence": [],
-      "subject_review_required": true
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "মুজিবনগর"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 3,
@@ -482,7 +484,7 @@
       "subject": "ইংরেজি",
       "subject_confidence": 0.71,
       "subject_evidence": [
-        "english_title_or_stem"
+        "the foreshadowing of bangladesh"
       ],
       "subject_review_required": false
     },
@@ -912,12 +914,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪৭. নিম্নের শব্দগুলো অভিধানে যে ক্রমে আছে সেভাবে সাজান; (১) Protect (২) Pragmatic (৩) Pastel (8) Postal (৫) Pebble\nক) ৪৩৫২১                                                    খ) ৩৫৪২১\nগ) ৩৪৫১২                                                    ঘ) ৪৩৫১২\nসঠিক উত্তর: খ) ৩৫৪২১",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 48,
@@ -1638,7 +1638,7 @@
       "review_status": "needs_human_review",
       "raw_block": "৯০. একটি অপারেটিং সিস্টেম একজন ব্যক্তিকে বিভিন্ন symbols, icon অথবা visual metaphor এর মাধ্যমে কম্পিউটারের সাথে\nসংযোগ স্থাপনে ভূ মিকা পালন করে। নিচের কোনটি এ শ্রেণির কাজকে নির্দে শ করে?\nক) Command-Line Interface                                  খ) Graphical User Interface\nগ) Block User Interface                                    ঘ) Tap User Interface\nসঠিক উত্তর: খ) Graphical User Interface",
       "subject": "কম্পিউটার ও আইসিটি",
-      "subject_confidence": 0.79,
+      "subject_confidence": 0.87,
       "subject_evidence": [
         "কম্পিউটার",
         "অপারেটিং সিস্টেম"
@@ -1691,12 +1691,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৯৩. Cellular Data Network এর ক্ষেত্রে GPRS বলতে কী বুঝায়?\nA) Global Positioning Radio Service                             B) General Positioning Radio Service\nC) Global Packet Radio Service                                  D) General Packet Radio Service\nসঠিক উত্তর: D) General Packet Radio Service",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 94,
@@ -1746,10 +1744,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৯৬. ইন্টারনেট জগতে hyper-linked document গুলোর কালেকশানকে কী বলে?\nক) HTML                                                         খ) Email\nগ) WWW                                                          ঘ) DWS\nসঠিক উত্তর: গ) WWW",
-      "subject": "বিষয় শনাক্ত হয়নি",
-      "subject_confidence": 0.0,
-      "subject_evidence": [],
-      "subject_review_required": true
+      "subject": "কম্পিউটার ও আইসিটি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "ইন্টারনেট"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 97,
@@ -2054,12 +2054,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১১৩. 'বার বিধি' (The Twelve Tables) কী?\nA) রোমান আইনের ভিত্তি                                                B) স্থাপত্যের ১২টি নির্দে শনা\nC) ফু টবল খেলার নিয়মাবলি                                            D) স্থানীয়/দেশি খেলা\nসঠিক উত্তর: A) রোমান আইনের ভিত্তি",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 114,
@@ -2109,12 +2107,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১১৬. জৈব নিরাপত্তা বিষয়ক (Biosafety to the Convention on Biological Diversity) হচ্ছে-\nA) কার্টাগেনা প্রটোকল                                                B) মন্ট্রিল প্রটোকল\nC) কিয়াটো প্রটোকল                                                   D) প্যারিস চু ক্তি\nসঠিক উত্তর: A) কার্টাগেনা প্রটোকল",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 117,
@@ -2128,10 +2124,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১১৭. 'Friday For Future' কোন ধরনের আন্দোলন?\nক) ধর্মী য় আন্দোলন                                                  খ) পরিবেশবাদী আন্দোলন\nগ) শান্তিবাদী আন্দোলন                                                ঘ) গণতান্ত্রিক আন্দোলন\nসঠিক উত্তর: খ) পরিবেশবাদী আন্দোলন",
-      "subject": "বিষয় শনাক্ত হয়নি",
-      "subject_confidence": 0.0,
-      "subject_evidence": [],
-      "subject_review_required": true
+      "subject": "ভূ গোল ও পরিবেশ",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "পরিবেশ"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 118,
@@ -2145,10 +2143,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১১৮. আন্তর্জাতিক আদালতের (International Court of Justice) সভাপতির মেয়াদ কত বৎসর?\nক) ২ বৎসর                                                            খ) ৩ বৎসর\nগ) ৬ বৎসর                                                            ঘ) ৯ বৎসর\nসঠিক উত্তর: খ) ৩ বৎসর",
-      "subject": "বিষয় শনাক্ত হয়নি",
-      "subject_confidence": 0.0,
-      "subject_evidence": [],
-      "subject_review_required": true
+      "subject": "আন্তর্জাতিক বিষয়াবলি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "আন্তর্জাতিক আদালত"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 119,
@@ -2377,11 +2377,10 @@
       "review_status": "needs_human_review",
       "raw_block": "১৩২. In which sentence 'like' is used as a preposition?\nA) He likes to eat fish                                              B) He laughs like his father does\nC) He climbed the tree like a cat                                    D) Like minded people are necessary to start a\nbusiness\nসঠিক উত্তর: C) He climbed the tree like a cat",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.95,
+      "subject_confidence": 0.87,
       "subject_evidence": [
         "preposition",
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -2403,8 +2402,7 @@
         "preposition",
         "verb",
         "adjective",
-        "adverb",
-        "english_title_or_stem"
+        "adverb"
       ],
       "subject_review_required": false
     },
@@ -2426,8 +2424,7 @@
         "phrase",
         "verb",
         "adjective",
-        "adverb",
-        "english_title_or_stem"
+        "adverb"
       ],
       "subject_review_required": false
     },
@@ -2443,12 +2440,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৩৫. Fill in the blank with the correct word. _____ he lay on the ground groaning.\nA) Injured                                                           B) Injuring\nC) Having injured                                                    D) Be injured\nসঠিক উত্তর: A) Injured",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 136,
@@ -2463,10 +2458,9 @@
       "review_status": "needs_human_review",
       "raw_block": "১৩৬. Find out the meaning of the following phrase: By and large.\nA) very large                                                        B) on the whole\nC) far away                                                          D) the largest one\nসঠিক উত্তর: B) on the whole",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "phrase",
-        "english_title_or_stem"
+        "phrase"
       ],
       "subject_review_required": false
     },
@@ -2482,12 +2476,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৩৭. Choose the best alternative for the underlined. He went back on his promise of voting for me.\nA) withdrew                                                          B) forgot\nC) reinforced                                                        D) support\nসঠিক উত্তর: A) withdrew",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 138,
@@ -2501,12 +2493,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৩৮. 'Let the cat out of the bag' means-\nA) bring out a cat from a bag                                        B) let a cat move at large\nC) reveal a secret carelessly                                        D) take a pre-caucious steps\nসঠিক উত্তর: C) reveal a secret carelessly",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 139,
@@ -2527,8 +2517,7 @@
         "preposition",
         "verb",
         "adjective",
-        "adverb",
-        "english_title_or_stem"
+        "adverb"
       ],
       "subject_review_required": false
     },
@@ -2545,11 +2534,10 @@
       "review_status": "needs_human_review",
       "raw_block": "১৪০. His dream that he will be a B.C.S cadre finally came true. The underlined part is -\nA) a noun clause                                           B) an adjective clause\nC) an independent clause                                   D) a co-ordinate clause\nসঠিক উত্তর: A) a noun clause",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.95,
+      "subject_confidence": 0.87,
       "subject_evidence": [
         "adjective",
-        "clause",
-        "english_title_or_stem"
+        "clause"
       ],
       "subject_review_required": false
     },
@@ -2566,10 +2554,9 @@
       "review_status": "needs_human_review",
       "raw_block": "১৪১. Which of the following is a correct simple sentence?\nA) All that glitters is not gold                           B) All's well that ends well\nC) Do or die                                               D) I saw an old man walking past me\nসঠিক উত্তর: D) I saw an old man walking past me",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -2586,10 +2573,9 @@
       "review_status": "needs_human_review",
       "raw_block": "১৪২. Which is the correct complex form of the sentence? 'A corrupt man cannot win the respect of others.'\nA) A man who is corrupt cannot respect others.             B) A man does not respect others who are corrupt.\nC) A man who is corrupt cannot win the respect of          D) A man who can win the respect of others cannot\nothers.                                                    be corrupt.\nসঠিক উত্তর: C) A man who is corrupt cannot win the respect of others.",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -2606,10 +2592,9 @@
       "review_status": "needs_human_review",
       "raw_block": "১৪৩. Find out the correct positive form of the sentence : 'Who else is the better player than Zaman in the\nteam'?\nA) Is there any other player in this team who is as        B) Who is the best player than Zaman in this team?\ngood as Zaman?\nC) Is there any other players in this team who is as       D) Are there any other player in this team who are as\ngood as Zaman?                                             good as Zaman?\nসঠিক উত্তর: A) Is there any other player in this team who is as good as Zaman?",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -2625,12 +2610,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৪৪. Fill in the blank with the correct word: The submarine dipped to avoid ______ by the enemy plane.\nA) see                                                     B) seeing\nC) being seen                                              D) seen\nসঠিক উত্তর: C) being seen",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 145,
@@ -2644,12 +2627,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৪৫. In fear of ______ he escaped elsewhere.\nA) arresting                                               B) arrested\nC) being arrested                                          D) having arrested\nসঠিক উত্তর: C) being arrested",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 146,
@@ -2663,12 +2644,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৪৬. I didn't follow who passed by me. It _____ Shajib.\nA) were                                                    B) must be\nC) might be                                                D) was\nসঠিক উত্তর: C) might be",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 147,
@@ -2682,12 +2661,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৪৭. Samin is my colleague. I _______ him for ten years.\nA) know                                                    B) knew\nC) have known                                              D) have been known\nসঠিক উত্তর: C) have known",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 148,
@@ -2701,12 +2678,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৪৮. The snow swirls ______ the valley.\nA) up                                                     B) in\nC) down                                                   D) through\nসঠিক উত্তর: C) down",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 149,
@@ -2720,12 +2695,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৪৯. There is a coffee shop ______ the street.\nA) at                                                     B) on\nC) before                                                 D) across\nসঠিক উত্তর: D) across",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 150,
@@ -2740,10 +2713,9 @@
       "review_status": "needs_human_review",
       "raw_block": "১৫০. Identify the correct sentences:\nA) He has said to me that I will go but you will stay     B) He has told me that he will go but I will stay here\nthere in Dhaka.                                           in Dhaka.\nC) He has told me that I would go but you would stay      D) He has told me that he would go but I would stay\nthere in Dhaka.                                           here in Dhaka.\nসঠিক উত্তর: B) He has told me that he will go but I will stay here in Dhaka.",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -2760,10 +2732,9 @@
       "review_status": "needs_human_review",
       "raw_block": "১৫১. Identify the correct sentences:\nA) The room was darkened by switching off all the         B) The room was darkened switching off all the lights.\nlights.\nC) The room was darkened to switch off all the lights.    D) Switching off all the lights the room was darkened.\nসঠিক উত্তর: A) The room was darkened by switching off all the lights.",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -2780,10 +2751,9 @@
       "review_status": "needs_human_review",
       "raw_block": "১৫২. Identify the correct sentences:\nA) Had you been there on time, you could have had         B) If you had been there on time, you could have the\nthe information.                                          information.\nC) If you had been there on time, you might get the       D) Had been you there, you could have got the\ninformation.                                              information.\nসঠিক উত্তর: A) Had you been there on time, you could have had the information.",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -2800,10 +2770,9 @@
       "review_status": "needs_human_review",
       "raw_block": "১৫৩. Identify the correct sentences:\nA) There are trees on the both sides of the road.         B) There are trees on both the sides of the road.\nC) There are trees, on both side of the road.             D) There are trees on either sides of the road.\nসঠিক উত্তর: B) There are trees on both the sides of the road.",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -2820,10 +2789,9 @@
       "review_status": "needs_human_review",
       "raw_block": "১৫৪. The antonym of 'boisterous' is ______\nA) noisy                                                  B) quit\nC) unruly                                                 D) cheerful\nসঠিক উত্তর: B) quit",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "antonym",
-        "english_title_or_stem"
+        "antonym"
       ],
       "subject_review_required": false
     },
@@ -2839,12 +2807,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৫৫. 'Plagiarism means ____\nA) the act of using someones else's idea as one's         B) the act of planning everything beforehand.\nown.\nC) the act of playing a musical instrument.               D) the art of dealing with forgery.\nসঠিক উত্তর: A) the act of using someones else's idea as one's own.",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 156,
@@ -2858,12 +2824,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৫৬. The two cities in A Tale of Two Cities are -\nA) London and Manchester                                 B) London and Paris\nC) Paris and New York                                    D) Paris and Geneva\nসঠিক উত্তর: B) London and Paris",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 157,
@@ -2877,12 +2841,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৫৭. The line 'Frailty, thou name is woman' occurs in Shakespeare's play -\nA) Hamlet                                                B) Macbeth\nC) Othello                                               D) King Lear\nসঠিক উত্তর: A) Hamlet",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 158,
@@ -2896,12 +2858,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৫৮. Who of the following complied an English Dictionary?\nA) Samuel Johnson                                     B) T.S. Eliot\nC) John Dryden                                        D) William Congreve\nসঠিক উত্তর: A) Samuel Johnson",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 159,
@@ -2915,12 +2875,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৫৯. Which is not a poetry form?\nA) Sonnet                                                B) Ballad\nC) Tale                                                  D) Epic\nসঠিক উত্তর: C) Tale",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 160,
@@ -2934,12 +2892,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৬০. 'I am a man more sinned against than sinning'. This is uttered by___\nA) Horatio                                               B) Hamlet\nC) King Lear                                             D) Macbeth\nসঠিক উত্তর: C) King Lear",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 161,
@@ -2953,12 +2909,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৬১. Which event influenced the literature of the Romantic period?\nA) French Revolution                                     B) Industrial Revolution\nC) Russian Revolution                                    D) Hundred Years' War\nসঠিক উত্তর: A) French Revolution",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 162,
@@ -2972,12 +2926,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৬২. The author of A Farewell to Arms is -\nA) Somerset Maugham                                      B) Ernest Hemingway\nC) D. H. Lawrence                                        D) Jane Austen\nসঠিক উত্তর: B) Ernest Hemingway",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 163,
@@ -2991,12 +2943,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৬৩. Who is the most famous satirist in English literature?\nA) Alexander Pope                                        B) Jonathan Swift\nC) John Dryden                                           D) William Wordsworth\nসঠিক উত্তর: B) Jonathan Swift",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 164,
@@ -3010,12 +2960,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৬৪. Which period is known as \"The Golden Age of English Literature\"?\nA) The Victorian Age                                     B) The Elizabethan Age\nC) The Eighteen century                                  D) The Restoration period\nসঠিক উত্তর: B) The Elizabethan Age",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 165,
@@ -3029,12 +2977,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৬৫. Which novel is written by an Indian novelist?\nA) The Ministry of Utmost Happiness                      B) The Return of the Native\nC) Things Fall Apart                                     D) Heart of Darkness\nসঠিক উত্তর: A) The Ministry of Utmost Happiness",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 166,
@@ -3156,12 +3102,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৭২. বিভক্তিযুক্ত শব্দ কোনটি?\nক) সরোবরে                                                     খ) চশমা\nগ) সরোজ                                                       ঘ) চম্পক\nসঠিক উত্তর: ক) সরোবরে",
-      "subject": "বাংলা",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "বিভক্তি"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 173,

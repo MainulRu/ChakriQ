@@ -48,9 +48,8 @@
       "review_status": "needs_human_review",
       "raw_block": "১. 'পদ' বলতে কি বোঝায়?\nক) কবিতা                                                   খ) যে কোনো শব্দ\nগ) প্রত্যয়ান্ত শব্দ বা ধাতু                               ঘ) বিভক্তিযুক্ত শব্দ\nসঠিক উত্তর: ঘ) বিভক্তিযুক্ত শব্দ",
       "subject": "বাংলা",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "বিভক্তি",
         "প্রত্যয়"
       ],
       "subject_review_required": false
@@ -457,12 +456,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৫. ____ glass is, for all practical, a solid, its molecular structure is that of a liquid.\nA) Because                                                    B) Since\nC) Although                                                   D) If\nসঠিক উত্তর: C) Although",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 26,
@@ -476,12 +473,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৬. An intensive search was conducted by the detective to locate those criminals, who ______.\nA) have had escaped                                           B) had escaped\nC) are escaping                                               D) have been escaping\nসঠিক উত্তর: B) had escaped",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 27,
@@ -495,12 +490,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৭. The intellectual can no longer be said to live ____ the margins of society.\nA) against                                                B) beyond\nC) inside                                                 D) Before\nসঠিক উত্তর: B) beyond",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 28,
@@ -514,12 +507,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৮. According to the conditions of my scholarship, after finishing my degree ____.\nA) my education will be employed by the University.           B) employment will be given to me by the University.\nC) the University will employ me.                             D) I will be employed of the University.\nসঠিক উত্তর: C) the University will employ me.",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 29,
@@ -533,12 +524,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৯. If a substance is cohesive, it tends to ____.\nA) retain heat                                                B) bend without much difficulty\nC) stick together                                             D) break easily\nসঠিক উত্তর: C) stick together",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 30,
@@ -552,12 +541,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩০. He stopped his car ____ when the light turned red.\nA) abruptly                                            B) equitably\nC) ambiguously                                         D) Incisively\nসঠিক উত্তর: A) abruptly",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 31,
@@ -571,12 +558,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩১. The influence of the technological revolution in ____ and ____ the concentration of wealth and power\nin the hands of the few should worry us all.\nA) proliferating --- diminishing                        B) undermining --- neutralizing\nC) accelerating --- intensifying                        D) aggravating --- demolishing\nসঠিক উত্তর: C) accelerating --- intensifying",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 32,
@@ -590,12 +575,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩২. Few people would care to take the negative side of the proposition that the women of the world are\n____ and ____.\nA) admired --- provoked                                B) oppressed --- scorned\nC) rebuked --- regaled                                 D) slighted --- celebrated\nসঠিক উত্তর: B) oppressed --- scorned",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 33,
@@ -610,10 +593,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৩৩. Anger, even when it is --- has one virtue, it overcomes ____.\nA) sinful --- sloth                                           B) inevitable --- desire\nC) unnecessary --- malice                                     D) intense --- hate\nসঠিক উত্তর: A) sinful --- sloth",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "tense",
-        "english_title_or_stem"
+        "tense"
       ],
       "subject_review_required": false
     },
@@ -629,12 +611,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৪. The word 'dilly dally' means -\nA) to dilute                                             B) wait impatiently\nC) repeat                                                D) waste time\nসঠিক উত্তর: D) waste time",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 35,
@@ -649,10 +629,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৩৫. The word 'Euphemism' means -\nA) stating one thing like another                        B) description of a disagreeable thing by an\nagreeable name\nC) contrast of words is made in the same sentence        D) a statement is made emphatic by overstatement\nসঠিক উত্তর: B) description of a disagreeable thing by an agreeable name",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -669,10 +648,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৩৬. The passive form of the sentence 'some children were helping the wounded man'-\nA) The wounded man was helped by some children           B) The wounded man was helping some children\nC) The wounded man was being helped by some              D) The wounded man was to be helped by some\nchildren                                                 children\nসঠিক উত্তর: C) The wounded man was being helped by some children",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "sentence",
-        "english_title_or_stem"
+        "sentence"
       ],
       "subject_review_required": false
     },
@@ -689,10 +667,9 @@
       "review_status": "needs_human_review",
       "raw_block": "৩৭. ‘Rumor is the most primitive way of spreading stories-by passing them on from mouth to mouth. But\ncivilized countries in normal times have better Sources of news than rumor. They have radio, television, and\nnewspapers. In times of stress and confusion, however, rumor emerges and becomes rife. At such times\ndifferent kinds of news are in competition: the press, television, and radio versus the grape vine. Especially\ndo rumors spread when war requires censorship on many important matters. The customary news Sources\nno longer give out enough information. Since the people cannot learn through legitimate channels all that\nthey are anxious to learn, they pick up 'news' whenever they can and when this happens, rumor thrives.\nRumors are often repeated even by those who do not believe the tales. There is a fascination about them.\nThe reason is that the cleverly designed rumor gives expression to something deep in the hearts of the\nvictims-the fears, suspicions, forbidden hopes, or daydreams which they hesitate to voice directly.\nPessimistic rumors about defeat and disasters show that the people who repeat them are worried and\nanxious. Optimistic rumors about record production or peace soon coming paint to complacency or\nconfidence-and often to overconfidence.’ The author is mainly concerned with -\nA) the nature of rumor                                   B) the fascination of rumors\nC) rumor as primitive man's newspaper                    D) the breeding places of rumor\nসঠিক উত্তর: A) the nature of rumor",
       "subject": "ইংরেজি",
-      "subject_confidence": 0.87,
+      "subject_confidence": 0.71,
       "subject_evidence": [
-        "voice",
-        "english_title_or_stem"
+        "voice"
       ],
       "subject_review_required": false
     },
@@ -708,12 +685,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৮. The author suggests that rumors usually-\nA) alarm their hearers                                   B) are hardy in their growth\nC) are disheartening                                     D) can be suppressed by censorship\nসঠিক উত্তর: B) are hardy in their growth",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 39,
@@ -727,12 +702,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৯. The author states that during wartime the regular sources of news present only -\nA) optimistic reports                                    B) pessimistic reports\nC) limited information                                   D) government propaganda\nসঠিক উত্তর: C) limited information",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 40,
@@ -746,12 +719,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪০. Which of the following best describes the author's personal attitude toward rumor?\nA) Excited enthusiasm                                   B) Morbid curiosity\nC) Acute indignation                                    D) Philosophical interest\nসঠিক উত্তর: D) Philosophical interest",
-      "subject": "ইংরেজি",
-      "subject_confidence": 0.71,
-      "subject_evidence": [
-        "english_title_or_stem"
-      ],
-      "subject_review_required": false
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 41,
