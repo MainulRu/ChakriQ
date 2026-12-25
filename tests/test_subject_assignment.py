@@ -31,6 +31,20 @@ class SubjectAssignmentTests(unittest.TestCase):
         self.assertEqual(method, "question_level_keyword_classifier_with_manual_review")
         self.assertEqual(distribution[0][0], "ইংরেজি")
 
+    def test_english_words_in_a_bengali_question_do_not_force_english_subject(self):
+        question = {
+            "question": "১৯৯১ সালের Business International-এর সমীক্ষায় জীবনযাত্রার ব্যয়ভার (Living cost) সবচেয়ে বেশি কোথায়?"
+        }
+        subject, confidence, evidence = MODULE.classify_question_subject(question)
+        self.assertEqual(subject, "বিষয় শনাক্ত হয়নি")
+        self.assertEqual(confidence, 0.0)
+        self.assertEqual(evidence, [])
+
+    def test_laptop_is_classified_as_ict(self):
+        question = {"question": "‘ল্যাপটপ’ হলো এক ধরনের-", "option_d": "ছোট কম্পিউটার"}
+        subject, confidence, evidence = MODULE.classify_question_subject(question)
+        self.assertEqual(subject, "কম্পিউটার ও আইসিটি")
+
     def test_uncertain_question_is_not_forced_into_a_subject(self):
         question = {"question": "নিচের কোনটি সঠিক?"}
         subject, confidence, evidence = MODULE.classify_question_subject(question)
