@@ -1024,6 +1024,11 @@ body.cq-filter-picker-open{overflow:hidden}
  overscroll-behavior:contain!important;
  -webkit-overflow-scrolling:touch!important;
 }
+/* Keep filter option scrolling native and responsive to desktop mouse wheels. */
+.cq-filter-picker-options{scroll-behavior:auto!important}
+@media (min-width:701px){
+ .cq-filter-picker-options{scrollbar-width:auto}
+}
 .cq-filter-picker-search{caret-color:auto!important}
 @media(max-width:700px){
  .cq-filter-picker-panel{
