@@ -850,6 +850,9 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:#805ce8;box-shado
 #previousQuestionList .cq-exam-history h4{font-size:16px;margin:0 0 7px;font-weight:800}
 #previousQuestionList .cq-exam-history-item{padding:8px 0;border-bottom:1px dashed #c8d5e2;font-size:15px;line-height:1.5}
 #previousQuestionList .cq-exam-history-empty{font-size:13px;color:#64748b;padding:7px 0}
+#previousQuestionList .cq-more-exams{margin-top:10px;padding:0;border:0;background:transparent;color:#15558d;text-decoration:underline;font:inherit;font-weight:700;cursor:pointer}
+#previousQuestionList .cq-question-title{color:var(--navy,#172b4d)}
+#previousQuestionList .cq-mcq-top .cq-question-number{color:var(--accent,#168bd8)}
 @media(max-width:700px){#previousQuestionList .cq-question-title{font-size:19px}#previousQuestionList .cq-appearance-count{font-size:12px;padding:6px 10px}#previousQuestionList .cq-mcq-edit{padding:6px 10px;font-size:13px}#previousQuestionList .cq-exam-history-item{font-size:14px}}
 
 #previousQuestionList .cq-mcq-admin-actions{margin-left:auto;display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
