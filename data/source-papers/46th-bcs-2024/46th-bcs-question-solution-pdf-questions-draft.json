@@ -7,7 +7,7 @@
   "structured_parse_source": "native",
   "status": "draft_needs_review",
   "question_count_detected": 195,
-  "subject_detection": "explicit_subject_distribution",
+  "subject_detection": "question_level_keyword_classifier_with_manual_review",
   "subject_distribution": [
     {
       "subject": "ইংরেজি",
@@ -63,7 +63,14 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১. পাহাড়পুরের 'সোমপুর মহাবিহার' বাংলার কোন শাসন আমলের স্থাপত্য কীর্তির নিদর্শন?\nক) মৌর্য                                                   খ) পাল\nগ) গুপ্ত                                                   ঘ) চন্দ্র\nসঠিক উত্তর: খ) পাল",
-      "subject": "ইংরেজি"
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.95,
+      "subject_evidence": [
+        "বাংলার",
+        "পাহাড়পুর",
+        "সোমপুর মহাবিহার"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 2,
@@ -77,7 +84,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২. মুজিবনগর সরকারকে গার্ড অব অনার নেতৃ ত্ব দেন কে?\nক) মোহাম্মদ সোলায়মান                                               খ) আব্দুল খালেক\nগ) মাহবুব উদ্দিন আহমেদ                                              ঘ) শৈলেন্দ্র কিশোর চৌধুরী\nসঠিক উত্তর: গ) মাহবুব উদ্দিন আহমেদ",
-      "subject": "ইংরেজি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 3,
@@ -91,7 +101,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩. ঐতিহাসিক ৬-দফা দাবিতে কোন দু'টি বিষয় কেন্দ্রিয় সরকারের হাতে রাখার প্রস্তাব ছিল?\nক) বৈদেশিক বাণিজ্য ও প্রতিরক্ষা                                     খ) অর্থ ও পররাষ্ট্র\nগ) স্বরাষ্ট্র ও পরিকল্পনা                                           ঘ) প্রতিরক্ষা ও পররাষ্ট্র\nসঠিক উত্তর: ঘ) প্রতিরক্ষা ও পররাষ্ট্র",
-      "subject": "ইংরেজি"
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "৬-দফা"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 4,
@@ -105,7 +120,13 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪. বাংলার প্রাচীন জনপথ হরিকেল-এর বর্ত মান নাম কী?\nক) সিলেট ও চট্টগ্রাম                                                খ) ঢাকা ও ময়মনসিংহ\nগ) কু মিল্লা ও নোয়াখালী                                            ঘ) রাজশাহী ও রংপুর\nসঠিক উত্তর: ক) সিলেট ও চট্টগ্রাম",
-      "subject": "ইংরেজি"
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.87,
+      "subject_evidence": [
+        "বাংলার",
+        "হরিকেল"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 5,
@@ -119,7 +140,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫. বাংলাদেশের কোন বিভাগে জনসংখ্যার ঘনত্ব সবচেয়ে কম?\nক) সিলেট                                                            খ) খুলনা\nগ) বরিশাল                                                           ঘ) চট্টগ্রাম\nসঠিক উত্তর: গ) বরিশাল",
-      "subject": "ইংরেজি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 6,
@@ -133,7 +157,14 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬. ট্রেডিং কর্পোরেশন অব বাংলাদেশ কোন মন্ত্রণালয়ের আওতাভু ক্ত?\nক) পরিকল্পনা                                                 খ) শিল্প\nগ) বাণিজ্য                                                   ঘ) অর্থ\nসঠিক উত্তর: গ) বাণিজ্য",
-      "subject": "ইংরেজি"
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.95,
+      "subject_evidence": [
+        "বাংলাদেশ",
+        "ট্রেডিং কর্পোরেশন",
+        "মন্ত্রণালয়"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 7,
@@ -147,7 +178,14 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭. বাংলাদেশ সরকার কোন উৎস থেকে সর্বোচ্চ রাজস্ব আয় করে?\nক) ভূ মি রাজস্ব                                         খ) মূল্য সংযোজন কর\nগ) আয়কর                                                ঘ) আমদানি শুল্ক\nসঠিক উত্তর: খ) মূল্য সংযোজন কর",
-      "subject": "ইংরেজি"
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.95,
+      "subject_evidence": [
+        "বাংলাদেশ",
+        "রাজস্ব",
+        "আমদানি"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 8,
@@ -161,7 +199,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৮. মারমাদের সবচেয়ে বড় উৎসবের নাম কী?\nক) বিজু                                                             খ) রাশ\nগ) সাংগ্রাই                                                         ঘ) বাইশু\nসঠিক উত্তর: গ) সাংগ্রাই",
-      "subject": "ইংরেজি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 9,
@@ -175,7 +216,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৯. বিশ্বকাপ ক্রিকেট ২০২৩-এ বাংলাদেশের কোন খেলোয়াড় সর্বোচ্চ রান করেন?\nক) লিটন দাস                                                  খ) মুশফিকু র রহিম\nগ) সাকিব আল হাসান                                            ঘ) মাহমুদুল্লাহ রিয়াদ\nসঠিক উত্তর: ঘ) মাহমুদুল্লাহ রিয়াদ",
-      "subject": "ইংরেজি"
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "বাংলাদেশ"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 10,
@@ -189,7 +235,13 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১০. বাংলাদেশের পররাষ্ট্র নীতি সংক্রান্ত নির্দে শনা সংবিধানের কত অনুচ্ছেদে উল্লেখ করা হয়েছে?\nক) ২৫                                                               খ) ২৬\nগ) ২৭                                                               ঘ) ২৮\nসঠিক উত্তর: ক) ২৫",
-      "subject": "ইংরেজি"
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.87,
+      "subject_evidence": [
+        "বাংলাদেশ",
+        "সংবিধান"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 11,
@@ -203,7 +255,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১১. মাতৃ প্রধান পরিবার ব্যবস্থার প্রচলন কোন জাতীসত্ত্বায় রয়েছে?\nক) গারো                                                             খ) সাওতাল\nগ) মনিপুরি                                                          ঘ) চাকমা\nসঠিক উত্তর: ক) গারো",
-      "subject": "ইংরেজি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 12,
@@ -217,7 +272,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১২. অ্যাটর্নি জেনারেল রাষ্ট্রের কোন অংশের কর্মকর্তা?\nক) প্রধানমন্ত্রীর কার্যালয়                                     খ) বিচার বিভাগ\nগ) নির্বাহী বিভাগ                                               ঘ) মন্ত্রীপরিষদ বিভাগ\nসঠিক উত্তর: গ) নির্বাহী বিভাগ",
-      "subject": "ইংরেজি"
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "প্রধানমন্ত্রী"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 13,
@@ -231,7 +291,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৩. বাংলাদেশে কোন নদী কার্পজাতীয় মাছের রেণুর প্রধান উৎস?\nক) সালদা                                                        খ) হালদা\nগ) পদ্মা                                                        ঘ) কু মার\nসঠিক উত্তর: খ) হালদা",
-      "subject": "ইংরেজি"
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "বাংলাদেশ"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 14,
@@ -245,7 +310,13 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৪. ব-দ্বীপ পরিকল্পনা ২১০০-এ কয়টি ভৌগোলিক হটস্পট নির্ধারণ করা হয়েছে?\nক) ৬                                                        খ) ৭\nগ) ৮                                                        ঘ) ৯\nসঠিক উত্তর: ক) ৬",
-      "subject": "ইংরেজি"
+      "subject": "ভূ গোল ও পরিবেশ",
+      "subject_confidence": 0.87,
+      "subject_evidence": [
+        "ব-দ্বীপ",
+        "দ্বীপ"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 15,
@@ -259,7 +330,13 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৫. বাংলাদেশের সংবিধান প্রণয়ন কমিটির একমাত্র নারী সদস্য কে ছিলেন?\nক) সাজেদা চৌধুরী                                                খ) নুরজাহান মোর্শেদ\nগ) রাফিয়া আক্তার ডলি                                           ঘ) রাজিয়া বানু\nসঠিক উত্তর: ঘ) রাজিয়া বানু",
-      "subject": "ইংরেজি"
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.87,
+      "subject_evidence": [
+        "বাংলাদেশ",
+        "সংবিধান"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 16,
@@ -273,7 +350,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৬. কৃ ষ্ণগহ্বর নিয়ে কোন বাঙালি বিজ্ঞানী গবেষণা করেছেন?\nক) কু দরত-ই-খুদা                                                খ) কাজী মোতাহার হোসেন\nগ) জামাল নজরুল ইসলাম                                            ঘ) আব্দুল মতিন চৌধুরী\nসঠিক উত্তর: গ) জামাল নজরুল ইসলাম",
-      "subject": "ইংরেজি"
+      "subject": "বাংলা",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "নজরুল"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 17,
@@ -287,7 +369,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৭. কোন ক্ষেত্রে অবদানের জন্য প্রধানমন্ত্রী শেখ হাসিনা ২০১৬ সালে প্ল্যানেট ৫০-৫০ চ্যাম্পিয়ন পদক পান?\nক) মানবাধিকার                                                  খ) নারীর ক্ষমতায়ন\nগ) শিশু মৃত্যুহার হ্রাস                                        ঘ) মাতৃ মৃত্যুহার হ্রাস\nসঠিক উত্তর: খ) নারীর ক্ষমতায়ন",
-      "subject": "ইংরেজি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 18,
@@ -301,7 +386,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৮. বাংলাদেশের ২য় প্রেক্ষিত পরিকল্পনার মেয়াদ কবে শেষ হবে?\nক) ২০৩১                                                         খ) ২০৩৫\nগ) ২০৪১                                                         ঘ) ২০৪৫\nসঠিক উত্তর: গ) ২০৪১",
-      "subject": "ইংরেজি"
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "বাংলাদেশ"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 19,
@@ -315,7 +405,14 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৯. ২০২২-২৩ অর্থবছরে বাংলাদেশ কোন দেশ থেকে পণ্য রপ্তানি বাবদ সবচেয়ে বেশি আয় করেছে?\nক) যুক্তরাষ্ট্র                                           খ) যুক্তরাজ্য\nগ) জার্মানী                                               ঘ) স্পেন\nসঠিক উত্তর: ক) যুক্তরাষ্ট্র",
-      "subject": "ইংরেজি"
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.95,
+      "subject_evidence": [
+        "বাংলাদেশ",
+        "অর্থবছর",
+        "রপ্তানি"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 20,
@@ -329,7 +426,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২০. বাংলাদেশের নবীনতম নদী কোনটি?\nক) পদ্মা                                                        খ) যমুনা\nগ) জিঞ্জিরাম                                                    ঘ) মেঘনা\nসঠিক উত্তর: খ) যমুনা",
-      "subject": "ইংরেজি"
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "বাংলাদেশ"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 21,
@@ -343,7 +445,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২১. 'মুজিব: একটি জাতির রূপকার' চলচ্চিত্রের পরিচালক কে?\nক) গুরু দত্ত                                                    খ) শিবুসিরিল\nগ) শ্যাম বেনেগাল                                                ঘ) বিশাল ভরদ্বাজ\nসঠিক উত্তর: গ) শ্যাম বেনেগাল",
-      "subject": "ইংরেজি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 22,
@@ -357,7 +462,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২২. বঙ্গবন্ধু শেখ মুজিবুর রহমান জাতিসংঘের সাধারণ পরিষদে ১৯৭৪ সালের কোন মাসে বাংলায় বক্তৃ তা দেন?\nক) সেপ্টেম্বর                                                 খ) অক্টোবর\nগ) নভেম্বর                                                    ঘ) ডিসেম্বর\nসঠিক উত্তর: ক) সেপ্টেম্বর",
-      "subject": "ইংরেজি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 23,
@@ -371,7 +479,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৩. The Foreshadowing of Bangladesh গবেষণা গ্রন্থটির লেখক কে?\nA) রেহমান সোবহান                                              B) আনিসুর রহমান\nC) নুরুল ইসলাম                                                D) হারুন-অর-রশিদ\nসঠিক উত্তর: D) হারুন-অর-রশিদ",
-      "subject": "ইংরেজি"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 24,
@@ -385,7 +498,14 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৪. বাংলাদেশের প্রথম রাষ্ট্রপতি কে?\nক) বঙ্গবন্ধু শেখ মুজিবুর রহমান                                খ) সৈয়দ নজরুল ইসলাম\nগ) তাজউদ্দীন আহমেদ                                            ঘ) বিচারপতি আবু সাঈদ চৌধুরী\nসঠিক উত্তর: ক) বঙ্গবন্ধু শেখ মুজিবুর রহমান",
-      "subject": "ইংরেজি"
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.95,
+      "subject_evidence": [
+        "বাংলাদেশ",
+        "বঙ্গবন্ধু",
+        "রাষ্ট্রপতি"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 25,
@@ -399,7 +519,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৫. দ্বাদশ জাতীয় সংসদ নির্বাচনে ভোটার উপস্থিতির হার কত শতাংশ ছিল?\nক) ৪০.৮                                                       খ) ৪০.৯\nগ) ৪১.৬                                                       ঘ) ৪১.৮\nসঠিক উত্তর: ঘ) ৪১.৮",
-      "subject": "ইংরেজি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 26,
@@ -413,7 +536,14 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৬. বাংলাদেশ সংবিধানের কত নম্বর অনুচ্ছেদ অনুযায়ী রাষ্ট্রপতি প্রধান বিচারপতি নিয়োগ দেন?\nক) ৯৫                                                            খ) ৯৬\nগ) ৯৭                                                            ঘ) ৯৮\nসঠিক উত্তর: ক) ৯৫",
-      "subject": "ইংরেজি"
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.95,
+      "subject_evidence": [
+        "বাংলাদেশ",
+        "সংবিধান",
+        "রাষ্ট্রপতি"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 27,
@@ -427,7 +557,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৭. ১৯৫৪ সালের নির্বাচনে যুক্তফ্রন্ট কতটি আসনে জয়লাভ করেছিল?\nক) ২১৯                                                     খ) ২২১\nগ) ২২৩                                                     ঘ) ২২৫\nসঠিক উত্তর: গ) ২২৩",
-      "subject": "ইংরেজি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 28,
@@ -441,7 +574,13 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৮. বাংলাদেশ সর্বাধিক জনশক্তি রপ্তানি করে কোন দেশে?\nক) সংযুক্ত আরব আমিরাত                                         খ) সৌদিআরব\nগ) কু য়েত                                                    ঘ) মালয়েশিয়া\nসঠিক উত্তর: খ) সৌদিআরব",
-      "subject": "ইংরেজি"
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.79,
+      "subject_evidence": [
+        "বাংলাদেশ",
+        "রপ্তানি"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 29,
@@ -455,7 +594,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "২৯. কতজন নারী ২০২৩ সালে বেগম রোকেয়া পদক পেয়েছেন?\nক) ৩                                                          খ) ৪\nগ) ৫                                                          ঘ) ৬\nসঠিক উত্তর: গ) ৫",
-      "subject": "ইংরেজি"
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "বেগম রোকেয়া"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 30,
@@ -469,7 +613,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩০. বাংলাদেশ প্রথম ওয়ানডে এবং টেস্ট সিরিজ জয় করে কোন দেশের বিপক্ষে?\nক) পাকিস্তান                                                  খ) দক্ষিণ আফ্রিকা\nগ) ভারত                                                       ঘ) জিম্বাবুয়ে\nসঠিক উত্তর: ঘ) জিম্বাবুয়ে",
-      "subject": "ইংরেজি"
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "বাংলাদেশ"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 31,
@@ -483,7 +632,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩১. নিচের কোন ভগ্নাংশটি ২/৩ হতে বড়?\nক) ৩৩/৫০                                                      খ) ৮/১১\nগ) ৩/৫                                                        ঘ) ১৩/২৭\nসঠিক উত্তর: খ) ৮/১১",
-      "subject": "ইংরেজি"
+      "subject": "গাণিতিক যুক্তি ও গণিত",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "ভগ্নাংশ"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 32,
@@ -497,7 +651,13 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩২. বার্ষিক ৫% হার মুনাফায় ৪০০ টাকার ২ বছরের চক্রবৃদ্ধি মূলধন কত?\nক) ৪৪০ টাকা                                                          খ) ৪৪১ টাকা\nগ) ৪৪৫ টাকা                                                          ঘ) ৪৫০ টাকা\nসঠিক উত্তর: খ) ৪৪১ টাকা",
-      "subject": "ইংরেজি"
+      "subject": "গাণিতিক যুক্তি ও গণিত",
+      "subject_confidence": 0.87,
+      "subject_evidence": [
+        "মুনাফা",
+        "চক্রবৃদ্ধি"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 33,
@@ -511,7 +671,13 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৩. ১০০ হতে বড় দুইটি পূর্ণসংখ্যার যোগফল ৩০০ হলে, সংখ্যা দুইটির অনুপাত কত?\nক) ১ : ৯                                                             খ) ২ : ৫\nগ) ২ : ৩                                                             ঘ) ৩ : ৫\nসঠিক উত্তর: গ) ২ : ৩",
-      "subject": "ইংরেজি"
+      "subject": "গাণিতিক যুক্তি ও গণিত",
+      "subject_confidence": 0.87,
+      "subject_evidence": [
+        "অনুপাত",
+        "পূর্ণসংখ্যা"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 34,
@@ -525,7 +691,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৪. x2 - 7x + 12 ≤ 0 এর সমাধান সেট -\nক) (- ∞, 3]                                                          খ) (3, 4)\nগ) [3, 4]                                                            ঘ) [4, ∞)\nসঠিক উত্তর: গ) [3, 4]",
-      "subject": "ইংরেজি"
+      "subject": "গাণিতিক যুক্তি ও গণিত",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "সমাধান সেট"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 35,
@@ -539,7 +710,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৫. x2 + y2 + z2 = 2, xy + yz + zx = 1 হলে, (x + 2y)2 + (y + 2z)2 + (z + 2x)2 এর মান-\nA) 12                                                                B) 19\nC) 16                                                                D) 14\nসঠিক উত্তর: D) 14",
-      "subject": "বাংলা"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 36,
@@ -553,7 +727,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৬. 3x - y = 3, 5x + y = 21 হলে (x, y) এর মান-\nক) (2, 5)                                                            খ) (2, 6)\nগ) (3, 5)                                                            ঘ) (3, 6)\nসঠিক উত্তর: ঘ) (3, 6)",
-      "subject": "বাংলা"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 37,
@@ -567,7 +744,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৭. হলে x এর মান কত?\nক) 3                                                                 খ) 4\nগ) 5                                                                 ঘ) 6\nসঠিক উত্তর: ঘ) 6",
-      "subject": "বাংলা"
+      "subject": "গাণিতিক যুক্তি ও গণিত",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "x এর মান"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 38,
@@ -581,7 +763,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৩৮. হলে x এর মান কত?\nক) 32                                                                খ) 8\nগ) 3                                                                 ঘ) √8\nসঠিক উত্তর: ক) 32",
-      "subject": "বাংলা"
+      "subject": "গাণিতিক যুক্তি ও গণিত",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "x এর মান"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 40,
@@ -595,7 +782,14 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪০. একটি সিলিন্ডারের বৃত্তীয় তলের ব্যাসার্ধ ২ সে মি এবং উচ্চতা ৬ সে মি হলে, উহার তলগুলির মোট ক্ষেত্রফল কত?\nক) ১৬π বর্গ সেমি                                                  খ) ৩২π বর্গ সেমি\nগ) ৩৬π বর্গ সেমি                                                  ঘ) ৪৮π বর্গ সেমি\nসঠিক উত্তর: খ) ৩২π বর্গ সেমি",
-      "subject": "বাংলা"
+      "subject": "গাণিতিক যুক্তি ও গণিত",
+      "subject_confidence": 0.95,
+      "subject_evidence": [
+        "বৃত্ত",
+        "ক্ষেত্রফল",
+        "ব্যাসার্ধ"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 41,
@@ -609,7 +803,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪১. কোনো একটি ত্রিভু জের দুইটি কোণের পরিমাণ ২৮° ও ৬২°। ত্রিভু জটি কোন ধরনের?\nক) সমকোণী                                                            খ) সূক্ষ্মকোণী\nগ) স্থূ লকোণী                                                        ঘ) সমদ্বিবাহু সমকোণী\nসঠিক উত্তর: ক) সমকোণী",
-      "subject": "বাংলা"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 42,
@@ -623,7 +820,13 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪২. 4 সেমি বাহুবিশিষ্ট বর্গক্ষেত্রে পরিলিখিত বৃত্তের ক্ষেত্রফল কত?\nক) 8π বর্গসেমি                                                       খ) 6π বর্গসেমি\nগ) 4π বর্গসেমি                                                       ঘ) 2√2 π বর্গসেমি\nসঠিক উত্তর: ক) 8π বর্গসেমি",
-      "subject": "বাংলা"
+      "subject": "গাণিতিক যুক্তি ও গণিত",
+      "subject_confidence": 0.87,
+      "subject_evidence": [
+        "বৃত্ত",
+        "ক্ষেত্রফল"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 43,
@@ -637,7 +840,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪৩. CONIC শব্দটির অক্ষরগুলো নিয়ে গঠিত বিন্যাস সংখ্যা কত?\nক) 24                                                         খ) 40\nগ) 60                                                         ঘ) 120\nসঠিক উত্তর: গ) 60",
-      "subject": "বাংলা"
+      "subject": "গাণিতিক যুক্তি ও গণিত",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "বিন্যাস সংখ্যা"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 44,
@@ -651,7 +859,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪৪. যদি A = {x : x হলো 5, 7 দ্বারা বিভাজ্য এবং x < 150} হয় তবে P(A) এর সদস্য সংখ্যা কত?\nক) 8                                                          খ) 12\nগ) 14                                                         ঘ) 16\nসঠিক উত্তর: ঘ) 16",
-      "subject": "বাংলা"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 45,
@@ -665,7 +876,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪৫. একটি থলিতে 5টি নীল, 10টি সাদা, 20টি কালো বল আছে। দৈব চয়নের মাধ্যমে একটি বল তু ললে সেটি সাদা না হওয়ার\nসম্ভাবনা কত?\nক) 3/10                                                       খ) 5/7\nগ) 7/5                                                        ঘ) 7/10\nসঠিক উত্তর: খ) 5/7",
-      "subject": "বাংলা"
+      "subject": "গাণিতিক যুক্তি ও গণিত",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "সম্ভাবনা"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 46,
@@ -679,7 +895,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪৬. একজন লোক উত্তর-পশ্চিম দিকে মুখ করে আছে। সে ঘড়ির কাঁটার দিকে ৯০° ঘুরে, তারপরে ঘড়ির কাঁটার বিপরীত দিকে ১৮০°\nঘুরে এবং তারপর একই দিকে আরো ৯০° ঘুরে। এখন সে কোন দিকে মুখ করে আছে?\nক) দক্ষিণ                                                     খ) দক্ষিণ-পশ্চিম\nগ) দক্ষিণ-পূর্ব                                               ঘ) পূর্ব\nসঠিক উত্তর: ক) দক্ষিণ",
-      "subject": "বাংলা"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 47,
@@ -693,7 +912,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪৭. নিম্নের শব্দগুলো অভিধানে যে ক্রমে আছে সেভাবে সাজান; (১) Protect (২) Pragmatic (৩) Pastel (8) Postal (৫) Pebble\nক) ৪৩৫২১                                                    খ) ৩৫৪২১\nগ) ৩৪৫১২                                                    ঘ) ৪৩৫১২\nসঠিক উত্তর: খ) ৩৫৪২১",
-      "subject": "বাংলা"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 48,
@@ -707,7 +931,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪৮. একটি ছবিতে একজন পুরুষের দিকে ইঙ্গিত করে একজন মহিলা বলেন, 'তার ভাইয়ের বাবা আমার দাদার একমাত্র ছেলে।' ছবির\nপুরুষের সঙ্গে উক্ত মহিলার সম্পর্ক কী?\nক) মা                                                         খ) খালা\nগ) বোন                                                        ঘ) কন্যা\nসঠিক উত্তর: গ) বোন",
-      "subject": "বাংলা"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 49,
@@ -721,7 +948,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৪৯. যদি E = 10, J = 20, O = 30 এবং T = 40 হয়, তাহলে B + E + S + T =?\nক) ৭১                                                         খ) ৮২\nগ) ৯০                                                         ঘ) ৯২\nসঠিক উত্তর: ঘ) ৯২",
-      "subject": "বাংলা"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 50,
@@ -735,7 +965,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫০. নিচের কোন শব্দটি অন্যদের থেকে আলাদা?\nক) Kiwi                                                       খ) Eagle\nগ) Emu                                                        ঘ) Ostrich\nসঠিক উত্তর: খ) Eagle",
-      "subject": "বাংলা"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 51,
@@ -749,7 +982,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫১. একজন মহিলা বলছেন, 'আপনি যদি আমার নিজের বয়সকে উল্টে দেন তাহলে তা আমার স্বামীর বয়সকে নির্দে শ করে। তিনি\nআমার থেকে বয়সে বড় এবং আমাদের বয়সের পার্থক্য আমাদের মোট বয়সের যোগফলের এগারো ভাগের একভাগ।' মহিলার বয়স\nকত?\nক) ২৩ বছর                                                     খ) ৩৪ বছর\nগ) ৪৫ বছর                                                     ঘ) কোনোটিই নয়\nসঠিক উত্তর: গ) ৪৫ বছর",
-      "subject": "বাংলা"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 52,
@@ -763,7 +999,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫২. যদি একটি কামান থেকে নিম্নলিখিত ৪টি বস্তুকে অনুভূ মিক ভাবে নিক্ষেপ করা হয়, তবে কোনটি সবচেয়ে বেশি দূরে উড়ে যাবে?\nক) শঙ্কু আকৃ তির বস্তু                                              খ) চোঙা আকৃ তির বস্তু\nগ) গোলাকৃ তির বস্তু                                                 ঘ) ঘনক আকৃ তির বস্তু\nসঠিক উত্তর: গ) গোলাকৃ তির বস্তু",
-      "subject": "বাংলা"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 53,
@@ -777,7 +1016,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫৩. একটি সভায় ১৫ জন লোক রয়েছে এবং তারা সকলেই সভা শেষে একে অপরের সাথে করমর্দ ন করে। মোট কতটি করমর্দ ন হবে?\nক) ২১০                                                              খ) ১০৫\nগ) ২২৫                                                              ঘ) ১৯৬\nসঠিক উত্তর: খ) ১০৫",
-      "subject": "বাংলা"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 54,
@@ -791,7 +1033,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫৪. সেই জুটি নির্বাচন করুন যা- 'Children : pediatrician' জুটির মধ্যে প্রকাশিত সম্পর্ক টির মতো একটি সম্পর্ক কে সর্বোত্তমভাবে\nপ্রকাশ করে।\nক) Adult : Orthopedist                                              খ) Kidney : Nephrologist\nগ) Females : Gynecologist                                           ঘ) Skin : Darmatologist\nসঠিক উত্তর: গ) Females : Gynecologist",
-      "subject": "বাংলা"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 55,
@@ -805,7 +1050,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫৫. কোন চিত্রটি সিরিজটি সম্পূর্ণ করে?\nক) প্যাটার্ন ক                                                      খ) প্যাটার্ন খ\nগ) প্যাটার্ন গ                                                      ঘ) প্যাটার্ন ঘ\nসঠিক উত্তর: ক) প্যাটার্ন ক",
-      "subject": "বাংলা"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 56,
@@ -819,7 +1067,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫৬. নিম্নের প্রশ্নবোধক চিহ্নে কোন সংখ্যাটি বসবে?\nক) ৮০                                                               খ) ১১৪\nগ) ১০৮                                                              ঘ) কোনটিই নয়\nসঠিক উত্তর: গ) ১০৮",
-      "subject": "বাংলা"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 57,
@@ -833,7 +1084,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫৭. সঠিক বানান কোনটি, চিহ্নিত করুন।\nক) Consciencious                                                    খ) Conscienctious\nগ) Consciencitious                                                  ঘ) Conscientious\nসঠিক উত্তর: ঘ) Conscientious",
-      "subject": "বাংলা"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "সঠিক বানান"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 59,
@@ -847,7 +1103,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৫৯. 'Ubiquitous' শব্দটির সমার্থক শব্দ কোনটি চিহ্নিত করুন।\nক) Scarce                                                           খ) Abundant\nগ) Widespread                                                       ঘ) Limited\nসঠিক উত্তর: গ) Widespread",
-      "subject": "বাংলা"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 61,
@@ -861,7 +1120,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬১. 'Animal Liberation' গ্রন্থটির রচয়িতা কে?\nক) হেগেল                                                            খ) কান্ট\nগ) বেন্থাম                                                          ঘ) পিটার সিঙ্গার\nসঠিক উত্তর: ঘ) পিটার সিঙ্গার",
-      "subject": "বাংলা"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 62,
@@ -875,7 +1137,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬২. কোন শ্রেণির ক্রিয়া নীতিবিদ্যার আলোচ্য বিষয়ের অন্তভু র্ক্ত ?\nক) নৈতিকতা-নিরপেক্ষ ক্রিয়া                                         খ) সামাজিক ক্রিয়া\nগ) ঐচ্ছিক ক্রিয়া                                                   ঘ) ইচ্ছা-নিরপেক্ষ ক্রিয়া\nসঠিক উত্তর: গ) ঐচ্ছিক ক্রিয়া",
-      "subject": "বাংলা"
+      "subject": "নৈতিকতা ও সুশাসন",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "নৈতিকতা"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 63,
@@ -889,7 +1156,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬৩. বাংলাদেশের 'নব্য-নৈতিকতার' প্রবর্ত ক হলেন-\nক) মোহাম্মদ বরকতু ল্লাহ                                         খ) জি. সি. দেব\nগ) আরজ আলী মাতু ব্বর                                            ঘ) আব্দুল মতীন\nসঠিক উত্তর: গ) আরজ আলী মাতু ব্বর",
-      "subject": "বাংলা"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 64,
@@ -903,7 +1173,14 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬৪. নিচের কোনটি সুশাসনের মূলনীতি?\nক) স্বচ্ছতা ও জবাবদিহিতা                                        খ) কর্তৃ ত্ববাদী শাসন\nগ) কেন্দ্রীভূ ত সিদ্ধান্ত গ্রহণ                                 ঘ) স্বজন প্রীতি ও পক্ষপাতিত্ব\nসঠিক উত্তর: ক) স্বচ্ছতা ও জবাবদিহিতা",
-      "subject": "বাংলা"
+      "subject": "নৈতিকতা ও সুশাসন",
+      "subject_confidence": 0.95,
+      "subject_evidence": [
+        "সুশাসন",
+        "জবাবদিহি",
+        "স্বচ্ছতা"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 65,
@@ -917,7 +1194,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬৫. \"মানুষ হও এবং মরে বাঁচ।\" - এটি কার উক্তি?\nক) প্লেটো                                                       খ) হেগেল\nগ) জি. ই. ম্যূর                                                 ঘ) রাসেল\nসঠিক উত্তর: খ) হেগেল",
-      "subject": "বাংলা"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 66,
@@ -931,7 +1211,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬৬. জাতীয় শুদ্ধাচার কৌশল নীতিমালা কত সালে পাশ হয়?\nক) ২০১০                                                         খ) ২০১১\nগ) ২০১২                                                         ঘ) ২০১৮\nসঠিক উত্তর: গ) ২০১২",
-      "subject": "বাংলা"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 67,
@@ -945,7 +1228,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬৭. “দর্শন হচ্ছে ধর্ম ও বিজ্ঞানের মধ্যবর্তী এক অনধিকৃ ত প্রদেশ।\" - উক্তিটি কে করেছেন?\nক) আর. বি. পেরি                                                 খ) প্লেটো\nগ) সি. ডি. ব্রড                                                 ঘ) বার্ট্রান্ড রাসেল\nসঠিক উত্তর: ঘ) বার্ট্রান্ড রাসেল",
-      "subject": "বাংলা"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 68,
@@ -959,7 +1245,13 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬৮. 'সুশাসন চারটি স্তম্ভের উপর নির্ভ রশীল' -এই অভিমত কোন সংস্থা প্রকাশ করে?\nক) জাতিসংঘ                                                   খ) জাতিসংঘের উন্নয়ন কর্মসূচি\nগ) বিশ্বব্যাংক                                               ঘ) এশিয়া উন্নয়ন ব্যাংক\nসঠিক উত্তর: গ) বিশ্বব্যাংক",
-      "subject": "বাংলা"
+      "subject": "আন্তর্জাতিক বিষয়াবলি",
+      "subject_confidence": 0.79,
+      "subject_evidence": [
+        "জাতিসংঘ",
+        "বিশ্বব্যাংক"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 69,
@@ -973,7 +1265,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৬৯. নিচের কোনটি 'SMART Bangladesh' এর উপাদান?\nক) Smart Democracy                                              খ) Smart Politics\nগ) Smart Society                                                ঘ) Smart Parliament\nসঠিক উত্তর: গ) Smart Society",
-      "subject": "বাংলা"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 70,
@@ -987,7 +1282,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭০. 'Republic' গ্রন্থটির রচয়িতা কে?\nক) বার্ক লে                                                     খ) জন লক\nগ) ডেকার্ট                                                      ঘ) প্লেটো\nসঠিক উত্তর: ঘ) প্লেটো",
-      "subject": "বাংলা"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 71,
@@ -1001,7 +1299,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭১. নিচের কোনটি গ্রীনহাউজ গ্যাস নয়?\nক) জলীয় বাষ্প (H2O)                                            খ) কার্বন ডাইঅক্সাইড (CO2)\nগ) মিথেন (CH4)                                                  ঘ) নাইট্রিক অক্সাইড (NO)\nসঠিক উত্তর: ঘ) নাইট্রিক অক্সাইড (NO)",
-      "subject": "বাংলা"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 72,
@@ -1015,7 +1316,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭২. জলীয় দ্রবণে pH এর সর্বোচ্চ মান কোনটি?\nক) ৭                                                            খ) ১০\nগ) ১৪                                                           ঘ) ২০\nসঠিক উত্তর: গ) ১৪",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 73,
@@ -1029,7 +1333,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭৩. কোন অর্গানেলটি পর্দা দ্বারা আবেষ্টিত থাকে না?\nক) রাইবোসোম                                                খ) ক্লোরোপ্লাস্ট\nগ) মাইটোকন্ড্রিয়া                                         ঘ) পারোক্সিসোম\nসঠিক উত্তর: ক) রাইবোসোম",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 74,
@@ -1043,7 +1350,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭৪. প্রাকৃ তিক ইউরেনিয়ামে শতকরা কতভাগ 238U আইসোটোপ থাকে?\nক) 50%                                                     খ) 99.3%\nগ) 0%                                                      ঘ) 69.3%\nসঠিক উত্তর: খ) 99.3%",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "গাণিতিক যুক্তি ও গণিত",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "শতকরা"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 75,
@@ -1057,7 +1369,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭৫. জীববিজ্ঞানে কী ধরনের তথ্য প্রযুক্তি ব্যবহার করা হয়?\nক) বায়োইনফরমেটিক্স                                        খ) বায়োমেট্রিক্স\nগ) বায়োকেমিস্ট্রি                                         ঘ) কোনটিই নয়\nসঠিক উত্তর: ক) বায়োইনফরমেটিক্স",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 76,
@@ -1071,7 +1386,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭৬. গমের মোজাইক ভাইরাস কীভাবে ছড়ায়?\nক) ইদুঁরের মাধ্যমে                                         খ) মাইটের মাধ্যমে\nগ) বাতাসের মাধ্যমে                                         ঘ) পাখির মাধ্যমে\nসঠিক উত্তর: খ) মাইটের মাধ্যমে",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "সাধারণ বিজ্ঞান",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "ভাইরাস"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 77,
@@ -1085,7 +1405,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭৭. এন্টিবডি তৈরি করে নিচের কোনটি?\nক) Red blood corpuscle                                     খ) Thrombocyte\nগ) B Lymphocyte                                            ঘ) Monocyte\nসঠিক উত্তর: গ) B Lymphocyte",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 78,
@@ -1099,7 +1422,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭৮. অত্যাবশ্যকীয় অ্যামাইনো এসিড কোনটি?\nক) গ্লাইসিন (Glycine)                                      খ) সেরিন (Serine)\nগ) সিস্টিন (Cistine)                                       ঘ) ভ্যালিন (Valine)\nসঠিক উত্তর: ঘ) ভ্যালিন (Valine)",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 79,
@@ -1113,7 +1439,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৭৯. প্রকৃ তিতে মৌলিক বল কয়টি?\nক) 2 টি                                                    খ) 3 টি\nগ) 4 টি                                                    ঘ) 5 টি\nসঠিক উত্তর: গ) 4 টি",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "সাধারণ বিজ্ঞান",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "মৌল"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 80,
@@ -1127,7 +1458,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৮০. জেমস্ ওয়েব টেলিস্কোপ কোন ধরনের রেডিয়েশন ব্যবহার করে?\nক) Ultra-violet                                           খ) Infrared\nগ) Visible                                                ঘ) X-ray\nসঠিক উত্তর: খ) Infrared",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 81,
@@ -1141,7 +1475,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৮১. কোনটি আলোর প্রাথমিক রং হিসাবে বিবেচনা করা হয় না?\nক) সবুজ                                                    খ) নীল\nগ) লাল                                                     ঘ) হলুদ\nসঠিক উত্তর: ঘ) হলুদ",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 82,
@@ -1155,7 +1492,13 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৮২. রক্ত জমাট বাঁধার জন্য প্রয়োজনীয় ভিটামিনটি হল-\nক) Vitamin K                                               খ) Vitamin A\nগ) Vitamin B                                               ঘ) Vitamin C\nসঠিক উত্তর: ক) Vitamin K",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "সাধারণ বিজ্ঞান",
+      "subject_confidence": 0.87,
+      "subject_evidence": [
+        "ভিটামিন",
+        "রক্ত"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 83,
@@ -1169,7 +1512,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৮৩. ফোটন শক্তি 'E' এর সমীকরণটি হল-\nক) hλ/c                                                    খ) hc/λ\nগ) cλ/h                                                    ঘ) chλ\nসঠিক উত্তর: খ) hc/λ",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 84,
@@ -1183,7 +1529,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৮৪. দ্বিপদ নামকরণে দ্বিতীয় নামটি নির্দে শ করে-\nক) প্রজাতি                                                 খ) বর্গ\nগ) রাজ্য                                                   ঘ) শ্রেণি\nসঠিক উত্তর: ক) প্রজাতি",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 85,
@@ -1197,7 +1546,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৮৫. ধাতব কার্বোনেটের সাথে এসিডের বিক্রিয়ায় উৎপন্ন হয়-\nক) লবণ                                                     খ) পানি\nগ) কার্বন ডাইঅক্সাইড                                       ঘ) সবগুলো\nসঠিক উত্তর: ঘ) সবগুলো",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 86,
@@ -1211,7 +1563,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৮৬. Windows অপারেটিং সিস্টেম সম্পর্কিত নিম্নের কোন তথ্যটি সঠিক?\nক) এটি মাল্টি টাস্কিং অপারেটিং সিস্টেম                     খ) এটি Open source অপারেটিং সিস্টেম\nগ) ক এবং খ উভয়ই সত্য                                      ঘ) কোনোটিই সত্য নয়\nসঠিক উত্তর: ক) এটি মাল্টি টাস্কিং অপারেটিং সিস্টেম",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "কম্পিউটার ও আইসিটি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "অপারেটিং সিস্টেম"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 87,
@@ -1225,7 +1582,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৮৭. নিচের কোনটি কম্পিউটার মেমোরি হিসেবে দ্রুততম?\nক) RAM                                                     খ) Hard Disk\nগ) ROM                                                     ঘ) Register\nসঠিক উত্তর: ঘ) Register",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "কম্পিউটার ও আইসিটি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "কম্পিউটার"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 88,
@@ -1239,7 +1601,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৮৮. নিচের কোনটি কম্পিউটার সিস্টেমের কর্মক্ষমতায় কোনো ভূ মিকা রাখে না?\nক) Size of RAM                                             খ) Size of ROM\nগ) Size of Cache Memory                                    ঘ) Size of Register\nসঠিক উত্তর: খ) Size of ROM",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "কম্পিউটার ও আইসিটি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "কম্পিউটার"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 89,
@@ -1253,7 +1620,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৮৯. নিচের কোনটি অক্টাল সংখ্যা (২৪)৮ এর সঠিক বাইনারি রূপ?\nক) (111 101)2                                              খ) (010 100)2\nগ) (111 100)2                                              ঘ) (101 010)2\nসঠিক উত্তর: খ) (010 100)2",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 90,
@@ -1267,7 +1637,13 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৯০. একটি অপারেটিং সিস্টেম একজন ব্যক্তিকে বিভিন্ন symbols, icon অথবা visual metaphor এর মাধ্যমে কম্পিউটারের সাথে\nসংযোগ স্থাপনে ভূ মিকা পালন করে। নিচের কোনটি এ শ্রেণির কাজকে নির্দে শ করে?\nক) Command-Line Interface                                  খ) Graphical User Interface\nগ) Block User Interface                                    ঘ) Tap User Interface\nসঠিক উত্তর: খ) Graphical User Interface",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "কম্পিউটার ও আইসিটি",
+      "subject_confidence": 0.79,
+      "subject_evidence": [
+        "কম্পিউটার",
+        "অপারেটিং সিস্টেম"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 91,
@@ -1281,7 +1657,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৯১. নিচের কোন বিবৃতিটি কম্পাইলার সম্পর্কিত সঠিক?\nক) এটি Interpreter-এর চেয়ে অনুবাদ করতে বেশি সময় লাগে     খ) এটি প্রতি লাইন প্রোগ্রাম পড়ে এবং অনুবাদ করে\nগ) এটি একবারে পুরো প্রোগ্রাম অনুবাদ করে                    ঘ) এটি মেশিন প্রোগ্রামকে সোর্স প্রোগ্রামে রূপান্তর করে\nসঠিক উত্তর: গ) এটি একবারে পুরো প্রোগ্রাম অনুবাদ করে",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 92,
@@ -1295,7 +1674,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৯২. নিচের কোনটি সোস্যাল মিডিয়া প্ল্যাটফর্ম নয়?\nক) Facebook                                                     খ) Instagram\nগ) Twitter                                                      ঘ) Google\nসঠিক উত্তর: ঘ) Google",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 93,
@@ -1309,7 +1691,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৯৩. Cellular Data Network এর ক্ষেত্রে GPRS বলতে কী বুঝায়?\nA) Global Positioning Radio Service                             B) General Positioning Radio Service\nC) Global Packet Radio Service                                  D) General Packet Radio Service\nসঠিক উত্তর: D) General Packet Radio Service",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 94,
@@ -1323,7 +1710,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৯৪. বাহিরের আক্রমণ থেকে প্রাইভেট নেটওয়ার্ক রক্ষার্থে নিচের কোনটি ব্যবহৃত হয়?\nক) Antivirus                                                  খ) Digital Signature\nগ) Encryption                                                 ঘ) Firewall\nসঠিক উত্তর: ঘ) Firewall",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 95,
@@ -1337,7 +1727,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৯৫. নিচের কোনটি সার্চ ইঞ্জিন নয়?\nক) Bing                                                         খ) Google\nগ) Yahoo                                                        ঘ) Safari\nসঠিক উত্তর: ঘ) Safari",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "সাধারণ বিজ্ঞান",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "জিন"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 96,
@@ -1351,7 +1746,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৯৬. ইন্টারনেট জগতে hyper-linked document গুলোর কালেকশানকে কী বলে?\nক) HTML                                                         খ) Email\nগ) WWW                                                          ঘ) DWS\nসঠিক উত্তর: গ) WWW",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 97,
@@ -1365,7 +1763,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৯৭. গ্রাহকের চাহিদা অনুযায়ী, ইউটিলিটি-ভিত্তিক কম্পিউটিং পরিষেবা প্রদানের জন্য কোন প্রযুক্তিটি Distributed Computing\nএর একটি দৃষ্টান্ত?\nক) Remote Sensing                                               খ) Cloud Computing\nগ) Remote Invocation                                            ঘ) Private Computing\nসঠিক উত্তর: খ) Cloud Computing",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "মানসিক দক্ষতা ও অ্যানালিটিক্যাল",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "যুক্তি"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 98,
@@ -1379,7 +1782,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৯৮. নিচের কোন নেটওয়ার্ক টি সবচেয়ে বেশি জায়গা ব্যাপ্তি হয়?\nক) LAN                                                          খ) WAN\nগ) MAN                                                          ঘ) PAN\nসঠিক উত্তর: খ) WAN",
-      "subject": "বাংলাদেশ বিষয়াবলি"
+      "subject": "কম্পিউটার ও আইসিটি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "নেটওয়ার্ক"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 99,
@@ -1393,7 +1801,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "৯৯. নিচের কোন প্রযুক্তি Face Recognition সিস্টেমে ব্যবহার করা হয়?\nক) Applied Al                                                   খ) Applied I0T\nগ) Virtual Reality                                              ঘ) কোনোটিই নয়\nসঠিক উত্তর: ক) Applied Al",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "মানসিক দক্ষতা ও অ্যানালিটিক্যাল",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "যুক্তি"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 100,
@@ -1407,7 +1820,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১০০. নেটওয়ার্ক ট্রান্সমিশন রেট বোঝাতে ব্যবহৃত 'MbPS' এর পূর্ণরূপ কী?\nক) Megabytes per second                                         খ) Megabits per second\nগ) Milibits per second                                          ঘ) কোনোটিই নয়\nসঠিক উত্তর: খ) Megabits per second",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "কম্পিউটার ও আইসিটি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "নেটওয়ার্ক"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 101,
@@ -1421,7 +1839,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১০১. কোন দিনটি বিশ্ব শরণার্থী দিবস হিসেবে পালিত হয়?\nক) ৫ জুন                                                        খ) ১০ জুন\nগ) ২০ জুন                                                       ঘ) ২৫ জুন\nসঠিক উত্তর: গ) ২০ জুন",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 102,
@@ -1435,7 +1856,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১০২. জাতিসংঘ মাদক ও অপরাধ সংক্রান্ত সংস্থা UNODC-র প্রধান কার্যালয় কোথায় অবস্থিত?\nক) রোম                                                          খ) ভিয়েনা\nগ) জেনেভা                                                       ঘ) পিটসবার্গ\nসঠিক উত্তর: খ) ভিয়েনা",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "আন্তর্জাতিক বিষয়াবলি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "জাতিসংঘ"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 103,
@@ -1449,7 +1875,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১০৩. বাংলাদেশ ভারত স্থল সীমান্ত সম্পর্কিত প্রটোকলটি কত সালে স্বাক্ষরিত হয়?\nক) ১৯৭৪                                                         খ) ২০১১\nগ) ২০১৩                                                         ঘ) ২০১৫\nসঠিক উত্তর: খ) ২০১১",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "বাংলাদেশ"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 104,
@@ -1463,7 +1894,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১০৪. আলেপ্পো শহরটি কোন দেশে অবস্থিত?\nক) ইরান                                                         খ) ইরাক\nগ) জর্ডান                                                       ঘ) সিরিয়া\nসঠিক উত্তর: ঘ) সিরিয়া",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 105,
@@ -1477,7 +1911,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১০৫. উন্নয়নশীল দেশসমূহের বৈশ্বিক জোট 'জি-৭৭' এর বর্ত মান সদস্য সংখ্যা কত?\nক) ১০৫                                                          খ) ১১৫\nগ) ১২৫                                                          ঘ) ১৩৫\nসঠিক উত্তর: ঘ) ১৩৫",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 106,
@@ -1491,7 +1928,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১০৬. “২০৩০ সালের মধ্যে বিশ্বের দরিদ্র নারী, পুরুষ ও শিশুর সংখ্যা অর্ধেক নামিয়ে আনতে হবে\" -এটি টেকসই উন্নয়ন লক্ষমাত্রায়\nকোন অভীষ্ট লক্ষ্য?\nক) টার্গেট ১.১                                                  খ) টার্গেট ১.২\nগ) টার্গেট ১.৩                                                  ঘ) টার্গেট ১.৪\nসঠিক উত্তর: খ) টার্গেট ১.২",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 107,
@@ -1505,7 +1945,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১০৭. বৈশ্বিক উন্নয়ন উদ্যোক্তা এর প্রস্তাবক হচ্ছে -\nক) চীন                                                          খ) জাপান\nগ) ডেনমার্ক                                                     ঘ) সুইডেন\nসঠিক উত্তর: ক) চীন",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 108,
@@ -1519,7 +1962,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১০৮. বাংলাদেশ কত সালে আন্তর্জাতিক শ্রম সংস্থার সদস্যপদ লাভ করে?\nক) ১৯৭২                                                         খ) ১৯৭৩\nগ) ১৯৭৪                                                         ঘ) ১৯৭৫\nসঠিক উত্তর: ক) ১৯৭২",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "বাংলাদেশ"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 109,
@@ -1533,7 +1981,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১০৯. বাংলাদেশের অভিবাসী নারী শ্রমিকদের সর্বাধিক গন্তব্যস্থল -\nক) সৌদি আরব                                                     খ) কু য়েত\nগ) ওমান                                                         ঘ) জর্দান\nসঠিক উত্তর: ক) সৌদি আরব",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "বাংলাদেশ"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 110,
@@ -1547,7 +2000,13 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১১০. কপ ২৮ সম্মেলনটি কী সম্পর্কিত?\nক) শরণার্থী র অধিকার                                                 খ) জ্বালানি নিরাপত্তা\nগ) সমুদ্র সীমানা                                                     ঘ) জলবায়ু পরিবর্ত ন\nসঠিক উত্তর: ঘ) জলবায়ু পরিবর্ত ন",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "ভূ গোল ও পরিবেশ",
+      "subject_confidence": 0.87,
+      "subject_evidence": [
+        "জলবায়ু",
+        "সমুদ্র"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 111,
@@ -1561,7 +2020,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১১১. বৈশ্বিক সন্ত্রাসবাদ সূচক ২০২৩ অনুযায়ী কোন দেশটি সবচেয়ে বেশি সন্ত্রাসবাদের ঝুঁ কির মধ্যে?\nক) আফগানিস্তান                                                       খ) মায়ানমার\nগ) পেরু                                                              ঘ) মালি\nসঠিক উত্তর: ক) আফগানিস্তান",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 112,
@@ -1575,7 +2037,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১১২. বৈশিক শান্তিসূচক ২০২৩ অনুযায়ী বিশ্বের সবচেয়ে শান্তিপূর্ণ দেশ হলো -\nক) আইসল্যান্ড                                                        খ) জাপান\nগ) সিংগাপুর                                                          ঘ) সুইজারল্যান্ড\nসঠিক উত্তর: ক) আইসল্যান্ড",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 113,
@@ -1589,7 +2054,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১১৩. 'বার বিধি' (The Twelve Tables) কী?\nA) রোমান আইনের ভিত্তি                                                B) স্থাপত্যের ১২টি নির্দে শনা\nC) ফু টবল খেলার নিয়মাবলি                                            D) স্থানীয়/দেশি খেলা\nসঠিক উত্তর: A) রোমান আইনের ভিত্তি",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 114,
@@ -1603,7 +2073,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১১৪. সিয়াচেন হিমবার (Siachen Glaciar) কোন দুইটি দেশের মধ্যে অবস্থিত?\nক) ভারত ও চীন                                                        খ) নেপাল ও চীন\nগ) পাকিস্তান ও চীন                                                   ঘ) ভারত ও পাকিস্তান\nসঠিক উত্তর: ঘ) ভারত ও পাকিস্তান",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 115,
@@ -1617,7 +2090,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১১৫. টেকসই উন্নয়ন লক্ষ্যমাত্রার (SDG) চতু র্থ লক্ষ্যমাত্রা কোনটি?\nক) জলবায়ু কার্যক্রম                                                 খ) মানসম্মত শিক্ষা\nগ) দারিদ্র বিমোচন                                                    ঘ) শান্তি, ন্যায়বিচার ও কার্যকর প্রতিষ্ঠান\nসঠিক উত্তর: খ) মানসম্মত শিক্ষা",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "ভূ গোল ও পরিবেশ",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "জলবায়ু"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 116,
@@ -1631,7 +2109,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১১৬. জৈব নিরাপত্তা বিষয়ক (Biosafety to the Convention on Biological Diversity) হচ্ছে-\nA) কার্টাগেনা প্রটোকল                                                B) মন্ট্রিল প্রটোকল\nC) কিয়াটো প্রটোকল                                                   D) প্যারিস চু ক্তি\nসঠিক উত্তর: A) কার্টাগেনা প্রটোকল",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 117,
@@ -1645,7 +2128,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১১৭. 'Friday For Future' কোন ধরনের আন্দোলন?\nক) ধর্মী য় আন্দোলন                                                  খ) পরিবেশবাদী আন্দোলন\nগ) শান্তিবাদী আন্দোলন                                                ঘ) গণতান্ত্রিক আন্দোলন\nসঠিক উত্তর: খ) পরিবেশবাদী আন্দোলন",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 118,
@@ -1659,7 +2145,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১১৮. আন্তর্জাতিক আদালতের (International Court of Justice) সভাপতির মেয়াদ কত বৎসর?\nক) ২ বৎসর                                                            খ) ৩ বৎসর\nগ) ৬ বৎসর                                                            ঘ) ৯ বৎসর\nসঠিক উত্তর: খ) ৩ বৎসর",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 119,
@@ -1673,7 +2162,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১১৯. উত্তর আটলান্টিক চু ক্তির কত নম্বর ধারায় যৌথ নিরাপত্তার ধারণাটি ব্যক্ত হয়েছে?\nক) আর্টি কেল ২                                                       খ) আর্টি কেল ৩\nগ) আর্টি কেল ৪                                                       ঘ) আর্টি কেল ৫\nসঠিক উত্তর: ঘ) আর্টি কেল ৫",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 120,
@@ -1687,7 +2179,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১২০. আন্তর্জাতিক সম্পর্কে র কোন তত্ত্বটি আন্তর্জাতিক প্রতিষ্ঠানের কার্যকরী ভূ মিকার বিষয়ে ইতিবাচক ধারণা প্রদান করে?\nক) উদারবাদ                                                          খ) বাস্তববাদ\nগ) মার্ক্স বাদ                                                      ঘ) কোনোটিই নয়\nসঠিক উত্তর: ক) উদারবাদ",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "আন্তর্জাতিক বিষয়াবলি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "আন্তর্জাতিক সম্পর্ক"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 121,
@@ -1701,7 +2198,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১২১. হিলি স্থল বন্দরটি বাংলাদেশের কোথায় অবস্থিত?\nক) বিরামপুর, দিনাজপুর                                               খ) ঘোড়াঘাট, দিনাজপুর\nগ) হাকিমপুর, দিনাজপুর                                               ঘ) পাঁচ বিবি, জয়পুর হাট\nসঠিক উত্তর: গ) হাকিমপুর, দিনাজপুর",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "বাংলাদেশ বিষয়াবলি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "বাংলাদেশ"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 122,
@@ -1715,7 +2217,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১২২. ঢাকা থেকে পূর্বদিকে অবস্থিত একটি স্থানের সাথে দ্রাঘিমার পার্থক্য ৪৫°। ঢাকার সময় মধ্যাহ্ন ১২:০০ টা হলে ঐ স্থানটির স্থানীয়\nসময় হবে-\nক) সকাল ০৯:০০ টা                                                    খ) বিকাল ০৩:০০ টা\nগ) সন্ধ্যা ০৬:০০ টা                                                 ঘ) রাত ০৯:০০ টা\nসঠিক উত্তর: খ) বিকাল ০৩:০০ টা",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 123,
@@ -1729,7 +2234,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১২৩. কোন দুটি প্লেটের সংযোগস্থল বরাবর মাউন্ট এভারেস্ট অবস্থিত?\nক) ইন্ডিয়ান ও ইউরেশিয়ান                                           খ) ইন্ডিয়ান ও বার্মিজ\nগ) ইন্ডিয়ান ও আফ্রিকান                                             ঘ) বার্মিজ ও ইউরেশিয়ান\nসঠিক উত্তর: ক) ইন্ডিয়ান ও ইউরেশিয়ান",
-      "subject": "ভূ গোল ও পরিবেশ"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 124,
@@ -1743,7 +2251,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১২৪. উচ্চতা বৃদ্ধির সাথে ট্রপোমন্ডলে বায়ুর ক্রমহ্রাসমান তাপমাত্রা হল -\nক) ৫.৫° সেলসিয়াস/কিলোমিটার                                         খ) ৬.৫° সেলসিয়াস/কিলোমিটার\nগ) ৭.৫° সেলসিয়াস/কিলোমিটার                                         ঘ) ৮.৫° সেলসিয়াস/কিলোমিটার\nসঠিক উত্তর: খ) ৬.৫° সেলসিয়াস/কিলোমিটার",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "সাধারণ বিজ্ঞান",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "তাপ"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 125,
@@ -1757,7 +2270,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১২৫. দুবাইয়ে অনুষ্ঠিত জাতিসংঘ জলবায়ু বিষয়ক সম্মেলনে (কপ- ২৮) মূল ফোকাস ছিল -\nক) জীবাশ্ম জ্বালানির ব্যবহার পর্যায়ক্রমে হ্রাসকরণ                  খ) জীববৈচিত্র্য সংরক্ষণ বিষয়ক\nগ) ওজোনস্তর ক্ষয় নিয়ন্ত্রণ বিষয়ক                                 ঘ) মরুকরণ প্রক্রিয়া হ্রাসকরণ\nসঠিক উত্তর: ক) জীবাশ্ম জ্বালানির ব্যবহার পর্যায়ক্রমে হ্রাসকরণ",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 126,
@@ -1771,7 +2287,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১২৬. নিরক্ষীয় তল থেকে উত্তর মেরুর কৌণিক দূরত্ব বা উৎপন্ন কোণ কত?\nক) ১৮০°                                                             খ) ৩৬০°\nগ) ৯০°                                                              ঘ) ০°\nসঠিক উত্তর: গ) ৯০°",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 127,
@@ -1785,7 +2304,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১২৭. জাপানিজ শব্দ 'সুনামি' এর অর্থ কী?\nক) বিশালাকৃ তির ঢেউ                                                 খ) সামুদ্রিক ঢেউ\nগ) জলোচ্ছ্বাস                                                       ঘ) পোতাশ্রয়ের ঢেউ\nসঠিক উত্তর: ঘ) পোতাশ্রয়ের ঢেউ",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 128,
@@ -1799,7 +2321,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১২৮. বৈশ্বিক উষ্ণায়নের জন্য ঝুঁ কিপূর্ণ নয় কোনটি?\nক) মরুকরণ                                                           খ) বন্যা\nগ) সমুদ্র পৃষ্ঠের উচ্চতা বৃদ্ধি                                     ঘ) ভূ মিকম্প\nসঠিক উত্তর: ঘ) ভূ মিকম্প",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "ভূ গোল ও পরিবেশ",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "সমুদ্র"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 129,
@@ -1813,7 +2340,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১২৯. বন্যা নিয়ন্ত্রণে সাধারণ ব্যবস্থাপনার অন্তভু র্ক্ত নয় কোনটি?\nক) নদী খননের মাধ্যমে পানি পরিবহন সক্ষমতা বৃদ্ধি করা                  খ) নদী শাসন ব্যবস্থা সুনিশ্চিত করা\nগ) নদীর দুই তীরে বনাঞ্চল সৃষ্টি করা                                  ঘ) বন্যার পূর্বাভাস ও সতর্কী করণ ব্যবস্থার উন্নয়ন সাধন করা\nসঠিক উত্তর: ক) নদী খননের মাধ্যমে পানি পরিবহন সক্ষমতা বৃদ্ধি করা",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 130,
@@ -1827,7 +2357,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৩০. নিচের কোনটি কৃ ষি-আবহাওয়াজনিত আপদ (Hazard)?\nক) ভূ মিকম্প                                                         খ) ভূ মিধস\nগ) সুনামি                                                            ঘ) খরা\nসঠিক উত্তর: ঘ) খরা",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "ভূ গোল ও পরিবেশ",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "আবহাওয়া"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 132,
@@ -1841,7 +2376,14 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৩২. In which sentence 'like' is used as a preposition?\nA) He likes to eat fish                                              B) He laughs like his father does\nC) He climbed the tree like a cat                                    D) Like minded people are necessary to start a\nbusiness\nসঠিক উত্তর: C) He climbed the tree like a cat",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.95,
+      "subject_evidence": [
+        "preposition",
+        "sentence",
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 133,
@@ -1855,7 +2397,16 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৩৩. He died following the incident. The underlined word is a/an-\nA) adjective                                                         B) adverb\nC) noun                                                              D) preposition\nসঠিক উত্তর: D) preposition",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.95,
+      "subject_evidence": [
+        "preposition",
+        "verb",
+        "adjective",
+        "adverb",
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 134,
@@ -1869,7 +2420,16 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৩৪. Writing a diary is a very good practice to develop the writing skill. The underlined part is a/an-\nA) noun phrase                                                       B) verbal phrase\nC) adjective phrase                                                  D) adverbial phrase\nসঠিক উত্তর: A) noun phrase",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.95,
+      "subject_evidence": [
+        "phrase",
+        "verb",
+        "adjective",
+        "adverb",
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 135,
@@ -1883,7 +2443,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৩৫. Fill in the blank with the correct word. _____ he lay on the ground groaning.\nA) Injured                                                           B) Injuring\nC) Having injured                                                    D) Be injured\nসঠিক উত্তর: A) Injured",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 136,
@@ -1897,7 +2462,13 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৩৬. Find out the meaning of the following phrase: By and large.\nA) very large                                                        B) on the whole\nC) far away                                                          D) the largest one\nসঠিক উত্তর: B) on the whole",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.87,
+      "subject_evidence": [
+        "phrase",
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 137,
@@ -1911,7 +2482,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৩৭. Choose the best alternative for the underlined. He went back on his promise of voting for me.\nA) withdrew                                                          B) forgot\nC) reinforced                                                        D) support\nসঠিক উত্তর: A) withdrew",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 138,
@@ -1925,7 +2501,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৩৮. 'Let the cat out of the bag' means-\nA) bring out a cat from a bag                                        B) let a cat move at large\nC) reveal a secret carelessly                                        D) take a pre-caucious steps\nসঠিক উত্তর: C) reveal a secret carelessly",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 139,
@@ -1939,7 +2520,17 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৩৯. He is a man to depend on. The underlined part is ____\nA) a noun phrase                                           B) an adjective phrase\nC) an adverbial phrase                                     D) a prepositional phrase\nসঠিক উত্তর: B) an adjective phrase",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.95,
+      "subject_evidence": [
+        "phrase",
+        "preposition",
+        "verb",
+        "adjective",
+        "adverb",
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 140,
@@ -1953,7 +2544,14 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৪০. His dream that he will be a B.C.S cadre finally came true. The underlined part is -\nA) a noun clause                                           B) an adjective clause\nC) an independent clause                                   D) a co-ordinate clause\nসঠিক উত্তর: A) a noun clause",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.95,
+      "subject_evidence": [
+        "adjective",
+        "clause",
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 141,
@@ -1967,7 +2565,13 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৪১. Which of the following is a correct simple sentence?\nA) All that glitters is not gold                           B) All's well that ends well\nC) Do or die                                               D) I saw an old man walking past me\nসঠিক উত্তর: D) I saw an old man walking past me",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.87,
+      "subject_evidence": [
+        "sentence",
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 142,
@@ -1981,7 +2585,13 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৪২. Which is the correct complex form of the sentence? 'A corrupt man cannot win the respect of others.'\nA) A man who is corrupt cannot respect others.             B) A man does not respect others who are corrupt.\nC) A man who is corrupt cannot win the respect of          D) A man who can win the respect of others cannot\nothers.                                                    be corrupt.\nসঠিক উত্তর: C) A man who is corrupt cannot win the respect of others.",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.87,
+      "subject_evidence": [
+        "sentence",
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 143,
@@ -1995,7 +2605,13 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৪৩. Find out the correct positive form of the sentence : 'Who else is the better player than Zaman in the\nteam'?\nA) Is there any other player in this team who is as        B) Who is the best player than Zaman in this team?\ngood as Zaman?\nC) Is there any other players in this team who is as       D) Are there any other player in this team who are as\ngood as Zaman?                                             good as Zaman?\nসঠিক উত্তর: A) Is there any other player in this team who is as good as Zaman?",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.87,
+      "subject_evidence": [
+        "sentence",
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 144,
@@ -2009,7 +2625,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৪৪. Fill in the blank with the correct word: The submarine dipped to avoid ______ by the enemy plane.\nA) see                                                     B) seeing\nC) being seen                                              D) seen\nসঠিক উত্তর: C) being seen",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 145,
@@ -2023,7 +2644,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৪৫. In fear of ______ he escaped elsewhere.\nA) arresting                                               B) arrested\nC) being arrested                                          D) having arrested\nসঠিক উত্তর: C) being arrested",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 146,
@@ -2037,7 +2663,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৪৬. I didn't follow who passed by me. It _____ Shajib.\nA) were                                                    B) must be\nC) might be                                                D) was\nসঠিক উত্তর: C) might be",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 147,
@@ -2051,7 +2682,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৪৭. Samin is my colleague. I _______ him for ten years.\nA) know                                                    B) knew\nC) have known                                              D) have been known\nসঠিক উত্তর: C) have known",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 148,
@@ -2065,7 +2701,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৪৮. The snow swirls ______ the valley.\nA) up                                                     B) in\nC) down                                                   D) through\nসঠিক উত্তর: C) down",
-      "subject": "গাণিতিক যুক্তি ও গণিত"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 149,
@@ -2079,7 +2720,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৪৯. There is a coffee shop ______ the street.\nA) at                                                     B) on\nC) before                                                 D) across\nসঠিক উত্তর: D) across",
-      "subject": "সাধারণ বিজ্ঞান"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 150,
@@ -2093,7 +2739,13 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৫০. Identify the correct sentences:\nA) He has said to me that I will go but you will stay     B) He has told me that he will go but I will stay here\nthere in Dhaka.                                           in Dhaka.\nC) He has told me that I would go but you would stay      D) He has told me that he would go but I would stay\nthere in Dhaka.                                           here in Dhaka.\nসঠিক উত্তর: B) He has told me that he will go but I will stay here in Dhaka.",
-      "subject": "সাধারণ বিজ্ঞান"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.87,
+      "subject_evidence": [
+        "sentence",
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 151,
@@ -2107,7 +2759,13 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৫১. Identify the correct sentences:\nA) The room was darkened by switching off all the         B) The room was darkened switching off all the lights.\nlights.\nC) The room was darkened to switch off all the lights.    D) Switching off all the lights the room was darkened.\nসঠিক উত্তর: A) The room was darkened by switching off all the lights.",
-      "subject": "সাধারণ বিজ্ঞান"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.87,
+      "subject_evidence": [
+        "sentence",
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 152,
@@ -2121,7 +2779,13 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৫২. Identify the correct sentences:\nA) Had you been there on time, you could have had         B) If you had been there on time, you could have the\nthe information.                                          information.\nC) If you had been there on time, you might get the       D) Had been you there, you could have got the\ninformation.                                              information.\nসঠিক উত্তর: A) Had you been there on time, you could have had the information.",
-      "subject": "সাধারণ বিজ্ঞান"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.87,
+      "subject_evidence": [
+        "sentence",
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 153,
@@ -2135,7 +2799,13 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৫৩. Identify the correct sentences:\nA) There are trees on the both sides of the road.         B) There are trees on both the sides of the road.\nC) There are trees, on both side of the road.             D) There are trees on either sides of the road.\nসঠিক উত্তর: B) There are trees on both the sides of the road.",
-      "subject": "সাধারণ বিজ্ঞান"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.87,
+      "subject_evidence": [
+        "sentence",
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 154,
@@ -2149,7 +2819,13 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৫৪. The antonym of 'boisterous' is ______\nA) noisy                                                  B) quit\nC) unruly                                                 D) cheerful\nসঠিক উত্তর: B) quit",
-      "subject": "সাধারণ বিজ্ঞান"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.87,
+      "subject_evidence": [
+        "antonym",
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 155,
@@ -2163,7 +2839,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৫৫. 'Plagiarism means ____\nA) the act of using someones else's idea as one's         B) the act of planning everything beforehand.\nown.\nC) the act of playing a musical instrument.               D) the art of dealing with forgery.\nসঠিক উত্তর: A) the act of using someones else's idea as one's own.",
-      "subject": "সাধারণ বিজ্ঞান"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 156,
@@ -2177,7 +2858,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৫৬. The two cities in A Tale of Two Cities are -\nA) London and Manchester                                 B) London and Paris\nC) Paris and New York                                    D) Paris and Geneva\nসঠিক উত্তর: B) London and Paris",
-      "subject": "সাধারণ বিজ্ঞান"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 157,
@@ -2191,7 +2877,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৫৭. The line 'Frailty, thou name is woman' occurs in Shakespeare's play -\nA) Hamlet                                                B) Macbeth\nC) Othello                                               D) King Lear\nসঠিক উত্তর: A) Hamlet",
-      "subject": "সাধারণ বিজ্ঞান"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 158,
@@ -2205,7 +2896,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৫৮. Who of the following complied an English Dictionary?\nA) Samuel Johnson                                     B) T.S. Eliot\nC) John Dryden                                        D) William Congreve\nসঠিক উত্তর: A) Samuel Johnson",
-      "subject": "সাধারণ বিজ্ঞান"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 159,
@@ -2219,7 +2915,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৫৯. Which is not a poetry form?\nA) Sonnet                                                B) Ballad\nC) Tale                                                  D) Epic\nসঠিক উত্তর: C) Tale",
-      "subject": "সাধারণ বিজ্ঞান"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 160,
@@ -2233,7 +2934,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৬০. 'I am a man more sinned against than sinning'. This is uttered by___\nA) Horatio                                               B) Hamlet\nC) King Lear                                             D) Macbeth\nসঠিক উত্তর: C) King Lear",
-      "subject": "সাধারণ বিজ্ঞান"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 161,
@@ -2247,7 +2953,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৬১. Which event influenced the literature of the Romantic period?\nA) French Revolution                                     B) Industrial Revolution\nC) Russian Revolution                                    D) Hundred Years' War\nসঠিক উত্তর: A) French Revolution",
-      "subject": "সাধারণ বিজ্ঞান"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 162,
@@ -2261,7 +2972,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৬২. The author of A Farewell to Arms is -\nA) Somerset Maugham                                      B) Ernest Hemingway\nC) D. H. Lawrence                                        D) Jane Austen\nসঠিক উত্তর: B) Ernest Hemingway",
-      "subject": "সাধারণ বিজ্ঞান"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 163,
@@ -2275,7 +2991,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৬৩. Who is the most famous satirist in English literature?\nA) Alexander Pope                                        B) Jonathan Swift\nC) John Dryden                                           D) William Wordsworth\nসঠিক উত্তর: B) Jonathan Swift",
-      "subject": "সাধারণ বিজ্ঞান"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 164,
@@ -2289,7 +3010,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৬৪. Which period is known as \"The Golden Age of English Literature\"?\nA) The Victorian Age                                     B) The Elizabethan Age\nC) The Eighteen century                                  D) The Restoration period\nসঠিক উত্তর: B) The Elizabethan Age",
-      "subject": "কম্পিউটার ও আইসিটি"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 165,
@@ -2303,7 +3029,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৬৫. Which novel is written by an Indian novelist?\nA) The Ministry of Utmost Happiness                      B) The Return of the Native\nC) Things Fall Apart                                     D) Heart of Darkness\nসঠিক উত্তর: A) The Ministry of Utmost Happiness",
-      "subject": "কম্পিউটার ও আইসিটি"
+      "subject": "ইংরেজি",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "english_title_or_stem"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 166,
@@ -2317,7 +3048,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৬৬. বাংলা ভাষায় কোন স্বরধ্বনি উচ্চারণকালে জিহ্বা উচ্চ অবস্থানে থাকে?\nক) আ                                                          খ) এ\nগ) উ                                                          ঘ) ও\nসঠিক উত্তর: গ) উ",
-      "subject": "কম্পিউটার ও আইসিটি"
+      "subject": "বাংলা",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "ধ্বনি"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 167,
@@ -2331,7 +3067,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৬৭. বাংলা শব্দ ভাণ্ডারে অনার্য জাতির ব্যবহৃত শব্দ -\nক) তৎসম                                                       খ) তদ্ভব\nগ) দেশি                                                       ঘ) বিদেশি\nসঠিক উত্তর: গ) দেশি",
-      "subject": "কম্পিউটার ও আইসিটি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 168,
@@ -2345,7 +3084,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৬৮. 'ধ্বনিবিজ্ঞান ও বাংলা ধ্বনিতত্ত্ব' গ্রন্থের রচয়িতা -\nক) মুহম্মদ আবদুল হাই                                          খ) মুহম্মদ শহীদুল্লাহ্\nগ) মুনীর চৌধুরী                                               ঘ) মুহম্মদ এনামুল হক\nসঠিক উত্তর: ক) মুহম্মদ আবদুল হাই",
-      "subject": "কম্পিউটার ও আইসিটি"
+      "subject": "বাংলা",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "ধ্বনি"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 169,
@@ -2359,7 +3103,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৬৯. বাংলা বর্ণমালায় যৌগিক স্বর কয়টি?\nক) ১টি                                                        খ) ২টি\nগ) ৩টি                                                        ঘ) ৪টি\nসঠিক উত্তর: খ) ২টি",
-      "subject": "কম্পিউটার ও আইসিটি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 170,
@@ -2373,7 +3120,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৭০. যোগরূঢ় শব্দ কোনটি?\nক) কলম                                                        খ) মলম\nগ) বাঁশি                                                      ঘ) শাখামৃগ\nসঠিক উত্তর: ঘ) শাখামৃগ",
-      "subject": "কম্পিউটার ও আইসিটি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 171,
@@ -2387,7 +3137,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৭১. উপসর্গযুক্ত শব্দ -\nক) বিদ্যা                                                     খ) বিদ্রোহী\nগ) বিষয়                                                      ঘ) বিপুল\nসঠিক উত্তর: খ) বিদ্রোহী",
-      "subject": "কম্পিউটার ও আইসিটি"
+      "subject": "বাংলা",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "উপসর্গ"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 172,
@@ -2401,7 +3156,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৭২. বিভক্তিযুক্ত শব্দ কোনটি?\nক) সরোবরে                                                     খ) চশমা\nগ) সরোজ                                                       ঘ) চম্পক\nসঠিক উত্তর: ক) সরোবরে",
-      "subject": "কম্পিউটার ও আইসিটি"
+      "subject": "বাংলা",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "বিভক্তি"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 173,
@@ -2415,7 +3175,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৭৩. কোনটি প্রত্যয়-সাধিত শব্দ?\nক) ভাইবোন                                                     খ) রাজপথ\nগ) বকলম                                                       ঘ) ঐকিক\nসঠিক উত্তর: ঘ) ঐকিক",
-      "subject": "কম্পিউটার ও আইসিটি"
+      "subject": "বাংলা",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "প্রত্যয়"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 174,
@@ -2429,7 +3194,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৭৪. 'শিরশ্ছেদ' শব্দের সন্ধিবিচ্ছেদ -\nক) শির + ছেদ                                                  খ) শিরঃ + ছেদ\nগ) শিরশ্ + ছেদ                                                ঘ) শির + উচ্ছেদ\nসঠিক উত্তর: খ) শিরঃ + ছেদ",
-      "subject": "কম্পিউটার ও আইসিটি"
+      "subject": "বাংলা",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "সন্ধি"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 175,
@@ -2443,7 +3213,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৭৫. 'নীলকর' কোন সমাসের দৃষ্টান্ত?\nক) দ্বন্দ্ব                                                   খ) বহুব্রীহি\nগ) নিত্য                                                      ঘ) উপপদ তৎপুরুষ\nসঠিক উত্তর: ঘ) উপপদ তৎপুরুষ",
-      "subject": "কম্পিউটার ও আইসিটি"
+      "subject": "বাংলা",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "সমাস"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 176,
@@ -2457,7 +3232,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৭৬. 'pedagogy' শব্দের পরিভাষা -\nক) সহশিক্ষা                                                     খ) নারীশিক্ষা\nগ) শিক্ষাতত্ত্ব                                                 ঘ) শিক্ষানীতি\nসঠিক উত্তর: গ) শিক্ষাতত্ত্ব",
-      "subject": "কম্পিউটার ও আইসিটি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 177,
@@ -2471,7 +3249,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৭৭. 'বঙ্কিম' এর বিপরীত শব্দ কোনটি?\nক) বন্ধু র                                                      খ) অসম\nগ) সুষম                                                         ঘ) ঋজু\nসঠিক উত্তর: ঘ) ঋজু",
-      "subject": "কম্পিউটার ও আইসিটি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 178,
@@ -2485,7 +3266,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৭৮. বাংলা একাডেমির 'প্রমিত বাংলা বানানের নিয়ম' কত সালে প্রণীত হয়?\nক) ১৯৯০                                                      খ) ১৯৯২\nগ) ১৯৯৪                                                      ঘ) ১৯৯৬\nসঠিক উত্তর: খ) ১৯৯২",
-      "subject": "কম্পিউটার ও আইসিটি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 179,
@@ -2499,7 +3283,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৭৯. কোন বানানটি শুদ্ধ?\nক) মুলো                                                         খ) মুলা\nগ) ধুলি                                                         ঘ) ধূলো\nসঠিক উত্তর: খ) মুলা",
-      "subject": "নৈতিকতা ও সুশাসন"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 180,
@@ -2513,7 +3300,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৮০. 'নদী'-র সমার্থক শব্দ কোনটি?\nক) সিন্ধু                                                       খ) হিল্লোল\nগ) তটিনী                                                        ঘ) নির্ঝর\nসঠিক উত্তর: গ) তটিনী",
-      "subject": "নৈতিকতা ও সুশাসন"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 181,
@@ -2527,7 +3317,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৮১. চর্যাপদের কবিরা ছিলেন -\nক) মহাঘানী বৌদ্ধ                                                খ) বজ্রঘানী বৌদ্ধ\nগ) বাউল                                                         ঘ) সহজঘানী বৌদ্ধ\nসঠিক উত্তর: ঘ) সহজঘানী বৌদ্ধ",
-      "subject": "নৈতিকতা ও সুশাসন"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 182,
@@ -2541,7 +3334,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৮২. 'শূন্যপূরাণের' রচয়িতা -\nক) রামাই পণ্ডিত                                                 খ) হলায়ূধ মিশ্র\nগ) কাহ্নপা                                                      ঘ) কু ক্কু রীপা\nসঠিক উত্তর: ক) রামাই পণ্ডিত",
-      "subject": "নৈতিকতা ও সুশাসন"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 183,
@@ -2555,7 +3351,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৮৩. বাংলা সাহিত্যের ইতিহাসে কাঁকিল্যা গ্রাম কেন উল্লেখযোগ্য?\nক) শ্রীচৈতন্যদেবের জন্মস্থান                                    খ) বড়ু চণ্ডীদাসের জন্মস্থান\nগ) চর্যাপদের প্রাপ্তিস্থান                                      ঘ) শ্রীকৃ ষ্ণকীর্ত্ত ন কাব্যের প্রাপ্তিস্থান\nসঠিক উত্তর: ঘ) শ্রীকৃ ষ্ণকীর্ত্ত ন কাব্যের প্রাপ্তিস্থান",
-      "subject": "নৈতিকতা ও সুশাসন"
+      "subject": "বাংলা",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "বাংলা সাহিত্যে"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 184,
@@ -2569,7 +3370,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৮৪. 'যে সবে বঙ্গেত জন্মি হিংসে বঙ্গবাণী। সে সব কাহার জন্ম নির্ণয় ন জানি।।' - কবিতাংশটি কোন কাব্যের অন্তর্গত?\nক) নূরনামা                                                      খ) নসিহতনামা\nগ) মধুমালতী                                                     ঘ) ইউসুফ-জুলেখা\nসঠিক উত্তর: ক) নূরনামা",
-      "subject": "নৈতিকতা ও সুশাসন"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 185,
@@ -2583,7 +3387,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৮৫. আলাওল কোন শতাব্দীর কবি?\nক) পঞ্চদশ                                                       খ) ষোড়শ\nগ) সপ্তদশ                                                       ঘ) অষ্টাদশ\nসঠিক উত্তর: গ) সপ্তদশ",
-      "subject": "নৈতিকতা ও সুশাসন"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 186,
@@ -2597,7 +3404,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৮৬. কোন বাংলা গানকে ইউনেস্কো Heritage of Humanity অভিধায় ভূ ষিত করেছে?\nক) রবীন্দ্র সংগীত                                                   খ) নজরুল সংগীত\nগ) ভাটিয়ালি গান                                                    ঘ) বাউল গান\nসঠিক উত্তর: ঘ) বাউল গান",
-      "subject": "নৈতিকতা ও সুশাসন"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 187,
@@ -2611,7 +3421,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৮৭. চন্ডীচরণ মুন্সী কে?\nক) শ্রীরামপুর মিশনের লিপিকর                                         খ) ফোর্ট উইলিয়াম কলেজের পণ্ডিত\nগ) কেরী সাহেবের মুন্সী গ্রন্থের রচয়িতা                             ঘ) সমাচার চন্দ্রিকা পত্রিকার সম্পাদক\nসঠিক উত্তর: খ) ফোর্ট উইলিয়াম কলেজের পণ্ডিত",
-      "subject": "নৈতিকতা ও সুশাসন"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 188,
@@ -2625,7 +3438,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৮৮. 'রত্নপরীক্ষা' গ্রন্থের রচয়িতা -\nক) রামমোহন রায়                                                     খ) অক্ষয়কু মার দত্ত\nগ) ঈশ্বরচন্দ্র বিদ্যাসাগর                                           ঘ) রাধানাথ শিকদার\nসঠিক উত্তর: গ) ঈশ্বরচন্দ্র বিদ্যাসাগর",
-      "subject": "নৈতিকতা ও সুশাসন"
+      "subject": "ভূ গোল ও পরিবেশ",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "সাগর"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 189,
@@ -2639,7 +3457,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৮৯. স্বর্ণকু মারী দেবীর পিতার নাম -\nক) দ্বারকানাথ ঠাকু র                                                খ) দেবেন্দ্রনাথ ঠাকু র\nগ) রথীন্দ্রনাথ ঠাকু র                                               ঘ) প্রমথ চৌধুরী\nসঠিক উত্তর: খ) দেবেন্দ্রনাথ ঠাকু র",
-      "subject": "আন্তর্জাতিক বিষয়াবলি"
+      "subject": "বাংলা",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "বর্ণ"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 190,
@@ -2653,7 +3476,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৯০. ভীষ্মদেব খোশনবীশ বঙ্কিমচন্দ্র চট্টোপাধ্যায়ের কোন গ্রন্থের চরিত্র?\nক) কমলাকান্ত                                                        খ) লোকরহস্য\nগ) মুচিরাম গুড়ের জীবনচরিত                                          ঘ) যুগলাঙ্গুরীয়\nসঠিক উত্তর: ক) কমলাকান্ত",
-      "subject": "আন্তর্জাতিক বিষয়াবলি"
+      "subject": "বাংলা",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "বঙ্কিমচন্দ্র"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 191,
@@ -2667,7 +3495,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৯১. দীনবন্ধু মিত্রের 'নীলদর্পণ' নাটকের ইংরেজি অনুবাদক -\nক) জশুয়া মার্শম্যান                                                খ) ডেভিড হেয়ার\nগ) ঈশ্বরচন্দ্র বিদ্যাসাগর                                           ঘ) মাইকেল মধুসূদন দত্ত\nসঠিক উত্তর: ঘ) মাইকেল মধুসূদন দত্ত",
-      "subject": "আন্তর্জাতিক বিষয়াবলি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 192,
@@ -2681,7 +3512,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৯২. রঞ্জন চরিত্রটি রবীন্দ্রনাথ ঠাকু রের কোন নাটকের?\nক) বিসর্জ ন                                                         খ) রক্তকরবী\nগ) মুক্তধারা                                                        ঘ) ডাকঘর\nসঠিক উত্তর: খ) রক্তকরবী",
-      "subject": "আন্তর্জাতিক বিষয়াবলি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 193,
@@ -2695,7 +3529,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৯৩. 'তৈল' প্রবন্ধটি লিখেছেন -\nক) সুকু মার রায়                                                    খ) রমেশচন্দ্র মজুমদার\nগ) শিবনারায়ণ রায়                                                  ঘ) হরপ্রসাদ শাস্ত্রী\nসঠিক উত্তর: ঘ) হরপ্রসাদ শাস্ত্রী",
-      "subject": "আন্তর্জাতিক বিষয়াবলি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 194,
@@ -2709,7 +3546,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৯৪. \"নাম রেখেছি কোমল গান্ধার\" কাব্যের রচয়িতা -\nক) রবীন্দ্রনাথ ঠাকু র                                               খ) বিষ্ণু দে\nগ) অমিয় চক্রবর্তী                                                  ঘ) প্রেমেন্দ্র মিত্র\nসঠিক উত্তর: খ) বিষ্ণু দে",
-      "subject": "আন্তর্জাতিক বিষয়াবলি"
+      "subject": "বাংলা",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "রবীন্দ্রনাথ"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 195,
@@ -2723,7 +3565,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৯৫. 'ও মন রমজানের ঐ রোজার শেষে এলো খুশির ঈদ' -গানটির রচয়িতা -\nক) কাজী নজরুল ইসলাম                                                 খ) গোলাম মোস্তফা\nগ) জসীমউদ্ দীন                                                      ঘ) আব্বাস উদ্দীন আহমদ\nসঠিক উত্তর: ক) কাজী নজরুল ইসলাম",
-      "subject": "আন্তর্জাতিক বিষয়াবলি"
+      "subject": "বাংলা",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "নজরুল"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 196,
@@ -2737,7 +3584,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৯৬. শামসুর রাহমানের রচিত উপন্যাস -\nক) পতঙ্গ পিঞ্জর                                          খ) প্রেম একটি লাল গোলাপ\nগ) রৌদ্র করোটিতে                                         ঘ) অদ্ভু ত আঁধার এক\nসঠিক উত্তর: ঘ) অদ্ভু ত আঁধার এক",
-      "subject": "আন্তর্জাতিক বিষয়াবলি"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 197,
@@ -2751,7 +3601,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৯৭. সেলিম আল দীনের নাটকে অনুসৃত শিল্পতত্ত্ব -\nক) অস্তিত্ববাদ                                           খ) অভিব্যক্তিবাদ\nগ) পরাবাস্তববাদ                                          ঘ) দ্বৈতাদ্বৈতবাদ\nসঠিক উত্তর: ঘ) দ্বৈতাদ্বৈতবাদ",
-      "subject": "মানসিক দক্ষতা ও অ্যানালিটিক্যাল"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     },
     {
       "question_number": 198,
@@ -2765,7 +3618,12 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৯৮. 'পৃথক পালঙ্ক' কাব্যগ্রন্থের কবি -\nক) আল মাহমুদ                                             খ) রফিক আজাদ\nগ) আবুল হাসান                                            ঘ) আবুল হোসেন\nসঠিক উত্তর: গ) আবুল হাসান",
-      "subject": "মানসিক দক্ষতা ও অ্যানালিটিক্যাল"
+      "subject": "বাংলা",
+      "subject_confidence": 0.71,
+      "subject_evidence": [
+        "কাব্যগ্রন্থ"
+      ],
+      "subject_review_required": false
     },
     {
       "question_number": 199,
@@ -2779,7 +3637,10 @@
       "explanation": "",
       "review_status": "needs_human_review",
       "raw_block": "১৯৯. কোন গল্পকারের গল্পে ম্যাজিক রিয়েলিজমের প্রতিফলন ঘটেছে?\nক) জ্যোতিপ্রকাশ দত্ত                                     খ) রিজিয়া রহমান\nগ) শহীদুল জহির                                           ঘ) দিলারা হাশেম\nসঠিক উত্তর: গ) শহীদুল জহির",
-      "subject": "মানসিক দক্ষতা ও অ্যানালিটিক্যাল"
+      "subject": "বিষয় শনাক্ত হয়নি",
+      "subject_confidence": 0.0,
+      "subject_evidence": [],
+      "subject_review_required": true
     }
   ]
 }

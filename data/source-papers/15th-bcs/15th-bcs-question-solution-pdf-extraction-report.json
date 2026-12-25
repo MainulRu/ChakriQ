@@ -7,7 +7,7 @@
   "structured_parse_source": "native",
   "complete_four_option_questions": 100,
   "questions_with_answer_key": 100,
-  "subject_detection": "explicit_subject_distribution",
+  "subject_detection": "question_level_keyword_classifier_with_manual_review",
   "subject_distribution": [
     {
       "subject": "বাংলা",
@@ -38,7 +38,7 @@
       "question_count": 1
     }
   ],
-  "questions_with_subject": 100,
+  "questions_with_subject": 62,
   "outputs": [
     "data/source-papers/15th-bcs/15th-bcs-question-solution-pdf.txt",
     "data/source-papers/15th-bcs/15th-bcs-question-solution-pdf-ocr.txt",

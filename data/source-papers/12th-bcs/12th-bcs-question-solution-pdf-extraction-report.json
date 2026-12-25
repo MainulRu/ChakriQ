@@ -7,7 +7,7 @@
   "structured_parse_source": "native",
   "complete_four_option_questions": 98,
   "questions_with_answer_key": 99,
-  "subject_detection": "explicit_subject_distribution",
+  "subject_detection": "question_level_keyword_classifier_with_manual_review",
   "subject_distribution": [
     {
       "subject": "বাংলা",
@@ -30,7 +30,7 @@
       "question_count": 13
     }
   ],
-  "questions_with_subject": 99,
+  "questions_with_subject": 54,
   "outputs": [
     "data/source-papers/12th-bcs/12th-bcs-question-solution-pdf.txt",
     "data/source-papers/12th-bcs/12th-bcs-question-solution-pdf-ocr.txt",
