@@ -518,3 +518,18 @@ Backup base: \`backup/before-bangla-topic-mapping-2026-12-26\`
 PDF-এর প্রশ্ন ৮৭৪ ও ৮৭৫ শেষের group-এর একই প্রশ্ন; একটিমাত্র question record রেখে দুই exam appearance সংরক্ষণ করা উচিত। অন্য পাঁচটি group-ও একাধিক exam appearance হিসেবে link করতে হবে, নতুন MCQ হিসেবে duplicate করা যাবে না।
 
 **নীতি:** answer letter নয়, নির্বাচিত answer option-এর text তুলনা করতে হবে। option order আলাদা হলে answer text একই থাকলে সেটি conflict নয়। একই প্রশ্নের BCS reference একাধিক হলে একটি canonical question record এবং সব exam reference রাখতে হবে।
+
+
+### ১৩.৮ PDF serial বনাম BCS question number — গুরুত্বপূর্ণ সংশোধন
+
+আগের ১৩.১-এ “প্রশ্ন নম্বর ১–১,০২১ unique” বলা হয়েছিল; এটি নির্ভুল বর্ণনা নয়। PDF-এর selectable text/custom font mapping এবং OCR কিছু printed digit ভুল পড়ছে। যেমন page ৪৪৩-এর দৃশ্যমান serial ৯০৩/৯০৪ হলেও native text extraction সেটিকে ৯০৪/৯০৫ হিসেবে তুলেছিল; OCR-ও কিছু ক্ষেত্রে ১০৩/১০৪ পড়েছে। তাই extracted digit-কে নির্ভরযোগ্য ID ধরা যাবে না।
+
+এখন থেকে তিনটি পরিচয় আলাদা থাকবে:
+
+- \`pdf_sequence\`: PDF-এর ১,০২১টি question block-এর দৃশ্যমান reading order অনুযায়ী ১–১,০২১ serial। এটি আমাদের তৈরি source-position ID; PDF-এর embedded unique ID নয়।
+- \`exam_slug\`: প্রশ্নের পাশে থাকা BCS exam badge, যেমন \`36th_bcs\`।
+- \`bcs_question_ref\`: BCS JSON-এর প্রকৃত \`question_number\` ব্যবহার করে তৈরি reference, যেমন \`36th_bcs_q103\`।
+
+Topic range-গুলো \`pdf_sequence\`-এর ওপর ভিত্তি করে; এগুলো BCS JSON-এর \`question_number\` নয়। \`bn_pdf_q0001\`-এর মতো PDF source ID-ও sequence থেকে তৈরি হবে। Native text-এর আগের \`question_number\` field-কে unique বা authoritative ID হিসেবে ব্যবহার করা যাবে না।
+
+**যা এখনো ঠিক আছে:** ৪৪টি topic heading-এর count যোগফল ১,০২১; প্রতিটি heading segment-এ question block count-ও তার printed count-এর সঙ্গে মিলে। ফলে ৮ chapter/৪৪ topic-এর sequence range ঠিক আছে। তবে mapping JSON-এর field name-এ \`question_range\` বদলে \`pdf_sequence_range\` করতে হবে।
