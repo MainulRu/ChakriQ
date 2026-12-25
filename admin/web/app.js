@@ -770,6 +770,7 @@ function renderAdminPreviousQuestions(){
  previousExamGroups=[...groupsMap.values()];
  const summary=$("#previousQuestionSummary");if(summary)summary.textContent=previousQuestionCache.length.toLocaleString("bn-BD")+"টি প্রকাশিত প্রশ্ন · "+new Set(previousQuestionCache.map(previousExamKey)).size.toLocaleString("bn-BD")+"টি পরীক্ষার সেট · ফিল্টারে "+rows.length.toLocaleString("bn-BD")+"টি প্রশ্ন / "+previousExamGroups.length.toLocaleString("bn-BD")+"টি সেট";
  const optionLabels={A:"ক",B:"খ",C:"গ",D:"ঘ"};
+ const permissions=reviewPermissions();
  const readKey="chakriq-read-questions";let readSet=new Set();try{readSet=new Set(JSON.parse(localStorage.getItem(readKey)||"[]"))}catch(_){}
  const subjectsInList=[...new Set(rows.map(q=>String(q.subjectId||q.subject||"unknown")))];
  const subjectTabs='<div class="cq-question-filters"><nav class="cq-question-subjects" aria-label="বিষয় ফিল্টার"><button class="active" data-admin-qsubject="all">সব</button>'+subjectsInList.map(id=>'<button data-admin-qsubject="'+esc(id)+'">'+esc(adminSubjectLabels[id]||rows.find(q=>String(q.subjectId||q.subject||"unknown")===id)?.subject||id)+'</button>').join("")+'</nav><nav class="cq-read-tabs" aria-label="পঠিত প্রশ্ন ফিল্টার"><button class="active" data-admin-read-filter="all">All</button><button data-admin-read-filter="read">Read</button><button data-admin-read-filter="unread">Unread</button></nav></div>';
@@ -778,7 +779,7 @@ function renderAdminPreviousQuestions(){
   const options=["A","B","C","D"].map(k=>'<div class="answer-option"><span class="option-key">'+optionLabels[k]+'</span>'+adminFormatMathHTML(opts[k]??opts[k.toLowerCase()]??"")+'</div>').join("");
   const historyItem=e=>'<div class="cq-exam-history-item">'+esc(adminExamText(e))+'</div>';
   const history=shown.length?shown.map(historyItem).join("")+(extra?'<div data-admin-extra-exams hidden>'+appearances.slice(3).map(historyItem).join("")+'</div><button class="cq-more-exams" type="button" data-admin-more-exams aria-expanded="false">+ আরও '+extra.toLocaleString("bn-BD")+' টি পরীক্ষা</button>':""):'<div class="cq-exam-history-empty">পরীক্ষার তথ্য যোগ করা হয়নি</div>';
-  return '<article class="mcq-card cq-bank-mcq" data-prev-card="'+esc(q.id)+'" data-subject="'+esc(String(q.subjectId||q.subject||"unknown"))+'" data-read="'+(readSet.has(q.id)?"read":"unread")+'"><div class="cq-mcq-top"><span class="cq-question-number">'+(i+1).toLocaleString("bn-BD")+'.</span><span class="cq-appearance-count">📌 '+appearances.length.toLocaleString("bn-BD")+' টি পরীক্ষায়</span><div class="cq-mcq-admin-actions"><button type="button" class="cq-mcq-edit" data-prev-edit="'+esc(q.id)+'">✎ Edit</button>'+'<button type="button" class="secondary" data-prev-review="'+esc(q.id)+'">পর্যালোচনা</button><button type="button" class="danger" data-prev-delete="'+esc(q.id)+'">মুছুন</button></div></div><h3 class="cq-question-title">'+adminFormatMathHTML(q.questionText||"")+'</h3><div class="cq-question-content"><div class="answer-list">'+options+'</div><div class="answer-feedback"></div><section class="cq-exam-history"><h4>📋 যে পরীক্ষায় এসেছে:</h4>'+history+'</section></div></article>';
+  return '<article class="mcq-card cq-bank-mcq" data-prev-card="'+esc(q.id)+'" data-subject="'+esc(String(q.subjectId||q.subject||"unknown"))+'" data-read="'+(readSet.has(q.id)?"read":"unread")+'"><div class="cq-mcq-top"><span class="cq-question-number">'+(i+1).toLocaleString("bn-BD")+'.</span><span class="cq-appearance-count">📌 '+appearances.length.toLocaleString("bn-BD")+' টি পরীক্ষায়</span><div class="cq-mcq-admin-actions">'+(permissions.canEdit?'<button type="button" class="cq-mcq-edit" data-prev-edit="'+esc(q.id)+'">✎ Edit</button>':"")+(permissions.canVerify?'<button type="button" class="cq-mcq-review" data-prev-review="'+esc(q.id)+'">পর্যালোচনা</button>':"")+(permissions.canDelete?'<button type="button" class="cq-mcq-delete" data-prev-delete="'+esc(q.id)+'">মুছুন</button>':"")+'</div></div><h3 class="cq-question-title">'+adminFormatMathHTML(q.questionText||"")+'</h3><div class="cq-question-content"><div class="answer-list">'+options+'</div><div class="answer-feedback"></div><section class="cq-exam-history"><h4>📋 যে পরীক্ষায় এসেছে:</h4>'+history+'</section></div></article>';
  }).join("");
  box.innerHTML=questionCards?subjectTabs+'<div class="cq-question-stack">'+questionCards+'</div>':previousBankScope.type==="none"?'<div class="empty">শিক্ষার্থীর মতো প্রশ্ন দেখতে উপরের প্রশ্ন ব্যাংক থেকে পরীক্ষা, প্রতিষ্ঠান, বিষয় বা অধ্যায় নির্বাচন করুন।</div>':'<div class="empty">এই ফিল্টারে কোনো বিগত প্রশ্ন পাওয়া যায়নি।</div>';
  const mathScript=document.getElementById("adminMathJax");const renderAdminMath=()=>window.MathJax?.typesetPromise?.([box]).catch(e=>console.warn("Math rendering failed",e));if(window.MathJax?.typesetPromise)renderAdminMath();else mathScript?.addEventListener("load",renderAdminMath,{once:true});
@@ -799,16 +800,29 @@ function renderAdminPreviousQuestions(){
   const observer=typeof ResizeObserver!=="undefined"?new ResizeObserver(sync):null;observer?.observe(rail);observer?.observe(subjectNav);requestAnimationFrame(sync);
  }
  box.querySelectorAll("[data-prev-review]").forEach(b=>b.onclick=async()=>{
+  if(!reviewPermissions().canVerify){alert("প্রশ্ন পর্যালোচনার অনুমতি নেই।");return}
   if(!confirm("প্রশ্নটি পর্যালোচনার জন্য পাঠাবেন?"))return;
-  try{await db.collection("questions").doc(b.dataset.prevReview).update({status:"review",updatedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:user.uid});await syncDashboardDoc("questions",b.dataset.prevReview,{status:"review"});await loadAdminPreviousQuestions();await loadReview()}
-  catch(e){alert("পর্যালোচনায় পাঠানো যায়নি: "+e.message)}
+  b.disabled=true;
+  try{
+   const id=b.dataset.prevReview;
+   await db.collection("questions").doc(id).update({status:"review",updatedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:user.uid});
+   await syncDashboardDoc("questions",id,{status:"review"});
+   await removeMirroredQuestions([id]);
+   await loadAdminPreviousQuestions();await loadReview();
+  }catch(e){alert("পর্যালোচনায় পাঠানো যায়নি: "+e.message);b.disabled=false}
  });
  box.querySelectorAll("[data-prev-delete]").forEach(b=>b.onclick=async()=>{
+  if(!reviewPermissions().canDelete){alert("প্রশ্ন মুছে ফেলার অনুমতি নেই।");return}
   if(!confirm("প্রশ্ন ও তার উত্তর স্থায়ীভাবে মুছে ফেলবেন?"))return;
-  try{const id=b.dataset.prevDelete,batch=db.batch();batch.delete(db.collection("questions").doc(id));batch.delete(db.collection("questionAnswers").doc(id));await batch.commit();await removeMirroredQuestions([id]);await syncDashboardDoc("questions",id,null,"delete");await loadAdminPreviousQuestions()}
-  catch(e){alert("মুছে ফেলা যায়নি: "+e.message)}
+  b.disabled=true;
+  try{
+   const id=b.dataset.prevDelete,batch=db.batch();
+   batch.delete(db.collection("questions").doc(id));batch.delete(db.collection("questionAnswers").doc(id));
+   await batch.commit();await removeMirroredQuestions([id]);await syncDashboardDoc("questions",id,null,"delete");await loadAdminPreviousQuestions();
+  }catch(e){alert("মুছে ফেলা যায়নি: "+e.message);b.disabled=false}
  });
  box.querySelectorAll("[data-prev-edit]").forEach(b=>b.onclick=async()=>{
+  if(!reviewPermissions().canEdit){alert("প্রশ্ন সম্পাদনার অনুমতি নেই।");return}
   const q=previousQuestionCache.find(x=>x.id===b.dataset.prevEdit),card=b.closest("[data-prev-card]");if(!q||!card)return;
   const existing=card.querySelector(".previous-inline-editor");if(existing){existing.remove();b.textContent="✎ Edit";return}
   card.querySelectorAll(".previous-inline-editor").forEach(x=>x.remove());
