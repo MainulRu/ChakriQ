@@ -64,3 +64,45 @@ Run against a non-production test project or isolated test collection:
 - Verify that questions after document 1,000 remain reachable and no duplicate/missing records appear across cursor boundaries.
 - Verify previous-exam grouping when questions have multiple exam appearances.
 - Test with a low-memory Android device and a throttled network.
+
+
+## PDF-to-CSV subject detection history (2026-12-26)
+
+This section records the read-only investigation comparing the earlier subject-assignment implementation with the later classifier changes. No extraction code was changed as part of this investigation.
+
+### Commit history and behavior
+
+1. **`857a2e7` — Add subject classification to all PDF question exports (2026-12-22).**
+   - Added `extract_subject_distribution(raw_text)`, which looks for a heading similar to “বিষয় অনুযায়ী প্রশ্ন” and reads subject/count rows such as “বাংলা ২৬টি”.
+   - Added `assign_subjects(...)` that assigned each subject to a consecutive slice of parsed questions, but only when the sum of the listed subject counts exactly matched the number of parsed questions.
+   - If the count total did not match, every question was assigned the placeholder `বিষয় শনাক্ত হয়নি`.
+   - Important limitation: this implementation assumed the paper's questions were arranged in the same consecutive subject order as the summary counts. A subject/count summary alone does not prove that question order.
+
+2. **`1c2482b` — Fix positional subject assignment in PDF extraction (2026-12-25).**
+   - Replaced the positional assignment approach because subject/count summaries describe totals, not necessarily the order of questions in the paper.
+   - Added question-level subject rules and `classify_question_subject(question)`, examining the question and its four options for subject clues.
+   - Ambiguous or weak matches were intentionally left as `বিষয় শনাক্ত হয়নি` for review rather than guessed.
+
+3. **`5e516a8` and subsequent commits (2026-12-25).**
+   - Replaced fragile regular-expression rule definitions with a keyword-based classifier.
+   - Follow-up commits refined classification and reduced false positives:
+     - `79c3925`: prevent substring false positives in Bangla subject detection.
+     - `fdd8c60`: improve conservative question subject classification.
+     - `5917b25`: correct English literature classifier keyword.
+   - These changes favor conservative classification; questions without sufficiently strong keyword evidence can remain unclassified.
+
+### Why the 19th and 20th BCS results differ
+
+- The extracted source text for both papers contains a “বিষয় অনুযায়ী প্রশ্ন” summary, but the actual question sequence is mixed across subjects. For example, the 19th BCS starts with questions about livestock, Bangladesh geography and the World Bank; the 20th starts with Bangla grammar/language questions. The summary counts therefore cannot safely be applied as consecutive blocks.
+- The current classifier is question-level and keyword-based. It can miss questions when OCR splits words or when a question does not contain one of the configured subject clues.
+- The 19th and 20th extraction reports show `subject_detection: question_level_keyword_classifier_with_manual_review`. Their `questions_with_subject` values are 29/50 and 37/97 respectively. The reports' subject-distribution totals should not be treated as per-question assignments.
+- The user reports that the 48th BCS conversion successfully identified subjects. The exact 48th BCS PDF and its generated output were not present in the inspected `data/source-papers` and `data/question-csv` paths during this investigation, so the precise 48th run and its input layout have not yet been independently reproduced. Do not claim its exact detection route until its source PDF/output or workflow artifact is available.
+
+### Recommended direction (not implemented)
+
+- Keep question-level classification for mixed-order papers.
+- Use summary-count positional assignment only when the PDF itself provides reliable evidence that questions are grouped consecutively by subject; matching totals alone is insufficient.
+- Improve OCR text normalization before keyword matching (including broken Bengali word spacing), expand/test subject clues against labelled examples, and retain a manual-review fallback for uncertain questions.
+- Add regression fixtures for the 48th BCS example and mixed-order 19th/20th BCS papers. Compare per-question subject labels, not only aggregate counts.
+- Before changing the classifier, recover the exact 48th BCS source PDF and its corresponding CSV/report to determine which path produced the successful result.
+
