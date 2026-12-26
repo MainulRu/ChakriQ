@@ -556,7 +556,7 @@ async function adminRoleRequest(req:Request,env:Env){
 
 
 
-async function ensureUniversalReviewSchema(db:D1Database){
+// Additive, isolated schema for the BCS-only Universal DB review workflow.\nasync function ensureUniversalReviewSchema(db:D1Database){
  const sql=[
  `CREATE TABLE IF NOT EXISTS universal_questions(id TEXT PRIMARY KEY,identity_hash TEXT NOT NULL UNIQUE,payload_json TEXT NOT NULL,status TEXT NOT NULL CHECK(status IN ('draft','review','published')),created_at TEXT NOT NULL,updated_at TEXT NOT NULL)`,
  `CREATE INDEX IF NOT EXISTS idx_universal_questions_status ON universal_questions(status)`,
