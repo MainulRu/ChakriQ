@@ -8,12 +8,17 @@ on:
       - 'data/input-docx/input/**'
       - '.github/workflows/bangla-qbank-docx.yml'
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: docx-output
+  cancel-in-progress: false
 jobs:
   extract:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: feature/bangla-qbank-pdf-automation
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -25,3 +30,15 @@ jobs:
           name: bangla-qbank-docx-review-${{ github.run_number }}
           path: data/input-docx/output/
           if-no-files-found: error
+      - name: Commit output to feature branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/input-docx/output/
+          if git diff --cached --quiet; then
+            echo "Output unchanged"
+            exit 0
+          fi
+          git commit -m "Update DOCX review output [skip ci]"
+          git pull --rebase origin feature/bangla-qbank-pdf-automation
+          git push origin HEAD:feature/bangla-qbank-pdf-automation
