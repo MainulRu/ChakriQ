@@ -23,12 +23,52 @@
       "match": "all four options and answer matched"
     }
   ],
-  "remaining_blank_questions": 578,
+  "remaining_blank_questions": 569,
   "source_drafts_checked": 13,
   "source_questions_checked": 1433,
   "unresolved_example": {
     "id": 854,
     "reason": "An option-set match exists in the 18th BCS draft, but the correct-answer letter conflicts with the bank record; question stem not copied."
   },
-  "warning": "Only exact four-option plus answer matches were used. No question text was invented. Remaining blanks require additional reliable source text or manual review."
+  "warning": "Only exact four-option plus answer matches were used. No question text was invented. Remaining blanks require additional reliable source text or manual review.",
+  "pdf_master_source": "BCS_QBank_02_Bangla.pdf",
+  "pdf_pages": 500,
+  "pdf_declared_question_count": 1021,
+  "verified_from_pdf_pages_7_to_10": [
+    {
+      "ids": [
+        1,
+        2
+      ],
+      "pdf_pages": [
+        7,
+        8
+      ],
+      "status": "question, four options, answer, exam reference and explanation transcribed/checked against rendered PDF pages"
+    },
+    {
+      "ids": [
+        3,
+        4,
+        5
+      ],
+      "pdf_pages": [
+        8,
+        9
+      ],
+      "status": "question, four options, answer, exam reference and explanation transcribed/checked against rendered PDF pages"
+    },
+    {
+      "ids": [
+        6,
+        7
+      ],
+      "pdf_pages": [
+        10
+      ],
+      "status": "question, four options, answer, exam reference and explanation transcribed/checked against rendered PDF page"
+    }
+  ],
+  "full_json_records": 1016,
+  "note": "PDF pages 7-10 visually checked. PDF has 1,021 questions while this JSON currently has 1,016 records; full-document reconciliation remains pending. Do not infer missing records."
 }
