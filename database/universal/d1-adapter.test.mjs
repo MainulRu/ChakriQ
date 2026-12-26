@@ -8,7 +8,7 @@ const approval={enabled:true,includeBangla:true,confirmation:'IMPORT-BCS-DATASET
 const canonicalId='q_'+'a'.repeat(64);
 function fakeDb(existing=null){
  const calls=[];
- return {calls,prepare(sql){return {sql,bind(...args){return {sql,args,first:async()=>existing}}}},async batch(items){calls.push(...items);return items.map(()=>({success:true}))}};
+ return {calls,prepare(sql){return {sql,bind(...args){return {sql,args,first:async()=>existing,run:async()=>{calls.push({sql,args});return {success:true}}}}}},async batch(items){calls.push(...items);return items.map(()=>({success:true}))}};
 }
 const results=Array.from({length:5350},(_,i)=>{const record={id:'q_'+i.toString(16).padStart(64,'0'),question:'Q '+i,options:{A:'a',B:'b',C:'c',D:'d'},answer:'A',subjectId:'bn',questionImages:[],examHistory:[],sourceRefs:[]};return i<5337?{action:'create',record}:i===5337?{action:'merge',record}:{action:'review',record,reasons:['answer_missing'],source:{type:'bcs_dataset',file,sourceId:String(i+1)}};});
 
