@@ -5,3 +5,8 @@ test('reordered options merge without overwrite',()=>{const a=adapt(row,source),
 test('conflicting answer review',()=>{const a=adapt(row,source),b=adapt({...row,answer:'B'},source);assert.equal(importRecord(a,b).reasons[0],'answer_conflict');});
 test('blank review',()=>{assert.equal(dryRun([{...row,question:''}],source).review,1);});
 test('dry run does not mutate inputs',()=>{const a=adapt(row,source);const before=JSON.stringify(a);dryRun([row],source,[a]);assert.equal(JSON.stringify(a),before);});
+
+test('image-only question is valid when source image paths exist',()=>{const r=adapt({...row,question:'',question_image_paths:['images/11st_bcs/q78_img1.jpg']},source);assert.equal(importRecord(null,r).action,'create');});
+test('repeated option text does not invalidate source identity',()=>{const r=adapt({...row,option_b:'same',option_c:'same'},source);assert.equal(importRecord(null,r).action,'create');});
+test('blank answer remains review and is not invented',()=>{const r=adapt({...row,answer:''},source);const result=importRecord(null,r);assert.equal(result.action,'review');assert.ok(result.reasons.includes('answer_missing'));assert.equal(result.record.answer,'');});
+test('image-only question without answer remains review',()=>{const r=adapt({...row,question:'',question_image_paths:['images/34th_bcs/q100_img1.png'],answer:''},source);const result=importRecord(null,r);assert.equal(result.action,'review');assert.ok(result.reasons.includes('answer_missing'));});
