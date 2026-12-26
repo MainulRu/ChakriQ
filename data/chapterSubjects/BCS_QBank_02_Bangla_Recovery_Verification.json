@@ -1,0 +1,58 @@
+{
+  "title": "বাংলা QBank — প্রশ্ন পুনরুদ্ধার যাচাই প্রতিবেদন",
+  "branch": "feature/bangla-qbank-pdf-extraction",
+  "target_file": "data/chapterSubjects/BCS_QBank_02_Bangla_Full.json",
+  "source_drafts_checked": [
+    "data/source-papers/10th-bcs/10th-bcs-question-solution-pdf-questions-draft.json",
+    "data/source-papers/11th-bcs/11th-bcs-question-solution-pdf-questions-draft.json",
+    "data/source-papers/12th-bcs/12th-bcs-question-solution-pdf-questions-draft.json",
+    "data/source-papers/13th-bcs/13th-bcs-question-solution-pdf-questions-draft.json",
+    "data/source-papers/14th-bcs/14th-bcs-question-solution-pdf-questions-draft.json",
+    "data/source-papers/15th-bcs/15th-bcs-question-solution-pdf-questions-draft.json",
+    "data/source-papers/16th-bcs-question-solution-pdf-questions-draft.json",
+    "data/source-papers/17th-bcs-question-solution-pdf-questions-draft.json",
+    "data/source-papers/18th-bcs-question-solution-pdf-questions-draft.json",
+    "data/source-papers/19th-bcs-question-solution-pdf-questions-draft.json",
+    "data/source-papers/20th-bcs-question-solution-pdf-questions-draft.json",
+    "data/source-papers/46th-bcs-2024/46th-bcs-question-solution-pdf-questions-draft.json"
+  ],
+  "current_blank_questions": 559,
+  "prior_verified_recoveries": [
+    {
+      "id": 209,
+      "question": "কোন সালে রবীন্দ্রনাথ ঠাকুরের জন্ম-শতবার্ষিকী পালিত হয়?",
+      "source": "13th BCS structured question draft, question 27",
+      "verification": "চারটি অপশন ও উত্তর মিলেছে"
+    },
+    {
+      "id": 572,
+      "question": "বাংলা বর্ণমালায় যৌগিক স্বর কয়টি?",
+      "source": "46th BCS structured question draft, question 169",
+      "verification": "চারটি অপশন ও উত্তর মিলেছে"
+    },
+    {
+      "id": 617,
+      "question": "‘রত্নাকর’ শব্দটির সন্ধি বিচ্ছেদ—",
+      "source": "10th BCS structured question draft, question 8",
+      "verification": "চারটি অপশন ও উত্তর মিলেছে"
+    }
+  ],
+  "exact_four_option_match_with_answer_conflict": [
+    {
+      "id": 854,
+      "source": "data/source-papers/18th-bcs-question-solution-pdf-questions-draft.json",
+      "source_question_number": 9,
+      "source_question": "ধাতু র পর কোন প্রত্যয় যুক্ত করে ভাববাচক বিশেষ্য বুঝায় ?",
+      "bank_answer": "ঘ",
+      "source_answer": "খ",
+      "decision": "প্রশ্নটি পুনরুদ্ধার করা হয়নি; উত্তর অমিল থাকায় মানব যাচাই প্রয়োজন"
+    }
+  ],
+  "additional_safe_recoveries": 0,
+  "method": "ফাঁকা প্রশ্নের ক্ষেত্রে উৎস ড্রাফটের চারটি অপশন হুবহু মেলানো হয়েছে; এরপর সঠিক উত্তরের অক্ষর মিলিয়ে দেখা হয়েছে। দুই পরীক্ষায় মিললেই কেবল পুনরুদ্ধার নিরাপদ ধরা হয়েছে।",
+  "unchanged_files": [
+    "data/chapterSubjects/BCS_QBank_02_Bangla_Full.json",
+    "data/chapterSubjects/BCS_QBank_02_Bangla_Full.csv"
+  ],
+  "note": "এই ধাপে মূল Full JSON বা CSV-তে কোনো প্রশ্ন/উত্তর পরিবর্তন করা হয়নি। আগের তিনটি যাচাইকৃত পুনরুদ্ধার আলাদা করে তালিকাভুক্ত।"
+}
