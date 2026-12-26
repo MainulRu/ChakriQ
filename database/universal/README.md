@@ -21,3 +21,14 @@ The D1 adapter requires explicit production enablement, confirmation string `IMP
 Existing question text, options, answer, explanation, subject and taxonomy are preserved during a merge. Only exam history and source provenance may be extended. Existing publication status is preserved. New questions are always inserted as Draft. Review items are not published.
 
 The adapter writes only isolated `universal_*` tables. Legacy student-facing tables, Firebase student accounts, and student history are outside this import.
+
+
+## Production import status (2026-12-27)
+The approved BCS dataset import completed in Cloudflare D1 database `chakriq-content-db` using batch `bcs-dataset-5350-cba62cd88d130cb6f5e6a4a2c8f3a2645f8ca9c1`.
+
+- Source rows accounted for: 5,350 across all 41 exams and all 10 canonical taxonomy subjects, including বাংলা ভাষা ও সাহিত্য.
+- 5,314 unique canonical questions stored in `universal_questions` as Draft.
+- 24 duplicate occurrences merged into canonical records by extending exam history.
+- 12 answer-missing items stored in `universal_review_queue` as Open Review items.
+- Verified: all 41 exam slugs are represented; 49 questions have question images and 743 have explanation images.
+- Legacy `content_questions`, `content_answers`, and `dashboard_question_items` were not changed. Student-facing compatibility projection remains a separate integration step.
