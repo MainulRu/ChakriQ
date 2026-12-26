@@ -1369,7 +1369,63 @@ async function loadPayments(){const box=$("#manualPaymentList"),status=$("#payme
 $("#refreshPayments")?.addEventListener("click",loadPayments);
 $("#savePaymentSettings")?.addEventListener("click",async()=>{const status=$("#paymentSettingsStatus"),button=$("#savePaymentSettings");button.disabled=true;try{const plans=JSON.parse($("#paymentPlansJson").value||"[]"),accounts=JSON.parse($("#paymentAccountsJson").value||"[]"),featurePolicy=JSON.parse($("#featurePolicyJson").value||"{}");if(!Array.isArray(plans)||!Array.isArray(accounts)||!featurePolicy||typeof featurePolicy!=="object"||Array.isArray(featurePolicy))throw Error("Plans ও Accounts array এবং Feature Policy JSON object হতে হবে।");await paymentApi({action:"settings_set",plans,accounts,featurePolicy});status.textContent="পেমেন্ট ও Free/Premium Feature Policy সংরক্ষিত হয়েছে।"}catch(e){status.textContent=e.message}finally{button.disabled=false}});
 
+
+const UNIVERSAL_REVIEW_API="https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/admin/universal-review";
+let universalReviewCursor=null,universalReviewItems=new Map(),universalReviewLoading=false;
+async function universalReviewApi(payload){
+ const response=await fetch(UNIVERSAL_REVIEW_API,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+await user.getIdToken()},body:JSON.stringify(payload)});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok||!data.success)throw Error(data.message||"Universal Review অনুরোধ সম্পন্ন হয়নি।");
+ return data;
+}
+function renderUniversalReviewItem(item){
+ const q=item.payload||{},opts=q.options||{},id=item.id;
+ universalReviewItems.set(id,item);
+ const reasons=(item.reasons||[]).map(x=>esc(x)).join(" · ")||"তথ্য যাচাই প্রয়োজন";
+ return '<article class="reviewitem" data-universal-review="'+esc(id)+'"><div class="reviewquestionhead"><span class="tag">Review</span><span>'+esc(item.source?.file||"উৎস ফাইল নেই")+'</span><span class="reviewvalidity">'+reasons+'</span></div>'+
+ '<label>প্রশ্ন<textarea rows="3" data-uq="question">'+esc(q.question||"")+'</textarea></label>'+
+ '<div class="formgrid"><label>বিষয় ID<input data-uq="subjectId" value="'+esc(q.subjectId||"")+'" placeholder="যেমন bn, en, math"></label><label>সঠিক উত্তর<select data-uq="answer">'+["A","B","C","D"].map(k=>'<option value="'+k+'" '+(q.answer===k?"selected":"")+'>'+({A:"ক",B:"খ",C:"গ",D:"ঘ"})[k]+'</option>').join("")+'</select></label></div>'+
+ '<div class="formgrid">'+["A","B","C","D"].map(k=>'<label>অপশন '+({A:"ক",B:"খ",C:"গ",D:"ঘ"})[k]+'<textarea rows="2" data-uq-option="'+k+'">'+esc(opts[k]||"")+'</textarea></label>').join("")+'</div>'+
+ '<label>ব্যাখ্যা<textarea rows="2" data-uq="explanation">'+esc(q.explanation||"")+'</textarea></label>'+
+ '<p class="msg">প্রশ্ন ID অনুমোদনের সময় প্রশ্ন ও চারটি অপশন থেকে স্বয়ংক্রিয়ভাবে তৈরি হবে। অনুমোদিত প্রশ্ন Draft থাকবে।</p>'+
+ '<div class="actions"><button type="button" class="primary" data-universal-approve="'+esc(id)+'">সংশোধন যাচাই করে Draft অনুমোদন</button><button type="button" class="secondary" data-universal-dismiss="'+esc(id)+'">বাতিল</button></div></article>';
+}
+async function loadUniversalReview(reset=true){
+ const list=$("#universalReviewList"),status=$("#universalReviewStatus"),more=$("#loadMoreUniversalReview");
+ if(!list||universalReviewLoading)return;
+ if(reset){universalReviewCursor=null;universalReviewItems.clear();list.innerHTML="তথ্য লোড হচ্ছে…"}
+ universalReviewLoading=true;if(more){more.disabled=true;more.hidden=true}
+ try{
+  const data=await universalReviewApi({action:"list",status:"open",limit:50,after:universalReviewCursor});
+  const html=data.items.map(renderUniversalReviewItem).join("");
+  if(reset)list.innerHTML=html||'<div class="empty">এখন কোনো Open Review নেই।</div>';
+  else list.insertAdjacentHTML("beforeend",html);
+  universalReviewCursor=data.nextCursor||null;
+  if(more)more.hidden=!universalReviewCursor;
+  status.textContent=(universalReviewItems.size||data.items.length).toLocaleString("bn-BD")+"টি Review item দেখানো হয়েছে।";
+  list.querySelectorAll("[data-universal-approve]").forEach(button=>button.onclick=async()=>{
+   const id=button.dataset.universalApprove,card=button.closest("[data-universal-review]"),original=universalReviewItems.get(id);
+   if(!card||!original)return;
+   const correctedQuestion={...(original.payload||{}),question:card.querySelector('[data-uq="question"]').value.trim(),subjectId:card.querySelector('[data-uq="subjectId"]').value.trim(),answer:card.querySelector('[data-uq="answer"]').value,explanation:card.querySelector('[data-uq="explanation"]').value.trim(),options:Object.fromEntries(["A","B","C","D"].map(k=>[k,card.querySelector('[data-uq-option="'+k+'"]').value.trim()]))};
+   if(!correctedQuestion.question||!correctedQuestion.subjectId||["A","B","C","D"].some(k=>!correctedQuestion.options[k])){status.textContent="প্রশ্ন, বিষয় ID এবং চারটি অপশন পূরণ করুন।";return}
+   if(!confirm("সংশোধিত প্রশ্নটি যাচাই করে Universal DB-তে Draft হিসেবে অনুমোদন করবেন?"))return;
+   button.disabled=true;button.textContent="সংরক্ষণ হচ্ছে…";
+   try{await universalReviewApi({action:"decide",id,decision:"approve",correctedQuestion});status.textContent="প্রশ্নটি Draft হিসেবে অনুমোদিত হয়েছে।";await loadUniversalReview(true)}
+   catch(error){status.textContent=error.message;button.disabled=false;button.textContent="সংশোধন যাচাই করে Draft অনুমোদন"}
+  });
+  list.querySelectorAll("[data-universal-dismiss]").forEach(button=>button.onclick=async()=>{
+   const id=button.dataset.universalDismiss;if(!confirm("এই Review item বাতিল করবেন?"))return;
+   button.disabled=true;try{await universalReviewApi({action:"decide",id,decision:"dismiss"});status.textContent="Review item বাতিল হয়েছে।";await loadUniversalReview(true)}
+   catch(error){status.textContent=error.message;button.disabled=false}
+  });
+ }catch(error){status.textContent="Review তালিকা লোড হয়নি: "+error.message;if(reset)list.innerHTML='<div class="empty">Review তালিকা পাওয়া যায়নি।</div>'}
+ finally{universalReviewLoading=false;if(more)more.disabled=false}
+}
+$("#refreshUniversalReview")?.addEventListener("click",()=>loadUniversalReview(true));
+$("#loadMoreUniversalReview")?.addEventListener("click",()=>loadUniversalReview(false));
+
+
 const adminPages={"students":["শিক্ষার্থী ব্যবস্থাপনা","শিক্ষার্থীর তালিকা, অ্যাকাউন্ট অবস্থা ও Block/Unblock পরিচালনার জন্য নিরাপদ student API ও Firestore rules প্রয়োজন।"],"exams":["পরীক্ষা ও মডেল টেস্ট","পরীক্ষা তৈরি, সময়সীমা, প্রশ্ন বণ্টন ও ফলাফল প্রকাশের backend এখনো যুক্ত হয়নি।"],"subjects":["বিষয় ও অধ্যায়","বিষয় ও অধ্যায়ের master data তৈরি করে Question Bank-এর সঙ্গে সংযুক্ত করা হবে।"],"previous":["বিগত বছরের প্রশ্ন","বিগত বছরের প্রশ্ন আলাদা করে পরীক্ষা, সাল ও সেট অনুযায়ী সাজানো হবে।"],"notices":["নোটিশ ও বিজ্ঞপ্তি","নোটিশ তৈরি এবং শিক্ষার্থীদের কাছে notification পাঠানোর ব্যবস্থা যুক্ত হবে।"],"subscription":["সাবস্ক্রিপশন","Premium plan, subscription status ও payment verification যুক্ত করা হবে।"],"reports":["প্রতিবেদন ও বিশ্লেষণ","শিক্ষার্থীর প্রস্তুতি, পরীক্ষা ও ব্যবহারের বাস্তব তথ্য থেকে রিপোর্ট তৈরি হবে।"],"admins":["প্রশাসক ও দায়িত্ব","Super Admin, Full Admin ও Limited Admin-এর role-based permission যুক্ত করা হবে।"],"logs":["কার্যক্রমের নথি","কে কখন কোন তথ্য তৈরি, পরিবর্তন বা মুছে ফেলেছে তার audit log সংরক্ষণ করা হবে।"],"settings":["সেটিংস","অ্যাপের সাধারণ কনফিগারেশন ও প্রশাসনিক সেটিংস এখানে থাকবে।"]};
-function showAdminPage(page){document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.querySelectorAll(".page-view").forEach(s=>s.hidden=true);if(page==="overview"){$("#page-overview").hidden=false;loadAdminOverview();return}if(page==="questions"){$("#questionStudio").hidden=false;activate("manual");return}if(page==="reports"){$("#page-reports").hidden=false;loadAdminReports();return}if(page==="admins"){$("#page-admins").hidden=false;loadAdminRoles();return}if(page==="subscription"){$("#page-subscription").hidden=false;loadPayments();return}if(page==="students"){$("#page-students").hidden=false;loadStudents();return}if(page==="institutions"){$("#page-institutions").hidden=false;loadInstitutions();return}if(page==="circulars"){$("#page-circulars").hidden=false;loadCirculars();return}if(page==="subjects"){$("#page-subjects").hidden=false;loadSubjects();loadChapterCatalog();return}if(page==="exams"){$("#page-exams").hidden=false;loadModelQuestionPicker();loadModelTests();return}if(page==="previous"){$("#page-previous").hidden=false;loadAdminPreviousQuestions();return}if(page==="notices"){$("#page-notices").hidden=false;loadNotices();return}const info=adminPages[page];if(info){$("#placeholderTitle").textContent=info[0];$("#placeholderDescription").textContent=info[1];$("#page-placeholder").hidden=false}}
+function showAdminPage(page){document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.querySelectorAll(".page-view").forEach(s=>s.hidden=true);if(page==="overview"){$("#page-overview").hidden=false;loadAdminOverview();return}if(page==="questions"){$("#questionStudio").hidden=false;activate("manual");return}if(page==="universal-review"){$("#page-universal-review").hidden=false;loadUniversalReview(true);return}if(page==="reports"){$("#page-reports").hidden=false;loadAdminReports();return}if(page==="admins"){$("#page-admins").hidden=false;loadAdminRoles();return}if(page==="subscription"){$("#page-subscription").hidden=false;loadPayments();return}if(page==="students"){$("#page-students").hidden=false;loadStudents();return}if(page==="institutions"){$("#page-institutions").hidden=false;loadInstitutions();return}if(page==="circulars"){$("#page-circulars").hidden=false;loadCirculars();return}if(page==="subjects"){$("#page-subjects").hidden=false;loadSubjects();loadChapterCatalog();return}if(page==="exams"){$("#page-exams").hidden=false;loadModelQuestionPicker();loadModelTests();return}if(page==="previous"){$("#page-previous").hidden=false;loadAdminPreviousQuestions();return}if(page==="notices"){$("#page-notices").hidden=false;loadNotices();return}const info=adminPages[page];if(info){$("#placeholderTitle").textContent=info[0];$("#placeholderDescription").textContent=info[1];$("#page-placeholder").hidden=false}}
 document.querySelectorAll(".side-link").forEach(b=>b.addEventListener("click",()=>showAdminPage(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showAdminPage(b.dataset.go)));
