@@ -1,28 +1,39 @@
-# Bangla QBank PDF OCR — Manual Review
+# Bangla QBank PDF Extraction — Manual Review
 
 This workflow runs only on `feature/bangla-qbank-pdf-automation`.
 
-## Upload the source PDF
+## Source PDF
 
-Upload the PDF to this exact path on the automation branch:
+The current source PDF is read from:
 
 `data/chapterSubjects/pdf-input/BCS_QBank_02_Bangla.pdf`
 
-Commit the PDF upload. That push starts GitHub Actions automatically.
+Upload/replace the PDF on the automation branch. A push to this PDF path starts GitHub Actions automatically. You can also run it manually from **Actions → Bangla QBank PDF Extraction → Run workflow**.
 
-You can also run it manually from **Actions → Bangla QBank PDF OCR (Manual Review) → Run workflow**.
+## Output location
 
-## Download results
+The workflow creates all generated files under this path in its checked-out automation-branch workspace:
 
-Open the completed workflow run and download its artifact. It contains:
-- `BCS_QBank_02_Bangla_OCR_Pages.json` and `.csv`
+`data/input-pdf/output/`
+
+The same folder is uploaded as the downloadable Actions artifact. Files include:
+- `BCS_QBank_02_Bangla_Extraction_Pages.json` and `.csv`
 - `BCS_QBank_02_Bangla_Extracted_Candidates.json` and `.csv`
 - `BCS_QBank_02_Bangla_Validation_Report.json`
 
+The workflow does not automatically commit generated output files. Download, inspect, and manually commit only verified files if desired.
+
+## Extraction logic
+
+1. Try embedded PDF text in normal order, sorted order, and visual-block order.
+2. Score Bengali words, Unicode corruption, question-number markers, and option markers.
+3. If the embedded text fails those checks, run Bengali+English Tesseract OCR for that page and compare two page-segmentation modes.
+4. Extracted questions remain review candidates, not publish-ready records.
+
 ## Safety
 
-- The workflow has read-only repository permissions.
-- It does not commit, push, or overwrite any source file.
-- It does not modify the canonical `BCS_QBank_02_Bangla_Full.json` or `.csv`.
-- OCR candidates are unverified. Confirm every question against its exact PDF page before importing.
-- The PDF has a complex/custom text layer and reading order may be unreliable; OCR and candidate parsing are deliberately conservative.
+- Runs only on `feature/bangla-qbank-pdf-automation`.
+- Read-only repository permissions.
+- Does not commit, push, or overwrite any source file.
+- Does not modify canonical question-bank JSON/CSV.
+- Every candidate must be checked against the exact PDF page before import.
