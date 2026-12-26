@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "collections": {
+    "questions": {
+      "required": [
+        "id",
+        "question",
+        "options",
+        "answer",
+        "subjectId",
+        "status"
+      ],
+      "fields": {
+        "id": "global ID",
+        "question": "string",
+        "options": "A/B/C/D",
+        "answer": "A/B/C/D",
+        "subjectId": "string",
+        "chapterIds": "string[]",
+        "topicIds": "string[]",
+        "examHistory": "object[]",
+        "sourceRefs": "object[]",
+        "explanation": "string",
+        "questionImages": "string[]",
+        "explanationImages": "string[]",
+        "status": "draft|review|published"
+      }
+    },
+    "subjects": {
+      "id": "string"
+    },
+    "chapters": {
+      "id": "string",
+      "subjectId": "string"
+    },
+    "topics": {
+      "id": "string",
+      "chapterId": "string"
+    },
+    "institutions": {
+      "id": "string"
+    },
+    "exams": {
+      "id": "string",
+      "institutionId": "string"
+    },
+    "import_batches": {
+      "id": "string"
+    },
+    "review_queue": {
+      "id": "string",
+      "questionId": "string",
+      "reasons": "string[]"
+    }
+  }
+}
