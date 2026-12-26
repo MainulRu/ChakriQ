@@ -23,7 +23,7 @@
       "match": "all four options and answer matched"
     }
   ],
-  "remaining_blank_questions": 559,
+  "remaining_blank_questions": 554,
   "source_drafts_checked": 13,
   "source_questions_checked": 1433,
   "unresolved_example": {
@@ -173,6 +173,58 @@
       ],
       "pdf_pages": [
         20
+      ],
+      "status": "question, options, answer, exam reference and explanation checked against rendered PDF page"
+    }
+  ],
+  "verified_from_pdf_pages_21_to_25": [
+    {
+      "ids": [
+        30,
+        31
+      ],
+      "pdf_pages": [
+        21
+      ],
+      "status": "question, options, answer, exam reference and explanation checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        32,
+        33
+      ],
+      "pdf_pages": [
+        22
+      ],
+      "status": "question, options, answer, exam reference and explanation checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        34,
+        35
+      ],
+      "pdf_pages": [
+        23
+      ],
+      "status": "question, options, answer, exam reference and explanation checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        36,
+        37
+      ],
+      "pdf_pages": [
+        24
+      ],
+      "status": "question, options, answer, exam reference and explanation checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        38,
+        39
+      ],
+      "pdf_pages": [
+        25
       ],
       "status": "question, options, answer, exam reference and explanation checked against rendered PDF page"
     }
