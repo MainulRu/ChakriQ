@@ -2,7 +2,11 @@ name: Universal DB dry run
 on:
   push:
     branches: [feature/universal-question-database]
-    paths:\n      - .github/workflows/universal-db-dry-run.yml\n      - database/universal/**\n      - data/bcs_db/**\n      - data/chapterSubjects/BCS_QBank_02_Bangla_Full.json
+    paths:
+      - .github/workflows/universal-db-dry-run.yml
+      - database/universal/**
+      - data/bcs_db/**
+      - data/chapterSubjects/BCS_QBank_02_Bangla_Full.json
 permissions:
   contents: read
 jobs:
