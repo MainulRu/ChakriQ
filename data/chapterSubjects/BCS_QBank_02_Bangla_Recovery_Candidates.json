@@ -2,8 +2,9 @@
   "title": "বাংলা QBank — সম্ভাব্য প্রশ্ন পুনরুদ্ধার সূত্র",
   "branch": "feature/bangla-qbank-pdf-extraction",
   "source_file": "data/chapterSubjects/BCS_QBank_02_Bangla_Full.json",
-  "total_blank_questions": 650,
+  "total_blank_questions": 581,
+  "blank_questions_with_source": 298,
   "leads_count": 0,
-  "warning": "এগুলো স্বয়ংক্রিয়ভাবে question ফিল্ডে বসানো হয়নি। source-এ OCR বিকৃতি, আগের প্রশ্নের টেক্সট, রেফারেন্স ও ভুল প্রশ্ন নম্বর মিশে থাকতে পারে। প্রতিটি candidate মূল বই/বিশ্বস্ত উৎসের সঙ্গে যাচাই না করে import করা যাবে না।",
+  "warning": "বর্তমান JSON-এর source/explanation-এ প্রশ্নের নির্ভরযোগ্য পূর্ণ stem আলাদা করে শনাক্ত করা যায়নি। OCR/বইয়ের রেফারেন্স/অপশন একসঙ্গে মিশে আছে। তাই অনুমান করে question ফিল্ড পূরণ করা হয়নি; মূল বই বা নির্ভরযোগ্য PDF/উৎস ছাড়া এগুলো উদ্ধারযোগ্য বলে দাবি করা যাবে না।",
   "records": []
 }
