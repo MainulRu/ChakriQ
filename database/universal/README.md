@@ -1,7 +1,21 @@
 # Universal Question Database v1
-Development only. Run: node --test database/universal/import.test.mjs
-The pure importer performs in-memory dry runs; it does not write Firestore, D1 or source files.
-Identity: normalized question + unordered four options; correct option text checked separately. Not fuzzy matching. IDs are SHA-256 content fingerprints prefixed q_. Existing production IDs are not migrated.
-Call adapt(row,{type,file}) then map canonical subjectId, chapterIds, topicIds and examHistory explicitly. BCS taxonomy IDs are not Home IDs. Source IDs remain in sourceRefs.
-Invalid or missing subject records go to review. Answer or subject conflicts never overwrite existing records. Existing questions retain text, options, answer and explanation. Chapter/topic/exam/source links are additive.
-Not yet a persistence adapter, Admin integration, source-specific CSV parser, fuzzy candidate search, or migration. Review candidates must be stored and resolved by a future authorized persistence layer. Test against real source files before deployment.
+
+## Current import scope
+The current pipeline is **BCS-only** and reads exactly the 41 JSON files in `data/bcs_db/`.
+Bangla chapter-question-bank JSON/CSV sources are deliberately excluded until their data cleanup is complete.
+
+## Dry run
+```sh
+node --test database/universal/*.test.mjs
+node database/universal/run-dry.mjs . database/universal/output
+```
+The runner fails closed unless it finds exactly 41 BCS JSON files. It writes only local report artifacts:
+- `summary.json`
+- `records.json`
+- `report.json`
+
+## Import safety
+The current importer is an in-memory dry-run engine. It does **not** write Firestore, Cloudflare D1, or source files.
+Identity is a SHA-256 fingerprint of normalized question text plus the unordered four options; correct option text is checked separately. This is exact matching, not fuzzy matching.
+Existing question text, options, answer, and explanation are preserved on merge. Exam history, chapter/topic links, and source references are additive. Missing/invalid content and subject conflicts go to review.
+Production persistence, D1 compatibility projection, Admin review UI, and authorized import execution remain pending. No production import is enabled by this workflow.
