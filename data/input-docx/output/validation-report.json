@@ -1,0 +1,7 @@
+{
+  "input_files": 1,
+  "candidates": 51,
+  "review_required": 0,
+  "metadata_missing": 0,
+  "note": "Structural validation only; topic_question_count is calculated from the explicit source question range, not the canonical bank total. Verify against source PDF before import."
+}
