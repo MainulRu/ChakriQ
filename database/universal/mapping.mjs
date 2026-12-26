@@ -8,7 +8,7 @@ const aliases={
  mental:['মানসিক দক্ষতা','mental ability'],
  other:['অন্যান্য']
 };
-const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/[\\u200b-\\u200d\\ufeff]/g,'').replace(/\\s+/g,' ').replace(/[–—]/g,'-');
+const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/[\u200b-\u200d\ufeff]/g,'').replace(/\s+/g,' ').replace(/[–—]/g,'-');
 export function homeSubject(label){
  const n=norm(label);
  return Object.entries(aliases).find(([,values])=>values.some(value=>norm(value)===n))?.[0]??null;
