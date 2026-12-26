@@ -5,7 +5,6 @@ import {persistBcsBatch,assertBcsProductionGate} from './d1-adapter.mjs';
 const file='data/bcs_db/dataset/bcs_preliminary_question_bank.json';
 const summary={scope:'bcs-only',sourceFiles:[file],examCount:41,subjectCount:10,total:5350,stats:{total:5350,create:5337,merge:1,review:12}};
 const approval={enabled:true,includeBangla:true,confirmation:'IMPORT-BCS-DATASET-5350',dryRunSummary:summary};
-const canonicalId='q_'+'a'.repeat(64);
 function fakeDb(existing=null){
  const calls=[];
  return {calls,prepare(sql){return {sql,bind(...args){return {sql,args,first:async()=>existing,run:async()=>{calls.push({sql,args});return {success:true}}}}}},async batch(items){calls.push(...items);return items.map(()=>({success:true}))}};
@@ -27,8 +26,9 @@ test('persists only the complete dataset into isolated universal tables',async()
  assert.deepEqual(result,{batchId:'bcs-dataset-5350',scope:'bcs-only',total:5350,create:5337,merge:1,review:12});
  assert.equal(db.calls.length,5352);
  assert.match(db.calls[0].sql,/universal_import_batches/);
- assert.ok(db.calls.slice(1,-1).every(x=>/universal_questions/.test(x.sql)));
- assert.match(db.calls.at(-1).sql,/universal_review_queue/);
+ assert.equal(db.calls.filter(x=>/universal_questions/.test(x.sql)).length,5338);
+ assert.equal(db.calls.filter(x=>/universal_review_queue/.test(x.sql)).length,12);
+ assert.match(db.calls.at(-1).sql,/UPDATE universal_import_batches/);
  assert.ok(db.calls.every(x=>!/content_questions|content_answers|dashboard_question_items/.test(x.sql)));
 });
 

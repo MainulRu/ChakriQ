@@ -11,18 +11,19 @@ const uniqueUnion=(a,b)=>{
 
 export function assertBcsProductionGate({sourceFiles,approval}={}){
   if(!approval||approval.enabled!==true)throw new Error('Production import is disabled');
-  if(approval.banglaCleanupComplete!==true)throw new Error('Bangla cleanup must be explicitly completed before production import');
-  if(approval.confirmation!=='IMPORT-41-BCS-ONLY')throw new Error('Explicit BCS-only production confirmation is required');
+  if(approval.includeBangla!==true)throw new Error('All 10 BCS subjects, including Bangla Language & Literature, must be included');
+  if(approval.confirmation!=='IMPORT-BCS-DATASET-5350')throw new Error('Explicit 5,350-question BCS dataset confirmation is required');
   const report=approval.dryRunSummary;
+  const expected='data/bcs_db/dataset/bcs_preliminary_question_bank.json';
   if(!report||report.scope!=='bcs-only'||!Array.isArray(report.sourceFiles)||!report.stats)
-    throw new Error('A successful BCS-only dry-run summary is required');
+    throw new Error('A successful merged BCS dataset dry-run summary is required');
   const files=[...sourceFiles].sort(),reported=[...report.sourceFiles].sort();
-  if(files.length!==41||new Set(files).size!==41||files.some(file=>!/^data\/bcs_db\/[^/]+\.json$/.test(file)))
-    throw new Error('Production import requires exactly 41 unique canonical BCS JSON files');
-  if(JSON.stringify(files)!==JSON.stringify(reported))
-    throw new Error('Dry-run source manifest does not match production source manifest');
+  if(files.length!==1||files[0]!==expected||reported.length!==1||reported[0]!==expected)
+    throw new Error('Production import requires the single canonical merged BCS dataset');
+  if(report.examCount!==41||report.subjectCount!==10||report.total!==5350)
+    throw new Error('Dry-run must cover all 41 exams, all 10 subjects and exactly 5,350 questions');
   const {total,create,merge,review}=report.stats;
-  if(![total,create,merge,review].every(Number.isInteger)||total<=0||create<0||merge<0||review<0||create+merge+review!==total)
+  if(![total,create,merge,review].every(Number.isInteger)||total!==5350||create<0||merge<0||review<0||create+merge+review!==total)
     throw new Error('Dry-run summary counts are invalid');
   return true;
 }
@@ -54,8 +55,8 @@ export async function ensureUniversalSchema(db){
 
 export async function persistBcsBatch(db,{batchId,sourceFiles,results,approval,now=new Date().toISOString()}){
   assertBcsProductionGate({sourceFiles,approval});
-  if(!batchId||!Array.isArray(results)||!results.length)
-    throw new Error('A batch ID and non-empty results array are required');
+  if(!batchId||!Array.isArray(results)||results.length!==5350)
+    throw new Error('The complete 5,350-question dataset batch is required');
   const counts={create:0,merge:0,review:0};
   for(const item of results){
     if(!['create','merge','review'].includes(item.action))throw new Error('Unknown import action');
@@ -68,7 +69,8 @@ export async function persistBcsBatch(db,{batchId,sourceFiles,results,approval,n
   const statements=[];
   statements.push(db.prepare(`INSERT INTO universal_import_batches
     (id,scope,source_files_json,total,created_count,merged_count,review_count,status,created_at)
-    VALUES(?,'bcs-only',?,?,?,?,?,'completed',?)`)
+    VALUES(?,'bcs-only',?,?,?,?,?,'failed',?)
+    ON CONFLICT(id) DO UPDATE SET status='failed'`)
     .bind(batchId,json([...sourceFiles].sort()),results.length,counts.create,counts.merge,counts.review,now));
 
   for(const item of results){
@@ -86,8 +88,6 @@ export async function persistBcsBatch(db,{batchId,sourceFiles,results,approval,n
           if(existing.identity_hash!==identityHash)throw new Error('Existing question identity hash does not match its canonical ID');
           let original;
           try{original=JSON.parse(existing.payload_json)}catch{throw new Error('Existing question payload is invalid JSON')}
-          // Preserve original question, options, answer, explanation and taxonomy.
-          // Only exam history and source provenance may be extended by a merge.
           payload={...original,examHistory:uniqueUnion(original.examHistory,record.examHistory),sourceRefs:uniqueUnion(original.sourceRefs,record.sourceRefs)};
           status=existing.status;
           payload.status=status;
@@ -110,6 +110,9 @@ export async function persistBcsBatch(db,{batchId,sourceFiles,results,approval,n
         .bind(reviewId,batchId,record.id??null,json(sourceRef),json(record),json(item.reasons??[]),now,now));
     }
   }
-  await db.batch(statements);
+  for(let offset=0;offset<statements.length;offset+=100){
+    await db.batch(statements.slice(offset,offset+100));
+  }
+  await db.prepare("UPDATE universal_import_batches SET status='completed' WHERE id=?").bind(batchId).run();
   return {batchId,scope:'bcs-only',total:results.length,...counts};
 }
