@@ -43,19 +43,38 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install pymupdf pillow pytesseract
-      - name: Select PDF
-        id: pdf
-        env:
-          INPUT_PDF: ${{ inputs.pdf_path }}
+      - name: Select PDF and extract (no shell expression interpolation)
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "path=$INPUT_PDF" >> "$GITHUB_OUTPUT"
-          else
-            echo "path=data/chapterSubjects/pdf-input/BCS_QBank_02_Bangla.pdf" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Extract embedded text first; OCR pages that fail quality checks
-        run: |
-          python scripts/bangla_qbank_pdf_ocr.py --pdf "${{ steps.pdf.outputs.path }}"
+          python - <<'PY'
+          import json
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          default_pdf = "data/chapterSubjects/pdf-input/BCS_QBank_02_Bangla.pdf"
+          event_name = os.environ.get("GITHUB_EVENT_NAME", "push")
+          pdf_path = default_pdf
+
+          if event_name == "workflow_dispatch":
+              event_file = Path(os.environ["GITHUB_EVENT_PATH"])
+              event = json.loads(event_file.read_text(encoding="utf-8"))
+              requested = (event.get("inputs") or {}).get("pdf_path") or default_pdf
+              candidate = Path(requested)
+              if candidate.is_absolute() or ".." in candidate.parts:
+                  raise SystemExit("Invalid PDF path: use a repository-relative path without '..'.")
+              pdf_path = candidate.as_posix()
+
+          pdf = Path(pdf_path)
+          if not pdf.is_file():
+              raise SystemExit(f"PDF not found: {pdf_path}")
+
+          print(f"Selected PDF: {pdf_path}")
+          subprocess.run(
+              [sys.executable, "scripts/bangla_qbank_pdf_ocr.py", "--pdf", pdf_path],
+              check=True,
+          )
+          PY
       - name: Upload review files (no repository commit)
         uses: actions/upload-artifact@v4
         with:
