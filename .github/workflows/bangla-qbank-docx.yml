@@ -1,0 +1,27 @@
+name: Bangla QBank DOCX Review
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/bangla-qbank-pdf-automation]
+    paths:
+      - 'scripts/extract_bangla_qbank_docx.py'
+      - 'data/input-docx/input/**'
+      - '.github/workflows/bangla-qbank-docx.yml'
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-docx
+      - run: python scripts/extract_bangla_qbank_docx.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bangla-qbank-docx-review-${{ github.run_number }}
+          path: data/input-docx/output/
+          if-no-files-found: error
