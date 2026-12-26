@@ -26,7 +26,6 @@ export async function listReviewQueue(db,{authorize,status='open',limit=50,after
 
 function validateQuestion(record){
   if(!record||typeof record!=='object'||Array.isArray(record))throw new Error('Corrected question is required');
-  if(typeof record.id!=='string'||!record.id.trim())throw new Error('Question ID is required');
   if(typeof record.question!=='string'||!record.question.trim())throw new Error('Question text is required');
   if(!record.options||['A','B','C','D'].some(k=>typeof record.options[k]!=='string'||!record.options[k].trim()))throw new Error('All four options are required');
   if(!['A','B','C','D'].includes(record.answer))throw new Error('Answer must be A, B, C, or D');
@@ -43,8 +42,10 @@ export async function decideReviewItem(db,{authorize,id,decision,correctedQuesti
   const statements=[];
   if(decision==='approve'){
     validateQuestion(correctedQuestion);
-    const record={...correctedQuestion,status:'draft',reviewedAt:now,reviewedBy:reviewerId};
-    const identityHash=await digest(String(record.question).normalize('NFKC').toLowerCase().replace(/\\s+/g,' ').trim()+'|'+['A','B','C','D'].map(k=>record.options[k].normalize('NFKC').toLowerCase().trim()).sort().join('|'));
+    const normalized=value=>String(value).normalize('NFKC').trim().replace(/\\s+/g,' ').toLowerCase();
+    const sortedOptions=['A','B','C','D'].map(k=>normalized(correctedQuestion.options[k])).sort();
+    const identityHash=await digest(JSON.stringify([normalized(correctedQuestion.question),sortedOptions]));
+    const record={...correctedQuestion,id:'q_'+identityHash,status:'draft',reviewedAt:now,reviewedBy:reviewerId};
     statements.push(db.prepare(`INSERT INTO universal_questions(id,identity_hash,payload_json,status,created_at,updated_at)
       VALUES(?,?,?,'draft',?,?) ON CONFLICT(id) DO NOTHING`).bind(record.id,identityHash,JSON.stringify(record),now,now));
   }
