@@ -9,6 +9,7 @@
 <button class="side-link" data-page="students">♙ <span>শিক্ষার্থী</span></button>
 <button class="side-link" data-page="institutions">🏛 <span>প্রতিষ্ঠান</span></button>
 <button class="side-link" data-page="questions">▤ <span>প্রশ্নব্যাংক</span></button>
+<button class="side-link" data-page="universal-review">◉ <span>Universal DB Review</span></button>
 <button class="side-link" data-page="exams">▣ <span>পরীক্ষা ও মডেল টেস্ট</span></button>
 <button class="side-link" data-page="subjects">◈ <span>বিষয় ও অধ্যায়</span></button>
 <button class="side-link" data-page="previous">◷ <span>প্রশ্ন ব্যবস্থাপনা (MCQ Management)</span></button>
@@ -64,6 +65,11 @@
 <label class="wide">বিস্তারিত<textarea id="noticeBody" rows="5" maxlength="5000" required></textarea></label>
 <div class="wide actions"><button class="primary" id="saveNotice">খসড়া সংরক্ষণ</button><button type="button" class="secondary" id="resetNotice">নতুন নোটিশ</button><span id="noticeMsg" class="msg"></span></div></form>
 <div class="notice-section-title"><div><h2>নোটিশ তালিকা</h2><p id="noticeSummary" class="msg">তালিকা লোড হচ্ছে…</p></div><button type="button" class="secondary" id="refreshNotices">রিফ্রেশ</button></div><div class="formgrid notice-filters"><label class="wide">শিরোনাম বা বিস্তারিত দিয়ে খুঁজুন<input id="noticeSearch" type="search" placeholder="নোটিশের শিরোনাম বা লেখা"></label><label>প্রকাশের অবস্থা<select id="noticeStatusFilter"><option value="all">সব নোটিশ</option><option value="published">প্রকাশিত</option><option value="draft">খসড়া</option></select></label></div><div id="noticeList">তথ্য লোড হচ্ছে…</div>
+</section>
+<section id="page-universal-review" class="page-view panel" hidden>
+<div class="heading"><div><small>UNIVERSAL QUESTION DATABASE</small><h1>Universal DB Review Queue</h1><p>BCS-এর ৪১টি canonical JSON ফাইল থেকে চিহ্নিত প্রশ্ন যাচাই করুন। অনুমোদিত প্রশ্ন Draft হবে; স্বয়ংক্রিয়ভাবে Published হবে না।</p></div><button type="button" class="secondary" id="refreshUniversalReview">রিফ্রেশ</button></div>
+<p id="universalReviewStatus" class="msg" role="status">Review তালিকা লোড হচ্ছে…</p>
+<div id="universalReviewList">তথ্য লোড হচ্ছে…</div>
 </section>
 <section id="page-previous" class="page-view panel" hidden>
 <div class="heading"><div><small>MCQ MANAGEMENT</small><h1>প্রশ্ন ব্যবস্থাপনা (MCQ Management)</h1><p>প্রকাশিত MCQ খুঁজুন, সম্পাদনা ও পর্যালোচনা করুন।</p></div></div>
