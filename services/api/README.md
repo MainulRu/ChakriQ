@@ -52,3 +52,12 @@ Health check: GET /health.
 ## Deployment
 
 The GitHub Actions workflow deploys from main when services/api/** changes. Configure repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID before enabling deployment.
+
+
+## Universal BCS student compatibility
+
+When the app uses the Cloudflare fallback for `POST /questions/list`, the API returns both legacy published MCQs and rows from `universal_questions` whose status is exactly `published`. Universal BCS records are mapped to the existing student response shape: canonical app subject ID, taxonomy label as the chapter fallback, question/explanation images, and all BCS exam appearances. The answer field is never included in the list response.
+
+For Universal IDs (`q_<sha256>`), `POST /questions/answer-key` and `POST /questions/check-answer` read the answer only from the protected D1 payload after verifying that the question is published. Existing legacy Firestore/D1 answer paths remain unchanged.
+
+**Important:** the 5,314 imported Universal questions remain Draft until reviewed and explicitly published by an Admin. Draft and Review records are never returned to students. This integration does not auto-publish questions or write to legacy question tables.
