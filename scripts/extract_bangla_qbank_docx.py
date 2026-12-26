@@ -8,12 +8,12 @@ from docx import Document
 
 
 def norm(value):
-    return re.sub(r"\\s+", " ", value).strip()
+    return re.sub(r"\s+", " ", value).strip()
 
 
-QUESTION_RE = re.compile(r"^([০-৯0-9]+)\\.\\s*(?:\\[([^\\]]+)\\]\\s*)?(.*)")
-OPTION_RE = re.compile(r"(?:^|\\s)([কখগঘ])\\)\\s*")
-ANSWER_RE = re.compile(r"^উত্তর:\\s*([কখগঘ])")
+QUESTION_RE = re.compile(r"^([০-৯0-9]+)\.\s*(?:\[([^\]]+)\]\s*)?(.*)")
+OPTION_RE = re.compile(r"(?:^|\s)([কখগঘ])\)\s*")
+ANSWER_RE = re.compile(r"^উত্তর:\s*([কখগঘ])")
 DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 
 
@@ -25,21 +25,21 @@ def parse_metadata(chapter, topic):
         "topic_question_count": None,
     }
 
-    chapter_match = re.match(r"^অধ্য[াা]য়\\s*([০-৯0-9]+)", chapter)
+    chapter_match = re.match(r"^অধ্য[াা]য়\s*([০-৯0-9]+)", chapter)
     if chapter_match:
         result["chapter_no"] = int(chapter_match.group(1).translate(DIGITS))
 
     topic_match = re.match(
-        r"^টপিক\\s*([০-৯0-9]+\\s*\\.\\s*[০-৯0-9]+)\\s*[·:]\\s*(.+)",
+        r"^টপিক\s*([০-৯0-9]+\s*\.\s*[০-৯0-9]+)\s*[·:]\s*(.+)",
         topic,
     )
     if not topic_match:
         return result
 
-    result["topic_no"] = re.sub(r"\\s+", "", topic_match.group(1)).translate(DIGITS)
+    result["topic_no"] = re.sub(r"\s+", "", topic_match.group(1)).translate(DIGITS)
     name = topic_match.group(2)
     range_match = re.search(
-        r"প্রশ্ন\\s*([০-৯0-9]+)\\s*[–—-]\\s*([০-৯0-9]+)",
+        r"প্রশ্ন\s*([০-৯0-9]+)\s*[–—-]\s*([০-৯0-9]+)",
         name,
     )
     if range_match:
@@ -171,7 +171,7 @@ def main():
         if not row["explanation"]:
             reasons.append("missing_explanation")
 
-        question_key = re.sub(r"\\s+", " ", row["question"]).strip()
+        question_key = re.sub(r"\s+", " ", row["question"]).strip()
         if question_key in seen_questions:
             reasons.append("duplicate_question_text")
         seen_questions.add(question_key)
