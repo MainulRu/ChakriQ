@@ -8,7 +8,23 @@ O=re.compile(r'(?:^|\s)([কখগঘ])\)\s*')
 A=re.compile(r'^উত্তর:\s*([কখগঘ])')
 
 DIGITS=str.maketrans('০১২৩৪৫৬৭৮৯','0123456789')
-CH=re.compile(r'^অধ্য[াা]য়\s*([০-৯0-9]+)\s*[·.:-]\s*(.+)
+def metadata(chapter,topic):
+    result={'chapter_no':None,'topic_no':None,'topic_name':None,'topic_question_count':None}
+    def number(x): return int(x.translate(DIGITS))
+    cm=re.match(r'^অধ্য[াা]য়\s*([০-৯0-9]+)',chapter)
+    if cm: result['chapter_no']=number(cm[1])
+    tm=re.match(r'^টপিক\s*([০-৯0-9]+\s*\.\s*[০-৯0-9]+)\s*[·:]\s*(.+)',topic)
+    if tm:
+        result['topic_no']=re.sub(r'\s+','',tm[1]).translate(DIGITS)
+        name=tm[2]
+        rm=re.search(r'প্রশ্ন\s*([০-৯0-9]+)\s*[–—-]\s*([০-৯0-9]+)',name)
+        if rm:
+            a,b=number(rm[1]),number(rm[2])
+            if b>=a:result['topic_question_count']=b-a+1
+            name=name[:rm.start()].rstrip(' (—–-')
+        result['topic_name']=name.strip() or None
+    return result
+def parse(path):
     lines=[norm(line) for p in Document(path).paragraphs for line in p.text.splitlines() if norm(line)]
     rows=[]; current=None; section='';topic=''
     def finish():
