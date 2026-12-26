@@ -1,0 +1,2 @@
+# DOCX review pipeline
+Upload corrected DOCX files into input/ on this feature branch. Run Bangla QBank DOCX Review and download the artifact. Outputs are review candidates, not canonical bank data. No automatic import or generated-data commit. Compare with original PDF manually. Parser currently reads paragraphs, not tables; existing-bank duplicate detection is not implemented. Local duplicate detection is exact normalized question text only. CSV is a review format, not the existing admin import schema.
