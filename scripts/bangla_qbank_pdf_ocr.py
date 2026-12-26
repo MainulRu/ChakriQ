@@ -1,3 +1,4 @@
+# Text-layer-first extraction with per-page OCR fallback.
 #!/usr/bin/env python3
 """Text-layer-first extraction with OCR fallback for ChakriQ Bangla QBank PDF.
 
