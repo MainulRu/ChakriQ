@@ -19,7 +19,7 @@ for(const name of files){
   stats.total++;
   stats[r.action]++;
   for(const reason of r.reasons)stats.reasons[reason]=(stats.reasons[reason]??0)+1;
-  results.push({source:q.sourceRefs[0],action:r.action,reasons:r.reasons});
+  results.push({source:q.sourceRefs[0],action:r.action,reasons:r.reasons,...(r.action==='review'?{record:r.record}:{})});
   if(h&&r.action!=='review')index.set(h,r.record);
  }
 }
@@ -28,4 +28,6 @@ const summary={scope:'bcs-only',sourceDirectory:'data/bcs_db',sourceFiles:files,
 await writeFile(resolve(out,'summary.json'),JSON.stringify(summary,null,2));
 await writeFile(resolve(out,'records.json'),JSON.stringify([...index.values()],null,2));
 await writeFile(resolve(out,'report.json'),JSON.stringify(results,null,2));
+const reviewCandidates=results.filter(item=>item.action==='review').map(item=>({source:item.source,reasons:item.reasons,candidate:item.record}));
+await writeFile(resolve(out,'review-candidates.json'),JSON.stringify(reviewCandidates,null,2));
 console.log(JSON.stringify(summary,null,2));
