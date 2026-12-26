@@ -1,8 +1,8 @@
-# Text-layer-first extraction with per-page OCR fallback.
 #!/usr/bin/env python3
-"""Text-layer-first extraction with OCR fallback for ChakriQ Bangla QBank PDF.
+"""Text-layer-first Bangla PDF extraction with quality-gated OCR fallback.
 
-Creates review candidates only; never edits canonical JSON/CSV.
+Creates review-only JSON/CSV under data/input-pdf/output by default.
+Never edits the canonical question bank.
 """
 import argparse
 import csv
@@ -19,61 +19,110 @@ import pytesseract
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PDF = ROOT / "data/chapterSubjects/pdf-input/BCS_QBank_02_Bangla.pdf"
 BASELINE_JSON = ROOT / "data/chapterSubjects/BCS_QBank_02_Bangla_Full.json"
-OUT = ROOT / "output/bangla-qbank-pdf"
+OUT = ROOT / "data/input-pdf/output"
 
 BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
-QUESTION_NO_RE = re.compile(r"^\s*([০-৯0-9]{1,4})[.)]\s+(\S.*)$")
-OPTION_MARK_RE = re.compile(r"(?<!\S)([কখগঘ])\s*[)）.ঃ:]\s*")
-ANSWER_RE = re.compile(r"(?:উত্তর|সঠিক\s*উত্তর)\s*[:：\-]?\s*([কখগঘ])")
+QUESTION_NO_RE = re.compile(r"^\s*([০-৯0-9]{1,4})\s*[.)।:]\s*(.*)$")
+OPTION_MARK_RE = re.compile(r"(?<!\S)([কখগঘ])\s*[)）.।ঃ:]\s*")
+ANSWER_RE = re.compile(r"(?:উত্তর|সঠিক\s*উত্তর)\s*[:：\-।]?\s*([কখগঘ])")
 
 
-def norm(value):
-    value = unicodedata.normalize("NFKC", value or "").lower().translate(BN_DIGITS)
-    return re.sub(r"[\W_]+", "", value, flags=re.UNICODE)
+def normalize_text(value):
+    value = unicodedata.normalize("NFC", value or "")
+    value = value.replace("\u00a0", " ").replace("\u200c", "").replace("\u200d", "")
+    return value
 
 
-def text_quality(value):
-    """Conservative page-level test: reject absent, broken, or mostly non-Bengali text."""
-    value = (value or "").strip()
-    bengali = len(re.findall(r"[\u0980-\u09FF]", value))
+def text_quality(value, page_number=1):
+    """Score actual Bangla words and PDF text integrity, not character count alone."""
+    value = normalize_text(value).strip()
     visible = len(re.findall(r"\S", value))
+    bengali = len(re.findall(r"[\u0980-\u09FF]", value))
+    words = re.findall(r"[\u0980-\u09FF]{2,}", value)
+    private_use = sum(1 for ch in value if unicodedata.category(ch) == "Co")
+    unassigned = sum(1 for ch in value if unicodedata.category(ch) == "Cn")
     replacement = value.count("\ufffd")
+    controls = sum(
+        1 for ch in value
+        if unicodedata.category(ch) == "Cc" and ch not in "\n\r\t"
+    )
+    mojibake_markers = sum(value.count(x) for x in (
+        "Ã", "Â", "â€", "ï¿½", "ðŸ", "�"
+    ))
     ratio = bengali / max(visible, 1)
-    usable = len(value) >= 120 and bengali >= 45 and ratio >= 0.12 and replacement == 0
+    numbered = len(re.findall(
+        r"(?m)^\s*[০-৯0-9]{1,4}\s*[.)।:]\s*\S", value
+    ))
+    option_marks = len(OPTION_MARK_RE.findall(value))
+    corruption = private_use + unassigned + replacement + controls + mojibake_markers
+    # On question pages, a plausible embedded text layer should expose at least
+    # one question/option cue. Pages may legitimately be diagrams or continuations.
+    structural_ok = page_number < 7 or numbered > 0 or option_marks >= 2
+    usable = (
+        len(value) >= 100 and bengali >= 35 and ratio >= 0.12
+        and len(words) >= 5 and corruption == 0 and structural_ok
+    )
+    score = (
+        bengali * 2 + len(words) * 8 + numbered * 35 + option_marks * 12
+        - corruption * 100 - max(0, visible - bengali * 8) * 0.15
+    )
     return {
-        "usable": usable,
-        "characters": len(value),
-        "bengali_characters": bengali,
-        "bengali_ratio": round(ratio, 4),
-        "replacement_characters": replacement,
+        "usable": usable, "score": round(score, 2),
+        "characters": len(value), "visible_characters": visible,
+        "bengali_characters": bengali, "bengali_words": len(words),
+        "bengali_ratio": round(ratio, 4), "numbered_question_markers": numbered,
+        "option_markers": option_marks, "private_use_characters": private_use,
+        "replacement_characters": replacement, "mojibake_markers": mojibake_markers,
+        "corruption_indicators": corruption, "structural_check_passed": structural_ok,
     }
 
 
-def extract_page_text(page, force_ocr=False):
-    # Compare normal and geometry-sorted text extraction; keep the version with
-    # the stronger Bengali-text quality score.
-    candidates = []
-    if not force_ocr:
-        for sort in (False, True):
-            candidate = page.get_text("text", sort=sort).strip()
-            score = text_quality(candidate)
-            candidates.append((score, candidate, sort))
-        candidates.sort(key=lambda item: (
-            item[0]["usable"], item[0]["bengali_characters"],
-            item[0]["characters"]
-        ), reverse=True)
-        score, value, sort_used = candidates[0]
-        if score["usable"]:
-            return value, "text_layer", score, sort_used
+def block_order_text(page):
+    """Rebuild text by visual block order as a third extraction candidate."""
+    blocks = [b for b in page.get_text("blocks") if len(b) >= 5 and str(b[4]).strip()]
+    blocks.sort(key=lambda b: (round(b[1], 1), round(b[0], 1)))
+    return "\n".join(str(b[4]).strip() for b in blocks)
 
-    # OCR is used only when the embedded text is absent or fails quality checks.
+
+def extract_text_layer_candidates(page):
+    variants = [
+        ("plain", page.get_text("text", sort=False)),
+        ("sorted", page.get_text("text", sort=True)),
+        ("visual_blocks", block_order_text(page)),
+    ]
+    evaluated = []
+    for method, value in variants:
+        value = normalize_text(value)
+        quality = text_quality(value, page.number + 1)
+        evaluated.append((quality, value, method))
+    evaluated.sort(key=lambda x: (x[0]["usable"], x[0]["score"]), reverse=True)
+    return evaluated
+
+
+def run_ocr(page):
     pix = page.get_pixmap(matrix=fitz.Matrix(300 / 72, 300 / 72), alpha=False)
     image = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
-    value = pytesseract.image_to_string(
-        image, lang="ben+eng", config="--oem 1 --psm 6"
-    ).replace("\x0c", "").strip()
-    score = text_quality(value)
-    return value, "ocr_fallback", score, None
+    # PSM 6 is suitable for dense question pages; try PSM 4 too and keep the
+    # candidate with stronger Bengali words and question/option structure.
+    evaluated = []
+    for psm in (6, 4):
+        value = pytesseract.image_to_string(
+            image, lang="ben+eng", config=f"--oem 1 --psm {psm}"
+        ).replace("\x0c", "").strip()
+        quality = text_quality(value, page.number + 1)
+        evaluated.append((quality, value, f"tesseract_psm_{psm}"))
+    evaluated.sort(key=lambda x: (x[0]["usable"], x[0]["score"]), reverse=True)
+    return evaluated[0]
+
+
+def extract_page_text(page, force_ocr=False):
+    layer_candidates = [] if force_ocr else extract_text_layer_candidates(page)
+    if layer_candidates:
+        quality, value, method = layer_candidates[0]
+        if quality["usable"]:
+            return value, "text_layer", method, quality
+    quality, value, method = run_ocr(page)
+    return value, "ocr_fallback", method, quality
 
 
 def split_options(lines):
@@ -112,39 +161,39 @@ def main():
     doc = fitz.open(pdf_path)
     pages = []
     for idx, page in enumerate(doc):
-        value, method, quality, sort_used = extract_page_text(page, args.force_ocr)
+        value, method, variant, quality = extract_page_text(page, args.force_ocr)
         pages.append({
-            "page": idx + 1,
-            "extraction_method": method,
-            "text_layer_sort": sort_used,
-            "text": value,
-            "character_count": quality["characters"],
-            "bengali_character_count": quality["bengali_characters"],
-            "bengali_ratio": quality["bengali_ratio"],
+            "page": idx + 1, "extraction_method": method,
+            "text_layer_variant": variant, "text": value,
+            **{k: v for k, v in quality.items() if k != "score"},
+            "quality_score": quality["score"],
             "needs_review": not quality["usable"],
         })
         print(
-            f"{method} page {idx + 1}/{len(doc)}: "
-            f"{quality['characters']} chars, "
-            f"{quality['bengali_characters']} Bengali",
+            f"{method} page {idx + 1}/{len(doc)} ({variant}): "
+            f"{quality['characters']} chars, {quality['bengali_words']} Bangla words, "
+            f"{quality['numbered_question_markers']} question markers, "
+            f"{quality['option_markers']} option markers",
             flush=True,
         )
 
     candidates = []
     for page in pages:
-        # Opening contents/overview pages are not question pages.
         if page["page"] < 7:
             continue
         lines = [x.strip() for x in page["text"].splitlines() if x.strip()]
         starts = []
-        for i, line in enumerate(lines):
-            match = QUESTION_NO_RE.match(line)
-            if not match:
-                continue
-            number = int(match.group(1).translate(BN_DIGITS))
-            tail = match.group(2).strip()
-            if 1 <= number <= 1100 and len(re.findall(r"[\u0980-\u09FF]", tail)) >= 2:
-                starts.append((i, number, tail))
+        i = 0
+        while i < len(lines):
+            match = QUESTION_NO_RE.match(lines[i])
+            if match:
+                number = int(match.group(1).translate(BN_DIGITS))
+                tail = match.group(2).strip()
+                if not tail and i + 1 < len(lines):
+                    tail = lines[i + 1].strip()
+                if 1 <= number <= 1100 and len(re.findall(r"[\u0980-\u09FF]", tail)) >= 2:
+                    starts.append((i, number, tail))
+            i += 1
 
         for j, (start, qno, first_line) in enumerate(starts):
             end = starts[j + 1][0] if j + 1 < len(starts) else len(lines)
@@ -152,38 +201,31 @@ def main():
             raw = "\n".join(block_lines)
             opts, first_option_line = split_options(block_lines)
             answer_match = ANSWER_RE.search(raw)
-            if first_option_line is not None:
-                question_lines = [first_line] + block_lines[1:first_option_line]
+            question_lines = [first_line]
+            if first_option_line is None:
+                question_lines.extend(block_lines[1:])
             else:
-                question_lines = [first_line] + block_lines[1:]
+                question_lines.extend(block_lines[1:first_option_line])
             question = " ".join(question_lines).strip()
-            question = re.sub(r"^\s*[০-৯0-9]{1,4}[.)]\s*", "", question)
+            question = re.sub(r"^\s*[০-৯0-9]{1,4}\s*[.)।:]\s*", "", question)
             option_count = sum(bool(opts.get(key)) for key in "কখগঘ")
             if len(re.findall(r"[\u0980-\u09FF]", question)) < 5 or option_count < 2:
                 continue
-
-            complete_shape = option_count == 4 and bool(answer_match)
             reasons = []
             if option_count < 4:
                 reasons.append("some_options_not_detected")
             if not answer_match:
                 reasons.append("answer_not_detected")
             candidates.append({
-                "page": page["page"],
-                "page_extraction_method": page["extraction_method"],
-                "question_number": qno,
-                "question": question,
-                "option_a": opts.get("ক", ""),
-                "option_b": opts.get("খ", ""),
-                "option_c": opts.get("গ", ""),
-                "option_d": opts.get("ঘ", ""),
+                "page": page["page"], "page_extraction_method": page["extraction_method"],
+                "text_layer_variant": page["text_layer_variant"],
+                "question_number": qno, "question": question,
+                "option_a": opts.get("ক", ""), "option_b": opts.get("খ", ""),
+                "option_c": opts.get("গ", ""), "option_d": opts.get("ঘ", ""),
                 "answer": answer_match.group(1) if answer_match else "",
-                "explanation": "",
-                "raw_block": raw,
-                "extraction_status": (
-                    "needs_human_verification" if complete_shape
-                    else "incomplete_or_ambiguous"
-                ),
+                "explanation": "", "raw_block": raw,
+                "extraction_status": "needs_human_verification" if option_count == 4 and answer_match
+                                     else "incomplete_or_ambiguous",
                 "review_reasons": reasons,
             })
 
@@ -194,25 +236,26 @@ def main():
             baseline = json.loads(baseline_path.read_text(encoding="utf-8-sig"))
             baseline_count = len(baseline) if isinstance(baseline, list) else 0
             baseline_questions = {
-                norm(item.get("question", ""))
-                for item in baseline
-                if isinstance(item, dict) and item.get("question")
+                re.sub(r"[^\w]", "", unicodedata.normalize("NFC", item.get("question", "")).lower())
+                for item in baseline if isinstance(item, dict) and item.get("question")
             }
         except Exception as exc:
             print(f"WARNING: baseline read failed: {exc}", file=sys.stderr)
 
     for item in candidates:
-        question_norm = norm(item["question"])
-        item["matches_existing_question_text"] = bool(
-            question_norm and question_norm in baseline_questions
-        )
+        key = re.sub(r"[^\w]", "", unicodedata.normalize("NFC", item["question"]).lower())
+        item["matches_existing_question_text"] = bool(key and key in baseline_questions)
 
+    out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "BCS_QBank_02_Bangla_Extraction_Pages.json").write_text(
         json.dumps(pages, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     page_fields = [
-        "page", "extraction_method", "text_layer_sort", "character_count",
-        "bengali_character_count", "bengali_ratio", "needs_review", "text"
+        "page", "extraction_method", "text_layer_variant", "characters",
+        "visible_characters", "bengali_characters", "bengali_words", "bengali_ratio",
+        "numbered_question_markers", "option_markers", "private_use_characters",
+        "replacement_characters", "mojibake_markers", "corruption_indicators",
+        "structural_check_passed", "quality_score", "needs_review", "text"
     ]
     with (out_dir / "BCS_QBank_02_Bangla_Extraction_Pages.csv").open(
         "w", encoding="utf-8-sig", newline=""
@@ -225,8 +268,8 @@ def main():
         json.dumps(candidates, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     candidate_fields = [
-        "page", "page_extraction_method", "question_number", "question",
-        "option_a", "option_b", "option_c", "option_d", "answer",
+        "page", "page_extraction_method", "text_layer_variant", "question_number",
+        "question", "option_a", "option_b", "option_c", "option_d", "answer",
         "explanation", "extraction_status", "review_reasons",
         "matches_existing_question_text", "raw_block"
     ]
@@ -241,8 +284,8 @@ def main():
             writer.writerow({key: row.get(key, "") for key in candidate_fields})
 
     report = {
-        "pipeline_version": "text-layer-first-ocr-fallback-v1",
-        "source_pdf": pdf_path.name,
+        "pipeline_version": "text-layer-quality-gated-ocr-v2",
+        "source_pdf": pdf_path.name, "output_directory": str(out_dir),
         "total_pdf_pages": len(pages),
         "text_layer_pages": sum(p["extraction_method"] == "text_layer" for p in pages),
         "ocr_fallback_pages": sum(p["extraction_method"] == "ocr_fallback" for p in pages),
@@ -261,9 +304,9 @@ def main():
         "force_ocr_diagnostic": args.force_ocr,
         "canonical_json_or_csv_modified": False,
         "important": (
-            "Text-layer pages pass only a conservative character-quality check; "
-            "reading order and every extracted question still require PDF-page review. "
-            "OCR fallback is used when the text layer is absent or fails that check."
+            "Text layer is accepted only when Bangla word integrity and question/option "
+            "structure checks pass. Otherwise OCR fallback is run. All extracted content "
+            "still requires page-by-page human verification before import."
         ),
     }
     (out_dir / "BCS_QBank_02_Bangla_Validation_Report.json").write_text(
