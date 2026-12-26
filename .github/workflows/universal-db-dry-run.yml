@@ -1,5 +1,10 @@
 name: Universal DB BCS-only dry run
 on:
+  pull_request:
+    paths:
+      - .github/workflows/universal-db-dry-run.yml
+      - database/universal/**
+      - data/bcs_db/**
   push:
     branches: [main]
     paths:
