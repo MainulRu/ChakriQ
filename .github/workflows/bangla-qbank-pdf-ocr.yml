@@ -69,9 +69,13 @@ jobs:
           if not pdf.is_file():
               raise SystemExit(f"PDF not found: {pdf_path}")
 
+          output_dir = Path("data/input-pdf/output")
+          output_dir.mkdir(parents=True, exist_ok=True)
           print(f"Selected PDF: {pdf_path}")
+          print(f"Output directory: {output_dir}")
           subprocess.run(
-              [sys.executable, "scripts/bangla_qbank_pdf_ocr.py", "--pdf", pdf_path],
+              [sys.executable, "scripts/bangla_qbank_pdf_ocr.py",
+               "--pdf", pdf_path, "--out", str(output_dir)],
               check=True,
           )
           PY
@@ -79,6 +83,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: bangla-qbank-pdf-review-${{ github.run_number }}
-          path: output/bangla-qbank-pdf/
+          path: data/input-pdf/output/
           if-no-files-found: error
           retention-days: 14
