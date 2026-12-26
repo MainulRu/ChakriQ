@@ -6,6 +6,8 @@ on:
       - feature/bangla-qbank-pdf-automation
     paths:
       - "data/chapterSubjects/pdf-input/BCS_QBank_02_Bangla.pdf"
+      - "scripts/bangla_qbank_pdf_ocr.py"
+      - ".github/workflows/bangla-qbank-pdf-ocr.yml"
   workflow_dispatch:
     inputs:
       pdf_path:
