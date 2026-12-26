@@ -10,7 +10,7 @@ export function adapt(row,source){
  if(sourceId==null) throw Error('source ID required');
  const options=Object.fromEntries(keys.map((k,i)=>[k,String(row['option_'+k.toLowerCase()]??row.options?.[k]??row.options?.[['ক','খ','গ','ঘ'][i]]??'').trim()]));
  const answer=key(row.answer??row.correct_option??row.correct_answer);
- return {question:String(row.question??'').trim(),options,answer,subjectId:row.subjectId??null,chapterIds:arr(row.chapterIds),topicIds:arr(row.topicIds),explanation:String(row.explanation??row.solve_note??''),questionImages:arr(row.questionImages??row.question_image_paths),explanationImages:arr(row.explanationImages??row.solve_note_image_paths),examHistory:arr(row.examHistory),sourceRefs:[{...source,sourceId:String(sourceId),page:row.page??null,examSlug:row.exam_slug??null}],status:'draft'};
+ return {question:String(row.question??'').trim(),options,answer,subjectId:row.subjectId??null,chapterIds:arr(row.chapterIds),topicIds:arr(row.topicIds),explanation:String(row.explanation??row.solve_note??''),questionImages:arr(row.questionImages??row.question_image_paths),explanationImages:arr(row.explanationImages??row.solve_note_image_paths),examHistory:arr(row.examHistory),sourceMetadata:row.sourceMetadata??{},sourceRefs:[{...source,sourceId:String(sourceId),page:row.page??null,examSlug:row.exam_slug??null,sourceMetadata:row.sourceMetadata??{}}],status:'draft'};
 }
 export function identity(q){
  if(!norm(q.question)||keys.some(k=>!norm(q.options[k]))||!keys.includes(q.answer)) return null;
