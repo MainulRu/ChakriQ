@@ -69,7 +69,7 @@ export async function persistBcsBatch(db,{batchId,sourceFiles,results,approval,n
   const statements=[];
   statements.push(db.prepare(`INSERT INTO universal_import_batches
     (id,scope,source_files_json,total,created_count,merged_count,review_count,status,created_at)
-    VALUES(?,'bcs-only',?,?,?,?,?,'completed',?)`)
+    VALUES(?,'bcs-only',?,?,?,?,?,'failed',?)`)
     .bind(batchId,json([...sourceFiles].sort()),results.length,counts.create,counts.merge,counts.review,now));
 
   for(const item of results){
@@ -109,6 +109,9 @@ export async function persistBcsBatch(db,{batchId,sourceFiles,results,approval,n
         .bind(reviewId,batchId,record.id??null,json(sourceRef),json(record),json(item.reasons??[]),now,now));
     }
   }
-  await db.batch(statements);
+  for(let offset=0;offset<statements.length;offset+=100){
+    await db.batch(statements.slice(offset,offset+100));
+  }
+  await db.prepare("UPDATE universal_import_batches SET status='completed' WHERE id=?").bind(batchId).run();
   return {batchId,scope:'bcs-only',total:results.length,...counts};
 }

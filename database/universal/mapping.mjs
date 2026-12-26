@@ -8,57 +8,35 @@ const aliases={
  mental:['মানসিক দক্ষতা','mental ability'],
  other:['অন্যান্য']
 };
-const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/[\\u200b-\\u200d\\ufeff]/g,'').replace(/\\s+/g,' ').replace(/[–—]/g,'-');
+const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/[\u200b-\u200d\ufeff]/g,'').replace(/\s+/g,' ').replace(/[–—]/g,'-');
 export function homeSubject(label){
  const n=norm(label);
  return Object.entries(aliases).find(([,values])=>values.some(value=>norm(value)===n))?.[0]??null;
-}
-function mapRow(row,exam,file,type='bcs'){
- const subjectBn=row.subject_bn??'';
- const subjectEn=row.subject_en??'';
- return {
-  row:{
-   ...row,
-   subjectId:homeSubject(subjectBn)||homeSubject(subjectEn),
-   sourceMetadata:{
-    sourceSubjectId:row.subject_id??null,
-    sourceSubjectBn:subjectBn,
-    sourceSubjectEn:subjectEn,
-    sourceExamSlug:row.exam_slug??exam?.slug??null,
-    sourceExamTitle:exam?.title??null,
-    sourceExamDate:exam?.date??null,
-    sourceQuestionNumber:row.question_number??null
-   },
-   examHistory:[{examSlug:row.exam_slug??exam?.slug??null,questionNumber:row.question_number??null,exam:exam??null}]
-  },
-  source:{type,file}
- };
 }
 export function mapBcs(doc,file){
  const taxonomy=doc.taxonomy??[];
  return (doc.questions??[]).map(row=>{
   const tax=taxonomy.find(item=>String(item.id)===String(row.subject_id));
-  const exam=doc.exam??null;
-  return mapRow({...row,subject_bn:row.subject_bn??tax?.subject_bn,subject_en:row.subject_en??tax?.subject_en},exam,file);
+  const subjectBn=row.subject_bn??tax?.subject_bn??'';
+  const subjectEn=row.subject_en??tax?.subject_en??'';
+  return {
+   row:{
+    ...row,
+    subjectId:homeSubject(subjectBn)||homeSubject(subjectEn),
+    sourceMetadata:{
+     sourceSubjectId:row.subject_id??null,
+     sourceSubjectBn:subjectBn,
+     sourceSubjectEn:subjectEn,
+     sourceExamSlug:row.exam_slug??doc.exam?.slug??null,
+     sourceExamTitle:doc.exam?.title??null,
+     sourceExamDate:doc.exam?.date??null,
+     sourceQuestionNumber:row.question_number??null
+    },
+    examHistory:[{examSlug:row.exam_slug??doc.exam?.slug??null,questionNumber:row.question_number??null,exam:doc.exam??null}]
+   },
+   source:{type:'bcs',file}
+  };
  });
-}
-export function mapBcsDataset(doc,file='data/bcs_db/dataset/bcs_preliminary_question_bank.json'){
- if(!Array.isArray(doc.exams)||doc.exams.length!==41)throw new Error('Merged BCS dataset must contain exactly 41 exams');
- if(!Array.isArray(doc.taxonomy)||doc.taxonomy.length!==10)throw new Error('Merged BCS dataset must contain the 10 canonical subjects');
- if(!Array.isArray(doc.questions)||doc.questions.length!==5350)throw new Error('Merged BCS dataset must contain exactly 5,350 questions');
- const exams=new Map(doc.exams.map(exam=>[exam.slug,exam]));
- if(exams.size!==41)throw new Error('Merged BCS dataset has duplicate or missing exam slugs');
- const referenced=new Set();
- const mapped=doc.questions.map(row=>{
-  const exam=exams.get(row.exam_slug);
-  if(!exam)throw new Error('Question references an unknown BCS exam: '+row.exam_slug);
-  referenced.add(row.exam_slug);
-  const tax=doc.taxonomy.find(item=>String(item.id)===String(row.subject_id));
-  if(!tax)throw new Error('Question references an unknown canonical subject: '+row.subject_id);
-  return mapRow({...row,subject_bn:row.subject_bn??tax.subject_bn,subject_en:row.subject_en??tax.subject_en},exam,file,'bcs_dataset');
- });
- if(referenced.size!==41)throw new Error('All 41 BCS exams must be represented in the question dataset');
- return mapped;
 }
 export function mapBangla(rows,file){
  return rows.map(row=>({

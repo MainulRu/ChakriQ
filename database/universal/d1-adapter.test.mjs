@@ -10,7 +10,7 @@ function fakeDb(existing=null){
  const calls=[];
  return {calls,prepare(sql){return {sql,bind(...args){return {sql,args,first:async()=>existing}}}},async batch(items){calls.push(...items);return items.map(()=>({success:true}))}};
 }
-const results=Array.from({length:5350},(_,i)=>i===5349?{action:'review',record:{id:'q_'+'b'.repeat(64)},reasons:['answer_missing'],source:{type:'bcs_dataset',file,sourceId:'5350'}}:{action:i===0?'create':'merge',record:{id:canonicalId,question:'Q',options:{A:'a',B:'b',C:'c',D:'d'},answer:'A',subjectId:'bn',questionImages:[],examHistory:[],sourceRefs:[]}});
+const results=Array.from({length:5350},(_,i)=>{const record={id:'q_'+i.toString(16).padStart(64,'0'),question:'Q '+i,options:{A:'a',B:'b',C:'c',D:'d'},answer:'A',subjectId:'bn',questionImages:[],examHistory:[],sourceRefs:[]};return i<5337?{action:'create',record}:i===5337?{action:'merge',record}:{action:'review',record,reasons:['answer_missing'],source:{type:'bcs_dataset',file,sourceId:String(i+1)}};});
 
 test('requires the complete merged dataset and explicit inclusion of Bangla',()=>{
  assert.equal(assertBcsProductionGate({sourceFiles:[file],approval}),true);
@@ -24,8 +24,8 @@ test('requires the complete merged dataset and explicit inclusion of Bangla',()=
 test('persists only the complete dataset into isolated universal tables',async()=>{
  const db=fakeDb();
  const result=await persistBcsBatch(db,{batchId:'bcs-dataset-5350',sourceFiles:[file],approval,now:'2026-12-27T00:00:00.000Z',results});
- assert.deepEqual(result,{batchId:'bcs-dataset-5350',scope:'bcs-only',total:5350,create:1,merge:5348,review:1});
- assert.equal(db.calls.length,5351);
+ assert.deepEqual(result,{batchId:'bcs-dataset-5350',scope:'bcs-only',total:5350,create:5337,merge:1,review:12});
+ assert.equal(db.calls.length,5352);
  assert.match(db.calls[0].sql,/universal_import_batches/);
  assert.ok(db.calls.slice(1,-1).every(x=>/universal_questions/.test(x.sql)));
  assert.match(db.calls.at(-1).sql,/universal_review_queue/);
