@@ -19,7 +19,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: bangla-qbank-pdf-ocr-\${{ github.ref }}
+  group: bangla-qbank-pdf-ocr-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -46,20 +46,20 @@ jobs:
       - name: Select PDF
         id: pdf
         env:
-          INPUT_PDF: \${{ inputs.pdf_path }}
+          INPUT_PDF: ${{ inputs.pdf_path }}
         run: |
-          if [ "\${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "path=$INPUT_PDF" >> "$GITHUB_OUTPUT"
           else
             echo "path=data/chapterSubjects/pdf-input/BCS_QBank_02_Bangla.pdf" >> "$GITHUB_OUTPUT"
           fi
       - name: Run OCR and build review candidates
         run: |
-          python scripts/bangla_qbank_pdf_ocr.py --pdf "\${{ steps.pdf.outputs.path }}"
+          python scripts/bangla_qbank_pdf_ocr.py --pdf "${{ steps.pdf.outputs.path }}"
       - name: Upload review files (no repository commit)
         uses: actions/upload-artifact@v4
         with:
-          name: bangla-qbank-pdf-review-\${{ github.run_number }}
+          name: bangla-qbank-pdf-review-${{ github.run_number }}
           path: output/bangla-qbank-pdf/
           if-no-files-found: error
           retention-days: 14
