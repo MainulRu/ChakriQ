@@ -1,15 +1,34 @@
 {
-  "title": "বাংলা QBank — সম্ভাব্য প্রশ্ন পুনরুদ্ধার সূত্র",
+  "title": "বাংলা QBank — প্রশ্ন পুনরুদ্ধার অডিট",
   "branch": "feature/bangla-qbank-pdf-extraction",
   "source_file": "data/chapterSubjects/BCS_QBank_02_Bangla_Full.json",
-  "total_blank_questions": 581,
-  "blank_questions_with_source": 298,
-  "leads_count": 0,
-  "warning": "খালি question ফিল্ডে অনুমানভিত্তিক লেখা বসানো হয়নি। source ও explanation-এ OCR বিকৃতি, রেফারেন্স বা অপশন থাকতে পারে; নির্ভরযোগ্য মূল প্রশ্ন না পাওয়া পর্যন্ত ফাঁকা রাখা হয়েছে।",
-  "records": [],
-  "last_audit": {
-    "full_json_blob": "7624905d96a98caa658b8fcfc3cc615f5450cd6e",
-    "checked": "source and explanation fields; adjacent records; exact four-option matches",
-    "result": "এই অডিটে নির্ভরযোগ্যভাবে পুনরুদ্ধারযোগ্য নতুন প্রশ্ন পাওয়া যায়নি। দুটি option-set match পাওয়া গেলেও সংশ্লিষ্ট non-empty question-ও প্রশ্ন নয়, ব্যাখ্যা/তথ্য; তাই সেগুলো ব্যবহার করা হয়নি।"
-  }
+  "total_questions": 1016,
+  "recovered_in_this_batch": [
+    {
+      "id": 209,
+      "question": "কোন সালে রবীন্দ্রনাথ ঠাকুরের জন্ম-শতবার্ষিকী পালিত হয়?",
+      "source": "13th BCS structured question draft, question 27",
+      "match": "all four options and answer matched"
+    },
+    {
+      "id": 572,
+      "question": "বাংলা বর্ণমালায় যৌগিক স্বর কয়টি?",
+      "source": "46th BCS structured question draft, question 169",
+      "match": "all four options and answer matched"
+    },
+    {
+      "id": 617,
+      "question": "‘রত্নাকর’ শব্দটির সন্ধি বিচ্ছেদ—",
+      "source": "10th BCS structured question draft, question 8",
+      "match": "all four options and answer matched"
+    }
+  ],
+  "remaining_blank_questions": 578,
+  "source_drafts_checked": 13,
+  "source_questions_checked": 1433,
+  "unresolved_example": {
+    "id": 854,
+    "reason": "An option-set match exists in the 18th BCS draft, but the correct-answer letter conflicts with the bank record; question stem not copied."
+  },
+  "warning": "Only exact four-option plus answer matches were used. No question text was invented. Remaining blanks require additional reliable source text or manual review."
 }
