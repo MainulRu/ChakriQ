@@ -23,7 +23,7 @@
       "match": "all four options and answer matched"
     }
   ],
-  "remaining_blank_questions": 569,
+  "remaining_blank_questions": 564,
   "source_drafts_checked": 13,
   "source_questions_checked": 1433,
   "unresolved_example": {
@@ -70,5 +70,58 @@
     }
   ],
   "full_json_records": 1016,
-  "note": "PDF pages 7-10 visually checked. PDF has 1,021 questions while this JSON currently has 1,016 records; full-document reconciliation remains pending. Do not infer missing records."
+  "note": "PDF pages 7-10 visually checked. PDF has 1,021 questions while this JSON currently has 1,016 records; full-document reconciliation remains pending. Do not infer missing records.",
+  "verified_from_pdf_pages_11_to_15": [
+    {
+      "ids": [
+        8,
+        9
+      ],
+      "pdf_pages": [
+        11
+      ],
+      "status": "question, options, answer, exam reference and explanation transcribed/checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        10,
+        11,
+        12
+      ],
+      "pdf_pages": [
+        12
+      ],
+      "status": "question, options, answer, exam reference and explanation transcribed/checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        13,
+        14
+      ],
+      "pdf_pages": [
+        13
+      ],
+      "status": "question, options, answer, exam reference and explanation transcribed/checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        15,
+        16
+      ],
+      "pdf_pages": [
+        14
+      ],
+      "status": "question, options, answer, exam reference and explanation transcribed/checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        17,
+        18
+      ],
+      "pdf_pages": [
+        15
+      ],
+      "status": "question, options, answer, exam reference and explanation transcribed/checked against rendered PDF page"
+    }
+  ]
 }
