@@ -14,8 +14,14 @@ The runner fails closed unless it finds exactly 41 BCS JSON files. It writes onl
 - `records.json`
 - `report.json`
 
-## Import safety
-The current importer is an in-memory dry-run engine. It does **not** write Firestore, Cloudflare D1, or source files.
-Identity is a SHA-256 fingerprint of normalized question text plus the unordered four options; correct option text is checked separately. This is exact matching, not fuzzy matching.
-Existing question text, options, answer, and explanation are preserved on merge. Exam history, chapter/topic links, and source references are additive. Missing/invalid content and subject conflicts go to review.
-An isolated D1 persistence adapter is now implemented in `d1-adapter.mjs`, with schema in `d1-migration.sql`. It writes only `universal_*` tables and rejects any source scope other than exactly 41 `data/bcs_db/*.json` files. Adapter tests are included. It is not wired to the Worker or invoked by the dry-run workflow. Production execution, Admin review UI, compatibility projection, and authorization controls remain pending. No production import is enabled.
+## Persistence and review workflow
+- `d1-migration.sql` creates isolated `universal_*` tables only.
+- `d1-adapter.mjs` accepts exactly 41 `data/bcs_db/*.json` source paths.
+- `review-service.mjs` provides admin-authorized, paginated review listing and approve/dismiss operations.
+- Approval requires a corrected question with a non-empty stem, all four options, a valid answer key, and a subject ID. Approved records enter as drafts; the service never publishes automatically.
+- Review decisions use the isolated universal tables and do not write legacy `content_questions` or `dashboard_question_items`.
+
+The review service is a tested persistence/service layer, **not yet connected to the Worker routes or Admin web UI**. The adapter is not wired to the Worker or invoked by the dry-run workflow. A production import gate, compatibility projection, live API integration, and UI remain pending. No production import is enabled.
+
+## Merge safety
+The dry-run matcher preserves canonical question text, options, answer, and explanation while preparing additive exam-history and source links. Do not execute the D1 adapter against production until its persistence merge behavior has been verified against pre-existing question IDs and duplicate identity hashes.
