@@ -641,6 +641,27 @@ async function universalReviewRequest(req:Request,env:Env){
   const items=await listReviewQueue(env.CONTENT_DB,{authorize,status,limit,after});
   return respond(req,{success:true,items,nextCursor:items.length===limit?items[items.length-1].id:null});
  }
+ if(b.action==="listDrafts"){
+  const limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):"";
+  const rows=await env.CONTENT_DB.prepare("SELECT id,payload_json,created_at,updated_at FROM universal_questions WHERE status='draft' AND id>? ORDER BY id LIMIT ?").bind(after,limit).all<{id:string,payload_json:string,created_at:string,updated_at:string}>();
+  const items=(rows.results||[]).map(row=>{let payload:any={};try{payload=JSON.parse(row.payload_json)}catch{}return{id:row.id,payload,createdAt:row.created_at,updatedAt:row.updated_at}});
+  const total=await env.CONTENT_DB.prepare("SELECT COUNT(*) AS count FROM universal_questions WHERE status='draft'").first<{count:number}>();
+  return respond(req,{success:true,items,nextCursor:items.length===limit?items[items.length-1].id:null,total:Number(total?.count||0)});
+ }
+ if(b.action==="publishDraft"){
+  const id=String(b.id||"");
+  if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
+  const row=await env.CONTENT_DB.prepare("SELECT payload_json FROM universal_questions WHERE id=? AND status='draft'").bind(id).first<{payload_json:string}>();
+  if(!row)return respond(req,{success:false,message:"Draft প্রশ্নটি পাওয়া যায়নি বা ইতিমধ্যে প্রকাশিত।"},404);
+  let payload:any;try{payload=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
+  const options=payload?.options||{};
+  if(!String(payload?.question||payload?.questionText||"").trim()||!String(payload?.subjectId||"").trim()||!["A","B","C","D"].includes(String(payload?.answer||""))||!["A","B","C","D"].every(k=>String(options[k]||"").trim())){
+   return respond(req,{success:false,message:"প্রশ্ন, বিষয়, চারটি অপশন ও সঠিক উত্তর যাচাই না হওয়া পর্যন্ত প্রকাশ করা যাবে না।"},422);
+  }
+  const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET status='published',updated_at=? WHERE id=? AND status='draft'").bind(new Date().toISOString(),id).run();
+  if(!Number(result.meta?.changes||0))return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
+  return respond(req,{success:true,id,status:"published"});
+ }
  if(b.action==="decide"){
   const result=await decideReviewItem(env.CONTENT_DB,{authorize,id:String(b.id||""),decision:String(b.decision||""),correctedQuestion:b.correctedQuestion||null,reviewerId:actor.uid});
   return respond(req,{success:true,...result});
