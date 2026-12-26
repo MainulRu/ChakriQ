@@ -5,6 +5,11 @@
   "total_blank_questions": 581,
   "blank_questions_with_source": 298,
   "leads_count": 0,
-  "warning": "বর্তমান JSON-এর source/explanation-এ প্রশ্নের নির্ভরযোগ্য পূর্ণ stem আলাদা করে শনাক্ত করা যায়নি। OCR/বইয়ের রেফারেন্স/অপশন একসঙ্গে মিশে আছে। তাই অনুমান করে question ফিল্ড পূরণ করা হয়নি; মূল বই বা নির্ভরযোগ্য PDF/উৎস ছাড়া এগুলো উদ্ধারযোগ্য বলে দাবি করা যাবে না।",
-  "records": []
+  "warning": "খালি question ফিল্ডে অনুমানভিত্তিক লেখা বসানো হয়নি। source ও explanation-এ OCR বিকৃতি, রেফারেন্স বা অপশন থাকতে পারে; নির্ভরযোগ্য মূল প্রশ্ন না পাওয়া পর্যন্ত ফাঁকা রাখা হয়েছে।",
+  "records": [],
+  "last_audit": {
+    "full_json_blob": "7624905d96a98caa658b8fcfc3cc615f5450cd6e",
+    "checked": "source and explanation fields; adjacent records; exact four-option matches",
+    "result": "এই অডিটে নির্ভরযোগ্যভাবে পুনরুদ্ধারযোগ্য নতুন প্রশ্ন পাওয়া যায়নি। দুটি option-set match পাওয়া গেলেও সংশ্লিষ্ট non-empty question-ও প্রশ্ন নয়, ব্যাখ্যা/তথ্য; তাই সেগুলো ব্যবহার করা হয়নি।"
+  }
 }
