@@ -22,7 +22,7 @@ async function existingQuestionKeys(sid){const keys=new Set();let query=db.colle
 async function existingQuestionDocs(sid){const map=new Map();let query=db.collection("questions").where("subjectId","==",sid).orderBy(firebase.firestore.FieldPath.documentId()).limit(500),snap;do{snap=await query.get();snap.docs.forEach(d=>{const data=d.data(),key=questionIdentity(data.questionText,data.options);if(key&&!map.has(key))map.set(key,d)});if(snap.size===500)query=query.startAfter(snap.docs[snap.docs.length-1]);}while(snap.size===500);return map}
 async function duplicate(q){return (await existingQuestionKeys(subjectId(q.subject))).has(questionIdentity(q.question,q.options))}
 async function saveDraft(q,source){if(!valid(q))throw Error("প্রশ্ন, বিষয়, অধ্যায়, চারটি অপশন এবং সঠিক উত্তর পূরণ করুন।");if(await duplicate(q))throw Error("একই বিষয়ের একই প্রশ্ন আগে থেকেই আছে—সম্ভাব্য একই প্রশ্ন।");const ref=db.collection("questions").doc(),batch=db.batch();batch.set(ref,docData({...q,source:source||q.source}));batch.set(db.collection("questionAnswers").doc(ref.id),answerData(q));await batch.commit();await syncDashboardDoc("questions",ref.id,{...docData({...q,source:source||q.source}),status:"draft"})}
-function activate(name){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".tab").forEach(x=>x.hidden=x.id!==name);if(name==="review"){loadReview();loadUniversalReview(true)}if(name==="manual"||name==="bulk")loadChapterCatalog().then(()=>refreshQuestionCatalogSelects())}
+function activate(name){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".tab").forEach(x=>x.hidden=x.id!==name);if(name==="review"){loadReview()}if(name==="manual"||name==="bulk")loadChapterCatalog().then(()=>refreshQuestionCatalogSelects())}
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>activate(b.dataset.tab));
 // Fail open to a usable login screen if Firebase Auth never resolves its initial session.
 const authStartupFallback=setTimeout(()=>{const loading=$("#authLoading");if(loading&&!loading.hidden){loading.hidden=true;$("#loginPanel").hidden=false;msg("#loginMsg","সেশন যাচাই করতে বেশি সময় লাগছে। ইন্টারনেট সংযোগ পরীক্ষা করে আবার লগইন করুন।",true)}},12000);
@@ -1371,6 +1371,38 @@ $("#savePaymentSettings")?.addEventListener("click",async()=>{const status=$("#p
 
 
 const UNIVERSAL_REVIEW_API="https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/admin/universal-review";
+let universalDraftCursor=null,universalDraftLoading=false,universalDraftTotal=0;
+async function loadUniversalDrafts(reset=true){
+ const list=$("#universalDraftList"),status=$("#universalDraftStatus"),more=$("#loadMoreUniversalDrafts");
+ if(!list||universalDraftLoading)return;
+ if(reset){universalDraftCursor=null;list.innerHTML="Universal Draft প্রশ্ন লোড হচ্ছে…"}
+ universalDraftLoading=true;if(more){more.hidden=true;more.disabled=true}
+ try{
+  const data=await universalReviewApi({action:"listDrafts",limit:50,after:universalDraftCursor});
+  universalDraftTotal=Number(data.total||0);
+  const html=(data.items||[]).map(item=>{
+   const q=item.payload||{},o=q.options||{},history=Array.isArray(q.examHistory)?q.examHistory:[];
+   const source=q.sourceMetadata||{},examNames=history.slice(0,4).map(x=>x.exam?.title||x.examSlug||"BCS").join(" · ");
+   const answer=String(q.answer||"");
+   const valid=!!(String(q.question||q.questionText||"").trim()&&String(q.subjectId||"").trim()&&["A","B","C","D"].includes(answer)&&["A","B","C","D"].every(k=>String(o[k]||"").trim()));
+   return '<article class="reviewitem" data-universal-draft="'+esc(item.id)+'"><div class="reviewquestionhead"><span class="tag">Universal Draft</span><span>'+esc(source.sourceSubjectBn||q.subjectId||"বিষয় নেই")+'</span><span class="reviewvalidity">'+(valid?"প্রকাশের জন্য তথ্য সম্পূর্ণ":"তথ্য অসম্পূর্ণ")+'</span></div><h3>'+esc(q.question||q.questionText||"প্রশ্ন নেই")+'</h3><p>ক. '+esc(o.A||"")+' · খ. '+esc(o.B||"")+'</p><p>গ. '+esc(o.C||"")+' · ঘ. '+esc(o.D||"")+'</p><p><b>সঠিক উত্তর:</b> '+esc(({A:"ক",B:"খ",C:"গ",D:"ঘ"})[answer]||"নির্ধারিত নয়")+' · '+esc(q.explanation||"ব্যাখ্যা নেই")+'</p><p><b>পরীক্ষায় এসেছে:</b> '+history.length.toLocaleString("bn-BD")+' বার'+(examNames?" · "+esc(examNames):"")+'</p><p><b>উৎস:</b> '+esc(source.file||source.sourceFile||"BCS Dataset")+'</p><div class="actions"><button type="button" class="primary" data-universal-publish="'+esc(item.id)+'" '+(!valid?"disabled":"")+'>Publish করুন</button></div></article>';
+  }).join("");
+  if(reset)list.innerHTML=html||'<div class="empty">কোনো Universal Draft পাওয়া যায়নি।</div>';else list.insertAdjacentHTML("beforeend",html);
+  universalDraftCursor=data.nextCursor||null;
+  if(more)more.hidden=!universalDraftCursor;
+  status.textContent="মোট "+universalDraftTotal.toLocaleString("bn-BD")+"টি Universal Draft · প্রতি পাতায় সর্বোচ্চ ৫০টি দেখানো হচ্ছে।";
+  list.querySelectorAll("[data-universal-publish]").forEach(button=>button.onclick=async()=>{
+   const id=button.dataset.universalPublish;
+   if(!confirm("এই Universal DB প্রশ্নটি শিক্ষার্থীদের জন্য Published করবেন?"))return;
+   button.disabled=true;button.textContent="প্রকাশ হচ্ছে…";
+   try{await universalReviewApi({action:"publishDraft",id});status.textContent="প্রশ্নটি Published হয়েছে।";await loadUniversalDrafts(true)}
+   catch(error){status.textContent="প্রকাশ করা যায়নি: "+error.message;button.disabled=false;button.textContent="আবার চেষ্টা করুন"}
+  });
+ }catch(error){status.textContent="Universal Draft তালিকা লোড হয়নি: "+error.message;if(reset)list.innerHTML='<div class="empty">তালিকা পাওয়া যায়নি।</div>'}
+ finally{universalDraftLoading=false;if(more)more.disabled=false}
+}
+$("#refreshUniversalDrafts")?.addEventListener("click",()=>loadUniversalDrafts(true));
+$("#loadMoreUniversalDrafts")?.addEventListener("click",()=>loadUniversalDrafts(false));
 let universalReviewCursor=null,universalReviewItems=new Map(),universalReviewLoading=false;
 async function universalReviewApi(payload){
  const response=await fetch(UNIVERSAL_REVIEW_API,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+await user.getIdToken()},body:JSON.stringify(payload)});
@@ -1426,6 +1458,6 @@ $("#loadMoreUniversalReview")?.addEventListener("click",()=>loadUniversalReview(
 
 
 const adminPages={"students":["শিক্ষার্থী ব্যবস্থাপনা","শিক্ষার্থীর তালিকা, অ্যাকাউন্ট অবস্থা ও Block/Unblock পরিচালনার জন্য নিরাপদ student API ও Firestore rules প্রয়োজন।"],"exams":["পরীক্ষা ও মডেল টেস্ট","পরীক্ষা তৈরি, সময়সীমা, প্রশ্ন বণ্টন ও ফলাফল প্রকাশের backend এখনো যুক্ত হয়নি।"],"subjects":["বিষয় ও অধ্যায়","বিষয় ও অধ্যায়ের master data তৈরি করে Question Bank-এর সঙ্গে সংযুক্ত করা হবে।"],"previous":["বিগত বছরের প্রশ্ন","বিগত বছরের প্রশ্ন আলাদা করে পরীক্ষা, সাল ও সেট অনুযায়ী সাজানো হবে।"],"notices":["নোটিশ ও বিজ্ঞপ্তি","নোটিশ তৈরি এবং শিক্ষার্থীদের কাছে notification পাঠানোর ব্যবস্থা যুক্ত হবে।"],"subscription":["সাবস্ক্রিপশন","Premium plan, subscription status ও payment verification যুক্ত করা হবে।"],"reports":["প্রতিবেদন ও বিশ্লেষণ","শিক্ষার্থীর প্রস্তুতি, পরীক্ষা ও ব্যবহারের বাস্তব তথ্য থেকে রিপোর্ট তৈরি হবে।"],"admins":["প্রশাসক ও দায়িত্ব","Super Admin, Full Admin ও Limited Admin-এর role-based permission যুক্ত করা হবে।"],"logs":["কার্যক্রমের নথি","কে কখন কোন তথ্য তৈরি, পরিবর্তন বা মুছে ফেলেছে তার audit log সংরক্ষণ করা হবে।"],"settings":["সেটিংস","অ্যাপের সাধারণ কনফিগারেশন ও প্রশাসনিক সেটিংস এখানে থাকবে।"]};
-function showAdminPage(page){document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.querySelectorAll(".page-view").forEach(s=>s.hidden=true);if(page==="overview"){$("#page-overview").hidden=false;loadAdminOverview();return}if(page==="questions"){$("#questionStudio").hidden=false;activate("manual");return}if(page==="reports"){$("#page-reports").hidden=false;loadAdminReports();return}if(page==="admins"){$("#page-admins").hidden=false;loadAdminRoles();return}if(page==="subscription"){$("#page-subscription").hidden=false;loadPayments();return}if(page==="students"){$("#page-students").hidden=false;loadStudents();return}if(page==="institutions"){$("#page-institutions").hidden=false;loadInstitutions();return}if(page==="circulars"){$("#page-circulars").hidden=false;loadCirculars();return}if(page==="subjects"){$("#page-subjects").hidden=false;loadSubjects();loadChapterCatalog();return}if(page==="exams"){$("#page-exams").hidden=false;loadModelQuestionPicker();loadModelTests();return}if(page==="previous"){$("#page-previous").hidden=false;loadAdminPreviousQuestions();return}if(page==="notices"){$("#page-notices").hidden=false;loadNotices();return}const info=adminPages[page];if(info){$("#placeholderTitle").textContent=info[0];$("#placeholderDescription").textContent=info[1];$("#page-placeholder").hidden=false}}
+function showAdminPage(page){document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.querySelectorAll(".page-view").forEach(s=>s.hidden=true);if(page==="overview"){$("#page-overview").hidden=false;loadAdminOverview();return}if(page==="questions"){$("#questionStudio").hidden=false;activate("manual");return}if(page==="review-publish"){$("#review").hidden=false;loadReview();loadUniversalDrafts(true);return}if(page==="universal-review"){$("#page-universal-review").hidden=false;loadUniversalReview(true);return}if(page==="reports"){$("#page-reports").hidden=false;loadAdminReports();return}if(page==="admins"){$("#page-admins").hidden=false;loadAdminRoles();return}if(page==="subscription"){$("#page-subscription").hidden=false;loadPayments();return}if(page==="students"){$("#page-students").hidden=false;loadStudents();return}if(page==="institutions"){$("#page-institutions").hidden=false;loadInstitutions();return}if(page==="circulars"){$("#page-circulars").hidden=false;loadCirculars();return}if(page==="subjects"){$("#page-subjects").hidden=false;loadSubjects();loadChapterCatalog();return}if(page==="exams"){$("#page-exams").hidden=false;loadModelQuestionPicker();loadModelTests();return}if(page==="previous"){$("#page-previous").hidden=false;loadAdminPreviousQuestions();return}if(page==="notices"){$("#page-notices").hidden=false;loadNotices();return}const info=adminPages[page];if(info){$("#placeholderTitle").textContent=info[0];$("#placeholderDescription").textContent=info[1];$("#page-placeholder").hidden=false}}
 document.querySelectorAll(".side-link").forEach(b=>b.addEventListener("click",()=>showAdminPage(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showAdminPage(b.dataset.go)));
