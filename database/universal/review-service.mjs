@@ -1,12 +1,14 @@
-import {createHash} from 'node:crypto';
-
-const hash=value=>createHash('sha256').update(String(value)).digest('hex');
 const parse=value=>{try{return JSON.parse(value)}catch{return null}};
 const validStatus=value=>['open','resolved','dismissed'].includes(value);
+const digest=async value=>{
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(value)));
+  return [...new Uint8Array(bytes)].map(x=>x.toString(16).padStart(2,'0')).join('');
+};
 
-function requireAdmin(authorize){
+async function requireAdmin(authorize){
   if(typeof authorize!=='function')throw new Error('Admin authorization is required');
-  return Promise.resolve(authorize()).then(ok=>{if(!ok)throw new Error('FORBIDDEN')});
+  const ok=await authorize();
+  if(!ok)throw new Error('FORBIDDEN');
 }
 
 export async function listReviewQueue(db,{authorize,status='open',limit=50,after=null}={}){
@@ -16,24 +18,17 @@ export async function listReviewQueue(db,{authorize,status='open',limit=50,after
   const cursor=after?String(after):'';
   const result=await db.prepare(`
     SELECT id,batch_id,question_id,source_ref_json,payload_json,reasons_json,status,created_at,updated_at
-    FROM universal_review_queue
-    WHERE status=? AND (?='' OR id>?)
+    FROM universal_review_queue WHERE status=? AND (?='' OR id>?)
     ORDER BY id ASC LIMIT ?
   `).bind(status,cursor,cursor,pageSize).all();
-  return (result.results||[]).map(row=>({
-    ...row,
-    source:parse(row.source_ref_json)||{},
-    payload:parse(row.payload_json)||{},
-    reasons:parse(row.reasons_json)||[]
-  }));
+  return (result.results||[]).map(row=>({...row,source:parse(row.source_ref_json)||{},payload:parse(row.payload_json)||{},reasons:parse(row.reasons_json)||[]}));
 }
 
 function validateQuestion(record){
   if(!record||typeof record!=='object'||Array.isArray(record))throw new Error('Corrected question is required');
   if(typeof record.id!=='string'||!record.id.trim())throw new Error('Question ID is required');
   if(typeof record.question!=='string'||!record.question.trim())throw new Error('Question text is required');
-  if(!record.options||['A','B','C','D'].some(k=>typeof record.options[k]!=='string'||!record.options[k].trim()))
-    throw new Error('All four options are required');
+  if(!record.options||['A','B','C','D'].some(k=>typeof record.options[k]!=='string'||!record.options[k].trim()))throw new Error('All four options are required');
   if(!['A','B','C','D'].includes(record.answer))throw new Error('Answer must be A, B, C, or D');
   if(typeof record.subjectId!=='string'||!record.subjectId.trim())throw new Error('Subject is required');
 }
@@ -49,12 +44,11 @@ export async function decideReviewItem(db,{authorize,id,decision,correctedQuesti
   if(decision==='approve'){
     validateQuestion(correctedQuestion);
     const record={...correctedQuestion,status:'draft',reviewedAt:now,reviewedBy:reviewerId};
-    const identityHash=hash(String(record.question).normalize('NFKC').toLowerCase().replace(/\\s+/g,' ').trim()+'|'+['A','B','C','D'].map(k=>record.options[k].normalize('NFKC').toLowerCase().trim()).sort().join('|'));
+    const identityHash=await digest(String(record.question).normalize('NFKC').toLowerCase().replace(/\\s+/g,' ').trim()+'|'+['A','B','C','D'].map(k=>record.options[k].normalize('NFKC').toLowerCase().trim()).sort().join('|'));
     statements.push(db.prepare(`INSERT INTO universal_questions(id,identity_hash,payload_json,status,created_at,updated_at)
       VALUES(?,?,?,'draft',?,?) ON CONFLICT(id) DO NOTHING`).bind(record.id,identityHash,JSON.stringify(record),now,now));
   }
-  statements.push(db.prepare(`UPDATE universal_review_queue SET status=?,updated_at=?
-    WHERE id=? AND status='open'`).bind(decision==='approve'?'resolved':'dismissed',now,id));
+  statements.push(db.prepare(`UPDATE universal_review_queue SET status=?,updated_at=? WHERE id=? AND status='open'`).bind(decision==='approve'?'resolved':'dismissed',now,id));
   await db.batch(statements);
   return {id,status:decision==='approve'?'resolved':'dismissed'};
 }
