@@ -255,7 +255,7 @@ def main():
         "visible_characters", "bengali_characters", "bengali_words", "bengali_ratio",
         "numbered_question_markers", "option_markers", "private_use_characters",
         "replacement_characters", "mojibake_markers", "corruption_indicators",
-        "structural_check_passed", "quality_score", "needs_review", "text"
+        "usable", "structural_check_passed", "quality_score", "needs_review", "text"
     ]
     with (out_dir / "BCS_QBank_02_Bangla_Extraction_Pages.csv").open(
         "w", encoding="utf-8-sig", newline=""
