@@ -74,7 +74,7 @@ export async function persistBcsBatch(db,{batchId,sourceFiles,results,approval,n
   for(const item of results){
     const record=item.record??{};
     if(item.action==='create'||item.action==='merge'){
-      if(!record.id||!record.question||!record.options||!['A','B','C','D'].every(k=>String(record.options[k]??'').trim())||!['A','B','C','D'].includes(record.answer))
+      if(!record.id||(!String(record.question??'').trim()&&!(Array.isArray(record.questionImages)&&record.questionImages.length))||!record.options||!['A','B','C','D'].every(k=>String(record.options[k]??'').trim())||!['A','B','C','D'].includes(record.answer))
         throw new Error('A persisted question is missing required canonical fields');
       if(!/^q_[a-f0-9]{64}$/.test(record.id))throw new Error('A persisted question has a non-canonical ID');
       const identityHash=record.id.slice(2);

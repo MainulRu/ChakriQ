@@ -163,7 +163,8 @@ async function openSubject(id){
   const all=await loadPublishedQuestions(),items=all.filter(q=>q.subjectId===id);
   if(!items.length){bank.innerHTML=head(escapeHTML(activeSubject.name),"০টি প্রকাশিত প্রশ্ন",true)+'<div class="empty-bank">এই বিষয়ে এখনো কোনো প্রকাশিত MCQ নেই।</div>';bank.querySelector(".view-head .back-btn")?.addEventListener("click",renderSubjects);return}
   renderBankQuestionList(items,activeSubject.name,renderSubjects);
- }catch(error){console.error("Subject questions load failed:",error);bank.innerHTML=head(escapeHTML(activeSubject.name),"প্রশ্ন লোড করা যায়নি",true)+'<div class="empty-bank">আবার চেষ্টা করুন।<br><br><button class="primary-btn" id="retrySubjectQuestions">আবার চেষ্টা করুন</button></div>';$("#goBack").onclick=renderSubjects;$("#retrySubjectQuestions").onclick=()=>{publishedQuestionsCache=null;openSubject(id)}}
+ }catch(error){console.error("Subject questions load failed:",error);bank.innerHTML=head(escapeHTML(activeSubject.name),"প্রশ্ন লোড করা যায়নি",true)+'<div class="empty-bank">আবার চেষ্টা করুন।<br><br><button class="primary-btn" id="retrySubjectQuestions">আবার চেষ্টা করুন</button></div>';bindBcsImageErrors();
+ $("#goBack").onclick=renderSubjects;$("#retrySubjectQuestions").onclick=()=>{publishedQuestionsCache=null;openSubject(id)}}
 }
 
 function renderBankQuestionList(items,title,backFn=renderSubjects){
@@ -191,7 +192,7 @@ function renderBankQuestionList(items,title,backFn=renderSubjects){
    card.querySelectorAll("[data-answer]").forEach(x=>x.classList.remove("correct","wrong"));
    card.querySelector('[data-answer="'+correct+'"]')?.classList.add("correct");
    feedback.className="answer-feedback show";
-   feedback.innerHTML="সঠিক উত্তর: "+escapeHTML(optionLabels[correct]||correct)+" — "+escapeHTML(q.options[correct]||"")+'<div class="explanation"><b>ব্যাখ্যা:</b> '+formatMathHTML(q.explanation||"এই প্রশ্নের ব্যাখ্যা এখনো যোগ করা হয়নি।")+'</div>';
+   feedback.innerHTML="সঠিক উত্তর: "+escapeHTML(optionLabels[correct]||correct)+" — "+escapeHTML(q.options[correct]||"")+'<div class="explanation"><b>ব্যাখ্যা:</b> '+formatMathHTML(q.explanation||"এই প্রশ্নের ব্যাখ্যা এখনো যোগ করা হয়নি।")+'</div>'+renderBcsImages(q.explanationImages,"ব্যাখ্যার ছবি");bindBcsImageErrors(feedback);
    card.__hideAnswer=()=>{card.querySelectorAll("[data-answer]").forEach(x=>x.classList.remove("correct","wrong"));feedback.className="answer-feedback";feedback.textContent=""};
    card.__revealDirectAnswer=revealDirectAnswer;
   }catch(error){if(!hideAnswers&&card.isConnected){feedback.className="answer-feedback show bad";feedback.textContent=error.message}}
@@ -280,6 +281,22 @@ function formatMathHTML(value){
  }).join("");
 }
 function escapeHTML(value){return String(value??"").replace(/১/g,bengaliOne).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function resolveBcsImageUrl(path){
+ const value=String(path??"").trim().replace(/\\/g,"/");
+ if(/^https:\/\/raw\.githubusercontent\.com\/MainulRu\/ChakriQ\/main\/data\/bcs_db\/dataset\/images\//i.test(value))return value;
+ if(!/^images\/\d+(?:st|nd|rd|th)_bcs\/[A-Za-z0-9_.-]+\.(?:jpe?g|png|webp)$/i.test(value))return "";
+ return "https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/"+value.split("/").map(encodeURIComponent).join("/");
+}
+function renderBcsImages(paths,alt){
+ const items=(Array.isArray(paths)?paths:[]).map(path=>{
+  const url=resolveBcsImageUrl(path);
+  return url?'<figure class="cq-bcs-image-wrap"><img class="cq-bcs-image" src="'+escapeHTML(url)+'" alt="'+escapeHTML(alt)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>':"";
+ }).filter(Boolean);
+ return items.length?'<div class="cq-bcs-images">'+items.join("")+'</div>':"";
+}
+function bindBcsImageErrors(root=bank){
+ root.querySelectorAll(".cq-bcs-image").forEach(img=>img.addEventListener("error",()=>img.closest(".cq-bcs-image-wrap")?.remove(),{once:true}));
+}
 async function loadPublishedQuestions(subjectIdFilter="",chapterFilter="",topicIdFilter="",subtopicIdFilter=""){
  if(!cqDb)throw new Error("প্রশ্ন ব্যাংকের ডেটাবেস সংযোগ পাওয়া যায়নি।");
  const cacheKey=[subjectIdFilter,chapterFilter,topicIdFilter,subtopicIdFilter].join("|");
@@ -293,7 +310,7 @@ async function loadPublishedQuestions(subjectIdFilter="",chapterFilter="",topicI
   query=query.orderBy(firebase.firestore.FieldPath.documentId()).limit(1000);
   const docs=[];let snap;
   do{snap=await query.get();docs.push(...snap.docs);if(snap.size===1000)query=query.startAfter(snap.docs[snap.docs.length-1]);}while(snap.size===1000);
-  result=docs.map(doc=>{const d=doc.data()||{},o=d.options||{};return{id:doc.id,subjectId:String(d.subjectId||""),subjectName:String(d.subject||""),chapter:String(d.chapter||""),topicId:String(d.topicId||""),topic:String(d.topic||""),subtopicId:String(d.subtopicId||""),subtopic:String(d.subtopic||""),question:String(d.questionText||""),options:{A:String(o.A||""),B:String(o.B||""),C:String(o.C||""),D:String(o.D||"")},explanation:String(d.explanation||""),difficulty:String(d.difficulty||""),exam:d.exam||null,examCategory:String(d.examCategory||""),examAppearances:Array.isArray(d.examAppearances)?d.examAppearances:(d.exam?[d.exam]:[]),questionNumber:String(d.questionNumber||"")}}).filter(q=>q.subjectId&&q.chapter&&q.question&&["A","B","C","D"].every(k=>q.options[k])).filter(q=>(!topicIdFilter||q.topicId===topicIdFilter)&&(!subtopicIdFilter||q.subtopicId===subtopicIdFilter));
+  result=docs.map(doc=>{const d=doc.data()||{},o=d.options||{};return{id:doc.id,subjectId:String(d.subjectId||""),subjectName:String(d.subject||""),chapter:String(d.chapter||""),topicId:String(d.topicId||""),topic:String(d.topic||""),subtopicId:String(d.subtopicId||""),subtopic:String(d.subtopic||""),question:String(d.questionText||""),options:{A:String(o.A||""),B:String(o.B||""),C:String(o.C||""),D:String(o.D||"")},explanation:String(d.explanation||""),questionImages:Array.isArray(d.questionImages)?d.questionImages:(Array.isArray(d.question_image_paths)?d.question_image_paths:[]),explanationImages:Array.isArray(d.explanationImages)?d.explanationImages:(Array.isArray(d.solve_note_image_paths)?d.solve_note_image_paths:[]),difficulty:String(d.difficulty||""),exam:d.exam||null,examCategory:String(d.examCategory||""),examAppearances:Array.isArray(d.examAppearances)?d.examAppearances:(d.exam?[d.exam]:[]),questionNumber:String(d.questionNumber||"")}}).filter(q=>q.subjectId&&q.chapter&&(q.question||q.questionImages.length)&&["A","B","C","D"].every(k=>q.options[k])).filter(q=>(!topicIdFilter||q.topicId===topicIdFilter)&&(!subtopicIdFilter||q.subtopicId===subtopicIdFilter));
  }catch(error){
   const code=String(error?.code||"").toLowerCase(),message=String(error?.message||"");
   const quota429=code==="resource-exhausted"||code==="8"||error?.status===429||/RESOURCE_EXHAUSTED|HTTP\\s*429|status.?[:=]?\\s*429/i.test(message);
@@ -377,7 +394,7 @@ function displayExamYear(e){const knownBcsYears={"10":1989,"11":1991,"12":1991,"
 function sortExamAppearances(items){const seen=new Set();return (Array.isArray(items)?items:[]).filter(e=>{const key=String(e.appearanceId||[e.categoryId||"",e.name||"",e.year||"",e.stage||"",e.set||""].join("|")).toLocaleLowerCase();if(seen.has(key))return false;seen.add(key);return true}).sort((a,b)=>examDateSortValue(b)-examDateSortValue(a)||String(b.name||"").localeCompare(String(a.name||""),"bn",{numeric:true}))}
 function renderQuestion(chapter,items,index){
  const q=items[index],optionLabels={A:"ক",B:"খ",C:"গ",D:"ঘ"},safeOptions=Object.entries(q.options).map(([k,v])=>'<button class="answer-option" data-answer="'+k+'"><span class="option-key">'+(optionLabels[k]||k)+'</span>'+formatMathHTML(v)+'</button>').join(""),appearances=sortExamAppearances(q.examAppearances?.length?q.examAppearances:(q.exam?[q.exam]:[])),appearanceHtml='<section class="cq-exam-history"><h4>📋 যে পরীক্ষায় এসেছে: <span class="cq-appearance-count">📌 '+formatOnlyOne(appearances.length)+' টি পরীক্ষায়</span></h4>'+(appearances.length?appearances.map((e,i)=>'<div class="cq-exam-history-item">'+escapeHTML([displayExamName(e),displayExamYear(e),e.stage].filter(Boolean).join(" - ").replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]))+'</div>').join(""):'<div class="cq-exam-history-empty">পরীক্ষার তথ্য যোগ করা হয়নি</div>')+'</section>';
- bank.innerHTML='<div class="crumbs"><button id="crumbBank">প্রশ্ন ব্যাংক</button> / <button id="crumbSubject">'+escapeHTML(activeSubject.name)+'</button> / '+escapeHTML(chapter)+'</div>'+head("MCQ অনুশীলন","প্রকাশিত প্রশ্ন · "+(index+1)+" / "+items.length)+'<label class="cq-answer-privacy"><input type="checkbox" id="cqHideAnswers"><span>🙈 উত্তর লুকিয়ে পড়ুন</span><small>নিজে ভেবে উত্তর দিন, পরে মিলিয়ে নিন</small></label><article class="mcq-card"><div class="question-meta"><span class="meta-chip">'+escapeHTML(activeSubject.name)+'</span><span class="meta-chip">'+escapeHTML(chapter)+'</span><span class="meta-chip">'+escapeHTML(q.difficulty||"সাধারণ")+'</span></div><h2 class="question-text">'+formatMathHTML(q.question)+'</h2><div class="answer-list">'+safeOptions+'</div><div id="feedback" class="answer-feedback"></div>'+appearanceHtml+'<div class="question-actions"><button class="secondary-btn" id="backChapter">← অধ্যায়</button><button class="primary-btn" id="nextQuestion" hidden>'+(index+1<items.length?"পরের প্রশ্ন →":"শেষ হয়েছে")+'</button></div></article>';
+ bank.innerHTML='<div class="crumbs"><button id="crumbBank">প্রশ্ন ব্যাংক</button> / <button id="crumbSubject">'+escapeHTML(activeSubject.name)+'</button> / '+escapeHTML(chapter)+'</div>'+head("MCQ অনুশীলন","প্রকাশিত প্রশ্ন · "+(index+1)+" / "+items.length)+'<label class="cq-answer-privacy"><input type="checkbox" id="cqHideAnswers"><span>🙈 উত্তর লুকিয়ে পড়ুন</span><small>নিজে ভেবে উত্তর দিন, পরে মিলিয়ে নিন</small></label><article class="mcq-card"><div class="question-meta"><span class="meta-chip">'+escapeHTML(activeSubject.name)+'</span><span class="meta-chip">'+escapeHTML(chapter)+'</span><span class="meta-chip">'+escapeHTML(q.difficulty||"সাধারণ")+'</span></div>'+(q.question?'<h2 class="question-text">'+formatMathHTML(q.question)+'</h2>':'')+renderBcsImages(q.questionImages,"প্রশ্নের ছবি")+'<div class="answer-list">'+safeOptions+'</div><div id="feedback" class="answer-feedback"></div>'+appearanceHtml+'<div class="question-actions"><button class="secondary-btn" id="backChapter">← অধ্যায়</button><button class="primary-btn" id="nextQuestion" hidden>'+(index+1<items.length?"পরের প্রশ্ন →":"শেষ হয়েছে")+'</button></div></article>';
  $("#goBack").onclick=renderSubjects;$("#crumbBank").onclick=renderSubjects;$("#crumbSubject").onclick=()=>openSubject(activeSubject.id);$("#backChapter").onclick=()=>openSubject(activeSubject.id);$("#nextQuestion").onclick=()=>{if(index+1<items.length)renderQuestion(chapter,items,index+1);else openSubject(activeSubject.id)};
  let hideAnswers=false,answerResult=null,selectedAnswerButton=null,correctAnswerKey="";
  const privacyToggle=bank.querySelector("#cqHideAnswers"),feedback=$("#feedback");

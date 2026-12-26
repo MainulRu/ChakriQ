@@ -56,3 +56,17 @@ test('rejects result counts that differ from approved dry-run',async()=>{
   await assert.rejects(()=>persistBcsBatch(db,{batchId:'b1',sourceFiles:files,approval,results:[{action:'create',record:{}}]}),/do not match/);
   assert.equal(db.calls.length,0);
 });
+
+test('persists image-only questions while still requiring an image for blank text',async()=>{
+  const db=fakeDb();
+  const imageApproval={...approval,dryRunSummary:{scope:'bcs-only',sourceFiles:files,stats:{total:1,create:1,merge:0,review:0}}};
+  const imageRecord={id:canonicalId,question:'',questionImages:['images/10th_bcs/q6_img1.jpg'],options:{A:'a',B:'b',C:'c',D:'d'},answer:'A',subjectId:'bn',explanationImages:[]};
+  const result=await persistBcsBatch(db,{batchId:'image-only',sourceFiles:files,approval:imageApproval,results:[{action:'create',record:imageRecord}]});
+  assert.equal(result.create,1);
+  const payload=JSON.parse(db.calls[1].args[2]);
+  assert.equal(payload.question,'');
+  assert.deepEqual(payload.questionImages,['images/10th_bcs/q6_img1.jpg']);
+  const invalidDb=fakeDb();
+  await assert.rejects(()=>persistBcsBatch(invalidDb,{batchId:'blank-no-image',sourceFiles:files,approval:imageApproval,results:[{action:'create',record:{...imageRecord,questionImages:[]}}]}),/missing required canonical fields/);
+  assert.equal(invalidDb.calls.length,0);
+});

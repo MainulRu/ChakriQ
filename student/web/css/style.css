@@ -644,3 +644,8 @@ html[data-theme="dark"] .home-chapter-section .home-chapter-subject-title small,
 .subject-grid .subject-card{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:0;height:auto;min-height:70px;padding:12px 13px 29px;align-self:start;box-sizing:border-box}
 .subject-grid .subject-card .subject-count{position:absolute;right:10px;bottom:7px;display:block;margin:0;max-width:calc(100% - 20px);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;font-size:10px;font-weight:700;line-height:1.3;color:var(--cq-accent)}
 @media(max-width:520px){.subject-grid .subject-card{min-height:69px;padding:11px 9px 27px}.subject-grid .subject-card .subject-count{right:9px;bottom:6px;font-size:9px}}
+/* BCS source images — additive only; preserve existing MCQ layout. */
+.cq-bcs-images{display:grid;gap:10px;margin:12px 0 16px}
+.cq-bcs-image-wrap{margin:0;min-width:0}
+.cq-bcs-image{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;border-radius:10px;background:#f8fafd}
+html[data-theme="dark"] .cq-bcs-image{background:#152335}
