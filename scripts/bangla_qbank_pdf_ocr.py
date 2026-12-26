@@ -240,6 +240,7 @@ def main():
             writer.writerow({key: row.get(key, "") for key in candidate_fields})
 
     report = {
+        "pipeline_version": "text-layer-first-ocr-fallback-v1",
         "source_pdf": pdf_path.name,
         "total_pdf_pages": len(pages),
         "text_layer_pages": sum(p["extraction_method"] == "text_layer" for p in pages),
