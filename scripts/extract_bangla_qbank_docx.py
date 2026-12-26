@@ -7,7 +7,7 @@ Q=re.compile(r'^([০-৯0-9]+)\.\s*(?:\[([^\]]+)\]\s*)?(.*)')
 O=re.compile(r'(?:^|\s)([কখগঘ])\)\s*')
 A=re.compile(r'^উত্তর:\s*([কখগঘ])')
 def parse(path):
-    lines=[norm(p.text) for p in Document(path).paragraphs if norm(p.text)]
+    lines=[norm(line) for p in Document(path).paragraphs for line in p.text.splitlines() if norm(line)]
     rows=[]; current=None; section='';topic=''
     def finish():
         if current: rows.append(current)
@@ -25,7 +25,7 @@ def parse(path):
         matches=list(O.finditer(line))
         if matches:
             for i,m in enumerate(matches):
-                current['options'][m[1]]=line[m.end():matches[i+1].start() if i+1<len(matches) else len(line)].strip()
+                current['options'][m[1]]=line[m.end():matches[i+1].start() if i+1<len(matches) else len(line)].strip(' |')
             mode='options';continue
         if mode=='question':current['question']+=' '+line
         elif mode=='explanation':current['explanation']+=' '+line
