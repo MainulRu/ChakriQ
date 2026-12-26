@@ -1,12 +1,12 @@
-name: Universal DB dry run
+name: Universal DB BCS-only dry run
 on:
   push:
-    branches: [feature/universal-question-database]
+    branches: [main]
     paths:
       - .github/workflows/universal-db-dry-run.yml
       - database/universal/**
       - data/bcs_db/**
-      - data/chapterSubjects/BCS_QBank_02_Bangla_Full.json
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -22,7 +22,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: universal-db-dry-run
+          name: universal-db-bcs-only-dry-run
           path: database/universal/output/
           if-no-files-found: warn
           retention-days: 14
