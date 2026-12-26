@@ -1,0 +1,1 @@
+This marker only runs with commit message IMPORT-BCS-DATASET-5350. Source: the single canonical merged BCS dataset. Includes all 10 subjects and all 5,350 source questions. New questions remain Draft; 12 answer-missing candidates enter Review Queue. Writes are restricted to universal_* D1 tables.
