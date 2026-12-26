@@ -1,7 +1,7 @@
 {
-  "input_files": 2,
-  "candidates": 738,
-  "review_required": 367,
+  "input_files": 1,
+  "candidates": 687,
+  "review_required": 316,
   "metadata_missing": 113,
   "note": "Structural validation only; topic_question_count is calculated from the explicit source question range, not the canonical bank total. Verify against source PDF before import."
 }
