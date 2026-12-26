@@ -1,0 +1,34 @@
+name: Universal DB BCS 5,350-question production import
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "database/universal/production-import-approved.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: universal-db-bcs-production-import
+  cancel-in-progress: false
+
+jobs:
+  import-bcs:
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'IMPORT-BCS-DATASET-5350'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate source and import tests
+        run: |
+          node --test database/universal/*.test.mjs
+          node database/universal/run-dry.mjs . database/universal/output
+      - name: Import approved BCS dataset into isolated Universal DB tables
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 4e3e9fe56687ae49a72da1d92f83bfe7
+        run: node database/universal/run-production-import.mjs database/universal/output
