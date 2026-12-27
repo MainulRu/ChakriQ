@@ -245,12 +245,12 @@ function renderBankQuestionList(items,title,backFn=renderSubjects){
   };
   card.__hideAnswer=()=>{b.classList.remove("correct","wrong");card.querySelectorAll("[data-answer]").forEach(x=>x.classList.remove("correct","wrong"));feedback.className="answer-feedback show";feedback.textContent="আপনার উত্তর নির্বাচন করা হয়েছে। উপরের “উত্তর লুকিয়ে পড়ুন” বন্ধ করলে সঠিক উত্তর ও ব্যাখ্যা দেখা যাবে।"};
   try{
-   const attemptId=newPracticeAttemptId();await savePendingPracticeAttempt(cqUser.uid,{attemptId,questionId:q.id,selectedOption:b.dataset.answer,subjectId:q.subjectId||"",chapter:q.chapter||"",createdAt:new Date().toISOString()});const idToken=await cqUser.getIdToken(),r=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/check-answer",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({questionId:q.id,selectedOption:b.dataset.answer,attemptId})}),data=await r.json().catch(()=>({}));
+   const attemptId=newPracticeAttemptId(),attemptUid=cqUser.uid;let locallySaved=false;try{await savePendingPracticeAttempt(attemptUid,{attemptId,questionId:q.id,selectedOption:b.dataset.answer,subjectId:q.subjectId||"",chapter:q.chapter||"",createdAt:new Date().toISOString()});locallySaved=true}catch(storageError){console.warn("Local practice save unavailable:",storageError)}const idToken=await cqUser.getIdToken(),r=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/check-answer",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({questionId:q.id,selectedOption:b.dataset.answer,attemptId})}),data=await r.json().catch(()=>({}));
    if(!r.ok||!data.success)throw Error(data.message||"উত্তর যাচাই করা যায়নি।");
-   await removePendingPracticeAttempt(cqUser.uid,attemptId);card.__answerRight=!!data.isCorrect;card.__correctOption=data.correctOption||"";if(card.__correctOption)cqAnswerKeyCache.set(q.id,card.__correctOption);
+   if(locallySaved)await removePendingPracticeAttempt(attemptUid,attemptId);card.__answerRight=!!data.isCorrect;card.__correctOption=data.correctOption||"";if(card.__correctOption)cqAnswerKeyCache.set(q.id,card.__correctOption);
    revealResult();
    card.dataset.read="read";try{readSet.add(q.id);localStorage.setItem(readKey,JSON.stringify([...readSet]))}catch(_){}
-  }catch(error){console.error("Answer check failed:",error);feedback.className="answer-feedback show bad";feedback.textContent="উত্তরটি ডিভাইসে অপেক্ষমাণ হিসেবে সংরক্ষিত হয়েছে। সার্ভার সংযোগ ফিরে এলে স্বয়ংক্রিয়ভাবে যাচাই ও Sync হবে; এখনো ফল যাচাই হয়নি।";card.querySelectorAll("[data-answer]").forEach(x=>x.disabled=false)}
+  }catch(error){console.error("Answer check failed:",error);feedback.className="answer-feedback show bad";feedback.textContent=locallySaved?"উত্তরটি ডিভাইসে অপেক্ষমাণ হিসেবে সংরক্ষিত হয়েছে। সার্ভার সংযোগ ফিরে এলে স্বয়ংক্রিয়ভাবে যাচাই ও Sync হবে; এখনো ফল যাচাই হয়নি।":"সার্ভারে উত্তর যাচাই করা যায়নি এবং ডিভাইসেও সংরক্ষণ করা সম্ভব হয়নি। আবার চেষ্টা করুন।";card.querySelectorAll("[data-answer]").forEach(x=>x.disabled=false)}
  });
 
 }
@@ -330,9 +330,7 @@ async function loadPublishedQuestions(subjectIdFilter="",chapterFilter="",topicI
   }catch(error){primaryError=error}
  }
  if(!result&&cqUser&&primaryError){
-  const code=String(primaryError?.code||"").toLowerCase(),message=String(primaryError?.message||"");
-  const quota429=code==="resource-exhausted"||code==="8"||primaryError?.status===429||/RESOURCE_EXHAUSTED|HTTP\\s*429|status.?[:=]?\\s*429/i.test(message);
-  if(quota429){try{const idToken=await cqUser.getIdToken(),response=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/list",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({subjectId:subjectIdFilter,chapter:chapterFilter,topicId:topicIdFilter,subtopicId:subtopicIdFilter})}),data=await response.json().catch(()=>({}));if(!response.ok||!data.success||!Array.isArray(data.rows))throw Error(data.message||"Cloudflare D1 থেকে প্রশ্ন লোড করা যায়নি।");result=data.rows}catch(error){console.warn("Cloudflare question fallback unavailable; trying public GitHub JSON:",error)}}
+  try{const idToken=await cqUser.getIdToken(),response=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/list",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({subjectId:subjectIdFilter,chapter:chapterFilter,topicId:topicIdFilter,subtopicId:subtopicIdFilter})}),data=await response.json().catch(()=>({}));if(!response.ok||!data.success||!Array.isArray(data.rows))throw Error(data.message||"Cloudflare D1 থেকে প্রশ্ন লোড করা যায়নি।");result=data.rows}catch(error){console.warn("Cloudflare question fallback unavailable; trying public GitHub JSON:",error)}}
  }
  if(!result){
   try{result=(await loadGithubFallbackQuestions()).filter(q=>(!subjectIdFilter||q.subjectId===subjectIdFilter)&&(!chapterFilter||q.chapter===chapterFilter)&&(!topicIdFilter||q.topicId===topicIdFilter)&&(!subtopicIdFilter||q.subtopicId===subtopicIdFilter));}
@@ -446,7 +444,7 @@ function renderQuestion(chapter,items,index){
   bank.querySelectorAll("[data-answer]").forEach(x=>x.disabled=true);
   f.className="answer-feedback show";f.textContent="উত্তর যাচাই হচ্ছে…";
   try{
-   const attemptId=newPracticeAttemptId();await savePendingPracticeAttempt(cqUser.uid,{attemptId,questionId:q.id,selectedOption:b.dataset.answer,subjectId:q.subjectId||"",chapter:q.chapter||"",createdAt:new Date().toISOString()});const idToken=await cqUser.getIdToken(),r=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/check-answer",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({questionId:q.id,selectedOption:b.dataset.answer,attemptId})}),data=await r.json().catch(()=>({}));
+   const attemptId=newPracticeAttemptId(),attemptUid=cqUser.uid;let locallySaved=false;try{await savePendingPracticeAttempt(attemptUid,{attemptId,questionId:q.id,selectedOption:b.dataset.answer,subjectId:q.subjectId||"",chapter:q.chapter||"",createdAt:new Date().toISOString()});locallySaved=true}catch(storageError){console.warn("Local practice save unavailable:",storageError)}const idToken=await cqUser.getIdToken(),r=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/check-answer",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({questionId:q.id,selectedOption:b.dataset.answer,attemptId})}),data=await r.json().catch(()=>({}));
    if(!r.ok||!data.success)throw Error(data.message||"উত্তর যাচাই করা যায়নি।");
    answerResult={right:!!data.isCorrect,correct:data.correctOption||""};
    correctAnswerKey=answerResult.correct;
