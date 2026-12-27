@@ -1567,7 +1567,7 @@ function renderUniversalReviewItem(item){
 async function loadUniversalReview(reset=true){
  const list=$("#universalReviewList"),status=$("#universalReviewStatus"),more=$("#loadMoreUniversalReview");
  if(!list||universalReviewLoading)return;
- if(reset){universalReviewCursor=null;universalReviewItems.clear();list.innerHTML="তথ্য লোড হচ্ছে…"}
+ if(reset){loadUniversalSyncStatus();universalReviewCursor=null;universalReviewItems.clear();list.innerHTML="তথ্য লোড হচ্ছে…"}
  universalReviewLoading=true;if(more){more.disabled=true;more.hidden=true}
  try{
   const data=await universalReviewApi({action:"list",status:"open",limit:50,after:universalReviewCursor});
