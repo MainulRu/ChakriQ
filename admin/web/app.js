@@ -1533,6 +1533,25 @@ async function universalReviewApi(payload){
  if(!response.ok||!data.success){const error=new Error(data.message||data.error||("HTTP "+response.status+(raw&&!data.message?" · "+raw.slice(0,160):"")));error.status=response.status;error.action=payload.action;throw error;}
  return data;
 }
+async function loadUniversalSyncStatus(){
+ const output=$("#universalSyncStatus");if(!output)return;
+ output.textContent="Sync Status লোড হচ্ছে…";
+ try{
+  const data=await universalReviewApi({action:"syncStatus"}),github=data.githubSync||{},counts=github.counts||{},firebase=data.counts||{},statusStore=data.statusStore||{};
+  const bn=n=>Number(n||0).toLocaleString("bn-BD");
+  output.textContent="GitHub JSON — Pending: "+bn(counts.pending)+" · Synced: "+bn(counts.synced)+" · Retry: "+bn(counts.retry)+" · Conflict: "+bn(counts.conflict)+" · Failed: "+bn(counts.failed)+" · Backfill: "+(github.backfillComplete?"সম্পূর্ণ":"চলমান")+" | Firebase — Pending: "+bn(firebase.pending)+" · Synced: "+bn(firebase.synced)+" · Failed: "+bn(firebase.failed)+" | D1 mirror — "+(statusStore.configured?"চালু":"D1 fallback")+(statusStore.pendingD1Mirror==null?"":" · Pending: "+bn(statusStore.pendingD1Mirror));
+ }catch(error){output.textContent="Sync Status পাওয়া যায়নি: "+error.message}
+}
+$("#refreshUniversalSyncStatus")?.addEventListener("click",loadUniversalSyncStatus);
+$("#retryUniversalGitHubSync")?.addEventListener("click",async()=>{
+ const button=$("#retryUniversalGitHubSync"),output=$("#universalSyncStatus");button.disabled=true;
+ try{
+  const result=await universalReviewApi({action:"retryGitHubSync"});
+  if(output)output.textContent="GitHub retry সম্পন্ন — Processed: "+Number(result.processed||0).toLocaleString("bn-BD")+" · Synced: "+Number(result.synced||0).toLocaleString("bn-BD")+" · Retry: "+Number(result.retry||0).toLocaleString("bn-BD")+" · Conflict: "+Number(result.conflict||0).toLocaleString("bn-BD")+" · Failed: "+Number(result.failed||0).toLocaleString("bn-BD");
+  await loadUniversalSyncStatus();
+ }catch(error){if(output)output.textContent="GitHub Sync Retry ব্যর্থ: "+error.message}
+ finally{button.disabled=false}
+});
 function renderUniversalReviewItem(item){
  const q=item.payload||{},opts=q.options||{},id=item.id;
  universalReviewItems.set(id,item);
@@ -1576,7 +1595,7 @@ async function loadUniversalReview(reset=true){
  }catch(error){status.textContent="Review তালিকা লোড হয়নি: "+error.message;if(reset)list.innerHTML='<div class="empty">Review তালিকা পাওয়া যায়নি।</div>'}
  finally{universalReviewLoading=false;if(more)more.disabled=false}
 }
-$("#refreshUniversalReview")?.addEventListener("click",()=>loadUniversalReview(true));
+$("#refreshUniversalReview")?.addEventListener("click",()=>{loadUniversalReview(true);loadUniversalSyncStatus()});
 $("#loadMoreUniversalReview")?.addEventListener("click",()=>loadUniversalReview(false));
 
 
