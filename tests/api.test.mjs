@@ -267,3 +267,15 @@ test("model test submission checks D1 committed results before Firebase resubmis
   assert.match(handler, /source:"cloudflare-d1"/);
   assert.match(handler, /INSERT OR IGNORE INTO model_test_attempts/);
 });
+
+
+test("free MCQ quota is consumed only after question and answer validation", () => {
+  const source = readFileSync(new URL("../services/api/src/index.ts", import.meta.url), "utf8");
+  const start = source.indexOf("async function checkAnswer");
+  const end = source.indexOf("export function canApplyProgressRecoveryConflict", start);
+  assert.ok(start >= 0 && end > start);
+  const handler = source.slice(start, end);
+  const answerValidation = handler.indexOf('if(!["A","B","C","D"].includes(correct))');
+  const quotaConsumption = handler.indexOf("consumeFreeMcq(env,who.uid,policy.dailyMcqLimit)");
+  assert.ok(answerValidation >= 0 && quotaConsumption > answerValidation, "invalid or unavailable questions must not consume a daily MCQ quota");
+});
