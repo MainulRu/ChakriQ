@@ -48,7 +48,9 @@ export class UniversalStatusStore {
      const key=this.key(item.id),existing=await this.state.storage.get<UniversalStatusRecord>(key);
      if(existing){skipped++;continue}
      const record:UniversalStatusRecord={id:item.id,payload:item.payload,status:item.status,version:Math.max(1,Number(item.version)||1),updatedAt:String(item.updatedAt||new Date().toISOString()),updatedBy:String(item.updatedBy||"backfill")};
-     await this.state.storage.put(key,record);imported++;
+     await this.state.storage.put(key,record);
+     await this.state.storage.put("outbox:github:"+item.id,{store:"github",id:item.id,payload:record.payload,status:record.status,deleted:false,version:record.version,updatedAt:record.updatedAt,updatedBy:record.updatedBy,attempts:0,lastError:"",nextAttemptAt:record.updatedAt});
+     imported++;
     }
     if(b.advanceCursor===true&&items.length)await this.state.storage.put("meta:backfill-cursor",items[items.length-1].id);
     // An empty final page is valid when the previous page contained exactly the batch limit.
@@ -88,6 +90,7 @@ export class UniversalStatusStore {
      const result={record:next,sequence};
      const writes:Record<string,unknown>={[this.key(id)]:next,[idemKey]:result,["meta:sequence"]:sequence,["event:"+sequence]:event};
      writes["outbox:d1:"+id]={store:"d1",id,payload:next.payload,status:next.status,deleted:next.deleted===true,syncGitHub:body.syncGitHub!==false,version:next.version,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now};
+     if(body.syncGitHub!==false)writes["outbox:github:"+id]={store:"github",id,payload:next.payload,status:next.status,deleted:next.deleted===true,version:next.version,updatedAt:now,updatedBy:next.updatedBy,attempts:0,lastError:"",nextAttemptAt:now};
      await storage.put(writes);
      return {kind:"saved",result};
     });
@@ -152,6 +155,29 @@ export class UniversalStatusStore {
      await this.state.storage.delete(key);return true;
     });
     return this.out({success:true,acknowledged});
+   }
+   if(method==="GET"&&url.pathname==="/github-outbox"){
+    const raw=Number(url.searchParams.get("limit")||25),limit=Math.max(1,Math.min(100,Number.isFinite(raw)?raw:25));
+    const now=Date.now(),items:any[]=[];let after:string|undefined,exhausted=false;
+    while(items.length<limit&&!exhausted){
+     const rows=await this.state.storage.list<any>({prefix:"outbox:github:",limit:1000,...(after?{startAfter:after}:{})});
+     const entries=[...rows.entries()];if(!entries.length){exhausted=true;break}
+     for(const [key,item] of entries){after=key;if(!item.nextAttemptAt||Date.parse(String(item.nextAttemptAt))<=now)items.push(item);if(items.length>=limit)break}
+     if(entries.length<1000)exhausted=true;
+    }
+    return this.out({success:true,items,hasMore:!exhausted});
+   }
+   if(method==="POST"&&url.pathname==="/github-outbox/ack"){
+    const b=await request.json() as {id?:string;version?:number};const id=String(b.id||""),version=Number(b.version);
+    if(!/^q_[a-f0-9]{64}$/.test(id)||!Number.isFinite(version))return this.out({success:false,error:"INVALID_GITHUB_OUTBOX_ACK"},400);
+    const key="outbox:github:"+id,acknowledged=await this.state.storage.transaction(async()=>{const prior=await this.state.storage.get<any>(key);if(!prior||Number(prior.version)!==version)return false;await this.state.storage.delete(key);return true});
+    return this.out({success:true,acknowledged});
+   }
+   if(method==="POST"&&url.pathname==="/github-outbox/fail"){
+    const b=await request.json() as {id?:string;version?:number;error?:string};const id=String(b.id||""),version=Number(b.version);
+    if(!/^q_[a-f0-9]{64}$/.test(id)||!Number.isFinite(version))return this.out({success:false,error:"INVALID_GITHUB_OUTBOX_FAILURE"},400);
+    const key="outbox:github:"+id,recorded=await this.state.storage.transaction(async()=>{const prior=await this.state.storage.get<any>(key);if(!prior||Number(prior.version)!==version)return false;prior.attempts=Number(prior.attempts||0)+1;prior.lastError=String(b.error||"GitHub mirror failed").slice(0,300);const attemptedAt=Date.now(),delay=Math.min(6*60*60*1000,15*60*1000*Math.pow(2,Math.min(5,prior.attempts-1)));prior.lastAttemptAt=new Date(attemptedAt).toISOString();prior.nextAttemptAt=new Date(attemptedAt+delay).toISOString();await this.state.storage.put(key,prior);return true});
+    return this.out({success:true,recorded});
    }
    if(method==="GET"&&url.pathname==="/replicas"){
     const rows=await this.state.storage.list({prefix:"replica:",limit:1000});return this.out({success:true,items:[...rows.values()]});
