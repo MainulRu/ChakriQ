@@ -900,6 +900,12 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="setStatus"){
   const id=String(b.id||""),status=String(b.status||"");
   if(!/^q_[a-f0-9]{64}$/.test(id)||!["draft","review"].includes(status))return respond(req,{success:false,message:"প্রশ্নের ID বা অবস্থা সঠিক নয়।"},400);
+  if(!env.UNIVERSAL_STATUS){
+   await ensureUniversalReviewSchema(env.CONTENT_DB);
+   const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET status=?,updated_at=? WHERE id=? AND status IN ('draft','review')").bind(status,new Date().toISOString(),id).run();
+   if(!Number(result.meta?.changes||0))return respond(req,{success:false,message:"প্রশ্নটি Draft/Review তালিকায় পাওয়া যায়নি।"},404);
+   return respond(req,{success:true,id,status,statusStore:"D1",d1Sync:"synced",durableObjectSync:"not_configured"});
+  }
   let current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
   if(!current.record){
    await ensureUniversalReviewSchema(env.CONTENT_DB);
