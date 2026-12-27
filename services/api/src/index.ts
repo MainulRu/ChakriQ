@@ -1182,7 +1182,7 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="publishDraft"){
   const id=String(b.id||"");
   if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
-  const row=await env.CONTENT_DB.prepare("SELECT payload_json FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).first<{payload_json:string}>();
+  const row=await env.CONTENT_DB.prepare("SELECT payload_json,status,updated_at FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).first<{payload_json:string;status:string;updated_at:string}>();
   if(!row)return respond(req,{success:false,message:"Draft প্রশ্নটি পাওয়া যায়নি বা ইতিমধ্যে প্রকাশিত।"},404);
   let payload:any;try{payload=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
   const options=payload?.options||{};
@@ -1192,8 +1192,8 @@ async function universalReviewRequest(req:Request,env:Env){
   const publishedAt=new Date().toISOString();
   if(env.UNIVERSAL_STATUS){
    try{
-    const current=await ensureUniversalStatusRecord(env,id,payload,"draft",publishedAt,actor.uid);
-    const currentStatus=["draft","review","published"].includes(String(current?.record?.status))?current.record.status:"draft";
+    const current=await ensureUniversalStatusRecord(env,id,payload,row.status==="review"?"review":"draft",row.updated_at||publishedAt,actor.uid);
+    const currentStatus=["draft","review","published"].includes(String(current?.record?.status))?current.record.status:(row.status==="review"?"review":"draft");
     const refreshed=await universalStatusCall(env,"/record","POST",{id,payload,status:currentStatus,mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid});
     if(refreshed.record?.status!=="published")await universalStatusCall(env,"/status","POST",{id,status:"published",mutationId:crypto.randomUUID(),expectedVersion:Number(refreshed.record?.version||0),updatedBy:actor.uid});
    }catch(error){
