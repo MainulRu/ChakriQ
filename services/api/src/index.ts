@@ -1,4 +1,4 @@
-export interface Env{APP_ENV:string;OTP_DB:D1Database;CONTENT_DB:D1Database;UNIVERSAL_STATUS:DurableObjectNamespace;BREVO_API_KEY:string;BREVO_SENDER_EMAIL:string;FIREBASE_SERVICE_ACCOUNT:string;OPENAI_API_KEY?:string;OPENAI_MODEL?:string;GROQ_API_KEY?:string;GEMINI_API_KEY?:string;AI?:{run:(model:string,input:unknown)=>Promise<any>}}
+export interface Env{APP_ENV:string;OTP_DB:D1Database;CONTENT_DB:D1Database;UNIVERSAL_STATUS?:DurableObjectNamespace;BREVO_API_KEY:string;BREVO_SENDER_EMAIL:string;FIREBASE_SERVICE_ACCOUNT:string;OPENAI_API_KEY?:string;OPENAI_MODEL?:string;GROQ_API_KEY?:string;GEMINI_API_KEY?:string;AI?:{run:(model:string,input:unknown)=>Promise<any>}}
 const TTL=300,WAIT=60,MAX=5,TOKEN_TTL=600;
 const ALLOWED_ORIGINS=["https://mainulru.github.io","https://appassets.androidplatform.net"];
 const ALLOWED_ORIGIN=ALLOWED_ORIGINS[0];
@@ -838,21 +838,42 @@ async function universalStatusCall(env:Env,path:string,method:"GET"|"POST"="GET"
  if(!response.ok||result?.success===false)throw new Error(String(result?.error||result?.message||"UNIVERSAL_STATUS_FAILED"));
  return result;
 }
+async function ensureUniversalStatusRecord(env:Env,id:string,payload:unknown,status:"draft"|"review"|"published",updatedAt:string,updatedBy:string){
+ if(!env.UNIVERSAL_STATUS)return null;
+ let current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
+ if(!current.record){
+  await universalStatusCall(env,"/import","POST",{items:[{id,payload,status,updatedAt,updatedBy,version:1}]});
+  current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
+ }
+ return current;
+}
 async function syncUniversalStatusOutbox(env:Env,limit=25){
  if(!env.UNIVERSAL_STATUS)return {processed:0,failed:0,skipped:true};
  const page=await universalStatusCall(env,"/outbox?limit="+Math.max(1,Math.min(100,limit)));
  const items=Array.isArray(page.items)?page.items:[];
  let synced=0,failed=0;
  for(const item of items){
-  const id=String(item.id||""),status=String(item.status||""),version=Number(item.version),updatedAt=String(item.updatedAt||"");
-  if(!/^q_[a-f0-9]{64}$/.test(id)||!["draft","review","published"].includes(status)||!Number.isFinite(version)||!updatedAt)continue;
+  const id=String(item.id||""),status=String(item.status||""),version=Number(item.version),updatedAt=String(item.updatedAt||""),deleted=item.deleted===true;
+  if(!/^q_[a-f0-9]{64}$/.test(id)||(!deleted&&!["draft","review","published"].includes(status))||!Number.isFinite(version)||!updatedAt)continue;
   try{
-   const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET payload_json=?,status=?,updated_at=? WHERE id=? AND status IN ('draft','review') AND updated_at<=?").bind(JSON.stringify(item.payload??{}),status,updatedAt,id,updatedAt).run();
-   if(!Number(result.meta?.changes||0)){
-    const current=await env.CONTENT_DB.prepare("SELECT status FROM universal_questions WHERE id=?").bind(id).first<{status:string}>();
-    if(current&&current.status!==status)throw new Error("D1 status differs from the latest Durable Object status");
+   if(deleted){
+    await env.CONTENT_DB.prepare("DELETE FROM universal_questions WHERE id=? AND updated_at<=?").bind(id,updatedAt).run();
+    const current=await env.CONTENT_DB.prepare("SELECT updated_at FROM universal_questions WHERE id=?").bind(id).first<{updated_at:string}>();
+    if(current&&String(current.updated_at)>updatedAt)throw new Error("D1 contains a newer record than the delete event");
+   }else{
+    const payload=item.payload&&typeof item.payload==="object"?item.payload:{};
+    const normalized=(value:string)=>String(value||"").normalize("NFKC").trim().replace(/\\s+/g," ").toLowerCase();
+    const options=(payload as any).options||{};
+    const sortedOptions=["A","B","C","D"].map(k=>normalized(options[k])).sort();
+    const identityHash=await hash(JSON.stringify([normalized((payload as any).question||(payload as any).questionText),sortedOptions]));
+    const payloadJson=JSON.stringify(payload);
+    await env.CONTENT_DB.prepare("INSERT INTO universal_questions(id,identity_hash,payload_json,status,created_at,updated_at) VALUES(?,?,?,?,COALESCE((SELECT created_at FROM universal_questions WHERE id=?),?),?) ON CONFLICT(id) DO UPDATE SET identity_hash=excluded.identity_hash,payload_json=excluded.payload_json,status=excluded.status,updated_at=excluded.updated_at WHERE universal_questions.updated_at<=excluded.updated_at").bind(id,identityHash,payloadJson,status,id,updatedAt,updatedAt).run();
+    const current=await env.CONTENT_DB.prepare("SELECT status,updated_at,payload_json FROM universal_questions WHERE id=?").bind(id).first<{status:string;updated_at:string;payload_json:string}>();
+    if(!current)throw new Error("D1 mirror record is missing after upsert");
+    if(String(current.updated_at)>updatedAt)throw new Error("D1 contains a newer record than the Durable Object event");
+    if(String(current.updated_at)===updatedAt&&(current.status!==status||current.payload_json!==payloadJson))throw new Error("D1 mirror does not match the Durable Object payload");
    }
-   await universalStatusCall(env,"/replica","POST",{store:"d1",id,version,status,error:""});
+   await universalStatusCall(env,"/replica","POST",{store:"d1",id,version,status:deleted?"deleted":status,error:""});
    await universalStatusCall(env,"/outbox/ack","POST",{id,version});
    synced++;
   }catch(error){
@@ -907,7 +928,7 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="updateDraft"){
   const id=String(b.id||"");
   if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
-  const row=await env.CONTENT_DB.prepare("SELECT payload_json,status FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).first<{payload_json:string,status:string}>();
+  const row=await env.CONTENT_DB.prepare("SELECT payload_json,status,updated_at FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).first<{payload_json:string,status:string,updated_at:string}>();
   if(!row)return respond(req,{success:false,message:"প্রশ্নটি Draft/Review তালিকায় নেই।"},404);
   let prior:any;try{prior=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
   const edited=b.question||{},options=edited.options||{};
@@ -916,11 +937,20 @@ async function universalReviewRequest(req:Request,env:Env){
   const payload={...prior,question:String(edited.question).trim(),subjectId:String(edited.subjectId).trim(),subjectName:subjectBn,subjectBn,chapter:String(edited.chapter).trim(),topicId:String(edited.topicId||""),subtopicId:String(edited.subtopicId||""),options:{A:String(options.A).trim(),B:String(options.B).trim(),C:String(options.C).trim(),D:String(options.D).trim()},answer:String(edited.answer),explanation:String(edited.explanation||""),difficulty:String(edited.difficulty||prior.difficulty||"medium"),verificationStatus:"pending",verifiedBy:null,verifiedAt:null,sourceMetadata:{...(prior.sourceMetadata||{}),sourceSubjectBn:subjectBn}};
   const normalized=(value:string)=>String(value).normalize("NFKC").trim().replace(/\\s+/g," ").toLowerCase();
   const sortedOptions=["A","B","C","D"].map(k=>normalized(payload.options[k])).sort();
-  const identityHash=await hash(JSON.stringify([normalized(payload.question),sortedOptions])),nextId="q_"+identityHash;
+  const identityHash=await hash(JSON.stringify([normalized(payload.question),sortedOptions])),nextId="q_"+identityHash,updatedAt=new Date().toISOString();
   const duplicate=await env.CONTENT_DB.prepare("SELECT id FROM universal_questions WHERE identity_hash=? AND id<>?").bind(identityHash,id).first<{id:string}>();
   if(duplicate)return respond(req,{success:false,message:"এই প্রশ্ন ও অপশন Universal DB-তে আগে থেকেই আছে। সম্ভাব্য ডুপ্লিকেট হিসেবে সংরক্ষণ করা হয়নি।"},409);
   payload.id=nextId;payload.status=row.status;
-  const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET id=?,identity_hash=?,payload_json=?,updated_at=? WHERE id=? AND status IN ('draft','review')").bind(nextId,identityHash,JSON.stringify(payload),new Date().toISOString(),id).run();
+  if(env.UNIVERSAL_STATUS){
+   try{
+    await ensureUniversalStatusRecord(env,id,prior,row.status as any,row.updated_at,actor.uid);
+    if(nextId!==id)await universalStatusCall(env,"/delete","POST",{id,mutationId:crypto.randomUUID(),expectedVersion:Number((await universalStatusCall(env,"/record?id="+encodeURIComponent(id))).record?.version||0),updatedBy:actor.uid});
+    const target=nextId===id?await universalStatusCall(env,"/record?id="+encodeURIComponent(id)):await universalStatusCall(env,"/record?id="+encodeURIComponent(nextId));
+    if(!target.record)await ensureUniversalStatusRecord(env,nextId,payload,row.status as any,updatedAt,actor.uid);
+    else await universalStatusCall(env,"/record","POST",{id:nextId,payload,status:row.status,mutationId:crypto.randomUUID(),expectedVersion:Number(target.record.version||0),updatedBy:actor.uid});
+   }catch(error){console.error("Universal draft status-store update deferred",id,error);return respond(req,{success:false,message:"Status Store-এ সম্পাদনা সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
+  }
+  const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET id=?,identity_hash=?,payload_json=?,updated_at=? WHERE id=? AND status IN ('draft','review')").bind(nextId,identityHash,JSON.stringify(payload),updatedAt,id).run();
   if(!Number(result.meta?.changes||0))return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
   return respond(req,{success:true,id:nextId,previousId:id,status:row.status});
  }
@@ -953,23 +983,36 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="deleteDraft"){
   const id=String(b.id||"");
   if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
+  const row=await env.CONTENT_DB.prepare("SELECT payload_json,status,updated_at FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).first<{payload_json:string,status:string,updated_at:string}>();
+  if(!row)return respond(req,{success:false,message:"প্রশ্নটি Draft/Review তালিকায় নেই।"},404);
+  if(env.UNIVERSAL_STATUS){
+   try{
+    const current=await ensureUniversalStatusRecord(env,id,JSON.parse(row.payload_json),row.status as any,row.updated_at,actor.uid);
+    await universalStatusCall(env,"/delete","POST",{id,mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid});
+   }catch(error){console.error("Universal draft delete status-store failed",id,error);return respond(req,{success:false,message:"Status Store-এ মুছে ফেলার অনুরোধ সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
+  }
   const result=await env.CONTENT_DB.prepare("DELETE FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).run();
-  if(!Number(result.meta?.changes||0))return respond(req,{success:false,message:"প্রশ্নটি Draft/Review তালিকায় নেই।"},404);
+  if(!Number(result.meta?.changes||0))return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
   return respond(req,{success:true,id,deleted:true});
  }
  if(b.action==="verifyDraft"){
   const id=String(b.id||"");
   if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
-  const row=await env.CONTENT_DB.prepare("SELECT payload_json,status FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).first<{payload_json:string,status:string}>();
+  const row=await env.CONTENT_DB.prepare("SELECT payload_json,status,updated_at FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).first<{payload_json:string,status:string,updated_at:string}>();
   if(!row)return respond(req,{success:false,message:"Draft/Review প্রশ্নটি পাওয়া যায়নি।"},404);
   let payload:any;try{payload=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
-  const options=payload?.options||{};
-  const mapped=mapUniversalQuestionForStudent(id,payload);
+  const options=payload?.options||{},mapped=mapUniversalQuestionForStudent(id,payload);
   if(!mapped.question.trim()||!mapped.subjectId.trim()||!mapped.chapter.trim()||!["A","B","C","D"].includes(String(payload?.answer||""))||!["A","B","C","D"].every(k=>String(options[k]||"").trim()))return respond(req,{success:false,message:"মানব যাচাইয়ের আগে প্রশ্ন, বিষয়, অধ্যায়, চারটি অপশন ও সঠিক উত্তর পূরণ করুন।"},422);
-  payload.subjectName=String(payload.subjectName||mapped.subjectName);
-  payload.chapter=String(payload.chapter||payload.subjectBn||mapped.chapter);
+  payload.subjectName=String(payload.subjectName||mapped.subjectName);payload.chapter=String(payload.chapter||payload.subjectBn||mapped.chapter);
   payload.verificationStatus="verified";payload.verifiedBy=actor.uid;payload.verifiedAt=new Date().toISOString();payload.reviewedBy=actor.uid;payload.reviewedAt=payload.verifiedAt;
-  await env.CONTENT_DB.prepare("UPDATE universal_questions SET payload_json=?,updated_at=? WHERE id=? AND status IN ('draft','review')").bind(JSON.stringify(payload),payload.verifiedAt,id).run();
+  if(env.UNIVERSAL_STATUS){
+   try{
+    const current=await ensureUniversalStatusRecord(env,id,JSON.parse(row.payload_json),row.status as any,row.updated_at,actor.uid);
+    await universalStatusCall(env,"/record","POST",{id,payload,status:row.status,mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid});
+   }catch(error){console.error("Universal draft verification status-store update failed",id,error);return respond(req,{success:false,message:"Status Store-এ যাচাইয়ের তথ্য সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
+  }
+  const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET payload_json=?,updated_at=? WHERE id=? AND status IN ('draft','review')").bind(JSON.stringify(payload),payload.verifiedAt,id).run();
+  if(!Number(result.meta?.changes||0))return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
   return respond(req,{success:true,id,verificationStatus:"verified"});
  }
  if(b.action==="verifyPublished"){
