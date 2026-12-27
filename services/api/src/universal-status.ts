@@ -35,7 +35,7 @@ export class UniversalStatusStore {
      for(const [key,value] of entries){after=key;if(!value.deleted&&counts[value.status]!==undefined)counts[value.status]++}
      if(entries.length<1000)done=true;
     }
-    return this.out({success:true,backfillComplete:!!(await this.state.storage.get("meta:backfill-complete")),sequence:await this.state.storage.get<number>("meta:sequence")||0,counts});
+    return this.out({success:true,backfillComplete:!!(await this.state.storage.get("meta:backfill-complete")),backfillCursor:await this.state.storage.get<string>("meta:backfill-cursor")||"",sequence:await this.state.storage.get<number>("meta:sequence")||0,counts});
    }
    if(method==="POST"&&url.pathname==="/import"){
     const b=await request.json() as {items?:Array<{id:string;payload:unknown;status:"draft"|"review"|"published";updatedAt?:string;updatedBy?:string;version?:number}>;complete?:boolean};
@@ -48,6 +48,7 @@ export class UniversalStatusStore {
      const record:UniversalStatusRecord={id:item.id,payload:item.payload,status:item.status,version:Math.max(1,Number(item.version)||1),updatedAt:String(item.updatedAt||new Date().toISOString()),updatedBy:String(item.updatedBy||"backfill")};
      await this.state.storage.put(key,record);imported++;
     }
+    if(items.length)await this.state.storage.put("meta:backfill-cursor",items[items.length-1].id);
     if(b.complete===true)await this.state.storage.put("meta:backfill-complete",true);
     return this.out({success:true,imported,skipped,backfillComplete:!!(await this.state.storage.get("meta:backfill-complete"))});
    }
