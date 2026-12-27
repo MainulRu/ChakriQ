@@ -1015,7 +1015,14 @@ async function universalReviewRequest(req:Request,env:Env){
  }
  if(b.action==="syncStatus"){
   const counts=await env.CONTENT_DB.prepare("SELECT status,COUNT(*) AS count FROM universal_firebase_sync GROUP BY status").all<{status:string,count:number}>();
-  return respond(req,{success:true,counts:Object.fromEntries((counts.results||[]).map(x=>[x.status,Number(x.count)]))});
+  let statusStore:any={configured:!!env.UNIVERSAL_STATUS,pendingD1Mirror:null};
+  if(env.UNIVERSAL_STATUS){try{const queue=await universalStatusCall(env,"/outbox?limit=100");statusStore.pendingD1Mirror=(queue.items||[]).length;statusStore.sampleLimit=100}catch(error){statusStore.error=error instanceof Error?error.message:String(error)}}
+  return respond(req,{success:true,counts:Object.fromEntries((counts.results||[]).map(x=>[x.status,Number(x.count)])),statusStore});
+ }
+ if(b.action==="retryStatusMirror"){
+  if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"Durable Object binding চালু নেই। D1 status এখনো প্রাথমিক স্টোর হিসেবে চলছে।"},503);
+  const result=await syncUniversalStatusOutbox(env,25);
+  return respond(req,{success:true,...result});
  }
  if(b.action==="retryFirebaseSync"){
   const id=String(b.id||"");
