@@ -83,7 +83,7 @@ function isFirestoreQuotaError(error:unknown){
  const message=error instanceof Error?error.message:String(error??"");
  return /FIRESTORE[^:]*:429|RESOURCE_EXHAUSTED|quota.{0,40}(exceed|limit)|resource.?exhausted/i.test(message);
 }
-function isFirestoreAvailabilityError(error:unknown){const message=error instanceof Error?error.message:String(error??"");return isFirestoreQuotaError(error)||/FIRESTORE[^:]*:(408|429|5\\d\\d)|fetch failed|network|connection reset|temporarily unavailable|timeout|deadline exceeded/i.test(message)}
+function isFirestoreAvailabilityError(error:unknown){const message=error instanceof Error?error.message:String(error??"");return isFirestoreQuotaError(error)||/FIRESTORE[^:]*:(408|429|5\d\d)|fetch failed|network|connection reset|temporarily unavailable|timeout|deadline exceeded/i.test(message)}
 let contentReady:Promise<void>|null=null;
 async function ensureContentSchema(env:Env){
  if(!contentReady)contentReady=(async()=>{
