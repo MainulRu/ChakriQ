@@ -32,7 +32,8 @@ if(reviewQueue.length!==12||reviewQueue.some(item=>!item.reasons.includes('answe
  throw new Error('Review queue must contain exactly 12 unanswered source items');
 const snapshot={schemaVersion:1,updatedAt:now,backfillComplete:true,reviewQueueBackfillComplete:true,source:{file:sourceFile,gitBlobSha:'cba62cd88d130cb6f5e6a4a2c8f3a2645f8ca9c1',exams:41,subjects:10,totalRows:5350,created:5314,merged:24,review:12},questions,reviewQueue};
 try{
- const existing=JSON.parse(await readFile(output,'utf8'));
+ const existingText=await readFile(output,'utf8');
+ const existing=JSON.parse(existingText.endsWith('\\\\n')?existingText.slice(0,-2):existingText);
  const existingQuestionIds=(existing.questions??[]).map(item=>item.id).sort();
  const expectedQuestionIds=questions.map(item=>item.id).sort();
  const existingReviewIds=(existing.reviewQueue??[]).map(item=>item.id).sort();
