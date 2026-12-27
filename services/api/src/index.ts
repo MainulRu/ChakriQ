@@ -932,7 +932,7 @@ async function universalReviewRequest(req:Request,env:Env){
   if(!String(edited.question||"").trim()||!String(edited.subjectId||"").trim()||!String(edited.chapter||"").trim()||!["A","B","C","D"].includes(String(edited.answer||""))||!["A","B","C","D"].every(k=>String(options[k]||"").trim()))return respond(req,{success:false,message:"বিষয়, অধ্যায়, প্রশ্ন, চারটি অপশন ও সঠিক উত্তর পূরণ করুন।"},422);
   const subjectBn=String(edited.subjectBn||edited.subjectName||"").trim();
   const payload={...prior,question:String(edited.question).trim(),subjectId:String(edited.subjectId).trim(),subjectName:subjectBn,subjectBn,chapter:String(edited.chapter).trim(),topicId:String(edited.topicId||""),subtopicId:String(edited.subtopicId||""),options:{A:String(options.A).trim(),B:String(options.B).trim(),C:String(options.C).trim(),D:String(options.D).trim()},answer:String(edited.answer),explanation:String(edited.explanation||""),difficulty:String(edited.difficulty||prior.difficulty||"medium"),verificationStatus:"pending",verifiedBy:null,verifiedAt:null,sourceMetadata:{...(prior.sourceMetadata||{}),sourceSubjectBn:subjectBn}};
-  const normalized=(value:string)=>String(value).normalize("NFKC").trim().replace(/\\s+/g," ").toLowerCase();
+  const normalized=(value:string)=>String(value).normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase();
   const sortedOptions=["A","B","C","D"].map(k=>normalized(payload.options[k])).sort();
   const identityHash=await hash(JSON.stringify([normalized(payload.question),sortedOptions])),nextId="q_"+identityHash,updatedAt=new Date().toISOString();
   const duplicate=await env.CONTENT_DB.prepare("SELECT id FROM universal_questions WHERE identity_hash=? AND id<>?").bind(identityHash,id).first<{id:string}>();
