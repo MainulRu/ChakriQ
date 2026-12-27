@@ -322,28 +322,39 @@ async function publishedQuestionsRequest(req:Request,env:Env){
  if(!who)return respond(req,{success:false,message:"লগইন সেশন মেয়াদোত্তীর্ণ। আবার লগইন করুন।"},401);
  const b=await body(req),subjectId=String(b.subjectId||""),chapter=String(b.chapter||""),topicId=String(b.topicId||""),subtopicId=String(b.subtopicId||"");
  if(subjectId.length>100||chapter.length>200||topicId.length>100||subtopicId.length>100)return respond(req,{success:false,message:"বিষয়, অধ্যায় বা টপিকের নাম সঠিক নয়।"},400);
- await ensureContentSchema(env);
- await ensureUniversalReviewSchema(env.CONTENT_DB);
- let sql="SELECT id,question_json FROM content_questions WHERE status='published'";
- const args:any[]=[];
- if(subjectId){sql+=" AND json_extract(question_json,'$.subjectId')=?";args.push(subjectId)}
- if(chapter){sql+=" AND json_extract(question_json,'$.chapter')=?";args.push(chapter)}
- if(topicId){sql+=" AND json_extract(question_json,'$.topicId')=?";args.push(topicId)}
- if(subtopicId){sql+=" AND json_extract(question_json,'$.subtopicId')=?";args.push(subtopicId)}
- sql+=" ORDER BY id LIMIT 1000";
- const result=await env.CONTENT_DB.prepare(sql).bind(...args).all<any>();
- const legacyRows=(result.results||[]).map((row:any)=>{const q=JSON.parse(row.question_json||"{}");return{id:String(row.id),subjectId:String(q.subjectId||""),subjectName:String(q.subject||""),chapter:String(q.chapter||""),topicId:String(q.topicId||""),topic:String(q.topic||""),subtopicId:String(q.subtopicId||""),subtopic:String(q.subtopic||""),question:String(q.questionText||""),options:{A:String(q.options?.A||""),B:String(q.options?.B||""),C:String(q.options?.C||""),D:String(q.options?.D||"")},explanation:String(q.explanation||""),questionImages:Array.isArray(q.questionImages)?q.questionImages:(Array.isArray(q.question_image_paths)?q.question_image_paths:[]),explanationImages:Array.isArray(q.explanationImages)?q.explanationImages:(Array.isArray(q.solve_note_image_paths)?q.solve_note_image_paths:[]),difficulty:String(q.difficulty||""),exam:q.exam||null,examCategory:String(q.examCategory||""),examAppearances:Array.isArray(q.examAppearances)?q.examAppearances:(q.exam?[q.exam]:[]),questionNumber:String(q.questionNumber||"")}});
- let universalSql="SELECT id,payload_json FROM universal_questions WHERE status='published'";
- const universalArgs:any[]=[];
- if(subjectId){universalSql+=" AND json_extract(payload_json,'$.subjectId')=?";universalArgs.push(subjectId)}
- if(chapter){universalSql+=" AND COALESCE(json_extract(payload_json,'$.chapter'),json_extract(payload_json,'$.sourceMetadata.sourceSubjectBn'),'')=?";universalArgs.push(chapter)}
- if(topicId){universalSql+=" AND COALESCE(json_extract(payload_json,'$.topicId'),'')=?";universalArgs.push(topicId)}
- if(subtopicId){universalSql+=" AND COALESCE(json_extract(payload_json,'$.subtopicId'),'')=?";universalArgs.push(subtopicId)}
- universalSql+=" ORDER BY id LIMIT 1000";
- const universalResult=await env.CONTENT_DB.prepare(universalSql).bind(...universalArgs).all<any>();
- const universalRows=(universalResult.results||[]).map((row:any)=>mapUniversalQuestionForStudent(String(row.id),JSON.parse(row.payload_json||"{}")));
- const rows=[...legacyRows,...universalRows].filter((q:any)=>q.subjectId&&q.chapter&&(q.question||q.questionImages.length)&&["A","B","C","D"].every(k=>q.options[k]));
- return respond(req,{success:true,rows,source:"cloudflare-d1"});
+ try{
+  await ensureContentSchema(env);
+  await ensureUniversalReviewSchema(env.CONTENT_DB);
+  let sql="SELECT id,question_json FROM content_questions WHERE status='published'";
+  const args:any[]=[];
+  if(subjectId){sql+=" AND json_extract(question_json,'$.subjectId')=?";args.push(subjectId)}
+  if(chapter){sql+=" AND json_extract(question_json,'$.chapter')=?";args.push(chapter)}
+  if(topicId){sql+=" AND json_extract(question_json,'$.topicId')=?";args.push(topicId)}
+  if(subtopicId){sql+=" AND json_extract(question_json,'$.subtopicId')=?";args.push(subtopicId)}
+  sql+=" ORDER BY id LIMIT 1000";
+  const result=await env.CONTENT_DB.prepare(sql).bind(...args).all<any>();
+  const legacyRows=(result.results||[]).map((row:any)=>{const q=JSON.parse(row.question_json||"{}");return{id:String(row.id),subjectId:String(q.subjectId||""),subjectName:String(q.subject||""),chapter:String(q.chapter||""),topicId:String(q.topicId||""),topic:String(q.topic||""),subtopicId:String(q.subtopicId||""),subtopic:String(q.subtopic||""),question:String(q.questionText||""),options:{A:String(q.options?.A||""),B:String(q.options?.B||""),C:String(q.options?.C||""),D:String(q.options?.D||"")},explanation:String(q.explanation||""),questionImages:Array.isArray(q.questionImages)?q.questionImages:(Array.isArray(q.question_image_paths)?q.question_image_paths:[]),explanationImages:Array.isArray(q.explanationImages)?q.explanationImages:(Array.isArray(q.solve_note_image_paths)?q.solve_note_image_paths:[]),difficulty:String(q.difficulty||""),exam:q.exam||null,examCategory:String(q.examCategory||""),examAppearances:Array.isArray(q.examAppearances)?q.examAppearances:(q.exam?[q.exam]:[]),questionNumber:String(q.questionNumber||"")}});
+  let universalSql="SELECT id,payload_json FROM universal_questions WHERE status='published'";
+  const universalArgs:any[]=[];
+  if(subjectId){universalSql+=" AND json_extract(payload_json,'$.subjectId')=?";universalArgs.push(subjectId)}
+  if(chapter){universalSql+=" AND COALESCE(json_extract(payload_json,'$.chapter'),json_extract(payload_json,'$.sourceMetadata.sourceSubjectBn'),'')=?";universalArgs.push(chapter)}
+  if(topicId){universalSql+=" AND COALESCE(json_extract(payload_json,'$.topicId'),'')=?";universalArgs.push(topicId)}
+  if(subtopicId){universalSql+=" AND COALESCE(json_extract(payload_json,'$.subtopicId'),'')=?";universalArgs.push(subtopicId)}
+  universalSql+=" ORDER BY id LIMIT 1000";
+  const universalResult=await env.CONTENT_DB.prepare(universalSql).bind(...universalArgs).all<any>();
+  const universalRows=(universalResult.results||[]).map((row:any)=>mapUniversalQuestionForStudent(String(row.id),JSON.parse(row.payload_json||"{}")));
+  const rows=[...legacyRows,...universalRows].filter((q:any)=>q.subjectId&&q.chapter&&(q.question||q.questionImages.length)&&["A","B","C","D"].every(k=>q.options[k]));
+  return respond(req,{success:true,rows,source:"cloudflare-d1"});
+ }catch(error){
+  console.error("QUESTION_LIST_D1_READ_FAILED",error instanceof Error?error.message:String(error));
+  try{
+   const rows=await githubPublishedQuestionsFallback(env,{subjectId,chapter,topicId,subtopicId});
+   return respond(req,{success:true,rows,source:"github-json+firebase-published-status",fallback:true});
+  }catch(fallbackError){
+   console.error("QUESTION_LIST_GITHUB_FALLBACK_FAILED",fallbackError instanceof Error?fallbackError.message:String(fallbackError));
+   return respond(req,{success:false,message:"Cloudflare D1 থেকে প্রশ্ন পড়া যাচ্ছে না এবং GitHub Dataset fallback-এর Published তালিকাও পাওয়া যায়নি।"},503);
+  }
+ }
 }
 
 async function practiceHistoryRequest(req:Request,env:Env){
@@ -366,9 +377,13 @@ async function questionAnswerKeyRequest(req:Request,env:Env){
  const id=String((await body(req)).questionId||"");
  if(!/^[A-Za-z0-9_-]{1,150}$/.test(id))return respond(req,{success:false,message:"প্রশ্নের ID সঠিক নয়।"},400);
  if(/^q_[a-f0-9]{64}$/.test(id)){
-  const universal=await publishedUniversalQuestion(env,id);
-  if(!universal)return respond(req,{success:false,message:"প্রকাশিত প্রশ্নটি পাওয়া যায়নি।"},404);
-  return respond(req,{success:true,correctOption:String(universal.answer)});
+  try{
+   const universal=await publishedUniversalQuestion(env,id);
+   if(universal)return respond(req,{success:true,correctOption:String(universal.answer),source:"cloudflare-d1"});
+  }catch(error){console.error("UNIVERSAL_ANSWER_D1_READ_FAILED",error instanceof Error?error.message:String(error))}
+  const fallback=await publishedFirestoreAnswer(env,id);
+  if(!fallback)return respond(req,{success:false,message:"প্রকাশিত প্রশ্নটি পাওয়া যায়নি।"},404);
+  return respond(req,{success:true,correctOption:fallback.correct,source:"firebase-fallback"});
  }
  let question:any;
  try{question=await firestoreGet(env,"questions/"+encodeURIComponent(id))}
@@ -408,9 +423,10 @@ async function checkAnswer(req:Request,env:Env){
   stage="question-read";
   let question:any,universalPayload:any=null;
   if(/^q_[a-f0-9]{64}$/.test(id)){
-   universalPayload=await publishedUniversalQuestion(env,id);
-   if(universalPayload)question={fields:{status:{stringValue:"published"},answerKeySeparated:{booleanValue:true},subjectId:{stringValue:String(universalPayload.subjectId||"")},chapter:{stringValue:String(universalPayload.chapter||universalPayload.sourceMetadata?.sourceSubjectBn||"")},topicId:{stringValue:String(universalPayload.topicId||"")},subtopicId:{stringValue:String(universalPayload.subtopicId||"")}}};
-  }else{
+    try{universalPayload=await publishedUniversalQuestion(env,id)}catch(error){console.error("UNIVERSAL_ANSWER_D1_READ_FAILED",error instanceof Error?error.message:String(error))}
+    if(universalPayload)question={fields:{status:{stringValue:"published"},answerKeySeparated:{booleanValue:true},subjectId:{stringValue:String(universalPayload.subjectId||"")},chapter:{stringValue:String(universalPayload.chapter||universalPayload.sourceMetadata?.sourceSubjectBn||"")},topicId:{stringValue:String(universalPayload.topicId||"")},subtopicId:{stringValue:String(universalPayload.subtopicId||"")}}};
+    else question=await firestoreGet(env,"questions/"+encodeURIComponent(id));
+   }else{
    try{question=await firestoreGet(env,"questions/"+encodeURIComponent(id))}
    catch(error){if(!(error instanceof Error)||error.message!=="FIRESTORE_READ_FAILED:429")throw error;question=await d1Question(env,id);if(!question)return respond(req,{success:false,message:"প্রশ্নটি Cloudflare বিকল্প ডেটাবেসেও পাওয়া যায়নি।"},404)}
   }
