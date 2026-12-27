@@ -215,3 +215,20 @@ test("Bookmark backfill accepts a batch without requiring a single questionId", 
   assert.match(handler, /INSERT OR IGNORE INTO student_bookmarks/);
   assert.match(handler, /items\.slice\(0,100\)/);
 });
+
+
+test("student bookmark operations remain UID-scoped and bounded", () => {
+  const source = readFileSync(new URL("../services/api/src/index.ts", import.meta.url), "utf8");
+  const start = source.indexOf("async function studentBookmarksRequest");
+  const end = source.indexOf("async function questionAnswerKeyRequest", start);
+  assert.ok(start >= 0 && end > start);
+  const handler = source.slice(start, end);
+  assert.match(handler, /firebaseUser\(env,token\)/);
+  assert.match(handler, /WHERE uid=\?/);
+  assert.match(handler, /VALUES\(\?,\?,\?,\?,\?,\?,\?,1\)/);
+  assert.match(handler, /items\.slice\(0,100\)/);
+  assert.match(handler, /INSERT OR IGNORE INTO student_bookmarks/);
+  assert.match(handler, /ON CONFLICT\(uid,question_id\) DO UPDATE/);
+  assert.match(handler, /DELETE FROM student_bookmarks WHERE uid=\? AND question_id=\?/);
+  assert.match(handler, /is_saved=0/);
+});
