@@ -1399,7 +1399,7 @@ async function backfillUniversalReviewQueue(env:Env,limit=100){
 async function readUniversalGitHubAdminSnapshot(env:Env){
  const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_admin_questions.json";
  const response=await fetch(url,{headers:{"cache-control":"no-cache"}});
- if(response.status===404)return {schemaVersion:1,questions:[]};
+ if(response.status===404)return {schemaVersion:1,questions:[],reviewQueue:[],sourceMissing:true};
  if(!response.ok)throw new Error("GITHUB_ADMIN_SNAPSHOT_READ_FAILED:"+response.status);
  const snapshot=await response.json() as any;
  if(!snapshot||!Array.isArray(snapshot.questions))throw new Error("GITHUB_ADMIN_SNAPSHOT_INVALID");
@@ -1546,6 +1546,24 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="list"){
   const status=String(b.status||"open"),limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):null;
   try{
+   const master=await readUniversalGitHubAdminSnapshot(env);
+   if(!master.sourceMissing&&Array.isArray(master.reviewQueue)){
+    const merged=new Map<string,any>((master.reviewQueue||[]).map((item:any)=>[String(item.id),item]));
+    if(env.UNIVERSAL_STATUS){
+     try{
+      const page=await universalStatusCall(env,"/reviews?status="+encodeURIComponent(status)+"&limit=100&after="+encodeURIComponent(after||""));
+      for(const item of page.items||[]){
+       const prior=merged.get(String(item.id));
+       if(!prior||Number(item.version||0)>Number(prior.version||0)||(Number(item.version||0)===Number(prior.version||0)&&String(item.updatedAt||"")>String(prior.updatedAt||"")))merged.set(String(item.id),item);
+      }
+     }catch(error){console.error("Universal GitHub-first Review DO overlay deferred",error)}
+    }
+    const all=[...merged.values()].filter((item:any)=>item.status===status&&(!after||String(item.id)>after)).sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)));
+    const items=all.slice(0,limit);
+    return respond(req,{success:true,items,nextCursor:all.length>limit?items[items.length-1]?.id||null:null,total:all.length,statusStore:"GitHub Master Dataset",backfillComplete:true});
+   }
+  }catch(error){console.error("Universal GitHub Master Review read deferred",error)}
+  try{
    await ensureUniversalReviewSchema(env.CONTENT_DB);
    const items=await listReviewQueue(env.CONTENT_DB,{authorize,status,limit,after});
    if(env.UNIVERSAL_STATUS&&items.length){try{await universalStatusCall(env,"/reviews/import","POST",{items,complete:false})}catch(error){console.error("Universal Review queue DO mirror deferred",error)}}
@@ -1562,6 +1580,31 @@ async function universalReviewRequest(req:Request,env:Env){
   const limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):"";
   let meta:any=null;
   if(env.UNIVERSAL_STATUS){try{meta=await universalStatusCall(env,"/meta")}catch(error){console.error("Universal status metadata unavailable for Draft list",error)}}
+  try{
+   const master=await readUniversalGitHubAdminSnapshot(env);
+   if(!master.sourceMissing){
+    const merged=new Map<string,any>();
+    for(const record of master.questions||[]){
+     if(!record.deleted&&["draft","review","published"].includes(String(record.status)))merged.set(String(record.id),{id:record.id,payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version,source:"GitHub Master Dataset"});
+    }
+    if(env.UNIVERSAL_STATUS){
+     try{
+      const page=await universalStatusCall(env,"/records?status=draft,review,published&limit=100&after="+encodeURIComponent(after));
+      for(const record of page.items||[]){
+       const prior=merged.get(String(record.id));
+       if(!prior||Number(record.version||0)>Number(prior.version||0)||(Number(record.version||0)===Number(prior.version||0)&&String(record.updatedAt||"")>String(prior.updatedAt||""))){
+        if(record.deleted)merged.delete(String(record.id));
+        else merged.set(String(record.id),{id:record.id,payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version,source:"Durable Object overlay"});
+       }
+      }
+     }catch(error){console.error("Universal GitHub-first Draft DO overlay deferred",error)}
+    }
+    const all=[...merged.values()].filter((record:any)=>["draft","review"].includes(String(record.status))&&String(record.id)>after).sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)));
+    const items=all.slice(0,limit);
+    const masterCount=(master.questions||[]).filter((record:any)=>!record.deleted&&["draft","review"].includes(String(record.status))).length;
+    return respond(req,{success:true,items,nextCursor:all.length>limit?items[items.length-1]?.id||null:null,total:Math.max(masterCount,all.length),statusStore:"GitHub Master Dataset",backfillComplete:true});
+   }
+  }catch(error){console.error("Universal GitHub Master Draft read deferred",error)}
   if(meta?.backfillComplete){
    const page=await universalStatusCall(env,"/records?status=draft,review&limit="+limit+"&after="+encodeURIComponent(after));
    const items=(page.items||[]).map((record:any)=>({id:record.id,payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version}));
