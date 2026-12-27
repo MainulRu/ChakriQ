@@ -946,7 +946,7 @@ async function universalReviewRequest(req:Request,env:Env){
      await universalStatusCall(env,"/record","POST",{id,payload,status:row.status,mutationId:crypto.randomUUID(),expectedVersion:Number(priorStatusRecord?.record?.version||0),updatedBy:actor.uid});
     }else{
      const target=await ensureUniversalStatusRecord(env,nextId,payload,row.status as any,updatedAt,actor.uid);
-     if(target?.record?.deleted)await universalStatusCall(env,"/record","POST",{id:nextId,payload,status:row.status,mutationId:crypto.randomUUID(),expectedVersion:Number(target.record.version||0),updatedBy:actor.uid});
+     await universalStatusCall(env,"/record","POST",{id:nextId,payload,status:row.status,mutationId:crypto.randomUUID(),expectedVersion:Number(target?.record?.version||0),updatedBy:actor.uid});
     }
    }catch(error){console.error("Universal draft status-store update deferred",id,error);return respond(req,{success:false,message:"Status Store-এ সম্পাদনা সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
   }
