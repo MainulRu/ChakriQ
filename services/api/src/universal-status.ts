@@ -51,6 +51,7 @@ export class UniversalStatusStore {
      await this.state.storage.put(key,record);imported++;
     }
     if(b.advanceCursor===true&&items.length)await this.state.storage.put("meta:backfill-cursor",items[items.length-1].id);
+    // An empty final page is valid when the previous page contained exactly the batch limit.
     if(b.advanceCursor===true&&b.complete===true)await this.state.storage.put("meta:backfill-complete",true);
     return this.out({success:true,imported,skipped,backfillComplete:!!(await this.state.storage.get("meta:backfill-complete"))});
    }
