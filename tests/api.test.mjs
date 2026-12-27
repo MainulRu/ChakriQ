@@ -279,3 +279,16 @@ test("free MCQ quota is consumed only after question and answer validation", () 
   const quotaConsumption = handler.indexOf("consumeFreeMcq(env,who.uid,policy.dailyMcqLimit)");
   assert.ok(answerValidation >= 0 && quotaConsumption > answerValidation, "invalid or unavailable questions must not consume a daily MCQ quota");
 });
+
+
+test("practice attempt idempotency checks D1 before Firebase after recovery", () => {
+  const source = readFileSync(new URL("../services/api/src/index.ts", import.meta.url), "utf8");
+  const start = source.indexOf("async function checkAnswer");
+  const end = source.indexOf("export function canApplyProgressRecoveryConflict", start);
+  assert.ok(start >= 0 && end > start);
+  const handler = source.slice(start, end);
+  const d1Lookup = handler.indexOf('SELECT question_id,selected_option,correct_option,is_correct FROM mcq_practice_attempts WHERE id=? AND uid=?');
+  const firebaseLookup = handler.indexOf('firestoreGet(env,"users/"+encodeURIComponent(who.uid)+"/practiceAttempts/"+encodeURIComponent(attemptId))');
+  assert.ok(d1Lookup >= 0 && firebaseLookup > d1Lookup, "a prior D1 fallback attempt must be returned before a recovered Firebase lookup");
+  assert.match(handler, /historyStore:"cloudflare"/);
+});
