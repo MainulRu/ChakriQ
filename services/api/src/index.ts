@@ -1,4 +1,5 @@
 import { applyUniversalGitHubStatus } from "./universal-github.ts";
+import { universalRetryDelayMs } from "./universal-sync-retry.ts";
 export interface Env{APP_ENV:string;OTP_DB:D1Database;CONTENT_DB:D1Database;UNIVERSAL_STATUS?:DurableObjectNamespace;BREVO_API_KEY:string;BREVO_SENDER_EMAIL:string;FIREBASE_SERVICE_ACCOUNT:string;GITHUB_TOKEN?:string;OPENAI_API_KEY?:string;OPENAI_MODEL?:string;GROQ_API_KEY?:string;GEMINI_API_KEY?:string;AI?:{run:(model:string,input:unknown)=>Promise<any>}}
 const TTL=300,WAIT=60,MAX=5,TOKEN_TTL=600;
 const ALLOWED_ORIGINS=["https://mainulru.github.io","https://appassets.androidplatform.net"];
@@ -829,7 +830,7 @@ async function syncUniversalPublishedToFirebase(env:Env,limit=25){
      const quota=response.status===429||String(detail?.error?.status||"")==="RESOURCE_EXHAUSTED"||/quota|resource.?exhausted/i.test(reason);
      const transient=quota||response.status>=500;
      lastError="Firestore HTTP "+response.status+": "+reason;
-     const failedAt=new Date(),attempts=Number(row.attempts||0)+1,retryAt=new Date(failedAt.getTime()+Math.min(6*60*60*1000,15*60*1000*Math.pow(2,Math.min(5,attempts-1)))).toISOString();
+     const failedAt=new Date(),attempts=Number(row.attempts||0)+1,retryAt=new Date(failedAt.getTime()+universalRetryDelayMs(attempts)).toISOString();
      await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET attempts=attempts+1,last_error=?,next_attempt_at=?,updated_at=? WHERE id=?").bind(lastError,retryAt,failedAt.toISOString(),row.id).run();
      if(!transient){await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='failed' WHERE id=?").bind(row.id).run();await recordUniversalFirebaseReplica(env,row.id,"failed",lastError);failed++}else{await recordUniversalFirebaseReplica(env,row.id,"retry",lastError);paused=true;}
      if(transient)break;
@@ -909,7 +910,7 @@ async function syncUniversalGitHubStatus(env:Env,limit=25){
   let retry=0,failed=0;
   for(const item of items){
    const attempts=Number(item.attempts||0)+1,status=permanent||attempts>=8?"failed":"retry";
-   const delay=Math.min(6*60*60*1000,15*60*1000*Math.pow(2,Math.min(5,attempts-1))),updatedAt=new Date().toISOString();
+   const delay=universalRetryDelayMs(attempts),updatedAt=new Date().toISOString();
    await env.CONTENT_DB.prepare("UPDATE universal_github_sync SET status=?,attempts=?,last_error=?,next_attempt_at=?,updated_at=? WHERE id=? AND version=?").bind(status,attempts,message.slice(0,500),new Date(Date.now()+delay).toISOString(),updatedAt,item.id,item.version).run();
    await recordUniversalGitHubReplica(env,item,status,message.slice(0,300));
    if(status==="failed")failed++;else retry++;
