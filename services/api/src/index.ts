@@ -965,6 +965,9 @@ async function syncUniversalGitHubStatus(env:Env,limit=25){
  }
  return {processed:items.length,synced,retry,conflict,failed,lastError};
 }
+function universalStatusPayloadIsStale(record:any,payload:any,updatedAt:string){
+ return !!record&&String(record.updatedAt||"")>String(updatedAt||"")&&JSON.stringify(record.payload??null)!==JSON.stringify(payload??null);
+}
 async function ensureUniversalStatusRecord(env:Env,id:string,payload:unknown,status:"draft"|"review"|"published",updatedAt:string,updatedBy:string){
  if(!env.UNIVERSAL_STATUS)return null;
  let current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
@@ -1079,6 +1082,7 @@ async function universalReviewRequest(req:Request,env:Env){
    try{
     priorStatusRecord=await ensureUniversalStatusRecord(env,id,prior,row.status as any,row.updated_at,actor.uid);
     if(priorStatusRecord?.record?.status==="published")return respond(req,{success:false,message:"প্রশ্নটি Status Store-এ ইতিমধ্যে প্রকাশিত; Draft হিসেবে সম্পাদনা করা যাবে না।"},409);
+    if(universalStatusPayloadIsStale(priorStatusRecord?.record,prior,row.updated_at))return respond(req,{success:false,message:"Status Store-এ প্রশ্নটির নতুন সংস্করণ আছে। তালিকা রিফ্রেশ করে আবার সম্পাদনা করুন।"},409);
     if(nextId===id){
      await universalStatusCall(env,"/record","POST",{id,payload,status:row.status,mutationId:crypto.randomUUID(),expectedVersion:Number(priorStatusRecord?.record?.version||0),updatedBy:actor.uid});
     }else{
@@ -1160,6 +1164,7 @@ async function universalReviewRequest(req:Request,env:Env){
    try{
     const current=await ensureUniversalStatusRecord(env,id,JSON.parse(row.payload_json),row.status as any,row.updated_at,actor.uid);
     if(current?.record?.status==="published")return respond(req,{success:false,message:"প্রশ্নটি Status Store-এ প্রকাশিত; Draft যাচাইয়ের পরিবর্তে Published verification ব্যবহার করুন।"},409);
+    if(universalStatusPayloadIsStale(current?.record,JSON.parse(row.payload_json),row.updated_at))return respond(req,{success:false,message:"Status Store-এ প্রশ্নটির নতুন সংস্করণ আছে। তালিকা রিফ্রেশ করে আবার যাচাই করুন।"},409);
     await universalStatusCall(env,"/record","POST",{id,payload,status:row.status,mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid});
    }catch(error){console.error("Universal draft verification status-store update failed",id,error);return respond(req,{success:false,message:"Status Store-এ যাচাইয়ের তথ্য সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
   }
@@ -1184,6 +1189,7 @@ async function universalReviewRequest(req:Request,env:Env){
   if(env.UNIVERSAL_STATUS){
    try{
     const current=await ensureUniversalStatusRecord(env,id,JSON.parse(row.payload_json),"published",row.updated_at,actor.uid);
+    if(universalStatusPayloadIsStale(current?.record,JSON.parse(row.payload_json),row.updated_at))return respond(req,{success:false,message:"Status Store-এ প্রশ্নটির নতুন সংস্করণ আছে। তালিকা রিফ্রেশ করে আবার যাচাই করুন।"},409);
     const saved=await universalStatusCall(env,"/record","POST",{id,payload,status:"published",mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid});
     updatedAt=String(saved.record.updatedAt||updatedAt);
    }catch(error){
@@ -1216,6 +1222,7 @@ async function universalReviewRequest(req:Request,env:Env){
   if(env.UNIVERSAL_STATUS){
    try{
     const current=await ensureUniversalStatusRecord(env,id,payload,row.status==="review"?"review":"draft",row.updated_at||publishedAt,actor.uid);
+    if(universalStatusPayloadIsStale(current?.record,payload,row.updated_at))return respond(req,{success:false,message:"Status Store-এ প্রশ্নটির নতুন সংস্করণ আছে। তালিকা রিফ্রেশ করে আবার প্রকাশ করুন।"},409);
     const currentStatus=["draft","review","published"].includes(String(current?.record?.status))?current.record.status:(row.status==="review"?"review":"draft");
     const refreshed=await universalStatusCall(env,"/record","POST",{id,payload,status:currentStatus,mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid});
     if(refreshed.record?.status!=="published")await universalStatusCall(env,"/status","POST",{id,status:"published",mutationId:crypto.randomUUID(),expectedVersion:Number(refreshed.record?.version||0),updatedBy:actor.uid});
