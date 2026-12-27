@@ -28,7 +28,14 @@ export class UniversalStatusStore {
     return this.out({success:true,items,nextCursor:items.length===limit?items[items.length-1].id:null,hasMore:!exhausted});
    }
    if(method==="GET"&&url.pathname==="/meta"){
-    return this.out({success:true,backfillComplete:!!(await this.state.storage.get("meta:backfill-complete")),sequence:await this.state.storage.get<number>("meta:sequence")||0});
+    const counts={draft:0,review:0,published:0};let after:string|undefined,done=false;
+    while(!done){
+     const page=await this.state.storage.list<UniversalStatusRecord>({prefix:"record:",limit:1000,...(after?{startAfter:after}:{})});
+     const entries=[...page.entries()];if(!entries.length){done=true;break}
+     for(const [key,value] of entries){after=key;if(!value.deleted&&counts[value.status]!==undefined)counts[value.status]++}
+     if(entries.length<1000)done=true;
+    }
+    return this.out({success:true,backfillComplete:!!(await this.state.storage.get("meta:backfill-complete")),sequence:await this.state.storage.get<number>("meta:sequence")||0,counts});
    }
    if(method==="POST"&&url.pathname==="/import"){
     const b=await request.json() as {items?:Array<{id:string;payload:unknown;status:"draft"|"review"|"published";updatedAt?:string;updatedBy?:string;version?:number}>;complete?:boolean};
