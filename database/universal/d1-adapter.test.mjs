@@ -43,3 +43,23 @@ test('rejects partial dataset and count mismatch before writes',async()=>{
  await assert.rejects(()=>persistBcsBatch(db,{batchId:'mismatch',sourceFiles:[file],approval:mismatch,results}),/do not match/);
  assert.equal(db.calls.length,0);
 });
+
+test('create conflicts never overwrite and stale merges use an exact payload precondition',async()=>{
+ const db=fakeDb();
+ await persistBcsBatch(db,{batchId:'guard-test',sourceFiles:[file],approval,now:'2026-12-28T00:00:00Z',results});
+ const creates=db.calls.filter(x=>/INSERT INTO universal_questions/.test(x.sql));
+ assert.ok(creates.length>0);
+ assert.ok(creates.every(x=>/ON CONFLICT DO NOTHING/.test(x.sql)));
+ assert.ok(db.calls.every(x=>!/ON CONFLICT\(id\) DO UPDATE SET\s+payload_json/.test(x.sql)));
+ const merge=results[5337].record;
+ const original={...merge,explanation:'Existing explanation',status:'published'};
+ const existing={identity_hash:merge.id.slice(2),payload_json:JSON.stringify(original),status:'published'};
+ const existingDb=fakeDb(existing);
+ await persistBcsBatch(existingDb,{batchId:'guard-merge',sourceFiles:[file],approval,now:'2026-12-28T00:00:00Z',results});
+ const update=existingDb.calls.find(x=>/UPDATE universal_questions SET payload_json/.test(x.sql));
+ assert.ok(update);
+ assert.match(update.sql,/identity_hash=\? AND payload_json=\?/);
+ assert.equal(update.args[4],existing.payload_json);
+ assert.equal(JSON.parse(update.args[0]).status,'published');
+ assert.equal(JSON.parse(update.args[0]).explanation,'Existing explanation');
+});
