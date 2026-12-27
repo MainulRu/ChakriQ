@@ -15,6 +15,7 @@ const ADMIN_ACTIONS = new Set([
 
 const MODERATOR_ACTIONS = new Set([
   "list",
+  "listPublished",
   "listDrafts",
   "decide",
   "verifyDraft",
