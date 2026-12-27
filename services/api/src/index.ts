@@ -1243,7 +1243,7 @@ async function universalReviewRequest(req:Request,env:Env){
    if(current?.status!=="published")return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
   }
   await enqueueUniversalGitHubStatus(env,id,"published",publishedAt,payload);
-  await env.CONTENT_DB.prepare("INSERT INTO universal_firebase_sync(id,status,attempts,last_error,next_attempt_at,updated_at) VALUES(?,'pending',0,NULL,?,?) ON CONFLICT(id) DO UPDATE SET status='pending',last_error=NULL,next_attempt_at=excluded.next_attempt_at,updated_at=excluded.updated_at").bind(id,publishedAt).run();
+  await env.CONTENT_DB.prepare("INSERT INTO universal_firebase_sync(id,status,attempts,last_error,next_attempt_at,updated_at) VALUES(?,'pending',0,NULL,?,?) ON CONFLICT(id) DO UPDATE SET status='pending',last_error=NULL,next_attempt_at=excluded.next_attempt_at,updated_at=excluded.updated_at").bind(id,publishedAt,publishedAt).run();
   let firebaseSync:any={status:"pending"};
   try{firebaseSync=await syncUniversalPublishedToFirebase(env,1)}catch(error){console.error("Universal Firebase sync deferred",id,error);firebaseSync={status:"pending",message:error instanceof Error?error.message:String(error)}}
   return respond(req,{success:true,id,status:"published",firebaseSync});
