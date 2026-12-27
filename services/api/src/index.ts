@@ -1112,6 +1112,37 @@ async function syncUniversalStatusGitHubOutbox(env:Env,limit=25){
  console.error("Universal GitHub full-payload snapshot sync deferred",lastError);
  return {processed:items.length,synced,failed,lastError:safeSyncError(lastError)};
 }
+async function syncUniversalReviewGitHubOutbox(env:Env,limit=25){
+ if(!env.UNIVERSAL_STATUS||!env.GITHUB_TOKEN)return {processed:0,synced:0,failed:0,skipped:true};
+ const page=await universalStatusCall(env,"/github-review-outbox?limit="+Math.max(1,Math.min(100,limit))),items=Array.isArray(page.items)?page.items:[];
+ if(!items.length)return {processed:0,synced:0,failed:0};
+ const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/universal_admin_questions.json",api="https://api.github.com";
+ const headers={authorization:"Bearer "+env.GITHUB_TOKEN,accept:"application/vnd.github+json","content-type":"application/json","x-github-api-version":"2022-11-28","user-agent":"ChakriQ-Review-Snapshot"};
+ let synced=0,failed=0,lastError="";
+ for(let attempt=0;attempt<3;attempt++){
+  try{
+   const get=await fetch(api+"/repos/"+repo+"/contents/"+path+"?ref=main",{headers});
+   let file:any=null,snapshot:any={schemaVersion:1,questions:[],reviewQueue:[]};
+   if(get.status!==404){
+    if(!get.ok)throw new Error("GitHub review snapshot read HTTP "+get.status);
+    file=await get.json() as any;let encoded=String(file.content||"");
+    if(!encoded.trim()){const blob=await fetch(api+"/repos/"+repo+"/git/blobs/"+file.sha,{headers});if(!blob.ok)throw new Error("GitHub review snapshot blob read HTTP "+blob.status);const data=await blob.json() as any;encoded=String(data.content||"")}
+    const bytes=Uint8Array.from(atob(encoded.replace(/\s/g,"")),c=>c.charCodeAt(0));snapshot=JSON.parse(new TextDecoder().decode(bytes));
+   }
+   const byId=new Map<string,any>((snapshot.reviewQueue||[]).map((x:any)=>[String(x.id),x]));
+   for(const item of items){const id=String(item.id||""),version=Number(item.version||0),record=item.record||{},prior=byId.get(id);if(!/^r_[a-f0-9]{64}$/.test(id))continue;if(prior&&Number(prior.version||0)>version)continue;byId.set(id,{...record,id,version,updatedAt:String(item.updatedAt||record.updatedAt||new Date().toISOString())})}
+   snapshot={...snapshot,schemaVersion:1,updatedAt:new Date().toISOString(),questions:Array.isArray(snapshot.questions)?snapshot.questions:[],reviewQueue:[...byId.values()].sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)))};
+   const serialized=JSON.stringify(snapshot,null,2)+"\n",bytes=new TextEncoder().encode(serialized);let binary="";for(const byte of bytes)binary+=String.fromCharCode(byte);
+   const put=await fetch(api+"/repos/"+repo+"/contents/"+path,{method:"PUT",headers,body:JSON.stringify({message:"Sync Universal Admin Review queue snapshot",content:btoa(binary),...(file?.sha?{sha:file.sha}:{}),branch:"main"})});
+   if(!put.ok){const status=put.status,detail=(await put.text()).slice(0,300);if((status===409||status===422)&&attempt<2)continue;throw new Error("GitHub review snapshot write HTTP "+status+": "+detail)}
+   for(const item of items){try{await universalStatusCall(env,"/github-review-outbox/ack","POST",{id:item.id,version:item.version});synced++}catch(error){failed++;console.error("GitHub review snapshot ack deferred",item.id,error)}}
+   return {processed:items.length,synced,failed};
+  }catch(error){lastError=error instanceof Error?error.message:String(error);if(attempt===2)break}
+ }
+ for(const item of items){try{await universalStatusCall(env,"/github-review-outbox/fail","POST",{id:item.id,version:item.version,error:lastError})}catch{}failed++}
+ console.error("Universal GitHub Review snapshot sync deferred",lastError);
+ return {processed:items.length,synced,failed,lastError:safeSyncError(lastError)};
+}
 async function readUniversalAdminQuestion(env:Env,id:string,statuses:("draft"|"review"|"published")[]=["draft","review"]){
  if(env.UNIVERSAL_STATUS){
   const current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
@@ -1142,13 +1173,23 @@ async function universalReviewRequest(req:Request,env:Env){
  const b=await body(req);
  const action=String(b.action||"");
  if(!canPerformUniversalReviewAction(actor,action))return respond(req,{success:false,message:"এই কাজটি করার জন্য আপনার নির্দিষ্ট Role Permission নেই।"},403);
- if(!["listDrafts","backfillStatusStore","setStatus","retryStatusMirror","updateDraft","deleteDraft","verifyDraft","verifyPublished","publishDraft"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
+ if(!["list","decide","listDrafts","backfillStatusStore","setStatus","retryStatusMirror","updateDraft","deleteDraft","verifyDraft","verifyPublished","publishDraft"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
  const {listReviewQueue,decideReviewItem}=await import("../../../database/universal/review-service.mjs");
  const authorize=async()=>canPerformUniversalReviewAction(actor,action);
  if(b.action==="list"){
   const status=String(b.status||"open"),limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):null;
-  const items=await listReviewQueue(env.CONTENT_DB,{authorize,status,limit,after});
-  return respond(req,{success:true,items,nextCursor:items.length===limit?items[items.length-1].id:null});
+  try{
+   await ensureUniversalReviewSchema(env.CONTENT_DB);
+   const items=await listReviewQueue(env.CONTENT_DB,{authorize,status,limit,after});
+   if(env.UNIVERSAL_STATUS&&items.length){try{await universalStatusCall(env,"/reviews/import","POST",{items,complete:false})}catch(error){console.error("Universal Review queue DO mirror deferred",error)}}
+   return respond(req,{success:true,items,nextCursor:items.length===limit?items[items.length-1].id:null,statusStore:"D1"});
+  }catch(error){
+   console.error("Universal D1 Review queue unavailable",error);
+   if(env.UNIVERSAL_STATUS){try{const page=await universalStatusCall(env,"/reviews?status="+encodeURIComponent(status)+"&limit="+limit+"&after="+encodeURIComponent(after||""));return respond(req,{success:true,items:page.items||[],nextCursor:page.nextCursor||null,total:Number(page.total||0),statusStore:"Durable Object",backfillComplete:!!page.backfillComplete})}catch(e){console.error("Universal DO Review queue unavailable",e)}}
+   const snapshot=await readUniversalGitHubAdminSnapshot(env),all=(snapshot.reviewQueue||[]).filter((item:any)=>item.status===status&&(!after||String(item.id)>after)).sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)));
+   const items=all.slice(0,limit);
+   return respond(req,{success:true,items,nextCursor:all.length>limit?items[items.length-1]?.id||null:null,total:all.length,statusStore:"GitHub snapshot",backfillComplete:false});
+  }
  }
  if(b.action==="listDrafts"){
   const limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):"";
