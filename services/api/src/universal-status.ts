@@ -78,7 +78,7 @@ export class UniversalStatusStore {
     const event={sequence,mutationId,operation:url.pathname.slice(1),id,version:next.version,status:next.status,updatedAt:now,updatedBy:next.updatedBy};
     const result={record:next,sequence};
     const writes:Record<string,unknown>={[this.key(id)]:next,[idemKey]:result,["meta:sequence"]:sequence,["event:"+sequence]:event};
-    if(url.pathname==="/status"||url.pathname==="/record")writes["outbox:d1:"+id]={store:"d1",id,payload:next.payload,status:next.status,version:next.version,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now};
+    if(url.pathname==="/status"||url.pathname==="/record"||url.pathname==="/delete")writes["outbox:d1:"+id]={store:"d1",id,payload:next.payload,status:next.status,deleted:next.deleted===true,version:next.version,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now};
     await this.state.storage.put(writes);
     return this.out({success:true,replayed:false,...result});
    }
@@ -92,9 +92,20 @@ export class UniversalStatusStore {
    }
    if(method==="GET"&&url.pathname==="/outbox"){
     const raw=Number(url.searchParams.get("limit")||25),limit=Math.max(1,Math.min(100,Number.isFinite(raw)?raw:25));
-    const rows=await this.state.storage.list<any>({prefix:"outbox:d1:",limit:1000});
-    const now=Date.now(),items=[...rows.values()].filter((item:any)=>!item.nextAttemptAt||Date.parse(String(item.nextAttemptAt))<=now).slice(0,limit);
-    return this.out({success:true,items});
+    const now=Date.now(),items:any[]=[];
+    let after:string|undefined,exhausted=false;
+    while(items.length<limit&&!exhausted){
+     const rows=await this.state.storage.list<any>({prefix:"outbox:d1:",limit:1000,...(after?{startAfter:after}:{})});
+     const entries=[...rows.entries()];
+     if(!entries.length){exhausted=true;break}
+     for(const [key,item] of entries){
+      after=key;
+      if(!item.nextAttemptAt||Date.parse(String(item.nextAttemptAt))<=now)items.push(item);
+      if(items.length>=limit)break;
+     }
+     if(entries.length<1000)exhausted=true;
+    }
+    return this.out({success:true,items,hasMore:!exhausted});
    }
    if(method==="POST"&&url.pathname==="/outbox/fail"){
     const b=await request.json() as {id?:string;version?:number;error?:string};
