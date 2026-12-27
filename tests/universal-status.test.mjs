@@ -31,7 +31,7 @@ function makeStore() {
         release();
       }
     },
-    async delete(key) { return values.delete(key); },
+    async delete(key) { return (transactionValues || values).delete(key); },
     async list(options = {}) {
       const prefix = options.prefix || "";
       const startAfter = options.startAfter || "";
@@ -282,4 +282,40 @@ test("concurrent edit, status change, and delete mutations share one version gua
     const events = await store.fetch(new Request("https://do/events?after=0&limit=10"));
     assert.equal((await events.json()).sequence, 2, label);
   }
+});
+
+
+test("outbox ack and retry racing cannot resurrect an acknowledged item", async () => {
+  const { store } = makeStore();
+  const id = "q_" + "9".repeat(64);
+  const created = await store.fetch(new Request("https://do/record", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id, mutationId: "outbox-race-create", payload: { question: "x" }, status: "draft" })
+  }));
+  assert.equal(created.status, 200);
+  const post = (path, body) => store.fetch(new Request("https://do" + path, {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body)
+  }));
+  const results = await Promise.all([
+    post("/outbox/ack", { id, version: 1 }),
+    post("/outbox/fail", { id, version: 1, error: "late retry" })
+  ]);
+  assert.ok(results.every(response => response.status === 200));
+  const queue = await store.fetch(new Request("https://do/outbox?limit=10"));
+  assert.equal((await queue.json()).items.length, 0);
+});
+
+test("replica version updates are monotonic under concurrent writes", async () => {
+  const { store } = makeStore();
+  const id = "q_" + "8".repeat(64);
+  const post = version => store.fetch(new Request("https://do/replica", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ store: "d1", id, version, status: "synced" })
+  }));
+  const responses = await Promise.all([post(8), post(7)]);
+  assert.equal(responses.filter(response => response.status === 200).length, 1);
+  assert.equal(responses.filter(response => response.status === 409).length, 1);
+  const replicas = await store.fetch(new Request("https://do/replicas"));
+  const item = (await replicas.json()).items.find(value => value.id === id);
+  assert.equal(item.version, 8);
 });
