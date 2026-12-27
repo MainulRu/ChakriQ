@@ -961,6 +961,7 @@ async function syncUniversalStatusOutbox(env:Env,limit=25){
     if(String(current.updated_at)>updatedAt)throw new Error("D1 contains a newer record than the Durable Object event");
     if(String(current.updated_at)===updatedAt&&(current.status!==status||current.payload_json!==payloadJson))throw new Error("D1 mirror does not match the Durable Object payload");
    }
+   await enqueueUniversalGitHubStatus(env,id,deleted?"deleted":status,updatedAt);
    await universalStatusCall(env,"/replica","POST",{store:"d1",id,version,status:deleted?"deleted":status,error:""});
    await universalStatusCall(env,"/outbox/ack","POST",{id,version});
    synced++;
@@ -1045,6 +1046,8 @@ async function universalReviewRequest(req:Request,env:Env){
   }
   const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET id=?,identity_hash=?,payload_json=?,updated_at=? WHERE id=? AND status IN ('draft','review')").bind(nextId,identityHash,JSON.stringify(payload),updatedAt,id).run();
   if(!Number(result.meta?.changes||0))return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
+  if(nextId!==id)await enqueueUniversalGitHubStatus(env,id,"deleted",updatedAt);
+  await enqueueUniversalGitHubStatus(env,nextId,row.status as any,updatedAt);
   if(env.UNIVERSAL_STATUS&&nextId!==id){
    try{await universalStatusCall(env,"/delete","POST",{id,mutationId:crypto.randomUUID(),expectedVersion:Number(priorStatusRecord?.record?.version||0),updatedBy:actor.uid})}
    catch(error){console.error("Old Universal draft ID cleanup deferred",id,error)}
@@ -1058,6 +1061,7 @@ async function universalReviewRequest(req:Request,env:Env){
    await ensureUniversalReviewSchema(env.CONTENT_DB);
    const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET status=?,updated_at=? WHERE id=? AND status IN ('draft','review')").bind(status,new Date().toISOString(),id).run();
    if(!Number(result.meta?.changes||0))return respond(req,{success:false,message:"প্রশ্নটি Draft/Review তালিকায় পাওয়া যায়নি।"},404);
+   await enqueueUniversalGitHubStatus(env,id,status,new Date().toISOString());
    return respond(req,{success:true,id,status,statusStore:"D1",d1Sync:"synced",durableObjectSync:"not_configured"});
   }
   let current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
@@ -1092,6 +1096,7 @@ async function universalReviewRequest(req:Request,env:Env){
   }
   const result=await env.CONTENT_DB.prepare("DELETE FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).run();
   if(!Number(result.meta?.changes||0))return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
+  await enqueueUniversalGitHubStatus(env,id,"deleted",new Date().toISOString());
   return respond(req,{success:true,id,deleted:true});
  }
  if(b.action==="verifyDraft"){
@@ -1113,6 +1118,7 @@ async function universalReviewRequest(req:Request,env:Env){
   }
   const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET payload_json=?,updated_at=? WHERE id=? AND status IN ('draft','review')").bind(JSON.stringify(payload),payload.verifiedAt,id).run();
   if(!Number(result.meta?.changes||0))return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
+  await enqueueUniversalGitHubStatus(env,id,row.status as any,payload.verifiedAt);
   return respond(req,{success:true,id,verificationStatus:"verified"});
  }
  if(b.action==="verifyPublished"){
@@ -1160,6 +1166,7 @@ async function universalReviewRequest(req:Request,env:Env){
    const current=await env.CONTENT_DB.prepare("SELECT status FROM universal_questions WHERE id=?").bind(id).first<{status:string}>();
    if(current?.status!=="published")return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
   }
+  await enqueueUniversalGitHubStatus(env,id,"published",publishedAt);
   await env.CONTENT_DB.prepare("INSERT INTO universal_firebase_sync(id,status,attempts,last_error,updated_at) VALUES(?,'pending',0,NULL,?) ON CONFLICT(id) DO UPDATE SET status='pending',last_error=NULL,updated_at=excluded.updated_at").bind(id,publishedAt).run();
   let firebaseSync:any={status:"pending"};
   try{firebaseSync=await syncUniversalPublishedToFirebase(env,1)}catch(error){console.error("Universal Firebase sync deferred",id,error);firebaseSync={status:"pending",message:error instanceof Error?error.message:String(error)}}
