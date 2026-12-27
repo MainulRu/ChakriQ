@@ -1484,6 +1484,16 @@ function renderUniversalDraftPage(){
 async function loadUniversalDrafts(reset=true){
  if(universalDraftLoading||!reset)return;universalDraftLoading=true;universalDraftItems=[];universalReviewGroups=[];
  try{
+  let backfillCursor=null,backfillPages=0,backfillComplete=false;
+  do{
+   const sync=await universalReviewApi({action:"backfillStatusStore",limit:200,...(backfillCursor?{after:backfillCursor}:{})});
+   backfillPages++;backfillComplete=sync.backfillComplete===true;
+   const next=sync.nextCursor||null;
+   if(!backfillComplete&&(!next||next===backfillCursor))throw new Error("Status Store Backfill-এর অগ্রগতি পাওয়া যায়নি।");
+   backfillCursor=next;
+   if(!backfillComplete)await new Promise(resolve=>setTimeout(resolve,120));
+  }while(!backfillComplete&&backfillPages<60);
+  if(!backfillComplete)throw new Error("Status Store Backfill সম্পূর্ণ হয়নি। আবার লোড করুন।");
   let cursor=null,seen=new Set(),page=0;
   do{
    const data=await universalReviewApi({action:"listDrafts",limit:100,after:cursor}),items=data.items||[];page++;universalDraftTotal=Number(data.total||0);
