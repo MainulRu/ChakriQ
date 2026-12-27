@@ -26,6 +26,21 @@ function makeStore() {
   return { store: new UniversalStatusStore({ storage }, {}), values };
 }
 
+test("backfill marks completion when the final page is empty", async () => {
+  const { store } = makeStore();
+  const before = await store.fetch(new Request("https://do/meta"));
+  assert.equal((await before.json()).backfillComplete, false);
+  const completed = await store.fetch(new Request("https://do/import", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ items: [], complete: true, advanceCursor: true })
+  }));
+  assert.equal(completed.status, 200);
+  assert.equal((await completed.json()).backfillComplete, true);
+  const after = await store.fetch(new Request("https://do/meta"));
+  assert.equal((await after.json()).backfillComplete, true);
+});
+
 test("status mutations enqueue a D1 mirror and only matching versions can acknowledge it", async () => {
   const { store } = makeStore();
   const id = "q_" + "a".repeat(64);
