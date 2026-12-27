@@ -15,10 +15,12 @@ test("publishing updates canonical question status", () => {
 });
 
 test("deleting removes the canonical question instead of leaving a deleted row", () => {
-  const dataset = { questions: [{ exam_slug: "10th_bcs", question_number: 5, question: "Q" }, { exam_slug: "10th_bcs", question_number: 6, question: "Keep" }] };
+  const dataset = { metadata: { total_questions: 2 }, exams: [{ slug: "10th_bcs", actual_questions: 2 }], questions: [{ exam_slug: "10th_bcs", question_number: 5, question: "Q" }, { exam_slug: "10th_bcs", question_number: 6, question: "Keep" }] };
   const result = applyUniversalGitHubStatus(dataset, [item("q_b", "deleted", "2026-12-27T00:00:00.000Z")]);
   assert.deepEqual(dataset.questions.map(q => q.question), ["Keep"]);
   assert.equal(result.appliedIds.has("q_b"), true);
+  assert.equal(dataset.metadata.total_questions, 1);
+  assert.equal(dataset.exams[0].actual_questions, 1);
 });
 
 test("retries for an already-removed question are idempotent", () => {
