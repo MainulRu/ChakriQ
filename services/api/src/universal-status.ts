@@ -78,7 +78,7 @@ export class UniversalStatusStore {
     const event={sequence,mutationId,operation:url.pathname.slice(1),id,version:next.version,status:next.status,updatedAt:now,updatedBy:next.updatedBy};
     const result={record:next,sequence};
     const writes:Record<string,unknown>={[this.key(id)]:next,[idemKey]:result,["meta:sequence"]:sequence,["event:"+sequence]:event};
-    if(url.pathname==="/status"||url.pathname==="/record")writes["outbox:d1:"+id]={store:"d1",id,payload:next.payload,status:next.status,version:next.version,updatedAt:now,attempts:0,lastError:""};
+    if(url.pathname==="/status"||url.pathname==="/record")writes["outbox:d1:"+id]={store:"d1",id,payload:next.payload,status:next.status,version:next.version,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now};
     await this.state.storage.put(writes);
     return this.out({success:true,replayed:false,...result});
    }
@@ -92,8 +92,9 @@ export class UniversalStatusStore {
    }
    if(method==="GET"&&url.pathname==="/outbox"){
     const raw=Number(url.searchParams.get("limit")||25),limit=Math.max(1,Math.min(100,Number.isFinite(raw)?raw:25));
-    const rows=await this.state.storage.list<any>({prefix:"outbox:d1:",limit});
-    return this.out({success:true,items:[...rows.values()]});
+    const rows=await this.state.storage.list<any>({prefix:"outbox:d1:",limit:1000});
+    const now=Date.now(),items=[...rows.values()].filter((item:any)=>!item.nextAttemptAt||Date.parse(String(item.nextAttemptAt))<=now).slice(0,limit);
+    return this.out({success:true,items});
    }
    if(method==="POST"&&url.pathname==="/outbox/fail"){
     const b=await request.json() as {id?:string;version?:number;error?:string};
@@ -101,7 +102,9 @@ export class UniversalStatusStore {
     if(!/^q_[a-f0-9]{64}$/.test(id)||!Number.isFinite(version))return this.out({success:false,error:"INVALID_OUTBOX_FAILURE"},400);
     const key="outbox:d1:"+id,prior=await this.state.storage.get<any>(key);
     if(prior&&Number(prior.version)===version){
-     prior.attempts=Number(prior.attempts||0)+1;prior.lastError=String(b.error||"Mirror failed").slice(0,300);prior.lastAttemptAt=new Date().toISOString();
+     prior.attempts=Number(prior.attempts||0)+1;prior.lastError=String(b.error||"Mirror failed").slice(0,300);
+     const attemptedAt=Date.now(),delay=Math.min(6*60*60*1000,15*60*1000*Math.pow(2,Math.min(5,prior.attempts-1)));
+     prior.lastAttemptAt=new Date(attemptedAt).toISOString();prior.nextAttemptAt=new Date(attemptedAt+delay).toISOString();
      await this.state.storage.put(key,prior);
     }
     return this.out({success:true,recorded:!!prior&&Number(prior.version)===version});
