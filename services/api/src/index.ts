@@ -792,6 +792,13 @@ function firestoreValue(value:any):any{
  return {stringValue:String(value)};
 }
 function firestoreFields(value:any){return Object.fromEntries(Object.entries(value).filter(([,v])=>v!==undefined).map(([k,v])=>[k,firestoreValue(v)]))}
+async function recordUniversalFirebaseReplica(env:Env,id:string,status:string,error=""){
+ if(!env.UNIVERSAL_STATUS)return;
+ try{
+  const current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id)),version=Number(current.record?.version||0);
+  if(version>0)await universalStatusCall(env,"/replica","POST",{store:"firebase",id,version,status,error:error.slice(0,300)});
+ }catch(cause){console.error("Universal Firebase replica status update deferred",id,cause)}
+}
 async function syncUniversalPublishedToFirebase(env:Env,limit=25){
  await ensureUniversalReviewSchema(env.CONTENT_DB);
  const batchSize=Math.max(1,Math.min(50,Math.trunc(limit)||25)),now=new Date().toISOString();
@@ -819,14 +826,14 @@ async function syncUniversalPublishedToFirebase(env:Env,limit=25){
      const transient=quota||response.status>=500;
      lastError="Firestore HTTP "+response.status+": "+reason;
      await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET attempts=attempts+1,last_error=?,updated_at=? WHERE id=?").bind(lastError,new Date().toISOString(),row.id).run();
-     if(!transient){await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='failed' WHERE id=?").bind(row.id).run();failed++}else paused=true;
+     if(!transient){await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='failed' WHERE id=?").bind(row.id).run();await recordUniversalFirebaseReplica(env,row.id,"failed",lastError);failed++}else{await recordUniversalFirebaseReplica(env,row.id,"retry",lastError);paused=true;}
      if(transient)break;
     }else{
-     await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='synced',attempts=attempts+1,last_error=NULL,updated_at=? WHERE id=?").bind(new Date().toISOString(),row.id).run();synced++;
+     await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='synced',attempts=attempts+1,last_error=NULL,updated_at=? WHERE id=?").bind(new Date().toISOString(),row.id).run();await recordUniversalFirebaseReplica(env,row.id,"synced");synced++;
     }
    }catch(error){
     lastError=error instanceof Error?error.message:String(error);
-    await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='failed',attempts=attempts+1,last_error=?,updated_at=? WHERE id=?").bind(lastError,new Date().toISOString(),row.id).run();failed++;
+    await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='failed',attempts=attempts+1,last_error=?,updated_at=? WHERE id=?").bind(lastError,new Date().toISOString(),row.id).run();await recordUniversalFirebaseReplica(env,row.id,"failed",lastError);failed++;
    }
   }
  }
