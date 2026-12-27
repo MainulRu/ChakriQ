@@ -1366,6 +1366,21 @@ async function dashboardStatsApi(){
 }
 async function countAllStudents(){let total=0,pageToken="";do{const data=await studentApi({action:"list",...(pageToken?{pageToken}:{})});total+=data.students.filter(student=>!student.admin).length;pageToken=data.nextPageToken||"";}while(pageToken);return total;}
 let dashboardBackfillAttempted=false;
+async function loadProgressRecoveryStats(){
+ const status=$("#progressRecoveryStatus"),refresh=$("#refreshProgressRecovery"),ids=["progressRecoveryAttempts","progressRecoveryStudents","progressRecoveryConflicts","progressRecoveryConflictStudents"];
+ if(refresh)refresh.disabled=true;if(status)status.textContent="Recovery statistics লোড হচ্ছে…";
+ try{
+  const idToken=await user.getIdToken(),response=await fetch("https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/admin/dashboard/progress-recovery",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+idToken},body:"{}"}),data=await response.json().catch(()=>({}));
+  if(!response.ok||!data.success)throw Error(data.message||"Recovery statistics পাওয়া যায়নি।");
+  const values=[data.d1Attempts,data.studentsWithD1Progress,data.conflicts,data.studentsWithConflicts];
+  ids.forEach((id,i)=>{const node=$("#"+id);if(node)node.textContent=Number(values[i]||0).toLocaleString("bn-BD")});
+  if(status)status.textContent=data.conflicts>0?"কিছু Recovery Conflict পাওয়া গেছে—তথ্য overwrite করা হয়নি।":"D1 progress record-এর জন্য কোনো Recovery Conflict নথিভুক্ত নেই।";
+  const stamp=$("#progressRecoveryUpdatedAt");if(stamp)stamp.textContent="উৎস: "+data.source+" · সর্বশেষ আপডেট: "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date());
+ }catch(error){if(status)status.textContent="Recovery status পাওয়া যায়নি: "+(error.message||error);ids.forEach(id=>{const node=$("#"+id);if(node)node.textContent="—"})}
+ finally{if(refresh)refresh.disabled=false}
+}
+$("#refreshProgressRecovery")?.addEventListener("click",loadProgressRecoveryStats);
+
 async function loadAdminOverview(){
  const ids=["dashPublishedQuestions","dashDraftQuestions","dashReviewQuestions","dashPublishedTests","dashDraftTests","dashPublishedCirculars","dashDraftCirculars","dashPublishedNotices","dashDraftNotices","dashSubjects","dashChapters","dashStudents"];
  const stamp=$("#dashboardUpdatedAt"),refresh=$("#refreshDashboard");
@@ -1389,7 +1404,7 @@ async function loadAdminOverview(){
  }catch(e){
   ids.forEach(id=>{const n=$("#"+id);if(n)n.textContent="—"});
   if(stamp)stamp.textContent="Dashboard statistics পাওয়া যায়নি: "+(e.message||e)+" · সর্বশেষ: "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date());
- }finally{if(refresh)refresh.disabled=false}
+ }finally{if(refresh)refresh.disabled=false;loadProgressRecoveryStats()}
 }
 $("#refreshDashboard")?.addEventListener("click",loadAdminOverview);
 function reportCard(label,value,description){
