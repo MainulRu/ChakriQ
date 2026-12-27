@@ -65,25 +65,34 @@ export class UniversalStatusStore {
     const body=await request.json() as Mutation;
     const id=String(body.id||""),mutationId=String(body.mutationId||"");
     if(!/^q_[a-f0-9]{64}$/.test(id)||!mutationId||mutationId.length>160)return this.out({success:false,error:"INVALID_MUTATION"},400);
-    const idemKey="idem:"+mutationId,priorResult=await this.state.storage.get(idemKey);
-    if(priorResult)return this.out({success:true,replayed:true,...(priorResult as object)});
-    const existing=await this.state.storage.get<UniversalStatusRecord>(this.key(id));
-    if(body.expectedVersion!==undefined&&Number(body.expectedVersion)!==(existing?.version||0))return this.out({success:false,error:"VERSION_CONFLICT",currentVersion:existing?.version||0},409);
     if(url.pathname==="/status"&&(!body.status||!["draft","review","published"].includes(body.status)))return this.out({success:false,error:"INVALID_STATUS"},400);
     if(url.pathname==="/record"&&body.payload===undefined)return this.out({success:false,error:"PAYLOAD_REQUIRED"},400);
-    if(!existing&&url.pathname!=="/record")return this.out({success:false,error:"NOT_FOUND"},404);
-    const now=new Date().toISOString(),next:UniversalStatusRecord={
-     id,payload:url.pathname==="/record"?body.payload:existing?.payload,
-     status:url.pathname==="/status"?body.status!:(url.pathname==="/record"?(body.status||existing?.status||"draft"):(existing?.status||"draft")),
-     version:(existing?.version||0)+1,updatedAt:now,updatedBy:String(body.updatedBy||"system"),deleted:url.pathname==="/delete"
-    };
-    const sequence=(await this.state.storage.get<number>("meta:sequence")||0)+1;
-    const event={sequence,mutationId,operation:url.pathname.slice(1),id,version:next.version,status:next.status,updatedAt:now,updatedBy:next.updatedBy};
-    const result={record:next,sequence};
-    const writes:Record<string,unknown>={[this.key(id)]:next,[idemKey]:result,["meta:sequence"]:sequence,["event:"+sequence]:event};
-    if(url.pathname==="/status"||url.pathname==="/record"||url.pathname==="/delete")writes["outbox:d1:"+id]={store:"d1",id,payload:next.payload,status:next.status,deleted:next.deleted===true,syncGitHub:body.syncGitHub!==false,version:next.version,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now};
-    await this.state.storage.put(writes);
-    return this.out({success:true,replayed:false,...result});
+    // Serialize idempotency, version comparison, record write and outbox enqueue.
+    // Without one storage transaction, two requests can both read the same version
+    // and overwrite each other even though both supplied expectedVersion.
+    const outcome=await this.state.storage.transaction(async txn=>{
+     const idemKey="idem:"+mutationId,priorResult=await txn.get(idemKey);
+     if(priorResult)return {kind:"replayed",result:priorResult};
+     const existing=await txn.get<UniversalStatusRecord>(this.key(id));
+     if(body.expectedVersion!==undefined&&Number(body.expectedVersion)!==(existing?.version||0))return {kind:"conflict",version:existing?.version||0};
+     if(!existing&&url.pathname!=="/record")return {kind:"missing"};
+     const now=new Date().toISOString(),next:UniversalStatusRecord={
+      id,payload:url.pathname==="/record"?body.payload:existing?.payload,
+      status:url.pathname==="/status"?body.status!:(url.pathname==="/record"?(body.status||existing?.status||"draft"):(existing?.status||"draft")),
+      version:(existing?.version||0)+1,updatedAt:now,updatedBy:String(body.updatedBy||"system"),deleted:url.pathname==="/delete"
+     };
+     const sequence=(await txn.get<number>("meta:sequence")||0)+1;
+     const event={sequence,mutationId,operation:url.pathname.slice(1),id,version:next.version,status:next.status,updatedAt:now,updatedBy:next.updatedBy};
+     const result={record:next,sequence};
+     const writes:Record<string,unknown>={[this.key(id)]:next,[idemKey]:result,["meta:sequence"]:sequence,["event:"+sequence]:event};
+     writes["outbox:d1:"+id]={store:"d1",id,payload:next.payload,status:next.status,deleted:next.deleted===true,syncGitHub:body.syncGitHub!==false,version:next.version,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now};
+     await txn.put(writes);
+     return {kind:"saved",result};
+    });
+    if(outcome.kind==="replayed")return this.out({success:true,replayed:true,...(outcome.result as object)});
+    if(outcome.kind==="conflict")return this.out({success:false,error:"VERSION_CONFLICT",currentVersion:outcome.version},409);
+    if(outcome.kind==="missing")return this.out({success:false,error:"NOT_FOUND"},404);
+    return this.out({success:true,replayed:false,...(outcome.result as object)});
    }
    if(method==="POST"&&url.pathname==="/replica"){
     const b=await request.json() as {store?:string;id?:string;version?:number;status?:string;error?:string};
