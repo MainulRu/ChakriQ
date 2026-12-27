@@ -602,6 +602,7 @@ async function adminDashboardStatsRequest(req:Request,env:Env){
    return respond(req,{success:false,message:"Dashboard-এর D1 এবং GitHub/Firebase fallback তথ্য পাওয়া যায়নি।"},503);
   }
  }
+}
 
 async function syncDashboardContentRequest(req:Request,env:Env){
  const idToken=bearerToken(req.headers.get("Authorization")||"");
