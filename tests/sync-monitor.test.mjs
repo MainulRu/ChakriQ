@@ -12,6 +12,10 @@ test("sync monitor redacts raw upstream details and credentials", () => {
     "Quota or rate limit reached; retry after the limit resets."
   );
   assert.equal(
+    safeSyncError("Question source reference not found in canonical GitHub JSON"),
+    "Sync conflict; the source reference needs review before retrying."
+  );
+  assert.equal(
     safeSyncError("unclassified error with private_key=secret"),
     "Sync failed; detailed diagnostics remain in server logs."
   );
