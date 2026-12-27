@@ -232,3 +232,23 @@ test("student bookmark operations remain UID-scoped and bounded", () => {
   assert.match(handler, /DELETE FROM student_bookmarks WHERE uid=\? AND question_id=\?/);
   assert.match(handler, /is_saved=0/);
 });
+
+
+test("student progress and practice history queries are UID-scoped", () => {
+  const source = readFileSync(new URL("../services/api/src/index.ts", import.meta.url), "utf8");
+  const progressStart = source.indexOf("async function studentProgressRequest");
+  const bookmarkStart = source.indexOf("async function studentBookmarksRequest", progressStart);
+  assert.ok(progressStart >= 0 && bookmarkStart > progressStart);
+  const progress = source.slice(progressStart, bookmarkStart);
+  assert.match(progress, /firebaseUser\(env,token\)/);
+  assert.match(progress, /WHERE uid=\?/);
+  assert.match(progress, /GROUP BY subject_id/);
+  assert.match(progress, /progressStore:"cloudflare-d1"/);
+  const historyStart = source.indexOf("async function practiceHistoryRequest");
+  const recoveryStart = source.indexOf("async function recoverStudentProgressRequest", historyStart);
+  assert.ok(historyStart >= 0 && recoveryStart > historyStart);
+  const history = source.slice(historyStart, recoveryStart);
+  assert.match(history, /WHERE uid=\?/);
+  assert.match(history, /ORDER BY created_at DESC LIMIT \?/);
+  assert.match(history, /historyStore:"cloudflare"/);
+});
