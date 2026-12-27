@@ -390,8 +390,8 @@ async function getGithubBcsDataset(){if(githubBcsDatasetPromise)return githubBcs
 async function githubQuestionId(question,options){if(!crypto?.subtle)throw Error("এই ডিভাইসে নিরাপদ প্রশ্ন ID তৈরি করা যাচ্ছে না");const normalize=value=>String(value??"").normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase(),sorted=["A","B","C","D"].map(k=>normalize(options[k])).sort(),bytes=new TextEncoder().encode(JSON.stringify([normalize(question),sorted])),digest=await crypto.subtle.digest("SHA-256",bytes);return "q_"+Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("")}
 async function loadGithubFallbackQuestions(subjectIdFilter="",chapterFilter="",topicIdFilter="",subtopicIdFilter=""){if(githubBcsQuestionsCache)return githubBcsQuestionsCache;const data=await getGithubBcsDataset(),exams=new Map(data.exams.map(x=>[x.slug,x])),subjectMap={1:"bn",2:"en",3:"gk",4:"gk",5:"gk",6:"science",7:"ict",8:"math",9:"mental",10:"other"},merged=new Map();for(const raw of data.questions){const options={A:String(raw.option_a||""),B:String(raw.option_b||""),C:String(raw.option_c||""),D:String(raw.option_d||"")},question=String(raw.question||"");if(!question||!Object.values(options).every(Boolean)||!["A","B","C","D"].includes(String(raw.correct_answer||"")))continue;const id=await githubQuestionId(question,options),sid=subjectMap[Number(raw.subject_id)]||"other",taxonomy=(data.taxonomy||[]).find(x=>Number(x.id)===Number(raw.subject_id)),exam=exams.get(raw.exam_slug)||{},appearance={appearanceId:String(raw.exam_slug||"")+":"+String(raw.question_number||""),categoryId:"bcs",name:String(exam.title||raw.exam_slug||"BCS"),year:String(exam.date||"").slice(0,4),stage:"প্রিলিমিনারি",set:String(exam.set_code||""),date:String(exam.date||""),questionNumber:String(raw.question_number||"")};let q=merged.get(id);if(!q){q={id,subjectId:sid,subjectName:String(taxonomy?.subject_bn||raw.subject_bn||sid),chapter:String(taxonomy?.subject_bn||raw.subject_bn||sid),topicId:"",topic:"",subtopicId:"",subtopic:"",question,options,explanation:String(raw.solve_note||""),questionImages:Array.isArray(raw.question_image_paths)?raw.question_image_paths:[],explanationImages:Array.isArray(raw.solve_note_image_paths)?raw.solve_note_image_paths:[],difficulty:"",exam:appearance,examCategory:"bcs",examAppearances:[],questionNumber:String(raw.question_number||""),correctOption:String(raw.correct_answer)};merged.set(id,q)}if(!q.examAppearances.some(x=>x.appearanceId===appearance.appearanceId))q.examAppearances.push(appearance)}githubBcsQuestionsCache=[...merged.values()].map(q=>({...q,examAppearances:q.examAppearances.sort((a,b)=>String(b.date).localeCompare(String(a.date))),exam:q.examAppearances.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0]||q.exam}));return githubBcsQuestionsCache}
 
-async function loadPublishedQuestions(subjectIdFilter="",chapterFilter="",topicIdFilter="",subtopicIdFilter=""){
- const cacheKey=[subjectIdFilter,chapterFilter,topicIdFilter,subtopicIdFilter].join("|");
+async function loadPublishedQuestions(subjectIdFilter="",chapterFilter="",topicIdFilter="",subtopicIdFilter="",allowBcsGithubFallback=false){
+ const cacheKey=[subjectIdFilter,chapterFilter,topicIdFilter,subtopicIdFilter,allowBcsGithubFallback?"bcs-github":"cloud-only"].join("|");
  if(!publishedQuestionsCache)publishedQuestionsCache=new Map();
  if(publishedQuestionsCache.has(cacheKey))return publishedQuestionsCache.get(cacheKey);
  let result=null,primaryError=null;
@@ -406,12 +406,13 @@ async function loadPublishedQuestions(subjectIdFilter="",chapterFilter="",topicI
    result=docs.map(doc=>{const d=doc.data()||{},o=d.options||{};return{id:doc.id,subjectId:String(d.subjectId||""),subjectName:String(d.subject||""),chapter:String(d.chapter||""),topicId:String(d.topicId||""),topic:String(d.topic||""),subtopicId:String(d.subtopicId||""),subtopic:String(d.subtopic||""),question:String(d.questionText||""),options:{A:String(o.A||""),B:String(o.B||""),C:String(o.C||""),D:String(o.D||"")},explanation:String(d.explanation||""),questionImages:Array.isArray(d.questionImages)?d.questionImages:(Array.isArray(d.question_image_paths)?d.question_image_paths:[]),explanationImages:Array.isArray(d.explanationImages)?d.explanationImages:(Array.isArray(d.solve_note_image_paths)?d.solve_note_image_paths:[]),difficulty:String(d.difficulty||""),exam:d.exam||null,examCategory:String(d.examCategory||""),examAppearances:Array.isArray(d.examAppearances)?d.examAppearances:(d.exam?[d.exam]:[]),questionNumber:String(d.questionNumber||"")}}).filter(q=>q.subjectId&&q.chapter&&(q.question||q.questionImages.length)&&["A","B","C","D"].every(k=>q.options[k])).filter(q=>(!topicIdFilter||q.topicId===topicIdFilter)&&(!subtopicIdFilter||q.subtopicId===subtopicIdFilter));
   }catch(error){primaryError=error}
  }
- if(!result&&cqUser&&primaryError){
+ if(!result&&cqUser){
   try{const idToken=await cqUser.getIdToken(),response=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/list",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({subjectId:subjectIdFilter,chapter:chapterFilter,topicId:topicIdFilter,subtopicId:subtopicIdFilter})}),data=await response.json().catch(()=>({}));if(!response.ok||!data.success||!Array.isArray(data.rows))throw Error(data.message||"Cloudflare D1 থেকে প্রশ্ন লোড করা যায়নি।");result=data.rows}catch(error){console.warn("Cloudflare question fallback unavailable; trying public GitHub JSON:",error)}}
- if(!result){
+ if(!result&&allowBcsGithubFallback){
   try{result=(await loadGithubFallbackQuestions()).filter(q=>(!subjectIdFilter||q.subjectId===subjectIdFilter)&&(!chapterFilter||q.chapter===chapterFilter)&&(!topicIdFilter||q.topicId===topicIdFilter)&&(!subtopicIdFilter||q.subtopicId===subtopicIdFilter));}
   catch(error){if(primaryError)throw primaryError;throw error}
  }
+ if(!result)throw primaryError||Error("প্রশ্নের নির্ধারিত JSON উৎস এখনো যুক্ত হয়নি বা সার্ভার পাওয়া যাচ্ছে না।");
  publishedQuestionsCache.set(cacheKey,result);return result;
 }
 
@@ -655,7 +656,7 @@ async function loadPreviousQuestions(){
  const view=$("#previousView");
  view.innerHTML=head("বিগত পরীক্ষার প্রশ্ন","বছর অনুযায়ী পরীক্ষার প্রশ্ন খুঁজুন",false)+'<div class="empty-bank">প্রশ্ন লোড হচ্ছে…</div>';
  try{
-  const all=await loadPublishedQuestions(),examMap=new Map();
+  const all=await loadPublishedQuestions("","","","",true),examMap=new Map();
   const categoryOf=(q,e)=>{
    const raw=String(e.categoryId||q.examCategory||"").toLowerCase();
    const name=String(e.name||"").toLowerCase();
