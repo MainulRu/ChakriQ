@@ -1387,6 +1387,7 @@ async function loadProgressRecoveryStats(){
     item.className="progress-recovery-conflict-item";title.textContent="প্রশ্ন: "+String(row.questionId||"—")+" · Attempt: "+String(row.attemptId||"—");
     meta.textContent=String(row.reason||"")+" · "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date(Number(row.createdAt||0)));
     state.textContent=row.reviewedAt?"পর্যালোচিত":"পর্যালোচনা বাকি";item.append(title,meta,state);
+    const compare=document.createElement("button");compare.type="button";compare.className="secondary progress-recovery-compare";compare.textContent="দুই ডাটাবেসের তথ্য তুলনা";compare.dataset.conflictId=String(row.id);item.append(compare);const detail=document.createElement("div");detail.className="progress-recovery-comparison";detail.hidden=true;detail.dataset.comparisonFor=String(row.id);item.append(detail);
     if(!row.reviewedAt){const review=document.createElement("button");review.type="button";review.className="secondary progress-recovery-review";review.textContent="পর্যালোচনা সম্পন্ন";review.dataset.conflictId=String(row.id);item.append(review)}
     conflictBox.append(item)
    });
