@@ -95,6 +95,17 @@ export class UniversalStatusStore {
     const rows=await this.state.storage.list<any>({prefix:"outbox:d1:",limit});
     return this.out({success:true,items:[...rows.values()]});
    }
+   if(method==="POST"&&url.pathname==="/outbox/fail"){
+    const b=await request.json() as {id?:string;version?:number;error?:string};
+    const id=String(b.id||""),version=Number(b.version);
+    if(!/^q_[a-f0-9]{64}$/.test(id)||!Number.isFinite(version))return this.out({success:false,error:"INVALID_OUTBOX_FAILURE"},400);
+    const key="outbox:d1:"+id,prior=await this.state.storage.get<any>(key);
+    if(prior&&Number(prior.version)===version){
+     prior.attempts=Number(prior.attempts||0)+1;prior.lastError=String(b.error||"Mirror failed").slice(0,300);prior.lastAttemptAt=new Date().toISOString();
+     await this.state.storage.put(key,prior);
+    }
+    return this.out({success:true,recorded:!!prior&&Number(prior.version)===version});
+   }
    if(method==="POST"&&url.pathname==="/outbox/ack"){
     const b=await request.json() as {id?:string;version?:number};
     const id=String(b.id||""),version=Number(b.version);
