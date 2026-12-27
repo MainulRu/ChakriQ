@@ -121,3 +121,48 @@ test("Recovery apply is limited to verified conflict reasons and explicit keep d
   assert.equal(canApplyProgressRecoveryConflict("", "keep_d1"), false);
 });
 
+
+test("Recovery conflict history rejects missing credentials with an isolated D1 rate-limit fixture", async () => {
+  const rateBuckets = [];
+  const schemaStatements = [];
+  const columns = {
+    mcq_practice_attempts: ["topic_id", "subtopic_id"],
+    student_progress_recovery_conflicts: ["reviewed_at", "reviewed_by", "resolution", "resolved_at", "resolved_by", "resolution_note"],
+    student_bookmarks: ["is_saved"]
+  };
+  const db = {
+    prepare(sql) {
+      let args = [];
+      return {
+        bind(...values) { args = values; return this; },
+        async run() {
+          assert.match(sql, /^CREATE (TABLE|INDEX) IF NOT EXISTS /);
+          schemaStatements.push(sql);
+          return { success: true };
+        },
+        async all() {
+          const match = /^PRAGMA table_info\((\w+)\)$/.exec(sql);
+          assert.ok(match, "Unexpected query: " + sql);
+          return { results: (columns[match[1]] || []).map(name => ({ name })) };
+        },
+        async first() {
+          assert.match(sql, /^INSERT INTO password_reset_rate_limits/);
+          assert.equal(args.length, 2);
+          rateBuckets.push(args);
+          return { request_count: 1 };
+        }
+      };
+    }
+  };
+  for (const action of ["history", "apply_resolution"]) {
+    const response = await worker.fetch(new Request(
+      "https://api.chakriq.example/admin/dashboard/progress-recovery/conflicts",
+      { method: "POST", headers: { "Content-Type": "application/json", "CF-Connecting-IP": "192.0.2.10" }, body: JSON.stringify({ action, id: "test-conflict", confirm: true }) }
+    ), { APP_ENV: "test", OTP_DB: db });
+    assert.equal(response.status, 401);
+    const result = await response.json();
+    assert.equal(result.success, false);
+  }
+  assert.ok(schemaStatements.length > 0);
+  assert.equal(rateBuckets.length, 4);
+});
