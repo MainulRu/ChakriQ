@@ -407,14 +407,19 @@ async function questionAnswerKeyRequest(req:Request,env:Env){
  }
  if(/^q_[a-f0-9]{64}$/.test(id)){
   try{
+   const firebaseQuestion=await publishedFirestoreAnswer(env,id);
+   if(firebaseQuestion)return respond(req,{success:true,correctOption:firebaseQuestion.correct,source:"firebase"});
+  }catch(error){
+   if(!isFirestoreQuotaError(error))throw error;
+   console.error("UNIVERSAL_ANSWER_FIREBASE_QUOTA_FALLBACK",error instanceof Error?error.message:String(error));
+  }
+  try{
    const universal=await publishedUniversalQuestion(env,id);
-   if(universal)return respond(req,{success:true,correctOption:String(universal.answer),source:"cloudflare-d1"});
+   if(universal)return respond(req,{success:true,correctOption:String(universal.answer),source:"cloudflare-d1",fallback:true});
   }catch(error){console.error("UNIVERSAL_ANSWER_D1_READ_FAILED",error instanceof Error?error.message:String(error))}
   const githubQuestion=await publishedGitHubUniversalQuestion(id).catch(error=>{console.error("UNIVERSAL_ANSWER_GITHUB_READ_FAILED",error instanceof Error?error.message:String(error));return null});
-  if(githubQuestion)return respond(req,{success:true,correctOption:String(githubQuestion.answer),source:"github-json"});
-  const fallback=await publishedFirestoreAnswer(env,id);
-  if(!fallback)return respond(req,{success:false,message:"প্রকাশিত প্রশ্নটি পাওয়া যায়নি।"},404);
-  return respond(req,{success:true,correctOption:fallback.correct,source:"firebase-fallback"});
+  if(githubQuestion)return respond(req,{success:true,correctOption:String(githubQuestion.answer),source:"github-json",fallback:true});
+  return respond(req,{success:false,message:"প্রকাশিত প্রশ্নটি পাওয়া যায়নি।"},404);
  }
  let question:any;
  try{question=await firestoreGet(env,"questions/"+encodeURIComponent(id))}
@@ -454,10 +459,21 @@ async function checkAnswer(req:Request,env:Env){
   stage="question-read";
   let question:any,universalPayload:any=null;
   if(/^q_[a-f0-9]{64}$/.test(id)){
-    try{universalPayload=await publishedUniversalQuestion(env,id)}catch(error){console.error("UNIVERSAL_ANSWER_D1_READ_FAILED",error instanceof Error?error.message:String(error))}
+    try{
+     const firebaseQuestion=await publishedFirestoreAnswer(env,id);
+     if(firebaseQuestion){
+      const live=firestoreDocData(firebaseQuestion.question);
+      universalPayload={answer:firebaseQuestion.correct,subjectId:String(live.subjectId||""),chapter:String(live.chapter||""),topicId:String(live.topicId||""),subtopicId:String(live.subtopicId||"")};
+      question=firebaseQuestion.question;
+     }
+    }catch(error){
+     if(!isFirestoreQuotaError(error))throw error;
+     console.error("UNIVERSAL_CHECK_FIREBASE_QUOTA_FALLBACK",error instanceof Error?error.message:String(error));
+    }
+    if(!universalPayload)try{universalPayload=await publishedUniversalQuestion(env,id)}catch(error){console.error("UNIVERSAL_ANSWER_D1_READ_FAILED",error instanceof Error?error.message:String(error))}
     if(!universalPayload)universalPayload=await publishedGitHubUniversalQuestion(id).catch(error=>{console.error("UNIVERSAL_CHECK_GITHUB_READ_FAILED",error instanceof Error?error.message:String(error));return null});
-    if(universalPayload)question={fields:{status:{stringValue:"published"},answerKeySeparated:{booleanValue:true},subjectId:{stringValue:String(universalPayload.subjectId||"")},chapter:{stringValue:String(universalPayload.chapter||universalPayload.sourceMetadata?.sourceSubjectBn||"")},topicId:{stringValue:String(universalPayload.topicId||"")},subtopicId:{stringValue:String(universalPayload.subtopicId||"")}}};
-    else question=await firestoreGet(env,"questions/"+encodeURIComponent(id));
+    if(!question&&universalPayload)question={fields:{status:{stringValue:"published"},answerKeySeparated:{booleanValue:true},subjectId:{stringValue:String(universalPayload.subjectId||"")},chapter:{stringValue:String(universalPayload.chapter||universalPayload.sourceMetadata?.sourceSubjectBn||"")},topicId:{stringValue:String(universalPayload.topicId||"")},subtopicId:{stringValue:String(universalPayload.subtopicId||"")}}};
+    if(!question)question=await firestoreGet(env,"questions/"+encodeURIComponent(id));
    }else{
    try{question=await firestoreGet(env,"questions/"+encodeURIComponent(id))}
    catch(error){if(!(error instanceof Error)||error.message!=="FIRESTORE_READ_FAILED:429")throw error;question=await d1Question(env,id);if(!question)return respond(req,{success:false,message:"প্রশ্নটি Cloudflare বিকল্প ডেটাবেসেও পাওয়া যায়নি।"},404)}
