@@ -514,7 +514,7 @@ async function adminProgressRecoveryConflictListRequest(req:Request,env:Env){
   const conflict=await env.OTP_DB.prepare("SELECT id,uid,attempt_id,question_id,reason,resolution FROM student_progress_recovery_conflicts WHERE id=?").bind(id).first<any>();
   if(!conflict)return respond(req,{success:false,message:"Conflict পাওয়া যায়নি।"},404);
   const decision=String(conflict.resolution||"");
-  if(!["keep_firebase","keep_d1"].includes(decision))return respond(req,{success:false,message:"এই সিদ্ধান্তে প্রয়োগ করা যাবে না। আগে Firebase অথবা D1 বেছে নিন।"},409);
+  if(!canApplyProgressRecoveryConflict(String(conflict.reason||""),decision))return respond(req,{success:false,message:"এই Conflict-এর ধরন বা সংরক্ষিত সিদ্ধান্ত Apply করার জন্য অনুমোদিত নয়।"},409);
   const d1=await env.OTP_DB.prepare("SELECT question_id,subject_id,chapter,topic_id,subtopic_id,selected_option,correct_option,is_correct,attempted_at FROM mcq_practice_attempts WHERE uid=? AND id=?").bind(conflict.uid,conflict.attempt_id).first<any>();
   if(!d1)return respond(req,{success:false,message:"D1-এর মূল Attempt পাওয়া যায়নি; কোনো পরিবর্তন হয়নি।"},404);
   const path="users/"+encodeURIComponent(String(conflict.uid))+"/practiceAttempts/"+encodeURIComponent(String(conflict.attempt_id));
@@ -745,6 +745,7 @@ async function checkAnswer(req:Request,env:Env){
  }
 }
 
+export function canApplyProgressRecoveryConflict(reason:string,decision:string){return (reason==="existing_firebase_record_differs"||reason==="firebase_create_precondition_conflict")&&(decision==="keep_firebase"||decision==="keep_d1")}
 function fsTimestamp(doc:any,key:string){const value=doc?.fields?.[key]?.timestampValue;return value?Date.parse(value):NaN}
 function testSessionPath(uid:string,testId:string){return "users/"+encodeURIComponent(uid)+"/modelTestSessions/"+encodeURIComponent(testId)}
 async function premiumState(env:Env,uid:string){
