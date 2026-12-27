@@ -1368,7 +1368,7 @@ async function loadAdminOverview(){
  const ids=["dashPublishedQuestions","dashDraftQuestions","dashReviewQuestions","dashPublishedTests","dashDraftTests","dashPublishedCirculars","dashDraftCirculars","dashPublishedNotices","dashDraftNotices","dashSubjects","dashChapters","dashStudents"];
  const stamp=$("#dashboardUpdatedAt"),refresh=$("#refreshDashboard");
  if(refresh)refresh.disabled=true;
- if(stamp)stamp.textContent="Cloudflare D1 থেকে সর্বশেষ তথ্য আনা হচ্ছে…";
+ if(stamp)stamp.textContent="Database থেকে সর্বশেষ তথ্য আনা হচ্ছে…";
  ids.forEach(id=>{const n=$("#"+id);if(n)n.textContent="…"});
  const values=Object.fromEntries(ids.map(id=>[id,null]));let failure="";
  try{
