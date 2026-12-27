@@ -6,6 +6,7 @@ The canonical source is the single merged file `data/bcs_db/dataset/bcs_prelimin
 ## Dry run
 ```sh
 node --test database/universal/*.test.mjs
+node --experimental-strip-types --test tests/universal-status.test.mjs
 node database/universal/run-dry.mjs . database/universal/output
 ```
 The runner validates the merged dataset's 41 exams, 10 taxonomy subjects, and 5,350 questions. It writes local report artifacts only. Duplicate questions are merged into one canonical record with exam history extended; missing answers enter Review.
