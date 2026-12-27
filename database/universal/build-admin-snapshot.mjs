@@ -54,7 +54,7 @@ try{
   delete next.batch_id;delete next.question_id;delete next.created_at;delete next.updated_at;
   return next;
  });
- if(migrated){existing.updatedAt=now;await writeFile(output,JSON.stringify(existing,null,2)+'\\n')}
+ if(migrated){existing.updatedAt=now;await writeFile(output,JSON.stringify(existing,null,2)+'\n')}
  console.log(JSON.stringify({status:migrated?'review-schema-normalized':'already-seeded-preserved',file:output,questions:existingQuestionIds.length,reviews:existingReviewIds.length,updatedAt:existing.updatedAt}));
  process.exit(0);
 }catch(error){
