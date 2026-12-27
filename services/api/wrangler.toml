@@ -31,3 +31,10 @@ head_sampling_rate = 1
 enabled = true
 invocation_logs = true
 persist = true
+
+[durable_objects]
+bindings = [{ name = "UNIVERSAL_STATUS", class_name = "UniversalStatusStore" }]
+
+[[migrations]]
+tag = "v1-universal-status"
+new_sqlite_classes = ["UniversalStatusStore"]
