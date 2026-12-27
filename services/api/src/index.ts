@@ -829,6 +829,14 @@ async function syncUniversalPublishedToFirebase(env:Env,limit=25){
  const counts=await env.CONTENT_DB.prepare("SELECT status,COUNT(*) AS count FROM universal_firebase_sync GROUP BY status").all<{status:string,count:number}>();
  return {synced,failed,paused,lastError,counts:Object.fromEntries((counts.results||[]).map(x=>[x.status,Number(x.count)]))};
 }
+
+async function universalStatusCall(env:Env,path:string,method:"GET"|"POST"="GET",data?:unknown){
+ const id=env.UNIVERSAL_STATUS.idFromName("universal-status-v1"),stub=env.UNIVERSAL_STATUS.get(id);
+ const response=await stub.fetch("https://universal-status.internal"+path,{method,headers:{"content-type":"application/json"},...(data===undefined?{}:{body:JSON.stringify(data)})});
+ const result=await response.json() as any;
+ if(!response.ok||result?.success===false)throw new Error(String(result?.error||result?.message||"UNIVERSAL_STATUS_FAILED"));
+ return result;
+}
 async function universalReviewRequest(req:Request,env:Env){
  const idToken=bearerToken(req.headers.get("Authorization")||"");
  if(!idToken)return respond(req,{success:false,message:"লগইন প্রয়োজন।"},401);
@@ -846,10 +854,24 @@ async function universalReviewRequest(req:Request,env:Env){
  }
  if(b.action==="listDrafts"){
   const limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):"";
+  const meta=await universalStatusCall(env,"/meta");
+  if(meta.backfillComplete){
+   const page=await universalStatusCall(env,"/records?status=draft,review&limit="+limit+"&after="+encodeURIComponent(after));
+   const items=(page.items||[]).map((record:any)=>({id:record.id,payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version}));
+   return respond(req,{success:true,items,nextCursor:page.nextCursor,total:Number(meta.counts?.draft||0)+Number(meta.counts?.review||0),statusStore:"Durable Object",backfillComplete:true});
+  }
   const rows=await env.CONTENT_DB.prepare("SELECT id,payload_json,status,created_at,updated_at FROM universal_questions WHERE status IN ('draft','review') AND id>? ORDER BY id LIMIT ?").bind(after,limit).all<{id:string,payload_json:string,status:string,created_at:string,updated_at:string}>();
   const items=(rows.results||[]).map(row=>{let payload:any={};try{payload=JSON.parse(row.payload_json)}catch{}return{id:row.id,payload,status:row.status,createdAt:row.created_at,updatedAt:row.updated_at}});
   const total=await env.CONTENT_DB.prepare("SELECT COUNT(*) AS count FROM universal_questions WHERE status IN ('draft','review')").first<{count:number}>();
-  return respond(req,{success:true,items,nextCursor:items.length===limit?items[items.length-1].id:null,total:Number(total?.count||0)});
+  return respond(req,{success:true,items,nextCursor:items.length===limit?items[items.length-1].id:null,total:Number(total?.count||0),statusStore:"D1 (backfill pending)",backfillComplete:false});
+ }
+ if(b.action==="backfillStatusStore"){
+  const limit=Math.max(1,Math.min(200,Number(b.limit)||100)),after=b.after?String(b.after):"";
+  const rows=await env.CONTENT_DB.prepare("SELECT id,payload_json,status,created_at,updated_at FROM universal_questions WHERE status IN ('draft','review','published') AND id>? ORDER BY id LIMIT ?").bind(after,limit).all<{id:string,payload_json:string,status:string,created_at:string,updated_at:string}>();
+  const source=rows.results||[],items=source.map(row=>({id:row.id,payload:JSON.parse(row.payload_json),status:row.status,updatedAt:row.updated_at,updatedBy:"d1-backfill",version:1}));
+  const complete=source.length<limit;
+  const imported=await universalStatusCall(env,"/import","POST",{items,complete});
+  return respond(req,{success:true,...imported,processed:source.length,nextCursor:source.length===limit?source[source.length-1].id:null,backfillComplete:complete});
  }
  if(b.action==="updateDraft"){
   const id=String(b.id||"");
@@ -874,9 +896,21 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="setStatus"){
   const id=String(b.id||""),status=String(b.status||"");
   if(!/^q_[a-f0-9]{64}$/.test(id)||!["draft","review"].includes(status))return respond(req,{success:false,message:"প্রশ্নের ID বা অবস্থা সঠিক নয়।"},400);
-  const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET status=?,updated_at=? WHERE id=? AND status IN ('draft','review')").bind(status,new Date().toISOString(),id).run();
-  if(!Number(result.meta?.changes||0))return respond(req,{success:false,message:"প্রশ্নটি পাওয়া যায়নি বা ইতিমধ্যে প্রকাশিত।"},404);
-  return respond(req,{success:true,id,status});
+  let current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
+  if(!current.record){
+   const source=await env.CONTENT_DB.prepare("SELECT payload_json,status,updated_at FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).first<{payload_json:string,status:string,updated_at:string}>();
+   if(!source)return respond(req,{success:false,message:"প্রশ্নটি পাওয়া যায়নি বা ইতিমধ্যে প্রকাশিত।"},404);
+   await universalStatusCall(env,"/import","POST",{items:[{id,payload:JSON.parse(source.payload_json),status:source.status,updatedAt:source.updated_at,updatedBy:"d1-bootstrap",version:1}]});
+   current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
+  }
+  const mutationId=crypto.randomUUID(),version=Number(current.record?.version||0);
+  const saved=await universalStatusCall(env,"/status","POST",{id,status,mutationId,expectedVersion:version,updatedBy:actor.uid});
+  let d1Sync="synced";
+  try{
+   const mirror=await env.CONTENT_DB.prepare("UPDATE universal_questions SET status=?,updated_at=? WHERE id=? AND status IN ('draft','review')").bind(status,saved.record.updatedAt,id).run();
+   if(!Number(mirror.meta?.changes||0))d1Sync="pending";
+  }catch(error){console.error("Universal status D1 mirror deferred",id,error);d1Sync="pending"}
+  return respond(req,{success:true,id,status,version:saved.record.version,statusStore:"Durable Object",d1Sync});
  }
  if(b.action==="deleteDraft"){
   const id=String(b.id||"");
