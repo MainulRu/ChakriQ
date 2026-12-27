@@ -99,10 +99,15 @@ export class UniversalStatusStore {
    if(method==="POST"&&url.pathname==="/replica"){
     const b=await request.json() as {store?:string;id?:string;version?:number;status?:string;error?:string};
     if(!["d1","github","firebase"].includes(String(b.store))||!String(b.id||"")||!Number.isFinite(Number(b.version)))return this.out({success:false,error:"INVALID_REPLICA_STATE"},400);
-    const key="replica:"+b.store+":"+b.id,prior=await this.state.storage.get<any>(key);
-    if(prior&&Number(prior.version)>Number(b.version))return this.out({success:false,error:"STALE_REPLICA_UPDATE",currentVersion:prior.version},409);
-    const value={store:b.store,id:b.id,version:Number(b.version),status:String(b.status||"pending"),error:String(b.error||""),updatedAt:new Date().toISOString()};
-    await this.state.storage.put(key,value);return this.out({success:true,replica:value});
+    const key="replica:"+b.store+":"+b.id;
+    const outcome=await this.state.storage.transaction(async()=>{
+     const prior=await this.state.storage.get<any>(key);
+     if(prior&&Number(prior.version)>Number(b.version))return {conflict:true,currentVersion:prior.version};
+     const value={store:b.store,id:b.id,version:Number(b.version),status:String(b.status||"pending"),error:String(b.error||""),updatedAt:new Date().toISOString()};
+     await this.state.storage.put(key,value);return {conflict:false,value};
+    });
+    if(outcome.conflict)return this.out({success:false,error:"STALE_REPLICA_UPDATE",currentVersion:outcome.currentVersion},409);
+    return this.out({success:true,replica:outcome.value});
    }
    if(method==="GET"&&url.pathname==="/outbox"){
     const raw=Number(url.searchParams.get("limit")||25),limit=Math.max(1,Math.min(100,Number.isFinite(raw)?raw:25));
@@ -125,22 +130,27 @@ export class UniversalStatusStore {
     const b=await request.json() as {id?:string;version?:number;error?:string};
     const id=String(b.id||""),version=Number(b.version);
     if(!/^q_[a-f0-9]{64}$/.test(id)||!Number.isFinite(version))return this.out({success:false,error:"INVALID_OUTBOX_FAILURE"},400);
-    const key="outbox:d1:"+id,prior=await this.state.storage.get<any>(key);
-    if(prior&&Number(prior.version)===version){
+    const key="outbox:d1:"+id;
+    const recorded=await this.state.storage.transaction(async()=>{
+     const prior=await this.state.storage.get<any>(key);
+     if(!prior||Number(prior.version)!==version)return false;
      prior.attempts=Number(prior.attempts||0)+1;prior.lastError=String(b.error||"Mirror failed").slice(0,300);
      const attemptedAt=Date.now(),delay=Math.min(6*60*60*1000,15*60*1000*Math.pow(2,Math.min(5,prior.attempts-1)));
      prior.lastAttemptAt=new Date(attemptedAt).toISOString();prior.nextAttemptAt=new Date(attemptedAt+delay).toISOString();
-     await this.state.storage.put(key,prior);
-    }
-    return this.out({success:true,recorded:!!prior&&Number(prior.version)===version});
+     await this.state.storage.put(key,prior);return true;
+    });
+    return this.out({success:true,recorded});
    }
    if(method==="POST"&&url.pathname==="/outbox/ack"){
     const b=await request.json() as {id?:string;version?:number};
     const id=String(b.id||""),version=Number(b.version);
     if(!/^q_[a-f0-9]{64}$/.test(id)||!Number.isFinite(version))return this.out({success:false,error:"INVALID_OUTBOX_ACK"},400);
-    const key="outbox:d1:"+id,prior=await this.state.storage.get<any>(key);
-    if(prior&&Number(prior.version)===version)await this.state.storage.delete(key);
-    return this.out({success:true,acknowledged:!!prior&&Number(prior.version)===version});
+    const acknowledged=await this.state.storage.transaction(async()=>{
+     const prior=await this.state.storage.get<any>(key);
+     if(!prior||Number(prior.version)!==version)return false;
+     await this.state.storage.delete(key);return true;
+    });
+    return this.out({success:true,acknowledged});
    }
    if(method==="GET"&&url.pathname==="/replicas"){
     const rows=await this.state.storage.list({prefix:"replica:",limit:1000});return this.out({success:true,items:[...rows.values()]});
