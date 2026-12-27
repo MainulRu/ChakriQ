@@ -27,6 +27,9 @@ jobs:
         run: npx --yes esbuild services/api/src/index.ts --bundle --platform=browser --format=esm --outfile=/tmp/chakriq-worker-check.js
       - name: Install Wrangler
         run: npm install --global wrangler@4
+      - name: Validate Wrangler configuration
+        working-directory: services/api
+        run: wrangler deploy --dry-run --config wrangler.toml
       - name: Verify deployment credentials
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
