@@ -20,7 +20,10 @@ binding = "CONTENT_DB"
 database_name = "chakriq-content-db"
 database_id = "e3085ba2-56ad-41bc-a127-6e9c2162f606"
 
-[triggers]\ncrons = ["*/15 * * * *"]\n\n[observability]
+[triggers]
+crons = ["*/15 * * * *"]
+
+[observability]
 enabled = true
 head_sampling_rate = 1
 
