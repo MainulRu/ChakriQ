@@ -136,3 +136,26 @@ D1-এর সব Draft, Review ও Published প্রশ্ন Firebase-এ স
 **Backup-এর ভিত্তি commit:** `135d19ee15a1b9c5ee233c391ab5df2ac28f0e7b`
 
 > **গুরুত্বপূর্ণ:** এই নথি বাস্তবায়নের লক্ষ্য, নিয়ম ও বর্তমান বাধা সংরক্ষণ করে। এটি migration বা Firebase Primary switch সম্পন্ন হওয়ার প্রমাণ নয়।
+
+
+## ১১. ২০২৬-১২-২৮ তারিখের চূড়ান্ত Data Ownership সিদ্ধান্ত — পূর্বের MCQ Migration পরিকল্পনা সংশোধিত
+
+এই নথির ৪–৭ নম্বর অংশে MCQ-কে Firebase-এ স্থানান্তর করে Firebase Primary/D1 fallback করার যে প্রস্তাব ছিল, তা পরবর্তী সম্মত Architecture অনুযায়ী আর কার্যকর নয়। নতুন সিদ্ধান্তে MCQ ও academic master content GitHub-এর canonical JSON/dataset থেকেই Read হবে; MCQ-এর সাধারণ Read path Firebase বা Cloudflare D1-এ যাবে না। তাই MCQ-কে Firebase/D1-এ স্থানান্তরের পূর্বের পরিকল্পনা অনুসরণ করা যাবে না।
+
+Firebase ও Cloudflare D1-এ কেবল এই পাঁচটি Live Data category থাকবে:
+
+1. Model Test
+2. App Configuration
+3. Student History
+4. Bookmark / দাগান
+5. Student Progress
+
+এই পাঁচটির জন্য Firebase হবে Primary Live Database এবং Cloudflare D1 হবে Secondary Live Database/Fallback। Firebase Authentication Firebase Auth-এই থাকবে। ব্যক্তিগত Student Data public GitHub dataset-এ রাখা যাবে না।
+
+MCQ Read: GitHub only (Master Dataset)।
+Live Data Read/Write: Firebase → Cloudflare D1।
+Authentication: Firebase Auth।
+
+এই সংশোধিত সিদ্ধান্তই এই নথির পুরোনো MCQ migration পরিকল্পনার ওপর প্রাধান্য পাবে। বাস্তব কোড ও ডেটাবেসে পরিবর্তন আনার আগে বিদ্যমান Worker, Firebase, D1 schema/data, GitHub dataset এবং security rules অডিট করতে হবে।
+
+**বাস্তবায়ন অবস্থা:** সিদ্ধান্ত ও পরিকল্পনা নথিভুক্ত; কোড migration বা database transfer সম্পন্ন হয়েছে—এমন দাবি নয়।
