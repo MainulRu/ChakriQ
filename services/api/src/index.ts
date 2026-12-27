@@ -212,7 +212,6 @@ async function fetchCanonicalBcsDataset(){
  try{return await bcsDatasetLoad}catch(error){cachedBcsDataset=null;cachedBcsDatasetUntil=0;throw error}finally{bcsDatasetLoad=null}
 }
 let cachedPublishedQuestionDocs:{projectId:string;until:number;docs:any[]}|null=null;
-let cachedPublishedQuestionDocs:{projectId:string;until:number;docs:any[]}|null=null;
 async function firestorePublishedQuestionDocs(env:Env){
  const sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT||"{}") as any,projectId=String(sa.project_id||"");
  if(cachedPublishedQuestionDocs?.projectId===projectId&&cachedPublishedQuestionDocs.until>Date.now())return cachedPublishedQuestionDocs.docs;
