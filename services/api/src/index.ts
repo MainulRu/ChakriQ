@@ -36,6 +36,7 @@ async function schema(db:D1Database){
    ] as const;
    for(const [name,sql] of steps){try{await db.prepare(sql).run()}catch(error){const detail=error instanceof Error?{name:error.name,message:error.message,stack:error.stack}:String(error);console.error("D1_SCHEMA_STEP_FAILED",JSON.stringify({step:name,error:detail}));throw error}}
    const attemptColumns=await db.prepare("PRAGMA table_info(mcq_practice_attempts)").all<any>();
+   const recoveryConflictColumns=await db.prepare("PRAGMA table_info(student_progress_recovery_conflicts)").all<any>();const recoveryConflictNames=new Set((recoveryConflictColumns.results||[]).map((x:any)=>String(x.name)));if(!recoveryConflictNames.has("reviewed_at"))await db.prepare("ALTER TABLE student_progress_recovery_conflicts ADD COLUMN reviewed_at INTEGER").run();if(!recoveryConflictNames.has("reviewed_by"))await db.prepare("ALTER TABLE student_progress_recovery_conflicts ADD COLUMN reviewed_by TEXT NOT NULL DEFAULT ''").run();
    const bookmarkColumns=await db.prepare("PRAGMA table_info(student_bookmarks)").all<any>();const bookmarkColumnNames=new Set((bookmarkColumns.results||[]).map((x:any)=>String(x.name)));if(!bookmarkColumnNames.has("is_saved"))await db.prepare("ALTER TABLE student_bookmarks ADD COLUMN is_saved INTEGER NOT NULL DEFAULT 1").run();
     const columnNames=new Set((attemptColumns.results||[]).map((x:any)=>String(x.name)));
    if(!columnNames.has("topic_id"))await db.prepare("ALTER TABLE mcq_practice_attempts ADD COLUMN topic_id TEXT NOT NULL DEFAULT ''").run();
@@ -485,7 +486,13 @@ async function adminProgressRecoveryConflictListRequest(req:Request,env:Env){
  const actor=await firebaseUser(env,token);
  if(!actor?.admin||!(actor.role==="super_admin"||actor.role==="admin"||actor.email==="mainul.ru.ac.bd@gmail.com"))return respond(req,{success:false,message:"Conflict report দেখার অনুমতি নেই।"},403);
  await schema(env.OTP_DB);
- const rows=await env.OTP_DB.prepare("SELECT attempt_id AS attemptId,question_id AS questionId,reason,created_at AS createdAt FROM student_progress_recovery_conflicts ORDER BY created_at DESC LIMIT 50").all<any>();
+ const body=await req.json().catch(()=>({})) as any;
+ if(body.action==="review"){
+  const id=String(body.id||"").trim();if(!id||id.length>512)return respond(req,{success:false,message:"সঠিক Conflict ID দিন।"},400);
+  const result=await env.OTP_DB.prepare("UPDATE student_progress_recovery_conflicts SET reviewed_at=?,reviewed_by=? WHERE id=? AND reviewed_at IS NULL").bind(Math.floor(Date.now()/1000),actor.uid,id).run();
+  return respond(req,{success:true,reviewed:Number(result.meta?.changes||0)>0,message:Number(result.meta?.changes||0)>0?"Conflict পর্যালোচিত হিসেবে চিহ্নিত হয়েছে।":"Conflict আগে থেকেই পর্যালোচিত অথবা পাওয়া যায়নি।"});
+ }
+ const rows=await env.OTP_DB.prepare("SELECT id,attempt_id AS attemptId,question_id AS questionId,reason,created_at AS createdAt,reviewed_at AS reviewedAt,reviewed_by AS reviewedBy FROM student_progress_recovery_conflicts ORDER BY CASE WHEN reviewed_at IS NULL THEN 0 ELSE 1 END,created_at DESC LIMIT 50").all<any>();
  return respond(req,{success:true,rows:rows.results||[],source:"Cloudflare D1",limit:50});
 }
 
