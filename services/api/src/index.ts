@@ -1743,44 +1743,23 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="decide"){
   const reviewId=String(b.id||""),decision=String(b.decision||""),correctedQuestion=b.correctedQuestion||null;
   if(!/^r_[a-f0-9]{64}$/.test(reviewId)||!["approve","dismiss"].includes(decision))return respond(req,{success:false,message:"Review ID বা সিদ্ধান্ত সঠিক নয়।"},400);
-  if(decision==="approve"&&(!correctedQuestion||typeof correctedQuestion!=="object"))return respond(req,{success:false,message:"অনুমোদনের আগে সংশোধিত প্রশ্ন দিন।"},422);
-  try{
-   await ensureUniversalReviewSchema(env.CONTENT_DB);
-   const source=await env.CONTENT_DB.prepare("SELECT id,batch_id,question_id,source_ref_json,payload_json,reasons_json,status,created_at,updated_at FROM universal_review_queue WHERE id=?").bind(reviewId).first<any>();
-   if(source&&env.UNIVERSAL_STATUS){
-    let sourceRef:any={},payload:any={},reasons:any=[];
-    try{sourceRef=JSON.parse(source.source_ref_json||"{}")}catch{}try{payload=JSON.parse(source.payload_json||"{}")}catch{}try{reasons=JSON.parse(source.reasons_json||"[]")}catch{}
-    await universalStatusCall(env,"/reviews/import","POST",{items:[{...source,source:sourceRef,payload,reasons}]});
-   }
-   const result=await decideReviewItem(env.CONTENT_DB,{authorize,id:reviewId,decision,correctedQuestion,reviewerId:actor.uid});
-   let statusStoreSync="not_configured";
-   if(env.UNIVERSAL_STATUS){
-    try{
-     const updated=await env.CONTENT_DB.prepare("SELECT id,batch_id,question_id,source_ref_json,payload_json,reasons_json,status,created_at,updated_at FROM universal_review_queue WHERE id=?").bind(reviewId).first<any>();
-     if(updated){let sourceRef:any={},payload:any={},reasons:any=[];try{sourceRef=JSON.parse(updated.source_ref_json||"{}")}catch{}try{payload=JSON.parse(updated.payload_json||"{}")}catch{}try{reasons=JSON.parse(updated.reasons_json||"[]")}catch{}await universalStatusCall(env,"/reviews/import","POST",{items:[{...updated,source:sourceRef,payload,reasons}]})}
-     if(result.questionId){const row=await env.CONTENT_DB.prepare("SELECT payload_json,status,updated_at FROM universal_questions WHERE id=?").bind(result.questionId).first<any>();if(row){const questionPayload=JSON.parse(row.payload_json),current=await ensureUniversalStatusRecord(env,result.questionId,questionPayload,row.status as any,row.updated_at,actor.uid);await universalStatusCall(env,"/record","POST",{id:result.questionId,payload:questionPayload,status:row.status,mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid})}}
-     statusStoreSync="synced";
-    }catch(error){statusStoreSync="pending";console.error("Universal Review decision DO mirror deferred",reviewId,error)}
-   }
-   return respond(req,{success:true,...result,statusStoreSync});
-  }catch(error){
-   console.error("Universal D1 Review decision unavailable",reviewId,error);
-   if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"Review সিদ্ধান্ত D1-এ সংরক্ষণ করা যায়নি।"},503);
-   try{
-    let questionId:string|undefined;
-    if(decision==="approve"){
-     const normalized=(value:string)=>String(value??"").normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase();
-     if(typeof correctedQuestion.question!=="string"||!correctedQuestion.question.trim()||!correctedQuestion.options||!["A","B","C","D"].every((k:string)=>typeof correctedQuestion.options[k]==="string"&&correctedQuestion.options[k].trim())||!["A","B","C","D"].includes(String(correctedQuestion.answer||""))||!String(correctedQuestion.subjectId||"").trim())return respond(req,{success:false,message:"প্রশ্ন, বিষয়, চারটি অপশন ও সঠিক উত্তর পূরণ করুন।"},422);
-     const sortedOptions=["A","B","C","D"].map(k=>normalized(correctedQuestion.options[k])).sort(),identityHash=await hash(JSON.stringify([normalized(correctedQuestion.question),sortedOptions]));
-     questionId="q_"+identityHash;
-    }
-    const saved=await universalStatusCall(env,"/reviews/decision","POST",{id:reviewId,mutationId:crypto.randomUUID(),decision,reviewerId:actor.uid,...(questionId?{questionId,correctedQuestion}:{})});
-    return respond(req,{success:true,id:reviewId,status:saved.status,questionId:saved.questionId,statusStoreSync:"Durable Object",source:"Durable Object"});
-   }catch(fallbackError){
-    console.error("Universal Durable Object Review decision failed",reviewId,fallbackError);
-    return respond(req,{success:false,message:"Review সিদ্ধান্ত D1 বা Durable Object-এ সংরক্ষণ করা যায়নি।"},503);
-   }
+  if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"GitHub Admin Status Store এখনো চালু হয়নি।"},503);
+  const snapshot=await readUniversalGitHubAdminSnapshot(env);
+  const review=(snapshot.reviewQueue||[]).find((item:any)=>String(item.id)===reviewId);
+  if(!review||review.status!=="open")return respond(req,{success:false,message:"Review item পাওয়া যায়নি বা ইতিমধ্যে নিষ্পত্তি হয়েছে।"},404);
+  let questionId:string|undefined;
+  if(decision==="approve"){
+   if(!correctedQuestion||typeof correctedQuestion!=="object")return respond(req,{success:false,message:"অনুমোদনের আগে সংশোধিত প্রশ্ন দিন।"},422);
+   const normalized=(value:string)=>String(value??"").normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase();
+   if(typeof correctedQuestion.question!=="string"||!correctedQuestion.question.trim()||!correctedQuestion.options||!["A","B","C","D"].every((k:string)=>typeof correctedQuestion.options[k]==="string"&&correctedQuestion.options[k].trim())||!["A","B","C","D"].includes(String(correctedQuestion.answer||""))||!String(correctedQuestion.subjectId||"").trim())return respond(req,{success:false,message:"প্রশ্ন, বিষয়, চারটি অপশন ও সঠিক উত্তর পূরণ করুন।"},422);
+   const sortedOptions=["A","B","C","D"].map(k=>normalized(correctedQuestion.options[k])).sort();
+   questionId="q_"+await hash(JSON.stringify([normalized(correctedQuestion.question),sortedOptions]));
   }
+  try{
+   await universalStatusCall(env,"/reviews/import","POST",{items:[{id:reviewId,batch_id:review.batchId||"",question_id:review.questionId||null,source:review.source||{},payload:review.payload||{},reasons:review.reasons||[],status:review.status,created_at:review.createdAt,updated_at:review.updatedAt}]});
+   const saved=await universalStatusCall(env,"/reviews/decision","POST",{id:reviewId,mutationId:crypto.randomUUID(),decision,reviewerId:actor.uid,...(questionId?{questionId,correctedQuestion}:{})});
+   return respond(req,{success:true,id:reviewId,status:saved.status,questionId:saved.questionId||questionId||null,statusStore:"GitHub/Durable Object",githubSync:"queued"});
+  }catch(error){console.error("Universal GitHub Review decision failed",reviewId,error);return respond(req,{success:false,message:"GitHub Status Store-এ Review সিদ্ধান্ত সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
  }
  if(b.action==="syncStatus"){
   const [counts,githubCounts,firebaseErrors,githubErrors]=await Promise.all([
