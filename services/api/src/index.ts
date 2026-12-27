@@ -774,13 +774,17 @@ async function ensureUniversalReviewSchema(db:D1Database){
  `CREATE TABLE IF NOT EXISTS universal_import_batches(id TEXT PRIMARY KEY,scope TEXT NOT NULL CHECK(scope='bcs-only'),source_files_json TEXT NOT NULL,total INTEGER NOT NULL,created_count INTEGER NOT NULL,merged_count INTEGER NOT NULL,review_count INTEGER NOT NULL,status TEXT NOT NULL CHECK(status IN ('completed','failed')),created_at TEXT NOT NULL)`,
  `CREATE TABLE IF NOT EXISTS universal_review_queue(id TEXT PRIMARY KEY,batch_id TEXT NOT NULL REFERENCES universal_import_batches(id),question_id TEXT,source_ref_json TEXT NOT NULL,payload_json TEXT NOT NULL,reasons_json TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','resolved','dismissed')),created_at TEXT NOT NULL,updated_at TEXT NOT NULL)`,
  `CREATE INDEX IF NOT EXISTS idx_universal_review_queue_status ON universal_review_queue(status,created_at)`,
- `CREATE TABLE IF NOT EXISTS universal_firebase_sync(id TEXT PRIMARY KEY,status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','synced','failed')),attempts INTEGER NOT NULL DEFAULT 0,last_error TEXT,updated_at TEXT NOT NULL)`,
- `CREATE INDEX IF NOT EXISTS idx_universal_firebase_sync_status ON universal_firebase_sync(status,updated_at)`,
+ `CREATE TABLE IF NOT EXISTS universal_firebase_sync(id TEXT PRIMARY KEY,status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','synced','failed')),attempts INTEGER NOT NULL DEFAULT 0,last_error TEXT,next_attempt_at TEXT NOT NULL,updated_at TEXT NOT NULL)`,
+ `CREATE INDEX IF NOT EXISTS idx_universal_firebase_sync_status ON universal_firebase_sync(status,next_attempt_at,updated_at)`,
  `CREATE TABLE IF NOT EXISTS universal_github_sync(id TEXT PRIMARY KEY,source_refs_json TEXT NOT NULL DEFAULT '[]',question_status TEXT NOT NULL CHECK(question_status IN ('draft','review','published','deleted')),version INTEGER NOT NULL DEFAULT 1,source_updated_at TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','synced','retry','conflict','failed')),attempts INTEGER NOT NULL DEFAULT 0,last_error TEXT,next_attempt_at TEXT NOT NULL,synced_sha TEXT,updated_at TEXT NOT NULL)`,
  `CREATE INDEX IF NOT EXISTS idx_universal_github_sync_due ON universal_github_sync(status,next_attempt_at,updated_at)`,
  `CREATE TABLE IF NOT EXISTS universal_github_sync_state(id INTEGER PRIMARY KEY CHECK(id=1),cursor TEXT NOT NULL DEFAULT '',complete INTEGER NOT NULL DEFAULT 0,updated_at TEXT NOT NULL)`
  ];
  for(const statement of sql)await db.prepare(statement).run();
+ const firebaseColumns=await db.prepare("PRAGMA table_info(universal_firebase_sync)").all<{name:string}>();
+ if(!(firebaseColumns.results||[]).some(column=>column.name==="next_attempt_at"))await db.prepare("ALTER TABLE universal_firebase_sync ADD COLUMN next_attempt_at TEXT").run();
+ await db.prepare("UPDATE universal_firebase_sync SET next_attempt_at=updated_at WHERE next_attempt_at IS NULL OR next_attempt_at=''").run();
+ await db.prepare("CREATE INDEX IF NOT EXISTS idx_universal_firebase_sync_due ON universal_firebase_sync(status,next_attempt_at,updated_at)").run();
 }
 function firestoreValue(value:any):any{
  if(value===null||value===undefined)return {nullValue:null};
@@ -803,9 +807,9 @@ async function syncUniversalPublishedToFirebase(env:Env,limit=25){
  await ensureUniversalReviewSchema(env.CONTENT_DB);
  const batchSize=Math.max(1,Math.min(50,Math.trunc(limit)||25)),now=new Date().toISOString();
  const missing=await env.CONTENT_DB.prepare("SELECT q.id FROM universal_questions q LEFT JOIN universal_firebase_sync s ON s.id=q.id WHERE q.status='published' AND s.id IS NULL ORDER BY q.id LIMIT ?").bind(batchSize).all<{id:string}>();
- if(missing.results?.length)await env.CONTENT_DB.batch(missing.results.map(row=>env.CONTENT_DB.prepare("INSERT OR IGNORE INTO universal_firebase_sync(id,status,attempts,last_error,updated_at) VALUES(?,'pending',0,NULL,?)").bind(row.id,now)));
- await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='pending',last_error=COALESCE(last_error,'Retry scheduled'),updated_at=? WHERE status='failed' AND attempts<8 AND julianday(updated_at)<=julianday('now','-30 minutes')").bind(now).run();
- const pending=await env.CONTENT_DB.prepare("SELECT q.id,q.payload_json FROM universal_questions q JOIN universal_firebase_sync s ON s.id=q.id WHERE q.status='published' AND s.status='pending' ORDER BY q.id LIMIT ?").bind(batchSize).all<{id:string,payload_json:string}>();
+ if(missing.results?.length)await env.CONTENT_DB.batch(missing.results.map(row=>env.CONTENT_DB.prepare("INSERT OR IGNORE INTO universal_firebase_sync(id,status,attempts,last_error,next_attempt_at,updated_at) VALUES(?,'pending',0,NULL,?,?)").bind(row.id,now,now)));
+ await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='pending',last_error=COALESCE(last_error,'Retry scheduled'),next_attempt_at=?,updated_at=? WHERE status='failed' AND attempts<8 AND julianday(updated_at)<=julianday('now','-30 minutes')").bind(now,now).run();
+ const pending=await env.CONTENT_DB.prepare("SELECT q.id,q.payload_json,s.attempts FROM universal_questions q JOIN universal_firebase_sync s ON s.id=q.id WHERE q.status='published' AND s.status='pending' AND s.next_attempt_at<=? ORDER BY q.id LIMIT ?").bind(now,batchSize).all<{id:string,payload_json:string,attempts:number}>();
  let synced=0,failed=0,paused=false,lastError="";
  if(pending.results?.length){
   const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT||"{}") as any,base="projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/";
@@ -825,7 +829,8 @@ async function syncUniversalPublishedToFirebase(env:Env,limit=25){
      const quota=response.status===429||String(detail?.error?.status||"")==="RESOURCE_EXHAUSTED"||/quota|resource.?exhausted/i.test(reason);
      const transient=quota||response.status>=500;
      lastError="Firestore HTTP "+response.status+": "+reason;
-     await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET attempts=attempts+1,last_error=?,updated_at=? WHERE id=?").bind(lastError,new Date().toISOString(),row.id).run();
+     const failedAt=new Date(),attempts=Number(row.attempts||0)+1,retryAt=new Date(failedAt.getTime()+Math.min(6*60*60*1000,15*60*1000*Math.pow(2,Math.min(5,attempts-1)))).toISOString();
+     await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET attempts=attempts+1,last_error=?,next_attempt_at=?,updated_at=? WHERE id=?").bind(lastError,retryAt,failedAt.toISOString(),row.id).run();
      if(!transient){await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='failed' WHERE id=?").bind(row.id).run();await recordUniversalFirebaseReplica(env,row.id,"failed",lastError);failed++}else{await recordUniversalFirebaseReplica(env,row.id,"retry",lastError);paused=true;}
      if(transient)break;
     }else{
@@ -989,7 +994,7 @@ async function syncUniversalStatusOutbox(env:Env,limit=25){
   try{
    let githubStatus:"draft"|"review"|"published"|"deleted"=deleted?"deleted":status as "draft"|"review"|"published";let githubUpdatedAt=updatedAt,githubPayload=item.payload;
    if(deleted){
-    await env.CONTENT_DB.prepare("DELETE FROM universal_questions WHERE id=? AND updated_at<=?").bind(id,updatedAt).run();
+    await env.CONTENT_DB.prepare("DELETE FROM universal_questions WHERE id=? AND updated_at<=?").bind(id,updatedAt,updatedAt).run();
     const current=await env.CONTENT_DB.prepare("SELECT status,updated_at,payload_json FROM universal_questions WHERE id=?").bind(id).first<{status:string;updated_at:string;payload_json:string}>();
     if(current&&String(current.updated_at)>updatedAt){
      githubStatus=current.status as "draft"|"review"|"published";githubUpdatedAt=String(current.updated_at);
@@ -1203,7 +1208,7 @@ async function universalReviewRequest(req:Request,env:Env){
    if(current?.status!=="published")return respond(req,{success:false,message:"প্রকাশিত প্রশ্নটি পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
   }
   await enqueueUniversalGitHubStatus(env,id,"published",updatedAt,payload);
-  await env.CONTENT_DB.prepare("INSERT INTO universal_firebase_sync(id,status,attempts,last_error,updated_at) VALUES(?,'pending',0,NULL,?) ON CONFLICT(id) DO UPDATE SET status='pending',last_error=NULL,updated_at=excluded.updated_at").bind(id,updatedAt).run();
+  await env.CONTENT_DB.prepare("INSERT INTO universal_firebase_sync(id,status,attempts,last_error,next_attempt_at,updated_at) VALUES(?,'pending',0,NULL,?,?) ON CONFLICT(id) DO UPDATE SET status='pending',last_error=NULL,next_attempt_at=excluded.next_attempt_at,updated_at=excluded.updated_at").bind(id,updatedAt,updatedAt).run();
   let firebaseSync:any={status:"pending"};
   try{firebaseSync=await syncUniversalPublishedToFirebase(env,1)}catch(error){console.error("Universal Firebase sync deferred",id,error);firebaseSync={status:"pending",message:error instanceof Error?error.message:String(error)}}
   return respond(req,{success:true,id,verificationStatus:"verified",statusStoreSync:env.UNIVERSAL_STATUS?"synced":"not_configured",firebaseSync});
@@ -1237,7 +1242,7 @@ async function universalReviewRequest(req:Request,env:Env){
    if(current?.status!=="published")return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
   }
   await enqueueUniversalGitHubStatus(env,id,"published",publishedAt,payload);
-  await env.CONTENT_DB.prepare("INSERT INTO universal_firebase_sync(id,status,attempts,last_error,updated_at) VALUES(?,'pending',0,NULL,?) ON CONFLICT(id) DO UPDATE SET status='pending',last_error=NULL,updated_at=excluded.updated_at").bind(id,publishedAt).run();
+  await env.CONTENT_DB.prepare("INSERT INTO universal_firebase_sync(id,status,attempts,last_error,next_attempt_at,updated_at) VALUES(?,'pending',0,NULL,?,?) ON CONFLICT(id) DO UPDATE SET status='pending',last_error=NULL,next_attempt_at=excluded.next_attempt_at,updated_at=excluded.updated_at").bind(id,publishedAt).run();
   let firebaseSync:any={status:"pending"};
   try{firebaseSync=await syncUniversalPublishedToFirebase(env,1)}catch(error){console.error("Universal Firebase sync deferred",id,error);firebaseSync={status:"pending",message:error instanceof Error?error.message:String(error)}}
   return respond(req,{success:true,id,status:"published",firebaseSync});
@@ -1289,8 +1294,8 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="retryFirebaseSync"){
   const id=String(b.id||"");
   if(id&&!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
-  if(id)await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='pending',last_error=NULL,updated_at=? WHERE id=? AND EXISTS(SELECT 1 FROM universal_questions WHERE id=? AND status='published')").bind(new Date().toISOString(),id,id).run();
-  else await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='pending',last_error=NULL,updated_at=? WHERE status='failed' AND id IN (SELECT id FROM universal_questions WHERE status='published')").bind(new Date().toISOString()).run();
+  if(id)await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='pending',last_error=NULL,next_attempt_at=?,updated_at=? WHERE id=? AND EXISTS(SELECT 1 FROM universal_questions WHERE id=? AND status='published')").bind(new Date().toISOString(),new Date().toISOString(),id,id).run();
+  else await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='pending',last_error=NULL,next_attempt_at=?,updated_at=? WHERE status='failed' AND id IN (SELECT id FROM universal_questions WHERE status='published')").bind(new Date().toISOString(),new Date().toISOString()).run();
   const result=await syncUniversalPublishedToFirebase(env,id?1:25);
   return respond(req,{success:true,...result});
  }
