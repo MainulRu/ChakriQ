@@ -1417,39 +1417,43 @@ $("#savePaymentSettings")?.addEventListener("click",async()=>{const status=$("#p
 
 
 const UNIVERSAL_REVIEW_API="https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/admin/universal-review";
-let universalDraftCursor=null,universalDraftLoading=false,universalDraftTotal=0;
-async function loadUniversalDrafts(reset=true){
- const list=$("#universalDraftList"),status=$("#universalDraftStatus"),more=$("#loadMoreUniversalDrafts");
- if(!list||universalDraftLoading)return;
- if(reset){universalDraftCursor=null;list.innerHTML="Universal Draft প্রশ্ন লোড হচ্ছে…"}
- universalDraftLoading=true;if(more){more.hidden=true;more.disabled=true}
- try{
-  const data=await universalReviewApi({action:"listDrafts",limit:50,after:universalDraftCursor});
-  universalDraftTotal=Number(data.total||0);
-  const html=(data.items||[]).map(item=>{
-   const q=item.payload||{},o=q.options||{},history=Array.isArray(q.examHistory)?q.examHistory:[];
-   const source=q.sourceMetadata||{},examNames=history.slice(0,4).map(x=>x.exam?.title||x.examSlug||"BCS").join(" · ");
-   const answer=String(q.answer||"");
-   const valid=!!(String(q.question||q.questionText||"").trim()&&String(q.subjectId||"").trim()&&["A","B","C","D"].includes(answer)&&["A","B","C","D"].every(k=>String(o[k]||"").trim()));
-   return '<article class="reviewitem" data-universal-draft="'+esc(item.id)+'"><div class="reviewquestionhead"><span class="tag">Universal Draft</span><span>'+esc(source.sourceSubjectBn||q.subjectId||"বিষয় নেই")+'</span><span class="reviewvalidity">'+(valid?"প্রকাশের জন্য তথ্য সম্পূর্ণ":"তথ্য অসম্পূর্ণ")+'</span></div><h3>'+esc(q.question||q.questionText||"প্রশ্ন নেই")+'</h3><p>ক. '+esc(o.A||"")+' · খ. '+esc(o.B||"")+'</p><p>গ. '+esc(o.C||"")+' · ঘ. '+esc(o.D||"")+'</p><p><b>সঠিক উত্তর:</b> '+esc(({A:"ক",B:"খ",C:"গ",D:"ঘ"})[answer]||"নির্ধারিত নয়")+' · '+esc(q.explanation||"ব্যাখ্যা নেই")+'</p><p><b>পরীক্ষায় এসেছে:</b> '+history.length.toLocaleString("bn-BD")+' বার'+(examNames?" · "+esc(examNames):"")+'</p><p><b>উৎস:</b> '+esc(source.file||source.sourceFile||"BCS Dataset")+'</p><div class="actions"><button type="button" class="primary" data-universal-publish="'+esc(item.id)+'" '+(!valid?"disabled":"")+'>Publish করুন</button></div></article>';
-  }).join("");
-  if(reset)list.innerHTML=html||'<div class="empty">কোনো Universal Draft পাওয়া যায়নি।</div>';else list.insertAdjacentHTML("beforeend",html);
-  universalDraftCursor=data.nextCursor||null;
-  if(more)more.hidden=!universalDraftCursor;
-  status.textContent="মোট "+universalDraftTotal.toLocaleString("bn-BD")+"টি Universal Draft · প্রতি পাতায় সর্বোচ্চ ৫০টি দেখানো হচ্ছে।";
-  const pageButton=$("#publishUniversalDraftPage");if(pageButton){pageButton.disabled=!(data.items||[]).length;pageButton.textContent="এই পৃষ্ঠার "+(data.items||[]).length+"টি প্রকাশ করুন";pageButton.onclick=async()=>{const pageItems=data.items||[];if(!confirm("এই পৃষ্ঠার "+pageItems.length+"টি Universal Draft একে একে Published করবেন?"))return;pageButton.disabled=true;let done=0,failed=0;for(const item of pageItems){try{await universalReviewApi({action:"publishDraft",id:item.id});done++}catch(error){failed++;status.textContent="অগ্রগতি "+done+" সফল · "+failed+" ব্যর্থ: "+error.message}pageButton.textContent="প্রকাশ হচ্ছে… "+(done+failed)+"/"+pageItems.length}status.textContent=done+"টি Universal Draft প্রকাশ হয়েছে"+(failed?" · "+failed+"টি ব্যর্থ":"")+"।";await loadUniversalDrafts(true)}}
-  list.querySelectorAll("[data-universal-publish]").forEach(button=>button.onclick=async()=>{
-   const id=button.dataset.universalPublish;
-   if(!confirm("এই Universal DB প্রশ্নটি শিক্ষার্থীদের জন্য Published করবেন?"))return;
-   button.disabled=true;button.textContent="প্রকাশ হচ্ছে…";
-   try{await universalReviewApi({action:"publishDraft",id});status.textContent="প্রশ্নটি Published হয়েছে।";await loadUniversalDrafts(true)}
-   catch(error){status.textContent="প্রকাশ করা যায়নি: "+error.message;button.disabled=false;button.textContent="আবার চেষ্টা করুন"}
-  });
- }catch(error){status.textContent="Universal Draft তালিকা লোড হয়নি: "+error.message;if(reset)list.innerHTML='<div class="empty">তালিকা পাওয়া যায়নি।</div>'}
- finally{universalDraftLoading=false;if(more)more.disabled=false}
+let universalDraftItems=[],universalDraftFiltered=[],universalDraftLoading=false,universalDraftTotal=0,universalDraftPage=0;
+function universalDraftMeta(item){
+ const q=item.payload||{},source=q.sourceMetadata||{},history=Array.isArray(q.examHistory)?q.examHistory:[];
+ const subject=String(source.sourceSubjectBn||q.subjectBn||q.subject||q.subjectId||"").trim(),exams=[],years=[],sets=[];
+ history.forEach(h=>{const e=h.exam||{},name=String(e.title||h.examTitle||h.examName||h.examSlug||"").trim(),year=String(e.year||h.year||h.examYear||"").trim(),date=String(e.date||h.date||h.examDate||"").trim(),set=String(e.set||e.set_code||h.set||h.setCode||h.set_code||"").trim();if(name)exams.push(name);if(year)years.push(year);else if(date&&/^\\d{4}/.test(date))years.push(date.slice(0,4));if(set)sets.push(set)});
+ return {subject,exams:[...new Set(exams)],years:[...new Set(years)],sets:[...new Set(sets)]};
 }
+function fillUniversalDraftFilters(){
+ const defs=[["#universalDraftSubjectFilter",new Set(universalDraftItems.map(x=>universalDraftMeta(x).subject).filter(Boolean)),"সব বিষয়"],["#universalDraftExamFilter",new Set(universalDraftItems.flatMap(x=>universalDraftMeta(x).exams)),"সব পরীক্ষা"],["#universalDraftYearFilter",new Set(universalDraftItems.flatMap(x=>universalDraftMeta(x).years)),"সব সাল"],["#universalDraftSetFilter",new Set(universalDraftItems.flatMap(x=>universalDraftMeta(x).sets)),"সব সেট"]];
+ defs.forEach(([selector,values,label])=>{const el=$(selector);if(!el)return;const old=el.value;el.innerHTML='<option value="">'+label+'</option>'+[...values].sort((a,b)=>a.localeCompare(b,"bn",{numeric:true})).map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");if([...el.options].some(o=>o.value===old))el.value=old});
+}
+function renderUniversalDraftPage(){
+ const list=$("#universalDraftList"),status=$("#universalDraftStatus");if(!list)return;
+ const subject=$("#universalDraftSubjectFilter")?.value||"",exam=$("#universalDraftExamFilter")?.value||"",year=$("#universalDraftYearFilter")?.value||"",set=$("#universalDraftSetFilter")?.value||"",term=($("#universalDraftSearch")?.value||"").trim().toLocaleLowerCase();
+ universalDraftFiltered=universalDraftItems.filter(item=>{const q=item.payload||{},m=universalDraftMeta(item),text=String(q.question||q.questionText||"").toLocaleLowerCase();return (!subject||m.subject===subject)&&(!exam||m.exams.includes(exam))&&(!year||m.years.includes(year))&&(!set||m.sets.includes(set))&&(!term||text.includes(term))});
+ const pages=Math.max(1,Math.ceil(universalDraftFiltered.length/50));universalDraftPage=Math.min(universalDraftPage,pages-1);const pageItems=universalDraftFiltered.slice(universalDraftPage*50,(universalDraftPage+1)*50);
+ const cards=pageItems.map(item=>{const q=item.payload||{},o=q.options||{},history=Array.isArray(q.examHistory)?q.examHistory:[],source=q.sourceMetadata||{},examNames=history.slice(0,4).map(x=>x.exam?.title||x.examSlug||"BCS").join(" · "),answer=String(q.answer||""),valid=!!(String(q.question||q.questionText||"").trim()&&String(q.subjectId||"").trim()&&["A","B","C","D"].includes(answer)&&["A","B","C","D"].every(k=>String(o[k]||"").trim()));return '<article class="reviewitem" data-universal-draft="'+esc(item.id)+'"><div class="reviewquestionhead"><span class="tag">Universal Draft</span><span>'+esc(source.sourceSubjectBn||q.subjectId||"বিষয় নেই")+'</span><span class="reviewvalidity">'+(valid?"প্রকাশের জন্য তথ্য সম্পূর্ণ":"তথ্য অসম্পূর্ণ")+'</span></div><h3>'+esc(q.question||q.questionText||"প্রশ্ন নেই")+'</h3><p>ক. '+esc(o.A||"")+' · খ. '+esc(o.B||"")+'</p><p>গ. '+esc(o.C||"")+' · ঘ. '+esc(o.D||"")+'</p><p><b>সঠিক উত্তর:</b> '+esc(({A:"ক",B:"খ",C:"গ",D:"ঘ"})[answer]||"নির্ধারিত নয়")+' · '+esc(q.explanation||"ব্যাখ্যা নেই")+'</p><p><b>পরীক্ষায় এসেছে:</b> '+history.length.toLocaleString("bn-BD")+' বার'+(examNames?" · "+esc(examNames):"")+'</p><p><b>উৎস:</b> '+esc(source.file||source.sourceFile||"BCS Dataset")+'</p><div class="actions"><button type="button" class="primary" data-universal-publish="'+esc(item.id)+'" '+(!valid?"disabled":"")+'>Publish করুন</button></div></article>'}).join("");
+ list.innerHTML=cards||'<div class="empty">এই ফিল্টারে কোনো Universal Draft পাওয়া যায়নি।</div>';
+ const pageButton=$("#publishUniversalDraftPage");if(pageButton){pageButton.disabled=!pageItems.length;pageButton.textContent="এই পৃষ্ঠার "+pageItems.length+"টি প্রকাশ করুন";pageButton.onclick=async()=>{if(!confirm("এই পৃষ্ঠার "+pageItems.length+"টি Universal Draft একে একে Published করবেন?"))return;pageButton.disabled=true;let done=0,failed=0;for(const item of pageItems){try{await universalReviewApi({action:"publishDraft",id:item.id});universalDraftItems=universalDraftItems.filter(x=>x.id!==item.id);done++}catch(error){failed++;status.textContent="অগ্রগতি "+done+" সফল · "+failed+" ব্যর্থ: "+error.message}pageButton.textContent="প্রকাশ হচ্ছে… "+(done+failed)+"/"+pageItems.length}universalDraftTotal=Math.max(0,universalDraftTotal-done);fillUniversalDraftFilters();renderUniversalDraftPage();status.textContent=done+"টি Universal Draft প্রকাশ হয়েছে"+(failed?" · "+failed+"টি ব্যর্থ":"")+"।"}}
+ list.querySelectorAll("[data-universal-publish]").forEach(button=>button.onclick=async()=>{const id=button.dataset.universalPublish;if(!confirm("এই Universal DB প্রশ্নটি শিক্ষার্থীদের জন্য Published করবেন?"))return;button.disabled=true;button.textContent="প্রকাশ হচ্ছে…";try{await universalReviewApi({action:"publishDraft",id});universalDraftItems=universalDraftItems.filter(x=>x.id!==id);universalDraftTotal=Math.max(0,universalDraftTotal-1);fillUniversalDraftFilters();renderUniversalDraftPage();status.textContent="প্রশ্নটি Published হয়েছে।"}catch(error){status.textContent="প্রকাশ করা যায়নি: "+error.message;button.disabled=false;button.textContent="আবার চেষ্টা করুন"}});
+ status.textContent="মোট "+universalDraftTotal.toLocaleString("bn-BD")+"টি Universal Draft · ফিল্টারে "+universalDraftFiltered.length.toLocaleString("bn-BD")+"টি · এই পৃষ্ঠায় "+pageItems.length+"টি দেখানো হচ্ছে।";
+ $("#universalDraftPageStatus").textContent="পৃষ্ঠা "+(universalDraftPage+1)+" / "+pages+" · "+pageItems.length+"টি";$("#universalDraftPageStatusBottom").textContent="পৃষ্ঠা "+(universalDraftPage+1)+" / "+pages+" · "+pageItems.length+"টি";$("#universalDraftPrevPage").disabled=universalDraftPage===0;$("#universalDraftNextPage").disabled=universalDraftPage>=pages-1;
+}
+async function loadUniversalDrafts(reset=true){
+ const list=$("#universalDraftList"),status=$("#universalDraftStatus");if(!list||universalDraftLoading||!reset)return;
+ universalDraftLoading=true;universalDraftItems=[];universalDraftPage=0;list.textContent="Universal DB Draft প্রশ্ন ও ফিল্টার অপশন লোড হচ্ছে…";
+ ["#universalDraftSubjectFilter","#universalDraftExamFilter","#universalDraftYearFilter","#universalDraftSetFilter"].forEach((s,i)=>{const el=$(s);if(el)el.innerHTML='<option value="">'+["সব বিষয়","সব পরীক্ষা","সব সাল","সব সেট"][i]+'</option>'});
+ try{let cursor=null,seen=new Set(),page=0;do{const data=await universalReviewApi({action:"listDrafts",limit:50,after:cursor}),items=data.items||[];page++;universalDraftTotal=Number(data.total||universalDraftTotal||0);items.forEach(item=>{if(!seen.has(item.id)){seen.add(item.id);universalDraftItems.push(item)}});status.textContent="Universal Draft ও ফিল্টার অপশন লোড হচ্ছে… "+universalDraftItems.length.toLocaleString("bn-BD")+(universalDraftTotal?" / "+universalDraftTotal.toLocaleString("bn-BD"):"")+"টি";const next=data.nextCursor||null;if(!next||next===cursor||!items.length)break;cursor=next}while(page<300);fillUniversalDraftFilters();renderUniversalDraftPage()}
+ catch(error){status.textContent="Universal Draft তালিকা লোড হয়নি: "+error.message;if(!universalDraftItems.length)list.innerHTML='<div class="empty">তালিকা পাওয়া যায়নি।</div>'}
+ finally{universalDraftLoading=false}
+}
+["#universalDraftSubjectFilter","#universalDraftExamFilter","#universalDraftYearFilter","#universalDraftSetFilter"].forEach(s=>$(s)?.addEventListener("change",()=>{universalDraftPage=0;renderUniversalDraftPage()}));
+$("#universalDraftSearch")?.addEventListener("input",()=>{universalDraftPage=0;renderUniversalDraftPage()});
+$("#clearUniversalDraftFilters")?.addEventListener("click",()=>{["#universalDraftSubjectFilter","#universalDraftExamFilter","#universalDraftYearFilter","#universalDraftSetFilter"].forEach(s=>$(s).value="");$("#universalDraftSearch").value="";universalDraftPage=0;renderUniversalDraftPage()});
+$("#universalDraftPrevPage")?.addEventListener("click",()=>{if(universalDraftPage>0){universalDraftPage--;renderUniversalDraftPage()}});
+$("#universalDraftNextPage")?.addEventListener("click",()=>{if((universalDraftPage+1)*50<universalDraftFiltered.length){universalDraftPage++;renderUniversalDraftPage()}});
 $("#refreshUniversalDrafts")?.addEventListener("click",()=>loadUniversalDrafts(true));
-$("#loadMoreUniversalDrafts")?.addEventListener("click",()=>loadUniversalDrafts(false));
 let universalReviewCursor=null,universalReviewItems=new Map(),universalReviewLoading=false;
 async function universalReviewApi(payload){
  const response=await fetch(UNIVERSAL_REVIEW_API,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+await user.getIdToken()},body:JSON.stringify(payload)});
