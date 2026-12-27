@@ -41,7 +41,18 @@ try{
    JSON.stringify(existingQuestionIds)!==JSON.stringify(expectedQuestionIds)||
    JSON.stringify(existingReviewIds)!==JSON.stringify(expectedReviewIds))
   throw new Error('Existing GitHub snapshot does not match canonical source; refusing to overwrite admin data');
- console.log(JSON.stringify({status:'already-seeded-preserved',file:output,questions:existingQuestionIds.length,reviews:existingReviewIds.length,updatedAt:existing.updatedAt}));
+ let migrated=false;
+ existing.reviewQueue=(existing.reviewQueue??[]).map(item=>{
+  const next={...item};
+  if(next.batchId===undefined&&next.batch_id!==undefined){next.batchId=next.batch_id;migrated=true}
+  if(next.questionId===undefined&&next.question_id!==undefined){next.questionId=next.question_id;migrated=true}
+  if(next.createdAt===undefined&&next.created_at!==undefined){next.createdAt=next.created_at;migrated=true}
+  if(next.updatedAt===undefined&&next.updated_at!==undefined){next.updatedAt=next.updated_at;migrated=true}
+  delete next.batch_id;delete next.question_id;delete next.created_at;delete next.updated_at;
+  return next;
+ });
+ if(migrated){existing.updatedAt=now;await writeFile(output,JSON.stringify(existing,null,2)+'\\n')}
+ console.log(JSON.stringify({status:migrated?'review-schema-normalized':'already-seeded-preserved',file:output,questions:existingQuestionIds.length,reviews:existingReviewIds.length,updatedAt:existing.updatedAt}));
  process.exit(0);
 }catch(error){
  if(error?.code!=='ENOENT')throw error;
