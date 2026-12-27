@@ -875,8 +875,8 @@ async function queueUniversalGitHubBackfill(env:Env,limit=250){
   return env.CONTENT_DB.prepare("INSERT INTO universal_github_sync(id,source_refs_json,question_status,version,source_updated_at,status,attempts,last_error,next_attempt_at,synced_sha,updated_at) VALUES(?,?,?,1,?,'pending',0,NULL,?,NULL,?) ON CONFLICT(id) DO NOTHING").bind(row.id,JSON.stringify(extractUniversalSourceRefs(payload)),row.status,row.updated_at,now,now);
  });
  const complete=source.length<batchSize,nextCursor=source.length?source[source.length-1].id:after;
- statements.push(env.CONTENT_DB.prepare("UPDATE universal_github_sync_state SET cursor=?,complete=?,updated_at=? WHERE id=1").bind(nextCursor,complete?1:0,now));
- if(statements.length)await env.CONTENT_DB.batch(statements);
+ for(let i=0;i<statements.length;i+=50)await env.CONTENT_DB.batch(statements.slice(i,i+50));
+ await env.CONTENT_DB.prepare("UPDATE universal_github_sync_state SET cursor=?,complete=?,updated_at=? WHERE id=1").bind(nextCursor,complete?1:0,now).run();
  return {processed:source.length,complete,cursor:nextCursor};
 }
 async function syncUniversalGitHubStatus(env:Env,limit=25){
