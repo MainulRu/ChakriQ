@@ -794,6 +794,7 @@ async function syncUniversalPublishedToFirebase(env:Env,limit=25){
  const batchSize=Math.max(1,Math.min(50,Math.trunc(limit)||25)),now=new Date().toISOString();
  const missing=await env.CONTENT_DB.prepare("SELECT q.id FROM universal_questions q LEFT JOIN universal_firebase_sync s ON s.id=q.id WHERE q.status='published' AND s.id IS NULL ORDER BY q.id LIMIT ?").bind(batchSize).all<{id:string}>();
  if(missing.results?.length)await env.CONTENT_DB.batch(missing.results.map(row=>env.CONTENT_DB.prepare("INSERT OR IGNORE INTO universal_firebase_sync(id,status,attempts,last_error,updated_at) VALUES(?,'pending',0,NULL,?)").bind(row.id,now)));
+ await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='pending',last_error=COALESCE(last_error,'Retry scheduled'),updated_at=? WHERE status='failed' AND attempts<8 AND julianday(updated_at)<=julianday('now','-30 minutes')").bind(now).run();
  const pending=await env.CONTENT_DB.prepare("SELECT q.id,q.payload_json FROM universal_questions q JOIN universal_firebase_sync s ON s.id=q.id WHERE q.status='published' AND s.status='pending' ORDER BY q.id LIMIT ?").bind(batchSize).all<{id:string,payload_json:string}>();
  let synced=0,failed=0,paused=false,lastError="";
  if(pending.results?.length){
