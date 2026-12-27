@@ -145,6 +145,7 @@ export class UniversalStatusStore {
     const b=await request.json() as {id?:string;version?:number};
     const id=String(b.id||""),version=Number(b.version);
     if(!/^q_[a-f0-9]{64}$/.test(id)||!Number.isFinite(version))return this.out({success:false,error:"INVALID_OUTBOX_ACK"},400);
+    const key="outbox:d1:"+id;
     const acknowledged=await this.state.storage.transaction(async()=>{
      const prior=await this.state.storage.get<any>(key);
      if(!prior||Number(prior.version)!==version)return false;
