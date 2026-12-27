@@ -36,12 +36,18 @@ export function applyUniversalGitHubStatus(dataset: any, items: UniversalGitHubS
   }
   const foundKeys = new Set<string>(), kept: any[] = [];
   const appliedIds = new Set<string>(), conflictIds = new Set<string>();
+  const removedByExam = new Map<string, number>();
   let changed = false;
   for (const question of dataset.questions) {
     const key = sourceKey(question), winner = winnerByKey.get(key);
     if (!winner) { kept.push(question); continue; }
     foundKeys.add(key);
-    if (winner.question_status === "deleted") { changed = true; continue; }
+    if (winner.question_status === "deleted") {
+      const examSlug = String(question.exam_slug || "");
+      removedByExam.set(examSlug, (removedByExam.get(examSlug) || 0) + 1);
+      changed = true;
+      continue;
+    }
     if (question.status !== winner.question_status) { question.status = winner.question_status; changed = true; }
     kept.push(question);
   }
@@ -56,6 +62,17 @@ export function applyUniversalGitHubStatus(dataset: any, items: UniversalGitHubS
       }
     } else conflictIds.add(item.id);
   }
-  if (changed) dataset.questions = kept;
+  if (changed) {
+    dataset.questions = kept;
+    if (dataset.metadata && typeof dataset.metadata === "object") dataset.metadata.total_questions = kept.length;
+    if (Array.isArray(dataset.exams)) {
+      for (const exam of dataset.exams) {
+        const removed = removedByExam.get(String(exam.slug || "")) || 0;
+        if (removed > 0 && Number.isFinite(Number(exam.actual_questions))) {
+          exam.actual_questions = Math.max(0, Number(exam.actual_questions) - removed);
+        }
+      }
+    }
+  }
   return { appliedIds, conflictIds, changed };
 }
