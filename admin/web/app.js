@@ -412,15 +412,27 @@ async function loadReview(reset=true){
    ["#reviewSubjectFilter","#reviewExamFilter","#reviewYearFilter","#reviewSetFilter"].forEach((selector,i)=>{const el=$(selector);if(el)el.innerHTML='<option value="">'+["সব বিষয়","সব পরীক্ষা","সব সাল","সব সেট"][i]+'</option>'});
    list.innerHTML='<div class="empty">যাচাইয়ের তালিকা খালি। নতুন প্রশ্ন আমদানি করুন।</div>';renderReviewPage();return;
   }
-  const answers=await Promise.all(snap.docs.map(d=>db.collection("questionAnswers").doc(d.id).get().catch(()=>null)));
-  const groups=new Map(),subjectValues=new Set(),examValues=new Set(),yearValues=new Set(),setValues=new Set();
-  if(version!==reviewLoadVersion)return;
-  snap.docs.forEach((d,i)=>{
+  // Populate filters from question documents before loading separate answer docs.
+  const subjectValues=new Set(),examValues=new Set(),yearValues=new Set(),setValues=new Set();
+  const filterRows=snap.docs.map(d=>{
    const q=d.data()||{},appearances=adminQuestionAppearances(q);
    const subject=clean(q.subject||adminSubjectLabels[String(q.subjectId||"")]||q.subjectId||"");
    if(subject)subjectValues.add(subject);
    const allAppearances=appearances.length?appearances:[{name:q.examName||q.chapter||"পরীক্ষার নাম নেই",year:q.examYear||"",stage:"",set:"",categoryId:q.examCategory||""}];
    allAppearances.forEach(e=>{if(e.name)examValues.add(clean(e.name));if(e.year)yearValues.add(String(e.year));if(e.set)setValues.add(clean(e.set))});
+   return {q,appearances,subject,allAppearances};
+  });
+  const fillReviewFilter=(sel,values,label)=>{const el=$(sel);if(!el)return;const old=el.value;el.innerHTML='<option value="">'+label+'</option>'+[...values].filter(Boolean).sort((a,b)=>a.localeCompare(b,"bn",{numeric:true})).map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");if([...el.options].some(o=>o.value===old))el.value=old};
+  fillReviewFilter("#reviewSubjectFilter",subjectValues,"সব বিষয়");
+  fillReviewFilter("#reviewExamFilter",examValues,"সব পরীক্ষা");
+  fillReviewFilter("#reviewYearFilter",yearValues,"সব সাল");
+  fillReviewFilter("#reviewSetFilter",setValues,"সব সেট");
+  if(version!==reviewLoadVersion)return;
+  const answers=await Promise.all(snap.docs.map(d=>db.collection("questionAnswers").doc(d.id).get().catch(()=>null)));
+  const groups=new Map();
+  if(version!==reviewLoadVersion)return;
+  snap.docs.forEach((d,i)=>{
+   const {q,appearances,subject,allAppearances}=filterRows[i];
    const e=q.exam||appearances[0]||{},title=clean(e.name||q.examName||q.chapter)||"পরীক্ষার নাম নেই",category=clean(e.categoryId||q.examCategory||""),year=String(e.year||q.examYear||""),stage=clean(e.stage||""),set=clean(e.set||""),key=[title,year,stage,set,category].join("|").toLocaleLowerCase();
    if(!groups.has(key))groups.set(key,{key,title,year,stage,set,category,items:[]});
    const a=answers[i],answer=a?.exists?a.data().correctOptionKey:"";
@@ -428,14 +440,9 @@ async function loadReview(reset=true){
    groups.get(key).items.push({id:d.id,ref:d.ref,q,answer,structurallyValid:valid,subjectFilterValue:subject,examFilterValues:allAppearances.map(x=>clean(x.name)).filter(Boolean),yearFilterValues:allAppearances.map(x=>String(x.year||"")).filter(Boolean),setFilterValues:allAppearances.map(x=>clean(x.set)).filter(Boolean)});
   });
   reviewExamGroups=[...groups.values()];
-  const fill=(sel,values,label)=>{const el=$(sel);if(!el)return;const old=el.value;el.innerHTML='<option value="">'+label+'</option>'+[...values].filter(Boolean).sort((a,b)=>a.localeCompare(b,"bn",{numeric:true})).map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");if([...el.options].some(o=>o.value===old))el.value=old};
-  fill("#reviewSubjectFilter",subjectValues,"সব বিষয়");
-  fill("#reviewExamFilter",examValues,"সব পরীক্ষা");
-  fill("#reviewYearFilter",yearValues,"সব সাল");
-  fill("#reviewSetFilter",setValues,"সব সেট");
   $("#draftCount").textContent=snap.size.toLocaleString("bn-BD");if($("#dashPending"))$("#dashPending").textContent=snap.size.toLocaleString("bn-BD");
   reviewPage=0;renderReviewPage();
- }catch(err){if(version===reviewLoadVersion)list.textContent="যাচাইয়ের তালিকা লোড হয়নি: "+err.message}
+ }catch(err){if(version===reviewLoadVersion){list.textContent="যাচাইয়ের তালিকা লোড হয়নি: "+(err.code?err.code+" — ":"")+err.message;console.error("ChakriQ Firebase Draft/Review load failed",err)}}
 }
 function renderReviewPage(){
  const list=$("#reviewList");if(!list)return;const subject=$("#reviewSubjectFilter")?.value||"",exam=$("#reviewExamFilter")?.value||"",year=$("#reviewYearFilter")?.value||"",status=$("#reviewStatusFilter")?.value||"",term=($("#reviewSearch")?.value||"").trim().toLocaleLowerCase();
