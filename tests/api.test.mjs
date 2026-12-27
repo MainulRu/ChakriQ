@@ -252,3 +252,18 @@ test("student progress and practice history queries are UID-scoped", () => {
   assert.match(history, /ORDER BY created_at DESC LIMIT \?/);
   assert.match(history, /historyStore:"cloudflare"/);
 });
+
+
+test("model test submission checks D1 committed results before Firebase resubmission", () => {
+  const source = readFileSync(new URL("../services/api/src/index.ts", import.meta.url), "utf8");
+  const start = source.indexOf("async function submitModelTest");
+  const end = source.indexOf("async function adminDashboardStatsRequest", start);
+  assert.ok(start >= 0 && end > start);
+  const handler = source.slice(start, end);
+  const d1Guard = handler.indexOf('SELECT result_json FROM model_test_attempts WHERE uid=? AND test_id=?');
+  const firebaseRead = handler.indexOf('firestoreGet(env,testSessionPath(who.uid,testId))');
+  assert.ok(d1Guard >= 0 && firebaseRead > d1Guard, "D1 committed result must be checked before reading Firebase session");
+  assert.match(handler, /alreadySubmitted:true/);
+  assert.match(handler, /source:"cloudflare-d1"/);
+  assert.match(handler, /INSERT OR IGNORE INTO model_test_attempts/);
+});
