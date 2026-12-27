@@ -653,8 +653,8 @@ async function syncUniversalPublishedToFirebase(env:Env,limit=25){
     if(!["A","B","C","D"].includes(answer))throw Error("সঠিক উত্তর A/B/C/D নয়");
     const mapped=mapUniversalQuestionForStudent(row.id,payload);
     if(!mapped.question.trim()||!mapped.subjectId.trim()||!mapped.chapter.trim()||!["A","B","C","D"].every(k=>mapped.options[k].trim()))throw Error("প্রশ্নের বিষয়, অধ্যায়, চারটি অপশন বা প্রশ্নের তথ্য অসম্পূর্ণ");
-    const question={questionText:mapped.question,subjectId:mapped.subjectId,subject:mapped.subjectName,chapter:mapped.chapter,topicId:mapped.topicId,topic:mapped.topic,subtopicId:mapped.subtopicId,subtopic:mapped.subtopic,options:mapped.options,explanation:mapped.explanation,questionImages:mapped.questionImages,explanationImages:mapped.explanationImages,difficulty:mapped.difficulty,exam:mapped.exam,examCategory:mapped.examCategory,examAppearances:mapped.examAppearances,questionNumber:mapped.questionNumber,status:"published",answerKeySeparated:true,verificationStatus:"verified",source:"universal-db"};
-    const fields=firestoreFields(question);fields.updatedAt={timestampValue:new Date().toISOString()};
+    const question={questionText:mapped.question,subjectId:mapped.subjectId,subject:mapped.subjectName,chapter:mapped.chapter,topicId:mapped.topicId,topic:mapped.topic,subtopicId:mapped.subtopicId,subtopic:mapped.subtopic,options:mapped.options,explanation:mapped.explanation,questionImages:mapped.questionImages,explanationImages:mapped.explanationImages,difficulty:mapped.difficulty,exam:mapped.exam,examCategory:mapped.examCategory,examAppearances:mapped.examAppearances,questionNumber:mapped.questionNumber,status:"published",answerKeySeparated:true,verificationStatus:"verified",verifiedBy:String(payload.verifiedBy||payload.reviewedBy||"universal-db-review"),source:String(payload.sourceMetadata?.title||payload.sourceMetadata?.file||"Universal DB"),sourceMetadata:payload.sourceMetadata&&typeof payload.sourceMetadata==="object"?payload.sourceMetadata:{sourceType:"universal-db",title:"Universal DB import"},createdBy:String(payload.createdBy||"universal-db-import")};
+    const fields=firestoreFields(question),syncTime=new Date().toISOString();fields.updatedAt={timestampValue:syncTime};fields.createdAt={timestampValue:String(payload.createdAt||payload.importedAt||syncTime)};fields.verifiedAt={timestampValue:String(payload.verifiedAt||payload.reviewedAt||syncTime)};
     const writes=[{update:{name:base+"questions/"+encodeURIComponent(row.id),fields}},{update:{name:base+"questionAnswers/"+encodeURIComponent(row.id),fields:{correctOptionKey:{stringValue:answer}}}}];
     const response=await fetch("https://firestore.googleapis.com/v1/"+base+"documents:commit",{method:"POST",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({writes})});
     if(!response.ok){
@@ -709,7 +709,7 @@ async function universalReviewRequest(req:Request,env:Env){
   const edited=b.question||{},options=edited.options||{};
   if(!String(edited.question||"").trim()||!String(edited.subjectId||"").trim()||!String(edited.chapter||"").trim()||!["A","B","C","D"].includes(String(edited.answer||""))||!["A","B","C","D"].every(k=>String(options[k]||"").trim()))return respond(req,{success:false,message:"বিষয়, অধ্যায়, প্রশ্ন, চারটি অপশন ও সঠিক উত্তর পূরণ করুন।"},422);
   const subjectBn=String(edited.subjectBn||edited.subjectName||"").trim();
-  const payload={...prior,question:String(edited.question).trim(),subjectId:String(edited.subjectId).trim(),subjectName:subjectBn,subjectBn,chapter:String(edited.chapter).trim(),topicId:String(edited.topicId||""),subtopicId:String(edited.subtopicId||""),options:{A:String(options.A).trim(),B:String(options.B).trim(),C:String(options.C).trim(),D:String(options.D).trim()},answer:String(edited.answer),explanation:String(edited.explanation||""),difficulty:String(edited.difficulty||prior.difficulty||"medium"),sourceMetadata:{...(prior.sourceMetadata||{}),sourceSubjectBn:subjectBn}};
+  const payload={...prior,question:String(edited.question).trim(),subjectId:String(edited.subjectId).trim(),subjectName:subjectBn,subjectBn,chapter:String(edited.chapter).trim(),topicId:String(edited.topicId||""),subtopicId:String(edited.subtopicId||""),options:{A:String(options.A).trim(),B:String(options.B).trim(),C:String(options.C).trim(),D:String(options.D).trim()},answer:String(edited.answer),explanation:String(edited.explanation||""),difficulty:String(edited.difficulty||prior.difficulty||"medium"),verificationStatus:"pending",verifiedBy:null,verifiedAt:null,sourceMetadata:{...(prior.sourceMetadata||{}),sourceSubjectBn:subjectBn}};
   const normalized=(value:string)=>String(value).normalize("NFKC").trim().replace(/\\s+/g," ").toLowerCase();
   const sortedOptions=["A","B","C","D"].map(k=>normalized(payload.options[k])).sort();
   const identityHash=await hash(JSON.stringify([normalized(payload.question),sortedOptions])),nextId="q_"+identityHash;
@@ -733,6 +733,19 @@ async function universalReviewRequest(req:Request,env:Env){
   const result=await env.CONTENT_DB.prepare("DELETE FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).run();
   if(!Number(result.meta?.changes||0))return respond(req,{success:false,message:"প্রশ্নটি Draft/Review তালিকায় নেই।"},404);
   return respond(req,{success:true,id,deleted:true});
+ }
+ if(b.action==="verifyDraft"){
+  const id=String(b.id||"");
+  if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
+  const row=await env.CONTENT_DB.prepare("SELECT payload_json FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).first<{payload_json:string}>();
+  if(!row)return respond(req,{success:false,message:"Draft/Review প্রশ্নটি পাওয়া যায়নি।"},404);
+  let payload:any;try{payload=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
+  const options=payload?.options||{};
+  if(payload?.verificationStatus!=="verified")return respond(req,{success:false,message:"প্রকাশের আগে মানব যাচাই সম্পন্ন করুন।"},409);
+  if(!String(payload?.question||payload?.questionText||"").trim()||!String(payload?.subjectId||"").trim()||!String(payload?.chapter||payload?.subjectBn||payload?.subjectName||"").trim()||!["A","B","C","D"].includes(String(payload?.answer||""))||!["A","B","C","D"].every(k=>String(options[k]||"").trim()))return respond(req,{success:false,message:"মানব যাচাইয়ের আগে প্রশ্ন, বিষয়, অধ্যায়, চারটি অপশন ও সঠিক উত্তর পূরণ করুন।"},422);
+  payload.verificationStatus="verified";payload.verifiedBy=actor.uid;payload.verifiedAt=new Date().toISOString();payload.reviewedBy=actor.uid;payload.reviewedAt=payload.verifiedAt;
+  await env.CONTENT_DB.prepare("UPDATE universal_questions SET payload_json=?,updated_at=? WHERE id=? AND status IN ('draft','review')").bind(JSON.stringify(payload),payload.verifiedAt,id).run();
+  return respond(req,{success:true,id,verificationStatus:"verified"});
  }
  if(b.action==="publishDraft"){
   const id=String(b.id||"");
