@@ -44,6 +44,28 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: 4e3e9fe56687ae49a72da1d92f83bfe7
         run: wrangler deploy --config wrangler.toml
 
+      - name: Verify live Worker health and GitHub Admin snapshot
+        run: |
+          curl --fail --silent --show-error https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/health
+          node --input-type=module <<'NODE'
+          const url = "https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_admin_questions.json";
+          const response = await fetch(url, { cache: "no-store" });
+          if (!response.ok) throw new Error("GitHub Admin snapshot unavailable: HTTP " + response.status);
+          const snapshot = await response.json();
+          if (!Array.isArray(snapshot.questions) || snapshot.questions.length !== 5314) {
+            throw new Error("Unexpected Admin Draft snapshot question count");
+          }
+          if (!Array.isArray(snapshot.reviewQueue) || snapshot.reviewQueue.length !== 12) {
+            throw new Error("Unexpected Admin Review Queue count");
+          }
+          console.log(JSON.stringify({
+            snapshot: "verified",
+            draftQuestions: snapshot.questions.length,
+            reviewQueue: snapshot.reviewQueue.length,
+            masterSource: snapshot.masterSource
+          }));
+          NODE
+
       - name: Configure Firebase and Brevo Worker secrets
         working-directory: services/api
         env:
