@@ -1134,16 +1134,17 @@ async function universalReviewRequest(req:Request,env:Env){
   if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
   const row=await env.CONTENT_DB.prepare("SELECT payload_json,status,updated_at FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).first<{payload_json:string,status:string,updated_at:string}>();
   if(!row)return respond(req,{success:false,message:"প্রশ্নটি Draft/Review তালিকায় নেই।"},404);
+  let deletePayload:any;try{deletePayload=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
   if(env.UNIVERSAL_STATUS){
    try{
-    const current=await ensureUniversalStatusRecord(env,id,JSON.parse(row.payload_json),row.status as any,row.updated_at,actor.uid);
+    const current=await ensureUniversalStatusRecord(env,id,deletePayload,row.status as any,row.updated_at,actor.uid);
     if(current?.record?.status==="published")return respond(req,{success:false,message:"প্রকাশিত প্রশ্ন মুছে ফেলা যাবে না।"},409);
     await universalStatusCall(env,"/delete","POST",{id,mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid});
    }catch(error){console.error("Universal draft delete status-store failed",id,error);return respond(req,{success:false,message:"Status Store-এ মুছে ফেলার অনুরোধ সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
   }
   const result=await env.CONTENT_DB.prepare("DELETE FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).run();
   if(!Number(result.meta?.changes||0))return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
-  await enqueueUniversalGitHubStatus(env,id,"deleted",new Date().toISOString(),JSON.parse(row.payload_json));
+  await enqueueUniversalGitHubStatus(env,id,"deleted",new Date().toISOString(),deletePayload);
   return respond(req,{success:true,id,deleted:true});
  }
  if(b.action==="verifyDraft"){
