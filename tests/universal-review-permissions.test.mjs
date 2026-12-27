@@ -17,7 +17,7 @@ test("super admin can perform all supported review and sync actions", () => {
   for (const action of [
     "list", "listDrafts", "updateDraft", "decide", "verifyDraft",
     "verifyPublished", "setStatus", "publishDraft", "deleteDraft",
-    "backfillStatusStore", "retryStatusMirror", "retryGitHubSync",
+    "backfillStatusStore", "statusStoreDiagnostics", "retryStatusMirror", "retryGitHubSync",
     "retryFirebaseSync"
   ]) assert.equal(canPerformUniversalReviewAction(actor, action), true);
 });
