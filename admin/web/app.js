@@ -1533,25 +1533,38 @@ async function universalReviewApi(payload){
  if(!response.ok||!data.success){const error=new Error(data.message||data.error||("HTTP "+response.status+(raw&&!data.message?" · "+raw.slice(0,160):"")));error.status=response.status;error.action=payload.action;throw error;}
  return data;
 }
+function syncCountText(counts){
+ const bn=n=>Number(n||0).toLocaleString("bn-BD");
+ return "Pending "+bn(counts.pending)+" · Synced "+bn(counts.synced)+" · Retry "+bn(counts.retry)+" · Conflict "+bn(counts.conflict)+" · Failed "+bn(counts.failed);
+}
+function renderSyncIssues(title,issues){
+ const rows=Array.isArray(issues)?issues:[];
+ const heading='<h3>'+esc(title)+'</h3>';
+ if(!rows.length)return heading+'<p class="msg">কোনো সাম্প্রতিক ব্যর্থতা বা অপেক্ষমাণ error নেই।</p>';
+ return heading+'<div class="preview"><table><thead><tr><th>ID</th><th>অবস্থা</th><th>চেষ্টা</th><th>শেষ ত্রুটি</th><th>পরবর্তী চেষ্টা</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+esc(x.id||"—")+'</td><td>'+esc(x.status||"—")+'</td><td>'+Number(x.attempts||0).toLocaleString("bn-BD")+'</td><td>'+esc(x.error||x.lastError||"ত্রুটি বার্তা নেই")+'</td><td>'+esc(x.nextAttemptAt||"—")+'</td></tr>').join("")+'</tbody></table></div>';
+}
 async function loadUniversalSyncStatus(){
- const output=$("#universalSyncStatus");if(!output)return;
- output.textContent="Sync Status লোড হচ্ছে…";
+ const output=$("#universalSyncStatus"),details=$("#universalSyncDetails");if(!output)return;
+ output.textContent="Sync Status লোড হচ্ছে…";if(details)details.innerHTML="";
  try{
-  const data=await universalReviewApi({action:"syncStatus"}),github=data.githubSync||{},counts=github.counts||{},firebase=data.counts||{},statusStore=data.statusStore||{};
-  const bn=n=>Number(n||0).toLocaleString("bn-BD");
-  output.textContent="GitHub JSON — Pending: "+bn(counts.pending)+" · Synced: "+bn(counts.synced)+" · Retry: "+bn(counts.retry)+" · Conflict: "+bn(counts.conflict)+" · Failed: "+bn(counts.failed)+" · Backfill: "+(github.backfillComplete?"সম্পূর্ণ":"চলমান")+" | Firebase — Pending: "+bn(firebase.pending)+" · Synced: "+bn(firebase.synced)+" · Failed: "+bn(firebase.failed)+" | D1 mirror — "+(statusStore.configured?"চালু":"D1 fallback")+(statusStore.pendingD1Mirror==null?"":" · Pending: "+bn(statusStore.pendingD1Mirror));
- }catch(error){output.textContent="Sync Status পাওয়া যায়নি: "+error.message}
+  const data=await universalReviewApi({action:"syncStatus"}),github=data.githubSync||{},firebase=data.firebaseSync||{counts:data.counts||{}},statusStore=data.statusStore||{},bn=n=>Number(n||0).toLocaleString("bn-BD");
+  output.textContent="GitHub JSON — "+syncCountText(github.counts||{})+" · Backfill: "+(github.backfillComplete?"সম্পূর্ণ":"চলমান")+" | Firebase — "+syncCountText(firebase.counts||{})+" | D1 mirror — "+(statusStore.configured?"Durable Object চালু":"D1 fallback")+(statusStore.pendingD1Mirror==null?"":" · Pending: "+bn(statusStore.pendingD1Mirror))+(statusStore.error?" · "+statusStore.error:"");
+  if(details)details.innerHTML=renderSyncIssues("Firebase: সাম্প্রতিক সমস্যা",firebase.issues)+renderSyncIssues("GitHub JSON: সাম্প্রতিক সমস্যা",github.issues)+renderSyncIssues("Durable Object → D1 Outbox",statusStore.items);
+ }catch(error){output.textContent="Sync Status পাওয়া যায়নি: "+error.message;if(details)details.textContent=""}
 }
 $("#refreshUniversalSyncStatus")?.addEventListener("click",loadUniversalSyncStatus);
-$("#retryUniversalGitHubSync")?.addEventListener("click",async()=>{
- const button=$("#retryUniversalGitHubSync"),output=$("#universalSyncStatus");button.disabled=true;
+async function retryUniversalSync(buttonId,action,label){
+ const button=$(buttonId),output=$("#universalSyncStatus");if(!button)return;button.disabled=true;const original=button.textContent;button.textContent="চেষ্টা হচ্ছে…";
  try{
-  const result=await universalReviewApi({action:"retryGitHubSync"});
-  if(output)output.textContent="GitHub retry সম্পন্ন — Processed: "+Number(result.processed||0).toLocaleString("bn-BD")+" · Synced: "+Number(result.synced||0).toLocaleString("bn-BD")+" · Retry: "+Number(result.retry||0).toLocaleString("bn-BD")+" · Conflict: "+Number(result.conflict||0).toLocaleString("bn-BD")+" · Failed: "+Number(result.failed||0).toLocaleString("bn-BD");
+  const result=await universalReviewApi({action});
+  if(output)output.textContent=label+" — Processed: "+Number(result.processed||0).toLocaleString("bn-BD")+" · Synced: "+Number(result.synced||0).toLocaleString("bn-BD")+" · Failed: "+Number(result.failed||0).toLocaleString("bn-BD")+(result.retry!=null?" · Retry: "+Number(result.retry).toLocaleString("bn-BD"):"")+(result.conflict!=null?" · Conflict: "+Number(result.conflict).toLocaleString("bn-BD"):"");
   await loadUniversalSyncStatus();
- }catch(error){if(output)output.textContent="GitHub Sync Retry ব্যর্থ: "+error.message}
- finally{button.disabled=false}
-});
+ }catch(error){if(output)output.textContent=label+" ব্যর্থ: "+error.message}
+ finally{button.disabled=false;button.textContent=original}
+}
+$("#retryUniversalD1Sync")?.addEventListener("click",()=>retryUniversalSync("#retryUniversalD1Sync","retryStatusMirror","D1 Mirror Retry"));
+$("#retryUniversalFirebaseSync")?.addEventListener("click",()=>retryUniversalSync("#retryUniversalFirebaseSync","retryFirebaseSync","Firebase Sync Retry"));
+$("#retryUniversalGitHubSync")?.addEventListener("click",()=>retryUniversalSync("#retryUniversalGitHubSync","retryGitHubSync","GitHub JSON Sync Retry"));
 function renderUniversalReviewItem(item){
  const q=item.payload||{},opts=q.options||{},id=item.id;
  universalReviewItems.set(id,item);
