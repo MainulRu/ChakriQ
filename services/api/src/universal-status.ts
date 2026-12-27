@@ -2,7 +2,7 @@ export interface UniversalStatusRecord {
  id:string; payload:unknown; status:"draft"|"review"|"published"; version:number;
  updatedAt:string; updatedBy:string; deleted?:boolean;
 }
-type Mutation={id:string;mutationId:string;payload?:unknown;status?:"draft"|"review"|"published";updatedBy?:string;expectedVersion?:number;syncGitHub?:boolean};
+type Mutation={id:string;mutationId:string;payload?:unknown;status?:"draft"|"review"|"published";updatedBy?:string;expectedVersion?:number;syncGitHub?:boolean;syncD1?:boolean};
 export class UniversalStatusStore {
  private state:DurableObjectState;
  private env:unknown;
@@ -154,7 +154,7 @@ export class UniversalStatusStore {
      const event={sequence,mutationId,operation:url.pathname.slice(1),id,version:next.version,status:next.status,updatedAt:now,updatedBy:next.updatedBy};
      const result={record:next,sequence};
      const writes:Record<string,unknown>={[this.key(id)]:next,[idemKey]:result,["meta:sequence"]:sequence,["event:"+sequence]:event};
-     writes["outbox:d1:"+id]={store:"d1",id,payload:next.payload,status:next.status,deleted:next.deleted===true,syncGitHub:body.syncGitHub!==false,version:next.version,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now};
+     if(body.syncD1!==false)writes["outbox:d1:"+id]={store:"d1",id,payload:next.payload,status:next.status,deleted:next.deleted===true,syncGitHub:body.syncGitHub!==false,version:next.version,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now};
      if(body.syncGitHub!==false)writes["outbox:github:"+id]={store:"github",id,payload:next.payload,status:next.status,deleted:next.deleted===true,version:next.version,updatedAt:now,updatedBy:next.updatedBy,attempts:0,lastError:"",nextAttemptAt:now};
      await storage.put(writes);
      return {kind:"saved",result};
