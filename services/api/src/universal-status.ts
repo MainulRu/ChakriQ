@@ -30,14 +30,15 @@ export class UniversalStatusStore {
     return this.out({success:true,items,nextCursor:items.length===limit?items[items.length-1].id:null,hasMore:!exhausted});
    }
    if(method==="GET"&&url.pathname==="/meta"){
-    const counts={draft:0,review:0,published:0};let totalRecords=0,deletedRecords=0,after:string|undefined,done=false;
+    const counts={draft:0,review:0,published:0};let totalRecords=0,deletedRecords=0,reviewQueueTotal=0,reviewQueueOpen=0,after:string|undefined,done=false;
     while(!done){
      const page=await this.state.storage.list<UniversalStatusRecord>({prefix:"record:",limit:1000,...(after?{startAfter:after}:{})});
      const entries=[...page.entries()];if(!entries.length){done=true;break}
      for(const [key,value] of entries){after=key;totalRecords++;if(value.deleted){deletedRecords++;continue}if(counts[value.status]!==undefined)counts[value.status]++}
      if(entries.length<1000)done=true;
     }
-    return this.out({success:true,backfillComplete:!!(await this.state.storage.get("meta:backfill-complete")),backfillCursor:await this.state.storage.get<string>("meta:backfill-cursor")||"",sequence:await this.state.storage.get<number>("meta:sequence")||0,totalRecords,activeRecords:totalRecords-deletedRecords,deletedRecords,counts});
+    const reviewRows=await this.state.storage.list<any>({prefix:"review:",limit:1000});for(const item of reviewRows.values()){reviewQueueTotal++;if(item.status==="open")reviewQueueOpen++}
+    return this.out({success:true,backfillComplete:!!(await this.state.storage.get("meta:backfill-complete")),backfillCursor:await this.state.storage.get<string>("meta:backfill-cursor")||"",sequence:await this.state.storage.get<number>("meta:sequence")||0,totalRecords,activeRecords:totalRecords-deletedRecords,deletedRecords,counts,reviewQueue:{total:reviewQueueTotal,open:reviewQueueOpen,backfillComplete:!!(await this.state.storage.get("meta:review-backfill-complete"))}});
    }
    if(method==="POST"&&url.pathname==="/import"){
     const b=await request.json() as {items?:Array<{id:string;payload:unknown;status:"draft"|"review"|"published";updatedAt?:string;updatedBy?:string;version?:number}>;complete?:boolean;advanceCursor?:boolean};
@@ -56,6 +57,55 @@ export class UniversalStatusStore {
     // An empty final page is valid when the previous page contained exactly the batch limit.
     if(b.advanceCursor===true&&b.complete===true)await this.state.storage.put("meta:backfill-complete",true);
     return this.out({success:true,imported,skipped,backfillComplete:!!(await this.state.storage.get("meta:backfill-complete"))});
+   }
+   if(method==="POST"&&url.pathname==="/reviews/import"){
+    const b=await request.json() as {items?:Array<any>;complete?:boolean};const items=Array.isArray(b.items)?b.items:[];
+    if(items.length>250)return this.out({success:false,error:"REVIEW_IMPORT_BATCH_TOO_LARGE"},413);
+    let imported=0,skipped=0;
+    for(const item of items){
+     const id=String(item.id||"");
+     if(!/^r_[a-f0-9]{64}$/.test(id)||!["open","resolved","dismissed"].includes(String(item.status||"open")))return this.out({success:false,error:"INVALID_REVIEW_IMPORT_ITEM"},400);
+     const key="review:"+id,existing=await this.state.storage.get<any>(key);
+     if(existing){skipped++;continue}
+     const record={id,batchId:String(item.batch_id||item.batchId||""),questionId:item.question_id??item.questionId??null,source:item.source??{},payload:item.payload??{},reasons:Array.isArray(item.reasons)?item.reasons:[],status:String(item.status||"open"),createdAt:String(item.created_at||item.createdAt||new Date().toISOString()),updatedAt:String(item.updated_at||item.updatedAt||new Date().toISOString()),reviewedBy:item.reviewedBy||null,decision:item.decision||null};
+     await this.state.storage.put(key,record);imported++;
+    }
+    if(b.complete===true)await this.state.storage.put("meta:review-backfill-complete",true);
+    return this.out({success:true,imported,skipped,backfillComplete:!!(await this.state.storage.get("meta:review-backfill-complete"))});
+   }
+   if(method==="GET"&&url.pathname==="/reviews"){
+    const status=String(url.searchParams.get("status")||"open");if(!["open","resolved","dismissed"].includes(status))return this.out({success:false,error:"INVALID_REVIEW_STATUS"},400);
+    const limit=Math.max(1,Math.min(100,Number(url.searchParams.get("limit")||50))),after=String(url.searchParams.get("after")||"");
+    const rows=await this.state.storage.list<any>({prefix:"review:",limit:1000,...(after?{startAfter:"review:"+after}:{})});
+    const items=[...rows.values()].filter(item=>item.status===status).slice(0,limit);
+    const totalRows=await this.state.storage.list<any>({prefix:"review:",limit:1000});const total=[...totalRows.values()].filter(item=>item.status===status).length;
+    return this.out({success:true,items,nextCursor:items.length===limit?items[items.length-1].id:null,total,backfillComplete:!!(await this.state.storage.get("meta:review-backfill-complete"))});
+   }
+   if(method==="POST"&&url.pathname==="/reviews/decision"){
+    const b=await request.json() as {id?:string;mutationId?:string;decision?:string;reviewerId?:string;questionId?:string;correctedQuestion?:any};
+    const id=String(b.id||""),mutationId=String(b.mutationId||"");
+    if(!/^r_[a-f0-9]{64}$/.test(id)||!mutationId||mutationId.length>160||!["approve","dismiss"].includes(String(b.decision)))return this.out({success:false,error:"INVALID_REVIEW_DECISION"},400);
+    if(b.decision==="approve"&&(!/^q_[a-f0-9]{64}$/.test(String(b.questionId||""))||!b.correctedQuestion||typeof b.correctedQuestion!=="object"))return this.out({success:false,error:"CORRECTED_QUESTION_REQUIRED"},400);
+    const outcome=await this.state.storage.transaction(async()=>{
+     const idemKey="review-idem:"+mutationId,prior=await this.state.storage.get<any>(idemKey);if(prior)return {kind:"replayed",result:prior};
+     const key="review:"+id,record=await this.state.storage.get<any>(key);if(!record||record.status!=="open")return {kind:"missing"};
+     const now=new Date().toISOString(),status=b.decision==="approve"?"resolved":"dismissed";
+     const next={...record,status,updatedAt:now,reviewedBy:String(b.reviewerId||"admin"),decision:String(b.decision)};
+     const writes:Record<string,unknown>={[key]:next,[idemKey]:{id,status,questionId:b.decision==="approve"?b.questionId:null}};
+     if(b.decision==="approve"){
+      const questionId=String(b.questionId),questionKey="record:"+questionId,existing=await this.state.storage.get<UniversalStatusRecord>(questionKey);
+      if(!existing){
+       const payload={...b.correctedQuestion,id:questionId,status:"draft",reviewedAt:now,reviewedBy:String(b.reviewerId||"admin")};
+       const question:UniversalStatusRecord={id:questionId,payload,status:"draft",version:1,updatedAt:now,updatedBy:String(b.reviewerId||"admin")};
+       writes[questionKey]=question;
+       writes["outbox:d1:"+questionId]={store:"d1",id:questionId,payload,status:"draft",deleted:false,syncGitHub:true,version:1,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now};
+       writes["outbox:github:"+questionId]={store:"github",id:questionId,payload,status:"draft",deleted:false,version:1,updatedAt:now,updatedBy:String(b.reviewerId||"admin"),attempts:0,lastError:"",nextAttemptAt:now};
+      }
+     }
+     await this.state.storage.put(writes);return {kind:"saved",result:{id,status,questionId:b.decision==="approve"?b.questionId:null}};
+    });
+    if(outcome.kind==="missing")return this.out({success:false,error:"REVIEW_ITEM_NOT_OPEN"},409);
+    return this.out({success:true,replayed:outcome.kind==="replayed",...(outcome.result as object)});
    }
    if(method==="GET"&&url.pathname==="/events"){
     const after=Math.max(0,Number(url.searchParams.get("after")||0)),limit=Math.max(1,Math.min(200,Number(url.searchParams.get("limit")||100)));
