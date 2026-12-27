@@ -1,0 +1,37 @@
+name: Build Universal Admin Snapshot from GitHub Dataset
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "database/universal/build-admin-snapshot.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout master dataset
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build snapshot from canonical JSON (no D1 access)
+        run: node database/universal/build-admin-snapshot.mjs
+      - name: Commit GitHub Admin snapshot
+        run: |
+          if git diff --quiet -- data/bcs_db/dataset/universal_admin_questions.json; then
+            echo "Snapshot already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/bcs_db/dataset/universal_admin_questions.json
+          git commit -m "Build Universal Admin snapshot from canonical dataset"
+          git push
