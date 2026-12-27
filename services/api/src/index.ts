@@ -1511,6 +1511,7 @@ async function syncUniversalReviewGitHubOutbox(env:Env,limit=25){
  console.error("Universal GitHub Review snapshot sync deferred",lastError);
  return {processed:items.length,synced,failed,lastError:safeSyncError(lastError)};
 }
+// Universal Admin Draft/Review CRUD reads the GitHub Master snapshot and uses the Durable Object GitHub outbox; it does not read or mirror question records through D1.
 async function readUniversalAdminQuestion(env:Env,id:string,statuses:("draft"|"review"|"published")[]=["draft","review"]){
  let masterRecord:any=null;
  const snapshot=await readUniversalGitHubAdminSnapshot(env);
