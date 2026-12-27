@@ -1670,6 +1670,7 @@ export default {
     // and the GitHub writers still run regardless of that D1 failure.
     try{const backfill=await backfillUniversalStatusStore(env,250);console.log("Scheduled Universal DO backfill",JSON.stringify(backfill))}
     catch(error){console.error("Scheduled Universal DO backfill deferred",error instanceof Error?error.message:String(error))}
+    try{const rebuilt=await universalStatusCall(env,"/github-outbox/rebuild","POST",{limit:250});console.log("Scheduled GitHub snapshot outbox rebuild",JSON.stringify(rebuilt))}catch(error){console.error("Scheduled GitHub snapshot outbox rebuild deferred",error instanceof Error?error.message:String(error))}
     const questions=await syncUniversalStatusGitHubOutbox(env,25);
     try{const backfill=await backfillUniversalReviewQueue(env,250);console.log("Scheduled Universal Review queue backfill",JSON.stringify(backfill))}
     catch(error){console.error("Scheduled Universal Review queue backfill deferred",error instanceof Error?error.message:String(error))}
