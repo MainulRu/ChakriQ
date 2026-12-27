@@ -856,7 +856,7 @@ async function syncUniversalGitHubStatus(env:Env,limit=25){
  const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/bcs_preliminary_question_bank.json",api="https://api.github.com";
  const headers={authorization:"Bearer "+env.GITHUB_TOKEN,accept:"application/vnd.github+json","content-type":"application/json","x-github-api-version":"2022-11-28","user-agent":"ChakriQ-Status-Sync"};
  const identity=async(question:any)=>{
-  const norm=(value:any)=>String(value??"").normalize("NFKC").trim().replace(/\\s+/g," ").toLowerCase();
+  const norm=(value:any)=>String(value??"").normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase();
   const questionText=norm(question.question),images=(Array.isArray(question.question_image_paths)?question.question_image_paths:[]).map(norm).filter(Boolean).sort();
   if(!questionText&&!images.length)return null;
   const options=["option_a","option_b","option_c","option_d"].map(key=>norm(question[key])).sort();
@@ -888,7 +888,7 @@ async function syncUniversalGitHubStatus(env:Env,limit=25){
     if(blob.encoding!=="base64"||typeof blob.content!=="string")throw Error("GitHub blob content is not base64");
     encoded=blob.content;
    }
-   const bytes=Uint8Array.from(atob(encoded.replace(/\\s/g,"")),c=>c.charCodeAt(0));
+   const bytes=Uint8Array.from(atob(encoded.replace(/\s/g,"")),c=>c.charCodeAt(0));
    const original=new TextDecoder().decode(bytes),dataset=JSON.parse(original);
    if(!Array.isArray(dataset.questions))throw Error("Canonical GitHub JSON questions array is missing");
    const found=new Set<string>();
