@@ -1046,7 +1046,7 @@ async function universalReviewRequest(req:Request,env:Env){
  if(!canPerformUniversalReviewAction(actor,action))return respond(req,{success:false,message:"এই কাজটি করার জন্য আপনার নির্দিষ্ট Role Permission নেই।"},403);
  if(!["listDrafts","backfillStatusStore","setStatus","retryStatusMirror"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
  const {listReviewQueue,decideReviewItem}=await import("../../../database/universal/review-service.mjs");
- const authorize=async()=>canPerformUniversalReviewAction(actor,"list");
+ const authorize=async()=>canPerformUniversalReviewAction(actor,action);
  if(b.action==="list"){
   const status=String(b.status||"open"),limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):null;
   const items=await listReviewQueue(env.CONTENT_DB,{authorize,status,limit,after});
