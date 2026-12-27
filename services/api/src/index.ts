@@ -731,15 +731,6 @@ async function checkAnswer(req:Request,env:Env){
   try{previous=await firestoreGet(env,"users/"+encodeURIComponent(who.uid)+"/practiceAttempts/"+encodeURIComponent(attemptId))}
   catch(error){if(!(error instanceof Error)||error.message!=="FIRESTORE_READ_FAILED:429")throw error;await schema(env.OTP_DB);const saved=await env.OTP_DB.prepare("SELECT question_id,selected_option,correct_option,is_correct FROM mcq_practice_attempts WHERE id=? AND uid=?").bind(attemptId,who.uid).first<any>();if(saved){if(String(saved.question_id)!==id||String(saved.selected_option)!==selected)return respond(req,{success:false,message:"এই attempt ID অন্য উত্তরের জন্য ব্যবহৃত হয়েছে।"},409);return respond(req,{success:true,isCorrect:Number(saved.is_correct)===1,correctOption:String(saved.correct_option||""),historyStore:"cloudflare",attemptId})}}
   if(previous){if(fsString(previous,"questionId")!==id||fsString(previous,"selectedOption")!==selected)return respond(req,{success:false,message:"এই attempt ID অন্য উত্তরের জন্য ব্যবহৃত হয়েছে।"},409);return respond(req,{success:true,isCorrect:previous.fields?.isCorrect?.booleanValue===true,correctOption:fsString(previous,"correctOption"),historyStore:"firebase",attemptId})}
-  stage="subscription-read";
-  const premium=await premiumState(env,who.uid);
-  stage="feature-policy-read";
-  const policy=await featurePolicy(env);
-  if(!premium){
-   stage="daily-quota-write";
-   const quota=await consumeFreeMcq(env,who.uid,policy.dailyMcqLimit);
-   if(!quota.allowed)return respond(req,{success:false,code:"DAILY_LIMIT_REACHED",message:"আজকের Free MCQ সীমা শেষ। Premium নিলে আনলিমিটেড অনুশীলন করতে পারবেন।"},429);
-  }
   stage="question-read";
   let question:any,universalPayload:any=null;
   if(/^q_[a-f0-9]{64}$/.test(id)){
@@ -773,6 +764,15 @@ async function checkAnswer(req:Request,env:Env){
   }
 
   if(!["A","B","C","D"].includes(correct))return respond(req,{success:false,message:"এই প্রশ্নের উত্তর এখনো নিরাপদভাবে সংরক্ষিত হয়নি।"},409);
+  stage="subscription-read";
+  const premium=await premiumState(env,who.uid);
+  stage="feature-policy-read";
+  const policy=await featurePolicy(env);
+  if(!premium){
+   stage="daily-quota-write";
+   const quota=await consumeFreeMcq(env,who.uid,policy.dailyMcqLimit);
+   if(!quota.allowed)return respond(req,{success:false,code:"DAILY_LIMIT_REACHED",message:"আজকের Free MCQ সীমা শেষ। Premium নিলে আনলিমিটেড অনুশীলন করতে পারবেন।"},429);
+  }
   const isCorrect=selected===correct;
   stage="practice-attempt-auth";
   const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT) as any;
