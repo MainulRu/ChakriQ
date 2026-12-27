@@ -1181,7 +1181,7 @@ async function universalReviewRequest(req:Request,env:Env){
   try{
    await ensureUniversalReviewSchema(env.CONTENT_DB);
    const items=await listReviewQueue(env.CONTENT_DB,{authorize,status,limit,after});
-   if(env.UNIVERSAL_STATUS&&items.length){try{await universalStatusCall(env,"/reviews/import","POST",{items,complete:false})}catch(error){console.error("Universal Review queue DO mirror deferred",error)}}
+   if(env.UNIVERSAL_STATUS&&items.length){try{await universalStatusCall(env,"/reviews/import","POST",{items,complete:items.length<limit})}catch(error){console.error("Universal Review queue DO mirror deferred",error)}}
    return respond(req,{success:true,items,nextCursor:items.length===limit?items[items.length-1].id:null,statusStore:"D1"});
   }catch(error){
    console.error("Universal D1 Review queue unavailable",error);
@@ -1583,7 +1583,7 @@ async function universalStatusDiagnosticsRequest(req:Request,env:Env){
    if(!replicaCounts[store])replicaCounts[store]={};
    replicaCounts[store][status]=(replicaCounts[store][status]||0)+1;
   }
-  return respond(req,{success:true,configured:true,source:"Cloudflare Durable Object",backfill:{complete:meta.backfillComplete===true,cursor:String(meta.backfillCursor||""),sequence:Number(meta.sequence||0)},records:{total:Number(meta.totalRecords||0),active:Number(meta.activeRecords||0),deleted:Number(meta.deletedRecords||0),draft:Number(meta.counts?.draft||0),review:Number(meta.counts?.review||0),published:Number(meta.counts?.published||0)},replicas:{total:(replicas.items||[]).length,counts:replicaCounts},pendingD1Mirror:{sampleCount:(outbox.items||[]).length,hasMore:outbox.hasMore===true,sampleLimit:100},pendingGitHubSnapshot:{sampleCount:(githubOutbox.items||[]).length,hasMore:githubOutbox.hasMore===true,sampleLimit:100}});
+  return respond(req,{success:true,configured:true,source:"Cloudflare Durable Object",backfill:{complete:meta.backfillComplete===true,cursor:String(meta.backfillCursor||""),sequence:Number(meta.sequence||0)},records:{total:Number(meta.totalRecords||0),active:Number(meta.activeRecords||0),deleted:Number(meta.deletedRecords||0),draft:Number(meta.counts?.draft||0),review:Number(meta.counts?.review||0),published:Number(meta.counts?.published||0)},replicas:{total:(replicas.items||[]).length,counts:replicaCounts},pendingD1Mirror:{sampleCount:(outbox.items||[]).length,hasMore:outbox.hasMore===true,sampleLimit:100},pendingGitHubSnapshot:{sampleCount:(githubOutbox.items||[]).length,hasMore:githubOutbox.hasMore===true,sampleLimit:100},reviewQueue:{total:Number(meta.reviewQueue?.total||0),open:Number(meta.reviewQueue?.open||0),backfillComplete:meta.reviewQueue?.backfillComplete===true}});
  }catch(error){
   console.error("UNIVERSAL_STATUS_DIAGNOSTICS_FAILED",error instanceof Error?error.message:String(error));
   return respond(req,{success:false,message:"Durable Object-এর Diagnostics পড়া যায়নি।"},503);
