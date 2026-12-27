@@ -88,7 +88,10 @@ export async function persistBcsBatch(db,{batchId,sourceFiles,results,approval,n
           if(existing.identity_hash!==identityHash)throw new Error('Existing question identity hash does not match its canonical ID');
           let original;
           try{original=JSON.parse(existing.payload_json)}catch{throw new Error('Existing question payload is invalid JSON')}
-          payload={...original,examHistory:uniqueUnion(original.examHistory,record.examHistory),sourceRefs:uniqueUnion(original.sourceRefs,record.sourceRefs)};
+          const fill=(a,b)=>a==null||a===''?b:a;
+          const questionImages=uniqueUnion(original.questionImages,record.questionImages);
+          const explanationImages=uniqueUnion(original.explanationImages,record.explanationImages);
+          payload={...original,subjectEn:fill(original.subjectEn,record.subjectEn),subjectBn:fill(original.subjectBn,record.subjectBn),chapterId:fill(original.chapterId,record.chapterId),chapterNo:fill(original.chapterNo,record.chapterNo),chapterName:fill(original.chapterName,record.chapterName),topicNo:fill(original.topicNo,record.topicNo),topicName:fill(original.topicName,record.topicName),topic:fill(original.topic,record.topic),explanation:fill(original.explanation,record.explanation),chapterIds:uniqueUnion(original.chapterIds,record.chapterIds),topicIds:uniqueUnion(original.topicIds,record.topicIds),questionImages,explanationImages,hasQuestionImage:questionImages.length>0,hasExplanationImage:explanationImages.length>0,hasImage:questionImages.length+explanationImages.length>0,sources:uniqueUnion(original.sources,record.sources),examHistory:uniqueUnion(original.examHistory,record.examHistory),sourceRefs:uniqueUnion(original.sourceRefs,record.sourceRefs)};
           status=existing.status;
           payload.status=status;
         }
