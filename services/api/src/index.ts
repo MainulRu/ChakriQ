@@ -130,7 +130,7 @@ async function publicContentListRequest(req:Request,env:Env){
  if(!["jobCirculars","notices","modelTests"].includes(collection))return respond(req,{success:false,message:"কনটেন্টের ধরন সঠিক নয়।"},400);
  try{
   await ensureContentSchema(env);
-  if(collection==="modelTests"){const state=await env.CONTENT_DB.prepare("SELECT complete FROM dashboard_content_sync_state WHERE collection_name=?").bind(collection).first<{complete:number}>();if(Number(state?.complete)!==1)return respond(req,{success:false,message:"Model Test-এর D1 ব্যাকফিল সম্পূর্ণ নয়।"},503)}
+  if(collection==="modelTests"||collection==="notices"){const state=await env.CONTENT_DB.prepare("SELECT complete FROM dashboard_content_sync_state WHERE collection_name=?").bind(collection).first<{complete:number}>();if(Number(state?.complete)!==1)return respond(req,{success:false,message:collection==="modelTests"?"Model Test-এর D1 ব্যাকফিল সম্পূর্ণ নয়।":"Notice-এর D1 ব্যাকফিল সম্পূর্ণ নয়।"},503)}
   const result=await env.CONTENT_DB.prepare("SELECT document_id,payload_json FROM dashboard_content_items WHERE collection_name=? AND status='published' ORDER BY updated_at DESC LIMIT 100").bind(collection).all<any>();
   const items=(result.results||[]).map((row:any)=>{let payload:any={};try{payload=JSON.parse(row.payload_json)}catch{return null}const data=payload?.fields?decodeFirestoreFields(payload.fields):payload;return {id:String(row.document_id),...data,status:"published"}}).filter(Boolean);
   return respond(req,{success:true,source:"cloudflare-d1",items});
