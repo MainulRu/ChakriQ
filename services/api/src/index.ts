@@ -196,17 +196,26 @@ function bcsHomeSubjectId(label:string){
  if(["মানসিক দক্ষতা","mental ability"].includes(value))return"mental";
  return"other";
 }
+let cachedBcsDataset:any=null,cachedBcsDatasetUntil=0,bcsDatasetLoad:Promise<any>|null=null;
 async function fetchCanonicalBcsDataset(){
- const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/bcs_preliminary_question_bank.json";
- const response=await fetch(url,{headers:{accept:"application/json"}});
- if(!response.ok)throw Error("GITHUB_BCS_DATASET_READ_FAILED:"+response.status);
- const dataset=await response.json() as any;
- if(!Array.isArray(dataset?.exams)||dataset.exams.length!==41||!Array.isArray(dataset?.taxonomy)||dataset.taxonomy.length!==10||!Array.isArray(dataset?.questions)||dataset.questions.length!==5350)throw Error("GITHUB_BCS_DATASET_INVALID");
- return dataset;
+ if(cachedBcsDataset&&cachedBcsDatasetUntil>Date.now())return cachedBcsDataset;
+ if(bcsDatasetLoad)return bcsDatasetLoad;
+ bcsDatasetLoad=(async()=>{
+  const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/bcs_preliminary_question_bank.json";
+  const response=await fetch(url,{headers:{accept:"application/json"}});
+  if(!response.ok)throw Error("GITHUB_BCS_DATASET_READ_FAILED:"+response.status);
+  const dataset=await response.json() as any;
+  if(!Array.isArray(dataset?.exams)||dataset.exams.length!==41||!Array.isArray(dataset?.taxonomy)||dataset.taxonomy.length!==10||!Array.isArray(dataset?.questions)||dataset.questions.length!==5350)throw Error("GITHUB_BCS_DATASET_INVALID");
+  cachedBcsDataset=dataset;cachedBcsDatasetUntil=Date.now()+300000;
+  return dataset;
+ })();
+ try{return await bcsDatasetLoad}catch(error){cachedBcsDataset=null;cachedBcsDatasetUntil=0;throw error}finally{bcsDatasetLoad=null}
 }
+let cachedPublishedQuestionDocs:{projectId:string;until:number;docs:any[]}|null=null;
 async function firestorePublishedQuestionDocs(env:Env){
- const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT||"{}") as any;
- const base="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/questions";
+ const sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT||"{}") as any,projectId=String(sa.project_id||"");
+ if(cachedPublishedQuestionDocs?.projectId===projectId&&cachedPublishedQuestionDocs.until>Date.now())return cachedPublishedQuestionDocs.docs;
+ const access=await admin(env),base="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(projectId)+"/databases/(default)/documents/questions";
  let pageToken="",docs:any[]=[];
  for(let page=0;page<10;page++){
   const url=base+"?pageSize=1000"+(pageToken?"&pageToken="+encodeURIComponent(pageToken):"");
@@ -215,9 +224,10 @@ async function firestorePublishedQuestionDocs(env:Env){
   const data=await response.json() as any;
   docs.push(...(Array.isArray(data.documents)?data.documents:[]).filter((doc:any)=>doc?.fields?.status?.stringValue==="published"&&doc?.fields?.answerKeySeparated?.booleanValue===true));
   pageToken=String(data.nextPageToken||"");
-  if(!pageToken)return docs;
+  if(!pageToken){cachedPublishedQuestionDocs={projectId,until:Date.now()+60000,docs};return docs}
  }
  if(pageToken)throw Error("FIRESTORE_PUBLISHED_QUESTIONS_SCAN_LIMIT");
+ cachedPublishedQuestionDocs={projectId,until:Date.now()+60000,docs};
  return docs;
 }
 function mapPublishedFirestoreQuestion(doc:any){
