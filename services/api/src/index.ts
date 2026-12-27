@@ -732,7 +732,7 @@ async function checkAnswer(req:Request,env:Env){
   if(d1Previous){if(String(d1Previous.question_id)!==id||String(d1Previous.selected_option)!==selected)return respond(req,{success:false,message:"এই attempt ID অন্য উত্তরের জন্য ব্যবহৃত হয়েছে।"},409);return respond(req,{success:true,isCorrect:Number(d1Previous.is_correct)===1,correctOption:String(d1Previous.correct_option||""),historyStore:"cloudflare",attemptId})}
   let previous:any=null;
   try{previous=await firestoreGet(env,"users/"+encodeURIComponent(who.uid)+"/practiceAttempts/"+encodeURIComponent(attemptId))}
-  catch(error){if(!(error instanceof Error)||error.message!=="FIRESTORE_READ_FAILED:429")throw error}
+  catch(error){if(!isFirestoreAvailabilityError(error))throw error}
   if(previous){if(fsString(previous,"questionId")!==id||fsString(previous,"selectedOption")!==selected)return respond(req,{success:false,message:"এই attempt ID অন্য উত্তরের জন্য ব্যবহৃত হয়েছে।"},409);return respond(req,{success:true,isCorrect:previous.fields?.isCorrect?.booleanValue===true,correctOption:fsString(previous,"correctOption"),historyStore:"firebase",attemptId})}
   stage="question-read";
   let question:any,universalPayload:any=null;
@@ -763,7 +763,7 @@ async function checkAnswer(req:Request,env:Env){
   if(universalPayload)correct=String(universalPayload.answer||"");
   else{
    try{answer=await firestoreGet(env,"questionAnswers/"+encodeURIComponent(id));correct=fsString(answer,"correctOptionKey")}
-   catch(error){if(!(error instanceof Error)||error.message!=="FIRESTORE_READ_FAILED:429")throw error;correct=await d1Answer(env,id)}
+   catch(error){if(!isFirestoreAvailabilityError(error))throw error;correct=await d1Answer(env,id)}
   }
 
   if(!["A","B","C","D"].includes(correct))return respond(req,{success:false,message:"এই প্রশ্নের উত্তর এখনো নিরাপদভাবে সংরক্ষিত হয়নি।"},409);
