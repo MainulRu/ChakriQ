@@ -5,12 +5,14 @@ import { UniversalStatusStore } from "../services/api/src/universal-status.ts";
 function makeStore() {
   const values = new Map();
   let transactionTail = Promise.resolve();
+  let transactionValues = null;
   const storage = {
-    async get(key) { return values.get(key); },
+    async get(key) { return (transactionValues || values).get(key); },
     async put(key, value) {
+      const target = transactionValues || values;
       if (typeof key === "object" && key !== null) {
-        for (const [name, item] of Object.entries(key)) values.set(name, item);
-      } else values.set(key, value);
+        for (const [name, item] of Object.entries(key)) target.set(name, item);
+      } else target.set(key, value);
     },
     async transaction(callback) {
       let release;
@@ -18,20 +20,16 @@ function makeStore() {
       transactionTail = new Promise(resolve => { release = resolve; });
       await previous;
       const staged = new Map(values);
-      const txn = {
-        async get(key) { return staged.get(key); },
-        async put(key, value) {
-          if (typeof key === "object" && key !== null) {
-            for (const [name, item] of Object.entries(key)) staged.set(name, item);
-          } else staged.set(key, value);
-        }
-      };
+      transactionValues = staged;
       try {
-        const result = await callback(txn);
+        const result = await callback();
         values.clear();
         for (const [key, value] of staged) values.set(key, value);
         return result;
-      } finally { release(); }
+      } finally {
+        transactionValues = null;
+        release();
+      }
     },
     async delete(key) { return values.delete(key); },
     async list(options = {}) {
@@ -254,4 +252,34 @@ test("concurrent mutations with the same expected version allow only one winner"
   assert.ok(["first edit", "second edit"].includes(record.payload.question));
   const events = await store.fetch(new Request("https://do/events?after=0&limit=10"));
   assert.equal((await events.json()).sequence, 2);
+});
+
+
+test("concurrent edit, status change, and delete mutations share one version guard", async () => {
+  for (const [label, firstPath, firstBody, secondPath, secondBody] of [
+    ["edit versus verify", "/record", { payload: { question: "edited" } }, "/record", { payload: { question: "verified" } }],
+    ["edit versus status", "/record", { payload: { question: "edited" } }, "/status", { status: "review" }],
+    ["edit versus delete", "/record", { payload: { question: "edited" } }, "/delete", {}]
+  ]) {
+    const { store } = makeStore();
+    const id = "q_" + (label === "edit versus verify" ? "1" : label === "edit versus status" ? "2" : "3").repeat(64);
+    const create = await store.fetch(new Request("https://do/record", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id, mutationId: label + "-create", payload: { question: "initial" }, status: "draft" })
+    }));
+    assert.equal(create.status, 200);
+    const mutate = (path, body, mutationId) => store.fetch(new Request("https://do" + path, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id, mutationId, expectedVersion: 1, ...body })
+    }));
+    const responses = await Promise.all([
+      mutate(firstPath, firstBody, label + "-a"),
+      mutate(secondPath, secondBody, label + "-b")
+    ]);
+    assert.deepEqual(responses.map(response => response.status).sort(), [200, 409], label);
+    const record = (await (await store.fetch(new Request("https://do/record?id=" + id))).json()).record;
+    assert.equal(record.version, 2, label);
+    const events = await store.fetch(new Request("https://do/events?after=0&limit=10"));
+    assert.equal((await events.json()).sequence, 2, label);
+  }
 });
