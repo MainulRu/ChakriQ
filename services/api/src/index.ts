@@ -1055,6 +1055,63 @@ async function syncUniversalStatusOutbox(env:Env,limit=25){
  }
  return {processed:items.length,synced,failed};
 }
+async function readUniversalGitHubAdminSnapshot(env:Env){
+ const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_admin_questions.json";
+ const response=await fetch(url,{headers:{"cache-control":"no-cache"}});
+ if(response.status===404)return {schemaVersion:1,questions:[]};
+ if(!response.ok)throw new Error("GITHUB_ADMIN_SNAPSHOT_READ_FAILED:"+response.status);
+ const snapshot=await response.json() as any;
+ if(!snapshot||!Array.isArray(snapshot.questions))throw new Error("GITHUB_ADMIN_SNAPSHOT_INVALID");
+ return snapshot;
+}
+async function syncUniversalStatusGitHubOutbox(env:Env,limit=25){
+ if(!env.UNIVERSAL_STATUS||!env.GITHUB_TOKEN)return {processed:0,synced:0,failed:0,skipped:true};
+ const page=await universalStatusCall(env,"/github-outbox?limit="+Math.max(1,Math.min(100,limit))),items=Array.isArray(page.items)?page.items:[];
+ if(!items.length)return {processed:0,synced:0,failed:0};
+ const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/universal_admin_questions.json",api="https://api.github.com";
+ const headers={authorization:"Bearer "+env.GITHUB_TOKEN,accept:"application/vnd.github+json","content-type":"application/json","x-github-api-version":"2022-11-28","user-agent":"ChakriQ-Admin-Snapshot"};
+ let synced=0,failed=0,lastError="";
+ for(let attempt=0;attempt<3;attempt++){
+  try{
+   const get=await fetch(api+"/repos/"+repo+"/contents/"+path+"?ref=main",{headers});
+   let file:any=null,snapshot:any={schemaVersion:1,updatedAt:new Date().toISOString(),questions:[]};
+   if(get.status!==404){
+    if(!get.ok)throw new Error("GitHub admin snapshot read HTTP "+get.status);
+    file=await get.json() as any;let encoded=String(file.content||"");
+    if(!encoded.trim()){
+     const blobResponse=await fetch(api+"/repos/"+repo+"/git/blobs/"+file.sha,{headers});
+     if(!blobResponse.ok)throw new Error("GitHub admin snapshot blob read HTTP "+blobResponse.status);
+     const blob=await blobResponse.json() as any;
+     if(blob.encoding!=="base64"||typeof blob.content!=="string")throw new Error("GitHub admin snapshot blob is invalid");
+     encoded=blob.content;
+    }
+    const bytes=Uint8Array.from(atob(encoded.replace(/\s/g,"")),c=>c.charCodeAt(0));
+    snapshot=JSON.parse(new TextDecoder().decode(bytes));
+    if(!snapshot||!Array.isArray(snapshot.questions))throw new Error("GitHub admin snapshot schema is invalid");
+   }
+   const byId=new Map<string,any>((snapshot.questions||[]).map((x:any)=>[String(x.id),x]));
+   for(const item of items){
+    const id=String(item.id||""),version=Number(item.version||0),prior=byId.get(id);
+    if(!/^q_[a-f0-9]{64}$/.test(id)||!Number.isFinite(version))continue;
+    if(prior&&(Number(prior.version||0)>version||(Number(prior.version||0)===version&&String(prior.updatedAt||"")>String(item.updatedAt||""))))continue;
+    byId.set(id,{id,status:item.deleted?"deleted":String(item.status),version,updatedAt:String(item.updatedAt||new Date().toISOString()),updatedBy:String(item.updatedBy||"system"),deleted:item.deleted===true,payload:item.payload??prior?.payload??null});
+   }
+   snapshot={schemaVersion:1,updatedAt:new Date().toISOString(),questions:[...byId.values()].sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)))};
+   const serialized=JSON.stringify(snapshot,null,2)+"\n",bytes=new TextEncoder().encode(serialized);let binary="";
+   for(const byte of bytes)binary+=String.fromCharCode(byte);
+   const put=await fetch(api+"/repos/"+repo+"/contents/"+path,{method:"PUT",headers,body:JSON.stringify({message:"Sync Universal Admin question payload snapshot",content:btoa(binary),...(file?.sha?{sha:file.sha}:{}),branch:"main"})});
+   if(!put.ok){const status=put.status,detail=(await put.text()).slice(0,300);if((status===409||status===422)&&attempt<2)continue;throw new Error("GitHub admin snapshot write HTTP "+status+": "+detail)}
+   for(const item of items){
+    try{await universalStatusCall(env,"/github-outbox/ack","POST",{id:item.id,version:item.version});await universalStatusCall(env,"/replica","POST",{store:"github",id:item.id,version:item.version,status:"synced",error:""});synced++}
+    catch(error){failed++;console.error("Universal GitHub snapshot ack deferred",item.id,error)}
+   }
+   return {processed:items.length,synced,failed};
+  }catch(error){lastError=error instanceof Error?error.message:String(error);if(attempt===2)break}
+ }
+ for(const item of items){try{await universalStatusCall(env,"/github-outbox/fail","POST",{id:item.id,version:item.version,error:lastError})}catch{}failed++}
+ console.error("Universal GitHub full-payload snapshot sync deferred",lastError);
+ return {processed:items.length,synced,failed,lastError:safeSyncError(lastError)};
+}
 async function readUniversalAdminQuestion(env:Env,id:string,statuses:("draft"|"review"|"published")[]=["draft","review"]){
  if(env.UNIVERSAL_STATUS){
   const current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
@@ -1077,7 +1134,7 @@ async function universalReviewRequest(req:Request,env:Env){
  const b=await body(req);
  const action=String(b.action||"");
  if(!canPerformUniversalReviewAction(actor,action))return respond(req,{success:false,message:"এই কাজটি করার জন্য আপনার নির্দিষ্ট Role Permission নেই।"},403);
- if(!["listDrafts","backfillStatusStore","setStatus","retryStatusMirror"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
+ if(!["listDrafts","backfillStatusStore","setStatus","retryStatusMirror","updateDraft","deleteDraft","verifyDraft","verifyPublished","publishDraft"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
  const {listReviewQueue,decideReviewItem}=await import("../../../database/universal/review-service.mjs");
  const authorize=async()=>canPerformUniversalReviewAction(actor,action);
  if(b.action==="list"){
@@ -1087,24 +1144,30 @@ async function universalReviewRequest(req:Request,env:Env){
  }
  if(b.action==="listDrafts"){
   const limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):"";
-  const meta=env.UNIVERSAL_STATUS?await universalStatusCall(env,"/meta"):null;
+  let meta:any=null;
+  if(env.UNIVERSAL_STATUS){try{meta=await universalStatusCall(env,"/meta")}catch(error){console.error("Universal status metadata unavailable for Draft list",error)}}
   if(meta?.backfillComplete){
    const page=await universalStatusCall(env,"/records?status=draft,review&limit="+limit+"&after="+encodeURIComponent(after));
    const items=(page.items||[]).map((record:any)=>({id:record.id,payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version}));
    return respond(req,{success:true,items,nextCursor:page.nextCursor,total:Number(meta.counts?.draft||0)+Number(meta.counts?.review||0),statusStore:"Durable Object",backfillComplete:true});
   }
-  await ensureUniversalReviewSchema(env.CONTENT_DB);
   try{
+   await ensureUniversalReviewSchema(env.CONTENT_DB);
    const rows=await env.CONTENT_DB.prepare("SELECT id,payload_json,status,created_at,updated_at FROM universal_questions WHERE status IN ('draft','review') AND id>? ORDER BY id LIMIT ?").bind(after,limit).all<{id:string,payload_json:string,status:string,created_at:string,updated_at:string}>();
    const items=(rows.results||[]).map(row=>{let payload:any={};try{payload=JSON.parse(row.payload_json)}catch{}return{id:row.id,payload,status:row.status,createdAt:row.created_at,updatedAt:row.updated_at}});
    const total=await env.CONTENT_DB.prepare("SELECT COUNT(*) AS count FROM universal_questions WHERE status IN ('draft','review')").first<{count:number}>();
    return respond(req,{success:true,items,nextCursor:items.length===limit?items[items.length-1].id:null,total:Number(total?.count||0),statusStore:"D1 (backfill pending)",backfillComplete:false});
   }catch(error){
-   if(!env.UNIVERSAL_STATUS)throw error;
-   const page=await universalStatusCall(env,"/records?status=draft,review&limit="+limit+"&after="+encodeURIComponent(after));
-   const items=(page.items||[]).map((record:any)=>({id:record.id,payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version}));
-   const meta=await universalStatusCall(env,"/meta");
-   return respond(req,{success:true,items,nextCursor:page.nextCursor||null,total:Number(meta.counts?.draft||0)+Number(meta.counts?.review||0),statusStore:"Durable Object (D1 unavailable)",backfillComplete:!!meta.backfillComplete,partial:!meta.backfillComplete});
+   console.error("Universal D1 Draft list unavailable",error);
+   let durable:any[]=[];
+   if(env.UNIVERSAL_STATUS){try{const page=await universalStatusCall(env,"/records?status=draft,review&limit=100&after="+encodeURIComponent(after));durable=page.items||[]}catch(e){console.error("Universal Durable Object Draft list unavailable",e)}}
+   let snapshot:any={questions:[]};
+   try{snapshot=await readUniversalGitHubAdminSnapshot(env)}catch(e){console.error("Universal GitHub admin snapshot unavailable",e)}
+   const merged=new Map<string,any>();
+   for(const record of snapshot.questions||[]){if(record.deleted||!["draft","review"].includes(String(record.status))||String(record.id)<=after)continue;merged.set(String(record.id),{id:record.id,payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version,source:"GitHub snapshot"})}
+   for(const record of durable){if(record.deleted||!["draft","review"].includes(String(record.status)))continue;merged.set(String(record.id),{id:record.id,payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version,source:"Durable Object"})}
+   const all=[...merged.values()].sort((a,b)=>String(a.id).localeCompare(String(b.id))),items=all.slice(0,limit);
+   return respond(req,{success:true,items,nextCursor:all.length>limit?items[items.length-1]?.id||null:null,total:all.length,statusStore:durable.length?"Durable Object + GitHub snapshot":"GitHub snapshot",backfillComplete:meta?.backfillComplete===true,partial:meta?.backfillComplete!==true});
   }
  }
  if(b.action==="backfillStatusStore"){
