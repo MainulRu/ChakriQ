@@ -543,7 +543,8 @@ async function adminProgressRecoveryConflictListRequest(req:Request,env:Env){
    if(keys.some(key=>String(expected[key]??"")!==String(before[key]??"")))return respond(req,{success:false,message:"তুলনার পর Firebase রেকর্ড বদলেছে। আবার তুলনা করুন; কোনো পরিবর্তন হয়নি।"},409);
   }
   const actionId="recovery_"+crypto.randomUUID(),now=Date.now();
-  await env.OTP_DB.prepare("INSERT INTO student_progress_recovery_actions(id,conflict_id,uid,attempt_id,decision,actor_uid,before_json,after_json,status,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)").bind(actionId,id,String(conflict.uid),String(conflict.attempt_id),decision,actor.uid,JSON.stringify(before),JSON.stringify(decision==="keep_d1"?target:before),"started",now).run();
+  const reservation=await env.OTP_DB.prepare("INSERT INTO student_progress_recovery_actions(id,conflict_id,uid,attempt_id,decision,actor_uid,before_json,after_json,status,created_at) SELECT ?,?,?,?,?,?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM student_progress_recovery_actions WHERE conflict_id=? AND status IN ('started','unknown','completed'))").bind(actionId,id,String(conflict.uid),String(conflict.attempt_id),decision,actor.uid,JSON.stringify(before),JSON.stringify(decision==="keep_d1"?target:before),"started",now,id).run();
+  if(!Number(reservation.meta?.changes||0))return respond(req,{success:false,message:"এই Conflict-এর Apply ইতিমধ্যে চলছে, সম্পন্ন হয়েছে অথবা ফল অনিশ্চিত। Audit History যাচাই করুন; পুনরায় লেখা হয়নি।"},409);
   if(decision==="keep_firebase"){
    await env.OTP_DB.prepare("UPDATE student_progress_recovery_actions SET status='completed',completed_at=? WHERE id=?").bind(Date.now(),actionId).run();
    return respond(req,{success:true,applied:false,decision,actionId,message:"Firebase তথ্য রাখা হয়েছে। মূল ডেটা পরিবর্তন হয়নি; Audit Record তৈরি হয়েছে।"});
