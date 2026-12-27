@@ -489,6 +489,13 @@ async function adminProgressRecoveryConflictListRequest(req:Request,env:Env){
  if(!actor?.admin||!(actor.role==="super_admin"||actor.role==="admin"||actor.email==="mainul.ru.ac.bd@gmail.com"))return respond(req,{success:false,message:"Conflict report দেখার অনুমতি নেই।"},403);
  await schema(env.OTP_DB);
  const body=await req.json().catch(()=>({})) as any;
+ if(body.action==="history"){
+  const id=String(body.id||"").trim();if(!id||id.length>512)return respond(req,{success:false,message:"সঠিক Conflict ID দিন।"},400);
+  const conflict=await env.OTP_DB.prepare("SELECT id FROM student_progress_recovery_conflicts WHERE id=?").bind(id).first<any>();
+  if(!conflict)return respond(req,{success:false,message:"Conflict পাওয়া যায়নি।"},404);
+  const audit=await env.OTP_DB.prepare("SELECT id,decision,actor_uid,before_json,after_json,status,error,created_at,completed_at FROM student_progress_recovery_actions WHERE conflict_id=? ORDER BY created_at DESC LIMIT 20").bind(id).all<any>();
+  return respond(req,{success:true,rows:audit.results||[],source:"Cloudflare D1 audit ledger",limit:20});
+ }
  if(body.action==="compare"){
   const id=String(body.id||"").trim();if(!id||id.length>512)return respond(req,{success:false,message:"সঠিক Conflict ID দিন।"},400);
   try{
@@ -565,7 +572,7 @@ async function adminProgressRecoveryConflictListRequest(req:Request,env:Env){
   const result=await env.OTP_DB.prepare("UPDATE student_progress_recovery_conflicts SET reviewed_at=?,reviewed_by=? WHERE id=? AND reviewed_at IS NULL").bind(Math.floor(Date.now()/1000),actor.uid,id).run();
   return respond(req,{success:true,reviewed:Number(result.meta?.changes||0)>0,message:Number(result.meta?.changes||0)>0?"Conflict পর্যালোচিত হিসেবে চিহ্নিত হয়েছে।":"Conflict আগে থেকেই পর্যালোচিত অথবা পাওয়া যায়নি।"});
  }
- const rows=await env.OTP_DB.prepare("SELECT id,attempt_id AS attemptId,question_id AS questionId,reason,created_at AS createdAt,reviewed_at AS reviewedAt,reviewed_by AS reviewedBy,resolution,resolved_at AS resolvedAt,resolved_by AS resolvedBy,resolution_note AS resolutionNote,(SELECT status FROM student_progress_recovery_actions a WHERE a.conflict_id=student_progress_recovery_conflicts.id ORDER BY a.created_at DESC LIMIT 1) AS lastActionStatus,(SELECT decision FROM student_progress_recovery_actions a WHERE a.conflict_id=student_progress_recovery_conflicts.id ORDER BY a.created_at DESC LIMIT 1) AS lastActionDecision,(SELECT created_at FROM student_progress_recovery_actions a WHERE a.conflict_id=student_progress_recovery_conflicts.id ORDER BY a.created_at DESC LIMIT 1) AS lastActionAt FROM student_progress_recovery_conflicts ORDER BY CASE WHEN reviewed_at IS NULL THEN 0 ELSE 1 END,created_at DESC LIMIT 50").all<any>();
+ const rows=await env.OTP_DB.prepare("SELECT id,attempt_id AS attemptId,question_id AS questionId,reason,created_at AS createdAt,reviewed_at AS reviewedAt,reviewed_by AS reviewedBy,resolution,resolved_at AS resolvedAt,resolved_by AS resolvedBy,resolution_note AS resolutionNote,(SELECT status FROM student_progress_recovery_actions a WHERE a.conflict_id=student_progress_recovery_conflicts.id ORDER BY a.created_at DESC LIMIT 1) AS lastActionStatus,(SELECT decision FROM student_progress_recovery_actions a WHERE a.conflict_id=student_progress_recovery_conflicts.id ORDER BY a.created_at DESC LIMIT 1) AS lastActionDecision,(SELECT created_at FROM student_progress_recovery_actions a WHERE a.conflict_id=student_progress_recovery_conflicts.id ORDER BY a.created_at DESC LIMIT 1) AS lastActionAt,(SELECT actor_uid FROM student_progress_recovery_actions a WHERE a.conflict_id=student_progress_recovery_conflicts.id ORDER BY a.created_at DESC LIMIT 1) AS lastActionActor,(SELECT error FROM student_progress_recovery_actions a WHERE a.conflict_id=student_progress_recovery_conflicts.id ORDER BY a.created_at DESC LIMIT 1) AS lastActionError,(SELECT completed_at FROM student_progress_recovery_actions a WHERE a.conflict_id=student_progress_recovery_conflicts.id ORDER BY a.created_at DESC LIMIT 1) AS lastActionCompletedAt FROM student_progress_recovery_conflicts ORDER BY CASE WHEN reviewed_at IS NULL THEN 0 ELSE 1 END,created_at DESC LIMIT 50").all<any>();
  return respond(req,{success:true,rows:rows.results||[],source:"Cloudflare D1",limit:50});
 }
 
