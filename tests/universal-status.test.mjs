@@ -404,3 +404,46 @@ test("GitHub payload outbox retains deleted tombstones and retries failures", as
   const deferred = await store.fetch(new Request("https://do/github-outbox?limit=10"));
   assert.equal((await deferred.json()).items.length, 0);
 });
+
+test("Review queue can be imported, listed, decided, and creates a Draft in Durable Object", async () => {
+  const { store } = makeStore();
+  const id = "r_" + "5".repeat(64);
+  const review = {
+    id, batch_id: "batch-1", question_id: null,
+    source: { examSlug: "exam-1", questionNumber: "7" },
+    payload: { question: "উত্তরবিহীন প্রশ্ন" }, reasons: ["missing_answer"],
+    status: "open", created_at: "2026-12-27T10:00:00.000Z", updated_at: "2026-12-27T10:00:00.000Z"
+  };
+  const imported = await store.fetch(new Request("https://do/reviews/import", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ items: [review], complete: true })
+  }));
+  assert.equal(imported.status, 200);
+  assert.equal((await imported.json()).imported, 1);
+  const listed = await store.fetch(new Request("https://do/reviews?status=open&limit=20"));
+  const page = await listed.json();
+  assert.equal(page.items.length, 1);
+  assert.equal(page.items[0].source.examSlug, "exam-1");
+  assert.equal(page.items[0].reasons[0], "missing_answer");
+
+  const questionId = "q_" + "4".repeat(64);
+  const decision = await store.fetch(new Request("https://do/reviews/decision", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      id, mutationId: "review-approve-1", decision: "approve", reviewerId: "admin-1",
+      questionId, correctedQuestion: { question: "সংশোধিত প্রশ্ন", subjectId: "bn", options: { A: "ক", B: "খ", C: "গ", D: "ঘ" }, answer: "B" }
+    })
+  }));
+  assert.equal(decision.status, 200);
+  assert.equal((await decision.json()).status, "resolved");
+  const closed = await store.fetch(new Request("https://do/reviews?status=open&limit=20"));
+  assert.equal((await closed.json()).items.length, 0);
+  const draft = await store.fetch(new Request("https://do/record?id=" + questionId));
+  const record = (await draft.json()).record;
+  assert.equal(record.status, "draft");
+  assert.equal(record.payload.question, "সংশোধিত প্রশ্ন");
+  const githubQueue = await store.fetch(new Request("https://do/github-review-outbox?limit=20"));
+  assert.equal((await githubQueue.json()).items[0].record.status, "resolved");
+  const questionQueue = await store.fetch(new Request("https://do/github-outbox?limit=20"));
+  assert.equal((await questionQueue.json()).items[0].payload.question, "সংশোধিত প্রশ্ন");
+});
