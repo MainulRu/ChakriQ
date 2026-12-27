@@ -301,8 +301,8 @@ async function checkAnswer(req:Request,env:Env){
   stage="practice-attempt-idempotency-check";
   let previous:any=null;
   try{previous=await firestoreGet(env,"users/"+encodeURIComponent(who.uid)+"/practiceAttempts/"+encodeURIComponent(attemptId))}
-  catch(error){if(!(error instanceof Error)||error.message!=="FIRESTORE_READ_FAILED:429")throw error;await schema(env.OTP_DB);const saved=await env.OTP_DB.prepare("SELECT correct_option,is_correct FROM mcq_practice_attempts WHERE id=? AND uid=?").bind(attemptId,who.uid).first<any>();if(saved)return respond(req,{success:true,isCorrect:Number(saved.is_correct)===1,correctOption:String(saved.correct_option||""),historyStore:"cloudflare",attemptId})}
-  if(previous)return respond(req,{success:true,isCorrect:previous.fields?.isCorrect?.booleanValue===true,correctOption:fsString(previous,"correctOption"),historyStore:"firebase",attemptId});
+  catch(error){if(!(error instanceof Error)||error.message!=="FIRESTORE_READ_FAILED:429")throw error;await schema(env.OTP_DB);const saved=await env.OTP_DB.prepare("SELECT question_id,selected_option,correct_option,is_correct FROM mcq_practice_attempts WHERE id=? AND uid=?").bind(attemptId,who.uid).first<any>();if(saved){if(String(saved.question_id)!==id||String(saved.selected_option)!==selected)return respond(req,{success:false,message:"এই attempt ID অন্য উত্তরের জন্য ব্যবহৃত হয়েছে।"},409);return respond(req,{success:true,isCorrect:Number(saved.is_correct)===1,correctOption:String(saved.correct_option||""),historyStore:"cloudflare",attemptId})}}
+  if(previous){if(fsString(previous,"questionId")!==id||fsString(previous,"selectedOption")!==selected)return respond(req,{success:false,message:"এই attempt ID অন্য উত্তরের জন্য ব্যবহৃত হয়েছে।"},409);return respond(req,{success:true,isCorrect:previous.fields?.isCorrect?.booleanValue===true,correctOption:fsString(previous,"correctOption"),historyStore:"firebase",attemptId})}
   stage="subscription-read";
   const premium=await premiumState(env,who.uid);
   stage="feature-policy-read";
