@@ -1,7 +1,7 @@
 const aliases={
  bn:['বাংলা','bangla','bengali','বাংলা ভাষা ও সাহিত্য'],
- en:['english','ইংরেজি','english language & literature','ইংরেজি ভাষা ও সাহিত্য'],
- gk:['সাধারণ জ্ঞান','general knowledge','bangladesh affairs','international affairs','বাংলাদেশ বিষয়াবলি','বাংলাদেশ বিষয়াবলি','আন্তর্জাতিক বিষয়াবলি','আন্তর্জাতিক বিষয়াবলি','ভূগোল','ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা','geography, environment & disaster management','নৈতিকতা','নৈতিকতা, মূল্যবোধ ও সুশাসন','ethics, values & good governance'],
+ en:['english','english language & literature','ইংরেজি','english language & literature','ইংরেজি ভাষা ও সাহিত্য'],
+ gk:['geography, environment & disaster management','ethics, values & good governance','সাধারণ জ্ঞান','general knowledge','bangladesh affairs','international affairs','বাংলাদেশ বিষয়াবলি','বাংলাদেশ বিষয়াবলি','আন্তর্জাতিক বিষয়াবলি','আন্তর্জাতিক বিষয়াবলি','ভূগোল','ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা','geography, environment & disaster management','নৈতিকতা','নৈতিকতা, মূল্যবোধ ও সুশাসন','ethics, values & good governance'],
  math:['গণিত','mathematics','mathematical reasoning','গাণিতিক যুক্তি'],
  science:['বিজ্ঞান','general science','সাধারণ বিজ্ঞান'],
  ict:['কম্পিউটার','computer','ict','কম্পিউটার ও তথ্য প্রযুক্তি','কম্পিউটার ও তথ্যপ্রযুক্তি','computer & information technology'],
@@ -15,7 +15,7 @@ export function homeSubject(label){
 }
 function history(row,exam){
  if(!exam&&!row.exam_slug)return [];
- return [{institutionId:exam?.institutionId??exam?.institution_id??null,institutionName:exam?.institutionName??exam?.institution_name??null,examName:exam?.title??exam?.name??null,examSlug:row.exam_slug??exam?.slug??null,questionNumber:row.question_number??null,examDate:exam?.date??exam?.exam_date??null,year:exam?.year??null,setCode:exam?.setCode??exam?.set_code??null,totalMarks:exam?.totalMarks??exam?.total_marks??null,exam:exam??null}];
+ return [{institutionId:exam?.institutionId??exam?.institution_id??null,institutionName:exam?.institutionName??exam?.institution_name??null,examName:exam?.title??exam?.name??null,examSlug:row.exam_slug??exam?.slug??null,questionNumber:row.question_number??null,examDate:exam?.date??exam?.exam_date??null,year:exam?.year??(exam?.date?Number(String(exam.date).slice(0,4)):null),setCode:exam?.setCode??exam?.set_code??null,totalMarks:exam?.totalMarks??exam?.total_marks??null,exam:exam??null}];
 }
 export function mapDocx(rows,file){
  return rows.map(row=>({row:{...row,subjectId:homeSubject(row.subject),subjectBn:row.subject??'',chapterNo:row.chapter_no??null,chapterName:row.chapter??'',topicNo:String(row.topic_no??''),topicName:row.topic_name??'',topic:row.topic??'',examHistory:row.exam?[{sourceLabel:row.exam}]:[]},source:{type:'bangla_docx',file}}));
