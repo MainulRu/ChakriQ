@@ -1401,7 +1401,8 @@ async function readUniversalGitHubAdminSnapshot(env:Env){
  const response=await fetch(url,{headers:{"cache-control":"no-cache"}});
  if(response.status===404)return {schemaVersion:1,questions:[],reviewQueue:[],sourceMissing:true};
  if(!response.ok)throw new Error("GITHUB_ADMIN_SNAPSHOT_READ_FAILED:"+response.status);
- const snapshot=await response.json() as any;
+ const raw=await response.text();
+ const snapshot=JSON.parse(raw.replace(/\\n\\s*$/,"")) as any;
  if(!snapshot||!Array.isArray(snapshot.questions))throw new Error("GITHUB_ADMIN_SNAPSHOT_INVALID");
  return snapshot;
 }
