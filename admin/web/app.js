@@ -1487,7 +1487,8 @@ async function loadUniversalDrafts(reset=true){
   let backfillCursor=null,backfillPages=0,backfillComplete=false;
   try{
    do{
-    const sync=await universalReviewApi({action:"backfillStatusStore",limit:200,...(backfillCursor?{after:backfillCursor}:{})});
+    if(sessionStorage.getItem("cqStatusBackfillUnsupported")==="1")break;
+    let sync;try{sync=await universalReviewApi({action:"backfillStatusStore",limit:200,...(backfillCursor?{after:backfillCursor}:{})});}catch(error){if([400,404,405,503].includes(error.status))sessionStorage.setItem("cqStatusBackfillUnsupported","1");throw error;}
     backfillPages++;backfillComplete=sync.backfillComplete===true;
     const next=sync.nextCursor||null;
     if(!backfillComplete&&(!next||next===backfillCursor))throw new Error("Status Store Backfill-এর অগ্রগতি পাওয়া যায়নি।");
@@ -1527,8 +1528,9 @@ $("#refreshUniversalDrafts")?.addEventListener("click",()=>loadUniversalDrafts(t
 let universalReviewCursor=null,universalReviewItems=new Map(),universalReviewLoading=false;
 async function universalReviewApi(payload){
  const response=await fetch(UNIVERSAL_REVIEW_API,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+await user.getIdToken()},body:JSON.stringify(payload)});
- const data=await response.json().catch(()=>({}));
- if(!response.ok||!data.success)throw Error(data.message||"Universal Review অনুরোধ সম্পন্ন হয়নি।");
+ const raw=await response.text();
+ let data={};try{data=JSON.parse(raw)}catch{}
+ if(!response.ok||!data.success){const error=new Error(data.message||data.error||("HTTP "+response.status+(raw&&!data.message?" · "+raw.slice(0,160):"")));error.status=response.status;error.action=payload.action;throw error;}
  return data;
 }
 function renderUniversalReviewItem(item){
