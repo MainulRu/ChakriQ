@@ -567,6 +567,7 @@ async function adminDashboardStatsRequest(req:Request,env:Env){
  if(!idToken)return respond(req,{success:false,message:"প্রশাসনিক সেশন প্রয়োজন।"},401);
  const actor=await firebaseUser(env,idToken);
  if(!actor?.admin||!(actor.role==="super_admin"||actor.role==="admin"||actor.email==="mainul.ru.ac.bd@gmail.com"))return respond(req,{success:false,message:"Dashboard statistics দেখার অনুমতি নেই।"},403);
+ try{
  await ensureContentSchema(env);
  const [questions,nodes,content,questionMirror,unmirroredUniversal]=await Promise.all([
   env.CONTENT_DB.prepare("SELECT status,COUNT(*) AS total FROM content_questions GROUP BY status").all<any>(),
@@ -590,7 +591,18 @@ async function adminDashboardStatsRequest(req:Request,env:Env){
  if(!questionMirrorComplete)unavailable.push("প্রশ্নের খসড়া/যাচাই (Universal DB-এর সংখ্যা অন্তর্ভুক্ত; পুরোনো Firebase প্রশ্নের পূর্ণ ব্যাকফিল বাকি)");
  for(const name of ["modelTests","jobCirculars","notices"])if(!complete(name))unavailable.push(name==="modelTests"?"মডেল টেস্ট (পূর্ণ ব্যাকফিল বাকি)":name==="jobCirculars"?"চাকরির বিজ্ঞপ্তি (পূর্ণ ব্যাকফিল বাকি)":"নোটিশ (পূর্ণ ব্যাকফিল বাকি)");
  return respond(req,{success:true,source:"cloudflare-d1",stats,unavailable,message:"D1 mirror সম্পূর্ণ ব্যাকফিল না হওয়া পর্যন্ত অসম্পূর্ণ collection-এর সংখ্যা দেখানো হচ্ছে না।"});
-}
+ }catch(error){
+  console.error("DASHBOARD_D1_READ_FAILED",error instanceof Error?error.message:String(error));
+  try{
+   const [dataset,publishedDocs]=await Promise.all([fetchCanonicalBcsDataset(),firestorePublishedQuestionDocs(env)]);
+   const stats:any={dashPublishedQuestions:publishedDocs.length,dashDraftQuestions:null,dashReviewQuestions:null,dashPublishedTests:null,dashDraftTests:null,dashPublishedCirculars:null,dashDraftCirculars:null,dashPublishedNotices:null,dashDraftNotices:null,dashSubjects:dataset.taxonomy.length,dashChapters:null,sourceLabel:"GitHub JSON + Firebase"};
+   return respond(req,{success:true,source:"github-json+firebase-published-status",stats,unavailable:["Draft/Review (D1 status store unavailable)","মডেল টেস্ট, চাকরির বিজ্ঞপ্তি ও নোটিশ (D1 unavailable)","অধ্যায় গণনা (D1 unavailable)"],message:"D1 পড়া যাচ্ছে না; Published প্রশ্নের সংখ্যা Firebase status এবং বিষয় তালিকা GitHub Dataset থেকে দেখানো হচ্ছে।"});
+  }catch(fallbackError){
+   console.error("DASHBOARD_GITHUB_FALLBACK_FAILED",fallbackError instanceof Error?fallbackError.message:String(fallbackError));
+   return respond(req,{success:false,message:"Dashboard-এর D1 এবং GitHub/Firebase fallback তথ্য পাওয়া যায়নি।"},503);
+  }
+ }
+
 async function syncDashboardContentRequest(req:Request,env:Env){
  const idToken=bearerToken(req.headers.get("Authorization")||"");
  if(!idToken)return respond(req,{success:false,message:"প্রশাসনিক সেশন প্রয়োজন।"},401);
