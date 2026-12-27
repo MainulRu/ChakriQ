@@ -452,7 +452,7 @@ async function recoverStudentProgressRequest(req:Request,env:Env){
   }
   if(existing.status!==404)return respond(req,{success:false,message:"Firebase recovery sync সাময়িকভাবে বন্ধ হয়েছে।",synced,alreadyPresent,conflicts,hasMore:true,next:{createdAt:Number(last.created_at),id:String(last.id)}},503);
   const fields={questionId:{stringValue:String(row.question_id)},subjectId:{stringValue:String(row.subject_id||"")},chapter:{stringValue:String(row.chapter||"")},topicId:{stringValue:String(row.topic_id||"")},subtopicId:{stringValue:String(row.subtopic_id||"")},selectedOption:{stringValue:String(row.selected_option)},correctOption:{stringValue:String(row.correct_option)},isCorrect:{booleanValue:Number(row.is_correct)===1},attemptedAt:{timestampValue:String(row.attempted_at)}};
-  const write=await fetch(docUrl,{method:"PATCH",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({fields,currentDocument:{exists:false}})});
+  const write=await fetch(docUrl+"?currentDocument.exists=false",{method:"PATCH",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({fields})});
   if(write.ok){synced++;continue}
   const detail=await write.text().catch(()=>"");
   if(write.status===409||/ALREADY_EXISTS|FAILED_PRECONDITION/i.test(detail)){conflicts++;continue}
