@@ -4,7 +4,7 @@ import {listReviewQueue,decideReviewItem} from './review-service.mjs';
 
 function fakeDb({row={id:'r1',batch_id:'b1',question_id:null,payload_json:'{}',status:'open'}}={}){
   const calls=[];
-  return {calls,prepare(sql){return {sql,bind(...args){return {sql,args,first:async()=>row,all:async()=>({results:[{...row,source_ref_json:'{"file":"x.json"}',reasons_json:'["invalid_content"]'}]})}}}},async batch(items){calls.push(...items);return items.map(()=>({success:true}))}};
+  return {calls,prepare(sql){return {sql,bind(...args){return {sql,args,first:async()=>row,all:async()=>({results:[{...row,source_ref_json:'{"file":"x.json"}',reasons_json:'["invalid_content"]'}]})}}}},async batch(items){calls.push(...items);return items.map(()=>({success:true,meta:{changes:1}}))}};
 }
 const question={id:'q_fixed',question:'প্রশ্ন',options:{A:'ক',B:'খ',C:'গ',D:'ঘ'},answer:'A',subjectId:'bn'};
 
@@ -30,6 +30,19 @@ test('approval validates corrected question and writes isolated universal table'
   assert.equal(stored.status,'draft');
   assert.match(db.calls[1].sql,/UPDATE universal_review_queue/);
   assert.ok(db.calls.every(x=>!/content_questions|dashboard_question_items/.test(x.sql)));
+});
+
+test('concurrent review decision that loses the open-status race is not reported as successful',async()=>{
+  const db=fakeDb();
+  db.batch=async items=>{
+    db.calls.push(...items);
+    return items.map((_,index)=>({success:true,meta:{changes:index===items.length-1?0:1}}));
+  };
+  await assert.rejects(()=>decideReviewItem(db,{
+    authorize:()=>true,id:'r1',decision:'approve',correctedQuestion:question,reviewerId:'admin'
+  }),/no longer open/);
+  assert.match(db.calls[0].sql,/WHERE EXISTS/);
+  assert.deepEqual(db.calls[0].args.slice(-1),['r1']);
 });
 
 test('dismiss does not create a question',async()=>{
