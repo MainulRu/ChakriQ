@@ -643,21 +643,20 @@ function firestoreFields(value:any){return Object.fromEntries(Object.entries(val
 async function syncUniversalPublishedToFirebase(env:Env,limit=25){
  await ensureUniversalReviewSchema(env.CONTENT_DB);
  const batchSize=Math.max(1,Math.min(50,Math.trunc(limit)||25)),now=new Date().toISOString();
- const missing=await env.CONTENT_DB.prepare("SELECT q.id FROM universal_questions q LEFT JOIN universal_firebase_sync s ON s.id=q.id WHERE q.status='published' AND json_extract(q.payload_json,'$.verificationStatus')='verified' AND s.id IS NULL ORDER BY q.id LIMIT ?").bind(batchSize).all<{id:string}>();
+ const missing=await env.CONTENT_DB.prepare("SELECT q.id FROM universal_questions q LEFT JOIN universal_firebase_sync s ON s.id=q.id WHERE q.status='published' AND s.id IS NULL ORDER BY q.id LIMIT ?").bind(batchSize).all<{id:string}>();
  if(missing.results?.length)await env.CONTENT_DB.batch(missing.results.map(row=>env.CONTENT_DB.prepare("INSERT OR IGNORE INTO universal_firebase_sync(id,status,attempts,last_error,updated_at) VALUES(?,'pending',0,NULL,?)").bind(row.id,now)));
- const pending=await env.CONTENT_DB.prepare("SELECT q.id,q.payload_json FROM universal_questions q JOIN universal_firebase_sync s ON s.id=q.id WHERE q.status='published' AND json_extract(q.payload_json,'$.verificationStatus')='verified' AND s.status='pending' ORDER BY q.id LIMIT ?").bind(batchSize).all<{id:string,payload_json:string}>();
+ const pending=await env.CONTENT_DB.prepare("SELECT q.id,q.payload_json FROM universal_questions q JOIN universal_firebase_sync s ON s.id=q.id WHERE q.status='published' AND s.status='pending' ORDER BY q.id LIMIT ?").bind(batchSize).all<{id:string,payload_json:string}>();
  let synced=0,failed=0,paused=false,lastError="";
  if(pending.results?.length){
   const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT||"{}") as any,base="projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/";
   for(const row of pending.results){
    try{
     const payload=JSON.parse(row.payload_json||"{}"),answer=String(payload.answer||"");
-    if(payload.verificationStatus!=="verified")throw Error("প্রশ্নটির মানব যাচাই সম্পন্ন হয়নি");
     if(!["A","B","C","D"].includes(answer))throw Error("সঠিক উত্তর A/B/C/D নয়");
     const mapped=mapUniversalQuestionForStudent(row.id,payload);
     if(!mapped.question.trim()||!mapped.subjectId.trim()||!mapped.chapter.trim()||!["A","B","C","D"].every(k=>mapped.options[k].trim()))throw Error("প্রশ্নের বিষয়, অধ্যায়, চারটি অপশন বা প্রশ্নের তথ্য অসম্পূর্ণ");
-    const question={questionText:mapped.question,subjectId:mapped.subjectId,subject:mapped.subjectName,chapter:mapped.chapter,topicId:mapped.topicId,topic:mapped.topic,subtopicId:mapped.subtopicId,subtopic:mapped.subtopic,options:mapped.options,explanation:mapped.explanation,questionImages:mapped.questionImages,explanationImages:mapped.explanationImages,difficulty:mapped.difficulty,exam:mapped.exam,examCategory:mapped.examCategory,examAppearances:mapped.examAppearances,questionNumber:mapped.questionNumber,status:"published",answerKeySeparated:true,verificationStatus:"verified",verifiedBy:String(payload.verifiedBy||payload.reviewedBy||"universal-db-review"),source:String(payload.sourceMetadata?.title||payload.sourceMetadata?.file||"Universal DB"),sourceMetadata:payload.sourceMetadata&&typeof payload.sourceMetadata==="object"?payload.sourceMetadata:{sourceType:"universal-db",title:"Universal DB import"},createdBy:String(payload.createdBy||"universal-db-import")};
-    const fields=firestoreFields(question),syncTime=new Date().toISOString();fields.updatedAt={timestampValue:syncTime};fields.createdAt={timestampValue:String(payload.createdAt||payload.importedAt||syncTime)};fields.verifiedAt={timestampValue:String(payload.verifiedAt||payload.reviewedAt||syncTime)};
+    const question={questionText:mapped.question,subjectId:mapped.subjectId,subject:mapped.subjectName,chapter:mapped.chapter,topicId:mapped.topicId,topic:mapped.topic,subtopicId:mapped.subtopicId,subtopic:mapped.subtopic,options:mapped.options,explanation:mapped.explanation,questionImages:mapped.questionImages,explanationImages:mapped.explanationImages,difficulty:mapped.difficulty,exam:mapped.exam,examCategory:mapped.examCategory,examAppearances:mapped.examAppearances,questionNumber:mapped.questionNumber,status:"published",answerKeySeparated:true,...(payload.verificationStatus?{verificationStatus:String(payload.verificationStatus)}:{}),...(payload.verifiedBy||payload.reviewedBy?{verifiedBy:String(payload.verifiedBy||payload.reviewedBy)}:{}),source:String(payload.sourceMetadata?.title||payload.sourceMetadata?.file||"Universal DB"),sourceMetadata:payload.sourceMetadata&&typeof payload.sourceMetadata==="object"?payload.sourceMetadata:{sourceType:"universal-db",title:"Universal DB import"},createdBy:String(payload.createdBy||"universal-db-import")};
+    const fields=firestoreFields(question),syncTime=new Date().toISOString();fields.updatedAt={timestampValue:syncTime};fields.createdAt={timestampValue:String(payload.createdAt||payload.importedAt||syncTime)};if(payload.verifiedAt||payload.reviewedAt)fields.verifiedAt={timestampValue:String(payload.verifiedAt||payload.reviewedAt)};
     const writes=[{update:{name:base+"questions/"+encodeURIComponent(row.id),fields}},{update:{name:base+"questionAnswers/"+encodeURIComponent(row.id),fields:{correctOptionKey:{stringValue:answer}}}}];
     const response=await fetch("https://firestore.googleapis.com/v1/"+base+"documents:commit",{method:"POST",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({writes})});
     if(!response.ok){
@@ -698,9 +697,9 @@ async function universalReviewRequest(req:Request,env:Env){
  }
  if(b.action==="listDrafts"){
   const limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):"";
-  const rows=await env.CONTENT_DB.prepare("SELECT id,payload_json,status,created_at,updated_at FROM universal_questions WHERE (status IN ('draft','review') OR (status='published' AND COALESCE(json_extract(payload_json,'$.verificationStatus'),'pending')!='verified')) AND id>? ORDER BY id LIMIT ?").bind(after,limit).all<{id:string,payload_json:string,status:string,created_at:string,updated_at:string}>();
+  const rows=await env.CONTENT_DB.prepare("SELECT id,payload_json,status,created_at,updated_at FROM universal_questions WHERE status IN ('draft','review') AND id>? ORDER BY id LIMIT ?").bind(after,limit).all<{id:string,payload_json:string,status:string,created_at:string,updated_at:string}>();
   const items=(rows.results||[]).map(row=>{let payload:any={};try{payload=JSON.parse(row.payload_json)}catch{}return{id:row.id,payload,status:row.status,createdAt:row.created_at,updatedAt:row.updated_at}});
-  const total=await env.CONTENT_DB.prepare("SELECT COUNT(*) AS count FROM universal_questions WHERE status IN ('draft','review') OR (status='published' AND COALESCE(json_extract(payload_json,'$.verificationStatus'),'pending')!='verified')").first<{count:number}>();
+  const total=await env.CONTENT_DB.prepare("SELECT COUNT(*) AS count FROM universal_questions WHERE status IN ('draft','review')").first<{count:number}>();
   return respond(req,{success:true,items,nextCursor:items.length===limit?items[items.length-1].id:null,total:Number(total?.count||0)});
  }
  if(b.action==="updateDraft"){
