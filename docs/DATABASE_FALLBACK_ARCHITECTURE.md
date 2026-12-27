@@ -1,56 +1,62 @@
-# ChakriQ Database Fallback Architecture
+# চাকরিQ-এর ডেটাবেস বিকল্প ব্যবস্থা
 
-**Status:** Agreed architecture / implementation reference  
-**Repository:** `MainulRu/ChakriQ`  
-**Last documented:** 2026-12-28
+**অবস্থা:** সম্মত স্থাপত্য ও বাস্তবায়ন নির্দেশিকা  
+**রিপোজিটরি:** `MainulRu/ChakriQ`  
+**সর্বশেষ নথিভুক্ত:** ২০২৬-১২-২৮
 
-## 1. Required database priority
+## ১. ডেটাবেস ব্যবহারের অগ্রাধিকার
 
-ChakriQ must use a three-level database fallback:
+চাকরিQ-তে তিন স্তরের ডেটাবেস ব্যবস্থা থাকবে। ডেটা পড়া বা লেখার সময় সবসময় প্রথমে সর্বোচ্চ অগ্রাধিকারের সচল উৎসটি ব্যবহার করতে হবে।
 
-1. **Firebase Firestore — Primary**
-   - Use Firebase for normal reads and writes.
-   - Firebase remains the highest-priority source whenever it is available and its quota permits operation.
+১. **Firebase Firestore — প্রধান ডেটাবেস**
+   - স্বাভাবিক অবস্থায় সব ডেটা পড়া ও লেখার কাজ Firebase-এ হবে।
+   - Firebase সচল এবং ব্যবহারের সীমা অতিক্রম না করলে এটিই সর্বোচ্চ অগ্রাধিকারের উৎস থাকবে।
 
-2. **Cloudflare D1 — Secondary fallback**
-   - Fall back to Cloudflare D1 when Firebase is unavailable or its quota is exhausted (including Firestore quota errors such as HTTP 429 / `RESOURCE_EXHAUSTED`).
-   - D1 is the next preferred source after Firebase.
+২. **Cloudflare D1 — দ্বিতীয় বিকল্প**
+   - Firebase অচল হলে, অথবা Firebase-এর ব্যবহারের সীমা শেষ হলে Cloudflare D1 ব্যবহার করতে হবে।
+   - Firestore-এর HTTP 429 বা `RESOURCE_EXHAUSTED`-এর মতো কোটা-সংক্রান্ত ত্রুটিও এর অন্তর্ভুক্ত।
+   - Firebase-এর পর D1-ই হবে পরবর্তী অগ্রাধিকার।
 
-3. **GitHub database/snapshot — Final fallback**
-   - Use the latest available GitHub-synchronized database snapshot only when both Firebase and Cloudflare D1 are unavailable or their quotas are exhausted.
-   - GitHub is the last fallback, not the normal primary database.
+৩. **GitHub ডেটাবেস স্ন্যাপশট — সর্বশেষ বিকল্প**
+   - Firebase এবং Cloudflare D1—দুটিই অচল হলে বা উভয়ের ব্যবহারের সীমা শেষ হলে GitHub-এ সর্বশেষ সফলভাবে সংরক্ষিত ডেটাবেস স্ন্যাপশট ব্যবহার করতে হবে।
+   - GitHub স্বাভাবিক প্রধান ডেটাবেস নয়; এটি সর্বশেষ বিকল্প।
 
-## 2. Recovery and source selection
+## ২. ডেটাবেস সচল হলে আগের অগ্রাধিকারে ফেরা
 
-Always select the highest-priority available source:
+সবসময় যে সর্বোচ্চ অগ্রাধিকারের ডেটাবেস সচল আছে, সেটিই নির্বাচন করতে হবে।
 
-| Firebase | Cloudflare D1 | Selected source |
+| Firebase | Cloudflare D1 | ব্যবহৃত ডেটাবেস |
 |---|---|---|
-| Available | Any status | Firebase |
-| Unavailable | Available | Cloudflare D1 |
-| Unavailable | Unavailable | GitHub snapshot |
+| সচল | যেকোনো অবস্থা | Firebase |
+| অচল | সচল | Cloudflare D1 |
+| অচল | অচল | GitHub স্ন্যাপশট |
 
-When a higher-priority source recovers, ChakriQ should return to it automatically: GitHub → D1 when D1 recovers, and D1 → Firebase when Firebase recovers.
+উচ্চ অগ্রাধিকারের ডেটাবেস আবার সচল হলে স্বয়ংক্রিয়ভাবে সেটিতে ফিরে যেতে হবে:
+- GitHub থেকে D1 সচল হলে D1-এ ফিরতে হবে।
+- D1 থেকে Firebase সচল হলে Firebase-এ ফিরতে হবে।
 
-Do not keep using a lower-priority source after a higher-priority source has recovered and passed its availability/quota check.
+উচ্চ অগ্রাধিকারের ডেটাবেস সচল ও ব্যবহারযোগ্য প্রমাণিত হওয়ার পরও নিচের স্তরের ডেটাবেস ব্যবহার চালিয়ে যাওয়া যাবে না।
 
-## 3. GitHub snapshot safety
+## ৩. GitHub স্ন্যাপশট ব্যবহারের নিরাপত্তা
 
-- GitHub must provide the latest successfully synchronized snapshot for final read fallback.
-- Treat the GitHub snapshot as **read-only** unless a separate, durable write-back/queue-and-reconciliation mechanism is implemented and verified.
-- Do not silently acknowledge writes that were not durably stored.
-- Track snapshot generation/update time and expose its freshness so the app can identify stale fallback data.
-- Synchronize/publish snapshots from the authoritative data source when service is available; do not use per-question GitHub commits as the normal write path.
+- GitHub-এ সর্বশেষ সফলভাবে সিঙ্ক হওয়া ডেটাবেস স্ন্যাপশট রাখতে হবে।
+- আলাদা, নির্ভরযোগ্য ডেটা-লেখা, কাজের সারি এবং পরবর্তী সমন্বয় ব্যবস্থা তৈরি ও যাচাই না করা পর্যন্ত GitHub স্ন্যাপশটকে শুধু **পড়ার উপযোগী (Read-only)** হিসেবে ব্যবহার করতে হবে।
+- কোনো ডেটা স্থায়ীভাবে সংরক্ষিত না হলে সেটি সফলভাবে সংরক্ষিত হয়েছে বলে ব্যবহারকারীকে জানানো যাবে না।
+- স্ন্যাপশট তৈরির সময় ও সর্বশেষ হালনাগাদের সময় সংরক্ষণ করতে হবে, যাতে পুরোনো ডেটা ব্যবহৃত হচ্ছে কি না বোঝা যায়।
+- মূল ডেটাবেস সচল থাকলে সেখান থেকে GitHub স্ন্যাপশট তৈরি ও হালনাগাদ করতে হবে।
+- প্রতিটি MCQ পরিবর্তনের জন্য GitHub-এ আলাদা কমিট করা স্বাভাবিক ডেটা লেখার পদ্ধতি হবে না।
 
-## 4. Failure handling
+## ৪. ত্রুটি শনাক্তকরণ ও ডেটা সুরক্ষা
 
-- Detect quota exhaustion and service unavailability separately from ordinary application/data errors.
-- Fall back only for recognized availability/quota failures; do not mask validation errors, malformed data, or permission/security errors as database quota failures.
-- Record which source served the request. In question/history UI, show the source where appropriate (for example, `উৎস: Cloudflare D1` or `উৎস: GitHub Snapshot`).
-- Avoid duplicate writes and preserve question IDs, exam history, and other canonical dataset fields across source transitions.
+- ব্যবহারের সীমা শেষ হওয়া এবং সার্ভিস অচল হওয়ার ত্রুটি আলাদাভাবে শনাক্ত করতে হবে।
+- শুধু পরিচিত কোটা বা সার্ভিস-অপ্রাপ্যতার ত্রুটিতে বিকল্প ডেটাবেস ব্যবহার করতে হবে।
+- ভুল ডেটা, যাচাই-সংক্রান্ত ত্রুটি, অনুমতি বা নিরাপত্তাজনিত ত্রুটিকে কোটা-সংক্রান্ত ত্রুটি হিসেবে ধরে বিকল্প ডেটাবেসে যাওয়া যাবে না।
+- কোন ডেটাবেস থেকে তথ্য এসেছে, তা প্রয়োজন অনুযায়ী রেকর্ড ও প্রদর্শন করতে হবে। উদাহরণ: `উৎস: Cloudflare D1`, `উৎস: GitHub Snapshot`।
+- ডেটাবেস পরিবর্তনের সময় একই তথ্য একাধিকবার লেখা ঠেকাতে হবে।
+- প্রশ্নের আইডি, পরীক্ষার ইতিহাস এবং প্রচলিত ডেটাসেটের অন্যান্য নির্ধারিত ফিল্ড অপরিবর্তিত রাখতে হবে।
 
-## 5. Non-negotiable priority
+## ৫. বাধ্যতামূলক অগ্রাধিকার
 
-**Firebase → Cloudflare D1 → GitHub snapshot.**
+**Firebase → Cloudflare D1 → GitHub স্ন্যাপশট**
 
-This order applies both to fallback selection and automatic recovery. Do not reverse the order or remove GitHub as the final fallback.
+বিকল্প ডেটাবেস নির্বাচন এবং আগের ডেটাবেসে স্বয়ংক্রিয়ভাবে ফিরে আসা—উভয় ক্ষেত্রেই এই অগ্রাধিকার মানতে হবে। এই ক্রম পরিবর্তন করা যাবে না এবং GitHub-কে সর্বশেষ বিকল্প থেকে বাদ দেওয়া যাবে না।
