@@ -265,7 +265,7 @@ test("model test submission checks D1 committed results before Firebase resubmis
   assert.ok(d1Guard >= 0 && firebaseRead > d1Guard, "D1 committed result must be checked before reading Firebase session");
   assert.match(handler, /alreadySubmitted:true/);
   assert.match(handler, /source:"cloudflare-d1"/);
-  assert.match(handler, /INSERT OR IGNORE INTO model_test_attempts/);
+  assert.match(handler, /saveD1ModelAttempt\(env,who\.uid,testId,fields,submittedAt\)/);
 });
 
 
