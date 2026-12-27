@@ -4,12 +4,34 @@ import { UniversalStatusStore } from "../services/api/src/universal-status.ts";
 
 function makeStore() {
   const values = new Map();
+  let transactionTail = Promise.resolve();
   const storage = {
     async get(key) { return values.get(key); },
     async put(key, value) {
       if (typeof key === "object" && key !== null) {
         for (const [name, item] of Object.entries(key)) values.set(name, item);
       } else values.set(key, value);
+    },
+    async transaction(callback) {
+      let release;
+      const previous = transactionTail;
+      transactionTail = new Promise(resolve => { release = resolve; });
+      await previous;
+      const staged = new Map(values);
+      const txn = {
+        async get(key) { return staged.get(key); },
+        async put(key, value) {
+          if (typeof key === "object" && key !== null) {
+            for (const [name, item] of Object.entries(key)) staged.set(name, item);
+          } else staged.set(key, value);
+        }
+      };
+      try {
+        const result = await callback(txn);
+        values.clear();
+        for (const [key, value] of staged) values.set(key, value);
+        return result;
+      } finally { release(); }
     },
     async delete(key) { return values.delete(key); },
     async list(options = {}) {
@@ -200,4 +222,36 @@ test("outbox scans past deferred entries instead of starving later due entries",
   const items = (await response.json()).items;
   assert.equal(items.length, 1);
   assert.equal(items[0].id, dueId);
+});
+
+
+test("concurrent mutations with the same expected version allow only one winner", async () => {
+  const { store } = makeStore();
+  const id = "q_" + "b".repeat(64);
+  const create = await store.fetch(new Request("https://do/record", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id, mutationId: "race-create", payload: { question: "initial" }, status: "draft" })
+  }));
+  assert.equal(create.status, 200);
+
+  const mutate = (mutationId, question) => store.fetch(new Request("https://do/record", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      id, mutationId, expectedVersion: 1,
+      payload: { question }, status: "draft"
+    })
+  }));
+  const responses = await Promise.all([
+    mutate("race-edit-a", "first edit"),
+    mutate("race-edit-b", "second edit")
+  ]);
+  assert.deepEqual(responses.map(response => response.status).sort(), [200, 409]);
+  const current = await store.fetch(new Request("https://do/record?id=" + id));
+  const record = (await current.json()).record;
+  assert.equal(record.version, 2);
+  assert.ok(["first edit", "second edit"].includes(record.payload.question));
+  const events = await store.fetch(new Request("https://do/events?after=0&limit=10"));
+  assert.equal((await events.json()).sequence, 2);
 });
