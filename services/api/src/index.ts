@@ -868,13 +868,13 @@ async function universalReviewRequest(req:Request,env:Env){
  }
  if(b.action==="backfillStatusStore"){
   if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"Status Store এখনো চালু হয়নি। D1 তালিকা ব্যবহার করুন।"},503);
-  const limit=Math.max(1,Math.min(200,Number(b.limit)||100)),meta=await universalStatusCall(env,"/meta"),after=b.after?String(b.after):String(meta.backfillCursor||"");
+  const limit=Math.max(1,Math.min(200,Number(b.limit)||100)),meta=await universalStatusCall(env,"/meta"),after=String(meta.backfillCursor||"");
   if(meta.backfillComplete)return respond(req,{success:true,processed:0,backfillComplete:true,nextCursor:null});
   await ensureUniversalReviewSchema(env.CONTENT_DB);
   const rows=await env.CONTENT_DB.prepare("SELECT id,payload_json,status,created_at,updated_at FROM universal_questions WHERE status IN ('draft','review','published') AND id>? ORDER BY id LIMIT ?").bind(after,limit).all<{id:string,payload_json:string,status:string,created_at:string,updated_at:string}>();
   const source=rows.results||[],items=source.map(row=>({id:row.id,payload:JSON.parse(row.payload_json),status:row.status,updatedAt:row.updated_at,updatedBy:"d1-backfill",version:1}));
   const complete=source.length<limit;
-  const imported=await universalStatusCall(env,"/import","POST",{items,complete});
+  const imported=await universalStatusCall(env,"/import","POST",{items,complete,advanceCursor:true});
   return respond(req,{success:true,...imported,processed:source.length,nextCursor:source.length===limit?source[source.length-1].id:null,backfillComplete:complete});
  }
  if(b.action==="updateDraft"){
