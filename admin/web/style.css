@@ -1043,3 +1043,54 @@ body.cq-filter-picker-open{overflow:hidden}
 
 /* Consistent Lucide-style icons for admin sidebar navigation. */
 .side-link{gap:11px}.side-link .side-icon{width:20px;height:20px;flex:0 0 20px;display:inline-grid;place-items:center;color:currentColor}.side-link .side-icon svg{display:block;width:19px;height:19px;stroke:currentColor}
+
+
+/* Consistent icon alignment for the three-column mobile admin menu. */
+.side-link .side-icon {
+  display: inline-flex !important;
+  flex: 0 0 22px !important;
+  width: 22px !important;
+  height: 22px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 0 !important;
+}
+.side-link .side-icon svg {
+  display: block !important;
+  width: 21px !important;
+  height: 21px !important;
+  flex: 0 0 21px !important;
+}
+@media screen and (max-width: 680px) {
+  #app .admin-layout > .sidebar > .side-link {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    min-height: 64px !important;
+    padding: 8px 5px !important;
+    text-align: left !important;
+  }
+  #app .admin-layout > .sidebar > .side-link .side-icon {
+    flex: 0 0 22px !important;
+    width: 22px !important;
+    height: 22px !important;
+  }
+  #app .admin-layout > .sidebar > .side-link > span:not(.side-icon) {
+    display: block !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    max-width: calc(100% - 29px) !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    line-height: 1.3 !important;
+    text-align: left !important;
+  }
+}
+.overview-icon svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
