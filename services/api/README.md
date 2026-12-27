@@ -97,3 +97,7 @@ If D1 Draft listing is unavailable, Admin listing merges Durable Object records 
 ## Admin Review queue quota fallback
 
 The Universal import Review queue is mirrored into the Durable Object when an Admin reads a D1-backed Review page. If D1 becomes unavailable, the API reads the mirrored queue from the Durable Object; when that is unavailable, it can read the GitHub Admin snapshot. Approve/dismiss decisions use the D1 service when available and fall back to a versioned Durable Object decision when D1 is unavailable. Approval creates a Draft question in the Durable Object and queues its complete payload for the GitHub snapshot. Review queue records and decisions are included in the GitHub snapshot's `reviewQueue` array. The first successful D1 Review listing should be performed before a quota outage to seed the Durable Object replica; an unreplicated D1-only queue cannot be reconstructed if D1 is already inaccessible.
+
+### GitHub snapshot credential
+
+The Worker needs a long-lived repository token to write the full Admin snapshot. Add a GitHub Actions repository secret named `CHAKRIQ_GITHUB_TOKEN` with Contents read/write permission for `MainulRu/ChakriQ`. The deployment workflow installs it as the Worker secret `GITHUB_TOKEN`. Without this secret, Durable Object writes still work, but the GitHub snapshot outbox remains pending and GitHub cannot serve as the final recovery replica. Do not put this token in browser code or commit it to the repository.
