@@ -1296,6 +1296,8 @@ async function universalReviewRequest(req:Request,env:Env){
   const id=String(b.id||"");
   if(id&&!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
   if(id){
+   const current=await env.CONTENT_DB.prepare("SELECT status FROM universal_github_sync WHERE id=?").bind(id).first<{status:string}>();
+   if(!current||!canManuallyRetryGitHubSync(current.status))return respond(req,{success:false,message:"এই Sync item Retry করা যাবে না; Conflict হলে আগে source reference ঠিক করুন।"},409);
    const updated=await env.CONTENT_DB.prepare("UPDATE universal_github_sync SET status='pending',attempts=0,last_error=NULL,next_attempt_at=?,updated_at=? WHERE id=? AND status IN ('retry','failed')").bind(new Date().toISOString(),new Date().toISOString(),id).run();
    if(!Number(updated.meta?.changes||0))return respond(req,{success:false,message:"এই Sync item Retry করা যাবে না; Conflict হলে আগে source reference ঠিক করুন।"},409);
   }else await env.CONTENT_DB.prepare("UPDATE universal_github_sync SET status='pending',attempts=0,last_error=NULL,next_attempt_at=?,updated_at=? WHERE status IN ('retry','failed')").bind(new Date().toISOString(),new Date().toISOString()).run();
