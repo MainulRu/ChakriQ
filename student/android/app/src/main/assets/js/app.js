@@ -297,30 +297,39 @@ function renderBcsImages(paths,alt){
 function bindBcsImageErrors(root=bank){
  root.querySelectorAll(".cq-bcs-image").forEach(img=>img.addEventListener("error",()=>img.closest(".cq-bcs-image-wrap")?.remove(),{once:true}));
 }
+const GITHUB_BCS_DATASET_URL="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/bcs_preliminary_question_bank.json";
+let githubBcsDatasetPromise=null,githubBcsQuestionsCache=null;
+function openChakriQPublicCache(){return new Promise((resolve,reject)=>{if(!window.indexedDB){reject(Error("IndexedDB unavailable"));return}const request=indexedDB.open("chakriq-public-cache",1);request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains("datasets"))request.result.createObjectStore("datasets")};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error||Error("IndexedDB open failed"))})}
+async function readGithubBcsDatasetCache(){try{const db=await openChakriQPublicCache();return await new Promise((resolve,reject)=>{const r=db.transaction("datasets","readonly").objectStore("datasets").get("bcs-preliminary-v1");r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error)})}catch(_){return null}}
+async function writeGithubBcsDatasetCache(value){try{const db=await openChakriQPublicCache();await new Promise((resolve,reject)=>{const tx=db.transaction("datasets","readwrite");tx.objectStore("datasets").put(value,"bcs-preliminary-v1");tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}catch(error){console.warn("GitHub question cache write skipped:",error)}}
+async function getGithubBcsDataset(){if(githubBcsDatasetPromise)return githubBcsDatasetPromise;githubBcsDatasetPromise=(async()=>{const cached=await readGithubBcsDatasetCache();if(cached&&Array.isArray(cached.questions)&&cached.questions.length)return cached;const response=await fetch(GITHUB_BCS_DATASET_URL,{cache:"force-cache"});if(!response.ok)throw Error("GitHub JSON পাওয়া যায়নি ("+response.status+")");const data=await response.json();if(!data||!Array.isArray(data.questions)||!Array.isArray(data.exams)||data.questions.length<1000)throw Error("GitHub প্রশ্ন ডেটার কাঠামো সঠিক নয়");await writeGithubBcsDatasetCache(data);return data})().catch(error=>{githubBcsDatasetPromise=null;throw error});return githubBcsDatasetPromise}
+async function githubQuestionId(question,options){if(!crypto?.subtle)throw Error("এই ডিভাইসে নিরাপদ প্রশ্ন ID তৈরি করা যাচ্ছে না");const normalize=value=>String(value??"").normalize("NFKC").trim().replace(/\\s+/g," ").toLowerCase(),sorted=["A","B","C","D"].map(k=>normalize(options[k])).sort(),bytes=new TextEncoder().encode(JSON.stringify([normalize(question),sorted])),digest=await crypto.subtle.digest("SHA-256",bytes);return "q_"+Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("")}
+async function loadGithubFallbackQuestions(subjectIdFilter="",chapterFilter="",topicIdFilter="",subtopicIdFilter=""){if(githubBcsQuestionsCache)return githubBcsQuestionsCache;const data=await getGithubBcsDataset(),exams=new Map(data.exams.map(x=>[x.slug,x])),subjectMap={1:"bn",2:"en",3:"gk",4:"gk",5:"gk",6:"science",7:"ict",8:"math",9:"mental",10:"other"},merged=new Map();for(const raw of data.questions){const options={A:String(raw.option_a||""),B:String(raw.option_b||""),C:String(raw.option_c||""),D:String(raw.option_d||"")},question=String(raw.question||"");if(!question||!Object.values(options).every(Boolean)||!["A","B","C","D"].includes(String(raw.correct_answer||"")))continue;const id=await githubQuestionId(question,options),sid=subjectMap[Number(raw.subject_id)]||"other",taxonomy=(data.taxonomy||[]).find(x=>Number(x.id)===Number(raw.subject_id)),exam=exams.get(raw.exam_slug)||{},appearance={appearanceId:String(raw.exam_slug||"")+":"+String(raw.question_number||""),categoryId:"bcs",name:String(exam.title||raw.exam_slug||"BCS"),year:String(exam.date||"").slice(0,4),stage:"প্রিলিমিনারি",set:String(exam.set_code||""),date:String(exam.date||""),questionNumber:String(raw.question_number||"")};let q=merged.get(id);if(!q){q={id,subjectId:sid,subjectName:String(taxonomy?.subject_bn||raw.subject_bn||sid),chapter:String(taxonomy?.subject_bn||raw.subject_bn||sid),topicId:"",topic:"",subtopicId:"",subtopic:"",question,options,explanation:String(raw.solve_note||""),questionImages:Array.isArray(raw.question_image_paths)?raw.question_image_paths:[],explanationImages:Array.isArray(raw.solve_note_image_paths)?raw.solve_note_image_paths:[],difficulty:"",exam:appearance,examCategory:"bcs",examAppearances:[],questionNumber:String(raw.question_number||""),correctOption:String(raw.correct_answer)};merged.set(id,q)}if(!q.examAppearances.some(x=>x.appearanceId===appearance.appearanceId))q.examAppearances.push(appearance)}githubBcsQuestionsCache=[...merged.values()].map(q=>({...q,examAppearances:q.examAppearances.sort((a,b)=>String(b.date).localeCompare(String(a.date))),exam:q.examAppearances.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0]||q.exam}));return githubBcsQuestionsCache}
+
 async function loadPublishedQuestions(subjectIdFilter="",chapterFilter="",topicIdFilter="",subtopicIdFilter=""){
- if(!cqDb)throw new Error("প্রশ্ন ব্যাংকের ডেটাবেস সংযোগ পাওয়া যায়নি।");
  const cacheKey=[subjectIdFilter,chapterFilter,topicIdFilter,subtopicIdFilter].join("|");
  if(!publishedQuestionsCache)publishedQuestionsCache=new Map();
  if(publishedQuestionsCache.has(cacheKey))return publishedQuestionsCache.get(cacheKey);
- let result;
- try{
-  let query=cqDb.collection("questions").where("status","==","published").where("answerKeySeparated","==",true);
-  if(subjectIdFilter)query=query.where("subjectId","==",subjectIdFilter);
-  if(chapterFilter)query=query.where("chapter","==",chapterFilter);
-  query=query.orderBy(firebase.firestore.FieldPath.documentId()).limit(1000);
-  const docs=[];let snap;
-  do{snap=await query.get();docs.push(...snap.docs);if(snap.size===1000)query=query.startAfter(snap.docs[snap.docs.length-1]);}while(snap.size===1000);
-  result=docs.map(doc=>{const d=doc.data()||{},o=d.options||{};return{id:doc.id,subjectId:String(d.subjectId||""),subjectName:String(d.subject||""),chapter:String(d.chapter||""),topicId:String(d.topicId||""),topic:String(d.topic||""),subtopicId:String(d.subtopicId||""),subtopic:String(d.subtopic||""),question:String(d.questionText||""),options:{A:String(o.A||""),B:String(o.B||""),C:String(o.C||""),D:String(o.D||"")},explanation:String(d.explanation||""),questionImages:Array.isArray(d.questionImages)?d.questionImages:(Array.isArray(d.question_image_paths)?d.question_image_paths:[]),explanationImages:Array.isArray(d.explanationImages)?d.explanationImages:(Array.isArray(d.solve_note_image_paths)?d.solve_note_image_paths:[]),difficulty:String(d.difficulty||""),exam:d.exam||null,examCategory:String(d.examCategory||""),examAppearances:Array.isArray(d.examAppearances)?d.examAppearances:(d.exam?[d.exam]:[]),questionNumber:String(d.questionNumber||"")}}).filter(q=>q.subjectId&&q.chapter&&(q.question||q.questionImages.length)&&["A","B","C","D"].every(k=>q.options[k])).filter(q=>(!topicIdFilter||q.topicId===topicIdFilter)&&(!subtopicIdFilter||q.subtopicId===subtopicIdFilter));
- }catch(error){
-  const code=String(error?.code||"").toLowerCase(),message=String(error?.message||"");
-  const quota429=code==="resource-exhausted"||code==="8"||error?.status===429||/RESOURCE_EXHAUSTED|HTTP\\s*429|status.?[:=]?\\s*429/i.test(message);
-  if(!quota429)throw error;
-  if(!cqUser)throw error;
-  const idToken=await cqUser.getIdToken();
-  const response=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/list",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({subjectId:subjectIdFilter,chapter:chapterFilter,topicId:topicIdFilter,subtopicId:subtopicIdFilter})});
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok||!data.success||!Array.isArray(data.rows))throw Error(data.message||"Cloudflare D1 থেকে প্রশ্ন লোড করা যায়নি।");
-  result=data.rows;
+ let result=null,primaryError=null;
+ if(cqDb){
+  try{
+   let query=cqDb.collection("questions").where("status","==","published").where("answerKeySeparated","==",true);
+   if(subjectIdFilter)query=query.where("subjectId","==",subjectIdFilter);
+   if(chapterFilter)query=query.where("chapter","==",chapterFilter);
+   query=query.orderBy(firebase.firestore.FieldPath.documentId()).limit(1000);
+   const docs=[];let snap;
+   do{snap=await query.get();docs.push(...snap.docs);if(snap.size===1000)query=query.startAfter(snap.docs[snap.docs.length-1]);}while(snap.size===1000);
+   result=docs.map(doc=>{const d=doc.data()||{},o=d.options||{};return{id:doc.id,subjectId:String(d.subjectId||""),subjectName:String(d.subject||""),chapter:String(d.chapter||""),topicId:String(d.topicId||""),topic:String(d.topic||""),subtopicId:String(d.subtopicId||""),subtopic:String(d.subtopic||""),question:String(d.questionText||""),options:{A:String(o.A||""),B:String(o.B||""),C:String(o.C||""),D:String(o.D||"")},explanation:String(d.explanation||""),questionImages:Array.isArray(d.questionImages)?d.questionImages:(Array.isArray(d.question_image_paths)?d.question_image_paths:[]),explanationImages:Array.isArray(d.explanationImages)?d.explanationImages:(Array.isArray(d.solve_note_image_paths)?d.solve_note_image_paths:[]),difficulty:String(d.difficulty||""),exam:d.exam||null,examCategory:String(d.examCategory||""),examAppearances:Array.isArray(d.examAppearances)?d.examAppearances:(d.exam?[d.exam]:[]),questionNumber:String(d.questionNumber||"")}}).filter(q=>q.subjectId&&q.chapter&&(q.question||q.questionImages.length)&&["A","B","C","D"].every(k=>q.options[k])).filter(q=>(!topicIdFilter||q.topicId===topicIdFilter)&&(!subtopicIdFilter||q.subtopicId===subtopicIdFilter));
+  }catch(error){primaryError=error}
+ }
+ if(!result&&cqUser&&primaryError){
+  const code=String(primaryError?.code||"").toLowerCase(),message=String(primaryError?.message||"");
+  const quota429=code==="resource-exhausted"||code==="8"||primaryError?.status===429||/RESOURCE_EXHAUSTED|HTTP\\s*429|status.?[:=]?\\s*429/i.test(message);
+  if(quota429){try{const idToken=await cqUser.getIdToken(),response=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/list",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({subjectId:subjectIdFilter,chapter:chapterFilter,topicId:topicIdFilter,subtopicId:subtopicIdFilter})}),data=await response.json().catch(()=>({}));if(!response.ok||!data.success||!Array.isArray(data.rows))throw Error(data.message||"Cloudflare D1 থেকে প্রশ্ন লোড করা যায়নি।");result=data.rows}catch(error){console.warn("Cloudflare question fallback unavailable; trying public GitHub JSON:",error)}}
+ }
+ if(!result){
+  try{result=(await loadGithubFallbackQuestions()).filter(q=>(!subjectIdFilter||q.subjectId===subjectIdFilter)&&(!chapterFilter||q.chapter===chapterFilter)&&(!topicIdFilter||q.topicId===topicIdFilter)&&(!subtopicIdFilter||q.subtopicId===subtopicIdFilter));}
+  catch(error){if(primaryError)throw primaryError;throw error}
  }
  publishedQuestionsCache.set(cacheKey,result);return result;
 }
