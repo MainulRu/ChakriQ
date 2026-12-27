@@ -66,6 +66,9 @@ For Universal IDs (`q_<sha256>`), `POST /questions/answer-key` and `POST /questi
 
 ## Universal Admin GitHub-only storage
 
+The deployment workflow performs a live `/health` request and validates the canonical Admin snapshot after a successful Worker deploy.
+
+
 - Master dataset: `data/bcs_db/dataset/bcs_preliminary_question_bank.json`.
 - Admin snapshot: `data/bcs_db/dataset/universal_admin_questions.json`.
 - Draft/Review list reads: GitHub snapshot, overlaid by newer Durable Object status records.
