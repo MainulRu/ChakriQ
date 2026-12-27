@@ -1171,7 +1171,7 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="verifyPublished"){
   const id=String(b.id||"");
   if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
-  const row=await env.CONTENT_DB.prepare("SELECT payload_json FROM universal_questions WHERE id=? AND status='published'").bind(id).first<{payload_json:string}>();
+  const row=await env.CONTENT_DB.prepare("SELECT payload_json,updated_at FROM universal_questions WHERE id=? AND status='published'").bind(id).first<{payload_json:string;updated_at:string}>();
   if(!row)return respond(req,{success:false,message:"প্রকাশিত প্রশ্নটি পাওয়া যায়নি।"},404);
   let payload:any;try{payload=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
   const options=payload?.options||{};
@@ -1180,11 +1180,27 @@ async function universalReviewRequest(req:Request,env:Env){
   payload.subjectName=String(payload.subjectName||mapped.subjectName);
   payload.chapter=String(payload.chapter||payload.subjectBn||mapped.chapter);
   payload.verificationStatus="verified";payload.verifiedBy=actor.uid;payload.verifiedAt=new Date().toISOString();payload.reviewedBy=actor.uid;payload.reviewedAt=payload.verifiedAt;
-  await env.CONTENT_DB.prepare("UPDATE universal_questions SET payload_json=?,updated_at=? WHERE id=? AND status='published'").bind(JSON.stringify(payload),payload.verifiedAt,id).run();
-  await env.CONTENT_DB.prepare("INSERT INTO universal_firebase_sync(id,status,attempts,last_error,updated_at) VALUES(?,'pending',0,NULL,?) ON CONFLICT(id) DO UPDATE SET status='pending',last_error=NULL,updated_at=excluded.updated_at").bind(id,payload.verifiedAt).run();
+  let updatedAt=payload.verifiedAt;
+  if(env.UNIVERSAL_STATUS){
+   try{
+    const current=await ensureUniversalStatusRecord(env,id,JSON.parse(row.payload_json),"published",row.updated_at,actor.uid);
+    const saved=await universalStatusCall(env,"/record","POST",{id,payload,status:"published",mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid});
+    updatedAt=String(saved.record.updatedAt||updatedAt);
+   }catch(error){
+    console.error("Universal published verification status-store update failed",id,error);
+    return respond(req,{success:false,message:"Status Store-এ যাচাইয়ের তথ্য সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503);
+   }
+  }
+  const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET payload_json=?,updated_at=? WHERE id=? AND status='published'").bind(JSON.stringify(payload),updatedAt,id).run();
+  if(!Number(result.meta?.changes||0)){
+   const current=await env.CONTENT_DB.prepare("SELECT status FROM universal_questions WHERE id=?").bind(id).first<{status:string}>();
+   if(current?.status!=="published")return respond(req,{success:false,message:"প্রকাশিত প্রশ্নটি পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
+  }
+  await enqueueUniversalGitHubStatus(env,id,"published",updatedAt,payload);
+  await env.CONTENT_DB.prepare("INSERT INTO universal_firebase_sync(id,status,attempts,last_error,updated_at) VALUES(?,'pending',0,NULL,?) ON CONFLICT(id) DO UPDATE SET status='pending',last_error=NULL,updated_at=excluded.updated_at").bind(id,updatedAt).run();
   let firebaseSync:any={status:"pending"};
   try{firebaseSync=await syncUniversalPublishedToFirebase(env,1)}catch(error){console.error("Universal Firebase sync deferred",id,error);firebaseSync={status:"pending",message:error instanceof Error?error.message:String(error)}}
-  return respond(req,{success:true,id,verificationStatus:"verified",firebaseSync});
+  return respond(req,{success:true,id,verificationStatus:"verified",statusStoreSync:env.UNIVERSAL_STATUS?"synced":"not_configured",firebaseSync});
  }
  if(b.action==="publishDraft"){
   const id=String(b.id||"");
