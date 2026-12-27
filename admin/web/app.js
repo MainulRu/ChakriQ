@@ -1376,6 +1376,14 @@ async function loadProgressRecoveryStats(){
   ids.forEach((id,i)=>{const node=$("#"+id);if(node)node.textContent=Number(values[i]||0).toLocaleString("bn-BD")});
   if(status)status.textContent=data.conflicts>0?"কিছু Recovery Conflict পাওয়া গেছে—তথ্য overwrite করা হয়নি।":"D1 progress record-এর জন্য কোনো Recovery Conflict নথিভুক্ত নেই।";
   const stamp=$("#progressRecoveryUpdatedAt");if(stamp)stamp.textContent="উৎস: "+data.source+" · সর্বশেষ আপডেট: "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date());
+  const conflictBox=$("#progressRecoveryConflictList");
+  if(conflictBox){
+   const cr=await fetch("https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/admin/dashboard/progress-recovery/conflicts",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+idToken},body:"{}"}),cd=await cr.json().catch(()=>({}));
+   conflictBox.replaceChildren();
+   if(!cr.ok||!cd.success)conflictBox.textContent=cd.message||"Conflict details পাওয়া যায়নি।";
+   else if(!cd.rows?.length)conflictBox.textContent="কোনো Recovery Conflict পাওয়া যায়নি।";
+   else cd.rows.forEach(row=>{const item=document.createElement("div"),title=document.createElement("strong"),meta=document.createElement("small");item.className="progress-recovery-conflict-item";title.textContent="প্রশ্ন: "+String(row.questionId||"—")+" · Attempt: "+String(row.attemptId||"—");meta.textContent=String(row.reason||"")+" · "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date(Number(row.createdAt||0)));item.append(title,meta);conflictBox.append(item)});
+  }
  }catch(error){if(status)status.textContent="Recovery status পাওয়া যায়নি: "+(error.message||error);ids.forEach(id=>{const node=$("#"+id);if(node)node.textContent="—"})}
  finally{if(refresh)refresh.disabled=false}
 }
