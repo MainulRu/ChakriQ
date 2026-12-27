@@ -459,14 +459,16 @@ async function adminDashboardStatsRequest(req:Request,env:Env){
  const actor=await firebaseUser(env,idToken);
  if(!actor?.admin||!(actor.role==="super_admin"||actor.role==="admin"||actor.email==="mainul.ru.ac.bd@gmail.com"))return respond(req,{success:false,message:"Dashboard statistics দেখার অনুমতি নেই।"},403);
  await ensureContentSchema(env);
- const [questions,nodes,content,questionMirror]=await Promise.all([
+ const [questions,nodes,content,questionMirror,unmirroredUniversal]=await Promise.all([
   env.CONTENT_DB.prepare("SELECT status,COUNT(*) AS total FROM content_questions GROUP BY status").all<any>(),
   env.CONTENT_DB.prepare("SELECT type,status,COUNT(*) AS total FROM chapter_practice_nodes GROUP BY type,status").all<any>(),
   env.CONTENT_DB.prepare("SELECT collection_name,status,COUNT(*) AS total FROM dashboard_content_items GROUP BY collection_name,status").all<any>(),
-  env.CONTENT_DB.prepare("SELECT status,COUNT(*) AS total FROM dashboard_question_items GROUP BY status").all<any>()
+  env.CONTENT_DB.prepare("SELECT status,COUNT(*) AS total FROM dashboard_question_items GROUP BY status").all<any>(),
+  env.CONTENT_DB.prepare("SELECT u.status,COUNT(*) AS total FROM universal_questions u WHERE NOT EXISTS(SELECT 1 FROM content_questions c WHERE c.id=u.id) AND NOT EXISTS(SELECT 1 FROM dashboard_question_items d WHERE d.document_id=u.id) GROUP BY u.status").all<any>()
  ]);
- const qRows=questions.results||[],nRows=nodes.results||[],cRows=content.results||[],qmRows=questionMirror.results||[];
+ const qRows=questions.results||[],nRows=nodes.results||[],cRows=content.results||[],qmRows=questionMirror.results||[],uqRows=unmirroredUniversal.results||[];
  const qCount=(status:string)=>{const row=qRows.find((x:any)=>String(x.status)===status);return row?Number(row.total):null};
+ const universalCount=(status:string)=>{const row=uqRows.find((x:any)=>String(x.status)===status);return Number(row?.total||0)};
  const nodeCount=(type:string)=>{const rows=nRows.filter((x:any)=>String(x.type)===type);return rows.reduce((sum:number,x:any)=>sum+Number(x.total||0),0)};
  const synced=(name:string)=>cRows.filter((x:any)=>String(x.collection_name)===name);
  const state=await env.CONTENT_DB.prepare("SELECT collection_name,complete FROM dashboard_content_sync_state").all<any>();
@@ -474,9 +476,9 @@ async function adminDashboardStatsRequest(req:Request,env:Env){
  const count=(name:string,status:string)=>{if(!complete(name))return null;const row=synced(name).find((x:any)=>String(x.status)===status);return Number(row?.total||0)};
  const questionMirrorComplete=complete("questions");
  const questionMirrorCount=(status:string)=>{if(!questionMirrorComplete)return null;const row=qmRows.find((x:any)=>String(x.status)===status);return Number(row?.total||0)};
- const stats:any={dashPublishedQuestions:qCount("published"),dashDraftQuestions:questionMirrorCount("draft"),dashReviewQuestions:questionMirrorCount("review"),dashPublishedTests:count("modelTests","published"),dashDraftTests:count("modelTests","draft"),dashPublishedCirculars:count("jobCirculars","published"),dashDraftCirculars:count("jobCirculars","draft"),dashPublishedNotices:count("notices","published"),dashDraftNotices:count("notices","draft"),dashSubjects:nodeCount("subject"),dashChapters:nodeCount("chapter")};
+ const stats:any={dashPublishedQuestions:(qCount("published")??0)+universalCount("published"),dashDraftQuestions:(questionMirrorCount("draft")??0)+universalCount("draft"),dashReviewQuestions:(questionMirrorCount("review")??0)+universalCount("review"),dashPublishedTests:count("modelTests","published"),dashDraftTests:count("modelTests","draft"),dashPublishedCirculars:count("jobCirculars","published"),dashDraftCirculars:count("jobCirculars","draft"),dashPublishedNotices:count("notices","published"),dashDraftNotices:count("notices","draft"),dashSubjects:nodeCount("subject"),dashChapters:nodeCount("chapter")};
  const unavailable:string[]=[];
- if(!questionMirrorComplete)unavailable.push("প্রশ্নের খসড়া/যাচাই (পূর্ণ ব্যাকফিল বাকি)");
+ if(!questionMirrorComplete)unavailable.push("প্রশ্নের খসড়া/যাচাই (Universal DB-এর সংখ্যা অন্তর্ভুক্ত; পুরোনো Firebase প্রশ্নের পূর্ণ ব্যাকফিল বাকি)");
  for(const name of ["modelTests","jobCirculars","notices"])if(!complete(name))unavailable.push(name==="modelTests"?"মডেল টেস্ট (পূর্ণ ব্যাকফিল বাকি)":name==="jobCirculars"?"চাকরির বিজ্ঞপ্তি (পূর্ণ ব্যাকফিল বাকি)":"নোটিশ (পূর্ণ ব্যাকফিল বাকি)");
  return respond(req,{success:true,source:"cloudflare-d1",stats,unavailable,message:"D1 mirror সম্পূর্ণ ব্যাকফিল না হওয়া পর্যন্ত অসম্পূর্ণ collection-এর সংখ্যা দেখানো হচ্ছে না।"});
 }
