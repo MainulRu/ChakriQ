@@ -9,7 +9,8 @@ function readJson(path, required = true) {
     return null;
   }
   try {
-    return JSON.parse(readFileSync(path, "utf8"));
+    const raw = readFileSync(path, "utf8");
+    return JSON.parse(path === adminSnapshotPath ? raw.replace(/\\\\n\\s*$/, "") : raw);
   } catch (error) {
     throw new Error(`Invalid JSON in ${path}: ${error.message}`);
   }
