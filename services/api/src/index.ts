@@ -847,7 +847,7 @@ async function syncUniversalStatusOutbox(env:Env,limit=25){
   const id=String(item.id||""),status=String(item.status||""),version=Number(item.version),updatedAt=String(item.updatedAt||"");
   if(!/^q_[a-f0-9]{64}$/.test(id)||!["draft","review","published"].includes(status)||!Number.isFinite(version)||!updatedAt)continue;
   try{
-   const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET status=?,updated_at=? WHERE id=? AND status IN ('draft','review') AND updated_at<=?").bind(status,updatedAt,id,updatedAt).run();
+   const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET payload_json=?,status=?,updated_at=? WHERE id=? AND status IN ('draft','review') AND updated_at<=?").bind(JSON.stringify(item.payload??{}),status,updatedAt,id,updatedAt).run();
    if(!Number(result.meta?.changes||0)){
     const current=await env.CONTENT_DB.prepare("SELECT status FROM universal_questions WHERE id=?").bind(id).first<{status:string}>();
     if(current&&current.status!==status)throw new Error("D1 status differs from the latest Durable Object status");
