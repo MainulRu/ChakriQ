@@ -465,12 +465,12 @@ function renderReviewPage(){
   const cards=g.items.map((item,i)=>{
    const q=item.q;let actions="";
    if(item.universalId){
-    actions+=(permissions.canEdit?'<button class="secondary" data-edit="universal:'+esc(item.universalId)+'">এডিট</button>':"");
-    actions+=(permissions.canVerify&&q.verificationStatus!=="verified"?'<button class="secondary" data-universal-verify="'+esc(item.universalId)+'">মানব যাচাই সম্পন্ন</button>':q.verificationStatus==="verified"?'<span class="tag">আগে যাচাই হয়েছে</span>':"");
-    actions+=(permissions.canPublish?'<button class="primary" data-universal-publish="'+esc(item.universalId)+'" '+(!item.structurallyValid||q.verificationStatus!=="verified"?"disabled":"")+'>আলাদাভাবে প্রকাশ</button>':"");
-    actions+=(permissions.canVerify&&q.status!=="review"?'<button class="secondary" data-universal-review="'+esc(item.universalId)+'">পর্যালোচনায় রাখুন</button>':"");
-    actions+=(permissions.canVerify&&q.status==="review"?'<button class="secondary" data-universal-draft="'+esc(item.universalId)+'">Draft করুন</button>':"");
-    actions+=(permissions.canDelete?'<button class="danger" data-universal-delete="'+esc(item.universalId)+'">মুছে ফেলুন</button>':"");
+    if(q.status!=="published")actions+=(permissions.canEdit?'<button class="secondary" data-edit="universal:'+esc(item.universalId)+'">এডিট</button>':"");
+    actions+=(permissions.canVerify&&q.verificationStatus!=="verified"?'<button class="secondary" data-universal-verify="'+esc(item.universalId)+'" data-universal-verify-status="'+esc(q.status)+'">মানব যাচাই সম্পন্ন</button>':q.verificationStatus==="verified"?'<span class="tag">আগে যাচাই হয়েছে</span>':"");
+    if(q.status!=="published")actions+=(permissions.canPublish?'<button class="primary" data-universal-publish="'+esc(item.universalId)+'" '+(!item.structurallyValid||q.verificationStatus!=="verified"?"disabled":"")+'>আলাদাভাবে প্রকাশ</button>':"");
+    if(q.status!=="published")actions+=(permissions.canVerify&&q.status!=="review"?'<button class="secondary" data-universal-review="'+esc(item.universalId)+'">পর্যালোচনায় রাখুন</button>':"");
+    if(q.status!=="published")actions+=(permissions.canVerify&&q.status==="review"?'<button class="secondary" data-universal-draft="'+esc(item.universalId)+'">Draft করুন</button>':"");
+    if(q.status!=="published")actions+=(permissions.canDelete?'<button class="danger" data-universal-delete="'+esc(item.universalId)+'">মুছে ফেলুন</button>':"");
    }else{
     actions+=(permissions.canEdit?'<button class="secondary" data-edit="'+item.id+'">এডিট</button>':"");
     actions+=(permissions.canVerify&&q.verificationStatus!=="verified"?'<button class="secondary" data-verify="'+item.id+'">মানব যাচাই সম্পন্ন</button>':q.verificationStatus==="verified"?'<span class="tag">আগে যাচাই হয়েছে</span>':"");
@@ -490,7 +490,7 @@ function renderReviewPage(){
  list.querySelectorAll("[data-publish]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.publish,"published"));
  list.querySelectorAll("[data-review]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.review,"review"));
  list.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{if(confirm("প্রশ্নটি মুছে ফেলবেন?"))deleteQuestion(b.dataset.delete)});
- list.querySelectorAll("[data-universal-verify]").forEach(b=>b.onclick=async()=>{try{await universalReviewApi({action:"verifyDraft",id:b.dataset.universalVerify});await loadUniversalDrafts(true)}catch(error){alert("মানব যাচাই সম্পন্ন হয়নি: "+error.message)}});
+ list.querySelectorAll("[data-universal-verify]").forEach(b=>b.onclick=async()=>{try{await universalReviewApi({action:b.dataset.universalVerifyStatus==="published"?"verifyPublished":"verifyDraft",id:b.dataset.universalVerify});await loadUniversalDrafts(true)}catch(error){alert("মানব যাচাই সম্পন্ন হয়নি: "+error.message)}});
  list.querySelectorAll("[data-universal-publish]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.universalPublish,"published","universal"));
  list.querySelectorAll("[data-universal-review]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.universalReview,"review","universal"));
  list.querySelectorAll("[data-universal-draft]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.universalDraft,"draft","universal"));
