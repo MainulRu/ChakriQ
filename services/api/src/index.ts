@@ -1069,7 +1069,7 @@ async function backfillUniversalStatusStore(env:Env,limit=200){
   const snapshot=await readUniversalGitHubAdminSnapshot(env);
   const all=(snapshot.questions||[]).filter((item:any)=>!item.deleted&&["draft","review","published"].includes(String(item.status))&&String(item.id)>after).sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)));
   source=all.slice(0,batchSize).map((item:any)=>({id:item.id,payload_json:JSON.stringify(item.payload??{}),status:item.status,updated_at:item.updatedAt,updatedBy:"github-backfill",version:item.version||1}));
-  complete=all.length<batchSize;
+  complete=all.length<batchSize&&snapshot.backfillComplete===true;
  }
  const items=source.map((row:any)=>({id:row.id,payload:typeof row.payload_json==="string"?JSON.parse(row.payload_json):row.payload,status:row.status,updatedAt:row.updated_at||row.updatedAt,updatedBy:row.updatedBy||"scheduled-backfill",version:Number(row.version)||1}));
  const result=await universalStatusCall(env,"/import","POST",{items,complete,advanceCursor:true});
@@ -1079,18 +1079,19 @@ async function backfillUniversalReviewQueue(env:Env,limit=100){
  if(!env.UNIVERSAL_STATUS)return {processed:0,skipped:true};
  const meta=await universalStatusCall(env,"/meta");if(meta.reviewQueue?.backfillComplete)return {processed:0,complete:true};
  const batchSize=Math.max(1,Math.min(250,limit)),after=String(meta.reviewQueue?.cursor||"");
- let source:any[]=[],sourceName="D1";
+ let source:any[]=[],sourceName="D1",snapshotComplete=false;
  try{
   await ensureUniversalReviewSchema(env.CONTENT_DB);
   const rows=await env.CONTENT_DB.prepare("SELECT id,batch_id,question_id,source_ref_json,payload_json,reasons_json,status,created_at,updated_at FROM universal_review_queue WHERE id>? ORDER BY id LIMIT ?").bind(after,batchSize).all<any>();
   source=rows.results||[];
  }catch(error){
   sourceName="GitHub snapshot";console.error("Scheduled Review queue D1 backfill unavailable",error);
-  const snapshot=await readUniversalGitHubAdminSnapshot(env),all=(snapshot.reviewQueue||[]).filter((item:any)=>String(item.id)>after).sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)));
+  const snapshot=await readUniversalGitHubAdminSnapshot(env);snapshotComplete=snapshot.reviewQueueBackfillComplete===true;
+  const all=(snapshot.reviewQueue||[]).filter((item:any)=>String(item.id)>after).sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)));
   source=all.slice(0,batchSize);
  }
  const items=source.map((row:any)=>{let sourceRef:any=row.source||{},payload:any=row.payload||{},reasons:any=row.reasons||[];try{if(typeof row.source_ref_json==="string")sourceRef=JSON.parse(row.source_ref_json||"{}")}catch{}try{if(typeof row.payload_json==="string")payload=JSON.parse(row.payload_json||"{}")}catch{}try{if(typeof row.reasons_json==="string")reasons=JSON.parse(row.reasons_json||"[]")}catch{}return{...row,source:sourceRef,payload,reasons}});
- const complete=source.length<batchSize,cursor=source.length?source[source.length-1].id:after;
+ const complete=source.length<batchSize&&(sourceName==="D1"||snapshotComplete),cursor=source.length?source[source.length-1].id:after;
  const result=await universalStatusCall(env,"/reviews/import","POST",{items,complete,cursor});
  return {processed:source.length,complete:!!result.backfillComplete,cursor,source:sourceName};
 }
@@ -1135,7 +1136,8 @@ async function syncUniversalStatusGitHubOutbox(env:Env,limit=25){
     if(prior&&(Number(prior.version||0)>version||(Number(prior.version||0)===version&&String(prior.updatedAt||"")>String(item.updatedAt||""))))continue;
     byId.set(id,{id,status:item.deleted?"deleted":String(item.status),version,updatedAt:String(item.updatedAt||new Date().toISOString()),updatedBy:String(item.updatedBy||"system"),deleted:item.deleted===true,payload:item.payload??prior?.payload??null});
    }
-   snapshot={schemaVersion:1,updatedAt:new Date().toISOString(),questions:[...byId.values()].sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id))),reviewQueue:Array.isArray(snapshot.reviewQueue)?snapshot.reviewQueue:[]};
+   const backfillMeta=await universalStatusCall(env,"/meta");
+   snapshot={schemaVersion:1,updatedAt:new Date().toISOString(),backfillComplete:backfillMeta.backfillComplete===true,reviewQueueBackfillComplete:backfillMeta.reviewQueue?.backfillComplete===true,questions:[...byId.values()].sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id))),reviewQueue:Array.isArray(snapshot.reviewQueue)?snapshot.reviewQueue:[]};
    const serialized=JSON.stringify(snapshot,null,2)+"\n",bytes=new TextEncoder().encode(serialized);let binary="";
    for(const byte of bytes)binary+=String.fromCharCode(byte);
    const put=await fetch(api+"/repos/"+repo+"/contents/"+path,{method:"PUT",headers,body:JSON.stringify({message:"Sync Universal Admin question payload snapshot",content:btoa(binary),...(file?.sha?{sha:file.sha}:{}),branch:"main"})});
