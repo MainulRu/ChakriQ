@@ -34,7 +34,8 @@ async function schema(db:D1Database){
    ] as const;
    for(const [name,sql] of steps){try{await db.prepare(sql).run()}catch(error){const detail=error instanceof Error?{name:error.name,message:error.message,stack:error.stack}:String(error);console.error("D1_SCHEMA_STEP_FAILED",JSON.stringify({step:name,error:detail}));throw error}}
    const attemptColumns=await db.prepare("PRAGMA table_info(mcq_practice_attempts)").all<any>();
-   const columnNames=new Set((attemptColumns.results||[]).map((x:any)=>String(x.name)));
+   const bookmarkColumns=await db.prepare("PRAGMA table_info(student_bookmarks)").all<any>();const bookmarkColumnNames=new Set((bookmarkColumns.results||[]).map((x:any)=>String(x.name)));if(!bookmarkColumnNames.has("is_saved"))await db.prepare("ALTER TABLE student_bookmarks ADD COLUMN is_saved INTEGER NOT NULL DEFAULT 1").run();
+    const columnNames=new Set((attemptColumns.results||[]).map((x:any)=>String(x.name)));
    if(!columnNames.has("topic_id"))await db.prepare("ALTER TABLE mcq_practice_attempts ADD COLUMN topic_id TEXT NOT NULL DEFAULT ''").run();
    if(!columnNames.has("subtopic_id"))await db.prepare("ALTER TABLE mcq_practice_attempts ADD COLUMN subtopic_id TEXT NOT NULL DEFAULT ''").run();
   })();
