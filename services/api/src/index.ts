@@ -227,30 +227,31 @@ function mapPublishedFirestoreQuestion(doc:any){
 async function githubPublishedQuestionsFallback(env:Env,filters:{subjectId:string;chapter:string;topicId:string;subtopicId:string}){
  const [dataset,docs]=await Promise.all([fetchCanonicalBcsDataset(),firestorePublishedQuestionDocs(env)]);
  const exams=new Map(dataset.exams.map((exam:any)=>[String(exam.slug),exam]));
- const canonical=new Map<string,any>();
+ const byIdentity=new Map<string,any>(),identityBySource=new Map<string,string>();
+ const normalize=(value:any)=>String(value??"").normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase();
  for(const row of dataset.questions){
   const options={A:String(row.option_a||""),B:String(row.option_b||""),C:String(row.option_c||""),D:String(row.option_d||"")};
-  const normalize=(value:any)=>String(value??"").normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase();
   const images=Array.isArray(row.question_image_paths)?row.question_image_paths.map(normalize).filter(Boolean).sort():[];
   const identity=JSON.stringify([normalize(row.question)||(images.length?{imageOnly:images}:null),["A","B","C","D"].map(k=>normalize(options[k])).sort()]);
-  const id="q_"+await hash(identity),exam=exams.get(String(row.exam_slug))||null;
-  const subject=String(row.subject_bn||dataset.taxonomy.find((item:any)=>String(item.id)===String(row.subject_id))?.subject_bn||"");
-  const payload={question:String(row.question||""),options,answer:String(row.correct_answer||"").toUpperCase(),subjectId:bcsHomeSubjectId(subject),subjectName:subject,subjectBn:subject,chapter:subject,topicId:"",subtopicId:"",solve_note:String(row.solve_note||""),question_image_paths:Array.isArray(row.question_image_paths)?row.question_image_paths:[],solve_note_image_paths:Array.isArray(row.solve_note_image_paths)?row.solve_note_image_paths:[],examHistory:[{examSlug:String(row.exam_slug||""),questionNumber:row.question_number,exam}],sourceMetadata:{sourceSubjectBn:subject,sourceSubjectEn:String(row.subject_en||""),sourceQuestionNumber:row.question_number,sourceExamSlug:String(row.exam_slug||"")}};
-  if(!canonical.has(id))canonical.set(id,payload);
-  else{
-   const existing=canonical.get(id);
-   const key=String(row.exam_slug||"")+":"+String(row.question_number??"");
-   if(!existing.examHistory.some((item:any)=>String(item.examSlug||"")+":"+String(item.questionNumber??"")===key))existing.examHistory.push(...payload.examHistory);
+  const exam=exams.get(String(row.exam_slug))||null,subject=String(row.subject_bn||dataset.taxonomy.find((item:any)=>String(item.id)===String(row.subject_id))?.subject_bn||"");
+  const examHistoryItem={examSlug:String(row.exam_slug||""),questionNumber:row.question_number,exam};
+  if(!byIdentity.has(identity)){
+   byIdentity.set(identity,{question:String(row.question||""),options,answer:String(row.correct_answer||"").toUpperCase(),subjectId:bcsHomeSubjectId(subject),subjectName:subject,subjectBn:subject,chapter:subject,topicId:"",subtopicId:"",solve_note:String(row.solve_note||""),question_image_paths:Array.isArray(row.question_image_paths)?row.question_image_paths:[],solve_note_image_paths:Array.isArray(row.solve_note_image_paths)?row.solve_note_image_paths:[],examHistory:[examHistoryItem],sourceMetadata:{sourceSubjectBn:subject,sourceSubjectEn:String(row.subject_en||""),sourceQuestionNumber:row.question_number,sourceExamSlug:String(row.exam_slug||"")}});
+  }else{
+   const existing=byIdentity.get(identity),key=String(row.exam_slug||"")+":"+String(row.question_number??"");
+   if(!existing.examHistory.some((item:any)=>String(item.examSlug||"")+":"+String(item.questionNumber??"")===key))existing.examHistory.push(examHistoryItem);
   }
+  identityBySource.set(String(row.exam_slug||"")+":"+String(row.question_number??""),identity);
  }
  const rows:any[]=[];
  for(const doc of docs){
   const id=String(doc?.name||"").split("/").pop()||"";
   if(!id)continue;
+  const live=firestoreDocData(doc),source=live.sourceMetadata&&typeof live.sourceMetadata==="object"?live.sourceMetadata:{};
+  const sourceKey=String(source.sourceExamSlug||"")+":"+String(source.sourceQuestionNumber??"");
+  const payload=identityBySource.has(sourceKey)?byIdentity.get(identityBySource.get(sourceKey)!):null;
   let mapped:any;
-  const payload=canonical.get(id);
   if(payload){
-   const live=firestoreDocData(doc);
    const merged={...payload,subjectId:String(live.subjectId||payload.subjectId),subjectName:String(live.subject||payload.subjectName),chapter:String(live.chapter||payload.chapter),topicId:String(live.topicId||""),topic:String(live.topic||""),subtopicId:String(live.subtopicId||""),subtopic:String(live.subtopic||""),explanation:String(live.explanation||payload.solve_note),questionImages:Array.isArray(live.questionImages)?live.questionImages:payload.question_image_paths,explanationImages:Array.isArray(live.explanationImages)?live.explanationImages:payload.solve_note_image_paths};
    mapped=mapUniversalQuestionForStudent(id,merged);
   }else mapped=mapPublishedFirestoreQuestion(doc);
@@ -262,6 +263,7 @@ async function githubPublishedQuestionsFallback(env:Env,filters:{subjectId:strin
  }
  return rows;
 }
+
 async function publishedFirestoreAnswer(env:Env,id:string){
  const question=await firestoreGet(env,"questions/"+encodeURIComponent(id));
  if(!question||fsString(question,"status")!=="published"||question.fields?.answerKeySeparated?.booleanValue!==true)return null;
