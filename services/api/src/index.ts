@@ -36,7 +36,7 @@ async function schema(db:D1Database){
    ] as const;
    for(const [name,sql] of steps){try{await db.prepare(sql).run()}catch(error){const detail=error instanceof Error?{name:error.name,message:error.message,stack:error.stack}:String(error);console.error("D1_SCHEMA_STEP_FAILED",JSON.stringify({step:name,error:detail}));throw error}}
    const attemptColumns=await db.prepare("PRAGMA table_info(mcq_practice_attempts)").all<any>();
-   const recoveryConflictColumns=await db.prepare("PRAGMA table_info(student_progress_recovery_conflicts)").all<any>();const recoveryConflictNames=new Set((recoveryConflictColumns.results||[]).map((x:any)=>String(x.name)));if(!recoveryConflictNames.has("reviewed_at"))await db.prepare("ALTER TABLE student_progress_recovery_conflicts ADD COLUMN reviewed_at INTEGER").run();if(!recoveryConflictNames.has("reviewed_by"))await db.prepare("ALTER TABLE student_progress_recovery_conflicts ADD COLUMN reviewed_by TEXT NOT NULL DEFAULT ''").run();
+   const recoveryConflictColumns=await db.prepare("PRAGMA table_info(student_progress_recovery_conflicts)").all<any>();const recoveryConflictNames=new Set((recoveryConflictColumns.results||[]).map((x:any)=>String(x.name)));if(!recoveryConflictNames.has("reviewed_at"))await db.prepare("ALTER TABLE student_progress_recovery_conflicts ADD COLUMN reviewed_at INTEGER").run();if(!recoveryConflictNames.has("reviewed_by"))await db.prepare("ALTER TABLE student_progress_recovery_conflicts ADD COLUMN reviewed_by TEXT NOT NULL DEFAULT ''").run();if(!recoveryConflictNames.has("resolution"))await db.prepare("ALTER TABLE student_progress_recovery_conflicts ADD COLUMN resolution TEXT NOT NULL DEFAULT ''").run();if(!recoveryConflictNames.has("resolved_at"))await db.prepare("ALTER TABLE student_progress_recovery_conflicts ADD COLUMN resolved_at INTEGER").run();if(!recoveryConflictNames.has("resolved_by"))await db.prepare("ALTER TABLE student_progress_recovery_conflicts ADD COLUMN resolved_by TEXT NOT NULL DEFAULT ''").run();if(!recoveryConflictNames.has("resolution_note"))await db.prepare("ALTER TABLE student_progress_recovery_conflicts ADD COLUMN resolution_note TEXT NOT NULL DEFAULT ''").run();
    const bookmarkColumns=await db.prepare("PRAGMA table_info(student_bookmarks)").all<any>();const bookmarkColumnNames=new Set((bookmarkColumns.results||[]).map((x:any)=>String(x.name)));if(!bookmarkColumnNames.has("is_saved"))await db.prepare("ALTER TABLE student_bookmarks ADD COLUMN is_saved INTEGER NOT NULL DEFAULT 1").run();
     const columnNames=new Set((attemptColumns.results||[]).map((x:any)=>String(x.name)));
    if(!columnNames.has("topic_id"))await db.prepare("ALTER TABLE mcq_practice_attempts ADD COLUMN topic_id TEXT NOT NULL DEFAULT ''").run();
@@ -492,25 +492,33 @@ async function adminProgressRecoveryConflictListRequest(req:Request,env:Env){
   try{
    const conflict=await env.OTP_DB.prepare("SELECT id,uid,attempt_id,question_id,reason,existing_json FROM student_progress_recovery_conflicts WHERE id=?").bind(id).first<any>();
    if(!conflict)return respond(req,{success:false,message:"Conflict পাওয়া যায়নি।"},404);
-   const d1=await env.OTP_DB.prepare("SELECT question_id,subject_id,chapter,selected_option,correct_option,is_correct,attempted_at FROM mcq_practice_attempts WHERE uid=? AND id=?").bind(conflict.uid,conflict.attempt_id).first<any>();
+   const d1=await env.OTP_DB.prepare("SELECT question_id,subject_id,chapter,topic_id,subtopic_id,selected_option,correct_option,is_correct,attempted_at FROM mcq_practice_attempts WHERE uid=? AND id=?").bind(conflict.uid,conflict.attempt_id).first<any>();
    let firebase:any=null;
    if(conflict.reason==="existing_firebase_record_differs"||conflict.reason==="firebase_create_precondition_conflict"){
     firebase=await firestoreGet(env,"users/"+encodeURIComponent(String(conflict.uid))+"/practiceAttempts/"+encodeURIComponent(String(conflict.attempt_id)));
    }
    const ff=firebase?.fields||{};
    const firebaseRecord=firebase?{questionId:fsString(firebase,"questionId"),subjectId:fsString(firebase,"subjectId"),chapter:fsString(firebase,"chapter"),topicId:fsString(firebase,"topicId"),subtopicId:fsString(firebase,"subtopicId"),selectedOption:fsString(firebase,"selectedOption"),correctOption:fsString(firebase,"correctOption"),isCorrect:ff.isCorrect?.booleanValue??null,attemptedAt:ff.attemptedAt?.timestampValue||null}:null;
-   const d1Record=d1?{questionId:String(d1.question_id),subjectId:String(d1.subject_id||""),chapter:String(d1.chapter||""),topicId:"",subtopicId:"",selectedOption:String(d1.selected_option),correctOption:String(d1.correct_option),isCorrect:Number(d1.is_correct)===1,attemptedAt:String(d1.attempted_at)}:null;
+   const d1Record=d1?{questionId:String(d1.question_id),subjectId:String(d1.subject_id||""),chapter:String(d1.chapter||""),topicId:String(d1.topic_id||""),subtopicId:String(d1.subtopic_id||""),selectedOption:String(d1.selected_option),correctOption:String(d1.correct_option),isCorrect:Number(d1.is_correct)===1,attemptedAt:String(d1.attempted_at)}:null;
    const keys=["questionId","subjectId","chapter","topicId","subtopicId","selectedOption","correctOption","isCorrect"];
    const differences=d1Record&&firebaseRecord?keys.filter(key=>String((d1Record as any)[key]??"")!==String((firebaseRecord as any)[key]??"")):[];
    return respond(req,{success:true,attemptId:String(conflict.attempt_id),questionId:String(conflict.question_id),reason:String(conflict.reason),d1:d1Record,firebase:firebaseRecord,differences,source:"Cloudflare D1 + Firebase"});
   }catch(error){console.error("ADMIN_PROGRESS_RECOVERY_COMPARE_FAILED",error);return respond(req,{success:false,message:"দুই ডাটাবেসের তথ্য তুলনা করা যাচ্ছে না।"},503)}
+ }
+ if(body.action==="resolve"){
+  const id=String(body.id||"").trim(),resolution=String(body.resolution||"").trim(),note=String(body.note||"").trim();
+  const allowed=["keep_firebase","keep_d1","needs_investigation"];
+  if(!id||id.length>512||!allowed.includes(resolution)||note.length>1000)return respond(req,{success:false,message:"সিদ্ধান্ত বা নোট সঠিক নয়।"},400);
+  const result=await env.OTP_DB.prepare("UPDATE student_progress_recovery_conflicts SET resolution=?,resolved_at=?,resolved_by=?,resolution_note=? WHERE id=?").bind(resolution,Math.floor(Date.now()/1000),actor.uid,note,id).run();
+  if(!Number(result.meta?.changes||0))return respond(req,{success:false,message:"Conflict পাওয়া যায়নি।"},404);
+  return respond(req,{success:true,message:"সিদ্ধান্তের রেকর্ড সংরক্ষিত হয়েছে। মূল Firebase/D1 ডেটা অপরিবর্তিত আছে।"});
  }
  if(body.action==="review"){
   const id=String(body.id||"").trim();if(!id||id.length>512)return respond(req,{success:false,message:"সঠিক Conflict ID দিন।"},400);
   const result=await env.OTP_DB.prepare("UPDATE student_progress_recovery_conflicts SET reviewed_at=?,reviewed_by=? WHERE id=? AND reviewed_at IS NULL").bind(Math.floor(Date.now()/1000),actor.uid,id).run();
   return respond(req,{success:true,reviewed:Number(result.meta?.changes||0)>0,message:Number(result.meta?.changes||0)>0?"Conflict পর্যালোচিত হিসেবে চিহ্নিত হয়েছে।":"Conflict আগে থেকেই পর্যালোচিত অথবা পাওয়া যায়নি।"});
  }
- const rows=await env.OTP_DB.prepare("SELECT id,attempt_id AS attemptId,question_id AS questionId,reason,created_at AS createdAt,reviewed_at AS reviewedAt,reviewed_by AS reviewedBy FROM student_progress_recovery_conflicts ORDER BY CASE WHEN reviewed_at IS NULL THEN 0 ELSE 1 END,created_at DESC LIMIT 50").all<any>();
+ const rows=await env.OTP_DB.prepare("SELECT id,attempt_id AS attemptId,question_id AS questionId,reason,created_at AS createdAt,reviewed_at AS reviewedAt,reviewed_by AS reviewedBy,resolution,resolved_at AS resolvedAt,resolved_by AS resolvedBy,resolution_note AS resolutionNote FROM student_progress_recovery_conflicts ORDER BY CASE WHEN reviewed_at IS NULL THEN 0 ELSE 1 END,created_at DESC LIMIT 50").all<any>();
  return respond(req,{success:true,rows:rows.results||[],source:"Cloudflare D1",limit:50});
 }
 
