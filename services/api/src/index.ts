@@ -960,7 +960,7 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="verifyDraft"){
   const id=String(b.id||"");
   if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
-  const row=await env.CONTENT_DB.prepare("SELECT payload_json FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).first<{payload_json:string}>();
+  const row=await env.CONTENT_DB.prepare("SELECT payload_json,status FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).first<{payload_json:string,status:string}>();
   if(!row)return respond(req,{success:false,message:"Draft/Review প্রশ্নটি পাওয়া যায়নি।"},404);
   let payload:any;try{payload=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
   const options=payload?.options||{};
@@ -1001,8 +1001,24 @@ async function universalReviewRequest(req:Request,env:Env){
    return respond(req,{success:false,message:"প্রশ্ন, বিষয়, চারটি অপশন ও সঠিক উত্তর যাচাই না হওয়া পর্যন্ত প্রকাশ করা যাবে না।"},422);
   }
   const publishedAt=new Date().toISOString();
+  if(env.UNIVERSAL_STATUS){
+   try{
+    let current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
+    if(!current.record){
+     await universalStatusCall(env,"/import","POST",{items:[{id,payload,status:row.status,updatedAt:publishedAt,updatedBy:actor.uid,version:1}]});
+     current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
+    }
+    if(current.record?.status!=="published")await universalStatusCall(env,"/status","POST",{id,status:"published",mutationId:crypto.randomUUID(),expectedVersion:Number(current.record?.version||0),updatedBy:actor.uid});
+   }catch(error){
+    console.error("Universal publish status store failed",id,error);
+    return respond(req,{success:false,message:"Status Store-এ প্রকাশের অবস্থা সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন; D1 status অপরিবর্তিত রাখা হয়েছে।"},503);
+   }
+  }
   const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET status='published',updated_at=? WHERE id=? AND status IN ('draft','review')").bind(publishedAt,id).run();
-  if(!Number(result.meta?.changes||0))return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
+  if(!Number(result.meta?.changes||0)){
+   const current=await env.CONTENT_DB.prepare("SELECT status FROM universal_questions WHERE id=?").bind(id).first<{status:string}>();
+   if(current?.status!=="published")return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
+  }
   await env.CONTENT_DB.prepare("INSERT INTO universal_firebase_sync(id,status,attempts,last_error,updated_at) VALUES(?,'pending',0,NULL,?) ON CONFLICT(id) DO UPDATE SET status='pending',last_error=NULL,updated_at=excluded.updated_at").bind(id,publishedAt).run();
   let firebaseSync:any={status:"pending"};
   try{firebaseSync=await syncUniversalPublishedToFirebase(env,1)}catch(error){console.error("Universal Firebase sync deferred",id,error);firebaseSync={status:"pending",message:error instanceof Error?error.message:String(error)}}
