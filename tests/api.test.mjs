@@ -333,3 +333,13 @@ test("practice history and separated answer-key reads use D1 for transient Fireb
   assert.match(handler, /firestoreGet\(env,"users\/".*?catch\(error\)\{if\(!isFirestoreAvailabilityError\(error\)\)throw error\}/s);
   assert.match(handler, /firestoreGet\(env,"questionAnswers\/".*?catch\(error\)\{if\(!isFirestoreAvailabilityError\(error\)\)throw error;correct=await d1Answer\(env,id\)\}/s);
 });
+
+
+test("Android model test list respects the same premium/free-test entitlements as web", () => {
+  const android = readFileSync(new URL("../student/android/app/src/main/assets/js/app.js", import.meta.url), "utf8");
+  const web = readFileSync(new URL("../student/web/js/app.js", import.meta.url), "utf8");
+  assert.match(android, /async function getStudentEntitlements\(\)/);
+  assert.match(android, /action:"entitlements"/);
+  assert.match(android, /const items=entitlement\.premium\?all:all\.filter\(x=>\(entitlement\.freeTestIds\|\|\[\]\)\.includes\(x\.id\)\)/);
+  assert.match(web, /const items=entitlement\.premium\?all:all\.filter\(x=>\(entitlement\.freeTestIds\|\|\[\]\)\.includes\(x\.id\)\)/);
+});
