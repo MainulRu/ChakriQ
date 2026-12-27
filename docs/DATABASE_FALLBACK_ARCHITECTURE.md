@@ -72,3 +72,55 @@
 বিকল্প ডেটাবেস নির্বাচন এবং আগের ডেটাবেসে স্বয়ংক্রিয়ভাবে ফিরে আসা—উভয় ক্ষেত্রেই এই অগ্রাধিকার মানতে হবে। এই ক্রম পরিবর্তন করা যাবে না এবং GitHub-কে সর্বশেষ বিকল্প থেকে বাদ দেওয়া যাবে না।
 
 **বিশেষ নিয়ম:** GitHub fallback অবস্থায় Admin-এর MCQ Add/Edit/Delete বন্ধ করা যাবে না। পরিবর্তনগুলো durable Pending Changes queue-তে নিরাপদে রেখে, Firebase বা D1 ফিরে এলে যাচাইসহ Sync করতে হবে।
+
+
+## ৬. নির্দিষ্ট Data Read Scope — চূড়ান্ত সিদ্ধান্ত (২০২৬-১২-২৮)
+
+এই অংশটি আগের সাধারণ fallback বর্ণনার Data Read scope নির্দিষ্ট করে। সব ডেটা একই fallback chain-এ যাবে না; Data Category অনুযায়ী আলাদা routing হবে।
+
+### A. GitHub থেকে Read হবে — MCQ Master Dataset
+
+- MCQ question, options, answer, explanation
+- Question/explanation image references ও metadata
+- Subject, Chapter, Topic, Subtopic
+- Exam Metadata, Institution Information ও Exam History
+
+এগুলো GitHub-এর version-controlled canonical JSON/dataset থেকে Read হবে। এই category-গুলোর সাধারণ app read path Firebase বা D1-এ যাবে না। GitHub dataset-এর commit/version, generatedAt এবং freshness যাচাই করতে হবে। প্রয়োজন হলে সর্বশেষ যাচাইকৃত local/CDN snapshot cache থেকে Read করা যাবে; cache stale হলে তা শনাক্তযোগ্য হতে হবে।
+
+### B. Firebase থেকে Read/Write হবে — পাঁচটি Live Data Category
+
+1. Model Test
+2. App Configuration
+3. Student History
+4. Bookmark / দাগান
+5. Student Progress
+
+এগুলো Firebase-এর Primary Live Data। Firebase Authentication Firebase Auth-এই থাকবে।
+
+### C. Cloudflare D1 থেকে Read/Write হবে — একই পাঁচটি Category
+
+Cloudflare D1 কেবল উপরের পাঁচটি Live Data category-র Secondary Live Database/Fallback হবে। Firebase unavailable বা quota শেষ হলে D1 ব্যবহার হবে। Student-specific data server-side authorization ও verified Firebase identity অনুযায়ী সুরক্ষিত রাখতে হবে। Public GitHub dataset-এ কোনো ব্যক্তিগত Student Data রাখা যাবে না।
+
+### D. চূড়ান্ত Routing Table
+
+| Data Category | GitHub | Firebase | Cloudflare D1 |
+|---|---|---|---|
+| MCQ, options, answer, explanation | Read (Master) | — | — |
+| Image references, subject, chapter, topic | Read (Master) | — | — |
+| Exam metadata, institution, exam history | Read (Master) | — | — |
+| Model Test | — | Primary Read/Write | Fallback Read/Write |
+| App Configuration | — | Primary Read/Write | Fallback Read/Write |
+| Student History | — | Primary Read/Write | Fallback Read/Write |
+| Bookmark / দাগান | — | Primary Read/Write | Fallback Read/Write |
+| Student Progress | — | Primary Read/Write | Fallback Read/Write |
+| Authentication | — | Firebase Auth | Firebase Auth remains identity provider |
+
+### E. Error ও Recovery Rules
+
+- GitHub Master Dataset read failure-এর জন্য Firebase/D1-এ MCQ fallback করা হবে না; সর্বশেষ যাচাইকৃত cached snapshot থাকলে সেটি ব্যবহার হবে, নইলে MCQ content unavailable হিসেবে জানাতে হবে।
+- পাঁচটি Live Data category-তে Firebase-এর quota/availability error হলে D1 fallback হবে। Permission Denied, Auth, validation বা security error হলে fallback হবে না।
+- Firebase ফিরে এলে D1-এ জমা pending changes idempotency key, version ও conflict checks দিয়ে reconcile করার পর Firebase Primary-তে ফিরে যেতে হবে।
+- কোনো Student History, Bookmark বা Progress record GitHub-এ snapshot/backup হিসেবে প্রকাশ করা যাবে না।
+- পুরোনো broad fallback wording-এর সঙ্গে এই section-এর বিরোধ হলে এই নির্দিষ্ট Data Read Scope-ই প্রাধান্য পাবে।
+
+**বাস্তবায়ন অবস্থা:** এই নথি Data Read/Write scope নির্ধারণ করে; code migration, schema parity, authorization ও end-to-end test সম্পন্ন হয়েছে—এমন দাবি নয়।
