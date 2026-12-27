@@ -32,5 +32,7 @@ jobs:
         run: npx --yes esbuild services/api/src/index.ts --bundle --platform=browser --format=esm --outfile=/tmp/chakriq-worker-check.js
       - name: Run API tests
         run: node --experimental-strip-types --test tests/*.test.mjs
+      - name: Run universal dataset adapter and review tests
+        run: node --test database/universal/*.test.mjs
       - name: Run PDF subject assignment tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
