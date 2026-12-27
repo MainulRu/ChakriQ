@@ -1055,6 +1055,20 @@ async function syncUniversalStatusOutbox(env:Env,limit=25){
  }
  return {processed:items.length,synced,failed};
 }
+async function readUniversalAdminQuestion(env:Env,id:string,statuses:("draft"|"review"|"published")[]=["draft","review"]){
+ if(env.UNIVERSAL_STATUS){
+  const current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
+  const record=current.record;
+  if(record){
+   if(record.deleted||!statuses.includes(record.status))return null;
+   return {id:String(record.id||id),payload_json:JSON.stringify(record.payload??{}),status:String(record.status),created_at:String(record.updatedAt||""),updated_at:String(record.updatedAt||""),statusRecord:record,statusSource:"durable-object"};
+  }
+ }
+ const placeholders=statuses.map(()=>"?").join(",");
+ const row=await env.CONTENT_DB.prepare("SELECT payload_json,status,created_at,updated_at FROM universal_questions WHERE id=? AND status IN ("+placeholders+")").bind(id,...statuses).first<any>();
+ if(!row)return null;
+ return {...row,statusRecord:null,statusSource:"d1"};
+}
 async function universalReviewRequest(req:Request,env:Env){
  const idToken=bearerToken(req.headers.get("Authorization")||"");
  if(!idToken)return respond(req,{success:false,message:"লগইন প্রয়োজন।"},401);
@@ -1099,7 +1113,7 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="updateDraft"){
   const id=String(b.id||"");
   if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
-  const row=await env.CONTENT_DB.prepare("SELECT payload_json,status,updated_at FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).first<{payload_json:string,status:string,updated_at:string}>();
+  const row=await readUniversalAdminQuestion(env,id,["draft","review"]);
   if(!row)return respond(req,{success:false,message:"প্রশ্নটি Draft/Review তালিকায় নেই।"},404);
   let prior:any;try{prior=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
   const edited=b.question||{},options=edited.options||{};
@@ -1170,7 +1184,7 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="deleteDraft"){
   const id=String(b.id||"");
   if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
-  const row=await env.CONTENT_DB.prepare("SELECT payload_json,status,updated_at FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).first<{payload_json:string,status:string,updated_at:string}>();
+  const row=await readUniversalAdminQuestion(env,id,["draft","review"]);
   if(!row)return respond(req,{success:false,message:"প্রশ্নটি Draft/Review তালিকায় নেই।"},404);
   let deletePayload:any;try{deletePayload=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
   if(env.UNIVERSAL_STATUS){
@@ -1189,7 +1203,7 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="verifyDraft"){
   const id=String(b.id||"");
   if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
-  const row=await env.CONTENT_DB.prepare("SELECT payload_json,status,updated_at FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).first<{payload_json:string,status:string,updated_at:string}>();
+  const row=await readUniversalAdminQuestion(env,id,["draft","review"]);
   if(!row)return respond(req,{success:false,message:"Draft/Review প্রশ্নটি পাওয়া যায়নি।"},404);
   let payload:any;try{payload=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
   const options=payload?.options||{},mapped=mapUniversalQuestionForStudent(id,payload);
