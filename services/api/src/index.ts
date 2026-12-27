@@ -1131,7 +1131,9 @@ async function universalReviewRequest(req:Request,env:Env){
   const normalized=(value:string)=>String(value).normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase();
   const sortedOptions=["A","B","C","D"].map(k=>normalized(payload.options[k])).sort();
   const identityHash=await hash(JSON.stringify([normalized(payload.question),sortedOptions])),nextId="q_"+identityHash,updatedAt=new Date().toISOString();
-  const duplicate=await env.CONTENT_DB.prepare("SELECT id FROM universal_questions WHERE identity_hash=? AND id<>?").bind(identityHash,id).first<{id:string}>();
+  let duplicate:any=null;
+  try{duplicate=await env.CONTENT_DB.prepare("SELECT id FROM universal_questions WHERE identity_hash=? AND id<>?").bind(identityHash,id).first<{id:string}>()}catch(error){if(!env.UNIVERSAL_STATUS)throw error;console.error("Universal duplicate D1 lookup deferred",id,error)}
+  if(!duplicate&&env.UNIVERSAL_STATUS&&nextId!==id){const target=await universalStatusCall(env,"/record?id="+encodeURIComponent(nextId));if(target.record&&!target.record.deleted)duplicate={id:nextId}}
   if(duplicate)return respond(req,{success:false,message:"এই প্রশ্ন ও অপশন Universal DB-তে আগে থেকেই আছে। সম্ভাব্য ডুপ্লিকেট হিসেবে সংরক্ষণ করা হয়নি।"},409);
   payload.id=nextId;payload.status=row.status;
   let priorStatusRecord:any=null;
