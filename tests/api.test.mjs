@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker, { bearerToken, canApplyProgressRecoveryConflict, mapUniversalQuestionForStudent } from "../services/api/src/index.ts";
+import worker, { bearerToken, classifyProgressRecoveryWriteFailure, canApplyProgressRecoveryConflict, mapUniversalQuestionForStudent } from "../services/api/src/index.ts";
 
 test("Bearer authorization parser accepts standard headers", () => {
   assert.equal(bearerToken("Bearer abc.def.ghi"), "abc.def.ghi");
@@ -165,4 +165,16 @@ test("Recovery conflict history rejects missing credentials with an isolated D1 
   }
   assert.ok(schemaStatements.length > 0);
   assert.equal(rateBuckets.length, 4);
+});
+
+
+test("Recovery write audit distinguishes definite rejection from ambiguous outcome", () => {
+  for (const status of [400,401,403,404,409,412,422]) {
+    assert.equal(classifyProgressRecoveryWriteFailure(true,status),"failed",String(status));
+  }
+  for (const status of [null,408,429,500,502,503,504]) {
+    assert.equal(classifyProgressRecoveryWriteFailure(true,status),"unknown",String(status));
+  }
+  assert.equal(classifyProgressRecoveryWriteFailure(false,null),"failed");
+  assert.equal(classifyProgressRecoveryWriteFailure(true,200),"unknown"); // post-write audit failure
 });
