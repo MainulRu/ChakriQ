@@ -117,6 +117,55 @@ test("delete mutations enqueue a versioned D1 tombstone", async () => {
   assert.equal(items[0].version, 2);
 });
 
+test("internal ID replacement deletes only the old status record and suppresses GitHub deletion", async () => {
+  const { store } = makeStore();
+  const id = "q_" + "e".repeat(64);
+  const created = await store.fetch(new Request("https://do/record", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id, mutationId: "migration-create", payload: { question: "edited" }, status: "draft" })
+  }));
+  assert.equal(created.status, 200);
+  const removed = await store.fetch(new Request("https://do/delete", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id, mutationId: "migration-delete", expectedVersion: 1, syncGitHub: false })
+  }));
+  assert.equal(removed.status, 200);
+  const queue = await store.fetch(new Request("https://do/outbox?limit=10"));
+  const items = (await queue.json()).items;
+  assert.equal(items.length, 1);
+  assert.equal(items[0].deleted, true);
+  assert.equal(items[0].syncGitHub, false);
+});
+
+test("record edits require the expected version and preserve version ordering", async () => {
+  const { store } = makeStore();
+  const id = "q_" + "f".repeat(64);
+  const create = await store.fetch(new Request("https://do/record", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id, mutationId: "edit-create", payload: { question: "old" }, status: "review" })
+  }));
+  assert.equal(create.status, 200);
+  const stale = await store.fetch(new Request("https://do/record", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id, mutationId: "edit-stale", payload: { question: "stale" }, expectedVersion: 0 })
+  }));
+  assert.equal(stale.status, 409);
+  const edit = await store.fetch(new Request("https://do/record", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id, mutationId: "edit-current", payload: { question: "new" }, status: "review", expectedVersion: 1 })
+  }));
+  assert.equal(edit.status, 200);
+  const result = await edit.json();
+  assert.equal(result.record.payload.question, "new");
+  assert.equal(result.record.status, "review");
+  assert.equal(result.record.version, 2);
+});
+
 test("outbox scans past deferred entries instead of starving later due entries", async () => {
   const { store, values } = makeStore();
   const deferred = new Date(Date.now() + 60 * 60 * 1000).toISOString();
