@@ -26,11 +26,11 @@ const reviewQueue=results.filter(item=>item.action==='review').map(item=>{
  const source=item.source??item.record.sourceRefs?.[0]??{};
  const reasons=item.reasons??[];
  const reviewId='r_'+createHash('sha256').update(batchId+'|'+JSON.stringify(source??null)+'|'+JSON.stringify(reasons??null)).digest('hex');
- return {id:reviewId,batch_id:batchId,question_id:item.record.id??null,source,payload:item.record,reasons,status:'open',created_at:now,updated_at:now,version:1,updatedAt:now};
+ return {id:reviewId,batchId,questionId:item.record.id??null,source,payload:item.record,reasons,status:'open',createdAt:now,updatedAt:now,version:1};
 });
 if(reviewQueue.length!==12||reviewQueue.some(item=>!item.reasons.includes('answer_missing')))
  throw new Error('Review queue must contain exactly 12 unanswered source items');
-const snapshot={schemaVersion:1,updatedAt:now,masterSource:sourceFile,importBatchId:batchId,sourceRows:5350,uniqueQuestions:questions.length,reviewCount:reviewQueue.length,questions,reviewQueue};
+const snapshot={schemaVersion:1,updatedAt:now,backfillComplete:true,reviewQueueBackfillComplete:true,source:{file:sourceFile,gitBlobSha:'cba62cd88d130cb6f5e6a4a2c8f3a2645f8ca9c1',exams:41,subjects:10,totalRows:5350,created:5314,merged:24,review:12},questions,reviewQueue};
 try{
  const existing=JSON.parse(await readFile(output,'utf8'));
  const existingQuestionIds=(existing.questions??[]).map(item=>item.id).sort();
@@ -42,6 +42,8 @@ try{
    JSON.stringify(existingReviewIds)!==JSON.stringify(expectedReviewIds))
   throw new Error('Existing GitHub snapshot does not match canonical source; refusing to overwrite admin data');
  let migrated=false;
+ if(!existing.source){existing.source={file:sourceFile,gitBlobSha:'cba62cd88d130cb6f5e6a4a2c8f3a2645f8ca9c1',exams:41,subjects:10,totalRows:5350,created:5314,merged:24,review:12};migrated=true}
+ existing.backfillComplete=true;existing.reviewQueueBackfillComplete=true;
  existing.reviewQueue=(existing.reviewQueue??[]).map(item=>{
   const next={...item};
   if(next.batchId===undefined&&next.batch_id!==undefined){next.batchId=next.batch_id;migrated=true}
