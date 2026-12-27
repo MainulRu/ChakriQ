@@ -9,7 +9,7 @@ function fakeDb(existing=null){
  const calls=[];
  return {calls,prepare(sql){return {sql,bind(...args){return {sql,args,first:async()=>existing,run:async()=>{calls.push({sql,args});return {success:true}}}}}},async batch(items){calls.push(...items);return items.map(()=>({success:true}))}};
 }
-const results=Array.from({length:5350},(_,i)=>{const record={id:'q_'+i.toString(16).padStart(64,'0'),question:'Q '+i,options:{A:'a',B:'b',C:'c',D:'d'},answer:'A',subjectId:'bn',questionImages:[],examHistory:[],sourceRefs:[]};return i<5337?{action:'create',record}:i===5337?{action:'merge',record}:{action:'review',record,reasons:['answer_missing'],source:{type:'bcs_dataset',file,sourceId:String(i+1)}};});
+const results=Array.from({length:5350},(_,i)=>{const record={id:'q_'+i.toString(16).padStart(64,'0'),question:'Q '+i,options:{A:'a',B:'b',C:'c',D:'d'},answer:i===0?'':'A',subjectId:'bn',questionImages:[],examHistory:[],sourceRefs:[]};return i<5337?{action:'create',record}:i===5337?{action:'merge',record}:{action:'review',record,reasons:['answer_missing'],source:{type:'bcs_dataset',file,sourceId:String(i+1)}};});
 
 test('requires the complete merged dataset and explicit inclusion of Bangla',()=>{
  assert.equal(assertBcsProductionGate({sourceFiles:[file],approval}),true);
@@ -27,6 +27,9 @@ test('persists only the complete dataset into isolated universal tables',async()
  assert.equal(db.calls.length,5352);
  assert.match(db.calls[0].sql,/universal_import_batches/);
  assert.equal(db.calls.filter(x=>/universal_questions/.test(x.sql)).length,5338);
+ const firstQuestion=db.calls.find(x=>/INSERT INTO universal_questions/.test(x.sql));
+ assert.equal(JSON.parse(firstQuestion.args[2]).answer,'');
+ assert.equal(JSON.parse(firstQuestion.args[2]).status,'draft');
  assert.equal(db.calls.filter(x=>/universal_review_queue/.test(x.sql)).length,12);
  assert.match(db.calls.at(-1).sql,/UPDATE universal_import_batches/);
  assert.ok(db.calls.every(x=>!/content_questions|content_answers|dashboard_question_items/.test(x.sql)));
