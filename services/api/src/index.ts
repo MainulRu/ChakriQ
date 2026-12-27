@@ -938,18 +938,25 @@ async function universalReviewRequest(req:Request,env:Env){
   const duplicate=await env.CONTENT_DB.prepare("SELECT id FROM universal_questions WHERE identity_hash=? AND id<>?").bind(identityHash,id).first<{id:string}>();
   if(duplicate)return respond(req,{success:false,message:"এই প্রশ্ন ও অপশন Universal DB-তে আগে থেকেই আছে। সম্ভাব্য ডুপ্লিকেট হিসেবে সংরক্ষণ করা হয়নি।"},409);
   payload.id=nextId;payload.status=row.status;
+  let priorStatusRecord:any=null;
   if(env.UNIVERSAL_STATUS){
    try{
-    await ensureUniversalStatusRecord(env,id,prior,row.status as any,row.updated_at,actor.uid);
-    if(nextId!==id)await universalStatusCall(env,"/delete","POST",{id,mutationId:crypto.randomUUID(),expectedVersion:Number((await universalStatusCall(env,"/record?id="+encodeURIComponent(id))).record?.version||0),updatedBy:actor.uid});
-    const target=nextId===id?await universalStatusCall(env,"/record?id="+encodeURIComponent(id)):await universalStatusCall(env,"/record?id="+encodeURIComponent(nextId));
-    if(!target.record)await ensureUniversalStatusRecord(env,nextId,payload,row.status as any,updatedAt,actor.uid);
-    else await universalStatusCall(env,"/record","POST",{id:nextId,payload,status:row.status,mutationId:crypto.randomUUID(),expectedVersion:Number(target.record.version||0),updatedBy:actor.uid});
+    priorStatusRecord=await ensureUniversalStatusRecord(env,id,prior,row.status as any,row.updated_at,actor.uid);
+    if(nextId===id){
+     await universalStatusCall(env,"/record","POST",{id,payload,status:row.status,mutationId:crypto.randomUUID(),expectedVersion:Number(priorStatusRecord?.record?.version||0),updatedBy:actor.uid});
+    }else{
+     const target=await ensureUniversalStatusRecord(env,nextId,payload,row.status as any,updatedAt,actor.uid);
+     if(target?.record?.deleted)await universalStatusCall(env,"/record","POST",{id:nextId,payload,status:row.status,mutationId:crypto.randomUUID(),expectedVersion:Number(target.record.version||0),updatedBy:actor.uid});
+    }
    }catch(error){console.error("Universal draft status-store update deferred",id,error);return respond(req,{success:false,message:"Status Store-এ সম্পাদনা সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
   }
   const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET id=?,identity_hash=?,payload_json=?,updated_at=? WHERE id=? AND status IN ('draft','review')").bind(nextId,identityHash,JSON.stringify(payload),updatedAt,id).run();
   if(!Number(result.meta?.changes||0))return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
-  return respond(req,{success:true,id:nextId,previousId:id,status:row.status});
+  if(env.UNIVERSAL_STATUS&&nextId!==id){
+   try{await universalStatusCall(env,"/delete","POST",{id,mutationId:crypto.randomUUID(),expectedVersion:Number(priorStatusRecord?.record?.version||0),updatedBy:actor.uid})}
+   catch(error){console.error("Old Universal draft ID cleanup deferred",id,error)}
+  }
+  return respond(req,{success:true,id:nextId,previousId:id,status:row.status,statusStoreSync:"queued"});
  }
  if(b.action==="setStatus"){
   const id=String(b.id||""),status=String(b.status||"");
