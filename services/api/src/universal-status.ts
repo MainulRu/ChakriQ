@@ -77,7 +77,9 @@ export class UniversalStatusStore {
     const sequence=(await this.state.storage.get<number>("meta:sequence")||0)+1;
     const event={sequence,mutationId,operation:url.pathname.slice(1),id,version:next.version,status:next.status,updatedAt:now,updatedBy:next.updatedBy};
     const result={record:next,sequence};
-    await this.state.storage.put({[this.key(id)]:next,[idemKey]:result,["meta:sequence"]:sequence,["event:"+sequence]:event});
+    const writes:Record<string,unknown>={[this.key(id)]:next,[idemKey]:result,["meta:sequence"]:sequence,["event:"+sequence]:event};
+    if(url.pathname==="/status")writes["outbox:d1:"+id]={store:"d1",id,status:next.status,version:next.version,updatedAt:now,attempts:0,lastError:""};
+    await this.state.storage.put(writes);
     return this.out({success:true,replayed:false,...result});
    }
    if(method==="POST"&&url.pathname==="/replica"){
@@ -87,6 +89,19 @@ export class UniversalStatusStore {
     if(prior&&Number(prior.version)>Number(b.version))return this.out({success:false,error:"STALE_REPLICA_UPDATE",currentVersion:prior.version},409);
     const value={store:b.store,id:b.id,version:Number(b.version),status:String(b.status||"pending"),error:String(b.error||""),updatedAt:new Date().toISOString()};
     await this.state.storage.put(key,value);return this.out({success:true,replica:value});
+   }
+   if(method==="GET"&&url.pathname==="/outbox"){
+    const raw=Number(url.searchParams.get("limit")||25),limit=Math.max(1,Math.min(100,Number.isFinite(raw)?raw:25));
+    const rows=await this.state.storage.list<any>({prefix:"outbox:d1:",limit});
+    return this.out({success:true,items:[...rows.values()]});
+   }
+   if(method==="POST"&&url.pathname==="/outbox/ack"){
+    const b=await request.json() as {id?:string;version?:number};
+    const id=String(b.id||""),version=Number(b.version);
+    if(!/^q_[a-f0-9]{64}$/.test(id)||!Number.isFinite(version))return this.out({success:false,error:"INVALID_OUTBOX_ACK"},400);
+    const key="outbox:d1:"+id,prior=await this.state.storage.get<any>(key);
+    if(prior&&Number(prior.version)===version)await this.state.storage.delete(key);
+    return this.out({success:true,acknowledged:!!prior&&Number(prior.version)===version});
    }
    if(method==="GET"&&url.pathname==="/replicas"){
     const rows=await this.state.storage.list({prefix:"replica:",limit:1000});return this.out({success:true,items:[...rows.values()]});
