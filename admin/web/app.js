@@ -1397,14 +1397,30 @@ async function loadProgressRecoveryStats(){
 }
 $("#refreshProgressRecovery")?.addEventListener("click",loadProgressRecoveryStats);
 $("#progressRecoveryConflictList")?.addEventListener("click",async event=>{
- const button=event.target.closest("button[data-conflict-id]");if(!button)return;
+ const compareButton=event.target.closest("button.progress-recovery-compare[data-conflict-id]");
+ if(compareButton){
+  const container=compareButton.parentElement.querySelector("[data-comparison-for]");if(!container)return;
+  if(!container.hidden){container.hidden=true;return}
+  compareButton.disabled=true;compareButton.textContent="তথ্য আনা হচ্ছে…";
+  try{
+   const idToken=await user.getIdToken(),response=await fetch("https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/admin/dashboard/progress-recovery/conflicts",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+idToken},body:JSON.stringify({action:"compare",id:compareButton.dataset.conflictId})}),data=await response.json().catch(()=>({}));
+   if(!response.ok||!data.success)throw Error(data.message||"তুলনামূলক তথ্য পাওয়া যায়নি।");
+   container.replaceChildren();const table=document.createElement("table");table.className="progress-recovery-compare-table";
+   const header=document.createElement("tr");["তথ্য","Cloudflare D1","Firebase"].forEach(v=>{const th=document.createElement("th");th.textContent=v;header.append(th)});table.append(header);
+   const labels={questionId:"প্রশ্ন ID",subjectId:"বিষয় ID",chapter:"অধ্যায়",topicId:"Topic ID",subtopicId:"Subtopic ID",selectedOption:"শিক্ষার্থীর উত্তর",correctOption:"সঠিক উত্তর",isCorrect:"উত্তর সঠিক?",attemptedAt:"উত্তরের সময়"};
+   Object.entries(labels).forEach(([key,label])=>{const tr=document.createElement("tr"),th=document.createElement("th"),left=document.createElement("td"),right=document.createElement("td");th.textContent=label;const format=v=>v===true?"হ্যাঁ":v===false?"না":String(v??"—");left.textContent=format(data.d1?.[key]);right.textContent=format(data.firebase?.[key]);if(data.differences?.includes(key)){left.className="is-different";right.className="is-different"}tr.append(th,left,right);table.append(tr)});
+   const note=document.createElement("p");note.textContent=data.firebase?"ভিন্ন তথ্যগুলো চিহ্নিত করা হয়েছে। এটি শুধু তুলনা—কোনো ডেটা পরিবর্তন হয়নি।":"Firebase-এ সংশ্লিষ্ট রেকর্ড পাওয়া যায়নি।";container.append(note,table);container.hidden=false;
+  }catch(error){alert(error.message||"তুলনা ব্যর্থ হয়েছে।")}
+  finally{compareButton.disabled=false;compareButton.textContent="দুই ডাটাবেসের তথ্য তুলনা"}
+  return;
+ }
+ const reviewButton=event.target.closest("button.progress-recovery-review[data-conflict-id]");if(!reviewButton)return;
  if(!confirm("এই Conflict-টি শুধু পর্যালোচিত হিসেবে চিহ্নিত করবেন? কোনো Firebase বা D1 রেকর্ড পরিবর্তন/মুছে ফেলা হবে না।"))return;
- button.disabled=true;button.textContent="সংরক্ষণ হচ্ছে…";
+ reviewButton.disabled=true;reviewButton.textContent="সংরক্ষণ হচ্ছে…";
  try{
-  const idToken=await user.getIdToken(),response=await fetch("https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/admin/dashboard/progress-recovery/conflicts",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+idToken},body:JSON.stringify({action:"review",id:button.dataset.conflictId})}),data=await response.json().catch(()=>({}));
-  if(!response.ok||!data.success)throw Error(data.message||"Review status সংরক্ষণ হয়নি।");
-  await loadProgressRecoveryStats();
- }catch(error){alert(error.message||"Review status সংরক্ষণ করা যায়নি।");button.disabled=false;button.textContent="পর্যালোচনা সম্পন্ন"}
+  const idToken=await user.getIdToken(),response=await fetch("https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/admin/dashboard/progress-recovery/conflicts",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+idToken},body:JSON.stringify({action:"review",id:reviewButton.dataset.conflictId})}),data=await response.json().catch(()=>({}));
+  if(!response.ok||!data.success)throw Error(data.message||"Review status সংরক্ষণ হয়নি।");await loadProgressRecoveryStats();
+ }catch(error){alert(error.message||"Review status সংরক্ষণ করা যায়নি।");reviewButton.disabled=false;reviewButton.textContent="পর্যালোচনা সম্পন্ন"}
 });
 
 async function loadAdminOverview(){
