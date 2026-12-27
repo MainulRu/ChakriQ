@@ -31,6 +31,21 @@ const reviewQueue=results.filter(item=>item.action==='review').map(item=>{
 if(reviewQueue.length!==12||reviewQueue.some(item=>!item.reasons.includes('answer_missing')))
  throw new Error('Review queue must contain exactly 12 unanswered source items');
 const snapshot={schemaVersion:1,updatedAt:now,masterSource:sourceFile,importBatchId:batchId,sourceRows:5350,uniqueQuestions:questions.length,reviewCount:reviewQueue.length,questions,reviewQueue};
+try{
+ const existing=JSON.parse(await readFile(output,'utf8'));
+ const existingQuestionIds=(existing.questions??[]).map(item=>item.id).sort();
+ const expectedQuestionIds=questions.map(item=>item.id).sort();
+ const existingReviewIds=(existing.reviewQueue??[]).map(item=>item.id).sort();
+ const expectedReviewIds=reviewQueue.map(item=>item.id).sort();
+ if(existingQuestionIds.length!==5314||existingReviewIds.length!==12||
+   JSON.stringify(existingQuestionIds)!==JSON.stringify(expectedQuestionIds)||
+   JSON.stringify(existingReviewIds)!==JSON.stringify(expectedReviewIds))
+  throw new Error('Existing GitHub snapshot does not match canonical source; refusing to overwrite admin data');
+ console.log(JSON.stringify({status:'already-seeded-preserved',file:output,questions:existingQuestionIds.length,reviews:existingReviewIds.length,updatedAt:existing.updatedAt}));
+ process.exit(0);
+}catch(error){
+ if(error?.code!=='ENOENT')throw error;
+}
 await mkdir(resolve('data/bcs_db/dataset'),{recursive:true});
 await writeFile(output,JSON.stringify(snapshot,null,2)+'\n');
-console.log(JSON.stringify({file:output,sourceRows:5350,questions:questions.length,reviews:reviewQueue.length,stats,bytes:(await readFile(output)).length}));
+console.log(JSON.stringify({status:'created',file:output,sourceRows:5350,questions:questions.length,reviews:reviewQueue.length,stats,bytes:(await readFile(output)).length}));
