@@ -13,6 +13,14 @@ export function homeSubject(label){
  const n=norm(label);
  return Object.entries(aliases).find(([,values])=>values.some(value=>norm(value)===n))?.[0]??null;
 }
+function history(row,exam){
+ if(!exam&&!row.exam_slug)return [];
+ return [{institutionId:exam?.institutionId??exam?.institution_id??null,institutionName:exam?.institutionName??exam?.institution_name??null,examName:exam?.title??exam?.name??null,examSlug:row.exam_slug??exam?.slug??null,questionNumber:row.question_number??null,examDate:exam?.date??exam?.exam_date??null,year:exam?.year??null,setCode:exam?.setCode??exam?.set_code??null,totalMarks:exam?.totalMarks??exam?.total_marks??null,exam:exam??null}];
+}
+export function mapDocx(rows,file){
+ return rows.map(row=>({row:{...row,subjectId:homeSubject(row.subject),subjectBn:row.subject??'',chapterNo:row.chapter_no??null,chapterName:row.chapter??'',topicNo:String(row.topic_no??''),topicName:row.topic_name??'',topic:row.topic??'',examHistory:row.exam?[{sourceLabel:row.exam}]:[]},source:{type:'bangla_docx',file}}));
+}
+export function mapBanglaReview(rows,file){return mapBangla(rows,file).map(x=>({...x,source:{type:'bangla_review',file}}));}
 function mapRow(row,exam,file,type='bcs'){
  const subjectBn=row.subject_bn??'';
  const subjectEn=row.subject_en??'';
@@ -29,7 +37,7 @@ function mapRow(row,exam,file,type='bcs'){
     sourceExamDate:exam?.date??null,
     sourceQuestionNumber:row.question_number??null
    },
-   examHistory:[{examSlug:row.exam_slug??exam?.slug??null,questionNumber:row.question_number??null,exam:exam??null}]
+   examHistory:history(row,exam)
   },
   source:{type,file}
  };
@@ -64,7 +72,7 @@ export function mapBangla(rows,file){
  return rows.map(row=>({
   row:{
    ...row,
-   subjectId:homeSubject(row.subject),
+   subjectId:homeSubject(row.subject),subjectBn:row.subject??'',chapterName:row.chapter??'',topic:row.topic??'',
    sourceMetadata:{
     sourceSubjectLabel:row.subject??'',
     sourceChapterLabel:row.chapter??'',
