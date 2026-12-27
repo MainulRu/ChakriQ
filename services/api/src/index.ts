@@ -683,36 +683,33 @@ async function questionAnswerKeyRequest(req:Request,env:Env){
  if(!who)return respond(req,{success:false,message:"লগইন সেশন মেয়াদোত্তীর্ণ। আবার লগইন করুন।"},401);
  const id=String((await body(req)).questionId||"");
  if(!/^[A-Za-z0-9_-]{1,150}$/.test(id))return respond(req,{success:false,message:"প্রশ্নের ID সঠিক নয়।"},400);
- const premium=await premiumState(env,who.uid);
- if(!premium){
-  const policy=await featurePolicy(env);
-  const quota=await consumeFreeMcq(env,who.uid,policy.dailyMcqLimit);
-  if(!quota.allowed)return respond(req,{success:false,code:"DAILY_LIMIT_REACHED",message:"আজকের Free MCQ সীমা শেষ। Premium নিলে আনলিমিটেড অনুশীলন করতে পারবেন।"},429);
- }
+ const chargeQuota=async()=>{if(await premiumState(env,who.uid))return true;const policy=await featurePolicy(env),quota=await consumeFreeMcq(env,who.uid,policy.dailyMcqLimit);return quota.allowed};
+ const limitResponse=()=>respond(req,{success:false,code:"DAILY_LIMIT_REACHED",message:"আজকের Free MCQ সীমা শেষ। Premium নিলে আনলিমিটেড অনুশীলন করতে পারবেন।"},429);
  if(/^q_[a-f0-9]{64}$/.test(id)){
   try{
    const firebaseQuestion=await publishedFirestoreAnswer(env,id);
-   if(firebaseQuestion)return respond(req,{success:true,correctOption:firebaseQuestion.correct,source:"firebase"});
+   if(firebaseQuestion){if(!(await chargeQuota()))return limitResponse();return respond(req,{success:true,correctOption:firebaseQuestion.correct,source:"firebase"})}
   }catch(error){
-   if(!isFirestoreQuotaError(error))throw error;
-   console.error("UNIVERSAL_ANSWER_FIREBASE_QUOTA_FALLBACK",error instanceof Error?error.message:String(error));
+   if(!isFirestoreAvailabilityError(error))throw error;
+   console.error("UNIVERSAL_ANSWER_FIREBASE_AVAILABILITY_FALLBACK",error instanceof Error?error.message:String(error));
   }
   try{
    const universal=await publishedUniversalQuestion(env,id);
-   if(universal)return respond(req,{success:true,correctOption:String(universal.answer),source:"cloudflare-d1",fallback:true});
+   if(universal){if(!(await chargeQuota()))return limitResponse();return respond(req,{success:true,correctOption:String(universal.answer),source:"cloudflare-d1",fallback:true})}
   }catch(error){console.error("UNIVERSAL_ANSWER_D1_READ_FAILED",error instanceof Error?error.message:String(error))}
   const githubQuestion=await publishedGitHubUniversalQuestion(id).catch(error=>{console.error("UNIVERSAL_ANSWER_GITHUB_READ_FAILED",error instanceof Error?error.message:String(error));return null});
-  if(githubQuestion)return respond(req,{success:true,correctOption:String(githubQuestion.answer),source:"github-json",fallback:true});
+  if(githubQuestion){if(!(await chargeQuota()))return limitResponse();return respond(req,{success:true,correctOption:String(githubQuestion.answer),source:"github-json",fallback:true})}
   return respond(req,{success:false,message:"প্রকাশিত প্রশ্নটি পাওয়া যায়নি।"},404);
  }
  let question:any;
  try{question=await firestoreGet(env,"questions/"+encodeURIComponent(id))}
- catch(error){if(!(error instanceof Error)||error.message!=="FIRESTORE_READ_FAILED:429")throw error;question=await d1Question(env,id)}
+ catch(error){if(!isFirestoreAvailabilityError(error))throw error;question=await d1Question(env,id)}
  if(!question||fsString(question,"status")!=="published"||question.fields?.answerKeySeparated?.booleanValue!==true)return respond(req,{success:false,message:"প্রকাশিত প্রশ্নটি পাওয়া যায়নি।"},404);
  let answer:any,correct="";
  try{answer=await firestoreGet(env,"questionAnswers/"+encodeURIComponent(id));correct=fsString(answer,"correctOptionKey")}
  catch(error){if(!isFirestoreAvailabilityError(error))throw error;correct=await d1Answer(env,id)}
  if(!["A","B","C","D"].includes(correct))return respond(req,{success:false,message:"এই প্রশ্নের উত্তর এখনো পাওয়া যায়নি।"},404);
+ if(!(await chargeQuota()))return limitResponse();
  return respond(req,{success:true,correctOption:correct});
 }
 
