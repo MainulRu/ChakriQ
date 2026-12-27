@@ -1351,7 +1351,6 @@ async function syncUniversalStatusOutbox(env:Env,limit=25){
     }
    }
    if(item.syncGitHub!==false)await enqueueUniversalGitHubStatus(env,id,githubStatus,githubUpdatedAt,githubPayload);
-   if(githubStatus==="published")await env.CONTENT_DB.prepare("INSERT INTO universal_firebase_sync(id,status,attempts,last_error,next_attempt_at,updated_at) VALUES(?,'pending',0,NULL,?,?) ON CONFLICT(id) DO UPDATE SET status='pending',last_error=NULL,next_attempt_at=excluded.next_attempt_at,updated_at=excluded.updated_at").bind(id,githubUpdatedAt,githubUpdatedAt).run();
    await universalStatusCall(env,"/replica","POST",{store:"d1",id,version,status:githubStatus,error:""});
    await universalStatusCall(env,"/outbox/ack","POST",{id,version});
    synced++;
@@ -1761,10 +1760,9 @@ async function universalReviewRequest(req:Request,env:Env){
   }catch(error){console.error("Universal GitHub Review decision failed",reviewId,error);return respond(req,{success:false,message:"GitHub Status Store-এ Review সিদ্ধান্ত সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
  }
  if(b.action==="syncStatus"){
-  const [counts,githubCounts,firebaseErrors,githubErrors]=await Promise.all([
-   env.CONTENT_DB.prepare("SELECT status,COUNT(*) AS count FROM universal_firebase_sync GROUP BY status").all<{status:string,count:number}>(),
+  const [firebaseState,githubCounts,githubErrors]=await Promise.all([
+   env.UNIVERSAL_STATUS?universalStatusCall(env,"/firebase-outbox/status"):Promise.resolve({counts:{pending:0,failed:0},issues:[],backfillComplete:false}),
    env.CONTENT_DB.prepare("SELECT status,COUNT(*) AS count FROM universal_github_sync GROUP BY status").all<{status:string,count:number}>(),
-   env.CONTENT_DB.prepare("SELECT id,status,attempts,last_error,next_attempt_at,updated_at FROM universal_firebase_sync WHERE status IN ('failed','pending') AND (last_error IS NOT NULL OR status='failed') ORDER BY CASE status WHEN 'failed' THEN 0 ELSE 1 END,updated_at DESC LIMIT 10").all<any>(),
    env.CONTENT_DB.prepare("SELECT id,status,attempts,last_error,next_attempt_at,updated_at FROM universal_github_sync WHERE status IN ('retry','failed','conflict') OR last_error IS NOT NULL ORDER BY CASE status WHEN 'failed' THEN 0 WHEN 'conflict' THEN 1 ELSE 2 END,updated_at DESC LIMIT 10").all<any>()
   ]);
   let statusStore:any={configured:!!env.UNIVERSAL_STATUS,pendingD1Mirror:null,items:[]};
@@ -1772,7 +1770,7 @@ async function universalReviewRequest(req:Request,env:Env){
   const githubState=await env.CONTENT_DB.prepare("SELECT complete,cursor FROM universal_github_sync_state WHERE id=1").first<{complete:number;cursor:string}>();
   const toIssues=(rows:any[])=>rows.map((x:any)=>({id:String(x.id||""),status:String(x.status||""),attempts:Number(x.attempts||0),error:safeSyncError(x.last_error||""),nextAttemptAt:String(x.next_attempt_at||""),updatedAt:String(x.updated_at||"")}));
   const githubSync={counts:Object.fromEntries((githubCounts.results||[]).map(x=>[x.status,Number(x.count)])),backfillComplete:!!githubState?.complete,issues:toIssues(githubErrors.results||[])};
-  const firebaseSync={counts:Object.fromEntries((counts.results||[]).map(x=>[x.status,Number(x.count)])),issues:toIssues(firebaseErrors.results||[])};
+  const firebaseSync={counts:firebaseState.counts||{pending:0,failed:0},issues:(firebaseState.issues||[]).map((x:any)=>({...x,error:safeSyncError(x.error||"")})),source:"Durable Object outbox",backfillComplete:firebaseState.backfillComplete===true};
   return respond(req,{success:true,counts:firebaseSync.counts,firebaseSync,statusStore,githubSync});
  }
  if(b.action==="retryStatusMirror"){
@@ -1872,7 +1870,7 @@ async function universalStatusDiagnosticsRequest(req:Request,env:Env){
    universalStatusCall(env,"/outbox?limit=100"),
    universalStatusCall(env,"/github-outbox?limit=100"),
    universalStatusCall(env,"/github-review-outbox?limit=100"),
-   universalStatusCall(env,"/firebase-outbox?limit=100")
+   universalStatusCall(env,"/firebase-outbox/status")
   ]);
   const replicaCounts:Record<string,Record<string,number>>={};
   for(const item of replicas.items||[]){
@@ -1880,7 +1878,7 @@ async function universalStatusDiagnosticsRequest(req:Request,env:Env){
    if(!replicaCounts[store])replicaCounts[store]={};
    replicaCounts[store][status]=(replicaCounts[store][status]||0)+1;
   }
-  return respond(req,{success:true,configured:true,githubSnapshotConfigured:!!env.GITHUB_TOKEN,source:"Cloudflare Durable Object",backfill:{complete:meta.backfillComplete===true,cursor:String(meta.backfillCursor||""),sequence:Number(meta.sequence||0)},records:{total:Number(meta.totalRecords||0),active:Number(meta.activeRecords||0),deleted:Number(meta.deletedRecords||0),draft:Number(meta.counts?.draft||0),review:Number(meta.counts?.review||0),published:Number(meta.counts?.published||0)},replicas:{total:(replicas.items||[]).length,counts:replicaCounts},pendingD1Mirror:{sampleCount:(outbox.items||[]).length,hasMore:outbox.hasMore===true,sampleLimit:100},pendingGitHubSnapshot:{sampleCount:(githubOutbox.items||[]).length,hasMore:githubOutbox.hasMore===true,sampleLimit:100},reviewQueue:{total:Number(meta.reviewQueue?.total||0),open:Number(meta.reviewQueue?.open||0),backfillComplete:meta.reviewQueue?.backfillComplete===true},pendingGitHubReviewSnapshot:{sampleCount:(githubReviewOutbox.items||[]).length,hasMore:githubReviewOutbox.hasMore===true,sampleLimit:100},pendingFirebaseMirror:{sampleCount:(firebaseOutbox.items||[]).length,hasMore:firebaseOutbox.hasMore===true,sampleLimit:100,source:"Durable Object; D1 independent"}});
+  return respond(req,{success:true,configured:true,githubSnapshotConfigured:!!env.GITHUB_TOKEN,source:"Cloudflare Durable Object",backfill:{complete:meta.backfillComplete===true,cursor:String(meta.backfillCursor||""),sequence:Number(meta.sequence||0)},records:{total:Number(meta.totalRecords||0),active:Number(meta.activeRecords||0),deleted:Number(meta.deletedRecords||0),draft:Number(meta.counts?.draft||0),review:Number(meta.counts?.review||0),published:Number(meta.counts?.published||0)},replicas:{total:(replicas.items||[]).length,counts:replicaCounts},pendingD1Mirror:{sampleCount:(outbox.items||[]).length,hasMore:outbox.hasMore===true,sampleLimit:100},pendingGitHubSnapshot:{sampleCount:(githubOutbox.items||[]).length,hasMore:githubOutbox.hasMore===true,sampleLimit:100},reviewQueue:{total:Number(meta.reviewQueue?.total||0),open:Number(meta.reviewQueue?.open||0),backfillComplete:meta.reviewQueue?.backfillComplete===true},pendingGitHubReviewSnapshot:{sampleCount:(githubReviewOutbox.items||[]).length,hasMore:githubReviewOutbox.hasMore===true,sampleLimit:100},pendingFirebaseMirror:{counts:firebaseOutbox.counts||{},failedSample:(firebaseOutbox.issues||[]).length,source:"Durable Object; D1 independent",backfillComplete:firebaseOutbox.backfillComplete===true}});
  }catch(error){
   console.error("UNIVERSAL_STATUS_DIAGNOSTICS_FAILED",error instanceof Error?error.message:String(error));
   return respond(req,{success:false,message:"Durable Object-এর Diagnostics পড়া যায়নি।"},503);
