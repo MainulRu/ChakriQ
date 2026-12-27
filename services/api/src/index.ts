@@ -1094,10 +1094,18 @@ async function universalReviewRequest(req:Request,env:Env){
    return respond(req,{success:true,items,nextCursor:page.nextCursor,total:Number(meta.counts?.draft||0)+Number(meta.counts?.review||0),statusStore:"Durable Object",backfillComplete:true});
   }
   await ensureUniversalReviewSchema(env.CONTENT_DB);
-  const rows=await env.CONTENT_DB.prepare("SELECT id,payload_json,status,created_at,updated_at FROM universal_questions WHERE status IN ('draft','review') AND id>? ORDER BY id LIMIT ?").bind(after,limit).all<{id:string,payload_json:string,status:string,created_at:string,updated_at:string}>();
-  const items=(rows.results||[]).map(row=>{let payload:any={};try{payload=JSON.parse(row.payload_json)}catch{}return{id:row.id,payload,status:row.status,createdAt:row.created_at,updatedAt:row.updated_at}});
-  const total=await env.CONTENT_DB.prepare("SELECT COUNT(*) AS count FROM universal_questions WHERE status IN ('draft','review')").first<{count:number}>();
-  return respond(req,{success:true,items,nextCursor:items.length===limit?items[items.length-1].id:null,total:Number(total?.count||0),statusStore:"D1 (backfill pending)",backfillComplete:false});
+  try{
+   const rows=await env.CONTENT_DB.prepare("SELECT id,payload_json,status,created_at,updated_at FROM universal_questions WHERE status IN ('draft','review') AND id>? ORDER BY id LIMIT ?").bind(after,limit).all<{id:string,payload_json:string,status:string,created_at:string,updated_at:string}>();
+   const items=(rows.results||[]).map(row=>{let payload:any={};try{payload=JSON.parse(row.payload_json)}catch{}return{id:row.id,payload,status:row.status,createdAt:row.created_at,updatedAt:row.updated_at}});
+   const total=await env.CONTENT_DB.prepare("SELECT COUNT(*) AS count FROM universal_questions WHERE status IN ('draft','review')").first<{count:number}>();
+   return respond(req,{success:true,items,nextCursor:items.length===limit?items[items.length-1].id:null,total:Number(total?.count||0),statusStore:"D1 (backfill pending)",backfillComplete:false});
+  }catch(error){
+   if(!env.UNIVERSAL_STATUS)throw error;
+   const page=await universalStatusCall(env,"/records?status=draft,review&limit="+limit+"&after="+encodeURIComponent(after));
+   const items=(page.items||[]).map((record:any)=>({id:record.id,payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version}));
+   const meta=await universalStatusCall(env,"/meta");
+   return respond(req,{success:true,items,nextCursor:page.nextCursor||null,total:Number(meta.counts?.draft||0)+Number(meta.counts?.review||0),statusStore:"Durable Object (D1 unavailable)",backfillComplete:!!meta.backfillComplete,partial:!meta.backfillComplete});
+  }
  }
  if(b.action==="backfillStatusStore"){
   if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"Status Store এখনো চালু হয়নি। D1 তালিকা ব্যবহার করুন।"},503);
