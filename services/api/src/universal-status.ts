@@ -51,6 +51,7 @@ export class UniversalStatusStore {
      const record:UniversalStatusRecord={id:item.id,payload:item.payload,status:item.status,version:Math.max(1,Number(item.version)||1),updatedAt:String(item.updatedAt||new Date().toISOString()),updatedBy:String(item.updatedBy||"backfill")};
      await this.state.storage.put(key,record);
      await this.state.storage.put("outbox:github:"+item.id,{store:"github",id:item.id,payload:record.payload,status:record.status,deleted:false,version:record.version,updatedAt:record.updatedAt,updatedBy:record.updatedBy,attempts:0,lastError:"",nextAttemptAt:record.updatedAt});
+     if(record.status==="published")await this.state.storage.put("outbox:firebase:"+item.id,{store:"firebase",id:item.id,payload:record.payload,status:"published",deleted:false,version:record.version,updatedAt:record.updatedAt,attempts:0,lastError:"",nextAttemptAt:record.updatedAt});
      imported++;
     }
     if(b.advanceCursor===true&&items.length)await this.state.storage.put("meta:backfill-cursor",items[items.length-1].id);
@@ -156,7 +157,9 @@ export class UniversalStatusStore {
      const writes:Record<string,unknown>={[this.key(id)]:next,[idemKey]:result,["meta:sequence"]:sequence,["event:"+sequence]:event};
      if(body.syncD1!==false)writes["outbox:d1:"+id]={store:"d1",id,payload:next.payload,status:next.status,deleted:next.deleted===true,syncGitHub:body.syncGitHub!==false,version:next.version,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now};
      if(body.syncGitHub!==false)writes["outbox:github:"+id]={store:"github",id,payload:next.payload,status:next.status,deleted:next.deleted===true,version:next.version,updatedAt:now,updatedBy:next.updatedBy,attempts:0,lastError:"",nextAttemptAt:now};
+     if(next.status==="published"&&!next.deleted)writes["outbox:firebase:"+id]={store:"firebase",id,payload:next.payload,status:"published",deleted:false,version:next.version,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now};
      await storage.put(writes);
+     if(next.status!=="published"||next.deleted)await storage.delete("outbox:firebase:"+id);
      return {kind:"saved",result};
     });
     if(outcome.kind==="replayed")return this.out({success:true,replayed:true,...(outcome.result as object)});
@@ -220,6 +223,77 @@ export class UniversalStatusStore {
      await this.state.storage.delete(key);return true;
     });
     return this.out({success:true,acknowledged});
+   }
+   if(method==="POST"&&url.pathname==="/firebase-outbox/rebuild"){
+    const b=await request.json().catch(()=>({})) as {limit?:number};
+    const limit=Math.max(1,Math.min(250,Number(b.limit)||250)),now=new Date().toISOString();
+    if(await this.state.storage.get<boolean>("meta:firebase-rebuild-complete"))return this.out({success:true,queued:0,complete:true});
+    const after=await this.state.storage.get<string>("meta:firebase-rebuild-cursor");
+    const page=await this.state.storage.list<UniversalStatusRecord>({prefix:"record:",limit,...(after?{startAfter:"record:"+after}:{})});
+    const entries=[...page.entries()];let queued=0;
+    for(const [key,record] of entries){
+     const id=String(record.id||key.slice("record:".length));
+     if(record.status!=="published"||record.deleted)continue;
+     const replica=await this.state.storage.get<any>("replica:firebase:"+id),outboxKey="outbox:firebase:"+id,prior=await this.state.storage.get<any>(outboxKey);
+     if(replica&&Number(replica.version)>=Number(record.version||1)&&replica.status==="synced")continue;
+     if(prior&&Number(prior.version)>=Number(record.version||1))continue;
+     await this.state.storage.put(outboxKey,{store:"firebase",id,payload:record.payload,status:"published",deleted:false,version:Number(record.version)||1,updatedAt:String(record.updatedAt||now),attempts:0,lastError:"",nextAttemptAt:now});
+     queued++;
+    }
+    if(entries.length)await this.state.storage.put("meta:firebase-rebuild-cursor",String(entries[entries.length-1][1].id||entries[entries.length-1][0].slice("record:".length)));
+    const complete=entries.length<limit;
+    if(complete)await this.state.storage.put("meta:firebase-rebuild-complete",true);
+    return this.out({success:true,queued,complete,cursor:await this.state.storage.get<string>("meta:firebase-rebuild-cursor")||""});
+   }
+   if(method==="GET"&&url.pathname==="/firebase-outbox"){
+    const raw=Number(url.searchParams.get("limit")||25),limit=Math.max(1,Math.min(100,Number.isFinite(raw)?raw:25));
+    const now=Date.now(),items:any[]=[];let after:string|undefined,exhausted=false;
+    while(items.length<limit&&!exhausted){
+     const rows=await this.state.storage.list<any>({prefix:"outbox:firebase:",limit:1000,...(after?{startAfter:after}:{})});
+     const entries=[...rows.entries()];if(!entries.length){exhausted=true;break}
+     for(const [key,item] of entries){after=key;if(!item.nextAttemptAt||Date.parse(String(item.nextAttemptAt))<=now)items.push(item);if(items.length>=limit)break}
+     if(entries.length<1000)exhausted=true;
+    }
+    return this.out({success:true,items,hasMore:!exhausted});
+   }
+   if(method==="POST"&&url.pathname==="/firebase-outbox/fail"){
+    const b=await request.json() as {id?:string;version?:number;error?:string;permanent?:boolean};
+    const id=String(b.id||""),version=Number(b.version);
+    if(!/^q_[a-f0-9]{64}$/.test(id)||!Number.isFinite(version))return this.out({success:false,error:"INVALID_FIREBASE_OUTBOX_FAILURE"},400);
+    const key="outbox:firebase:"+id;
+    const recorded=await this.state.storage.transaction(async()=>{
+     const prior=await this.state.storage.get<any>(key);if(!prior||Number(prior.version)!==version)return false;
+     prior.attempts=Number(prior.attempts||0)+1;prior.lastError=String(b.error||"Firebase mirror failed").slice(0,300);
+     const attemptedAt=Date.now(),delay=Math.min(6*60*60*1000,15*60*1000*Math.pow(2,Math.min(5,prior.attempts-1)));
+     prior.lastAttemptAt=new Date(attemptedAt).toISOString();prior.nextAttemptAt=new Date(attemptedAt+delay).toISOString();
+     if(b.permanent===true)prior.status="failed";
+     await this.state.storage.put(key,prior);return true;
+    });
+    return this.out({success:true,recorded});
+   }
+   if(method==="POST"&&url.pathname==="/firebase-outbox/ack"){
+    const b=await request.json() as {id?:string;version?:number};
+    const id=String(b.id||""),version=Number(b.version);
+    if(!/^q_[a-f0-9]{64}$/.test(id)||!Number.isFinite(version))return this.out({success:false,error:"INVALID_FIREBASE_OUTBOX_ACK"},400);
+    const key="outbox:firebase:"+id;
+    const acknowledged=await this.state.storage.transaction(async()=>{
+     const prior=await this.state.storage.get<any>(key);if(!prior||Number(prior.version)!==version)return false;
+     await this.state.storage.delete(key);return true;
+    });
+    return this.out({success:true,acknowledged});
+   }
+   if(method==="POST"&&url.pathname==="/firebase-outbox/retry"){
+    const b=await request.json().catch(()=>({})) as {id?:string};
+    const id=String(b.id||"");let retried=0;
+    if(id){
+     if(!/^q_[a-f0-9]{64}$/.test(id))return this.out({success:false,error:"INVALID_FIREBASE_RETRY_ID"},400);
+     const key="outbox:firebase:"+id,prior=await this.state.storage.get<any>(key);
+     if(prior&&prior.status==="failed"){prior.status="pending";prior.attempts=0;prior.lastError="";prior.nextAttemptAt=new Date().toISOString();await this.state.storage.put(key,prior);retried=1}
+    }else{
+     const rows=await this.state.storage.list<any>({prefix:"outbox:firebase:",limit:1000});
+     for(const [key,item] of rows.entries())if(item.status==="failed"){item.status="pending";item.attempts=0;item.lastError="";item.nextAttemptAt=new Date().toISOString();await this.state.storage.put(key,item);retried++}
+    }
+    return this.out({success:true,retried});
    }
    if(method==="POST"&&url.pathname==="/github-outbox/rebuild"){
     const b=await request.json().catch(()=>({})) as {limit?:number};
