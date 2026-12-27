@@ -55,7 +55,11 @@ export class UniversalStatusStore {
     }
     if(b.advanceCursor===true&&items.length)await this.state.storage.put("meta:backfill-cursor",items[items.length-1].id);
     // An empty final page is valid when the previous page contained exactly the batch limit.
-    if(b.advanceCursor===true&&b.complete===true)await this.state.storage.put("meta:backfill-complete",true);
+    if(b.advanceCursor===true&&b.complete===true){
+     await this.state.storage.put("meta:backfill-complete",true);
+     const cursor=await this.state.storage.get<string>("meta:backfill-cursor"),last=cursor?await this.state.storage.get<UniversalStatusRecord>(this.key(cursor)):null;
+     if(last)await this.state.storage.put("outbox:github:"+last.id,{store:"github",id:last.id,payload:last.payload,status:last.status,deleted:last.deleted===true,version:last.version,updatedAt:last.updatedAt,updatedBy:last.updatedBy,attempts:0,lastError:"",nextAttemptAt:new Date().toISOString()});
+    }
     return this.out({success:true,imported,skipped,backfillComplete:!!(await this.state.storage.get("meta:backfill-complete"))});
    }
    if(method==="POST"&&url.pathname==="/reviews/import"){
@@ -73,7 +77,11 @@ export class UniversalStatusStore {
      imported++;
     }
     if(b.cursor)await this.state.storage.put("meta:review-backfill-cursor",String(b.cursor));
-    if(b.complete===true)await this.state.storage.put("meta:review-backfill-complete",true);
+    if(b.complete===true){
+     await this.state.storage.put("meta:review-backfill-complete",true);
+     const cursor=await this.state.storage.get<string>("meta:review-backfill-cursor"),last=cursor?await this.state.storage.get<any>("review:"+cursor):null;
+     if(last)await this.state.storage.put("outbox:github-review:"+last.id,{id:last.id,record:last,version:Number(last.version||1)+1,updatedAt:new Date().toISOString(),attempts:0,lastError:"",nextAttemptAt:new Date().toISOString()});
+    }
     return this.out({success:true,imported,skipped,backfillComplete:!!(await this.state.storage.get("meta:review-backfill-complete")),cursor:await this.state.storage.get<string>("meta:review-backfill-cursor")||""});
    }
    if(method==="GET"&&url.pathname==="/review"){
