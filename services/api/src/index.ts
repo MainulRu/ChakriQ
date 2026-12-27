@@ -171,6 +171,99 @@ export function mapUniversalQuestionForStudent(id:string,payload:any){
  };
 }
 
+
+function firestoreValueToJs(value:any):any{
+ if(!value||typeof value!=="object")return value??null;
+ if(Object.prototype.hasOwnProperty.call(value,"stringValue"))return value.stringValue;
+ if(Object.prototype.hasOwnProperty.call(value,"integerValue"))return Number(value.integerValue);
+ if(Object.prototype.hasOwnProperty.call(value,"doubleValue"))return Number(value.doubleValue);
+ if(Object.prototype.hasOwnProperty.call(value,"booleanValue"))return value.booleanValue;
+ if(Object.prototype.hasOwnProperty.call(value,"timestampValue"))return value.timestampValue;
+ if(Object.prototype.hasOwnProperty.call(value,"nullValue"))return null;
+ if(value.arrayValue)return(value.arrayValue.values||[]).map(firestoreValueToJs);
+ if(value.mapValue)return Object.fromEntries(Object.entries(value.mapValue.fields||{}).map(([k,v])=>[k,firestoreValueToJs(v)]));
+ return null;
+}
+function firestoreDocData(doc:any){return Object.fromEntries(Object.entries(doc?.fields||{}).map(([k,v])=>[k,firestoreValueToJs(v)]))}
+function bcsHomeSubjectId(label:string){
+ const value=String(label||"").normalize("NFKC").trim().toLowerCase().replace(/\s+/g," ");
+ if(["বাংলা ভাষা ও সাহিত্য","বাংলা","bangla","bengali"].includes(value))return"bn";
+ if(["english language & literature","english","ইংরেজি","ইংরেজি ভাষা ও সাহিত্য"].includes(value))return"en";
+ if(["বাংলাদেশ বিষয়াবলি","বাংলাদেশ বিষয়াবলি","আন্তর্জাতিক বিষয়াবলি","আন্তর্জাতিক বিষয়াবলি","ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা","geography, environment & disaster management","bangladesh affairs","international affairs","ethics, values & good governance","নৈতিকতা, মূল্যবোধ ও সুশাসন"].includes(value))return"gk";
+ if(["গাণিতিক যুক্তি","mathematical reasoning","গণিত","mathematics"].includes(value))return"math";
+ if(["সাধারণ বিজ্ঞান","general science","বিজ্ঞান"].includes(value))return"science";
+ if(["কম্পিউটার ও তথ্যপ্রযুক্তি","computer & information technology","কম্পিউটার","computer","ict"].includes(value))return"ict";
+ if(["মানসিক দক্ষতা","mental ability"].includes(value))return"mental";
+ return"other";
+}
+async function fetchCanonicalBcsDataset(){
+ const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/bcs_preliminary_question_bank.json";
+ const response=await fetch(url,{headers:{accept:"application/json"}});
+ if(!response.ok)throw Error("GITHUB_BCS_DATASET_READ_FAILED:"+response.status);
+ const dataset=await response.json() as any;
+ if(!Array.isArray(dataset?.exams)||dataset.exams.length!==41||!Array.isArray(dataset?.taxonomy)||dataset.taxonomy.length!==10||!Array.isArray(dataset?.questions)||dataset.questions.length!==5350)throw Error("GITHUB_BCS_DATASET_INVALID");
+ return dataset;
+}
+async function firestorePublishedQuestionDocs(env:Env){
+ const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT||"{}") as any;
+ const base="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/questions";
+ let pageToken="",docs:any[]=[];
+ for(let page=0;page<10;page++){
+  const url=base+"?pageSize=1000"+(pageToken?"&pageToken="+encodeURIComponent(pageToken):"");
+  const response=await fetch(url,{headers:{authorization:"Bearer "+access}});
+  if(!response.ok){const raw=await response.text().catch(()=>"");throw Error("FIRESTORE_PUBLISHED_QUESTIONS_READ_FAILED:"+response.status+":"+raw.slice(0,200))}
+  const data=await response.json() as any;
+  docs.push(...(Array.isArray(data.documents)?data.documents:[]).filter((doc:any)=>doc?.fields?.status?.stringValue==="published"&&doc?.fields?.answerKeySeparated?.booleanValue===true));
+  pageToken=String(data.nextPageToken||"");
+  if(!pageToken)return docs;
+ }
+ if(pageToken)throw Error("FIRESTORE_PUBLISHED_QUESTIONS_SCAN_LIMIT");
+ return docs;
+}
+function mapPublishedFirestoreQuestion(doc:any){
+ const id=String(doc?.name||"").split("/").pop()||"",q=firestoreDocData(doc),options=q.options&&typeof q.options==="object"?q.options:{},appearances=Array.isArray(q.examAppearances)?q.examAppearances:[];
+ return{id,subjectId:String(q.subjectId||""),subjectName:String(q.subject||""),chapter:String(q.chapter||""),topicId:String(q.topicId||""),topic:String(q.topic||""),subtopicId:String(q.subtopicId||""),subtopic:String(q.subtopic||""),question:String(q.questionText||""),options:{A:String(options.A||""),B:String(options.B||""),C:String(options.C||""),D:String(options.D||"")},explanation:String(q.explanation||""),questionImages:Array.isArray(q.questionImages)?q.questionImages:[],explanationImages:Array.isArray(q.explanationImages)?q.explanationImages:[],difficulty:String(q.difficulty||""),exam:q.exam||null,examCategory:String(q.examCategory||""),examAppearances:appearances,questionNumber:String(q.questionNumber||"")};
+}
+async function githubPublishedQuestionsFallback(env:Env,filters:{subjectId:string;chapter:string;topicId:string;subtopicId:string}){
+ const [dataset,docs]=await Promise.all([fetchCanonicalBcsDataset(),firestorePublishedQuestionDocs(env)]);
+ const exams=new Map(dataset.exams.map((exam:any)=>[String(exam.slug),exam]));
+ const canonical=new Map<string,any>();
+ for(const row of dataset.questions){
+  const options={A:String(row.option_a||""),B:String(row.option_b||""),C:String(row.option_c||""),D:String(row.option_d||"")};
+  const normalize=(value:any)=>String(value??"").normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase();
+  const images=Array.isArray(row.question_image_paths)?row.question_image_paths.map(normalize).filter(Boolean).sort():[];
+  const identity=JSON.stringify([normalize(row.question)||(images.length?{imageOnly:images}:null),["A","B","C","D"].map(k=>normalize(options[k])).sort()]);
+  const id="q_"+await hash(identity),exam=exams.get(String(row.exam_slug))||null;
+  const subject=String(row.subject_bn||dataset.taxonomy.find((item:any)=>String(item.id)===String(row.subject_id))?.subject_bn||"");
+  const payload={question:String(row.question||""),options,answer:String(row.correct_answer||"").toUpperCase(),subjectId:bcsHomeSubjectId(subject),subjectName:subject,subjectBn:subject,chapter:subject,topicId:"",subtopicId:"",solve_note:String(row.solve_note||""),question_image_paths:Array.isArray(row.question_image_paths)?row.question_image_paths:[],solve_note_image_paths:Array.isArray(row.solve_note_image_paths)?row.solve_note_image_paths:[],examHistory:[{examSlug:String(row.exam_slug||""),questionNumber:row.question_number,exam}],sourceMetadata:{sourceSubjectBn:subject,sourceSubjectEn:String(row.subject_en||""),sourceQuestionNumber:row.question_number,sourceExamSlug:String(row.exam_slug||"")}};
+  if(!canonical.has(id))canonical.set(id,payload);
+ }
+ const rows:any[]=[];
+ for(const doc of docs){
+  const id=String(doc?.name||"").split("/").pop()||"";
+  if(!id)continue;
+  let mapped:any;
+  const payload=canonical.get(id);
+  if(payload){
+   const live=firestoreDocData(doc);
+   const merged={...payload,subjectId:String(live.subjectId||payload.subjectId),subjectName:String(live.subject||payload.subjectName),chapter:String(live.chapter||payload.chapter),topicId:String(live.topicId||""),topic:String(live.topic||""),subtopicId:String(live.subtopicId||""),subtopic:String(live.subtopic||""),explanation:String(live.explanation||payload.solve_note),questionImages:Array.isArray(live.questionImages)?live.questionImages:payload.question_image_paths,explanationImages:Array.isArray(live.explanationImages)?live.explanationImages:payload.solve_note_image_paths};
+   mapped=mapUniversalQuestionForStudent(id,merged);
+  }else mapped=mapPublishedFirestoreQuestion(doc);
+  if(filters.subjectId&&mapped.subjectId!==filters.subjectId)continue;
+  if(filters.chapter&&mapped.chapter!==filters.chapter)continue;
+  if(filters.topicId&&mapped.topicId!==filters.topicId)continue;
+  if(filters.subtopicId&&mapped.subtopicId!==filters.subtopicId)continue;
+  if(mapped.subjectId&&mapped.chapter&&(mapped.question||mapped.questionImages?.length)&&["A","B","C","D"].every(k=>mapped.options?.[k]))rows.push(mapped);
+ }
+ return rows;
+}
+async function publishedFirestoreAnswer(env:Env,id:string){
+ const question=await firestoreGet(env,"questions/"+encodeURIComponent(id));
+ if(!question||fsString(question,"status")!=="published"||question.fields?.answerKeySeparated?.booleanValue!==true)return null;
+ const answer=await firestoreGet(env,"questionAnswers/"+encodeURIComponent(id)),correct=fsString(answer,"correctOptionKey");
+ return["A","B","C","D"].includes(correct)?{question,correct}:null;
+}
+
 export function bearerToken(header:string){const match=header.match(/^Bearer\s+(.+)$/i);return match?.[1]||null}
 
 
