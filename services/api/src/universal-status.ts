@@ -38,7 +38,7 @@ export class UniversalStatusStore {
     return this.out({success:true,backfillComplete:!!(await this.state.storage.get("meta:backfill-complete")),backfillCursor:await this.state.storage.get<string>("meta:backfill-cursor")||"",sequence:await this.state.storage.get<number>("meta:sequence")||0,counts});
    }
    if(method==="POST"&&url.pathname==="/import"){
-    const b=await request.json() as {items?:Array<{id:string;payload:unknown;status:"draft"|"review"|"published";updatedAt?:string;updatedBy?:string;version?:number}>;complete?:boolean};
+    const b=await request.json() as {items?:Array<{id:string;payload:unknown;status:"draft"|"review"|"published";updatedAt?:string;updatedBy?:string;version?:number}>;complete?:boolean;advanceCursor?:boolean};
     const items=Array.isArray(b.items)?b.items:[];if(items.length>250)return this.out({success:false,error:"IMPORT_BATCH_TOO_LARGE"},413);
     let imported=0,skipped=0;
     for(const item of items){
@@ -48,8 +48,8 @@ export class UniversalStatusStore {
      const record:UniversalStatusRecord={id:item.id,payload:item.payload,status:item.status,version:Math.max(1,Number(item.version)||1),updatedAt:String(item.updatedAt||new Date().toISOString()),updatedBy:String(item.updatedBy||"backfill")};
      await this.state.storage.put(key,record);imported++;
     }
-    if(items.length)await this.state.storage.put("meta:backfill-cursor",items[items.length-1].id);
-    if(b.complete===true)await this.state.storage.put("meta:backfill-complete",true);
+    if(b.advanceCursor===true&&items.length)await this.state.storage.put("meta:backfill-cursor",items[items.length-1].id);
+    if(b.advanceCursor===true&&b.complete===true)await this.state.storage.put("meta:backfill-complete",true);
     return this.out({success:true,imported,skipped,backfillComplete:!!(await this.state.storage.get("meta:backfill-complete"))});
    }
    if(method==="GET"&&url.pathname==="/events"){
@@ -63,7 +63,7 @@ export class UniversalStatusStore {
     const id=String(body.id||""),mutationId=String(body.mutationId||"");
     if(!/^q_[a-f0-9]{64}$/.test(id)||!mutationId||mutationId.length>160)return this.out({success:false,error:"INVALID_MUTATION"},400);
     const idemKey="idem:"+mutationId,priorResult=await this.state.storage.get(idemKey);
-    if(priorResult)return this.out({success:true,replayed:true,result:priorResult});
+    if(priorResult)return this.out({success:true,replayed:true,...(priorResult as object)});
     const existing=await this.state.storage.get<UniversalStatusRecord>(this.key(id));
     if(body.expectedVersion!==undefined&&Number(body.expectedVersion)!==(existing?.version||0))return this.out({success:false,error:"VERSION_CONFLICT",currentVersion:existing?.version||0},409);
     if(url.pathname==="/status"&&(!body.status||!["draft","review","published"].includes(body.status)))return this.out({success:false,error:"INVALID_STATUS"},400);
