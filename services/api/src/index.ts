@@ -2,6 +2,7 @@ import { applyUniversalGitHubStatus } from "./universal-github.ts";
 import { universalRetryDelayMs } from "./universal-sync-retry.ts";
 // Keep upstream provider diagnostics redacted at every Admin sync API response boundary.
 import { canManuallyRetryGitHubSync, safeSyncError } from "./sync-monitor.ts";
+import { canPerformUniversalReviewAction, isVerifiedForPublish } from "./universal-review-permissions.ts";
 export interface Env{APP_ENV:string;OTP_DB:D1Database;CONTENT_DB:D1Database;UNIVERSAL_STATUS?:DurableObjectNamespace;BREVO_API_KEY:string;BREVO_SENDER_EMAIL:string;FIREBASE_SERVICE_ACCOUNT:string;GITHUB_TOKEN?:string;OPENAI_API_KEY?:string;OPENAI_MODEL?:string;GROQ_API_KEY?:string;GEMINI_API_KEY?:string;AI?:{run:(model:string,input:unknown)=>Promise<any>}}
 const TTL=300,WAIT=60,MAX=5,TOKEN_TTL=600;
 const ALLOWED_ORIGINS=["https://mainulru.github.io","https://appassets.androidplatform.net"];
@@ -398,6 +399,12 @@ async function questionAnswerKeyRequest(req:Request,env:Env){
  if(!who)return respond(req,{success:false,message:"লগইন সেশন মেয়াদোত্তীর্ণ। আবার লগইন করুন।"},401);
  const id=String((await body(req)).questionId||"");
  if(!/^[A-Za-z0-9_-]{1,150}$/.test(id))return respond(req,{success:false,message:"প্রশ্নের ID সঠিক নয়।"},400);
+ const premium=await premiumState(env,who.uid);
+ if(!premium){
+  const policy=await featurePolicy(env);
+  const quota=await consumeFreeMcq(env,who.uid,policy.dailyMcqLimit);
+  if(!quota.allowed)return respond(req,{success:false,code:"DAILY_LIMIT_REACHED",message:"আজকের Free MCQ সীমা শেষ। Premium নিলে আনলিমিটেড অনুশীলন করতে পারবেন।"},429);
+ }
  if(/^q_[a-f0-9]{64}$/.test(id)){
   try{
    const universal=await publishedUniversalQuestion(env,id);
@@ -1034,11 +1041,12 @@ async function universalReviewRequest(req:Request,env:Env){
  if(!idToken)return respond(req,{success:false,message:"লগইন প্রয়োজন।"},401);
  const actor=await firebaseUser(env,idToken);
  if(!actor)return respond(req,{success:false,message:"সেশন মেয়াদোত্তীর্ণ।"},401);
- if(!actor.admin)return respond(req,{success:false,message:"প্রশ্ন পর্যালোচনার অনুমতি নেই।"},403);
  const b=await body(req);
- if(!["listDrafts","backfillStatusStore","setStatus","retryStatusMirror"].includes(String(b.action)))await ensureUniversalReviewSchema(env.CONTENT_DB);
+ const action=String(b.action||"");
+ if(!canPerformUniversalReviewAction(actor,action))return respond(req,{success:false,message:"এই কাজটি করার জন্য আপনার নির্দিষ্ট Role Permission নেই।"},403);
+ if(!["listDrafts","backfillStatusStore","setStatus","retryStatusMirror"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
  const {listReviewQueue,decideReviewItem}=await import("../../../database/universal/review-service.mjs");
- const authorize=async()=>actor.admin===true;
+ const authorize=async()=>canPerformUniversalReviewAction(actor,"list");
  if(b.action==="list"){
   const status=String(b.status||"open"),limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):null;
   const items=await listReviewQueue(env.CONTENT_DB,{authorize,status,limit,after});
@@ -1223,6 +1231,7 @@ async function universalReviewRequest(req:Request,env:Env){
   const row=await env.CONTENT_DB.prepare("SELECT payload_json,status,updated_at FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).first<{payload_json:string;status:string;updated_at:string}>();
   if(!row)return respond(req,{success:false,message:"Draft প্রশ্নটি পাওয়া যায়নি বা ইতিমধ্যে প্রকাশিত।"},404);
   let payload:any;try{payload=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
+  if(!isVerifiedForPublish(payload))return respond(req,{success:false,message:"মানব যাচাই সম্পন্ন (verificationStatus: verified) না হলে প্রশ্ন প্রকাশ করা যাবে না।"},422);
   const options=payload?.options||{};
   if(!String(payload?.question||payload?.questionText||"").trim()||!String(payload?.subjectId||"").trim()||!["A","B","C","D"].includes(String(payload?.answer||""))||!["A","B","C","D"].every(k=>String(options[k]||"").trim())){
    return respond(req,{success:false,message:"প্রশ্ন, বিষয়, চারটি অপশন ও সঠিক উত্তর যাচাই না হওয়া পর্যন্ত প্রকাশ করা যাবে না।"},422);
