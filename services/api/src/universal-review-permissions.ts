@@ -29,6 +29,7 @@ const QUESTION_EDITOR_ACTIONS = new Set([
 const SUPER_ADMIN_ACTIONS = new Set([
   ...ADMIN_ACTIONS,
   "backfillStatusStore",
+  "statusStoreDiagnostics",
   "retryStatusMirror",
   "retryGitHubSync",
   "retryFirebaseSync"
