@@ -256,6 +256,18 @@ export class UniversalStatusStore {
     }
     return this.out({success:true,items,hasMore:!exhausted});
    }
+   if(method==="GET"&&url.pathname==="/firebase-outbox/status"){
+    const rows=await this.state.storage.list<any>({prefix:"outbox:firebase:",limit:1000});
+    const counts:Record<string,number>={pending:0,failed:0};
+    const issues:any[]=[];
+    for(const item of rows.values()){
+     const status=item.status==="failed"?"failed":"pending";
+     counts[status]=(counts[status]||0)+1;
+     if(status==="failed"||item.lastError)issues.push({id:String(item.id||""),status,attempts:Number(item.attempts||0),error:String(item.lastError||""),nextAttemptAt:String(item.nextAttemptAt||""),updatedAt:String(item.updatedAt||"")});
+    }
+    issues.sort((a,b)=>(a.status==="failed"?0:1)-(b.status==="failed"?0:1)||String(b.updatedAt).localeCompare(String(a.updatedAt)));
+    return this.out({success:true,counts,issues:issues.slice(0,10),total:rows.size,backfillComplete:!!(await this.state.storage.get("meta:firebase-rebuild-complete"))});
+   }
    if(method==="POST"&&url.pathname==="/firebase-outbox/fail"){
     const b=await request.json() as {id?:string;version?:number;error?:string;permanent?:boolean};
     const id=String(b.id||""),version=Number(b.version);
