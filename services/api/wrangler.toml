@@ -36,6 +36,7 @@ persist = true
 bindings = [{ name = "UNIVERSAL_STATUS", class_name = "UniversalStatusStore" }]
 
 
+# Provision the SQLite-backed Durable Object namespace on the first successful deploy.
 [exports.UniversalStatusStore]
 type = "durable-object"
 storage = "sqlite"
