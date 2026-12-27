@@ -1122,6 +1122,7 @@ async function readUniversalAdminQuestion(env:Env,id:string,statuses:("draft"|"r
   }
  }
  try{
+  await ensureUniversalReviewSchema(env.CONTENT_DB);
   const placeholders=statuses.map(()=>"?").join(",");
   const row=await env.CONTENT_DB.prepare("SELECT payload_json,status,created_at,updated_at FROM universal_questions WHERE id=? AND status IN ("+placeholders+")").bind(id,...statuses).first<any>();
   if(row)return {...row,statusRecord:null,statusSource:"d1"};
@@ -1509,10 +1510,11 @@ async function universalStatusDiagnosticsRequest(req:Request,env:Env){
  if(!actor?.admin||!(actor.role==="super_admin"||actor.email==="mainul.ru.ac.bd@gmail.com"))return respond(req,{success:false,message:"শুধু Super Admin Status Store Diagnostics দেখতে পারবেন।"},403);
  if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"Durable Object binding চালু নেই।",configured:false},503);
  try{
-  const [meta,replicas,outbox]=await Promise.all([
+  const [meta,replicas,outbox,githubOutbox]=await Promise.all([
    universalStatusCall(env,"/meta"),
    universalStatusCall(env,"/replicas"),
-   universalStatusCall(env,"/outbox?limit=100")
+   universalStatusCall(env,"/outbox?limit=100"),
+   universalStatusCall(env,"/github-outbox?limit=100")
   ]);
   const replicaCounts:Record<string,Record<string,number>>={};
   for(const item of replicas.items||[]){
@@ -1520,7 +1522,7 @@ async function universalStatusDiagnosticsRequest(req:Request,env:Env){
    if(!replicaCounts[store])replicaCounts[store]={};
    replicaCounts[store][status]=(replicaCounts[store][status]||0)+1;
   }
-  return respond(req,{success:true,configured:true,source:"Cloudflare Durable Object",backfill:{complete:meta.backfillComplete===true,cursor:String(meta.backfillCursor||""),sequence:Number(meta.sequence||0)},records:{total:Number(meta.totalRecords||0),active:Number(meta.activeRecords||0),deleted:Number(meta.deletedRecords||0),draft:Number(meta.counts?.draft||0),review:Number(meta.counts?.review||0),published:Number(meta.counts?.published||0)},replicas:{total:(replicas.items||[]).length,counts:replicaCounts},pendingD1Mirror:{sampleCount:(outbox.items||[]).length,hasMore:outbox.hasMore===true,sampleLimit:100}});
+  return respond(req,{success:true,configured:true,source:"Cloudflare Durable Object",backfill:{complete:meta.backfillComplete===true,cursor:String(meta.backfillCursor||""),sequence:Number(meta.sequence||0)},records:{total:Number(meta.totalRecords||0),active:Number(meta.activeRecords||0),deleted:Number(meta.deletedRecords||0),draft:Number(meta.counts?.draft||0),review:Number(meta.counts?.review||0),published:Number(meta.counts?.published||0)},replicas:{total:(replicas.items||[]).length,counts:replicaCounts},pendingD1Mirror:{sampleCount:(outbox.items||[]).length,hasMore:outbox.hasMore===true,sampleLimit:100},pendingGitHubSnapshot:{sampleCount:(githubOutbox.items||[]).length,hasMore:githubOutbox.hasMore===true,sampleLimit:100}});
  }catch(error){
   console.error("UNIVERSAL_STATUS_DIAGNOSTICS_FAILED",error instanceof Error?error.message:String(error));
   return respond(req,{success:false,message:"Durable Object-এর Diagnostics পড়া যায়নি।"},503);
