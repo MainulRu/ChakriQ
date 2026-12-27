@@ -38,7 +38,7 @@ export function importRecord(existing,incoming){
  if(identity(existing)!==identity(incoming))return {action:'review',reasons:['not_exact_match'],record:incoming};
  if(existing.answer&&incoming.answer&&correctText(existing)!==correctText(incoming))return {action:'review',reasons:['answer_conflict'],record:incoming};
  if(existing.subjectId&&incoming.subjectId&&existing.subjectId!==incoming.subjectId)return {action:'review',reasons:['subject_conflict'],record:incoming};
- const record={...existing,answer:existing.answer||incoming.answer,subjectId:existing.subjectId??incoming.subjectId,chapterIds:union(existing.chapterIds,incoming.chapterIds),topicIds:union(existing.topicIds,incoming.topicIds),examHistory:mergeRefs(existing.examHistory,incoming.examHistory),sourceRefs:mergeRefs(existing.sourceRefs,incoming.sourceRefs)};
+ const record={...existing,answer:existing.answer||incoming.answer,subjectId:existing.subjectId??incoming.subjectId,chapterIds:union(existing.chapterIds,incoming.chapterIds),topicIds:union(existing.topicIds,incoming.topicIds),sources:mergeRefs(existing.sources,incoming.sources),examHistory:mergeRefs(existing.examHistory,incoming.examHistory),sourceRefs:mergeRefs(existing.sourceRefs,incoming.sourceRefs)};
  return {action:'merge',reasons:[],record};
 }
 export function dryRun(rows,source,existing=[]){
