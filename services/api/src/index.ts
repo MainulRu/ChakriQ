@@ -947,6 +947,7 @@ async function universalReviewRequest(req:Request,env:Env){
      await universalStatusCall(env,"/record","POST",{id,payload,status:row.status,mutationId:crypto.randomUUID(),expectedVersion:Number(priorStatusRecord?.record?.version||0),updatedBy:actor.uid});
     }else{
      const target=await ensureUniversalStatusRecord(env,nextId,payload,row.status as any,updatedAt,actor.uid);
+     if(target?.record?.status==="published")return respond(req,{success:false,message:"একই পরিচয়ের প্রশ্নটি Status Store-এ ইতিমধ্যে প্রকাশিত আছে।"},409);
      await universalStatusCall(env,"/record","POST",{id:nextId,payload,status:row.status,mutationId:crypto.randomUUID(),expectedVersion:Number(target?.record?.version||0),updatedBy:actor.uid});
     }
    }catch(error){console.error("Universal draft status-store update deferred",id,error);return respond(req,{success:false,message:"Status Store-এ সম্পাদনা সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
@@ -1081,7 +1082,8 @@ async function universalReviewRequest(req:Request,env:Env){
     const row=await env.CONTENT_DB.prepare("SELECT payload_json,status,updated_at FROM universal_questions WHERE id=?").bind(result.questionId).first<{payload_json:string,status:string,updated_at:string}>();
     if(row){
      const payload=JSON.parse(row.payload_json),current=await ensureUniversalStatusRecord(env,result.questionId,payload,row.status as any,row.updated_at,actor.uid);
-     await universalStatusCall(env,"/record","POST",{id:result.questionId,payload,status:row.status,mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid});
+     const mirrorStatus=["draft","review","published"].includes(String(current?.record?.status))?current.record.status:row.status;
+     await universalStatusCall(env,"/record","POST",{id:result.questionId,payload,status:mirrorStatus,mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid});
      statusStoreSync="synced";
     }
    }catch(error){statusStoreSync="pending";console.error("Universal review decision status-store sync deferred",result.questionId,error)}
