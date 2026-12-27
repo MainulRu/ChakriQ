@@ -1449,7 +1449,21 @@ $("#progressRecoveryConflictList")?.addEventListener("click",async event=>{
     meta.textContent="Actor: "+String(entry.actor_uid||"—")+" · "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date(Number(entry.created_at||0)))+(entry.completed_at?" · শেষ: "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date(Number(entry.completed_at))):"");
     status.textContent=entry.error?"ত্রুটি: "+String(entry.error).slice(0,500):"";
     before.textContent="Before: "+String(entry.before_json||"{}");after.textContent="After: "+String(entry.after_json||"{}");
-    record.append(heading,meta,status,before,after);panel.append(record);
+    record.append(heading,meta,status,before,after);
+    if(entry.status==="unknown"){
+     const verify=document.createElement("button");verify.type="button";verify.textContent="Firebase ফল যাচাই";verify.className="progress-recovery-verify-unknown";
+     verify.addEventListener("click",async()=>{
+      if(!confirm("শুধু Firebase-এর বর্তমান তথ্য যাচাই করবেন? মূল Attempt পরিবর্তন হবে না।"))return;
+      verify.disabled=true;verify.textContent="যাচাই হচ্ছে…";
+      try{
+       const token=await user.getIdToken(),response=await fetch("https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/admin/dashboard/progress-recovery/conflicts",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+token},body:JSON.stringify({action:"verify_unknown",id:auditButton.dataset.conflictId})}),result=await response.json().catch(()=>({}));
+       alert(result.message||(response.ok&&result.success?"যাচাই সম্পন্ন।":"যাচাই করা যায়নি।"));
+       if(response.ok&&result.success){await loadProgressRecoveryStats();if(item.isConnected){panel.hidden=true;auditButton.click();}}
+      }catch(error){alert(error.message||"যাচাই ব্যর্থ হয়েছে।");}
+      finally{verify.disabled=false;verify.textContent="Firebase ফল যাচাই";}
+     });record.append(verify);
+    }
+    panel.append(record);
    });
    panel.hidden=false;
   }catch(error){alert(error.message||"Audit Log লোড হয়নি।")}
