@@ -1125,12 +1125,10 @@ function firestoreValue(value:any):any{
  return {stringValue:String(value)};
 }
 function firestoreFields(value:any){return Object.fromEntries(Object.entries(value).filter(([,v])=>v!==undefined).map(([k,v])=>[k,firestoreValue(v)]))}
-async function recordUniversalFirebaseReplica(env:Env,id:string,status:string,error=""){
- if(!env.UNIVERSAL_STATUS)return;
- try{
-  const current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id)),version=Number(current.record?.version||0);
-  if(version>0)await universalStatusCall(env,"/replica","POST",{store:"firebase",id,version,status,error:error.slice(0,300)});
- }catch(cause){console.error("Universal Firebase replica status update deferred",id,cause)}
+async function recordUniversalFirebaseReplica(env:Env,id:string,version:number,status:string,error=""){
+ if(!env.UNIVERSAL_STATUS||!Number.isFinite(version)||version<1)return;
+ try{await universalStatusCall(env,"/replica","POST",{store:"firebase",id,version,status,error:error.slice(0,300)})}
+ catch(cause){console.error("Universal Firebase replica status update deferred",id,cause)}
 }
 async function syncUniversalPublishedToFirebase(env:Env,limit=25){
  if(!env.UNIVERSAL_STATUS)return {synced:0,failed:0,paused:false,lastError:"",skipped:true,source:"Durable Object unavailable"};
@@ -1368,23 +1366,15 @@ async function syncUniversalStatusOutbox(env:Env,limit=25){
 }
 async function backfillUniversalStatusStore(env:Env,limit=200){
  if(!env.UNIVERSAL_STATUS)return {processed:0,skipped:true};
- const meta=await universalStatusCall(env,"/meta");if(meta.backfillComplete)return {processed:0,complete:true};
+ const meta=await universalStatusCall(env,"/meta");if(meta.backfillComplete)return {processed:0,complete:true,source:"GitHub Admin snapshot"};
  const batchSize=Math.max(1,Math.min(250,limit)),after=String(meta.backfillCursor||"");
- let source:any[]=[],complete=false,sourceName="D1";
- try{
-  await ensureUniversalReviewSchema(env.CONTENT_DB);
-  const rows=await env.CONTENT_DB.prepare("SELECT id,payload_json,status,updated_at FROM universal_questions WHERE status IN ('draft','review','published') AND id>? ORDER BY id LIMIT ?").bind(after,batchSize).all<any>();
-  source=rows.results||[];complete=source.length<batchSize;
- }catch(error){
-  sourceName="GitHub snapshot";console.error("Scheduled Universal DO backfill D1 read unavailable",error);
-  const snapshot=await readUniversalGitHubAdminSnapshot(env);
-  const all=(snapshot.questions||[]).filter((item:any)=>!item.deleted&&["draft","review","published"].includes(String(item.status))&&String(item.id)>after).sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)));
-  source=all.slice(0,batchSize).map((item:any)=>({id:item.id,payload_json:JSON.stringify(item.payload??{}),status:item.status,updated_at:item.updatedAt,updatedBy:"github-backfill",version:item.version||1}));
-  complete=all.length<batchSize&&snapshot.backfillComplete===true;
- }
- const items=source.map((row:any)=>({id:row.id,payload:typeof row.payload_json==="string"?JSON.parse(row.payload_json):row.payload,status:row.status,updatedAt:row.updated_at||row.updatedAt,updatedBy:row.updatedBy||"scheduled-backfill",version:Number(row.version)||1}));
+ const snapshot=await readUniversalGitHubAdminSnapshot(env);
+ if(snapshot.sourceMissing||!Array.isArray(snapshot.questions))throw new Error("GITHUB_ADMIN_QUESTION_SNAPSHOT_MISSING");
+ const all=(snapshot.questions||[]).filter((item:any)=>!item.deleted&&["draft","review","published"].includes(String(item.status))&&String(item.id)>after).sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)));
+ const source=all.slice(0,batchSize),complete=all.length<=batchSize&&snapshot.backfillComplete===true;
+ const items=source.map((row:any)=>({id:row.id,payload:row.payload??{},status:row.status,updatedAt:row.updatedAt,updatedBy:row.updatedBy||"github-backfill",version:Number(row.version)||1}));
  const result=await universalStatusCall(env,"/import","POST",{items,complete,advanceCursor:true});
- return {processed:source.length,complete:!!result.backfillComplete,source:sourceName,cursor:source.length?source[source.length-1].id:after};
+ return {processed:source.length,complete:!!result.backfillComplete,source:"GitHub Admin snapshot",cursor:source.length?source[source.length-1].id:after};
 }
 async function backfillUniversalReviewQueue(env:Env,limit=100){
  if(!env.UNIVERSAL_STATUS)return {processed:0,skipped:true};
@@ -1544,7 +1534,7 @@ async function universalReviewRequest(req:Request,env:Env){
  const b=await body(req);
  const action=String(b.action||"");
  if(!canPerformUniversalReviewAction(actor,action))return respond(req,{success:false,message:"এই কাজটি করার জন্য আপনার নির্দিষ্ট Role Permission নেই।"},403);
- if(!["list","decide","listDrafts","backfillStatusStore","setStatus","retryStatusMirror","updateDraft","deleteDraft","verifyDraft","verifyPublished","publishDraft"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
+ if(!["list","decide","listDrafts","backfillStatusStore","setStatus","retryStatusMirror","retryFirebaseSync","updateDraft","deleteDraft","verifyDraft","verifyPublished","publishDraft"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
  const {decideReviewItem}=await import("../../../database/universal/review-service.mjs");
  const authorize=async()=>canPerformUniversalReviewAction(actor,action);
  if(b.action==="list"){
@@ -1715,7 +1705,6 @@ async function universalReviewRequest(req:Request,env:Env){
   }
   try{await env.CONTENT_DB.prepare("UPDATE universal_questions SET payload_json=?,updated_at=? WHERE id=? AND status='published'").bind(JSON.stringify(payload),updatedAt,id).run()}catch(error){console.error("Universal published verification D1 mirror deferred",id,error)}
   try{await enqueueUniversalGitHubStatus(env,id,"published",updatedAt,payload)}catch(error){console.error("Universal published verification GitHub enqueue deferred",id,error)}
-  try{await env.CONTENT_DB.prepare("INSERT INTO universal_firebase_sync(id,status,attempts,last_error,next_attempt_at,updated_at) VALUES(?,'pending',0,NULL,?,?) ON CONFLICT(id) DO UPDATE SET status='pending',last_error=NULL,next_attempt_at=excluded.next_attempt_at,updated_at=excluded.updated_at").bind(id,updatedAt,updatedAt).run()}catch(error){console.error("Universal published verification Firebase queue deferred",id,error)}
   let firebaseSync:any={status:"pending"};
   try{firebaseSync=await syncUniversalPublishedToFirebase(env,1)}catch(error){console.error("Universal Firebase sync deferred",id,error);firebaseSync={status:"pending",message:error instanceof Error?error.message:String(error)}}
   return respond(req,{success:true,id,verificationStatus:"verified",statusStoreSync:env.UNIVERSAL_STATUS?"synced":"not_configured",firebaseSync});
@@ -1746,7 +1735,6 @@ async function universalReviewRequest(req:Request,env:Env){
   }
   try{await env.CONTENT_DB.prepare("UPDATE universal_questions SET status='published',updated_at=? WHERE id=? AND status IN ('draft','review')").bind(publishedAt,id).run()}catch(error){console.error("Universal publish D1 mirror deferred",id,error)}
   try{await enqueueUniversalGitHubStatus(env,id,"published",publishedAt,payload)}catch(error){console.error("Universal publish GitHub enqueue deferred",id,error)}
-  try{await env.CONTENT_DB.prepare("INSERT INTO universal_firebase_sync(id,status,attempts,last_error,next_attempt_at,updated_at) VALUES(?,'pending',0,NULL,?,?) ON CONFLICT(id) DO UPDATE SET status='pending',last_error=NULL,next_attempt_at=excluded.next_attempt_at,updated_at=excluded.updated_at").bind(id,publishedAt,publishedAt).run()}catch(error){console.error("Universal publish Firebase queue deferred",id,error)}
   let firebaseSync:any={status:"pending"};
   try{firebaseSync=await syncUniversalPublishedToFirebase(env,1)}catch(error){console.error("Universal Firebase sync deferred",id,error);firebaseSync={status:"pending",message:error instanceof Error?error.message:String(error)}}
   return respond(req,{success:true,id,status:"published",firebaseSync});
@@ -1807,13 +1795,11 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="retryFirebaseSync"){
   const id=String(b.id||"");
   if(id&&!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
-  if(id){
-   const updated=await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='pending',last_error=NULL,next_attempt_at=?,updated_at=? WHERE id=? AND status='failed' AND EXISTS(SELECT 1 FROM universal_questions WHERE id=? AND status='published')").bind(new Date().toISOString(),new Date().toISOString(),id,id).run();
-   if(!Number(updated.meta?.changes||0))return respond(req,{success:false,message:"শুধু Failed Published Firebase Sync Retry করা যাবে।"},409);
-  }
-  else await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='pending',last_error=NULL,next_attempt_at=?,updated_at=? WHERE status='failed' AND id IN (SELECT id FROM universal_questions WHERE status='published')").bind(new Date().toISOString(),new Date().toISOString()).run();
+  if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"Firebase Sync Queue চালু নেই।"},503);
+  const retry=await universalStatusCall(env,"/firebase-outbox/retry","POST",id?{id}:{});
+  if(!Number(retry.retried||0))return respond(req,{success:false,message:"Retry করার মতো Failed Firebase Sync পাওয়া যায়নি।"},409);
   const result=await syncUniversalPublishedToFirebase(env,id?1:25);
-  return respond(req,{success:true,...result});
+  return respond(req,{success:true,...result,retried:retry.retried});
  }
  return respond(req,{success:false,message:"অনুরোধের ধরন সঠিক নয়।"},400);
 }
