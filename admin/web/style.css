@@ -1094,3 +1094,46 @@ body.cq-filter-picker-open{overflow:hidden}
   width: 22px;
   height: 22px;
 }
+
+
+/* Mobile admin menu: uniform vertical icon-and-label alignment. */
+@media screen and (max-width: 680px) {
+  #app .admin-layout > .sidebar > .side-link {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    min-height: 76px !important;
+    height: 76px !important;
+    padding: 8px 5px !important;
+    text-align: center !important;
+  }
+  #app .admin-layout > .sidebar > .side-link .side-icon {
+    display: flex !important;
+    flex: 0 0 24px !important;
+    width: 24px !important;
+    height: 24px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
+  }
+  #app .admin-layout > .sidebar > .side-link .side-icon svg {
+    display: block !important;
+    width: 22px !important;
+    height: 22px !important;
+  }
+  #app .admin-layout > .sidebar > .side-link > span:not(.side-icon) {
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    line-height: 1.25 !important;
+    font-size: 10px !important;
+  }
+}
