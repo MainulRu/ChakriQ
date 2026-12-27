@@ -343,3 +343,17 @@ test("Android model test list respects the same premium/free-test entitlements a
   assert.match(android, /const items=entitlement\.premium\?all:all\.filter\(x=>\(entitlement\.freeTestIds\|\|\[\]\)\.includes\(x\.id\)\)/);
   assert.match(web, /const items=entitlement\.premium\?all:all\.filter\(x=>\(entitlement\.freeTestIds\|\|\[\]\)\.includes\(x\.id\)\)/);
 });
+
+
+test("answer reveal consumes quota only after a published valid answer is available", () => {
+  const source = readFileSync(new URL("../services/api/src/index.ts", import.meta.url), "utf8");
+  const start = source.indexOf("async function questionAnswerKeyRequest");
+  const end = source.indexOf("async function checkAnswer", start);
+  assert.ok(start >= 0 && end > start);
+  const handler = source.slice(start, end);
+  const answerValidation = handler.indexOf('if(!["A","B","C","D"].includes(correct))');
+  const legacyQuota = handler.indexOf("if(!(await chargeQuota()))return limitResponse();", answerValidation);
+  assert.ok(answerValidation >= 0 && legacyQuota > answerValidation, "missing answers must not consume quota");
+  assert.match(handler, /if\(firebaseQuestion\)\{if\(!\(await chargeQuota\(\)\)\)return limitResponse\(\);/);
+  assert.match(handler, /if\(!isFirestoreAvailabilityError\(error\)\)throw error;correct=await d1Answer\(env,id\)/);
+});
