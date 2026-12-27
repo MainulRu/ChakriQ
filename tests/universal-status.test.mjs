@@ -61,6 +61,29 @@ test("backfill marks completion when the final page is empty", async () => {
   assert.equal((await after.json()).backfillComplete, true);
 });
 
+test("meta reports complete live record, status, and tombstone counts", async () => {
+  const { store } = makeStore();
+  const first = "q_" + "a".repeat(64), second = "q_" + "b".repeat(64);
+  for (const [id, mutationId, status] of [[first, "meta-draft", "draft"], [second, "meta-published", "published"]]) {
+   const response = await store.fetch(new Request("https://do/record", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id, mutationId, payload: { question: id }, status })
+   }));
+   assert.equal(response.status, 200);
+  }
+  const removed = await store.fetch(new Request("https://do/delete", {
+   method: "POST", headers: { "content-type": "application/json" },
+   body: JSON.stringify({ id: first, mutationId: "meta-delete", expectedVersion: 1 })
+  }));
+  assert.equal(removed.status, 200);
+  const meta = await (await store.fetch(new Request("https://do/meta"))).json();
+  assert.equal(meta.totalRecords, 2);
+  assert.equal(meta.activeRecords, 1);
+  assert.equal(meta.deletedRecords, 1);
+  assert.equal(meta.counts.draft, 0);
+  assert.equal(meta.counts.published, 1);
+ });
+
 test("status mutations enqueue a D1 mirror and only matching versions can acknowledge it", async () => {
   const { store } = makeStore();
   const id = "q_" + "a".repeat(64);
