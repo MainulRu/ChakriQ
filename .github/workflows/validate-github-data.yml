@@ -1,0 +1,52 @@
+name: Validate GitHub Data Replicas
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17,47 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - "data/bcs_db/dataset/bcs_preliminary_question_bank.json"
+      - "data/bcs_db/dataset/universal_admin_questions.json"
+      - "scripts/validate-github-data.mjs"
+      - ".github/workflows/validate-github-data.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chakriq-github-data-validation
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate GitHub datasets without D1 or Firebase
+        run: node scripts/validate-github-data.mjs
+      - name: Publish validation summary
+        if: always()
+        run: |
+          {
+            echo "## ChakriQ GitHub data validation"
+            echo
+            echo "- Source: GitHub repository files only"
+            echo "- Cloudflare D1: not queried"
+            echo "- Firebase: not queried"
+            echo "- Admin snapshot path: `data/bcs_db/dataset/universal_admin_questions.json`"
+            echo
+            if [ -f data/bcs_db/dataset/universal_admin_questions.json ]; then
+              echo "- Admin snapshot: file exists; JSON/schema validation is reported in the preceding step."
+            else
+              echo "- Admin snapshot: not created yet; no placeholder or fabricated data was written."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
