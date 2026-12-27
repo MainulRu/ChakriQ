@@ -1,5 +1,5 @@
 const aliases={
- bn:['বাংলা','bangla','bengali','বাংলা ভাষা ও সাহিত্য'],
+ bn:['bangla language & literature','বাংলা','bangla','bengali','বাংলা ভাষা ও সাহিত্য'],
  en:['english','english language & literature','ইংরেজি','english language & literature','ইংরেজি ভাষা ও সাহিত্য'],
  gk:['geography, environment & disaster management','ethics, values & good governance','সাধারণ জ্ঞান','general knowledge','bangladesh affairs','international affairs','বাংলাদেশ বিষয়াবলি','বাংলাদেশ বিষয়াবলি','আন্তর্জাতিক বিষয়াবলি','আন্তর্জাতিক বিষয়াবলি','ভূগোল','ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা','geography, environment & disaster management','নৈতিকতা','নৈতিকতা, মূল্যবোধ ও সুশাসন','ethics, values & good governance'],
  math:['গণিত','mathematics','mathematical reasoning','গাণিতিক যুক্তি'],
