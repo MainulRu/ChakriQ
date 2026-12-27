@@ -221,6 +221,38 @@ export class UniversalStatusStore {
     });
     return this.out({success:true,acknowledged});
    }
+   if(method==="POST"&&url.pathname==="/github-outbox/rebuild"){
+    const b=await request.json().catch(()=>({})) as {limit?:number};
+    const limit=Math.max(1,Math.min(250,Number(b.limit)||250)),now=new Date().toISOString();
+    let questionsQueued=0,reviewsQueued=0;
+    if(!(await this.state.storage.get<boolean>("meta:github-rebuild-questions-complete"))){
+     const after=await this.state.storage.get<string>("meta:github-rebuild-questions-cursor");
+     const page=await this.state.storage.list<UniversalStatusRecord>({prefix:"record:",limit,...(after?{startAfter:"record:"+after}:{})});
+     const entries=[...page.entries()];
+     for(const [key,record] of entries){
+      const id=String(record.id||key.slice("record:".length));
+      const outboxKey="outbox:github:"+id,prior=await this.state.storage.get<any>(outboxKey);
+      if(!prior||Number(prior.version)<Number(record.version||1)){
+       await this.state.storage.put(outboxKey,{store:"github",id,payload:record.payload,status:record.status,deleted:record.deleted===true,version:Number(record.version)||1,updatedAt:String(record.updatedAt||now),updatedBy:String(record.updatedBy||"github-rebuild"),attempts:0,lastError:"",nextAttemptAt:now});
+       questionsQueued++;
+      }
+     }
+     if(entries.length)await this.state.storage.put("meta:github-rebuild-questions-cursor",String(entries[entries.length-1][1].id||entries[entries.length-1][0].slice("record:".length)));
+     if(entries.length<limit)await this.state.storage.put("meta:github-rebuild-questions-complete",true);
+    }
+    if(!(await this.state.storage.get<boolean>("meta:github-rebuild-reviews-complete"))){
+     const after=await this.state.storage.get<string>("meta:github-rebuild-reviews-cursor");
+     const page=await this.state.storage.list<any>({prefix:"review:",limit,...(after?{startAfter:"review:"+after}:{})});
+     const entries=[...page.entries()];
+     for(const [key,record] of entries){
+      const id=String(record.id||key.slice("review:".length)),version=Number(record.version)||1,outboxKey="outbox:github-review:"+id,prior=await this.state.storage.get<any>(outboxKey);
+      if(!prior||Number(prior.version)<version){await this.state.storage.put(outboxKey,{id,record,version,updatedAt:String(record.updatedAt||now),attempts:0,lastError:"",nextAttemptAt:now});reviewsQueued++}
+     }
+     if(entries.length)await this.state.storage.put("meta:github-rebuild-reviews-cursor",String(entries[entries.length-1][1].id||entries[entries.length-1][0].slice("review:".length)));
+     if(entries.length<limit)await this.state.storage.put("meta:github-rebuild-reviews-complete",true);
+    }
+    return this.out({success:true,questionsQueued,reviewsQueued,questionsComplete:!!(await this.state.storage.get("meta:github-rebuild-questions-complete")),reviewsComplete:!!(await this.state.storage.get("meta:github-rebuild-reviews-complete"))});
+   }
    if(method==="GET"&&url.pathname==="/github-outbox"){
     const raw=Number(url.searchParams.get("limit")||25),limit=Math.max(1,Math.min(100,Number.isFinite(raw)?raw:25));
     const now=Date.now(),items:any[]=[];let after:string|undefined,exhausted=false;
