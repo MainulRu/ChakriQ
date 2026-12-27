@@ -879,30 +879,27 @@ async function queueUniversalGitHubBackfill(env:Env,limit=250){
  await env.CONTENT_DB.prepare("UPDATE universal_github_sync_state SET cursor=?,complete=?,updated_at=? WHERE id=1").bind(nextCursor,complete?1:0,now).run();
  return {processed:source.length,complete,cursor:nextCursor};
 }
+async function recordUniversalGitHubReplica(env:Env,item:any,status:string,error=""){
+ if(!env.UNIVERSAL_STATUS)return;
+ try{await universalStatusCall(env,"/replica","POST",{store:"github",id:item.id,version:Number(item.version),status,error})}
+ catch(cause){console.error("Universal GitHub replica status update deferred",item.id,cause)}
+}
 async function syncUniversalGitHubStatus(env:Env,limit=25){
  if(!env.GITHUB_TOKEN)return {processed:0,synced:0,retry:0,conflict:0,failed:0,skipped:true};
  await ensureUniversalReviewSchema(env.CONTENT_DB);
  const batchSize=Math.max(1,Math.min(50,Math.trunc(limit)||25)),now=new Date().toISOString();
- const rows=await env.CONTENT_DB.prepare("SELECT id,source_refs_json,question_status,version,attempts FROM universal_github_sync WHERE status IN ('pending','retry') AND attempts<8 AND next_attempt_at<=? ORDER BY updated_at,id LIMIT ?").bind(now,batchSize).all<{id:string;source_refs_json:string;question_status:string;version:number;attempts:number}>();
+ const rows=await env.CONTENT_DB.prepare("SELECT id,source_refs_json,question_status,version,source_updated_at,attempts FROM universal_github_sync WHERE status IN ('pending','retry') AND attempts<8 AND next_attempt_at<=? ORDER BY updated_at,id LIMIT ?").bind(now,batchSize).all<{id:string;source_refs_json:string;question_status:string;version:number;source_updated_at:string;attempts:number}>();
  const items=rows.results||[];
  if(!items.length)return {processed:0,synced:0,retry:0,conflict:0,failed:0};
- const referenceIndex=new Map<string,any[]>();
- for(const item of items){
-  let refs:any[]=[];try{refs=JSON.parse(item.source_refs_json||"[]")}catch{}
-  for(const ref of refs){
-   const key=String(ref.examSlug||"")+"|"+String(ref.questionNumber||"");
-   if(!referenceIndex.has(key))referenceIndex.set(key,[]);
-   referenceIndex.get(key)!.push(item);
-  }
- }
  const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/bcs_preliminary_question_bank.json",api="https://api.github.com";
  const headers={authorization:"Bearer "+env.GITHUB_TOKEN,accept:"application/vnd.github+json","content-type":"application/json","x-github-api-version":"2022-11-28","user-agent":"ChakriQ-Status-Sync"};
  const defer=async(message:string,permanent=false)=>{
   let retry=0,failed=0;
   for(const item of items){
    const attempts=Number(item.attempts||0)+1,status=permanent||attempts>=8?"failed":"retry";
-   const delay=Math.min(6*60*60*1000,15*60*1000*Math.pow(2,Math.min(5,attempts-1)));
-   await env.CONTENT_DB.prepare("UPDATE universal_github_sync SET status=?,attempts=?,last_error=?,next_attempt_at=?,updated_at=? WHERE id=? AND version=?").bind(status,attempts,message.slice(0,500),new Date(Date.now()+delay).toISOString(),new Date().toISOString(),item.id,item.version).run();
+   const delay=Math.min(6*60*60*1000,15*60*1000*Math.pow(2,Math.min(5,attempts-1))),updatedAt=new Date().toISOString();
+   await env.CONTENT_DB.prepare("UPDATE universal_github_sync SET status=?,attempts=?,last_error=?,next_attempt_at=?,updated_at=? WHERE id=? AND version=?").bind(status,attempts,message.slice(0,500),new Date(Date.now()+delay).toISOString(),updatedAt,item.id,item.version).run();
+   await recordUniversalGitHubReplica(env,item,status,message.slice(0,300));
    if(status==="failed")failed++;else retry++;
   }
   return {retry,failed};
@@ -922,27 +919,11 @@ async function syncUniversalGitHubStatus(env:Env,limit=25){
     if(blob.encoding!=="base64"||typeof blob.content!=="string")throw Error("GitHub blob content is not base64");
     encoded=blob.content;
    }
-   const bytes=Uint8Array.from(atob(encoded.replace(/\s/g,"")),c=>c.charCodeAt(0));
+   const bytes=Uint8Array.from(atob(encoded.replace(/\\s/g,"")),c=>c.charCodeAt(0));
    const original=new TextDecoder().decode(bytes),dataset=JSON.parse(original);
-   if(!Array.isArray(dataset.questions))throw Error("Canonical GitHub JSON questions array is missing");
-   const found=new Set<string>();
-   for(const question of dataset.questions){
-    const key=String(question.exam_slug||"")+"|"+String(question.question_number??"");
-    const candidates=referenceIndex.get(key);
-    if(!candidates?.length)continue;
-    // Source references remain stable when an Admin edits the question text/options
-    // and therefore changes its content-derived Universal ID.
-    for(const item of candidates){
-     found.add(item.id);
-     if(question.status!==item.question_status)question.status=item.question_status;
-    }
-   }
-   const matched=items.filter(item=>found.has(item.id)),unmatched=items.filter(item=>!found.has(item.id));
-   for(const item of unmatched){
-    await env.CONTENT_DB.prepare("UPDATE universal_github_sync SET status='conflict',last_error='Question ID not found in canonical GitHub JSON',updated_at=? WHERE id=? AND version=?").bind(new Date().toISOString(),item.id,item.version).run();
-    conflict++;
-   }
-   const serialized=JSON.stringify(dataset,null,2)+"\n";
+   const applied=applyUniversalGitHubStatus(dataset,items);
+   const matched=items.filter(item=>applied.appliedIds.has(item.id)),unmatched=items.filter(item=>applied.conflictIds.has(item.id));
+   const serialized=JSON.stringify(dataset,null,2)+"\\n";
    let savedSha=String(file.sha);
    if(serialized!==original){
     const encodedBytes=new TextEncoder().encode(serialized);let binary="";
@@ -956,8 +937,17 @@ async function syncUniversalGitHubStatus(env:Env,limit=25){
     const result=await put.json() as any;
     savedSha=String(result.content?.sha||"");
    }
-   for(const item of matched)await env.CONTENT_DB.prepare("UPDATE universal_github_sync SET status='synced',attempts=attempts+1,last_error=NULL,synced_sha=?,updated_at=? WHERE id=? AND version=?").bind(savedSha,new Date().toISOString(),item.id,item.version).run();
-   synced+=matched.length;
+   const syncedAt=new Date().toISOString();
+   for(const item of matched){
+    await env.CONTENT_DB.prepare("UPDATE universal_github_sync SET status='synced',attempts=attempts+1,last_error=NULL,synced_sha=?,updated_at=? WHERE id=? AND version=?").bind(savedSha,syncedAt,item.id,item.version).run();
+    await recordUniversalGitHubReplica(env,item,"synced");
+   }
+   for(const item of unmatched){
+    const message="Question source reference not found in canonical GitHub JSON";
+    await env.CONTENT_DB.prepare("UPDATE universal_github_sync SET status='conflict',last_error=?,updated_at=? WHERE id=? AND version=?").bind(message,syncedAt,item.id,item.version).run();
+    await recordUniversalGitHubReplica(env,item,"conflict",message);
+   }
+   synced+=matched.length;conflict+=unmatched.length;
    break;
   }catch(error){
    lastError=error instanceof Error?error.message:String(error);
