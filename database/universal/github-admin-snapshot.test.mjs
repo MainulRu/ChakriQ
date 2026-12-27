@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 const root=new URL('../../',import.meta.url);
 const readJson=async path=>JSON.parse(await readFile(new URL(path,root),'utf8'));
 const hash=value=>createHash('sha256').update(value).digest('hex');
-const norm=value=>String(value??'').normalize('NFKC').trim().replace(/\\s+/g,' ').toLowerCase();
+const norm=value=>String(value??'').normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
 
 test('GitHub Admin master snapshot contains the complete approved BCS import',async()=>{
  const [snapshot,canonical]=await Promise.all([
