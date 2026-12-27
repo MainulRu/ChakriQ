@@ -1133,46 +1133,56 @@ async function recordUniversalFirebaseReplica(env:Env,id:string,status:string,er
  }catch(cause){console.error("Universal Firebase replica status update deferred",id,cause)}
 }
 async function syncUniversalPublishedToFirebase(env:Env,limit=25){
- await ensureUniversalReviewSchema(env.CONTENT_DB);
- const batchSize=Math.max(1,Math.min(250,Math.trunc(limit)||25)),now=new Date().toISOString();
- const missing=await env.CONTENT_DB.prepare("SELECT q.id FROM universal_questions q LEFT JOIN universal_firebase_sync s ON s.id=q.id WHERE q.status='published' AND s.id IS NULL ORDER BY q.id LIMIT ?").bind(batchSize).all<{id:string}>();
- if(missing.results?.length)await env.CONTENT_DB.batch(missing.results.map(row=>env.CONTENT_DB.prepare("INSERT OR IGNORE INTO universal_firebase_sync(id,status,attempts,last_error,next_attempt_at,updated_at) VALUES(?,'pending',0,NULL,?,?)").bind(row.id,now,now)));
- await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='pending',last_error=COALESCE(last_error,'Retry scheduled'),next_attempt_at=?,updated_at=? WHERE status='failed' AND attempts<8 AND julianday(updated_at)<=julianday('now','-30 minutes')").bind(now,now).run();
- const pending=await env.CONTENT_DB.prepare("SELECT q.id,q.payload_json,s.attempts FROM universal_questions q JOIN universal_firebase_sync s ON s.id=q.id WHERE q.status='published' AND s.status='pending' AND s.next_attempt_at<=? ORDER BY q.id LIMIT ?").bind(now,batchSize).all<{id:string,payload_json:string,attempts:number}>();
+ if(!env.UNIVERSAL_STATUS)return {synced:0,failed:0,paused:false,lastError:"",skipped:true,source:"Durable Object unavailable"};
+ const batchSize=Math.max(1,Math.min(100,Math.trunc(limit)||25));
+ // Backfill the DO from the GitHub Admin snapshot, never from D1.
+ let backfill:any={complete:true};
+ try{backfill=await backfillUniversalStatusStore(env,250)}catch(error){console.error("Universal Firebase GitHub backfill deferred",error);return {synced:0,failed:0,paused:true,lastError:"GitHub/Status Store backfill unavailable",backfill}}
+ let rebuild:any={complete:false,queued:0};
+ try{rebuild=await universalStatusCall(env,"/firebase-outbox/rebuild","POST",{limit:250})}catch(error){console.error("Universal Firebase outbox rebuild deferred",error);return {synced:0,failed:0,paused:true,lastError:"Firebase outbox rebuild unavailable",backfill}}
+ const page=await universalStatusCall(env,"/firebase-outbox?limit="+batchSize),pending=Array.isArray(page.items)?page.items:[];
  let synced=0,failed=0,paused=false,lastError="";
- if(pending.results?.length){
+ if(pending.length){
   const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT||"{}") as any,base="projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/";
-  for(const row of pending.results){
+  for(const row of pending){
+   const id=String(row.id||""),version=Number(row.version||0);
    try{
-    const payload=JSON.parse(row.payload_json||"{}"),answer=String(payload.answer||"");
+    if(!/^q_[a-f0-9]{64}$/.test(id)||!Number.isFinite(version)||row.deleted===true||row.status!=="published")throw Error("INVALID_PUBLISHED_FIREBASE_OUTBOX_ITEM");
+    const payload=row.payload&&typeof row.payload==="object"?row.payload as any:{},answer=String(payload.answer||"");
     if(!["A","B","C","D"].includes(answer))throw Error("সঠিক উত্তর A/B/C/D নয়");
-    const mapped=mapUniversalQuestionForStudent(row.id,payload);
+    const mapped=mapUniversalQuestionForStudent(id,payload);
     if((!mapped.question.trim()&&!mapped.questionImages.length)||!mapped.subjectId.trim()||!mapped.chapter.trim()||!["A","B","C","D"].every(k=>mapped.options[k].trim()))throw Error("প্রশ্নের লেখা বা ছবি, বিষয়, অধ্যায় এবং চারটি অপশন সম্পূর্ণ থাকতে হবে");
     const question={questionText:mapped.question,subjectId:mapped.subjectId,subject:mapped.subjectName,chapter:mapped.chapter,topicId:mapped.topicId,topic:mapped.topic,subtopicId:mapped.subtopicId,subtopic:mapped.subtopic,options:mapped.options,explanation:mapped.explanation,questionImages:mapped.questionImages,explanationImages:mapped.explanationImages,difficulty:mapped.difficulty,exam:mapped.exam,examCategory:mapped.examCategory,examAppearances:mapped.examAppearances,questionNumber:mapped.questionNumber,status:"published",answerKeySeparated:true,...(payload.verificationStatus?{verificationStatus:String(payload.verificationStatus)}:{}),...(payload.verifiedBy||payload.reviewedBy?{verifiedBy:String(payload.verifiedBy||payload.reviewedBy)}:{}),source:String(payload.sourceMetadata?.title||payload.sourceMetadata?.file||"Universal DB"),sourceMetadata:payload.sourceMetadata&&typeof payload.sourceMetadata==="object"?payload.sourceMetadata:{sourceType:"universal-db",title:"Universal DB import"},createdBy:String(payload.createdBy||"universal-db-import")};
-    const fields=firestoreFields(question),syncTime=new Date().toISOString();fields.updatedAt={timestampValue:syncTime};fields.createdAt={timestampValue:String(payload.createdAt||payload.importedAt||syncTime)};if(payload.verifiedAt||payload.reviewedAt)fields.verifiedAt={timestampValue:String(payload.verifiedAt||payload.reviewedAt)};
-    const writes=[{update:{name:base+"questions/"+encodeURIComponent(row.id),fields}},{update:{name:base+"questionAnswers/"+encodeURIComponent(row.id),fields:{correctOptionKey:{stringValue:answer}}}}];
+    const fields=firestoreFields(question),syncTime=new Date().toISOString();
+    fields.updatedAt={timestampValue:syncTime};
+    fields.createdAt={timestampValue:String(payload.createdAt||payload.importedAt||syncTime)};
+    if(payload.verifiedAt||payload.reviewedAt)fields.verifiedAt={timestampValue:String(payload.verifiedAt||payload.reviewedAt)};
+    const writes=[{update:{name:base+"questions/"+encodeURIComponent(id),fields}},{update:{name:base+"questionAnswers/"+encodeURIComponent(id),fields:{correctOptionKey:{stringValue:answer}}}}];
     const response=await fetch("https://firestore.googleapis.com/v1/"+base+"documents:commit",{method:"POST",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({writes})});
     if(!response.ok){
      const raw=await response.text().catch(()=>"");let detail:any={};try{detail=JSON.parse(raw)}catch{}
      const reason=String(detail?.error?.status||detail?.error?.message||raw||"Firestore write failed").slice(0,500);
      const quota=response.status===429||String(detail?.error?.status||"")==="RESOURCE_EXHAUSTED"||/quota|resource.?exhausted/i.test(reason);
-     const transient=quota||response.status>=500;
+     const transient=quota||response.status>=500||response.status===408;
      lastError="Firestore HTTP "+response.status+": "+reason;
-     const failedAt=new Date(),attempts=Number(row.attempts||0)+1,retryAt=new Date(failedAt.getTime()+universalRetryDelayMs(attempts)).toISOString();
-     await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET attempts=attempts+1,last_error=?,next_attempt_at=?,updated_at=? WHERE id=?").bind(lastError,retryAt,failedAt.toISOString(),row.id).run();
-     if(!transient){await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='failed' WHERE id=?").bind(row.id).run();await recordUniversalFirebaseReplica(env,row.id,"failed",lastError);failed++}else{await recordUniversalFirebaseReplica(env,row.id,"retry",lastError);paused=true;}
-     if(transient)break;
+     await universalStatusCall(env,"/firebase-outbox/fail","POST",{id,version,error:lastError,permanent:!transient});
+     await recordUniversalFirebaseReplica(env,id,version,transient?"retry":"failed",lastError);
+     if(transient){paused=true;break}
+     failed++;
     }else{
-     await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='synced',attempts=attempts+1,last_error=NULL,updated_at=? WHERE id=?").bind(new Date().toISOString(),row.id).run();await recordUniversalFirebaseReplica(env,row.id,"synced");synced++;
+     await recordUniversalFirebaseReplica(env,id,version,"synced","");
+     await universalStatusCall(env,"/firebase-outbox/ack","POST",{id,version});
+     synced++;
     }
    }catch(error){
     lastError=error instanceof Error?error.message:String(error);
-    await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='failed',attempts=attempts+1,last_error=?,updated_at=? WHERE id=?").bind(lastError,new Date().toISOString(),row.id).run();await recordUniversalFirebaseReplica(env,row.id,"failed",lastError);failed++;
+    try{await universalStatusCall(env,"/firebase-outbox/fail","POST",{id,version,error:lastError,permanent:true})}catch{}
+    await recordUniversalFirebaseReplica(env,id,version,"failed",lastError);
+    failed++;
    }
   }
  }
- const counts=await env.CONTENT_DB.prepare("SELECT status,COUNT(*) AS count FROM universal_firebase_sync GROUP BY status").all<{status:string,count:number}>();
- return {synced,failed,paused,lastError,counts:Object.fromEntries((counts.results||[]).map(x=>[x.status,Number(x.count)]))};
+ return {synced,failed,paused,lastError,source:"GitHub snapshot + Durable Object outbox",backfill,rebuild,hasMore:page.hasMore===true};
 }
 
 async function universalStatusCall(env:Env,path:string,method:"GET"|"POST"="GET",data?:unknown){
