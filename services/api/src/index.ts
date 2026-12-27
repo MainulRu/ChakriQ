@@ -212,24 +212,26 @@ async function fetchCanonicalBcsDataset(){
  try{return await bcsDatasetLoad}catch(error){cachedBcsDataset=null;cachedBcsDatasetUntil=0;throw error}finally{bcsDatasetLoad=null}
 }
 let cachedPublishedQuestionDocs:{projectId:string;until:number;docs:any[]}|null=null;
+let cachedPublishedQuestionDocs:{projectId:string;until:number;docs:any[]}|null=null;
 async function firestorePublishedQuestionDocs(env:Env){
  const sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT||"{}") as any,projectId=String(sa.project_id||"");
  if(cachedPublishedQuestionDocs?.projectId===projectId&&cachedPublishedQuestionDocs.until>Date.now())return cachedPublishedQuestionDocs.docs;
- const access=await admin(env),base="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(projectId)+"/databases/(default)/documents/questions";
- let pageToken="",docs:any[]=[];
- for(let page=0;page<10;page++){
-  const url=base+"?pageSize=1000"+(pageToken?"&pageToken="+encodeURIComponent(pageToken):"");
-  const response=await fetch(url,{headers:{authorization:"Bearer "+access}});
+ const access=await admin(env),url="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(projectId)+"/databases/(default)/documents:runQuery";
+ let cursor="",docs:any[]=[];
+ for(let page=0;page<100;page++){
+  const structuredQuery:any={from:[{collectionId:"questions"}],where:{fieldFilter:{field:{fieldPath:"status"},op:"EQUAL",value:{stringValue:"published"}}},orderBy:[{field:{fieldPath:"__name__"},direction:"ASCENDING"}],limit:1000};
+  if(cursor)structuredQuery.startAt={values:[{referenceValue:cursor}],before:false};
+  const response=await fetch(url,{method:"POST",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({structuredQuery})});
   if(!response.ok){const raw=await response.text().catch(()=>"");throw Error("FIRESTORE_PUBLISHED_QUESTIONS_READ_FAILED:"+response.status+":"+raw.slice(0,200))}
-  const data=await response.json() as any;
-  docs.push(...(Array.isArray(data.documents)?data.documents:[]).filter((doc:any)=>doc?.fields?.status?.stringValue==="published"&&doc?.fields?.answerKeySeparated?.booleanValue===true));
-  pageToken=String(data.nextPageToken||"");
-  if(!pageToken){cachedPublishedQuestionDocs={projectId,until:Date.now()+60000,docs};return docs}
+  const data=await response.json() as any,documents=(Array.isArray(data)?data:[]).map((item:any)=>item?.document).filter((doc:any)=>doc?.fields?.answerKeySeparated?.booleanValue===true);
+  docs.push(...documents);
+  const last=Array.isArray(data)?data[data.length-1]?.document:null;
+  if(!last||!last.name||data.length<1000){cachedPublishedQuestionDocs={projectId,until:Date.now()+60000,docs};return docs}
+  cursor=String(last.name);
  }
- if(pageToken)throw Error("FIRESTORE_PUBLISHED_QUESTIONS_SCAN_LIMIT");
- cachedPublishedQuestionDocs={projectId,until:Date.now()+60000,docs};
- return docs;
+ throw Error("FIRESTORE_PUBLISHED_QUESTIONS_SCAN_LIMIT");
 }
+
 function mapPublishedFirestoreQuestion(doc:any){
  const id=String(doc?.name||"").split("/").pop()||"",q=firestoreDocData(doc),options=q.options&&typeof q.options==="object"?q.options:{},appearances=Array.isArray(q.examAppearances)?q.examAppearances:[];
  return{id,subjectId:String(q.subjectId||""),subjectName:String(q.subject||""),chapter:String(q.chapter||""),topicId:String(q.topicId||""),topic:String(q.topic||""),subtopicId:String(q.subtopicId||""),subtopic:String(q.subtopic||""),question:String(q.questionText||""),options:{A:String(options.A||""),B:String(options.B||""),C:String(options.C||""),D:String(options.D||"")},explanation:String(q.explanation||""),questionImages:Array.isArray(q.questionImages)?q.questionImages:[],explanationImages:Array.isArray(q.explanationImages)?q.explanationImages:[],difficulty:String(q.difficulty||""),exam:q.exam||null,examCategory:String(q.examCategory||""),examAppearances:appearances,questionNumber:String(q.questionNumber||"")};
