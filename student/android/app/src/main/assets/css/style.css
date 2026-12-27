@@ -456,3 +456,7 @@ html[data-theme="dark"] .cq-bcs-image{background:#152335}
 .bottom-nav a .nav-icon svg{display:block;width:22px;height:22px;fill:currentColor}
 .bottom-nav a{gap:2px}
 .bottom-nav a small{font-size:10px;line-height:1.35}
+
+/* Lucide-style line icons for the four main feature cards. */
+.prep-card .feature-icon svg{width:22px;height:22px;display:block;flex:0 0 auto;stroke:currentColor}
+@media(max-width:700px){.prep-card .feature-icon svg{width:21px;height:21px}}
