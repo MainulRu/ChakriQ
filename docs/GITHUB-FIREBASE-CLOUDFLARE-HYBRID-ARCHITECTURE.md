@@ -91,3 +91,61 @@ GitHub হলো version-controlled master dataset ও backup/final snapshot sou
 দ্রুত MCQ Read/Write, Admin Edit, Student History, Authentication এবং Live Data।
 
 ৩. Cloudflare D1 — Secondary Live Database Firebase unavailable বা quota শেষ হলে MCQ Read/Write চালু রাখবে।
+
+
+## ৯. চূড়ান্ত Data Ownership ও Read Matrix (২০২৬-১২-২৮)
+
+এই অংশটি আগের সাধারণ/বিস্তৃত Live Data বর্ণনাকে নির্দিষ্ট করে এবং Data Read-এর ক্ষেত্রে অগ্রাধিকার পাবে।
+
+### GitHub — MCQ Master Dataset-এর একমাত্র Read Source
+
+নিচের সব MCQ ও academic/master content GitHub-এর version-controlled JSON/dataset থেকে Read হবে:
+
+- MCQ question, options, correct answer ও explanation
+- Question ও explanation image references/metadata
+- Subject, Chapter, Topic ও Subtopic
+- Exam Metadata ও Institution Information
+- Exam History / প্রশ্নটি কোন কোন পরীক্ষায় এসেছে
+
+এই তালিকার তথ্য Firebase বা Cloudflare D1 থেকে Student/Admin app-এর সাধারণ Read path-এ পড়া হবে না। GitHub dataset-ই এই তথ্যের Master Source। GitHub snapshot/JSON-এর version, commit এবং generatedAt/freshness metadata যাচাই করতে হবে। GitHub সাময়িকভাবে unavailable হলে আগে থেকে cache করা সর্বশেষ যাচাইকৃত snapshot ব্যবহার করা যেতে পারে; stale data-এর অবস্থা স্পষ্ট রাখতে হবে।
+
+### Firebase — Primary Live Data Source
+
+Firebase থেকে Read হবে কেবল নিচের পাঁচটি Live Data category:
+
+1. Model Test
+2. App Configuration
+3. Student History
+4. Bookmark / দাগান
+5. Student Progress
+
+Firebase Authentication আলাদা পরিচয়-যাচাই সেবা হিসেবে Firebase Auth-এ থাকবে; এটি Cloudflare D1-এ কপি করে Authentication প্রতিস্থাপন করা হবে না।
+
+### Cloudflare D1 — Secondary Live Data Source
+
+উপরের একই পাঁচটি Live Data category Cloudflare D1-এও রাখা হবে এবং Firebase unavailable/quota exhausted হলে সেখান থেকে Read/Write হবে। D1-এর Student-specific record অবশ্যই authenticated user ID-এর সঙ্গে যুক্ত ও server-side authorization দ্বারা সুরক্ষিত থাকবে। ব্যক্তিগত Student Data কখনো public GitHub dataset-এ প্রকাশ করা যাবে না।
+
+### চূড়ান্ত Read Matrix
+
+| Data Category | GitHub | Firebase | Cloudflare D1 |
+|---|---|---|---|
+| MCQ, Options, Answer, Explanation | Read (Master) | — | — |
+| Question/Explanation Image References | Read (Master) | — | — |
+| Subject, Chapter, Topic, Subtopic | Read (Master) | — | — |
+| Exam Metadata, Institution, Exam History | Read (Master) | — | — |
+| Model Test | — | Read/Write (Primary) | Read/Write (Fallback) |
+| App Configuration | — | Read/Write (Primary) | Read/Write (Fallback) |
+| Student History | — | Read/Write (Primary) | Read/Write (Fallback) |
+| Bookmark / দাগান | — | Read/Write (Primary) | Read/Write (Fallback) |
+| Student Progress | — | Read/Write (Primary) | Read/Write (Fallback) |
+| Authentication | — | Firebase Auth | Firebase Auth যাচাইয়ের পর অনুমোদিত ডেটা অ্যাক্সেস; D1 নিজে Auth provider নয় |
+
+### Runtime routing rules
+
+- MCQ/master-content request সরাসরি GitHub dataset/snapshot reader ব্যবহার করবে; Firebase/D1 fallback-এ যাবে না।
+- পাঁচটি Live Data category-র request প্রথমে Firebase-এ যাবে; quota/availability failure হলে D1-এ fallback করবে।
+- Permission, authentication, validation বা security error-এ fallback করা যাবে না।
+- Firebase পুনরায় সচল হলে পাঁচটি Live Data category-র পরবর্তী request Firebase-এ ফিরবে; D1-এ হওয়া unsynced write আগে idempotent/version-aware reconciliation করতে হবে।
+- এই Data Read বিভাজনের কারণে UI, question schema বা বিদ্যমান feature redesign করা যাবে না।
+
+**বাস্তবায়ন অবস্থা:** এই section-এ সম্মত Data Ownership ও routing specification নথিভুক্ত করা হয়েছে। Application code, Firebase/D1 schema, data parity, security rules এবং runtime behavior audit/test না করা পর্যন্ত এটি implementation complete হওয়ার প্রমাণ নয়।
