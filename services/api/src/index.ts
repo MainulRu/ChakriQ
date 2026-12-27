@@ -888,7 +888,7 @@ async function syncUniversalGitHubStatus(env:Env,limit=25){
  if(!env.GITHUB_TOKEN)return {processed:0,synced:0,retry:0,conflict:0,failed:0,skipped:true};
  await ensureUniversalReviewSchema(env.CONTENT_DB);
  const batchSize=Math.max(1,Math.min(50,Math.trunc(limit)||25)),now=new Date().toISOString();
- const rows=await env.CONTENT_DB.prepare("SELECT id,source_refs_json,question_status,version,source_updated_at,attempts FROM universal_github_sync WHERE status IN ('pending','retry') AND attempts<8 AND next_attempt_at<=? ORDER BY updated_at,id LIMIT ?").bind(now,batchSize).all<{id:string;source_refs_json:string;question_status:string;version:number;source_updated_at:string;attempts:number}>();
+ const rows=await env.CONTENT_DB.prepare("SELECT id,source_refs_json,question_status,version,source_updated_at,attempts FROM universal_github_sync WHERE status IN ('pending','retry') AND attempts<8 AND next_attempt_at<=? ORDER BY updated_at,id LIMIT ?").bind(now,batchSize).all<{id:string;source_refs_json:string;question_status:"draft"|"review"|"published"|"deleted";version:number;source_updated_at:string;attempts:number}>();
  const items=rows.results||[];
  if(!items.length)return {processed:0,synced:0,retry:0,conflict:0,failed:0};
  const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/bcs_preliminary_question_bank.json",api="https://api.github.com";
@@ -919,11 +919,11 @@ async function syncUniversalGitHubStatus(env:Env,limit=25){
     if(blob.encoding!=="base64"||typeof blob.content!=="string")throw Error("GitHub blob content is not base64");
     encoded=blob.content;
    }
-   const bytes=Uint8Array.from(atob(encoded.replace(/\\s/g,"")),c=>c.charCodeAt(0));
+   const bytes=Uint8Array.from(atob(encoded.replace(/\s/g,"")),c=>c.charCodeAt(0));
    const original=new TextDecoder().decode(bytes),dataset=JSON.parse(original);
    const applied=applyUniversalGitHubStatus(dataset,items);
    const matched=items.filter(item=>applied.appliedIds.has(item.id)),unmatched=items.filter(item=>applied.conflictIds.has(item.id));
-   const serialized=JSON.stringify(dataset,null,2)+"\\n";
+   const serialized=JSON.stringify(dataset,null,2)+"\n";
    let savedSha=String(file.sha);
    if(serialized!==original){
     const encodedBytes=new TextEncoder().encode(serialized);let binary="";
@@ -977,7 +977,7 @@ async function syncUniversalStatusOutbox(env:Env,limit=25){
   const id=String(item.id||""),status=String(item.status||""),version=Number(item.version),updatedAt=String(item.updatedAt||""),deleted=item.deleted===true;
   if(!/^q_[a-f0-9]{64}$/.test(id)||(!deleted&&!["draft","review","published"].includes(status))||!Number.isFinite(version)||!updatedAt)continue;
   try{
-   let githubStatus=deleted?"deleted":status,githubUpdatedAt=updatedAt,githubPayload=item.payload;
+   let githubStatus:"draft"|"review"|"published"|"deleted"=deleted?"deleted":status as "draft"|"review"|"published";let githubUpdatedAt=updatedAt,githubPayload=item.payload;
    if(deleted){
     await env.CONTENT_DB.prepare("DELETE FROM universal_questions WHERE id=? AND updated_at<=?").bind(id,updatedAt).run();
     const current=await env.CONTENT_DB.prepare("SELECT status,updated_at,payload_json FROM universal_questions WHERE id=?").bind(id).first<{status:string;updated_at:string;payload_json:string}>();
