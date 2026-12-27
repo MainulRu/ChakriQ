@@ -1046,12 +1046,9 @@ async function universalReviewRequest(req:Request,env:Env){
   const publishedAt=new Date().toISOString();
   if(env.UNIVERSAL_STATUS){
    try{
-    let current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
-    if(!current.record){
-     await universalStatusCall(env,"/import","POST",{items:[{id,payload,status:row.status,updatedAt:publishedAt,updatedBy:actor.uid,version:1}]});
-     current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
-    }
-    if(current.record?.status!=="published")await universalStatusCall(env,"/status","POST",{id,status:"published",mutationId:crypto.randomUUID(),expectedVersion:Number(current.record?.version||0),updatedBy:actor.uid});
+    const current=await ensureUniversalStatusRecord(env,id,payload,"draft",publishedAt,actor.uid);
+    const refreshed=await universalStatusCall(env,"/record","POST",{id,payload,status:"draft",mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid});
+    if(refreshed.record?.status!=="published")await universalStatusCall(env,"/status","POST",{id,status:"published",mutationId:crypto.randomUUID(),expectedVersion:Number(refreshed.record?.version||0),updatedBy:actor.uid});
    }catch(error){
     console.error("Universal publish status store failed",id,error);
     return respond(req,{success:false,message:"Status Store-এ প্রকাশের অবস্থা সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন; D1 status অপরিবর্তিত রাখা হয়েছে।"},503);
@@ -1069,7 +1066,18 @@ async function universalReviewRequest(req:Request,env:Env){
  }
  if(b.action==="decide"){
   const result=await decideReviewItem(env.CONTENT_DB,{authorize,id:String(b.id||""),decision:String(b.decision||""),correctedQuestion:b.correctedQuestion||null,reviewerId:actor.uid});
-  return respond(req,{success:true,...result});
+  let statusStoreSync="not_configured";
+  if(env.UNIVERSAL_STATUS&&result.questionId){
+   try{
+    const row=await env.CONTENT_DB.prepare("SELECT payload_json,status,updated_at FROM universal_questions WHERE id=?").bind(result.questionId).first<{payload_json:string,status:string,updated_at:string}>();
+    if(row){
+     const payload=JSON.parse(row.payload_json),current=await ensureUniversalStatusRecord(env,result.questionId,payload,row.status as any,row.updated_at,actor.uid);
+     await universalStatusCall(env,"/record","POST",{id:result.questionId,payload,status:row.status,mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid});
+     statusStoreSync="synced";
+    }
+   }catch(error){statusStoreSync="pending";console.error("Universal review decision status-store sync deferred",result.questionId,error)}
+  }
+  return respond(req,{success:true,...result,statusStoreSync});
  }
  if(b.action==="syncStatus"){
   const counts=await env.CONTENT_DB.prepare("SELECT status,COUNT(*) AS count FROM universal_firebase_sync GROUP BY status").all<{status:string,count:number}>();
