@@ -853,7 +853,6 @@ function extractUniversalSourceRefs(payload:any){
  return [...refs.values()];
 }
 async function enqueueUniversalGitHubStatus(env:Env,id:string,questionStatus:"draft"|"review"|"published"|"deleted",sourceUpdatedAt:string,payload?:unknown){
- await ensureUniversalReviewSchema(env.CONTENT_DB);
  let value:any=payload;
  if(value===undefined){
   const row=await env.CONTENT_DB.prepare("SELECT payload_json FROM universal_questions WHERE id=?").bind(id).first<{payload_json:string}>();
@@ -987,6 +986,7 @@ async function ensureUniversalStatusRecord(env:Env,id:string,payload:unknown,sta
 }
 async function syncUniversalStatusOutbox(env:Env,limit=25){
  if(!env.UNIVERSAL_STATUS)return {processed:0,failed:0,skipped:true};
+ await ensureUniversalReviewSchema(env.CONTENT_DB);
  const page=await universalStatusCall(env,"/outbox?limit="+Math.max(1,Math.min(100,limit)));
  const items=Array.isArray(page.items)?page.items:[];
  let synced=0,failed=0;
