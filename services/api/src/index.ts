@@ -679,6 +679,8 @@ async function syncDashboardContentRequest(req:Request,env:Env){
  return respond(req,{success:true});
 }
 async function backfillDashboardContentRequest(req:Request,env:Env){
+ // Import is intentionally additive: existing D1 rows are immutable during backfill.
+ // Re-running the import is safe and never replaces or deletes previously stored data.
  const idToken=bearerToken(req.headers.get("Authorization")||"");
  if(!idToken)return respond(req,{success:false,message:"প্রশাসনিক সেশন প্রয়োজন।"},401);
  const actor=await firebaseUser(env,idToken);
@@ -704,10 +706,10 @@ async function backfillDashboardContentRequest(req:Request,env:Env){
      if(!/^[A-Za-z0-9_-]{1,150}$/.test(id))continue;
      if(collection==="questions"){
       if(!["draft","review","published"].includes(status))continue;
-      statements.push(env.CONTENT_DB.prepare("INSERT INTO dashboard_question_items(document_id,status,payload_json,updated_at) VALUES(?,?,?,?) ON CONFLICT(document_id) DO UPDATE SET status=excluded.status,payload_json=excluded.payload_json,updated_at=excluded.updated_at").bind(id,status,JSON.stringify(fields),new Date().toISOString()));
+      statements.push(env.CONTENT_DB.prepare("INSERT OR IGNORE INTO dashboard_question_items(document_id,status,payload_json,updated_at) VALUES(?,?,?,?)").bind(id,status,JSON.stringify(fields),new Date().toISOString()));
      }else{
       if(!["draft","published"].includes(status))continue;
-      statements.push(env.CONTENT_DB.prepare("INSERT INTO dashboard_content_items(collection_name,document_id,status,payload_json,updated_at) VALUES(?,?,?,?,?) ON CONFLICT(collection_name,document_id) DO UPDATE SET status=excluded.status,payload_json=excluded.payload_json,updated_at=excluded.updated_at").bind(collection,id,status,JSON.stringify(fields),new Date().toISOString()));
+      statements.push(env.CONTENT_DB.prepare("INSERT OR IGNORE INTO dashboard_content_items(collection_name,document_id,status,payload_json,updated_at) VALUES(?,?,?,?,?)").bind(collection,id,status,JSON.stringify(fields),new Date().toISOString()));
      }
     }
     for(let i=0;i<statements.length;i+=50)await env.CONTENT_DB.batch(statements.slice(i,i+50));
