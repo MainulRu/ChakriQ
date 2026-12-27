@@ -322,3 +322,14 @@ test("model test session and result writes fall back to D1 on transient Firebase
   assert.match(handlers, /saveD1ModelAttempt\(env,who\.uid,testId,fields,submittedAt\)/);
   assert.match(handlers, /isFirestoreAvailabilityError\(commitError\)/);
 });
+
+
+test("practice history and separated answer-key reads use D1 for transient Firebase outages", () => {
+  const source = readFileSync(new URL("../services/api/src/index.ts", import.meta.url), "utf8");
+  const start = source.indexOf("async function checkAnswer");
+  const end = source.indexOf("export function canApplyProgressRecoveryConflict", start);
+  assert.ok(start >= 0 && end > start);
+  const handler = source.slice(start, end);
+  assert.match(handler, /firestoreGet\(env,"users\/".*?catch\(error\)\{if\(!isFirestoreAvailabilityError\(error\)\)throw error\}/s);
+  assert.match(handler, /firestoreGet\(env,"questionAnswers\/".*?catch\(error\)\{if\(!isFirestoreAvailabilityError\(error\)\)throw error;correct=await d1Answer\(env,id\)\}/s);
+});
