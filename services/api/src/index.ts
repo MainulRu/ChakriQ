@@ -31,6 +31,8 @@ async function schema(db:D1Database){
     ["idx_mcq_practice_attempts_uid_time","CREATE INDEX IF NOT EXISTS idx_mcq_practice_attempts_uid_time ON mcq_practice_attempts(uid,attempted_at)"],
     ["student_progress_recovery_conflicts","CREATE TABLE IF NOT EXISTS student_progress_recovery_conflicts(id TEXT PRIMARY KEY,uid TEXT NOT NULL,attempt_id TEXT NOT NULL,question_id TEXT NOT NULL,reason TEXT NOT NULL,existing_json TEXT NOT NULL,created_at INTEGER NOT NULL)"],
     ["idx_student_progress_recovery_conflicts_uid","CREATE INDEX IF NOT EXISTS idx_student_progress_recovery_conflicts_uid ON student_progress_recovery_conflicts(uid,created_at DESC)"],
+    ["student_progress_recovery_actions","CREATE TABLE IF NOT EXISTS student_progress_recovery_actions(id TEXT PRIMARY KEY,conflict_id TEXT NOT NULL,uid TEXT NOT NULL,attempt_id TEXT NOT NULL,decision TEXT NOT NULL,actor_uid TEXT NOT NULL,before_json TEXT NOT NULL,after_json TEXT NOT NULL,status TEXT NOT NULL,error TEXT NOT NULL DEFAULT '',created_at INTEGER NOT NULL,completed_at INTEGER)"],
+    ["idx_student_progress_recovery_actions_conflict","CREATE INDEX IF NOT EXISTS idx_student_progress_recovery_actions_conflict ON student_progress_recovery_actions(conflict_id,created_at DESC)"],
     ["student_bookmarks","CREATE TABLE IF NOT EXISTS student_bookmarks(uid TEXT NOT NULL,question_id TEXT NOT NULL,question_text TEXT NOT NULL DEFAULT '',subject_id TEXT NOT NULL DEFAULT '',chapter TEXT NOT NULL DEFAULT '',created_at TEXT NOT NULL,updated_at INTEGER NOT NULL,is_saved INTEGER NOT NULL DEFAULT 1,PRIMARY KEY(uid,question_id))"],
     ["idx_student_bookmarks_uid_time","CREATE INDEX IF NOT EXISTS idx_student_bookmarks_uid_time ON student_bookmarks(uid,updated_at DESC)"]
    ] as const;
@@ -504,6 +506,51 @@ async function adminProgressRecoveryConflictListRequest(req:Request,env:Env){
    const differences=d1Record&&firebaseRecord?keys.filter(key=>String((d1Record as any)[key]??"")!==String((firebaseRecord as any)[key]??"")):[];
    return respond(req,{success:true,attemptId:String(conflict.attempt_id),questionId:String(conflict.question_id),reason:String(conflict.reason),d1:d1Record,firebase:firebaseRecord,differences,source:"Cloudflare D1 + Firebase"});
   }catch(error){console.error("ADMIN_PROGRESS_RECOVERY_COMPARE_FAILED",error);return respond(req,{success:false,message:"দুই ডাটাবেসের তথ্য তুলনা করা যাচ্ছে না।"},503)}
+ }
+
+ if(body.action==="apply_resolution"){
+  const id=String(body.id||"").trim(),expected=body.expectedFirebase&&typeof body.expectedFirebase==="object"?body.expectedFirebase:null;
+  if(!id||id.length>512||body.confirm!==true)return respond(req,{success:false,message:"স্পষ্ট Admin confirmation প্রয়োজন।"},400);
+  const conflict=await env.OTP_DB.prepare("SELECT id,uid,attempt_id,question_id,reason,resolution FROM student_progress_recovery_conflicts WHERE id=?").bind(id).first<any>();
+  if(!conflict)return respond(req,{success:false,message:"Conflict পাওয়া যায়নি।"},404);
+  const decision=String(conflict.resolution||"");
+  if(!["keep_firebase","keep_d1"].includes(decision))return respond(req,{success:false,message:"এই সিদ্ধান্তে প্রয়োগ করা যাবে না। আগে Firebase অথবা D1 বেছে নিন।"},409);
+  const d1=await env.OTP_DB.prepare("SELECT question_id,subject_id,chapter,topic_id,subtopic_id,selected_option,correct_option,is_correct,attempted_at FROM mcq_practice_attempts WHERE uid=? AND id=?").bind(conflict.uid,conflict.attempt_id).first<any>();
+  if(!d1)return respond(req,{success:false,message:"D1-এর মূল Attempt পাওয়া যায়নি; কোনো পরিবর্তন হয়নি।"},404);
+  const path="users/"+encodeURIComponent(String(conflict.uid))+"/practiceAttempts/"+encodeURIComponent(String(conflict.attempt_id));
+  const current=await firestoreGet(env,path);
+  if(!current)return respond(req,{success:false,message:"Firebase রেকর্ড অনুপস্থিত; কোনো পরিবর্তন হয়নি।"},409);
+  const flds=current.fields||{};
+  const before={questionId:fsString(current,"questionId"),subjectId:fsString(current,"subjectId"),chapter:fsString(current,"chapter"),topicId:fsString(current,"topicId"),subtopicId:fsString(current,"subtopicId"),selectedOption:fsString(current,"selectedOption"),correctOption:fsString(current,"correctOption"),isCorrect:flds.isCorrect?.booleanValue??null,attemptedAt:flds.attemptedAt?.timestampValue||null};
+  const target={questionId:String(d1.question_id),subjectId:String(d1.subject_id||""),chapter:String(d1.chapter||""),topicId:String(d1.topic_id||""),subtopicId:String(d1.subtopic_id||""),selectedOption:String(d1.selected_option),correctOption:String(d1.correct_option),isCorrect:Number(d1.is_correct)===1,attemptedAt:String(d1.attempted_at)};
+  const keys=["questionId","subjectId","chapter","topicId","subtopicId","selectedOption","correctOption","isCorrect","attemptedAt"];
+  if(decision==="keep_d1"){
+   if(!expected)return respond(req,{success:false,message:"তুলনা পুনরায় খুলে সর্বশেষ Firebase snapshot দিন।"},400);
+   if(keys.some(key=>String(expected[key]??"")!==String(before[key]??"")))return respond(req,{success:false,message:"তুলনার পর Firebase রেকর্ড বদলেছে। আবার তুলনা করুন; কোনো পরিবর্তন হয়নি।"},409);
+  }
+  const actionId="recovery_"+crypto.randomUUID(),now=Date.now();
+  await env.OTP_DB.prepare("INSERT INTO student_progress_recovery_actions(id,conflict_id,uid,attempt_id,decision,actor_uid,before_json,after_json,status,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)").bind(actionId,id,String(conflict.uid),String(conflict.attempt_id),decision,actor.uid,JSON.stringify(before),JSON.stringify(decision==="keep_d1"?target:before),"started",now).run();
+  if(decision==="keep_firebase"){
+   await env.OTP_DB.prepare("UPDATE student_progress_recovery_actions SET status='completed',completed_at=? WHERE id=?").bind(Date.now(),actionId).run();
+   return respond(req,{success:true,applied:false,decision,actionId,message:"Firebase তথ্য রাখা হয়েছে। মূল ডেটা পরিবর্তন হয়নি; Audit Record তৈরি হয়েছে।"});
+  }
+  try{
+   const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT) as any;
+   const url=new URL("https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/"+path);
+   for(const key of keys)url.searchParams.append("updateMask.fieldPaths",key);
+   if(!current.updateTime)throw Error("FIRESTORE_UPDATE_TIME_MISSING");
+   url.searchParams.set("currentDocument.updateTime",String(current.updateTime));
+   const firestoreFields={questionId:{stringValue:target.questionId},subjectId:{stringValue:target.subjectId},chapter:{stringValue:target.chapter},topicId:{stringValue:target.topicId},subtopicId:{stringValue:target.subtopicId},selectedOption:{stringValue:target.selectedOption},correctOption:{stringValue:target.correctOption},isCorrect:{booleanValue:target.isCorrect},attemptedAt:{timestampValue:target.attemptedAt}};
+   const write=await fetch(url.toString(),{method:"PATCH",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({fields:firestoreFields})});
+   if(!write.ok)throw Error("FIRESTORE_UPDATE_FAILED:"+write.status);
+   await env.OTP_DB.prepare("UPDATE student_progress_recovery_actions SET status='completed',completed_at=? WHERE id=?").bind(Date.now(),actionId).run();
+   return respond(req,{success:true,applied:true,decision,actionId,message:"D1-এর Attempt Firebase-এ প্রয়োগ হয়েছে। D1 মূল রেকর্ড অপরিবর্তিত আছে।"});
+  }catch(error){
+   const message=error instanceof Error?error.message:String(error);
+   await env.OTP_DB.prepare("UPDATE student_progress_recovery_actions SET status='failed',error=?,completed_at=? WHERE id=?").bind(message.slice(0,500),Date.now(),actionId).run();
+   console.error("ADMIN_PROGRESS_RECOVERY_APPLY_FAILED",message);
+   return respond(req,{success:false,actionId,message:"Firebase-এ প্রয়োগ সম্পন্ন হয়নি। Audit Record রাখা হয়েছে; আবার তুলনা করে চেষ্টা করুন।"},503);
+  }
  }
  if(body.action==="resolve"){
   const id=String(body.id||"").trim(),resolution=String(body.resolution||"").trim(),note=String(body.note||"").trim();
