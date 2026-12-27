@@ -1079,12 +1079,20 @@ async function backfillUniversalReviewQueue(env:Env,limit=100){
  if(!env.UNIVERSAL_STATUS)return {processed:0,skipped:true};
  const meta=await universalStatusCall(env,"/meta");if(meta.reviewQueue?.backfillComplete)return {processed:0,complete:true};
  const batchSize=Math.max(1,Math.min(250,limit)),after=String(meta.reviewQueue?.cursor||"");
- await ensureUniversalReviewSchema(env.CONTENT_DB);
- const rows=await env.CONTENT_DB.prepare("SELECT id,batch_id,question_id,source_ref_json,payload_json,reasons_json,status,created_at,updated_at FROM universal_review_queue WHERE id>? ORDER BY id LIMIT ?").bind(after,batchSize).all<any>();
- const source=rows.results||[],items=source.map((row:any)=>{let sourceRef:any={},payload:any={},reasons:any=[];try{sourceRef=JSON.parse(row.source_ref_json||"{}")}catch{}try{payload=JSON.parse(row.payload_json||"{}")}catch{}try{reasons=JSON.parse(row.reasons_json||"[]")}catch{}return{...row,source:sourceRef,payload,reasons}});
+ let source:any[]=[],sourceName="D1";
+ try{
+  await ensureUniversalReviewSchema(env.CONTENT_DB);
+  const rows=await env.CONTENT_DB.prepare("SELECT id,batch_id,question_id,source_ref_json,payload_json,reasons_json,status,created_at,updated_at FROM universal_review_queue WHERE id>? ORDER BY id LIMIT ?").bind(after,batchSize).all<any>();
+  source=rows.results||[];
+ }catch(error){
+  sourceName="GitHub snapshot";console.error("Scheduled Review queue D1 backfill unavailable",error);
+  const snapshot=await readUniversalGitHubAdminSnapshot(env),all=(snapshot.reviewQueue||[]).filter((item:any)=>String(item.id)>after).sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)));
+  source=all.slice(0,batchSize);
+ }
+ const items=source.map((row:any)=>{let sourceRef:any=row.source||{},payload:any=row.payload||{},reasons:any=row.reasons||[];try{if(typeof row.source_ref_json==="string")sourceRef=JSON.parse(row.source_ref_json||"{}")}catch{}try{if(typeof row.payload_json==="string")payload=JSON.parse(row.payload_json||"{}")}catch{}try{if(typeof row.reasons_json==="string")reasons=JSON.parse(row.reasons_json||"[]")}catch{}return{...row,source:sourceRef,payload,reasons}});
  const complete=source.length<batchSize,cursor=source.length?source[source.length-1].id:after;
  const result=await universalStatusCall(env,"/reviews/import","POST",{items,complete,cursor});
- return {processed:source.length,complete:!!result.backfillComplete,cursor};
+ return {processed:source.length,complete:!!result.backfillComplete,cursor,source:sourceName};
 }
 async function readUniversalGitHubAdminSnapshot(env:Env){
  const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_admin_questions.json";
