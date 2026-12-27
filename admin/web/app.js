@@ -1383,7 +1383,7 @@ async function loadAdminOverview(){
   const pendingIds=["dashDraftQuestions","dashReviewQuestions","dashDraftTests","dashDraftCirculars","dashDraftNotices"],pendingNode=$("#dashPending");
   if(pendingNode)pendingNode.textContent=pendingIds.every(id=>values[id]!==null&&values[id]!==undefined)?pendingIds.reduce((sum,id)=>sum+Number(values[id]),0).toLocaleString("bn-BD"):"—";
   const missing=ids.filter(id=>values[id]===null||values[id]===undefined).length,unavailable=stats.unavailable||[];
-  if(stamp)stamp.textContent=(missing?"আংশিক তথ্য · "+missing+"টি হিসাব D1-এ নেই":"সব হিসাব আপডেট হয়েছে")+" · উৎস: Cloudflare D1"+(unavailable.length?" · অনুপলব্ধ: "+unavailable.join(", "):"")+(failure?" · "+failure:"")+" · সর্বশেষ: "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date());
+  if(stamp)stamp.textContent=(missing?"আংশিক তথ্য · "+missing+"টি হিসাব D1-এ নেই":"সব হিসাব আপডেট হয়েছে")+" · উৎস: "+(stats.sourceLabel||"Cloudflare D1")+(unavailable.length?" · অনুপলব্ধ: "+unavailable.join(", "):"")+(failure?" · "+failure:"")+" · সর্বশেষ: "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date());
  }catch(e){
   ids.forEach(id=>{const n=$("#"+id);if(n)n.textContent="—"});
   if(stamp)stamp.textContent="Dashboard statistics পাওয়া যায়নি: "+(e.message||e)+" · সর্বশেষ: "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date());
