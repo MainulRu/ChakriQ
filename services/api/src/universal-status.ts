@@ -66,14 +66,18 @@ export class UniversalStatusStore {
      const id=String(item.id||"");
      if(!/^r_[a-f0-9]{64}$/.test(id)||!["open","resolved","dismissed"].includes(String(item.status||"open")))return this.out({success:false,error:"INVALID_REVIEW_IMPORT_ITEM"},400);
      const key="review:"+id,existing=await this.state.storage.get<any>(key);
-     if(existing){skipped++;continue}
-     const record={id,batchId:String(item.batch_id||item.batchId||""),questionId:item.question_id??item.questionId??null,source:item.source??{},payload:item.payload??{},reasons:Array.isArray(item.reasons)?item.reasons:[],status:String(item.status||"open"),createdAt:String(item.created_at||item.createdAt||new Date().toISOString()),updatedAt:String(item.updated_at||item.updatedAt||new Date().toISOString()),reviewedBy:item.reviewedBy||null,decision:item.decision||null};
+     const record={id,batchId:String(item.batch_id||item.batchId||existing?.batchId||""),questionId:item.question_id??item.questionId??existing?.questionId??null,source:item.source??existing?.source??{},payload:item.payload??existing?.payload??{},reasons:Array.isArray(item.reasons)?item.reasons:(existing?.reasons||[]),status:String(item.status||"open"),createdAt:String(item.created_at||item.createdAt||existing?.createdAt||new Date().toISOString()),updatedAt:String(item.updated_at||item.updatedAt||new Date().toISOString()),reviewedBy:item.reviewedBy||existing?.reviewedBy||null,decision:item.decision||existing?.decision||null};
+     if(existing&&String(existing.updatedAt||"")>record.updatedAt){skipped++;continue}
      await this.state.storage.put(key,record);
-     await this.state.storage.put("outbox:github-review:"+id,{id,record,version:1,updatedAt:record.updatedAt,attempts:0,lastError:"",nextAttemptAt:record.updatedAt});
+     await this.state.storage.put("outbox:github-review:"+id,{id,record,version:Number(existing?.version||0)+1,updatedAt:record.updatedAt,attempts:0,lastError:"",nextAttemptAt:record.updatedAt});
      imported++;
     }
     if(b.complete===true)await this.state.storage.put("meta:review-backfill-complete",true);
     return this.out({success:true,imported,skipped,backfillComplete:!!(await this.state.storage.get("meta:review-backfill-complete"))});
+   }
+   if(method==="GET"&&url.pathname==="/review"){
+    const id=String(url.searchParams.get("id")||"");if(!id)return this.out({success:false,error:"REVIEW_ID_REQUIRED"},400);
+    return this.out({success:true,item:await this.state.storage.get<any>("review:"+id)||null});
    }
    if(method==="GET"&&url.pathname==="/reviews"){
     const status=String(url.searchParams.get("status")||"open");if(!["open","resolved","dismissed"].includes(status))return this.out({success:false,error:"INVALID_REVIEW_STATUS"},400);
