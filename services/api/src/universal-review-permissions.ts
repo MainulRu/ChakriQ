@@ -2,6 +2,7 @@ const ROOT_ADMIN_EMAIL = "mainul.ru.ac.bd@gmail.com";
 
 const ADMIN_ACTIONS = new Set([
   "list",
+  "listPublished",
   "listDrafts",
   "updateDraft",
   "decide",
@@ -22,6 +23,7 @@ const MODERATOR_ACTIONS = new Set([
 ]);
 
 const QUESTION_EDITOR_ACTIONS = new Set([
+  "listPublished",
   "listDrafts",
   "updateDraft"
 ]);
