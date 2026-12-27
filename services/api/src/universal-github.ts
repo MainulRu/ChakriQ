@@ -78,7 +78,7 @@ export function applyUniversalGitHubStatus(dataset: any, items: UniversalGitHubS
 }
 
 export async function canonicalBcsQuestionId(row: any): Promise<string> {
-  const normalize = (value: any) => String(value ?? "").normalize("NFKC").trim().replace(/\\s+/g, " ").toLowerCase();
+  const normalize = (value: any) => String(value ?? "").normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
   const question = normalize(row?.question);
   const images = (Array.isArray(row?.question_image_paths) ? row.question_image_paths : []).map(normalize).filter(Boolean).sort();
   const options = ["A", "B", "C", "D"].map(key => normalize(row?.["option_" + key.toLowerCase()])).sort();
