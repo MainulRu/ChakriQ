@@ -1684,7 +1684,7 @@ async function universalReviewRequest(req:Request,env:Env){
   let payload:any;try{payload=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
   const options=payload?.options||{},mapped=mapUniversalQuestionForStudent(id,payload);
   if(!mapped.question.trim()||!mapped.subjectId.trim()||!mapped.chapter.trim()||!["A","B","C","D"].includes(String(payload?.answer||""))||!["A","B","C","D"].every(k=>String(options[k]||"").trim()))return respond(req,{success:false,message:"মানব যাচাইয়ের আগে প্রশ্ন, বিষয়, অধ্যায়, চারটি অপশন ও সঠিক উত্তর পূরণ করুন।"},422);
-  payload.subjectName=String(payload.subjectName||mapped.subjectName);payload.chapter=String(payload.chapter||payload.subjectBn||mapped.chapter);
+  payload.subjectName=String(payload.subjectName||mapped.subjectName);payload.chapter=String(payload.chapter||"");
   payload.verificationStatus="verified";payload.verifiedBy=actor.uid;payload.verifiedAt=new Date().toISOString();payload.reviewedBy=actor.uid;payload.reviewedAt=payload.verifiedAt;
   try{
    const current=await ensureUniversalStatusRecord(env,id,JSON.parse(row.payload_json),row.status as any,row.updated_at,actor.uid);
@@ -1704,7 +1704,7 @@ async function universalReviewRequest(req:Request,env:Env){
   const mapped=mapUniversalQuestionForStudent(id,payload);
   if(!mapped.question.trim()||!mapped.subjectId.trim()||!mapped.chapter.trim()||!["A","B","C","D"].includes(String(payload?.answer||""))||!["A","B","C","D"].every(k=>String(options[k]||"").trim()))return respond(req,{success:false,message:"মানব যাচাইয়ের আগে প্রশ্ন, বিষয়, অধ্যায়, চারটি অপশন ও সঠিক উত্তর পূরণ করুন।"},422);
   payload.subjectName=String(payload.subjectName||mapped.subjectName);
-  payload.chapter=String(payload.chapter||payload.subjectBn||mapped.chapter);
+  payload.chapter=String(payload.chapter||"");
   payload.verificationStatus="verified";payload.verifiedBy=actor.uid;payload.verifiedAt=new Date().toISOString();payload.reviewedBy=actor.uid;payload.reviewedAt=payload.verifiedAt;
   let updatedAt=payload.verifiedAt;
   if(env.UNIVERSAL_STATUS){
