@@ -1511,13 +1511,21 @@ async function syncUniversalReviewGitHubOutbox(env:Env,limit=25){
  return {processed:items.length,synced,failed,lastError:safeSyncError(lastError)};
 }
 async function readUniversalAdminQuestion(env:Env,id:string,statuses:("draft"|"review"|"published")[]=["draft","review"]){
+ let masterRecord:any=null;
+ try{
+  const snapshot=await readUniversalGitHubAdminSnapshot(env);
+  if(!snapshot.sourceMissing)masterRecord=(snapshot.questions||[]).find((item:any)=>String(item.id)===id)||null;
+ }catch(error){console.error("Universal GitHub Master question read deferred",id,error)}
+ let selected=masterRecord;
  if(env.UNIVERSAL_STATUS){
-  const current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
-  const record=current.record;
-  if(record){
-   if(record.deleted||!statuses.includes(record.status))return null;
-   return {id:String(record.id||id),payload_json:JSON.stringify(record.payload??{}),status:String(record.status),created_at:String(record.updatedAt||""),updated_at:String(record.updatedAt||""),statusRecord:record,statusSource:"durable-object"};
-  }
+  try{
+   const current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id)),record=current.record;
+   if(record&&(!selected||Number(record.version||0)>Number(selected.version||0)||(Number(record.version||0)===Number(selected.version||0)&&String(record.updatedAt||"")>String(selected.updatedAt||""))))selected=record;
+  }catch(error){console.error("Universal Durable Object question overlay deferred",id,error)}
+ }
+ if(selected){
+  if(selected.deleted||!statuses.includes(selected.status))return null;
+  return {id:String(selected.id||id),payload_json:JSON.stringify(selected.payload??{}),status:String(selected.status),created_at:String(selected.updatedAt||""),updated_at:String(selected.updatedAt||""),statusRecord:selected===masterRecord?null:selected,statusSource:selected===masterRecord?"github":"durable-object"};
  }
  try{
   await ensureUniversalReviewSchema(env.CONTENT_DB);
@@ -1528,9 +1536,7 @@ async function readUniversalAdminQuestion(env:Env,id:string,statuses:("draft"|"r
   if(!env.UNIVERSAL_STATUS)throw error;
   console.error("Universal Admin D1 read deferred",id,error);
  }
- const snapshot=await readUniversalGitHubAdminSnapshot(env),record=(snapshot.questions||[]).find((item:any)=>String(item.id)===id);
- if(!record||record.deleted||!statuses.includes(record.status))return null;
- return {id,payload_json:JSON.stringify(record.payload??{}),status:record.status,created_at:record.updatedAt,updated_at:record.updatedAt,statusRecord:null,statusSource:"github"};
+ return null;
 }
 async function universalReviewRequest(req:Request,env:Env){
  const idToken=bearerToken(req.headers.get("Authorization")||"");
@@ -1630,25 +1636,25 @@ async function universalReviewRequest(req:Request,env:Env){
   }
  }
  if(b.action==="backfillStatusStore"){
-  if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"Status Store এখনো চালু হয়নি। D1 তালিকা ব্যবহার করুন।"},503);
+  if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"Status Store এখনো চালু হয়নি।"},503);
   const limit=Math.max(1,Math.min(200,Number(b.limit)||100)),meta=await universalStatusCall(env,"/meta"),after=String(meta.backfillCursor||"");
-  if(meta.backfillComplete)return respond(req,{success:true,processed:0,backfillComplete:true,nextCursor:null});
-  let source:any[]=[],complete=false;
-  try{
+  if(meta.backfillComplete)return respond(req,{success:true,processed:0,backfillComplete:true,nextCursor:null,source:"GitHub Master Dataset"});
+  let source:any[]=[],complete=false,sourceName="GitHub Master Dataset";
+  const snapshot=await readUniversalGitHubAdminSnapshot(env);
+  if(!snapshot.sourceMissing){
+   const all=(snapshot.questions||[]).filter((item:any)=>!item.deleted&&["draft","review","published"].includes(String(item.status))&&String(item.id)>after).sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)));
+   source=all.slice(0,limit).map((item:any)=>({id:item.id,payload_json:JSON.stringify(item.payload??{}),status:item.status,updated_at:item.updatedAt,updatedBy:item.updatedBy||"github-backfill",version:item.version||1}));
+   complete=all.length<=limit;
+  }else{
+   sourceName="D1 fallback";
    await ensureUniversalReviewSchema(env.CONTENT_DB);
    const rows=await env.CONTENT_DB.prepare("SELECT id,payload_json,status,created_at,updated_at FROM universal_questions WHERE status IN ('draft','review','published') AND id>? ORDER BY id LIMIT ?").bind(after,limit).all<{id:string,payload_json:string,status:string,created_at:string,updated_at:string}>();
    source=rows.results||[];
    complete=source.length<limit;
-  }catch(error){
-   console.error("Universal D1 backfill source unavailable; trying GitHub snapshot",error);
-   const snapshot=await readUniversalGitHubAdminSnapshot(env);
-   const all=(snapshot.questions||[]).filter((item:any)=>!item.deleted&&["draft","review","published"].includes(String(item.status))&&String(item.id)>after).sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)));
-   source=all.slice(0,limit).map((item:any)=>({id:item.id,payload_json:JSON.stringify(item.payload??{}),status:item.status,updated_at:item.updatedAt,updatedBy:item.updatedBy||"github-backfill",version:item.version||1}));
-   complete=all.length<=limit;
   }
-  const items=source.map((row:any)=>({id:row.id,payload:typeof row.payload_json==="string"?JSON.parse(row.payload_json):row.payload,status:row.status,updatedAt:row.updated_at||row.updatedAt,updatedBy:row.updatedBy||"d1-backfill",version:Number(row.version)||1}));
+  const items=source.map((row:any)=>({id:row.id,payload:typeof row.payload_json==="string"?JSON.parse(row.payload_json):row.payload,status:row.status,updatedAt:row.updated_at||row.updatedAt,updatedBy:row.updatedBy||"github-backfill",version:Number(row.version)||1}));
   const imported=await universalStatusCall(env,"/import","POST",{items,complete,advanceCursor:true});
-  return respond(req,{success:true,...imported,processed:source.length,nextCursor:source.length===limit?source[source.length-1].id:null,backfillComplete:complete,source:source.length&&source[0].updatedBy==="github-backfill"?"GitHub snapshot":"D1"});
+  return respond(req,{success:true,...imported,processed:source.length,nextCursor:source.length===limit?source[source.length-1].id:null,backfillComplete:complete,source:sourceName});
  }
  if(b.action==="updateDraft"){
   const id=String(b.id||"");
