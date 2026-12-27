@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker, { bearerToken, mapUniversalQuestionForStudent } from "../services/api/src/index.ts";
+import worker, { bearerToken, canApplyProgressRecoveryConflict, mapUniversalQuestionForStudent } from "../services/api/src/index.ts";
 
 test("Bearer authorization parser accepts standard headers", () => {
   assert.equal(bearerToken("Bearer abc.def.ghi"), "abc.def.ghi");
@@ -109,4 +109,14 @@ test("Universal image-only BCS questions retain their image data for student dis
   assert.equal(row.question, "");
   assert.equal(row.chapter, "বাংলা ভাষা ও সাহিত্য");
   assert.equal(row.questionImages.length, 1);
+});
+
+test("Recovery apply is limited to verified conflict reasons and explicit keep decisions", () => {
+  assert.equal(canApplyProgressRecoveryConflict("existing_firebase_record_differs", "keep_firebase"), true);
+  assert.equal(canApplyProgressRecoveryConflict("existing_firebase_record_differs", "keep_d1"), true);
+  assert.equal(canApplyProgressRecoveryConflict("firebase_create_precondition_conflict", "keep_d1"), true);
+  assert.equal(canApplyProgressRecoveryConflict("firebase_create_precondition_conflict", "needs_investigation"), false);
+  assert.equal(canApplyProgressRecoveryConflict("unknown_reason", "keep_d1"), false);
+  assert.equal(canApplyProgressRecoveryConflict("already_present", "keep_firebase"), false);
+  assert.equal(canApplyProgressRecoveryConflict("", "keep_d1"), false);
 });
