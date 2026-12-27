@@ -1,5 +1,6 @@
 import { applyUniversalGitHubStatus } from "./universal-github.ts";
 import { universalRetryDelayMs } from "./universal-sync-retry.ts";
+import { canManuallyRetryGitHubSync, safeSyncError } from "./sync-monitor.ts";
 export interface Env{APP_ENV:string;OTP_DB:D1Database;CONTENT_DB:D1Database;UNIVERSAL_STATUS?:DurableObjectNamespace;BREVO_API_KEY:string;BREVO_SENDER_EMAIL:string;FIREBASE_SERVICE_ACCOUNT:string;GITHUB_TOKEN?:string;OPENAI_API_KEY?:string;OPENAI_MODEL?:string;GROQ_API_KEY?:string;GEMINI_API_KEY?:string;AI?:{run:(model:string,input:unknown)=>Promise<any>}}
 const TTL=300,WAIT=60,MAX=5,TOKEN_TTL=600;
 const ALLOWED_ORIGINS=["https://mainulru.github.io","https://appassets.androidplatform.net"];
@@ -969,7 +970,7 @@ async function syncUniversalGitHubStatus(env:Env,limit=25){
    break;
   }
  }
- return {processed:items.length,synced,retry,conflict,failed,lastError};
+ return {processed:items.length,synced,retry,conflict,failed,lastError:safeSyncError(lastError)};
 }
 function universalStatusPayloadIsStale(record:any,payload:any,updatedAt:string,status?:string){
  return !!record&&(String(record.updatedAt||"")!==String(updatedAt||"")||String(record.status||"")!==String(status||record.status||"")||JSON.stringify(record.payload??null)!==JSON.stringify(payload??null));
@@ -1279,10 +1280,10 @@ async function universalReviewRequest(req:Request,env:Env){
    env.CONTENT_DB.prepare("SELECT id,status,attempts,last_error,next_attempt_at,updated_at FROM universal_github_sync WHERE status IN ('retry','failed','conflict') OR last_error IS NOT NULL ORDER BY CASE status WHEN 'failed' THEN 0 WHEN 'conflict' THEN 1 ELSE 2 END,updated_at DESC LIMIT 10").all<any>()
   ]);
   let statusStore:any={configured:!!env.UNIVERSAL_STATUS,pendingD1Mirror:null,items:[]};
-  if(env.UNIVERSAL_STATUS){try{const queue=await universalStatusCall(env,"/outbox?limit=100"),items=queue.items||[];statusStore.pendingD1Mirror=items.length;statusStore.sampleLimit=100;statusStore.items=items.slice(0,10).map((x:any)=>({id:String(x.id||""),version:Number(x.version||0),attempts:Number(x.attempts||0),lastError:String(x.lastError||x.error||""),updatedAt:String(x.updatedAt||"")}))}catch(error){statusStore.error=error instanceof Error?error.message:String(error)}}
+  if(env.UNIVERSAL_STATUS){try{const queue=await universalStatusCall(env,"/outbox?limit=100"),items=queue.items||[];statusStore.pendingD1Mirror=items.length;statusStore.sampleLimit=100;statusStore.items=items.slice(0,10).map((x:any)=>({id:String(x.id||""),version:Number(x.version||0),attempts:Number(x.attempts||0),lastError:safeSyncError(x.lastError||x.error||""),updatedAt:String(x.updatedAt||"")}))}catch(error){statusStore.error=safeSyncError(error instanceof Error?error.message:String(error))}}
   const githubState=await env.CONTENT_DB.prepare("SELECT complete,cursor FROM universal_github_sync_state WHERE id=1").first<{complete:number;cursor:string}>();
-  const toIssues=(rows:any[])=>rows.map((x:any)=>({id:String(x.id||""),status:String(x.status||""),attempts:Number(x.attempts||0),error:String(x.last_error||""),nextAttemptAt:String(x.next_attempt_at||""),updatedAt:String(x.updated_at||"")}));
-  const githubSync={counts:Object.fromEntries((githubCounts.results||[]).map(x=>[x.status,Number(x.count)])),backfillComplete:!!githubState?.complete,backfillCursor:String(githubState?.cursor||""),issues:toIssues(githubErrors.results||[])};
+  const toIssues=(rows:any[])=>rows.map((x:any)=>({id:String(x.id||""),status:String(x.status||""),attempts:Number(x.attempts||0),error:safeSyncError(x.last_error||""),nextAttemptAt:String(x.next_attempt_at||""),updatedAt:String(x.updated_at||"")}));
+  const githubSync={counts:Object.fromEntries((githubCounts.results||[]).map(x=>[x.status,Number(x.count)])),backfillComplete:!!githubState?.complete,issues:toIssues(githubErrors.results||[])};
   const firebaseSync={counts:Object.fromEntries((counts.results||[]).map(x=>[x.status,Number(x.count)])),issues:toIssues(firebaseErrors.results||[])};
   return respond(req,{success:true,counts:firebaseSync.counts,firebaseSync,statusStore,githubSync});
  }
@@ -1294,15 +1295,20 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="retryGitHubSync"){
   const id=String(b.id||"");
   if(id&&!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
-  if(id)await env.CONTENT_DB.prepare("UPDATE universal_github_sync SET status='pending',attempts=0,last_error=NULL,next_attempt_at=?,updated_at=? WHERE id=?").bind(new Date().toISOString(),new Date().toISOString(),id).run();
-  else await env.CONTENT_DB.prepare("UPDATE universal_github_sync SET status='pending',attempts=0,last_error=NULL,next_attempt_at=?,updated_at=? WHERE status IN ('retry','failed','conflict')").bind(new Date().toISOString(),new Date().toISOString()).run();
+  if(id){
+   const updated=await env.CONTENT_DB.prepare("UPDATE universal_github_sync SET status='pending',attempts=0,last_error=NULL,next_attempt_at=?,updated_at=? WHERE id=? AND status IN ('retry','failed')").bind(new Date().toISOString(),new Date().toISOString(),id).run();
+   if(!Number(updated.meta?.changes||0))return respond(req,{success:false,message:"এই Sync item Retry করা যাবে না; Conflict হলে আগে source reference ঠিক করুন।"},409);
+  }else await env.CONTENT_DB.prepare("UPDATE universal_github_sync SET status='pending',attempts=0,last_error=NULL,next_attempt_at=?,updated_at=? WHERE status IN ('retry','failed')").bind(new Date().toISOString(),new Date().toISOString()).run();
   const result=await syncUniversalGitHubStatus(env,id?1:50);
   return respond(req,{success:true,...result});
  }
  if(b.action==="retryFirebaseSync"){
   const id=String(b.id||"");
   if(id&&!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
-  if(id)await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='pending',last_error=NULL,next_attempt_at=?,updated_at=? WHERE id=? AND EXISTS(SELECT 1 FROM universal_questions WHERE id=? AND status='published')").bind(new Date().toISOString(),new Date().toISOString(),id,id).run();
+  if(id){
+   const updated=await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='pending',last_error=NULL,next_attempt_at=?,updated_at=? WHERE id=? AND status='failed' AND EXISTS(SELECT 1 FROM universal_questions WHERE id=? AND status='published')").bind(new Date().toISOString(),new Date().toISOString(),id,id).run();
+   if(!Number(updated.meta?.changes||0))return respond(req,{success:false,message:"শুধু Failed Published Firebase Sync Retry করা যাবে।"},409);
+  }
   else await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='pending',last_error=NULL,next_attempt_at=?,updated_at=? WHERE status='failed' AND id IN (SELECT id FROM universal_questions WHERE status='published')").bind(new Date().toISOString(),new Date().toISOString()).run();
   const result=await syncUniversalPublishedToFirebase(env,id?1:25);
   return respond(req,{success:true,...result});
