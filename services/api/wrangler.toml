@@ -35,6 +35,7 @@ persist = true
 [durable_objects]
 bindings = [{ name = "UNIVERSAL_STATUS", class_name = "UniversalStatusStore" }]
 
-[[migrations]]
-tag = "v1-universal-status"
-new_sqlite_classes = ["UniversalStatusStore"]
+
+[exports.UniversalStatusStore]
+type = "durable-object"
+storage = "sqlite"
