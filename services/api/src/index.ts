@@ -312,6 +312,13 @@ async function publishedFirestoreAnswer(env:Env,id:string){
  return["A","B","C","D"].includes(correct)?{question,correct}:null;
 }
 
+/** Conservative audit classification: a server or transport failure cannot prove no write occurred. */
+export function classifyProgressRecoveryWriteFailure(dispatched:boolean,httpStatus:number|null):"failed"|"unknown"{
+ if(!dispatched)return "failed";
+ if(httpStatus!==null&&httpStatus>=400&&httpStatus<500&&httpStatus!==408&&httpStatus!==429)return "failed";
+ return "unknown";
+}
+
 export function bearerToken(header:string){const match=header.match(/^Bearer\s+(.+)$/i);return match?.[1]||null}
 
 
@@ -542,8 +549,8 @@ async function adminProgressRecoveryConflictListRequest(req:Request,env:Env){
    return respond(req,{success:true,applied:false,decision,actionId,message:"Firebase তথ্য রাখা হয়েছে। মূল ডেটা পরিবর্তন হয়নি; Audit Record তৈরি হয়েছে।"});
   }
   let writeDispatched=false;
+  let writeHttpStatus:number|null=null;
   let writeConfirmed=false;
-  let writeRejected=false;
   try{
    const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT) as any;
    const url=new URL("https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/"+path);
@@ -553,14 +560,15 @@ async function adminProgressRecoveryConflictListRequest(req:Request,env:Env){
    const firestoreFields={questionId:{stringValue:target.questionId},subjectId:{stringValue:target.subjectId},chapter:{stringValue:target.chapter},topicId:{stringValue:target.topicId},subtopicId:{stringValue:target.subtopicId},selectedOption:{stringValue:target.selectedOption},correctOption:{stringValue:target.correctOption},isCorrect:{booleanValue:target.isCorrect},attemptedAt:{timestampValue:target.attemptedAt}};
    writeDispatched=true;
    const write=await fetch(url.toString(),{method:"PATCH",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({fields:firestoreFields})});
-   if(!write.ok){writeRejected=true;throw Error("FIRESTORE_UPDATE_FAILED:"+write.status);}
+   writeHttpStatus=write.status;
+   if(!write.ok){throw Error("FIRESTORE_UPDATE_FAILED:"+write.status);}
    writeConfirmed=true;
    await env.OTP_DB.prepare("UPDATE student_progress_recovery_actions SET status='completed',completed_at=? WHERE id=?").bind(Date.now(),actionId).run();
    return respond(req,{success:true,applied:true,decision,actionId,message:"D1-এর Attempt Firebase-এ প্রয়োগ হয়েছে। D1 মূল রেকর্ড অপরিবর্তিত আছে।"});
   }catch(error){
    const message=error instanceof Error?error.message:String(error);
-   const uncertain=writeDispatched&&!writeRejected;
-   const auditStatus=uncertain?"unknown":"failed";
+   const auditStatus=classifyProgressRecoveryWriteFailure(writeDispatched,writeHttpStatus);
+   const uncertain=auditStatus==="unknown";
    try{await env.OTP_DB.prepare("UPDATE student_progress_recovery_actions SET status=?,error=?,completed_at=? WHERE id=?").bind(auditStatus,message.slice(0,500),Date.now(),actionId).run();}catch(auditError){console.error("ADMIN_PROGRESS_RECOVERY_AUDIT_FINALIZE_FAILED",actionId,auditError);}
    console.error("ADMIN_PROGRESS_RECOVERY_APPLY_FAILED",message);
    return respond(req,{success:false,actionId,auditStatus,message:writeConfirmed?"Firebase write নিশ্চিত হয়েছে, কিন্তু audit চূড়ান্ত করা যায়নি। আবার তুলনা করুন।":uncertain?"Firebase write-এর ফল নিশ্চিত নয়। আবার তুলনা করে যাচাই করুন।":"Firebase-এ প্রয়োগ সম্পন্ন হয়নি। Audit Record রাখা হয়েছে; আবার তুলনা করে চেষ্টা করুন।"},503);
