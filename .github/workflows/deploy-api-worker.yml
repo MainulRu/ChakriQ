@@ -1,3 +1,4 @@
+# Re-running this workflow also refreshes Worker secrets from GitHub Actions repository secrets.
 name: Deploy ChakriQ Auth OTP Worker
 
 on:
