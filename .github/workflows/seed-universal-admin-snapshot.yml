@@ -1,0 +1,35 @@
+name: Seed Universal Admin snapshot from GitHub Master Dataset
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "database/universal/build-github-admin-snapshot.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seed-universal-admin-snapshot
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build verified Admin snapshot
+        run: node database/universal/build-github-admin-snapshot.mjs
+      - name: Commit snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/bcs_db/dataset/universal_admin_questions.json
+          git commit -m "Seed Universal Admin snapshot from canonical BCS dataset"
+          git push origin HEAD:main
