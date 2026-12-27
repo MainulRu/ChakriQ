@@ -32,6 +32,7 @@ export function importRecord(existing,incoming){
  const reasons=[];
  if(!incoming.subjectId)reasons.push('subject_missing');
  if(!identity(incoming))return {action:'review',reasons:[...reasons,'invalid_content'],record:incoming};
+ if(!existing&&!['A','B','C','D'].includes(String(incoming.answer||'')))return {action:'review',reasons:[...reasons,'answer_missing'],record:incoming};
  if(!existing)return {action:reasons.length?'review':'create',reasons,record:{...incoming,id:globalId(incoming),status:reasons.length?'review':'draft'}};
  if(identity(existing)!==identity(incoming))return {action:'review',reasons:['not_exact_match'],record:incoming};
  if(existing.answer&&incoming.answer&&correctText(existing)!==correctText(incoming))return {action:'review',reasons:['answer_conflict'],record:incoming};
