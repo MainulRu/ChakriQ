@@ -466,7 +466,8 @@ function renderReviewPage(){
    const q=item.q;let actions="";
    if(item.universalId){
     actions+=(permissions.canEdit?'<button class="secondary" data-edit="universal:'+esc(item.universalId)+'">এডিট</button>':"");
-    actions+=(permissions.canPublish?'<button class="primary" data-universal-publish="'+esc(item.universalId)+'" '+(!item.structurallyValid?"disabled":"")+'>আলাদাভাবে প্রকাশ</button>':"");
+    actions+=(permissions.canVerify&&q.verificationStatus!=="verified"?'<button class="secondary" data-universal-verify="'+esc(item.universalId)+'">মানব যাচাই সম্পন্ন</button>':q.verificationStatus==="verified"?'<span class="tag">আগে যাচাই হয়েছে</span>':"");
+    actions+=(permissions.canPublish?'<button class="primary" data-universal-publish="'+esc(item.universalId)+'" '+(!item.structurallyValid||q.verificationStatus!=="verified"?"disabled":"")+'>আলাদাভাবে প্রকাশ</button>':"");
     actions+=(permissions.canVerify&&q.status!=="review"?'<button class="secondary" data-universal-review="'+esc(item.universalId)+'">পর্যালোচনায় রাখুন</button>':"");
     actions+=(permissions.canVerify&&q.status==="review"?'<button class="secondary" data-universal-draft="'+esc(item.universalId)+'">Draft করুন</button>':"");
     actions+=(permissions.canDelete?'<button class="danger" data-universal-delete="'+esc(item.universalId)+'">মুছে ফেলুন</button>':"");
@@ -489,6 +490,7 @@ function renderReviewPage(){
  list.querySelectorAll("[data-publish]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.publish,"published"));
  list.querySelectorAll("[data-review]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.review,"review"));
  list.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{if(confirm("প্রশ্নটি মুছে ফেলবেন?"))deleteQuestion(b.dataset.delete)});
+ list.querySelectorAll("[data-universal-verify]").forEach(b=>b.onclick=async()=>{try{await universalReviewApi({action:"verifyDraft",id:b.dataset.universalVerify});await loadUniversalDrafts(true)}catch(error){alert("মানব যাচাই সম্পন্ন হয়নি: "+error.message)}});
  list.querySelectorAll("[data-universal-publish]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.universalPublish,"published","universal"));
  list.querySelectorAll("[data-universal-review]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.universalReview,"review","universal"));
  list.querySelectorAll("[data-universal-draft]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.universalDraft,"draft","universal"));
@@ -499,7 +501,7 @@ async function publishReviewItems(items){
  let published=0;
  try{
   if(!reviewPermissions().canPublish)throw Error("প্রকাশের অনুমতি শুধু Admin/Super Admin-এর আছে।");
-  const ready=items.filter(x=>x.structurallyValid);if(!ready.length)throw Error("প্রকাশযোগ্য প্রশ্ন নেই.");
+  const ready=items.filter(x=>x.structurallyValid&&(!x.universalId||x.q.verificationStatus==="verified"));if(!ready.length)throw Error("প্রকাশযোগ্য প্রশ্ন নেই। Universal DB প্রশ্নের ক্ষেত্রে মানব যাচাইও সম্পন্ন করতে হবে।");
   const invalid=items.length-ready.length;
   if(!confirm("ফিল্টারে মেলা মোট "+items.length+"টি প্রশ্নের মধ্যে "+ready.length+"টি সম্পূর্ণ প্রশ্ন প্রকাশ করবেন?"+(invalid?"\\nতথ্য অসম্পূর্ণ "+invalid+"টি প্রশ্ন বাদ থাকবে.":"")+"\\n\\nFirebase ও Universal DB—দুই উৎসের প্রশ্নই নিজ নিজ সংরক্ষণস্থলে প্রকাশ হবে."))return;
   const button=$("#publishReviewPage");if(button){button.disabled=true;button.textContent="প্রকাশ হচ্ছে…"}
@@ -1491,7 +1493,7 @@ async function loadUniversalDrafts(reset=true){
   const groups=new Map();
   universalDraftItems.forEach(item=>{
    const p=item.payload||{},source=p.sourceMetadata||{},history=Array.isArray(p.examHistory)?p.examHistory:[],appearances=history.map(h=>{const e=h.exam||{},date=String(e.date||h.date||"");return{name:String(e.title||h.examTitle||h.examName||h.examSlug||"BCS"),year:String(e.year||h.year||date.slice(0,4)||""),stage:String(e.stage||"প্রিলিমিনারি"),set:String(e.set||e.set_code||h.set||h.setCode||""),categoryId:"bcs"}}),latest=appearances[appearances.length-1]||{name:"পরীক্ষার নাম নেই",year:"",stage:"",set:"",categoryId:"bcs"};
-   const subject=String(source.sourceSubjectBn||p.subjectBn||p.subjectName||p.subject||p.subjectId||"বিষয় নেই"),q={status:item.status||"draft",subject,subjectId:String(p.subjectId||""),chapter:String(p.chapter||subject),topicId:String(p.topicId||""),subtopicId:String(p.subtopicId||""),questionText:String(p.question||p.questionText||""),options:p.options||{},explanation:String(p.explanation||p.solve_note||""),difficulty:String(p.difficulty||"medium"),sourceMetadata:{title:String(source.file||source.sourceFile||"Universal DB import"),rightsStatus:String(source.rightsStatus||"pending")},verificationStatus:"pending"};
+   const subject=String(source.sourceSubjectBn||p.subjectBn||p.subjectName||p.subject||p.subjectId||"বিষয় নেই"),q={status:item.status||"draft",subject,subjectId:String(p.subjectId||""),chapter:String(p.chapter||subject),topicId:String(p.topicId||""),subtopicId:String(p.subtopicId||""),questionText:String(p.question||p.questionText||""),options:p.options||{},explanation:String(p.explanation||p.solve_note||""),difficulty:String(p.difficulty||"medium"),sourceMetadata:{...source,title:String(source.title||source.file||source.sourceFile||"Universal DB import"),rightsStatus:String(source.rightsStatus||"pending")},verificationStatus:String(p.verificationStatus||"pending")};
    const allAppearances=appearances.length?appearances:[latest],key=[latest.name,latest.year,latest.stage,latest.set].join("|").toLocaleLowerCase();
    if(!groups.has(key))groups.set(key,{key,title:latest.name,year:latest.year,stage:latest.stage,set:latest.set,category:"BCS",items:[]});
    const answer=String(p.answer||""),valid=!!(q.questionText.trim()&&q.subjectId.trim()&&q.chapter.trim()&&["A","B","C","D"].includes(answer)&&["A","B","C","D"].every(k=>String(q.options[k]||"").trim()));
