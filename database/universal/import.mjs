@@ -31,10 +31,8 @@ const mergeRefs=(a,b)=>{const m=new Map();for(const v of [...arr(a),...arr(b)])m
 export function importRecord(existing,incoming){
  const reasons=[];
  if(!incoming.subjectId)reasons.push('subject_missing');
- if(!incoming.answer||!keys.includes(incoming.answer))reasons.push('answer_missing');
  if(!identity(incoming))return {action:'review',reasons:[...reasons,'invalid_content'],record:incoming};
  if(!existing)return {action:reasons.length?'review':'create',reasons,record:{...incoming,id:globalId(incoming),status:reasons.length?'review':'draft'}};
- if(reasons.includes('answer_missing')&&!existing.answer)return {action:'review',reasons,record:incoming};
  if(identity(existing)!==identity(incoming))return {action:'review',reasons:['not_exact_match'],record:incoming};
  if(existing.answer&&incoming.answer&&correctText(existing)!==correctText(incoming))return {action:'review',reasons:['answer_conflict'],record:incoming};
  if(existing.subjectId&&incoming.subjectId&&existing.subjectId!==incoming.subjectId)return {action:'review',reasons:['subject_conflict'],record:incoming};
