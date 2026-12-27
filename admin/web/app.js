@@ -1382,12 +1382,29 @@ async function loadProgressRecoveryStats(){
    conflictBox.replaceChildren();
    if(!cr.ok||!cd.success)conflictBox.textContent=cd.message||"Conflict details পাওয়া যায়নি।";
    else if(!cd.rows?.length)conflictBox.textContent="কোনো Recovery Conflict পাওয়া যায়নি।";
-   else cd.rows.forEach(row=>{const item=document.createElement("div"),title=document.createElement("strong"),meta=document.createElement("small");item.className="progress-recovery-conflict-item";title.textContent="প্রশ্ন: "+String(row.questionId||"—")+" · Attempt: "+String(row.attemptId||"—");meta.textContent=String(row.reason||"")+" · "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date(Number(row.createdAt||0)));item.append(title,meta);conflictBox.append(item)});
+   else cd.rows.forEach(row=>{
+    const item=document.createElement("div"),title=document.createElement("strong"),meta=document.createElement("small"),state=document.createElement("small");
+    item.className="progress-recovery-conflict-item";title.textContent="প্রশ্ন: "+String(row.questionId||"—")+" · Attempt: "+String(row.attemptId||"—");
+    meta.textContent=String(row.reason||"")+" · "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date(Number(row.createdAt||0)));
+    state.textContent=row.reviewedAt?"পর্যালোচিত":"পর্যালোচনা বাকি";item.append(title,meta,state);
+    if(!row.reviewedAt){const review=document.createElement("button");review.type="button";review.className="secondary progress-recovery-review";review.textContent="পর্যালোচনা সম্পন্ন";review.dataset.conflictId=String(row.id);item.append(review)}
+    conflictBox.append(item)
+   });
   }
  }catch(error){if(status)status.textContent="Recovery status পাওয়া যায়নি: "+(error.message||error);ids.forEach(id=>{const node=$("#"+id);if(node)node.textContent="—"})}
  finally{if(refresh)refresh.disabled=false}
 }
 $("#refreshProgressRecovery")?.addEventListener("click",loadProgressRecoveryStats);
+$("#progressRecoveryConflictList")?.addEventListener("click",async event=>{
+ const button=event.target.closest("button[data-conflict-id]");if(!button)return;
+ if(!confirm("এই Conflict-টি শুধু পর্যালোচিত হিসেবে চিহ্নিত করবেন? কোনো Firebase বা D1 রেকর্ড পরিবর্তন/মুছে ফেলা হবে না।"))return;
+ button.disabled=true;button.textContent="সংরক্ষণ হচ্ছে…";
+ try{
+  const idToken=await user.getIdToken(),response=await fetch("https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/admin/dashboard/progress-recovery/conflicts",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+idToken},body:JSON.stringify({action:"review",id:button.dataset.conflictId})}),data=await response.json().catch(()=>({}));
+  if(!response.ok||!data.success)throw Error(data.message||"Review status সংরক্ষণ হয়নি।");
+  await loadProgressRecoveryStats();
+ }catch(error){alert(error.message||"Review status সংরক্ষণ করা যায়নি।");button.disabled=false;button.textContent="পর্যালোচনা সম্পন্ন"}
+});
 
 async function loadAdminOverview(){
  const ids=["dashPublishedQuestions","dashDraftQuestions","dashReviewQuestions","dashPublishedTests","dashDraftTests","dashPublishedCirculars","dashDraftCirculars","dashPublishedNotices","dashDraftNotices","dashSubjects","dashChapters","dashStudents"];
