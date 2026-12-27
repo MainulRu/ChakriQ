@@ -658,11 +658,11 @@ async function studentBookmarksRequest(req:Request,env:Env){
   const rows=(result.results||[]).map((x:any)=>({id:x.question_id,questionId:x.question_id,questionText:x.question_text,subjectId:x.subject_id,chapter:x.chapter,createdAt:x.created_at,updatedAt:x.updated_at,saved:Number(x.is_saved)===1,historyStore:"cloudflare-d1"}));
   return respond(req,{success:true,rows,bookmarkStore:"cloudflare-d1"});
  }
- const id=String(b.questionId||"");
- if(!/^[A-Za-z0-9_-]{1,150}$/.test(id))return respond(req,{success:false,message:"প্রশ্নের ID সঠিক নয়।"},400);
  if(action==="backfill"){
   const items=Array.isArray(b.items)?b.items.slice(0,100):[];for(const item of items){const qid=String(item?.questionId||"");if(!/^[A-Za-z0-9_-]{1,150}$/.test(qid))continue;const now=Date.now();await env.OTP_DB.prepare("INSERT OR IGNORE INTO student_bookmarks(uid,question_id,question_text,subject_id,chapter,created_at,updated_at,is_saved) VALUES(?,?,?,?,?,?,?,1)").bind(who.uid,qid,String(item.questionText||"").slice(0,4000),String(item.subjectId||"").slice(0,120),String(item.chapter||"").slice(0,240),new Date(now).toISOString(),now).run()}return respond(req,{success:true,bookmarkStore:"cloudflare-d1"});
  }
+ const id=String(b.questionId||"");
+ if(!/^[A-Za-z0-9_-]{1,150}$/.test(id))return respond(req,{success:false,message:"প্রশ্নের ID সঠিক নয়।"},400);
  if(action==="save"){
   const questionText=String(b.questionText||"").slice(0,4000),subjectId=String(b.subjectId||"").slice(0,120),chapter=String(b.chapter||"").slice(0,240),now=Date.now();
   await env.OTP_DB.prepare("INSERT INTO student_bookmarks(uid,question_id,question_text,subject_id,chapter,created_at,updated_at,is_saved) VALUES(?,?,?,?,?,?,?,1) ON CONFLICT(uid,question_id) DO UPDATE SET question_text=excluded.question_text,subject_id=excluded.subject_id,chapter=excluded.chapter,updated_at=excluded.updated_at,is_saved=1").bind(who.uid,id,questionText,subjectId,chapter,new Date(now).toISOString(),now).run();
