@@ -541,6 +541,9 @@ async function adminProgressRecoveryConflictListRequest(req:Request,env:Env){
    await env.OTP_DB.prepare("UPDATE student_progress_recovery_actions SET status='completed',completed_at=? WHERE id=?").bind(Date.now(),actionId).run();
    return respond(req,{success:true,applied:false,decision,actionId,message:"Firebase তথ্য রাখা হয়েছে। মূল ডেটা পরিবর্তন হয়নি; Audit Record তৈরি হয়েছে।"});
   }
+  let writeDispatched=false;
+  let writeConfirmed=false;
+  let writeRejected=false;
   try{
    const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT) as any;
    const url=new URL("https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/"+path);
@@ -548,15 +551,19 @@ async function adminProgressRecoveryConflictListRequest(req:Request,env:Env){
    if(!current.updateTime)throw Error("FIRESTORE_UPDATE_TIME_MISSING");
    url.searchParams.set("currentDocument.updateTime",String(current.updateTime));
    const firestoreFields={questionId:{stringValue:target.questionId},subjectId:{stringValue:target.subjectId},chapter:{stringValue:target.chapter},topicId:{stringValue:target.topicId},subtopicId:{stringValue:target.subtopicId},selectedOption:{stringValue:target.selectedOption},correctOption:{stringValue:target.correctOption},isCorrect:{booleanValue:target.isCorrect},attemptedAt:{timestampValue:target.attemptedAt}};
+   writeDispatched=true;
    const write=await fetch(url.toString(),{method:"PATCH",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({fields:firestoreFields})});
-   if(!write.ok)throw Error("FIRESTORE_UPDATE_FAILED:"+write.status);
+   if(!write.ok){writeRejected=true;throw Error("FIRESTORE_UPDATE_FAILED:"+write.status);}
+   writeConfirmed=true;
    await env.OTP_DB.prepare("UPDATE student_progress_recovery_actions SET status='completed',completed_at=? WHERE id=?").bind(Date.now(),actionId).run();
    return respond(req,{success:true,applied:true,decision,actionId,message:"D1-এর Attempt Firebase-এ প্রয়োগ হয়েছে। D1 মূল রেকর্ড অপরিবর্তিত আছে।"});
   }catch(error){
    const message=error instanceof Error?error.message:String(error);
-   await env.OTP_DB.prepare("UPDATE student_progress_recovery_actions SET status='failed',error=?,completed_at=? WHERE id=?").bind(message.slice(0,500),Date.now(),actionId).run();
+   const uncertain=writeDispatched&&!writeRejected;
+   const auditStatus=uncertain?"unknown":"failed";
+   try{await env.OTP_DB.prepare("UPDATE student_progress_recovery_actions SET status=?,error=?,completed_at=? WHERE id=?").bind(auditStatus,message.slice(0,500),Date.now(),actionId).run();}catch(auditError){console.error("ADMIN_PROGRESS_RECOVERY_AUDIT_FINALIZE_FAILED",actionId,auditError);}
    console.error("ADMIN_PROGRESS_RECOVERY_APPLY_FAILED",message);
-   return respond(req,{success:false,actionId,message:"Firebase-এ প্রয়োগ সম্পন্ন হয়নি। Audit Record রাখা হয়েছে; আবার তুলনা করে চেষ্টা করুন।"},503);
+   return respond(req,{success:false,actionId,auditStatus,message:writeConfirmed?"Firebase write নিশ্চিত হয়েছে, কিন্তু audit চূড়ান্ত করা যায়নি। আবার তুলনা করুন।":uncertain?"Firebase write-এর ফল নিশ্চিত নয়। আবার তুলনা করে যাচাই করুন।":"Firebase-এ প্রয়োগ সম্পন্ন হয়নি। Audit Record রাখা হয়েছে; আবার তুলনা করে চেষ্টা করুন।"},503);
   }
  }
  if(body.action==="resolve"){
