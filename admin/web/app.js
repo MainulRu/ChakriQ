@@ -1387,7 +1387,7 @@ async function loadProgressRecoveryStats(){
     item.className="progress-recovery-conflict-item";title.textContent="প্রশ্ন: "+String(row.questionId||"—")+" · Attempt: "+String(row.attemptId||"—");
     meta.textContent=String(row.reason||"")+" · "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date(Number(row.createdAt||0)));
     state.textContent=row.reviewedAt?"পর্যালোচিত":"পর্যালোচনা বাকি";item.append(title,meta,state);
-    const compare=document.createElement("button");compare.type="button";compare.className="secondary progress-recovery-compare";compare.textContent="দুই ডাটাবেসের তথ্য তুলনা";compare.dataset.conflictId=String(row.id);item.append(compare);const detail=document.createElement("div");detail.className="progress-recovery-comparison";detail.hidden=true;detail.dataset.comparisonFor=String(row.id);item.append(detail);
+    const compare=document.createElement("button");compare.type="button";compare.className="secondary progress-recovery-compare";compare.textContent="দুই ডাটাবেসের তথ্য তুলনা";compare.dataset.conflictId=String(row.id);item.append(compare);const detail=document.createElement("div");detail.className="progress-recovery-comparison";detail.hidden=true;detail.dataset.comparisonFor=String(row.id);item.append(detail);const decision=document.createElement("div");decision.className="progress-recovery-decision";const decisionSelect=document.createElement("select");decisionSelect.className="progress-recovery-resolution";decisionSelect.dataset.conflictId=String(row.id);[["","সিদ্ধান্ত নির্বাচন করুন"],["keep_firebase","Firebase-এর তথ্য রাখব"],["keep_d1","Cloudflare D1-এর তথ্য রাখব"],["needs_investigation","আরও তদন্ত প্রয়োজন"]].forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;decisionSelect.append(option)});decisionSelect.value=String(row.resolution||"");const noteInput=document.createElement("input");noteInput.type="text";noteInput.maxLength=1000;noteInput.placeholder="সিদ্ধান্তের কারণ (ঐচ্ছিক)";noteInput.className="progress-recovery-resolution-note";noteInput.value=String(row.resolutionNote||"");noteInput.dataset.conflictId=String(row.id);const saveDecision=document.createElement("button");saveDecision.type="button";saveDecision.className="secondary progress-recovery-save-resolution";saveDecision.textContent=row.resolution?"সিদ্ধান্ত আপডেট":"সিদ্ধান্ত সংরক্ষণ";saveDecision.dataset.conflictId=String(row.id);decision.append(decisionSelect,noteInput,saveDecision);if(row.resolution){const saved=document.createElement("small");saved.className="progress-recovery-resolution-state";saved.textContent="সিদ্ধান্ত সংরক্ষিত: "+({keep_firebase:"Firebase রাখুন",keep_d1:"D1 রাখুন",needs_investigation:"আরও তদন্ত"}[row.resolution]||row.resolution);decision.append(saved)}item.append(decision);
     if(!row.reviewedAt){const review=document.createElement("button");review.type="button";review.className="secondary progress-recovery-review";review.textContent="পর্যালোচনা সম্পন্ন";review.dataset.conflictId=String(row.id);item.append(review)}
     conflictBox.append(item)
    });
@@ -1412,6 +1412,19 @@ $("#progressRecoveryConflictList")?.addEventListener("click",async event=>{
    const note=document.createElement("p");note.textContent=data.firebase?"ভিন্ন তথ্যগুলো চিহ্নিত করা হয়েছে। এটি শুধু তুলনা—কোনো ডেটা পরিবর্তন হয়নি।":"Firebase-এ সংশ্লিষ্ট রেকর্ড পাওয়া যায়নি।";container.append(note,table);container.hidden=false;
   }catch(error){alert(error.message||"তুলনা ব্যর্থ হয়েছে।")}
   finally{compareButton.disabled=false;compareButton.textContent="দুই ডাটাবেসের তথ্য তুলনা"}
+  return;
+ }
+ const saveDecision=event.target.closest("button.progress-recovery-save-resolution[data-conflict-id]");
+ if(saveDecision){
+  const item=saveDecision.closest(".progress-recovery-conflict-item"),choice=item?.querySelector(".progress-recovery-resolution")?.value,note=item?.querySelector(".progress-recovery-resolution-note")?.value||"";
+  if(!choice){alert("একটি সিদ্ধান্ত নির্বাচন করুন।");return}
+  const labels={keep_firebase:"Firebase-এর তথ্য রাখব",keep_d1:"Cloudflare D1-এর তথ্য রাখব",needs_investigation:"আরও তদন্ত প্রয়োজন"};
+  if(!confirm(labels[choice]+"—এই সিদ্ধান্তটি শুধু audit record হিসেবে সংরক্ষণ হবে। কোনো Firebase বা D1 মূল ডেটা পরিবর্তন/মুছে ফেলা হবে না।"))return;
+  saveDecision.disabled=true;saveDecision.textContent="সংরক্ষণ হচ্ছে…";
+  try{
+   const idToken=await user.getIdToken(),response=await fetch("https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/admin/dashboard/progress-recovery/conflicts",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+idToken},body:JSON.stringify({action:"resolve",id:saveDecision.dataset.conflictId,resolution:choice,note})}),data=await response.json().catch(()=>({}));
+   if(!response.ok||!data.success)throw Error(data.message||"সিদ্ধান্ত সংরক্ষণ হয়নি।");await loadProgressRecoveryStats();
+  }catch(error){alert(error.message||"সিদ্ধান্ত সংরক্ষণ করা যায়নি।");saveDecision.disabled=false;saveDecision.textContent="আবার চেষ্টা করুন"}
   return;
  }
  const reviewButton=event.target.closest("button.progress-recovery-review[data-conflict-id]");if(!reviewButton)return;
