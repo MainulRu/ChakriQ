@@ -84,6 +84,16 @@ async function firestoreGet(env:Env,path:string){
  return await r.json() as any
 }
 function fsString(doc:any,key:string){return doc?.fields?.[key]?.stringValue||""}
+export function sameProgressRecoverySnapshot(a:any,b:any):boolean{
+ if(!a||!b||typeof a!=="object"||typeof b!=="object")return false;
+ const strings=["questionId","subjectId","chapter","topicId","subtopicId","selectedOption","correctOption"];
+ if(strings.some(key=>typeof a[key]!=="string"||typeof b[key]!=="string"||a[key]!==b[key]))return false;
+ if(typeof a.isCorrect!=="boolean"||typeof b.isCorrect!=="boolean"||a.isCorrect!==b.isCorrect)return false;
+ if(typeof a.attemptedAt!=="string"||typeof b.attemptedAt!=="string")return false;
+ const x=Date.parse(a.attemptedAt),y=Date.parse(b.attemptedAt);
+ return Number.isFinite(x)&&Number.isFinite(y)&&x===y;
+}
+
 function isFirestoreQuotaError(error:unknown){
  const message=error instanceof Error?error.message:String(error??"");
  return /FIRESTORE[^:]*:429|RESOURCE_EXHAUSTED|quota.{0,40}(exceed|limit)|resource.?exhausted/i.test(message);
@@ -531,10 +541,10 @@ async function adminProgressRecoveryConflictListRequest(req:Request,env:Env){
    const current=await firestoreGet(env,"users/"+encodeURIComponent(String(audit.uid))+"/practiceAttempts/"+encodeURIComponent(String(audit.attempt_id)));
    if(!current)return respond(req,{success:false,message:"Firebase রেকর্ড অনুপস্থিত; স্বয়ংক্রিয় সিদ্ধান্ত নেওয়া হয়নি।"},409);
    const before=JSON.parse(audit.before_json),target=JSON.parse(audit.after_json),fields=current.fields||{};
-   const keys=["questionId","subjectId","chapter","topicId","subtopicId","selectedOption","correctOption","isCorrect","attemptedAt"];
    const observed:any={};
+   const keys=["questionId","subjectId","chapter","topicId","subtopicId","selectedOption","correctOption","isCorrect","attemptedAt"];
    for(const key of keys)observed[key]=key==="isCorrect"?(fields[key]?.booleanValue??null):key==="attemptedAt"?(fields[key]?.timestampValue||null):fsString(current,key);
-   const matches=(value:any)=>keys.every(key=>String(value[key]??"")===String(observed[key]??""));
+   const matches=(value:any)=>sameProgressRecoverySnapshot(value,observed);
    const status=matches(target)?"completed":matches(before)?"failed":null;
    if(!status)return respond(req,{success:false,message:"বর্তমান Firebase রেকর্ড দুই Snapshot-এর কোনোটির সঙ্গে মেলেনি; Manual Review প্রয়োজন।"},409);
    const result=await env.OTP_DB.prepare("UPDATE student_progress_recovery_actions SET status=?,error=?,completed_at=? WHERE id=? AND status='unknown'").bind(status,"Verified against current Firebase snapshot",Date.now(),audit.id).run();
