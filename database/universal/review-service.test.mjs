@@ -21,7 +21,9 @@ test('approval validates corrected question and writes isolated universal table'
   const db=fakeDb();
   await assert.rejects(()=>decideReviewItem(db,{authorize:()=>true,id:'r1',decision:'approve',reviewerId:'admin'}),/Corrected question/);
   const result=await decideReviewItem(db,{authorize:()=>true,id:'r1',decision:'approve',correctedQuestion:question,reviewerId:'admin',now:'2026-12-27T00:00:00.000Z'});
-  assert.deepEqual(result,{id:'r1',status:'resolved'});
+  assert.equal(result.id,'r1');
+  assert.equal(result.status,'resolved');
+  assert.match(result.questionId,/^q_[a-f0-9]{64}$/);
   assert.match(db.calls[0].sql,/INSERT INTO universal_questions/);
   const stored=JSON.parse(db.calls[0].args[2]);
   assert.match(stored.id,/^q_[a-f0-9]{64}$/);
