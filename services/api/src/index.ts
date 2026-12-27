@@ -1141,17 +1141,15 @@ async function universalReviewRequest(req:Request,env:Env){
     }
    }catch(error){console.error("Universal draft status-store update deferred",id,error);return respond(req,{success:false,message:"Status Store-এ সম্পাদনা সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
   }
-  const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET id=?,identity_hash=?,payload_json=?,updated_at=? WHERE id=? AND status IN ('draft','review') AND updated_at=?").bind(nextId,identityHash,JSON.stringify(payload),updatedAt,id,row.updated_at).run();
-  if(!Number(result.meta?.changes||0))return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
-  if(nextId!==id){
-   await env.CONTENT_DB.prepare("UPDATE universal_github_sync SET status='synced',last_error='Superseded by edited question ID',updated_at=? WHERE id=? AND status IN ('pending','retry','failed','conflict')").bind(updatedAt,id).run();
-  }
-  await enqueueUniversalGitHubStatus(env,nextId,row.status as any,updatedAt,payload);
+  let d1Sync="synced";
+  try{const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET id=?,identity_hash=?,payload_json=?,updated_at=? WHERE id=? AND status IN ('draft','review') AND updated_at=?").bind(nextId,identityHash,JSON.stringify(payload),updatedAt,id,row.updated_at).run();if(!Number(result.meta?.changes||0)&&row.statusSource==="d1")return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);if(!Number(result.meta?.changes||0))d1Sync="pending"}catch(error){d1Sync="pending";console.error("Universal draft D1 mirror deferred",id,error)}
+  if(nextId!==id){try{await env.CONTENT_DB.prepare("UPDATE universal_github_sync SET status='synced',last_error='Superseded by edited question ID',updated_at=? WHERE id=? AND status IN ('pending','retry','failed','conflict')").bind(updatedAt,id).run()}catch(error){d1Sync="pending";console.error("Universal old GitHub queue cleanup deferred",id,error)}}
+  try{await enqueueUniversalGitHubStatus(env,nextId,row.status as any,updatedAt,payload)}catch(error){d1Sync="pending";console.error("Universal GitHub status enqueue deferred",nextId,error)}
   if(env.UNIVERSAL_STATUS&&nextId!==id){
    try{await universalStatusCall(env,"/delete","POST",{id,mutationId:crypto.randomUUID(),expectedVersion:Number(priorStatusRecord?.record?.version||0),updatedBy:actor.uid,syncGitHub:false})}
    catch(error){console.error("Old Universal draft ID cleanup deferred",id,error)}
   }
-  return respond(req,{success:true,id:nextId,previousId:id,status:row.status,statusStoreSync:"queued"});
+  return respond(req,{success:true,id:nextId,previousId:id,status:row.status,statusStoreSync:env.UNIVERSAL_STATUS?"queued":"not_configured",d1Sync});
  }
  if(b.action==="setStatus"){
   const id=String(b.id||""),status=String(b.status||"");
@@ -1195,10 +1193,10 @@ async function universalReviewRequest(req:Request,env:Env){
     await universalStatusCall(env,"/delete","POST",{id,mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid});
    }catch(error){console.error("Universal draft delete status-store failed",id,error);return respond(req,{success:false,message:"Status Store-এ মুছে ফেলার অনুরোধ সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
   }
-  const result=await env.CONTENT_DB.prepare("DELETE FROM universal_questions WHERE id=? AND status IN ('draft','review') AND updated_at=?").bind(id,row.updated_at).run();
-  if(!Number(result.meta?.changes||0))return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
-  await enqueueUniversalGitHubStatus(env,id,"deleted",new Date().toISOString(),deletePayload);
-  return respond(req,{success:true,id,deleted:true});
+  let d1Sync="synced";
+  try{const result=await env.CONTENT_DB.prepare("DELETE FROM universal_questions WHERE id=? AND status IN ('draft','review') AND updated_at=?").bind(id,row.updated_at).run();if(!Number(result.meta?.changes||0)&&row.statusSource==="d1")return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);if(!Number(result.meta?.changes||0))d1Sync="pending"}catch(error){d1Sync="pending";console.error("Universal draft D1 delete deferred",id,error)}
+  try{await enqueueUniversalGitHubStatus(env,id,"deleted",new Date().toISOString(),deletePayload)}catch(error){d1Sync="pending";console.error("Universal deleted GitHub enqueue deferred",id,error)}
+  return respond(req,{success:true,id,deleted:true,d1Sync});
  }
  if(b.action==="verifyDraft"){
   const id=String(b.id||"");
@@ -1218,15 +1216,15 @@ async function universalReviewRequest(req:Request,env:Env){
     await universalStatusCall(env,"/record","POST",{id,payload,status:row.status,mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid});
    }catch(error){console.error("Universal draft verification status-store update failed",id,error);return respond(req,{success:false,message:"Status Store-এ যাচাইয়ের তথ্য সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
   }
-  const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET payload_json=?,updated_at=? WHERE id=? AND status IN ('draft','review') AND updated_at=?").bind(JSON.stringify(payload),payload.verifiedAt,id,row.updated_at).run();
-  if(!Number(result.meta?.changes||0))return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
-  await enqueueUniversalGitHubStatus(env,id,row.status as any,payload.verifiedAt,payload);
-  return respond(req,{success:true,id,verificationStatus:"verified"});
+  let d1Sync="synced";
+  try{const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET payload_json=?,updated_at=? WHERE id=? AND status IN ('draft','review') AND updated_at=?").bind(JSON.stringify(payload),payload.verifiedAt,id,row.updated_at).run();if(!Number(result.meta?.changes||0)&&row.statusSource==="d1")return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);if(!Number(result.meta?.changes||0))d1Sync="pending"}catch(error){d1Sync="pending";console.error("Universal draft verification D1 mirror deferred",id,error)}
+  try{await enqueueUniversalGitHubStatus(env,id,row.status as any,payload.verifiedAt,payload)}catch(error){d1Sync="pending";console.error("Universal verified GitHub enqueue deferred",id,error)}
+  return respond(req,{success:true,id,verificationStatus:"verified",d1Sync});
  }
  if(b.action==="verifyPublished"){
   const id=String(b.id||"");
   if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
-  const row=await env.CONTENT_DB.prepare("SELECT payload_json,updated_at FROM universal_questions WHERE id=? AND status='published'").bind(id).first<{payload_json:string;updated_at:string}>();
+  const row=await readUniversalAdminQuestion(env,id,["published"]);
   if(!row)return respond(req,{success:false,message:"প্রকাশিত প্রশ্নটি পাওয়া যায়নি।"},404);
   let payload:any;try{payload=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
   const options=payload?.options||{};
@@ -1261,7 +1259,7 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="publishDraft"){
   const id=String(b.id||"");
   if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
-  const row=await env.CONTENT_DB.prepare("SELECT payload_json,status,updated_at FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).first<{payload_json:string;status:string;updated_at:string}>();
+  const row=await readUniversalAdminQuestion(env,id,["draft","review"]);
   if(!row)return respond(req,{success:false,message:"Draft প্রশ্নটি পাওয়া যায়নি বা ইতিমধ্যে প্রকাশিত।"},404);
   let payload:any;try{payload=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
   if(!isVerifiedForPublish(payload))return respond(req,{success:false,message:"মানব যাচাই সম্পন্ন (verificationStatus: verified) না হলে প্রশ্ন প্রকাশ করা যাবে না।"},422);
