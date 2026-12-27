@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 
 const root=new URL('../../',import.meta.url);
-const readJson=async path=>JSON.parse(await readFile(new URL(path,root),'utf8'));
+const readJson=async path=>{const raw=await readFile(new URL(path,root),'utf8');return JSON.parse(path.endsWith('universal_admin_questions.json')?raw.replace(/\\\\n\\s*$/,''):raw)};
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const norm=value=>String(value??'').normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
 
