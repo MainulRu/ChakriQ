@@ -72,6 +72,15 @@ test("status mutations enqueue a D1 mirror and only matching versions can acknow
   }));
   assert.equal((await staleAck.json()).acknowledged, false);
 
+  const failed = await store.fetch(new Request("https://do/outbox/fail", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id, version: 2, error: "temporary D1 quota" })
+  }));
+  assert.equal((await failed.json()).recorded, true);
+  const deferred = await store.fetch(new Request("https://do/outbox?limit=10"));
+  assert.equal((await deferred.json()).items.length, 0);
+
   const validAck = await store.fetch(new Request("https://do/outbox/ack", {
     method: "POST",
     headers: { "content-type": "application/json" },
