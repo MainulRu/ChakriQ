@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import worker, { bearerToken, classifyProgressRecoveryWriteFailure, canApplyProgressRecoveryConflict, mapUniversalQuestionForStudent } from "../services/api/src/index.ts";
 
 test("Bearer authorization parser accepts standard headers", () => {
@@ -177,4 +178,15 @@ test("Recovery write audit distinguishes definite rejection from ambiguous outco
   }
   assert.equal(classifyProgressRecoveryWriteFailure(false,null),"failed");
   assert.equal(classifyProgressRecoveryWriteFailure(true,200),"unknown"); // post-write audit failure
+});
+
+
+test("Recovery reservation SQL atomically blocks duplicate, unknown and completed actions", () => {
+  const source = readFileSync(new URL("../services/api/src/index.ts", import.meta.url), "utf8");
+  const reservation = source.match(/prepare\("(INSERT INTO student_progress_recovery_actions[^"]+)"\)/);
+  assert.ok(reservation);
+  assert.match(reservation[1], /WHERE NOT EXISTS/);
+  assert.match(reservation[1], /'started','unknown','completed'/);
+  assert.doesNotMatch(reservation[1], /'failed'/);
+  assert.match(source, /if\(!Number\(reservation\.meta\?\.changes\|\|0\)\)return respond\(req,\{success:false/);
 });
