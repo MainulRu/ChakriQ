@@ -296,8 +296,13 @@ async function checkAnswer(req:Request,env:Env){
   const who=await firebaseUser(env,idToken);
   if(!who)return respond(req,{success:false,message:"লগইন সেশন মেয়াদোত্তীর্ণ। আবার লগইন করুন।"},401);
   stage="request-validation";
-  const b=await body(req),id=String(b.questionId||""),selected=String(b.selectedOption||"");
-  if(!/^[A-Za-z0-9_-]{1,150}$/.test(id)||!["A","B","C","D"].includes(selected))return respond(req,{success:false,message:"প্রশ্ন বা উত্তর সঠিক নয়।"},400);
+  const b=await body(req),id=String(b.questionId||""),selected=String(b.selectedOption||""),attemptId=String(b.attemptId||crypto.randomUUID());
+  if(!/^[A-Za-z0-9_-]{1,150}$/.test(id)||!["A","B","C","D"].includes(selected)||!/^[A-Za-z0-9_-]{16,80}$/.test(attemptId))return respond(req,{success:false,message:"প্রশ্ন, উত্তর বা attempt ID সঠিক নয়।"},400);
+  stage="practice-attempt-idempotency-check";
+  let previous:any=null;
+  try{previous=await firestoreGet(env,"users/"+encodeURIComponent(who.uid)+"/practiceAttempts/"+encodeURIComponent(attemptId))}
+  catch(error){if(!(error instanceof Error)||error.message!=="FIRESTORE_READ_FAILED:429")throw error;await schema(env.OTP_DB);const saved=await env.OTP_DB.prepare("SELECT correct_option,is_correct FROM mcq_practice_attempts WHERE id=? AND uid=?").bind(attemptId,who.uid).first<any>();if(saved)return respond(req,{success:true,isCorrect:Number(saved.is_correct)===1,correctOption:String(saved.correct_option||""),historyStore:"cloudflare",attemptId})}
+  if(previous)return respond(req,{success:true,isCorrect:previous.fields?.isCorrect?.booleanValue===true,correctOption:fsString(previous,"correctOption"),historyStore:"firebase",attemptId});
   stage="subscription-read";
   const premium=await premiumState(env,who.uid);
   stage="feature-policy-read";
@@ -331,7 +336,7 @@ async function checkAnswer(req:Request,env:Env){
   stage="practice-attempt-auth";
   const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT) as any;
   stage="practice-attempt-write";
-  const attemptedAt=new Date().toISOString(),subjectId=fsString(question,"subjectId"),chapter=fsString(question,"chapter"),topicId=fsString(question,"topicId"),subtopicId=fsString(question,"subtopicId"),base="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/users/"+encodeURIComponent(who.uid)+"/practiceAttempts",fields={questionId:{stringValue:id},subjectId:{stringValue:subjectId},chapter:{stringValue:chapter},topicId:{stringValue:topicId},subtopicId:{stringValue:subtopicId},selectedOption:{stringValue:selected},correctOption:{stringValue:correct},isCorrect:{booleanValue:isCorrect},attemptedAt:{timestampValue:attemptedAt}},write=await fetch(base,{method:"POST",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({fields})});
+  const attemptedAt=new Date().toISOString(),subjectId=fsString(question,"subjectId"),chapter=fsString(question,"chapter"),topicId=fsString(question,"topicId"),subtopicId=fsString(question,"subtopicId"),base="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/users/"+encodeURIComponent(who.uid)+"/practiceAttempts/"+encodeURIComponent(attemptId),fields={questionId:{stringValue:id},subjectId:{stringValue:subjectId},chapter:{stringValue:chapter},topicId:{stringValue:topicId},subtopicId:{stringValue:subtopicId},selectedOption:{stringValue:selected},correctOption:{stringValue:correct},isCorrect:{booleanValue:isCorrect},attemptedAt:{timestampValue:attemptedAt}},write=await fetch(base,{method:"PATCH",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({fields})});
   let historyStore="firebase";
   if(!write.ok){
    const detail=await write.text().catch(()=> "");
@@ -339,10 +344,10 @@ async function checkAnswer(req:Request,env:Env){
    if(write.status!==429)return respond(req,{success:false,message:"উত্তর যাচাই হয়েছে, কিন্তু অনুশীলনের ইতিহাস সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503);
    stage="practice-attempt-d1-fallback";
    await schema(env.OTP_DB);
-   await env.OTP_DB.prepare("INSERT INTO mcq_practice_attempts(id,uid,question_id,subject_id,chapter,selected_option,correct_option,is_correct,attempted_at,created_at,topic_id,subtopic_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)").bind(crypto.randomUUID(),who.uid,id,subjectId,chapter,selected,correct,isCorrect?1:0,attemptedAt,Date.now(),topicId,subtopicId).run();
+   await env.OTP_DB.prepare("INSERT INTO mcq_practice_attempts(id,uid,question_id,subject_id,chapter,selected_option,correct_option,is_correct,attempted_at,created_at,topic_id,subtopic_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING").bind(attemptId,who.uid,id,subjectId,chapter,selected,correct,isCorrect?1:0,attemptedAt,Date.now(),topicId,subtopicId).run();
    historyStore="cloudflare";
   }
-  return respond(req,{success:true,isCorrect,correctOption:correct,historyStore});
+  return respond(req,{success:true,isCorrect,correctOption:correct,historyStore,attemptId});
  }catch(error){
   const requestId=req.headers.get("cf-ray")||req.headers.get("cf-request-id")||"unknown";
   const detail=error instanceof Error?error.message:String(error??"Unknown error");
