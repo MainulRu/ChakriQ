@@ -1220,7 +1220,7 @@ async function universalReviewRequest(req:Request,env:Env){
   try{
    await ensureUniversalReviewSchema(env.CONTENT_DB);
    const items=await listReviewQueue(env.CONTENT_DB,{authorize,status,limit,after});
-   if(env.UNIVERSAL_STATUS&&items.length){try{await universalStatusCall(env,"/reviews/import","POST",{items,complete:items.length<limit})}catch(error){console.error("Universal Review queue DO mirror deferred",error)}}
+   if(env.UNIVERSAL_STATUS&&items.length){try{await universalStatusCall(env,"/reviews/import","POST",{items,complete:false})}catch(error){console.error("Universal Review queue DO mirror deferred",error)}}
    return respond(req,{success:true,items,nextCursor:items.length===limit?items[items.length-1].id:null,statusStore:"D1"});
   }catch(error){
    console.error("Universal D1 Review queue unavailable",error);
