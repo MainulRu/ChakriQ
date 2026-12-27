@@ -1156,3 +1156,5 @@ body.cq-filter-picker-open{overflow:hidden}
 
 .progress-recovery-apply{align-self:flex-start;margin-top:7px;font-size:12px;padding:8px 11px;border-color:#0f766e;color:#0f766e}
 .progress-recovery-apply:disabled{opacity:.65;cursor:wait}
+
+.progress-recovery-audit-panel{margin:10px 0;padding:12px;border:1px solid var(--border-color,#d1d5db);border-radius:10px;background:var(--surface-soft,#f8fafc);overflow-wrap:anywhere}.progress-recovery-audit-record{display:grid;gap:6px;padding:10px 0;border-bottom:1px solid var(--border-color,#d1d5db)}.progress-recovery-audit-record:last-child{border-bottom:0}.progress-recovery-audit-record pre{margin:0;padding:8px;border-radius:6px;background:var(--surface,#fff);white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,monospace}.progress-recovery-audit-error{color:#b91c1c}
