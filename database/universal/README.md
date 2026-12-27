@@ -32,3 +32,15 @@ The approved BCS dataset import completed in Cloudflare D1 database `chakriq-con
 - 12 answer-missing items stored in `universal_review_queue` as Open Review items.
 - Verified: all 41 exam slugs are represented; 49 questions have question images and 743 have explanation images.
 - Legacy `content_questions`, `content_answers`, and `dashboard_question_items` were not changed. Student-facing compatibility projection remains a separate integration step.
+
+## Runtime database and fallback architecture
+
+- The only GitHub content source is `data/bcs_db/dataset/bcs_preliminary_question_bank.json`. Runtime fallback does not read the separate exam JSON, CSV, PDF, OCR, or draft folders.
+- Cloudflare D1 remains the writable source of truth for Universal question payloads and `draft` / `review` / `published` status. Admin edits, review decisions, and publish actions continue to write to the existing `universal_*` tables.
+- Student question reads use Cloudflare D1 first. If the D1 read path fails, the Worker fetches the canonical GitHub JSON and joins its question content to Firebase question documents that explicitly have `status='published'` and `answerKeySeparated=true`.
+- GitHub JSON rows are never assumed to be published. A row without a matching Published Firebase status document is not returned to students. Draft and Review rows therefore remain hidden during fallback.
+- Universal answer-key reads and answer checks use D1 first, then the matching Published Firebase question plus its separate `questionAnswers` document. The answer key is never returned by the question-list endpoint.
+- Published Universal questions are synchronized from D1 to Firebase by the existing 15-minute Worker scheduled task. Admins can retry failed/pending Firebase sync from the Universal DB Review endpoint. Firebase Auth and student practice history remain separate and are not modified by the BCS dataset import.
+- Admin Dashboard statistics use D1 when available. If D1 reads fail, Published question counts come from Firebase status documents and the subject count comes from the canonical GitHub taxonomy; Draft/Review and other D1-only counts are shown as unavailable rather than guessed.
+- The 5,350-row import remains idempotent and limited to the single canonical dataset file. New imported records stay Draft; the 12 answer-missing records stay in Review. Existing statuses are preserved on re-import.
+
