@@ -474,7 +474,7 @@ function renderReviewPage(){
    }else{
     actions+=(permissions.canEdit?'<button class="secondary" data-edit="'+item.id+'">এডিট</button>':"");
     actions+=(permissions.canVerify&&q.verificationStatus!=="verified"?'<button class="secondary" data-verify="'+item.id+'">মানব যাচাই সম্পন্ন</button>':q.verificationStatus==="verified"?'<span class="tag">আগে যাচাই হয়েছে</span>':"");
-    actions+=(permissions.canPublish?'<button class="primary" data-publish="'+item.id+'">আলাদাভাবে প্রকাশ</button>':"");
+    actions+=(permissions.canPublish?'<button class="primary" data-publish="'+item.id+'" '+(q.verificationStatus!=="verified"?"disabled":"")+'>আলাদাভাবে প্রকাশ</button>':"");
     actions+=(permissions.canVerify&&q.status!=="review"?'<button class="secondary" data-review="'+item.id+'">পর্যালোচনায় রাখুন</button>':"");
     actions+=(permissions.canDelete?'<button class="danger" data-delete="'+item.id+'">মুছে ফেলুন</button>':"");
    }
@@ -501,7 +501,7 @@ async function publishReviewItems(items){
  let published=0;
  try{
   if(!reviewPermissions().canPublish)throw Error("প্রকাশের অনুমতি শুধু Admin/Super Admin-এর আছে।");
-  const ready=items.filter(x=>x.structurallyValid&&(!x.universalId||x.q.verificationStatus==="verified"));if(!ready.length)throw Error("প্রকাশযোগ্য প্রশ্ন নেই। Universal DB প্রশ্নের ক্ষেত্রে মানব যাচাইও সম্পন্ন করতে হবে।");
+  const ready=items.filter(x=>x.structurallyValid&&x.q.verificationStatus==="verified");if(!ready.length)throw Error("প্রকাশযোগ্য প্রশ্ন নেই। Universal DB প্রশ্নের ক্ষেত্রে মানব যাচাইও সম্পন্ন করতে হবে।");
   const invalid=items.length-ready.length;
   if(!confirm("ফিল্টারে মেলা মোট "+items.length+"টি প্রশ্নের মধ্যে "+ready.length+"টি সম্পূর্ণ প্রশ্ন প্রকাশ করবেন?"+(invalid?"\\nতথ্য অসম্পূর্ণ "+invalid+"টি প্রশ্ন বাদ থাকবে.":"")+"\\n\\nFirebase ও Universal DB—দুই উৎসের প্রশ্নই নিজ নিজ সংরক্ষণস্থলে প্রকাশ হবে."))return;
   const button=$("#publishReviewPage");if(button){button.disabled=true;button.textContent="প্রকাশ হচ্ছে…"}
