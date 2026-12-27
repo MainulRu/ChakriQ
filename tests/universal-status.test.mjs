@@ -105,6 +105,7 @@ test("status mutations enqueue a D1 mirror and only matching versions can acknow
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ id, version: 1 })
   }));
+  assert.equal(staleAck.status, 200);
   assert.equal((await staleAck.json()).acknowledged, false);
 
   const failed = await store.fetch(new Request("https://do/outbox/fail", {
@@ -121,6 +122,7 @@ test("status mutations enqueue a D1 mirror and only matching versions can acknow
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ id, version: 2 })
   }));
+  assert.equal(validAck.status, 200);
   assert.equal((await validAck.json()).acknowledged, true);
 
   const empty = await store.fetch(new Request("https://do/outbox?limit=10"));
