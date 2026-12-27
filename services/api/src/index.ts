@@ -1665,12 +1665,17 @@ export default {
   // update the same GitHub Contents file.
   if(env.UNIVERSAL_STATUS){
    ctx.waitUntil((async()=>{
+    // Backfill first: successful D1 reads enqueue GitHub outbox items in the DO.
+    // If D1 is exhausted, each backfill falls back to the existing GitHub snapshot
+    // and the GitHub writers still run regardless of that D1 failure.
+    try{const backfill=await backfillUniversalStatusStore(env,250);console.log("Scheduled Universal DO backfill",JSON.stringify(backfill))}
+    catch(error){console.error("Scheduled Universal DO backfill deferred",error instanceof Error?error.message:String(error))}
     const questions=await syncUniversalStatusGitHubOutbox(env,25);
+    try{const backfill=await backfillUniversalReviewQueue(env,250);console.log("Scheduled Universal Review queue backfill",JSON.stringify(backfill))}
+    catch(error){console.error("Scheduled Universal Review queue backfill deferred",error instanceof Error?error.message:String(error))}
     const reviews=await syncUniversalReviewGitHubOutbox(env,25);
     console.log("Scheduled Universal GitHub snapshot sync completed",JSON.stringify({questions,reviews}));
    })().catch(error=>console.error("Scheduled Universal GitHub snapshot sync failed",error instanceof Error?error.message:String(error))));
-   ctx.waitUntil(backfillUniversalStatusStore(env,250).catch(error=>console.error("Scheduled Universal Durable Object backfill deferred",error instanceof Error?error.message:String(error))));
-   ctx.waitUntil(backfillUniversalReviewQueue(env,250).catch(error=>console.error("Scheduled Universal Review queue backfill deferred",error instanceof Error?error.message:String(error))));
    ctx.waitUntil(syncUniversalStatusOutbox(env,25).catch(error=>console.error("Scheduled Universal status D1 mirror deferred",error instanceof Error?error.message:String(error))));
    ctx.waitUntil(syncUniversalReviewD1Outbox(env,25).catch(error=>console.error("Scheduled Universal Review D1 reconciliation deferred",error instanceof Error?error.message:String(error))));
   }
