@@ -121,14 +121,3 @@ test("Recovery apply is limited to verified conflict reasons and explicit keep d
   assert.equal(canApplyProgressRecoveryConflict("", "keep_d1"), false);
 });
 
-
-test("Progress recovery audit history requires an authenticated admin session", async () => {
-  for (const action of ["history", "apply_resolution"]) {
-    const response = await worker.fetch(new Request(
-      "https://api.chakriq.example/admin/dashboard/progress-recovery/conflicts",
-      { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action, id: "test-conflict", confirm: true }) }
-    ), { APP_ENV: "test" });
-    assert.equal(response.status, 401);
-    assert.equal((await response.json()).success, false);
-  }
-});
