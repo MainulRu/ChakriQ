@@ -461,7 +461,7 @@ function renderReviewPage(){
  reviewFilteredItems=all;const pages=Math.max(1,Math.ceil(all.length/50));reviewPage=Math.min(reviewPage,pages-1);const pageItems=all.slice(reviewPage*50,(reviewPage+1)*50),permissions=reviewPermissions(),grouped=new Map();
  pageItems.forEach(x=>{if(!grouped.has(x.groupIndex))grouped.set(x.groupIndex,{...x.group,groupIndex:x.groupIndex,items:[]});grouped.get(x.groupIndex).items.push(x)});
  list.innerHTML=[...grouped.values()].map(g=>{
-  const ready=g.items.filter(x=>x.structurallyValid).length,meta=[g.category,g.year,g.stage,g.set].filter(Boolean).join(" · ");
+  const ready=g.items.filter(x=>x.structurallyValid&&x.q.verificationStatus==="verified"&&x.q.status!=="published").length,meta=[g.category,g.year,g.stage,g.set].filter(Boolean).join(" · ");
   const cards=g.items.map((item,i)=>{
    const q=item.q;let actions="";
    if(item.universalId){
@@ -483,7 +483,7 @@ function renderReviewPage(){
   }).join("");
   return '<section class="reviewgroup"><div class="reviewgrouphead"><div><h3>'+esc(g.title)+'</h3><p>'+esc(meta||"পরীক্ষার সেট")+' · এই পৃষ্ঠায় '+g.items.length+'টি</p></div><span class="tag">'+ready+'/'+g.items.length+' প্রস্তুত</span></div>'+(permissions.canPublish?'<div class="reviewbulk"><b>'+ready+'টি প্রকাশযোগ্য</b><button class="primary" data-bulk-publish-page="'+g.groupIndex+'" '+(!ready?"disabled":"")+'>'+ready+'টি প্রকাশ করুন</button></div>':"")+cards+'</section>';
  }).join("")||'<div class="empty">এই ফিল্টারে কোনো প্রশ্ন পাওয়া যায়নি।</div>';
- const ready=pageItems.filter(x=>x.structurallyValid).length,bar=$("#reviewPageActions");if(bar){bar.hidden=!pageItems.length||!permissions.canPublish;$("#reviewPageSummary").textContent="এই পৃষ্ঠায় "+pageItems.length+"টি · প্রকাশযোগ্য "+ready+"টি";$("#publishReviewPage").disabled=!ready;$("#publishReviewPage").textContent="ফিল্টারে মেলা সব "+all.filter(x=>x.structurallyValid).length+"টি প্রকাশ করুন"}
+ const ready=pageItems.filter(x=>x.structurallyValid&&x.q.verificationStatus==="verified"&&x.q.status!=="published").length,bar=$("#reviewPageActions");if(bar){bar.hidden=!pageItems.length||!permissions.canPublish;$("#reviewPageSummary").textContent="এই পৃষ্ঠায় "+pageItems.length+"টি · প্রকাশযোগ্য "+ready+"টি";$("#publishReviewPage").disabled=!ready;$("#publishReviewPage").textContent="ফিল্টারে মেলা সব "+all.filter(x=>x.structurallyValid).length+"টি প্রকাশ করুন"}
  $("#reviewFilterSummary").textContent="ফিল্টারে "+all.length+"টি · প্রকাশযোগ্য "+all.filter(x=>x.structurallyValid).length+"টি";$("#reviewPageStatus").textContent="পৃষ্ঠা "+(reviewPage+1)+" / "+pages+" · "+pageItems.length+"টি";$("#reviewPrevPage").disabled=reviewPage===0;$("#reviewNextPage").disabled=reviewPage>=pages-1;
  list.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editQuestion(b.dataset.edit));
  list.querySelectorAll("[data-verify]").forEach(b=>b.onclick=()=>verifyQuestion(b.dataset.verify));
