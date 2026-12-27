@@ -40,16 +40,18 @@ export async function decideReviewItem(db,{authorize,id,decision,correctedQuesti
   const row=await db.prepare('SELECT id,batch_id,question_id,payload_json,status FROM universal_review_queue WHERE id=?').bind(id).first();
   if(!row||row.status!=='open')throw new Error('Review item is missing or no longer open');
   const statements=[];
+  let questionId=null;
   if(decision==='approve'){
     validateQuestion(correctedQuestion);
     const normalized=value=>String(value).normalize('NFKC').trim().replace(/\\s+/g,' ').toLowerCase();
     const sortedOptions=['A','B','C','D'].map(k=>normalized(correctedQuestion.options[k])).sort();
     const identityHash=await digest(JSON.stringify([normalized(correctedQuestion.question),sortedOptions]));
     const record={...correctedQuestion,id:'q_'+identityHash,status:'draft',reviewedAt:now,reviewedBy:reviewerId};
+    questionId=record.id;
     statements.push(db.prepare(`INSERT INTO universal_questions(id,identity_hash,payload_json,status,created_at,updated_at)
       VALUES(?,?,?,'draft',?,?) ON CONFLICT(id) DO NOTHING`).bind(record.id,identityHash,JSON.stringify(record),now,now));
   }
   statements.push(db.prepare(`UPDATE universal_review_queue SET status=?,updated_at=? WHERE id=? AND status='open'`).bind(decision==='approve'?'resolved':'dismissed',now,id));
   await db.batch(statements);
-  return {id,status:decision==='approve'?'resolved':'dismissed'};
+  return {id,status:decision==='approve'?'resolved':'dismissed',questionId};
 }
