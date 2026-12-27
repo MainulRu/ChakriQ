@@ -68,12 +68,18 @@ When the Durable Object status store is configured, status changes and payload e
 
 If the Durable Object binding is absent, the API continues using the existing D1 fallback. This retry queue does not make D1 and Durable Objects a distributed atomic transaction; failed mirrors remain queued for a later scheduled retry. Firebase continues to receive Published questions only.
 
-## BCS GitHub fallback and database writes
+## BCS quota fallback and Universal database reads
 
-The single runtime GitHub source is `data/bcs_db/dataset/bcs_preliminary_question_bank.json`; no other dataset folder is read. Universal student question reads use Cloudflare D1 first. If D1 reads fail, including the daily row-read quota limit, the Worker reads this canonical JSON directly. The GitHub fallback does not make a Firestore query, so it remains available while the Firebase Firestore quota is exhausted.
+The single runtime GitHub source is `data/bcs_db/dataset/bcs_preliminary_question_bank.json`; no other dataset folder is read. Student-facing published question reads follow this order:
 
-Only dataset rows whose synchronized `status` is exactly `published` are exposed. Draft, Review, missing-status, and deleted rows remain hidden. Canonical `q_<sha256>` IDs are derived from the same normalized question/options identity used by the Universal importer, so IDs remain stable without a D1 lookup. Repeated exam appearances are grouped under one canonical question ID and preserve their exam history. Question-list responses never include answer keys.
+1. Firebase Firestore is the primary read source.
+2. A confirmed Firestore quota exhaustion (`429` / `RESOURCE_EXHAUSTED`) switches the request to Cloudflare D1.
+3. If D1 is also unavailable or its daily row-read quota is exhausted, Universal BCS reads use the canonical GitHub JSON directly. The GitHub fallback makes no Firestore query.
 
-For Universal BCS answer-key lookup and answer checking, the Worker tries the published D1 payload first and then the published GitHub JSON row. The answer is returned only when the canonical JSON status is `published` and the correct option is valid. Existing Firebase answer fallback remains available after the GitHub path for compatibility. Admin edits, Review decisions, and Publish actions remain writes to D1 `universal_*` tables. The scheduled Worker continues syncing status changes from D1 to the canonical GitHub JSON with versioned retries; published Universal records are also mirrored to Firebase every 15 minutes.
+Ordinary Firebase permission, authentication, malformed-request, or network errors are not treated as quota exhaustion and do not silently switch data sources. Firebase Auth token validation remains required for student access.
 
-When D1 is unavailable, Dashboard fallback reports the Published Universal question count and canonical subject count from GitHub JSON. D1-only Draft/Review, model-test, notice, and circular counts are explicitly marked unavailable rather than guessed. The only GitHub write-back is a versioned, retryable update of the `status` field; question text, options, answers, explanations, images, exam history, and taxonomy are never changed by status synchronization.
+Only GitHub dataset rows whose synchronized `status` is exactly `published` are exposed. Draft, Review, missing-status, and deleted rows remain hidden. Canonical `q_<sha256>` IDs are derived from the same normalized question/options identity used by the Universal importer, so IDs remain stable without a D1 lookup. Repeated exam appearances are grouped under one canonical question ID and preserve their exam history. Question-list responses never include answer keys.
+
+Universal BCS answer-key lookup and answer checking use the same Firebase → D1 → GitHub fallback order. The answer is returned only for a Published question with a valid correct option. Admin edits, Review decisions, and Publish actions remain writes to D1 `universal_*` tables. The scheduled Worker mirrors Published Universal records to Firebase and synchronizes versioned status changes to the canonical GitHub JSON with retries.
+
+When both Firebase and D1 are unavailable, Dashboard fallback reports the Published Universal question count and canonical subject count from GitHub JSON. D1-only Draft/Review, model-test, notice, and circular counts are explicitly marked unavailable rather than guessed. GitHub status synchronization changes only the `status` field; question text, options, answers, explanations, images, exam history, and taxonomy are not changed.
