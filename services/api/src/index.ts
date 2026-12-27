@@ -127,9 +127,10 @@ function decodeFirestoreFields(fields:any):any{
 }
 async function publicContentListRequest(req:Request,env:Env){
  const b=await body(req),collection=String(b.collection||"");
- if(!["jobCirculars","notices"].includes(collection))return respond(req,{success:false,message:"কনটেন্টের ধরন সঠিক নয়।"},400);
+ if(!["jobCirculars","notices","modelTests"].includes(collection))return respond(req,{success:false,message:"কনটেন্টের ধরন সঠিক নয়।"},400);
  try{
   await ensureContentSchema(env);
+  if(collection==="modelTests"){const state=await env.CONTENT_DB.prepare("SELECT complete FROM dashboard_content_sync_state WHERE collection_name=?").bind(collection).first<{complete:number}>();if(Number(state?.complete)!==1)return respond(req,{success:false,message:"Model Test-এর D1 ব্যাকফিল সম্পূর্ণ নয়।"},503)}
   const result=await env.CONTENT_DB.prepare("SELECT document_id,payload_json FROM dashboard_content_items WHERE collection_name=? AND status='published' ORDER BY updated_at DESC LIMIT 100").bind(collection).all<any>();
   const items=(result.results||[]).map((row:any)=>{let payload:any={};try{payload=JSON.parse(row.payload_json)}catch{return null}const data=payload?.fields?decodeFirestoreFields(payload.fields):payload;return {id:String(row.document_id),...data,status:"published"}}).filter(Boolean);
   return respond(req,{success:true,source:"cloudflare-d1",items});
@@ -580,7 +581,16 @@ async function d1ModelTest(env:Env,testId:string){
  if(Number(state?.complete)!==1)return null;
  const row=await env.CONTENT_DB.prepare("SELECT payload_json,status FROM dashboard_content_items WHERE collection_name='modelTests' AND document_id=?").bind(testId).first<{payload_json:string;status:string}>();
  if(!row||row.status!=="published")return null;
- const p=JSON.parse(row.payload_json);return {fields:p?.fields||p||{}};
+ const p=JSON.parse(row.payload_json),raw=p?.fields||p||{},fields:any={};
+ for(const [k,v] of Object.entries(raw) as [string,any][]){
+  if(v&&typeof v==="object"&&("stringValue" in v||"integerValue" in v||"arrayValue" in v||"mapValue" in v||"booleanValue" in v)){fields[k]=v;continue}
+  if(typeof v==="string")fields[k]={stringValue:v};
+  else if(typeof v==="number")fields[k]={integerValue:String(v)};
+  else if(typeof v==="boolean")fields[k]={booleanValue:v};
+  else if(Array.isArray(v))fields[k]={arrayValue:{values:v.map((x:any)=>typeof x==="string"?{stringValue:x}:typeof x==="number"?{integerValue:String(x)}:{mapValue:{fields:{}}})}};
+  else if(v&&typeof v==="object")fields[k]={mapValue:{fields:Object.fromEntries(Object.entries(v).map(([a,z]:[string,any])=>[a,typeof z==="string"?{stringValue:z}:typeof z==="number"?{integerValue:String(z)}:typeof z==="boolean"?{booleanValue:z}:{nullValue:null}]))}};
+ }
+ return {fields};
 }
 async function d1ModelSession(env:Env,uid:string,testId:string){
  await ensureContentSchema(env);
