@@ -1562,7 +1562,7 @@ async function universalReviewRequest(req:Request,env:Env){
    if(!record.deleted&&String(record.status)==="published")merged.set(String(record.id),{id:String(record.id),payload:record.payload||{},status:"published",version:Number(record.version||0),updatedAt:String(record.updatedAt||""),source:"GitHub Master Dataset"});
   }
   if(env.UNIVERSAL_STATUS){let cursor="",pages=0;try{do{
-   const page=await universalStatusCall(env,"/records?status=published&limit=100&after="+encodeURIComponent(cursor));
+   const page=await universalStatusCall(env,"/records?status=draft,review,published&limit=100&after="+encodeURIComponent(cursor));
    for(const record of page.items||[]){const id=String(record.id||""),prior=merged.get(id);if(!id)continue;if(record.deleted||record.status!=="published"){merged.delete(id);continue}
     if(!prior||Number(record.version||0)>Number(prior.version||0)||(Number(record.version||0)===Number(prior.version||0)&&String(record.updatedAt||"")>String(prior.updatedAt||"")))merged.set(id,{id,payload:record.payload||{},status:"published",version:Number(record.version||0),updatedAt:String(record.updatedAt||""),source:"Durable Object overlay"});
    }const next=page.nextCursor||"";if(!next||next===cursor||!(page.items||[]).length)break;cursor=next;pages++;
