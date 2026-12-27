@@ -70,10 +70,12 @@ export class UniversalStatusStore {
     // Serialize idempotency, version comparison, record write and outbox enqueue.
     // Without one storage transaction, two requests can both read the same version
     // and overwrite each other even though both supplied expectedVersion.
-    const outcome=await this.state.storage.transaction(async txn=>{
-     const idemKey="idem:"+mutationId,priorResult=await txn.get(idemKey);
+    const outcome=await this.state.storage.transaction(async ()=>{
+     // SQLite-backed Durable Objects include direct storage calls in the active transaction.
+     const storage=this.state.storage;
+     const idemKey="idem:"+mutationId,priorResult=await storage.get(idemKey);
      if(priorResult)return {kind:"replayed",result:priorResult};
-     const existing=await txn.get<UniversalStatusRecord>(this.key(id));
+     const existing=await storage.get<UniversalStatusRecord>(this.key(id));
      if(body.expectedVersion!==undefined&&Number(body.expectedVersion)!==(existing?.version||0))return {kind:"conflict",version:existing?.version||0};
      if(!existing&&url.pathname!=="/record")return {kind:"missing"};
      const now=new Date().toISOString(),next:UniversalStatusRecord={
@@ -81,12 +83,12 @@ export class UniversalStatusStore {
       status:url.pathname==="/status"?body.status!:(url.pathname==="/record"?(body.status||existing?.status||"draft"):(existing?.status||"draft")),
       version:(existing?.version||0)+1,updatedAt:now,updatedBy:String(body.updatedBy||"system"),deleted:url.pathname==="/delete"
      };
-     const sequence=(await txn.get<number>("meta:sequence")||0)+1;
+     const sequence=(await storage.get<number>("meta:sequence")||0)+1;
      const event={sequence,mutationId,operation:url.pathname.slice(1),id,version:next.version,status:next.status,updatedAt:now,updatedBy:next.updatedBy};
      const result={record:next,sequence};
      const writes:Record<string,unknown>={[this.key(id)]:next,[idemKey]:result,["meta:sequence"]:sequence,["event:"+sequence]:event};
      writes["outbox:d1:"+id]={store:"d1",id,payload:next.payload,status:next.status,deleted:next.deleted===true,syncGitHub:body.syncGitHub!==false,version:next.version,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now};
-     await txn.put(writes);
+     await storage.put(writes);
      return {kind:"saved",result};
     });
     if(outcome.kind==="replayed")return this.out({success:true,replayed:true,...(outcome.result as object)});
