@@ -48,3 +48,32 @@ test("unmatched non-delete source references are conflicts", () => {
   const result = applyUniversalGitHubStatus(dataset, [item("q_missing", "published", "2026-12-27T00:00:00.000Z")]);
   assert.equal(result.conflictIds.has("q_missing"), true);
 });
+
+test("duplicate GitHub delivery is idempotent and preserves canonical counts", () => {
+  const dataset = {
+    metadata: { total_questions: 1 },
+    exams: [{ slug: "10th_bcs", actual_questions: 1 }],
+    questions: [{ exam_slug: "10th_bcs", question_number: 5, question: "Q", status: "draft" }]
+  };
+  const delivery = [item("q_repeat", "published", "2026-12-27T00:00:00.000Z", 3)];
+  const first = applyUniversalGitHubStatus(dataset, delivery);
+  const snapshot = JSON.stringify(dataset);
+  const second = applyUniversalGitHubStatus(dataset, delivery);
+  assert.equal(first.appliedIds.has("q_repeat"), true);
+  assert.equal(second.appliedIds.has("q_repeat"), true);
+  assert.equal(second.changed, false);
+  assert.equal(JSON.stringify(dataset), snapshot);
+  assert.equal(dataset.metadata.total_questions, 1);
+  assert.equal(dataset.exams[0].actual_questions, 1);
+});
+
+test("same timestamp deliveries use the highest version deterministically", () => {
+  const dataset = { questions: [{ exam_slug: "10th_bcs", question_number: 5, question: "Q" }] };
+  const result = applyUniversalGitHubStatus(dataset, [
+    item("q_version_2", "published", "2026-12-27T00:00:00.000Z", 2),
+    item("q_version_3", "review", "2026-12-27T00:00:00.000Z", 3)
+  ]);
+  assert.equal(dataset.questions[0].status, "review");
+  assert.equal(result.appliedIds.has("q_version_2"), true);
+  assert.equal(result.appliedIds.has("q_version_3"), true);
+});
