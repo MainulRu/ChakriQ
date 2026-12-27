@@ -1253,13 +1253,9 @@ async function universalReviewRequest(req:Request,env:Env){
     return respond(req,{success:false,message:"Status Store-এ যাচাইয়ের তথ্য সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503);
    }
   }
-  const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET payload_json=?,updated_at=? WHERE id=? AND status='published'").bind(JSON.stringify(payload),updatedAt,id).run();
-  if(!Number(result.meta?.changes||0)){
-   const current=await env.CONTENT_DB.prepare("SELECT status FROM universal_questions WHERE id=?").bind(id).first<{status:string}>();
-   if(current?.status!=="published")return respond(req,{success:false,message:"প্রকাশিত প্রশ্নটি পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
-  }
-  await enqueueUniversalGitHubStatus(env,id,"published",updatedAt,payload);
-  await env.CONTENT_DB.prepare("INSERT INTO universal_firebase_sync(id,status,attempts,last_error,next_attempt_at,updated_at) VALUES(?,'pending',0,NULL,?,?) ON CONFLICT(id) DO UPDATE SET status='pending',last_error=NULL,next_attempt_at=excluded.next_attempt_at,updated_at=excluded.updated_at").bind(id,updatedAt,updatedAt).run();
+  try{await env.CONTENT_DB.prepare("UPDATE universal_questions SET payload_json=?,updated_at=? WHERE id=? AND status='published'").bind(JSON.stringify(payload),updatedAt,id).run()}catch(error){console.error("Universal published verification D1 mirror deferred",id,error)}
+  try{await enqueueUniversalGitHubStatus(env,id,"published",updatedAt,payload)}catch(error){console.error("Universal published verification GitHub enqueue deferred",id,error)}
+  try{await env.CONTENT_DB.prepare("INSERT INTO universal_firebase_sync(id,status,attempts,last_error,next_attempt_at,updated_at) VALUES(?,'pending',0,NULL,?,?) ON CONFLICT(id) DO UPDATE SET status='pending',last_error=NULL,next_attempt_at=excluded.next_attempt_at,updated_at=excluded.updated_at").bind(id,updatedAt,updatedAt).run()}catch(error){console.error("Universal published verification Firebase queue deferred",id,error)}
   let firebaseSync:any={status:"pending"};
   try{firebaseSync=await syncUniversalPublishedToFirebase(env,1)}catch(error){console.error("Universal Firebase sync deferred",id,error);firebaseSync={status:"pending",message:error instanceof Error?error.message:String(error)}}
   return respond(req,{success:true,id,verificationStatus:"verified",statusStoreSync:env.UNIVERSAL_STATUS?"synced":"not_configured",firebaseSync});
@@ -1288,13 +1284,9 @@ async function universalReviewRequest(req:Request,env:Env){
     return respond(req,{success:false,message:"Status Store-এ প্রকাশের অবস্থা সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন; D1 status অপরিবর্তিত রাখা হয়েছে।"},503);
    }
   }
-  const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET status='published',updated_at=? WHERE id=? AND status IN ('draft','review')").bind(publishedAt,id).run();
-  if(!Number(result.meta?.changes||0)){
-   const current=await env.CONTENT_DB.prepare("SELECT status FROM universal_questions WHERE id=?").bind(id).first<{status:string}>();
-   if(current?.status!=="published")return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
-  }
-  await enqueueUniversalGitHubStatus(env,id,"published",publishedAt,payload);
-  await env.CONTENT_DB.prepare("INSERT INTO universal_firebase_sync(id,status,attempts,last_error,next_attempt_at,updated_at) VALUES(?,'pending',0,NULL,?,?) ON CONFLICT(id) DO UPDATE SET status='pending',last_error=NULL,next_attempt_at=excluded.next_attempt_at,updated_at=excluded.updated_at").bind(id,publishedAt,publishedAt).run();
+  try{await env.CONTENT_DB.prepare("UPDATE universal_questions SET status='published',updated_at=? WHERE id=? AND status IN ('draft','review')").bind(publishedAt,id).run()}catch(error){console.error("Universal publish D1 mirror deferred",id,error)}
+  try{await enqueueUniversalGitHubStatus(env,id,"published",publishedAt,payload)}catch(error){console.error("Universal publish GitHub enqueue deferred",id,error)}
+  try{await env.CONTENT_DB.prepare("INSERT INTO universal_firebase_sync(id,status,attempts,last_error,next_attempt_at,updated_at) VALUES(?,'pending',0,NULL,?,?) ON CONFLICT(id) DO UPDATE SET status='pending',last_error=NULL,next_attempt_at=excluded.next_attempt_at,updated_at=excluded.updated_at").bind(id,publishedAt,publishedAt).run()}catch(error){console.error("Universal publish Firebase queue deferred",id,error)}
   let firebaseSync:any={status:"pending"};
   try{firebaseSync=await syncUniversalPublishedToFirebase(env,1)}catch(error){console.error("Universal Firebase sync deferred",id,error);firebaseSync={status:"pending",message:error instanceof Error?error.message:String(error)}}
   return respond(req,{success:true,id,status:"published",firebaseSync});
