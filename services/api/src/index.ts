@@ -872,7 +872,7 @@ async function universalReviewRequest(req:Request,env:Env){
  if(!actor)return respond(req,{success:false,message:"সেশন মেয়াদোত্তীর্ণ।"},401);
  if(!actor.admin)return respond(req,{success:false,message:"প্রশ্ন পর্যালোচনার অনুমতি নেই।"},403);
  const b=await body(req);
- if(!["listDrafts","backfillStatusStore","setStatus"].includes(String(b.action)))await ensureUniversalReviewSchema(env.CONTENT_DB);
+ if(!["listDrafts","backfillStatusStore","setStatus","retryStatusMirror"].includes(String(b.action)))await ensureUniversalReviewSchema(env.CONTENT_DB);
  const {listReviewQueue,decideReviewItem}=await import("../../../database/universal/review-service.mjs");
  const authorize=async()=>actor.admin===true;
  if(b.action==="list"){
