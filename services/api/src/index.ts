@@ -1513,10 +1513,8 @@ async function syncUniversalReviewGitHubOutbox(env:Env,limit=25){
 }
 async function readUniversalAdminQuestion(env:Env,id:string,statuses:("draft"|"review"|"published")[]=["draft","review"]){
  let masterRecord:any=null;
- try{
-  const snapshot=await readUniversalGitHubAdminSnapshot(env);
-  if(!snapshot.sourceMissing)masterRecord=(snapshot.questions||[]).find((item:any)=>String(item.id)===id)||null;
- }catch(error){console.error("Universal GitHub Master question read deferred",id,error)}
+ const snapshot=await readUniversalGitHubAdminSnapshot(env);
+ if(!snapshot.sourceMissing)masterRecord=(snapshot.questions||[]).find((item:any)=>String(item.id)===id)||null;
  let selected=masterRecord;
  if(env.UNIVERSAL_STATUS){
   try{
@@ -1524,20 +1522,8 @@ async function readUniversalAdminQuestion(env:Env,id:string,statuses:("draft"|"r
    if(record&&(!selected||Number(record.version||0)>Number(selected.version||0)||(Number(record.version||0)===Number(selected.version||0)&&String(record.updatedAt||"")>String(selected.updatedAt||""))))selected=record;
   }catch(error){console.error("Universal Durable Object question overlay deferred",id,error)}
  }
- if(selected){
-  if(selected.deleted||!statuses.includes(selected.status))return null;
-  return {id:String(selected.id||id),payload_json:JSON.stringify(selected.payload??{}),status:String(selected.status),created_at:String(selected.updatedAt||""),updated_at:String(selected.updatedAt||""),statusRecord:selected===masterRecord?null:selected,statusSource:selected===masterRecord?"github":"durable-object"};
- }
- try{
-  await ensureUniversalReviewSchema(env.CONTENT_DB);
-  const placeholders=statuses.map(()=>"?").join(",");
-  const row=await env.CONTENT_DB.prepare("SELECT payload_json,status,created_at,updated_at FROM universal_questions WHERE id=? AND status IN ("+placeholders+")").bind(id,...statuses).first<any>();
-  if(row)return {...row,statusRecord:null,statusSource:"d1"};
- }catch(error){
-  if(!env.UNIVERSAL_STATUS)throw error;
-  console.error("Universal Admin D1 read deferred",id,error);
- }
- return null;
+ if(!selected||selected.deleted||!statuses.includes(selected.status))return null;
+ return {id:String(selected.id||id),payload_json:JSON.stringify(selected.payload??{}),status:String(selected.status),created_at:String(selected.updatedAt||""),updated_at:String(selected.updatedAt||""),statusRecord:selected===masterRecord?null:selected,statusSource:selected===masterRecord?"github":"durable-object"};
 }
 async function universalReviewRequest(req:Request,env:Env){
  const idToken=bearerToken(req.headers.get("Authorization")||"");
@@ -1617,6 +1603,7 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="updateDraft"){
   const id=String(b.id||"");
   if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
+  if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"GitHub Admin Status Store এখনো চালু হয়নি।"},503);
   const row=await readUniversalAdminQuestion(env,id,["draft","review"]);
   if(!row)return respond(req,{success:false,message:"প্রশ্নটি Draft/Review তালিকায় নেই।"},404);
   let prior:any;try{prior=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
@@ -1627,35 +1614,22 @@ async function universalReviewRequest(req:Request,env:Env){
   const normalized=(value:string)=>String(value).normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase();
   const sortedOptions=["A","B","C","D"].map(k=>normalized(payload.options[k])).sort();
   const identityHash=await hash(JSON.stringify([normalized(payload.question),sortedOptions])),nextId="q_"+identityHash,updatedAt=new Date().toISOString();
-  let duplicate:any=null;
-  try{duplicate=await env.CONTENT_DB.prepare("SELECT id FROM universal_questions WHERE identity_hash=? AND id<>?").bind(identityHash,id).first<{id:string}>()}catch(error){if(!env.UNIVERSAL_STATUS)throw error;console.error("Universal duplicate D1 lookup deferred",id,error)}
-  if(!duplicate&&env.UNIVERSAL_STATUS&&nextId!==id){const target=await universalStatusCall(env,"/record?id="+encodeURIComponent(nextId));if(target.record&&!target.record.deleted)duplicate={id:nextId}}
-  if(duplicate)return respond(req,{success:false,message:"এই প্রশ্ন ও অপশন Universal DB-তে আগে থেকেই আছে। সম্ভাব্য ডুপ্লিকেট হিসেবে সংরক্ষণ করা হয়নি।"},409);
+  if(nextId!==id){
+   const snapshot=await readUniversalGitHubAdminSnapshot(env);
+   const duplicate=(snapshot.questions||[]).find((item:any)=>String(item.id)===nextId&&!item.deleted&&["draft","review","published"].includes(String(item.status)));
+   const target=await universalStatusCall(env,"/record?id="+encodeURIComponent(nextId));
+   if(duplicate||target.record&&!target.record.deleted)return respond(req,{success:false,message:"এই প্রশ্ন ও অপশন Universal DB-তে আগে থেকেই আছে। সম্ভাব্য ডুপ্লিকেট হিসেবে সংরক্ষণ করা হয়নি।"},409);
+  }
   payload.id=nextId;payload.status=row.status;
-  let priorStatusRecord:any=null;
-  if(env.UNIVERSAL_STATUS){
-   try{
-    priorStatusRecord=await ensureUniversalStatusRecord(env,id,prior,row.status as any,row.updated_at,actor.uid);
-    if(priorStatusRecord?.record?.status==="published")return respond(req,{success:false,message:"প্রশ্নটি Status Store-এ ইতিমধ্যে প্রকাশিত; Draft হিসেবে সম্পাদনা করা যাবে না।"},409);
-    if(universalStatusPayloadIsStale(priorStatusRecord?.record,prior,row.updated_at,row.status))return respond(req,{success:false,message:"Status Store-এ প্রশ্নটির নতুন সংস্করণ আছে। তালিকা রিফ্রেশ করে আবার সম্পাদনা করুন।"},409);
-    if(nextId===id){
-     await universalStatusCall(env,"/record","POST",{id,payload,status:row.status,mutationId:crypto.randomUUID(),expectedVersion:Number(priorStatusRecord?.record?.version||0),updatedBy:actor.uid});
-    }else{
-     const target=await ensureUniversalStatusRecord(env,nextId,payload,row.status as any,updatedAt,actor.uid);
-     if(target?.record?.status==="published")return respond(req,{success:false,message:"একই পরিচয়ের প্রশ্নটি Status Store-এ ইতিমধ্যে প্রকাশিত আছে।"},409);
-     await universalStatusCall(env,"/record","POST",{id:nextId,payload,status:row.status,mutationId:crypto.randomUUID(),expectedVersion:Number(target?.record?.version||0),updatedBy:actor.uid});
-    }
-   }catch(error){console.error("Universal draft status-store update deferred",id,error);return respond(req,{success:false,message:"Status Store-এ সম্পাদনা সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
-  }
-  let d1Sync="synced";
-  try{const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET id=?,identity_hash=?,payload_json=?,updated_at=? WHERE id=? AND status IN ('draft','review') AND updated_at=?").bind(nextId,identityHash,JSON.stringify(payload),updatedAt,id,row.updated_at).run();if(!Number(result.meta?.changes||0)&&row.statusSource==="d1")return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);if(!Number(result.meta?.changes||0))d1Sync="pending"}catch(error){d1Sync="pending";console.error("Universal draft D1 mirror deferred",id,error)}
-  if(nextId!==id){try{await env.CONTENT_DB.prepare("UPDATE universal_github_sync SET status='synced',last_error='Superseded by edited question ID',updated_at=? WHERE id=? AND status IN ('pending','retry','failed','conflict')").bind(updatedAt,id).run()}catch(error){d1Sync="pending";console.error("Universal old GitHub queue cleanup deferred",id,error)}}
-  try{await enqueueUniversalGitHubStatus(env,nextId,row.status as any,updatedAt,payload)}catch(error){d1Sync="pending";console.error("Universal GitHub status enqueue deferred",nextId,error)}
-  if(env.UNIVERSAL_STATUS&&nextId!==id){
-   try{await universalStatusCall(env,"/delete","POST",{id,mutationId:crypto.randomUUID(),expectedVersion:Number(priorStatusRecord?.record?.version||0),updatedBy:actor.uid})}
-   catch(error){console.error("Old Universal draft ID cleanup deferred",id,error)}
-  }
-  return respond(req,{success:true,id:nextId,previousId:id,status:row.status,statusStoreSync:env.UNIVERSAL_STATUS?"queued":"not_configured",d1Sync});
+  try{
+   const priorStatusRecord=await ensureUniversalStatusRecord(env,id,prior,row.status as any,row.updated_at,actor.uid);
+   if(priorStatusRecord?.record?.status==="published")return respond(req,{success:false,message:"প্রশ্নটি ইতিমধ্যে প্রকাশিত; Draft হিসেবে সম্পাদনা করা যাবে না।"},409);
+   if(universalStatusPayloadIsStale(priorStatusRecord?.record,prior,row.updated_at,row.status))return respond(req,{success:false,message:"প্রশ্নটির নতুন সংস্করণ আছে। তালিকা রিফ্রেশ করে আবার সম্পাদনা করুন।"},409);
+   const target=nextId===id?priorStatusRecord:await ensureUniversalStatusRecord(env,nextId,payload,row.status as any,updatedAt,actor.uid);
+   await universalStatusCall(env,"/record","POST",{id:nextId,payload,status:row.status,mutationId:crypto.randomUUID(),expectedVersion:Number(target?.record?.version||0),updatedBy:actor.uid});
+   if(nextId!==id)await universalStatusCall(env,"/delete","POST",{id,mutationId:crypto.randomUUID(),expectedVersion:Number(priorStatusRecord?.record?.version||0),updatedBy:actor.uid});
+  }catch(error){console.error("Universal GitHub draft update failed",id,error);return respond(req,{success:false,message:"GitHub Status Store-এ সম্পাদনা সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
+  return respond(req,{success:true,id:nextId,previousId:id,status:row.status,statusStore:"GitHub/Durable Object",githubSync:"queued"});
  }
  if(b.action==="setStatus"){
   const id=String(b.id||""),status=String(b.status||"");
@@ -1697,25 +1671,22 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="deleteDraft"){
   const id=String(b.id||"");
   if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
+  if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"GitHub Admin Status Store এখনো চালু হয়নি।"},503);
   const row=await readUniversalAdminQuestion(env,id,["draft","review"]);
   if(!row)return respond(req,{success:false,message:"প্রশ্নটি Draft/Review তালিকায় নেই।"},404);
-  let deletePayload:any;try{deletePayload=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
-  if(env.UNIVERSAL_STATUS){
-   try{
-    const current=await ensureUniversalStatusRecord(env,id,deletePayload,row.status as any,row.updated_at,actor.uid);
-    if(current?.record?.status==="published")return respond(req,{success:false,message:"প্রকাশিত প্রশ্ন মুছে ফেলা যাবে না।"},409);
-    if(universalStatusPayloadIsStale(current?.record,deletePayload,row.updated_at,row.status))return respond(req,{success:false,message:"প্রশ্নটির নতুন সংস্করণ আছে। তালিকা রিফ্রেশ করে আবার মুছুন।"},409);
-    await universalStatusCall(env,"/delete","POST",{id,mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid});
-   }catch(error){console.error("Universal draft delete status-store failed",id,error);return respond(req,{success:false,message:"Status Store-এ মুছে ফেলার অনুরোধ সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
-  }
-  let d1Sync="synced";
-  try{const result=await env.CONTENT_DB.prepare("DELETE FROM universal_questions WHERE id=? AND status IN ('draft','review') AND updated_at=?").bind(id,row.updated_at).run();if(!Number(result.meta?.changes||0)&&row.statusSource==="d1")return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);if(!Number(result.meta?.changes||0))d1Sync="pending"}catch(error){d1Sync="pending";console.error("Universal draft D1 delete deferred",id,error)}
-  try{await enqueueUniversalGitHubStatus(env,id,"deleted",new Date().toISOString(),deletePayload)}catch(error){d1Sync="pending";console.error("Universal deleted GitHub enqueue deferred",id,error)}
-  return respond(req,{success:true,id,deleted:true,d1Sync});
+  let payload:any;try{payload=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
+  try{
+   const current=await ensureUniversalStatusRecord(env,id,payload,row.status as any,row.updated_at,actor.uid);
+   if(current?.record?.status==="published")return respond(req,{success:false,message:"প্রকাশিত প্রশ্ন মুছে ফেলা যাবে না।"},409);
+   if(universalStatusPayloadIsStale(current?.record,payload,row.updated_at,row.status))return respond(req,{success:false,message:"প্রশ্নটির নতুন সংস্করণ আছে। রিফ্রেশ করে আবার মুছুন।"},409);
+   await universalStatusCall(env,"/delete","POST",{id,mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid});
+  }catch(error){console.error("Universal GitHub draft delete failed",id,error);return respond(req,{success:false,message:"GitHub Status Store-এ মুছে ফেলার অনুরোধ সংরক্ষণ করা যায়নি।"},503)}
+  return respond(req,{success:true,id,deleted:true,statusStore:"GitHub/Durable Object",githubSync:"queued"});
  }
  if(b.action==="verifyDraft"){
   const id=String(b.id||"");
   if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
+  if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"GitHub Admin Status Store এখনো চালু হয়নি।"},503);
   const row=await readUniversalAdminQuestion(env,id,["draft","review"]);
   if(!row)return respond(req,{success:false,message:"Draft/Review প্রশ্নটি পাওয়া যায়নি।"},404);
   let payload:any;try{payload=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
@@ -1723,18 +1694,13 @@ async function universalReviewRequest(req:Request,env:Env){
   if(!mapped.question.trim()||!mapped.subjectId.trim()||!mapped.chapter.trim()||!["A","B","C","D"].includes(String(payload?.answer||""))||!["A","B","C","D"].every(k=>String(options[k]||"").trim()))return respond(req,{success:false,message:"মানব যাচাইয়ের আগে প্রশ্ন, বিষয়, অধ্যায়, চারটি অপশন ও সঠিক উত্তর পূরণ করুন।"},422);
   payload.subjectName=String(payload.subjectName||mapped.subjectName);payload.chapter=String(payload.chapter||payload.subjectBn||mapped.chapter);
   payload.verificationStatus="verified";payload.verifiedBy=actor.uid;payload.verifiedAt=new Date().toISOString();payload.reviewedBy=actor.uid;payload.reviewedAt=payload.verifiedAt;
-  if(env.UNIVERSAL_STATUS){
-   try{
-    const current=await ensureUniversalStatusRecord(env,id,JSON.parse(row.payload_json),row.status as any,row.updated_at,actor.uid);
-    if(current?.record?.status==="published")return respond(req,{success:false,message:"প্রশ্নটি Status Store-এ প্রকাশিত; Draft যাচাইয়ের পরিবর্তে Published verification ব্যবহার করুন।"},409);
-    if(universalStatusPayloadIsStale(current?.record,JSON.parse(row.payload_json),row.updated_at,row.status))return respond(req,{success:false,message:"Status Store-এ প্রশ্নটির নতুন সংস্করণ আছে। তালিকা রিফ্রেশ করে আবার যাচাই করুন।"},409);
-    await universalStatusCall(env,"/record","POST",{id,payload,status:row.status,mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid});
-   }catch(error){console.error("Universal draft verification status-store update failed",id,error);return respond(req,{success:false,message:"Status Store-এ যাচাইয়ের তথ্য সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
-  }
-  let d1Sync="synced";
-  try{const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET payload_json=?,updated_at=? WHERE id=? AND status IN ('draft','review') AND updated_at=?").bind(JSON.stringify(payload),payload.verifiedAt,id,row.updated_at).run();if(!Number(result.meta?.changes||0)&&row.statusSource==="d1")return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);if(!Number(result.meta?.changes||0))d1Sync="pending"}catch(error){d1Sync="pending";console.error("Universal draft verification D1 mirror deferred",id,error)}
-  try{await enqueueUniversalGitHubStatus(env,id,row.status as any,payload.verifiedAt,payload)}catch(error){d1Sync="pending";console.error("Universal verified GitHub enqueue deferred",id,error)}
-  return respond(req,{success:true,id,verificationStatus:"verified",d1Sync});
+  try{
+   const current=await ensureUniversalStatusRecord(env,id,JSON.parse(row.payload_json),row.status as any,row.updated_at,actor.uid);
+   if(current?.record?.status==="published")return respond(req,{success:false,message:"প্রশ্নটি প্রকাশিত; Draft verification ব্যবহার করা যাবে না।"},409);
+   if(universalStatusPayloadIsStale(current?.record,JSON.parse(row.payload_json),row.updated_at,row.status))return respond(req,{success:false,message:"প্রশ্নটির নতুন সংস্করণ আছে। রিফ্রেশ করে আবার যাচাই করুন।"},409);
+   await universalStatusCall(env,"/record","POST",{id,payload,status:row.status,mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid});
+  }catch(error){console.error("Universal GitHub draft verification failed",id,error);return respond(req,{success:false,message:"GitHub Status Store-এ যাচাইয়ের তথ্য সংরক্ষণ করা যায়নি।"},503)}
+  return respond(req,{success:true,id,verificationStatus:"verified",statusStore:"GitHub/Durable Object",githubSync:"queued"});
  }
  if(b.action==="verifyPublished"){
   const id=String(b.id||"");
