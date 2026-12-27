@@ -727,9 +727,12 @@ async function checkAnswer(req:Request,env:Env){
   const b=await body(req),id=String(b.questionId||""),selected=String(b.selectedOption||""),attemptId=String(b.attemptId||crypto.randomUUID());
   if(!/^[A-Za-z0-9_-]{1,150}$/.test(id)||!["A","B","C","D"].includes(selected)||!/^[A-Za-z0-9_-]{16,80}$/.test(attemptId))return respond(req,{success:false,message:"প্রশ্ন, উত্তর বা attempt ID সঠিক নয়।"},400);
   stage="practice-attempt-idempotency-check";
+  await schema(env.OTP_DB);
+  const d1Previous=await env.OTP_DB.prepare("SELECT question_id,selected_option,correct_option,is_correct FROM mcq_practice_attempts WHERE id=? AND uid=?").bind(attemptId,who.uid).first<any>();
+  if(d1Previous){if(String(d1Previous.question_id)!==id||String(d1Previous.selected_option)!==selected)return respond(req,{success:false,message:"এই attempt ID অন্য উত্তরের জন্য ব্যবহৃত হয়েছে।"},409);return respond(req,{success:true,isCorrect:Number(d1Previous.is_correct)===1,correctOption:String(d1Previous.correct_option||""),historyStore:"cloudflare",attemptId})}
   let previous:any=null;
   try{previous=await firestoreGet(env,"users/"+encodeURIComponent(who.uid)+"/practiceAttempts/"+encodeURIComponent(attemptId))}
-  catch(error){if(!(error instanceof Error)||error.message!=="FIRESTORE_READ_FAILED:429")throw error;await schema(env.OTP_DB);const saved=await env.OTP_DB.prepare("SELECT question_id,selected_option,correct_option,is_correct FROM mcq_practice_attempts WHERE id=? AND uid=?").bind(attemptId,who.uid).first<any>();if(saved){if(String(saved.question_id)!==id||String(saved.selected_option)!==selected)return respond(req,{success:false,message:"এই attempt ID অন্য উত্তরের জন্য ব্যবহৃত হয়েছে।"},409);return respond(req,{success:true,isCorrect:Number(saved.is_correct)===1,correctOption:String(saved.correct_option||""),historyStore:"cloudflare",attemptId})}}
+  catch(error){if(!(error instanceof Error)||error.message!=="FIRESTORE_READ_FAILED:429")throw error}
   if(previous){if(fsString(previous,"questionId")!==id||fsString(previous,"selectedOption")!==selected)return respond(req,{success:false,message:"এই attempt ID অন্য উত্তরের জন্য ব্যবহৃত হয়েছে।"},409);return respond(req,{success:true,isCorrect:previous.fields?.isCorrect?.booleanValue===true,correctOption:fsString(previous,"correctOption"),historyStore:"firebase",attemptId})}
   stage="question-read";
   let question:any,universalPayload:any=null;
