@@ -853,8 +853,8 @@ async function syncUniversalStatusOutbox(env:Env,limit=25){
     const current=await env.CONTENT_DB.prepare("SELECT status FROM universal_questions WHERE id=?").bind(id).first<{status:string}>();
     if(current&&current.status!==status)throw new Error("D1 status differs from the latest Durable Object status");
    }
-   await universalStatusCall(env,"/outbox/ack","POST",{id,version});
    await universalStatusCall(env,"/replica","POST",{store:"d1",id,version,status,error:""});
+   await universalStatusCall(env,"/outbox/ack","POST",{id,version});
    synced++;
   }catch(error){
    failed++;
