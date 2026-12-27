@@ -66,10 +66,10 @@ export class UniversalStatusStore {
      const id=String(item.id||"");
      if(!/^r_[a-f0-9]{64}$/.test(id)||!["open","resolved","dismissed"].includes(String(item.status||"open")))return this.out({success:false,error:"INVALID_REVIEW_IMPORT_ITEM"},400);
      const key="review:"+id,existing=await this.state.storage.get<any>(key);
-     const record={id,batchId:String(item.batch_id||item.batchId||existing?.batchId||""),questionId:item.question_id??item.questionId??existing?.questionId??null,source:item.source??existing?.source??{},payload:item.payload??existing?.payload??{},reasons:Array.isArray(item.reasons)?item.reasons:(existing?.reasons||[]),status:String(item.status||"open"),createdAt:String(item.created_at||item.createdAt||existing?.createdAt||new Date().toISOString()),updatedAt:String(item.updated_at||item.updatedAt||new Date().toISOString()),reviewedBy:item.reviewedBy||existing?.reviewedBy||null,decision:item.decision||existing?.decision||null};
+     const record={id,batchId:String(item.batch_id||item.batchId||existing?.batchId||""),questionId:item.question_id??item.questionId??existing?.questionId??null,source:item.source??existing?.source??{},payload:item.payload??existing?.payload??{},reasons:Array.isArray(item.reasons)?item.reasons:(existing?.reasons||[]),status:String(item.status||"open"),createdAt:String(item.created_at||item.createdAt||existing?.createdAt||new Date().toISOString()),updatedAt:String(item.updated_at||item.updatedAt||new Date().toISOString()),reviewedBy:item.reviewedBy||existing?.reviewedBy||null,decision:item.decision||existing?.decision||null,version:Number(existing?.version||0)+1};
      if(existing&&String(existing.updatedAt||"")>record.updatedAt){skipped++;continue}
      await this.state.storage.put(key,record);
-     await this.state.storage.put("outbox:github-review:"+id,{id,record,version:Number(existing?.version||0)+1,updatedAt:record.updatedAt,attempts:0,lastError:"",nextAttemptAt:record.updatedAt});
+     await this.state.storage.put("outbox:github-review:"+id,{id,record,version:record.version,updatedAt:record.updatedAt,attempts:0,lastError:"",nextAttemptAt:record.updatedAt});
      imported++;
     }
     if(b.complete===true)await this.state.storage.put("meta:review-backfill-complete",true);
@@ -96,7 +96,7 @@ export class UniversalStatusStore {
      const idemKey="review-idem:"+mutationId,prior=await this.state.storage.get<any>(idemKey);if(prior)return {kind:"replayed",result:prior};
      const key="review:"+id,record=await this.state.storage.get<any>(key);if(!record||record.status!=="open")return {kind:"missing"};
      const now=new Date().toISOString(),status=b.decision==="approve"?"resolved":"dismissed";
-     const next={...record,status,updatedAt:now,reviewedBy:String(b.reviewerId||"admin"),decision:String(b.decision)};
+     const next={...record,status,updatedAt:now,reviewedBy:String(b.reviewerId||"admin"),decision:String(b.decision),version:Number(record.version||1)+1};
      const writes:Record<string,unknown>={[key]:next,[idemKey]:{id,status,questionId:b.decision==="approve"?b.questionId:null},["outbox:github-review:"+id]:{id,record:next,version:Number(record.version||1)+1,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now}};
      if(b.decision==="approve"){
       const questionId=String(b.questionId),questionKey="record:"+questionId,existing=await this.state.storage.get<UniversalStatusRecord>(questionKey);
