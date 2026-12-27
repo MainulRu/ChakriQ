@@ -388,6 +388,8 @@ async function questionAnswerKeyRequest(req:Request,env:Env){
    const universal=await publishedUniversalQuestion(env,id);
    if(universal)return respond(req,{success:true,correctOption:String(universal.answer),source:"cloudflare-d1"});
   }catch(error){console.error("UNIVERSAL_ANSWER_D1_READ_FAILED",error instanceof Error?error.message:String(error))}
+  const githubQuestion=await publishedGitHubUniversalQuestion(id).catch(error=>{console.error("UNIVERSAL_ANSWER_GITHUB_READ_FAILED",error instanceof Error?error.message:String(error));return null});
+  if(githubQuestion)return respond(req,{success:true,correctOption:String(githubQuestion.answer),source:"github-json"});
   const fallback=await publishedFirestoreAnswer(env,id);
   if(!fallback)return respond(req,{success:false,message:"প্রকাশিত প্রশ্নটি পাওয়া যায়নি।"},404);
   return respond(req,{success:true,correctOption:fallback.correct,source:"firebase-fallback"});
@@ -431,6 +433,7 @@ async function checkAnswer(req:Request,env:Env){
   let question:any,universalPayload:any=null;
   if(/^q_[a-f0-9]{64}$/.test(id)){
     try{universalPayload=await publishedUniversalQuestion(env,id)}catch(error){console.error("UNIVERSAL_ANSWER_D1_READ_FAILED",error instanceof Error?error.message:String(error))}
+    if(!universalPayload)universalPayload=await publishedGitHubUniversalQuestion(id).catch(error=>{console.error("UNIVERSAL_CHECK_GITHUB_READ_FAILED",error instanceof Error?error.message:String(error));return null});
     if(universalPayload)question={fields:{status:{stringValue:"published"},answerKeySeparated:{booleanValue:true},subjectId:{stringValue:String(universalPayload.subjectId||"")},chapter:{stringValue:String(universalPayload.chapter||universalPayload.sourceMetadata?.sourceSubjectBn||"")},topicId:{stringValue:String(universalPayload.topicId||"")},subtopicId:{stringValue:String(universalPayload.subtopicId||"")}}};
     else question=await firestoreGet(env,"questions/"+encodeURIComponent(id));
    }else{
@@ -601,12 +604,12 @@ async function adminDashboardStatsRequest(req:Request,env:Env){
  }catch(error){
   console.error("DASHBOARD_D1_READ_FAILED",error instanceof Error?error.message:String(error));
   try{
-   const [dataset,publishedDocs]=await Promise.all([fetchCanonicalBcsDataset(),firestorePublishedQuestionDocs(env)]);
-   const stats:any={dashPublishedQuestions:publishedDocs.length,dashDraftQuestions:null,dashReviewQuestions:null,dashPublishedTests:null,dashDraftTests:null,dashPublishedCirculars:null,dashDraftCirculars:null,dashPublishedNotices:null,dashDraftNotices:null,dashSubjects:dataset.taxonomy.length,dashChapters:null,sourceLabel:"GitHub JSON + Firebase"};
+   const [dataset,index]=await Promise.all([fetchCanonicalBcsDataset(),githubUniversalIndex()]);
+   const stats:any={dashPublishedQuestions:index.rows.length,dashDraftQuestions:null,dashReviewQuestions:null,dashPublishedTests:null,dashDraftTests:null,dashPublishedCirculars:null,dashDraftCirculars:null,dashPublishedNotices:null,dashDraftNotices:null,dashSubjects:dataset.taxonomy.length,dashChapters:null,sourceLabel:"GitHub JSON"};
    return respond(req,{success:true,source:"github-json",stats,unavailable:["Draft/Review (D1 status store unavailable)","মডেল টেস্ট, চাকরির বিজ্ঞপ্তি ও নোটিশ (D1 unavailable)","অধ্যায় গণনা (D1 unavailable)"],message:"D1 পড়া যাচ্ছে না; Published প্রশ্নের সংখ্যা GitHub Dataset-এর synchronized status থেকে দেখানো হচ্ছে।"});
   }catch(fallbackError){
    console.error("DASHBOARD_GITHUB_FALLBACK_FAILED",fallbackError instanceof Error?fallbackError.message:String(fallbackError));
-   return respond(req,{success:false,message:"Dashboard-এর D1 এবং GitHub/Firebase fallback তথ্য পাওয়া যায়নি।"},503);
+   return respond(req,{success:false,message:"Dashboard-এর D1 এবং GitHub JSON fallback তথ্য পাওয়া যায়নি।"},503);
   }
  }
 }
