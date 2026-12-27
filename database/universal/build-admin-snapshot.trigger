@@ -1,1 +1,1 @@
-Ensure GitHub Admin snapshot metadata and review fields match the tested schema.
+Repair the JSON snapshot tail and preserve existing Admin data; normalize schema.
