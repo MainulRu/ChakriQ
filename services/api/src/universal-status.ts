@@ -251,7 +251,7 @@ export class UniversalStatusStore {
     while(items.length<limit&&!exhausted){
      const rows=await this.state.storage.list<any>({prefix:"outbox:firebase:",limit:1000,...(after?{startAfter:after}:{})});
      const entries=[...rows.entries()];if(!entries.length){exhausted=true;break}
-     for(const [key,item] of entries){after=key;if(!item.nextAttemptAt||Date.parse(String(item.nextAttemptAt))<=now)items.push(item);if(items.length>=limit)break}
+     for(const [key,item] of entries){after=key;if(item.status!=="failed"&&(!item.nextAttemptAt||Date.parse(String(item.nextAttemptAt))<=now))items.push(item);if(items.length>=limit)break}
      if(entries.length<1000)exhausted=true;
     }
     return this.out({success:true,items,hasMore:!exhausted});
