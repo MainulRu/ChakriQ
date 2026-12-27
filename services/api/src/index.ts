@@ -854,8 +854,8 @@ async function universalReviewRequest(req:Request,env:Env){
  }
  if(b.action==="listDrafts"){
   const limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):"";
-  const meta=await universalStatusCall(env,"/meta");
-  if(meta.backfillComplete){
+  const meta=env.UNIVERSAL_STATUS?await universalStatusCall(env,"/meta"):null;
+  if(meta?.backfillComplete){
    const page=await universalStatusCall(env,"/records?status=draft,review&limit="+limit+"&after="+encodeURIComponent(after));
    const items=(page.items||[]).map((record:any)=>({id:record.id,payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version}));
    return respond(req,{success:true,items,nextCursor:page.nextCursor,total:Number(meta.counts?.draft||0)+Number(meta.counts?.review||0),statusStore:"Durable Object",backfillComplete:true});
@@ -867,6 +867,7 @@ async function universalReviewRequest(req:Request,env:Env){
   return respond(req,{success:true,items,nextCursor:items.length===limit?items[items.length-1].id:null,total:Number(total?.count||0),statusStore:"D1 (backfill pending)",backfillComplete:false});
  }
  if(b.action==="backfillStatusStore"){
+  if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"Status Store এখনো চালু হয়নি। D1 তালিকা ব্যবহার করুন।"},503);
   const limit=Math.max(1,Math.min(200,Number(b.limit)||100)),meta=await universalStatusCall(env,"/meta"),after=b.after?String(b.after):String(meta.backfillCursor||"");
   if(meta.backfillComplete)return respond(req,{success:true,processed:0,backfillComplete:true,nextCursor:null});
   await ensureUniversalReviewSchema(env.CONTENT_DB);
