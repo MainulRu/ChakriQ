@@ -1,0 +1,31 @@
+name: Build Universal Admin GitHub Master Snapshot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "database/universal/build-admin-snapshot.trigger"
+permissions:
+  contents: write
+concurrency:
+  group: universal-admin-master-snapshot
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Rebuild canonical GitHub Admin snapshot
+        run: node database/universal/build-admin-snapshot.mjs
+      - name: Commit snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/bcs_db/dataset/universal_admin_questions.json
+          git diff --cached --quiet || git commit -m "Build Universal Admin snapshot from canonical BCS dataset"
+          git push
