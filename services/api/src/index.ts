@@ -1088,7 +1088,7 @@ async function universalReviewRequest(req:Request,env:Env){
   }
   await enqueueUniversalGitHubStatus(env,nextId,row.status as any,updatedAt,payload);
   if(env.UNIVERSAL_STATUS&&nextId!==id){
-   try{await universalStatusCall(env,"/delete","POST",{id,mutationId:crypto.randomUUID(),expectedVersion:Number(priorStatusRecord?.record?.version||0),updatedBy:actor.uid})}
+   try{await universalStatusCall(env,"/delete","POST",{id,mutationId:crypto.randomUUID(),expectedVersion:Number(priorStatusRecord?.record?.version||0),updatedBy:actor.uid,syncGitHub:false})}
    catch(error){console.error("Old Universal draft ID cleanup deferred",id,error)}
   }
   return respond(req,{success:true,id:nextId,previousId:id,status:row.status,statusStoreSync:"queued"});
