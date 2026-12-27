@@ -942,6 +942,7 @@ async function universalReviewRequest(req:Request,env:Env){
   if(env.UNIVERSAL_STATUS){
    try{
     priorStatusRecord=await ensureUniversalStatusRecord(env,id,prior,row.status as any,row.updated_at,actor.uid);
+    if(priorStatusRecord?.record?.status==="published")return respond(req,{success:false,message:"প্রশ্নটি Status Store-এ ইতিমধ্যে প্রকাশিত; Draft হিসেবে সম্পাদনা করা যাবে না।"},409);
     if(nextId===id){
      await universalStatusCall(env,"/record","POST",{id,payload,status:row.status,mutationId:crypto.randomUUID(),expectedVersion:Number(priorStatusRecord?.record?.version||0),updatedBy:actor.uid});
     }else{
@@ -975,6 +976,7 @@ async function universalReviewRequest(req:Request,env:Env){
    await universalStatusCall(env,"/import","POST",{items:[{id,payload:JSON.parse(source.payload_json),status:source.status,updatedAt:source.updated_at,updatedBy:"d1-bootstrap",version:1}]});
    current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
   }
+  if(current.record?.status==="published")return respond(req,{success:false,message:"প্রশ্নটি Status Store-এ ইতিমধ্যে প্রকাশিত; Draft/Review অবস্থায় ফেরানো যাবে না।"},409);
   const mutationId=crypto.randomUUID(),version=Number(current.record?.version||0);
   const saved=await universalStatusCall(env,"/status","POST",{id,status,mutationId,expectedVersion:version,updatedBy:actor.uid});
   let d1Sync="synced";
@@ -992,6 +994,7 @@ async function universalReviewRequest(req:Request,env:Env){
   if(env.UNIVERSAL_STATUS){
    try{
     const current=await ensureUniversalStatusRecord(env,id,JSON.parse(row.payload_json),row.status as any,row.updated_at,actor.uid);
+    if(current?.record?.status==="published")return respond(req,{success:false,message:"প্রকাশিত প্রশ্ন মুছে ফেলা যাবে না।"},409);
     await universalStatusCall(env,"/delete","POST",{id,mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid});
    }catch(error){console.error("Universal draft delete status-store failed",id,error);return respond(req,{success:false,message:"Status Store-এ মুছে ফেলার অনুরোধ সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
   }
@@ -1012,6 +1015,7 @@ async function universalReviewRequest(req:Request,env:Env){
   if(env.UNIVERSAL_STATUS){
    try{
     const current=await ensureUniversalStatusRecord(env,id,JSON.parse(row.payload_json),row.status as any,row.updated_at,actor.uid);
+    if(current?.record?.status==="published")return respond(req,{success:false,message:"প্রশ্নটি Status Store-এ প্রকাশিত; Draft যাচাইয়ের পরিবর্তে Published verification ব্যবহার করুন।"},409);
     await universalStatusCall(env,"/record","POST",{id,payload,status:row.status,mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid});
    }catch(error){console.error("Universal draft verification status-store update failed",id,error);return respond(req,{success:false,message:"Status Store-এ যাচাইয়ের তথ্য সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
   }
