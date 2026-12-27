@@ -467,3 +467,76 @@ test("Review decisions use the GitHub outbox without creating D1 reconciliation"
   const d1Queue = await store.fetch(new Request("https://do/d1-review-outbox?limit=10"));
   assert.equal((await d1Queue.json()).items.length, 0);
 });
+
+
+test("Published mutations enqueue a D1-independent Firebase mirror with protected answer separation", async () => {
+  const { store } = makeStore();
+  const id = "q_" + "c".repeat(64);
+  const payload = { question: "প্রকাশিত প্রশ্ন", options: { A: "ক", B: "খ", C: "গ", D: "ঘ" }, answer: "B" };
+  const created = await store.fetch(new Request("https://do/record", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id, mutationId: "firebase-create-draft", payload, status: "draft", syncD1: false })
+  }));
+  assert.equal(created.status, 200);
+  let queue = await store.fetch(new Request("https://do/firebase-outbox?limit=10"));
+  assert.equal((await queue.json()).items.length, 0);
+
+  const published = await store.fetch(new Request("https://do/status", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id, mutationId: "firebase-publish", expectedVersion: 1, status: "published", syncD1: false })
+  }));
+  assert.equal(published.status, 200);
+  queue = await store.fetch(new Request("https://do/firebase-outbox?limit=10"));
+  const items = (await queue.json()).items;
+  assert.equal(items.length, 1);
+  assert.equal(items[0].id, id);
+  assert.equal(items[0].status, "published");
+  assert.equal(items[0].version, 2);
+  assert.deepEqual(items[0].payload, payload);
+  assert.equal(items[0].store, "firebase");
+});
+
+test("Firebase outbox retries transient failures, marks permanent failures, and retries manually", async () => {
+  const { store } = makeStore();
+  const id = "q_" + "a".repeat(64);
+  await store.fetch(new Request("https://do/record", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id, mutationId: "firebase-retry-create", payload: { answer: "A" }, status: "published" })
+  }));
+  const post = (path, body) => store.fetch(new Request("https://do" + path, {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body)
+  }));
+  let fail = await post("/firebase-outbox/fail", { id, version: 1, error: "RESOURCE_EXHAUSTED", permanent: false });
+  assert.equal((await fail.json()).recorded, true);
+  let queue = await store.fetch(new Request("https://do/firebase-outbox?limit=10"));
+  assert.equal((await queue.json()).items.length, 0);
+
+  fail = await post("/firebase-outbox/fail", { id, version: 1, error: "invalid data", permanent: true });
+  assert.equal((await fail.json()).recorded, true);
+  const retry = await post("/firebase-outbox/retry", { id });
+  assert.equal((await retry.json()).retried, 1);
+  queue = await store.fetch(new Request("https://do/firebase-outbox?limit=10"));
+  assert.equal((await queue.json()).items.length, 1);
+});
+
+test("Firebase outbox rebuild queues existing Published records without D1", async () => {
+  const { store, values } = makeStore();
+  const id = "q_" + "b".repeat(64);
+  values.set("record:" + id, {
+    id, payload: { question: "আগের Published", answer: "C" },
+    status: "published", version: 7, updatedAt: "2026-12-28T00:00:00.000Z",
+    updatedBy: "legacy-import", deleted: false
+  });
+  const rebuilt = await store.fetch(new Request("https://do/firebase-outbox/rebuild", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ limit: 250 })
+  }));
+  const result = await rebuilt.json();
+  assert.equal(result.success, true);
+  assert.equal(result.queued, 1);
+  const queue = await store.fetch(new Request("https://do/firebase-outbox?limit=10"));
+  const item = (await queue.json()).items[0];
+  assert.equal(item.id, id);
+  assert.equal(item.version, 7);
+  assert.equal(item.payload.answer, "C");
+});
