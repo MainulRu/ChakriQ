@@ -1096,7 +1096,7 @@ async function syncUniversalStatusGitHubOutbox(env:Env,limit=25){
     if(prior&&(Number(prior.version||0)>version||(Number(prior.version||0)===version&&String(prior.updatedAt||"")>String(item.updatedAt||""))))continue;
     byId.set(id,{id,status:item.deleted?"deleted":String(item.status),version,updatedAt:String(item.updatedAt||new Date().toISOString()),updatedBy:String(item.updatedBy||"system"),deleted:item.deleted===true,payload:item.payload??prior?.payload??null});
    }
-   snapshot={schemaVersion:1,updatedAt:new Date().toISOString(),questions:[...byId.values()].sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)))};
+   snapshot={schemaVersion:1,updatedAt:new Date().toISOString(),questions:[...byId.values()].sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id))),reviewQueue:Array.isArray(snapshot.reviewQueue)?snapshot.reviewQueue:[]};
    const serialized=JSON.stringify(snapshot,null,2)+"\n",bytes=new TextEncoder().encode(serialized);let binary="";
    for(const byte of bytes)binary+=String.fromCharCode(byte);
    const put=await fetch(api+"/repos/"+repo+"/contents/"+path,{method:"PUT",headers,body:JSON.stringify({message:"Sync Universal Admin question payload snapshot",content:btoa(binary),...(file?.sha?{sha:file.sha}:{}),branch:"main"})});
