@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import worker, { bearerToken, classifyProgressRecoveryWriteFailure, canApplyProgressRecoveryConflict, mapUniversalQuestionForStudent } from "../services/api/src/index.ts";
+import worker, { bearerToken, classifyProgressRecoveryWriteFailure, sameProgressRecoverySnapshot, canApplyProgressRecoveryConflict, mapUniversalQuestionForStudent } from "../services/api/src/index.ts";
 
 test("Bearer authorization parser accepts standard headers", () => {
   assert.equal(bearerToken("Bearer abc.def.ghi"), "abc.def.ghi");
@@ -189,4 +189,15 @@ test("Recovery reservation SQL atomically blocks duplicate, unknown and complete
   assert.match(reservation[1], /'started','unknown','completed'/);
   assert.doesNotMatch(reservation[1], /'failed'/);
   assert.match(source, /if\(!Number\(reservation\.meta\?\.changes\|\|0\)\)return respond\(req,\{success:false/);
+});
+
+test("Unknown recovery verification compares canonical timestamps and rejects malformed snapshots", () => {
+  const base={questionId:"q1",subjectId:"math",chapter:"",topicId:"",subtopicId:"",selectedOption:"A",correctOption:"B",isCorrect:false,attemptedAt:"2026-12-28T00:00:00Z"};
+  assert.equal(sameProgressRecoverySnapshot(base,{...base,attemptedAt:"2026-12-28T00:00:00.000Z"}),true);
+  assert.equal(sameProgressRecoverySnapshot(base,{...base,isCorrect:true}),false);
+  assert.equal(sameProgressRecoverySnapshot(base,{...base,questionId:"q2"}),false);
+  assert.equal(sameProgressRecoverySnapshot(base,{...base,attemptedAt:"invalid"}),false);
+  assert.equal(sameProgressRecoverySnapshot(base,{...base,attemptedAt:"2026-12-28T00:00:01Z"}),false);
+  assert.equal(sameProgressRecoverySnapshot(base,{...base,isCorrect:null}),false);
+  assert.equal(sameProgressRecoverySnapshot(base,null),false);
 });
