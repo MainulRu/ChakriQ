@@ -522,6 +522,26 @@ async function adminProgressRecoveryConflictListRequest(req:Request,env:Env){
   }catch(error){console.error("ADMIN_PROGRESS_RECOVERY_COMPARE_FAILED",error);return respond(req,{success:false,message:"দুই ডাটাবেসের তথ্য তুলনা করা যাচ্ছে না।"},503)}
  }
 
+ if(body.action==="verify_unknown"){
+  const id=String(body.id||"").trim();
+  if(!id||id.length>512)return respond(req,{success:false,message:"সঠিক Conflict ID দিন।"},400);
+  const audit=await env.OTP_DB.prepare("SELECT id,uid,attempt_id,before_json,after_json FROM student_progress_recovery_actions WHERE conflict_id=? AND status='unknown' ORDER BY created_at DESC LIMIT 1").bind(id).first<any>();
+  if(!audit)return respond(req,{success:false,message:"যাচাইযোগ্য Unknown Action নেই।"},404);
+  try{
+   const current=await firestoreGet(env,"users/"+encodeURIComponent(String(audit.uid))+"/practiceAttempts/"+encodeURIComponent(String(audit.attempt_id)));
+   if(!current)return respond(req,{success:false,message:"Firebase রেকর্ড অনুপস্থিত; স্বয়ংক্রিয় সিদ্ধান্ত নেওয়া হয়নি।"},409);
+   const before=JSON.parse(audit.before_json),target=JSON.parse(audit.after_json),fields=current.fields||{};
+   const keys=["questionId","subjectId","chapter","topicId","subtopicId","selectedOption","correctOption","isCorrect","attemptedAt"];
+   const observed:any={};
+   for(const key of keys)observed[key]=key==="isCorrect"?(fields[key]?.booleanValue??null):key==="attemptedAt"?(fields[key]?.timestampValue||null):fsString(current,key);
+   const matches=(value:any)=>keys.every(key=>String(value[key]??"")===String(observed[key]??""));
+   const status=matches(target)?"completed":matches(before)?"failed":null;
+   if(!status)return respond(req,{success:false,message:"বর্তমান Firebase রেকর্ড দুই Snapshot-এর কোনোটির সঙ্গে মেলেনি; Manual Review প্রয়োজন।"},409);
+   const result=await env.OTP_DB.prepare("UPDATE student_progress_recovery_actions SET status=?,error=?,completed_at=? WHERE id=? AND status='unknown'").bind(status,"Verified against current Firebase snapshot",Date.now(),audit.id).run();
+   if(!Number(result.meta?.changes||0))return respond(req,{success:false,message:"Audit অবস্থা ইতিমধ্যে বদলেছে; আবার যাচাই করুন।"},409);
+   return respond(req,{success:true,actionId:audit.id,auditStatus:status,message:status==="completed"?"Firebase-এ প্রত্যাশিত তথ্য পাওয়া গেছে।":"Firebase-এ আগের তথ্য পাওয়া গেছে; নতুন তুলনা করে প্রয়োজনে পুনরায় Apply করুন।"});
+  }catch(error){console.error("ADMIN_PROGRESS_RECOVERY_VERIFY_UNKNOWN_FAILED",error);return respond(req,{success:false,message:"Firebase যাচাই করা যায়নি; Audit অবস্থা অপরিবর্তিত।"},503);}
+ }
  if(body.action==="apply_resolution"){
   const id=String(body.id||"").trim(),expected=body.expectedFirebase&&typeof body.expectedFirebase==="object"?body.expectedFirebase:null;
   if(!id||id.length>512||body.confirm!==true)return respond(req,{success:false,message:"স্পষ্ট Admin confirmation প্রয়োজন।"},400);
