@@ -776,7 +776,7 @@ async function ensureUniversalReviewSchema(db:D1Database){
  `CREATE INDEX IF NOT EXISTS idx_universal_review_queue_status ON universal_review_queue(status,created_at)`,
  `CREATE TABLE IF NOT EXISTS universal_firebase_sync(id TEXT PRIMARY KEY,status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','synced','failed')),attempts INTEGER NOT NULL DEFAULT 0,last_error TEXT,updated_at TEXT NOT NULL)`,
  `CREATE INDEX IF NOT EXISTS idx_universal_firebase_sync_status ON universal_firebase_sync(status,updated_at)`,
- `CREATE TABLE IF NOT EXISTS universal_github_sync(id TEXT PRIMARY KEY,question_status TEXT NOT NULL CHECK(question_status IN ('draft','review','published','deleted')),version INTEGER NOT NULL DEFAULT 1,source_updated_at TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','synced','retry','conflict','failed')),attempts INTEGER NOT NULL DEFAULT 0,last_error TEXT,next_attempt_at TEXT NOT NULL,synced_sha TEXT,updated_at TEXT NOT NULL)`,
+ `CREATE TABLE IF NOT EXISTS universal_github_sync(id TEXT PRIMARY KEY,source_refs_json TEXT NOT NULL DEFAULT '[]',question_status TEXT NOT NULL CHECK(question_status IN ('draft','review','published','deleted')),version INTEGER NOT NULL DEFAULT 1,source_updated_at TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','synced','retry','conflict','failed')),attempts INTEGER NOT NULL DEFAULT 0,last_error TEXT,next_attempt_at TEXT NOT NULL,synced_sha TEXT,updated_at TEXT NOT NULL)`,
  `CREATE INDEX IF NOT EXISTS idx_universal_github_sync_due ON universal_github_sync(status,next_attempt_at,updated_at)`,
  `CREATE TABLE IF NOT EXISTS universal_github_sync_state(id INTEGER PRIMARY KEY CHECK(id=1),cursor TEXT NOT NULL DEFAULT '',complete INTEGER NOT NULL DEFAULT 0,updated_at TEXT NOT NULL)`
  ];
@@ -841,10 +841,27 @@ async function universalStatusCall(env:Env,path:string,method:"GET"|"POST"="GET"
  if(!response.ok||result?.success===false)throw new Error(String(result?.error||result?.message||"UNIVERSAL_STATUS_FAILED"));
  return result;
 }
-async function enqueueUniversalGitHubStatus(env:Env,id:string,questionStatus:"draft"|"review"|"published"|"deleted",sourceUpdatedAt:string){
+function extractUniversalSourceRefs(payload:any){
+ const refs=new Map<string,{examSlug:string;questionNumber:string}>();
+ const sourceRefs=Array.isArray(payload?.sourceRefs)?payload.sourceRefs:[];
+ const examHistory=Array.isArray(payload?.examHistory)?payload.examHistory:[];
+ for(const ref of [...sourceRefs,...examHistory]){
+  const examSlug=String(ref?.examSlug||ref?.exam?.slug||ref?.slug||"").trim();
+  const questionNumber=String(ref?.sourceId??ref?.questionNumber??ref?.question_number??"").trim();
+  if(examSlug&&questionNumber)refs.set(examSlug+"|"+questionNumber,{examSlug,questionNumber});
+ }
+ return [...refs.values()];
+}
+async function enqueueUniversalGitHubStatus(env:Env,id:string,questionStatus:"draft"|"review"|"published"|"deleted",sourceUpdatedAt:string,payload?:unknown){
  await ensureUniversalReviewSchema(env.CONTENT_DB);
+ let value:any=payload;
+ if(value===undefined){
+  const row=await env.CONTENT_DB.prepare("SELECT payload_json FROM universal_questions WHERE id=?").bind(id).first<{payload_json:string}>();
+  try{value=row?JSON.parse(row.payload_json):{}}catch{value={}}
+ }
+ const refs=JSON.stringify(extractUniversalSourceRefs(value));
  const now=new Date().toISOString();
- await env.CONTENT_DB.prepare("INSERT INTO universal_github_sync(id,question_status,version,source_updated_at,status,attempts,last_error,next_attempt_at,synced_sha,updated_at) VALUES(?,?,1,?,'pending',0,NULL,?,NULL,?) ON CONFLICT(id) DO UPDATE SET question_status=excluded.question_status,version=universal_github_sync.version+1,source_updated_at=excluded.source_updated_at,status='pending',attempts=0,last_error=NULL,next_attempt_at=excluded.next_attempt_at,synced_sha=NULL,updated_at=excluded.updated_at WHERE excluded.source_updated_at>=universal_github_sync.source_updated_at").bind(id,questionStatus,sourceUpdatedAt,now,now).run();
+ await env.CONTENT_DB.prepare("INSERT INTO universal_github_sync(id,source_refs_json,question_status,version,source_updated_at,status,attempts,last_error,next_attempt_at,synced_sha,updated_at) VALUES(?,?,?,1,?,'pending',0,NULL,?,NULL,?) ON CONFLICT(id) DO UPDATE SET source_refs_json=excluded.source_refs_json,question_status=excluded.question_status,version=universal_github_sync.version+1,source_updated_at=excluded.source_updated_at,status='pending',attempts=0,last_error=NULL,next_attempt_at=excluded.next_attempt_at,synced_sha=NULL,updated_at=excluded.updated_at WHERE excluded.source_updated_at>=universal_github_sync.source_updated_at").bind(id,refs,questionStatus,sourceUpdatedAt,now,now).run();
 }
 async function queueUniversalGitHubBackfill(env:Env,limit=250){
  await ensureUniversalReviewSchema(env.CONTENT_DB);
@@ -853,8 +870,11 @@ async function queueUniversalGitHubBackfill(env:Env,limit=250){
  const state=await env.CONTENT_DB.prepare("SELECT cursor,complete FROM universal_github_sync_state WHERE id=1").first<{cursor:string;complete:number}>();
  if(state?.complete)return {processed:0,complete:true,cursor:String(state.cursor||"")};
  const after=String(state?.cursor||""),batchSize=Math.max(1,Math.min(500,Math.trunc(limit)||250));
- const rows=await env.CONTENT_DB.prepare("SELECT id,status,updated_at FROM universal_questions WHERE id>? ORDER BY id LIMIT ?").bind(after,batchSize).all<{id:string;status:string;updated_at:string}>();
- const source=rows.results||[],statements=source.map(row=>env.CONTENT_DB.prepare("INSERT INTO universal_github_sync(id,question_status,version,source_updated_at,status,attempts,last_error,next_attempt_at,synced_sha,updated_at) VALUES(?,?,1,?,'pending',0,NULL,?,NULL,?) ON CONFLICT(id) DO NOTHING").bind(row.id,row.status,row.updated_at,now,now));
+ const rows=await env.CONTENT_DB.prepare("SELECT id,status,updated_at,payload_json FROM universal_questions WHERE id>? ORDER BY id LIMIT ?").bind(after,batchSize).all<{id:string;status:string;updated_at:string;payload_json:string}>();
+ const source=rows.results||[],statements=source.map(row=>{
+  let payload:any={};try{payload=JSON.parse(row.payload_json)}catch{}
+  return env.CONTENT_DB.prepare("INSERT INTO universal_github_sync(id,source_refs_json,question_status,version,source_updated_at,status,attempts,last_error,next_attempt_at,synced_sha,updated_at) VALUES(?,?,?,1,?,'pending',0,NULL,?,NULL,?) ON CONFLICT(id) DO NOTHING").bind(row.id,JSON.stringify(extractUniversalSourceRefs(payload)),row.status,row.updated_at,now,now);
+ });
  const complete=source.length<batchSize,nextCursor=source.length?source[source.length-1].id:after;
  statements.push(env.CONTENT_DB.prepare("UPDATE universal_github_sync_state SET cursor=?,complete=?,updated_at=? WHERE id=1").bind(nextCursor,complete?1:0,now));
  if(statements.length)await env.CONTENT_DB.batch(statements);
@@ -864,10 +884,19 @@ async function syncUniversalGitHubStatus(env:Env,limit=25){
  if(!env.GITHUB_TOKEN)return {processed:0,synced:0,retry:0,conflict:0,failed:0,skipped:true};
  await ensureUniversalReviewSchema(env.CONTENT_DB);
  const batchSize=Math.max(1,Math.min(50,Math.trunc(limit)||25)),now=new Date().toISOString();
- const rows=await env.CONTENT_DB.prepare("SELECT id,question_status,version,attempts FROM universal_github_sync WHERE status IN ('pending','retry','failed') AND attempts<8 AND next_attempt_at<=? ORDER BY updated_at,id LIMIT ?").bind(now,batchSize).all<{id:string;question_status:string;version:number;attempts:number}>();
+ const rows=await env.CONTENT_DB.prepare("SELECT id,source_refs_json,question_status,version,attempts FROM universal_github_sync WHERE status IN ('pending','retry','failed') AND attempts<8 AND next_attempt_at<=? ORDER BY updated_at,id LIMIT ?").bind(now,batchSize).all<{id:string;source_refs_json:string;question_status:string;version:number;attempts:number}>();
  const items=rows.results||[];
  if(!items.length)return {processed:0,synced:0,retry:0,conflict:0,failed:0};
  const target=new Map(items.map(item=>[item.id,item]));
+ const referenceIndex=new Map<string,any[]>();
+ for(const item of items){
+  let refs:any[]=[];try{refs=JSON.parse(item.source_refs_json||"[]")}catch{}
+  for(const ref of refs){
+   const key=String(ref.examSlug||"")+"|"+String(ref.questionNumber||"");
+   if(!referenceIndex.has(key))referenceIndex.set(key,[]);
+   referenceIndex.get(key)!.push(item);
+  }
+ }
  const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/bcs_preliminary_question_bank.json",api="https://api.github.com";
  const headers={authorization:"Bearer "+env.GITHUB_TOKEN,accept:"application/vnd.github+json","content-type":"application/json","x-github-api-version":"2022-11-28","user-agent":"ChakriQ-Status-Sync"};
  const identity=async(question:any)=>{
@@ -908,8 +937,11 @@ async function syncUniversalGitHubStatus(env:Env,limit=25){
    if(!Array.isArray(dataset.questions))throw Error("Canonical GitHub JSON questions array is missing");
    const found=new Set<string>();
    for(const question of dataset.questions){
+    const key=String(question.exam_slug||"")+"|"+String(question.question_number??"");
+    const candidates=referenceIndex.get(key);
+    if(!candidates?.length)continue;
     const id=await identity(question),item=id?target.get(id):undefined;
-    if(!item)continue;
+    if(!item||!candidates.some(candidate=>candidate.id===id))continue;
     found.add(id);
     if(question.status!==item.question_status)question.status=item.question_status;
    }
