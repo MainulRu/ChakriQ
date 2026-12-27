@@ -101,3 +101,8 @@ The Universal import Review queue is mirrored into the Durable Object when an Ad
 ### GitHub snapshot credential
 
 The Worker needs a long-lived repository token to write the full Admin snapshot. Add a GitHub Actions repository secret named `CHAKRIQ_GITHUB_TOKEN` with Contents read/write permission for `MainulRu/ChakriQ`. The deployment workflow installs it as the Worker secret `GITHUB_TOKEN`. Without this secret, Durable Object writes still work, but the GitHub snapshot outbox remains pending and GitHub cannot serve as the final recovery replica. Do not put this token in browser code or commit it to the repository.
+
+
+## GitHub-only validation (independent of D1 and Firebase)
+
+The `Validate GitHub Data Replicas` workflow runs on a 30-minute schedule, on relevant dataset/script changes, and manually through GitHub Actions. It validates the canonical GitHub dataset and, when present, the full Admin snapshot at `data/bcs_db/dataset/universal_admin_questions.json`. It uses only checked-out GitHub files; it does not query D1 or Firebase. If the Admin snapshot has not yet been created, the workflow reports that state as a warning and does not create placeholder data. A malformed snapshot fails validation. Run it from Actions → Validate GitHub Data Replicas → Run workflow.
