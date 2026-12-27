@@ -460,3 +460,7 @@ html[data-theme="dark"] .cq-bcs-image{background:#152335}
 /* Lucide-style line icons for the four main feature cards. */
 .prep-card .feature-icon svg{width:22px;height:22px;display:block;flex:0 0 auto;stroke:currentColor}
 @media(max-width:700px){.prep-card .feature-icon svg{width:21px;height:21px}}
+
+/* Lucide-style SVG icons for dashboard statistics. */
+.stats-grid .stat-icon svg{width:21px;height:21px;display:block;flex:0 0 auto;stroke:currentColor}
+@media(max-width:700px){.stats-grid .stat-icon svg{width:19px;height:19px}}
