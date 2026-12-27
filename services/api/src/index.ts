@@ -1236,7 +1236,7 @@ async function universalReviewRequest(req:Request,env:Env){
   if(nextId!==id){try{await env.CONTENT_DB.prepare("UPDATE universal_github_sync SET status='synced',last_error='Superseded by edited question ID',updated_at=? WHERE id=? AND status IN ('pending','retry','failed','conflict')").bind(updatedAt,id).run()}catch(error){d1Sync="pending";console.error("Universal old GitHub queue cleanup deferred",id,error)}}
   try{await enqueueUniversalGitHubStatus(env,nextId,row.status as any,updatedAt,payload)}catch(error){d1Sync="pending";console.error("Universal GitHub status enqueue deferred",nextId,error)}
   if(env.UNIVERSAL_STATUS&&nextId!==id){
-   try{await universalStatusCall(env,"/delete","POST",{id,mutationId:crypto.randomUUID(),expectedVersion:Number(priorStatusRecord?.record?.version||0),updatedBy:actor.uid,syncGitHub:false})}
+   try{await universalStatusCall(env,"/delete","POST",{id,mutationId:crypto.randomUUID(),expectedVersion:Number(priorStatusRecord?.record?.version||0),updatedBy:actor.uid})}
    catch(error){console.error("Old Universal draft ID cleanup deferred",id,error)}
   }
   return respond(req,{success:true,id:nextId,previousId:id,status:row.status,statusStoreSync:env.UNIVERSAL_STATUS?"queued":"not_configured",d1Sync});
@@ -1253,10 +1253,19 @@ async function universalReviewRequest(req:Request,env:Env){
   }
   let current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
   if(!current.record){
-   await ensureUniversalReviewSchema(env.CONTENT_DB);
-   const source=await env.CONTENT_DB.prepare("SELECT payload_json,status,updated_at FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).first<{payload_json:string,status:string,updated_at:string}>();
-   if(!source)return respond(req,{success:false,message:"প্রশ্নটি পাওয়া যায়নি বা ইতিমধ্যে প্রকাশিত।"},404);
-   await universalStatusCall(env,"/import","POST",{items:[{id,payload:JSON.parse(source.payload_json),status:source.status,updatedAt:source.updated_at,updatedBy:"d1-bootstrap",version:1}]});
+   let source:any=null;
+   try{
+    await ensureUniversalReviewSchema(env.CONTENT_DB);
+    source=await env.CONTENT_DB.prepare("SELECT payload_json,status,updated_at FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).first<{payload_json:string,status:string,updated_at:string}>();
+   }catch(error){console.error("Universal setStatus D1 bootstrap unavailable",id,error)}
+   if(!source){
+    try{
+     const snapshot=await readUniversalGitHubAdminSnapshot(env),record=(snapshot.questions||[]).find((item:any)=>String(item.id)===id&&!item.deleted&&["draft","review"].includes(String(item.status)));
+     if(record)source={payload_json:JSON.stringify(record.payload??{}),status:record.status,updated_at:record.updatedAt};
+    }catch(error){console.error("Universal setStatus GitHub bootstrap unavailable",id,error)}
+   }
+   if(!source)return respond(req,{success:false,message:"প্রশ্নটি D1, Durable Object বা GitHub snapshot-এ পাওয়া যায়নি।"},404);
+   await universalStatusCall(env,"/import","POST",{items:[{id,payload:JSON.parse(source.payload_json),status:source.status,updatedAt:source.updated_at,updatedBy:"fallback-bootstrap",version:1}]});
    current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
   }
   if(current.record?.status==="published")return respond(req,{success:false,message:"প্রশ্নটি Status Store-এ ইতিমধ্যে প্রকাশিত; Draft/Review অবস্থায় ফেরানো যাবে না।"},409);
