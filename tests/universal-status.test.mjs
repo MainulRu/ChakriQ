@@ -344,3 +344,63 @@ test("replica version updates are monotonic under concurrent writes", async () =
   const item = (await replicas.json()).items.find(value => value.id === id);
   assert.equal(item.version, 8);
 });
+
+test("admin payload mutations enqueue an independent full-payload GitHub snapshot", async () => {
+  const { store } = makeStore();
+  const id = "q_" + "7".repeat(64);
+  const payload = { question: "বাংলা প্রশ্ন", options: { A: "ক", B: "খ", C: "গ", D: "ঘ" }, answer: "B", examHistory: [{ examSlug: "test-exam", questionNumber: "1" }] };
+  const created = await store.fetch(new Request("https://do/record", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id, mutationId: "github-payload-create", payload, status: "draft", updatedBy: "admin-1" })
+  }));
+  assert.equal(created.status, 200);
+  const first = await store.fetch(new Request("https://do/github-outbox?limit=10"));
+  const firstItems = (await first.json()).items;
+  assert.equal(firstItems.length, 1);
+  assert.deepEqual(firstItems[0].payload, payload);
+  assert.equal(firstItems[0].status, "draft");
+  assert.equal(firstItems[0].version, 1);
+
+  const changed = await store.fetch(new Request("https://do/status", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id, mutationId: "github-payload-review", expectedVersion: 1, status: "review" })
+  }));
+  assert.equal(changed.status, 200);
+  const latest = await store.fetch(new Request("https://do/github-outbox?limit=10"));
+  const latestItems = (await latest.json()).items;
+  assert.equal(latestItems.length, 1);
+  assert.equal(latestItems[0].status, "review");
+  assert.deepEqual(latestItems[0].payload, payload);
+
+  const ack = await store.fetch(new Request("https://do/github-outbox/ack", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id, version: 2 })
+  }));
+  assert.equal((await ack.json()).acknowledged, true);
+  const empty = await store.fetch(new Request("https://do/github-outbox?limit=10"));
+  assert.equal((await empty.json()).items.length, 0);
+});
+
+test("GitHub payload outbox retains deleted tombstones and retries failures", async () => {
+  const { store } = makeStore();
+  const id = "q_" + "6".repeat(64);
+  await store.fetch(new Request("https://do/record", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id, mutationId: "github-delete-create", payload: { question: "remove" }, status: "draft" })
+  }));
+  await store.fetch(new Request("https://do/delete", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id, mutationId: "github-delete", expectedVersion: 1 })
+  }));
+  const queued = await store.fetch(new Request("https://do/github-outbox?limit=10"));
+  const item = (await queued.json()).items[0];
+  assert.equal(item.deleted, true);
+  assert.equal(item.version, 2);
+  const failed = await store.fetch(new Request("https://do/github-outbox/fail", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id, version: 2, error: "temporary GitHub failure" })
+  }));
+  assert.equal((await failed.json()).recorded, true);
+  const deferred = await store.fetch(new Request("https://do/github-outbox?limit=10"));
+  assert.equal((await deferred.json()).items.length, 0);
+});
