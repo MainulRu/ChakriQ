@@ -17,9 +17,20 @@ for(const {row,source} of mapped){
  results.push({source:q.sourceRefs[0],action:r.action,reasons:r.reasons,record:r.record});
  if(h&&r.action!=='review')index.set(h,r.record);
 }
+// Fail closed if accounting or source provenance is incomplete.
+if(stats.total!==stats.create+stats.merge+stats.review) throw new Error('Dry-run action totals do not reconcile');
+if(results.some(item=>!item.source?.file||!item.source?.sourceId)) throw new Error('Dry-run result missing source provenance');
+const reviewByReason={};
+for(const item of results.filter(item=>item.action==='review')){
+ for(const reason of item.reasons){
+  (reviewByReason[reason]??=[]).push({sourceId:item.source.sourceId,examSlug:item.source.examSlug??null,file:item.source.file,question:item.record.question});
+ }
+}
 await mkdir(out,{recursive:true});
 const summary={scope:'bcs-only',sourceDirectory:'data/bcs_db/dataset',sourceFiles:[sourceFile],examCount:doc.exams.length,examSlugs:doc.exams.map(exam=>exam.slug),subjectCount:doc.taxonomy.length,total:stats.total,unique:index.size,stats};
+summary.reviewByReason=Object.fromEntries(Object.entries(reviewByReason).map(([reason,items])=>[reason,items.length]));
 await writeFile(resolve(out,'summary.json'),JSON.stringify(summary,null,2));
+await writeFile(resolve(out,'review-by-reason.json'),JSON.stringify(reviewByReason,null,2));
 await writeFile(resolve(out,'records.json'),JSON.stringify([...index.values()],null,2));
 await writeFile(resolve(out,'report.json'),JSON.stringify(results,null,2));
 const reviewCandidates=results.filter(item=>item.action==='review').map(item=>({source:item.source,reasons:item.reasons,candidate:item.record}));
