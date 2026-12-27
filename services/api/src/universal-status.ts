@@ -106,7 +106,7 @@ export class UniversalStatusStore {
      const key="review:"+id,record=await this.state.storage.get<any>(key);if(!record||record.status!=="open")return {kind:"missing"};
      const now=new Date().toISOString(),status=b.decision==="approve"?"resolved":"dismissed";
      const next={...record,status,updatedAt:now,reviewedBy:String(b.reviewerId||"admin"),decision:String(b.decision),version:Number(record.version||1)+1};
-     const writes:Record<string,unknown>={[key]:next,[idemKey]:{id,status,questionId:b.decision==="approve"?b.questionId:null},["outbox:github-review:"+id]:{id,record:next,version:Number(record.version||1)+1,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now}};
+     const writes:Record<string,unknown>={[key]:next,[idemKey]:{id,status,questionId:b.decision==="approve"?b.questionId:null},["outbox:github-review:"+id]:{id,record:next,version:Number(record.version||1)+1,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now},["outbox:d1-review:"+id]:{id,record:next,version:Number(record.version||1)+1,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now}};
      if(b.decision==="approve"){
       const questionId=String(b.questionId),questionKey="record:"+questionId,existing=await this.state.storage.get<UniversalStatusRecord>(questionKey);
       if(!existing){
@@ -243,6 +243,18 @@ export class UniversalStatusStore {
     if(!/^q_[a-f0-9]{64}$/.test(id)||!Number.isFinite(version))return this.out({success:false,error:"INVALID_GITHUB_OUTBOX_FAILURE"},400);
     const key="outbox:github:"+id,recorded=await this.state.storage.transaction(async()=>{const prior=await this.state.storage.get<any>(key);if(!prior||Number(prior.version)!==version)return false;prior.attempts=Number(prior.attempts||0)+1;prior.lastError=String(b.error||"GitHub mirror failed").slice(0,300);const attemptedAt=Date.now(),delay=Math.min(6*60*60*1000,15*60*1000*Math.pow(2,Math.min(5,prior.attempts-1)));prior.lastAttemptAt=new Date(attemptedAt).toISOString();prior.nextAttemptAt=new Date(attemptedAt+delay).toISOString();await this.state.storage.put(key,prior);return true});
     return this.out({success:true,recorded});
+   }
+   if(method==="GET"&&url.pathname==="/d1-review-outbox"){
+    const raw=Number(url.searchParams.get("limit")||25),limit=Math.max(1,Math.min(100,Number.isFinite(raw)?raw:25)),now=Date.now(),items:any[]=[];let after:string|undefined,exhausted=false;
+    while(items.length<limit&&!exhausted){const rows=await this.state.storage.list<any>({prefix:"outbox:d1-review:",limit:1000,...(after?{startAfter:after}:{})});const entries=[...rows.entries()];if(!entries.length){exhausted=true;break}for(const [key,item] of entries){after=key;if(!item.nextAttemptAt||Date.parse(String(item.nextAttemptAt))<=now)items.push(item);if(items.length>=limit)break}if(entries.length<1000)exhausted=true}
+    return this.out({success:true,items,hasMore:!exhausted});
+   }
+   if(method==="POST"&&(url.pathname==="/d1-review-outbox/ack"||url.pathname==="/d1-review-outbox/fail")){
+    const b=await request.json() as {id?:string;version?:number;error?:string},id=String(b.id||""),version=Number(b.version);
+    if(!/^r_[a-f0-9]{64}$/.test(id)||!Number.isFinite(version))return this.out({success:false,error:"INVALID_D1_REVIEW_OUTBOX"},400);
+    const key="outbox:d1-review:"+id;
+    const result=await this.state.storage.transaction(async()=>{const prior=await this.state.storage.get<any>(key);if(!prior||Number(prior.version)!==version)return false;if(url.pathname.endsWith("/ack")){await this.state.storage.delete(key);return true}prior.attempts=Number(prior.attempts||0)+1;prior.lastError=String(b.error||"D1 Review mirror failed").slice(0,300);const now=Date.now(),delay=Math.min(6*60*60*1000,15*60*1000*Math.pow(2,Math.min(5,prior.attempts-1)));prior.nextAttemptAt=new Date(now+delay).toISOString();await this.state.storage.put(key,prior);return true});
+    return this.out({success:true,recorded:result,acknowledged:url.pathname.endsWith("/ack")&&result});
    }
    if(method==="GET"&&url.pathname==="/github-review-outbox"){
     const raw=Number(url.searchParams.get("limit")||25),limit=Math.max(1,Math.min(100,Number.isFinite(raw)?raw:25)),now=Date.now(),items:any[]=[];let after:string|undefined,exhausted=false;
