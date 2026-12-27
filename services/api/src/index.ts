@@ -862,10 +862,7 @@ async function syncUniversalStatusOutbox(env:Env,limit=25){
     if(current&&String(current.updated_at)>updatedAt)throw new Error("D1 contains a newer record than the delete event");
    }else{
     const payload=item.payload&&typeof item.payload==="object"?item.payload:{};
-    const normalized=(value:string)=>String(value||"").normalize("NFKC").trim().replace(/\\s+/g," ").toLowerCase();
-    const options=(payload as any).options||{};
-    const sortedOptions=["A","B","C","D"].map(k=>normalized(options[k])).sort();
-    const identityHash=await hash(JSON.stringify([normalized((payload as any).question||(payload as any).questionText),sortedOptions]));
+    const identityHash=id.slice(2);
     const payloadJson=JSON.stringify(payload);
     await env.CONTENT_DB.prepare("INSERT INTO universal_questions(id,identity_hash,payload_json,status,created_at,updated_at) VALUES(?,?,?,?,COALESCE((SELECT created_at FROM universal_questions WHERE id=?),?),?) ON CONFLICT(id) DO UPDATE SET identity_hash=excluded.identity_hash,payload_json=excluded.payload_json,status=excluded.status,updated_at=excluded.updated_at WHERE universal_questions.updated_at<=excluded.updated_at").bind(id,identityHash,payloadJson,status,id,updatedAt,updatedAt).run();
     const current=await env.CONTENT_DB.prepare("SELECT status,updated_at,payload_json FROM universal_questions WHERE id=?").bind(id).first<{status:string;updated_at:string;payload_json:string}>();
@@ -1047,7 +1044,8 @@ async function universalReviewRequest(req:Request,env:Env){
   if(env.UNIVERSAL_STATUS){
    try{
     const current=await ensureUniversalStatusRecord(env,id,payload,"draft",publishedAt,actor.uid);
-    const refreshed=await universalStatusCall(env,"/record","POST",{id,payload,status:"draft",mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid});
+    const currentStatus=["draft","review","published"].includes(String(current?.record?.status))?current.record.status:"draft";
+    const refreshed=await universalStatusCall(env,"/record","POST",{id,payload,status:currentStatus,mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid});
     if(refreshed.record?.status!=="published")await universalStatusCall(env,"/status","POST",{id,status:"published",mutationId:crypto.randomUUID(),expectedVersion:Number(refreshed.record?.version||0),updatedBy:actor.uid});
    }catch(error){
     console.error("Universal publish status store failed",id,error);
