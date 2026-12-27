@@ -201,3 +201,17 @@ test("Unknown recovery verification compares canonical timestamps and rejects ma
   assert.equal(sameProgressRecoverySnapshot(base,{...base,isCorrect:null}),false);
   assert.equal(sameProgressRecoverySnapshot(base,null),false);
 });
+
+
+test("Bookmark backfill accepts a batch without requiring a single questionId", () => {
+  const source = readFileSync(new URL("../services/api/src/index.ts", import.meta.url), "utf8");
+  const start = source.indexOf("async function studentBookmarksRequest");
+  const end = source.indexOf("async function questionAnswerKeyRequest", start);
+  assert.ok(start >= 0 && end > start);
+  const handler = source.slice(start, end);
+  const backfill = handler.indexOf('if(action==="backfill")');
+  const idValidation = handler.indexOf('if(!/^[A-Za-z0-9_-]{1,150}$/.test(id))');
+  assert.ok(backfill >= 0 && idValidation > backfill, "batch backfill must run before single-question ID validation");
+  assert.match(handler, /INSERT OR IGNORE INTO student_bookmarks/);
+  assert.match(handler, /items\.slice\(0,100\)/);
+});
