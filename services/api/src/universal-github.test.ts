@@ -1,0 +1,48 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { applyUniversalGitHubStatus } from "./universal-github.ts";
+
+const item = (id, status, updatedAt, version = 1, refs = [{ examSlug: "10th_bcs", questionNumber: "5" }]) => ({
+  id, question_status: status, source_updated_at: updatedAt, version, source_refs_json: JSON.stringify(refs)
+});
+
+test("publishing updates canonical question status", () => {
+  const dataset = { questions: [{ exam_slug: "10th_bcs", question_number: 5, question: "Q" }] };
+  const result = applyUniversalGitHubStatus(dataset, [item("q_a", "published", "2026-12-27T00:00:00.000Z")]);
+  assert.equal(dataset.questions[0].status, "published");
+  assert.equal(result.appliedIds.has("q_a"), true);
+  assert.equal(result.conflictIds.size, 0);
+});
+
+test("deleting removes the canonical question instead of leaving a deleted row", () => {
+  const dataset = { questions: [{ exam_slug: "10th_bcs", question_number: 5, question: "Q" }, { exam_slug: "10th_bcs", question_number: 6, question: "Keep" }] };
+  const result = applyUniversalGitHubStatus(dataset, [item("q_b", "deleted", "2026-12-27T00:00:00.000Z")]);
+  assert.deepEqual(dataset.questions.map(q => q.question), ["Keep"]);
+  assert.equal(result.appliedIds.has("q_b"), true);
+});
+
+test("retries for an already-removed question are idempotent", () => {
+  const dataset = { questions: [{ exam_slug: "10th_bcs", question_number: 6, question: "Keep" }] };
+  const result = applyUniversalGitHubStatus(dataset, [item("q_c", "deleted", "2026-12-27T00:00:00.000Z")]);
+  assert.equal(result.appliedIds.has("q_c"), true);
+  assert.equal(result.conflictIds.size, 0);
+  assert.equal(result.changed, false);
+});
+
+test("latest source version wins when edited IDs share a reference", () => {
+  const dataset = { questions: [{ exam_slug: "10th_bcs", question_number: 5, question: "Q" }] };
+  const result = applyUniversalGitHubStatus(dataset, [
+    item("q_old", "deleted", "2026-12-27T00:00:00.000Z", 2),
+    item("q_new", "published", "2026-12-27T00:00:01.000Z", 1)
+  ]);
+  assert.equal(dataset.questions.length, 1);
+  assert.equal(dataset.questions[0].status, "published");
+  assert.equal(result.appliedIds.has("q_old"), true);
+  assert.equal(result.appliedIds.has("q_new"), true);
+});
+
+test("unmatched non-delete source references are conflicts", () => {
+  const dataset = { questions: [] };
+  const result = applyUniversalGitHubStatus(dataset, [item("q_missing", "published", "2026-12-27T00:00:00.000Z")]);
+  assert.equal(result.conflictIds.has("q_missing"), true);
+});
