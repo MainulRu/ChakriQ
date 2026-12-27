@@ -86,6 +86,17 @@ test("Universal BCS questions map to the existing student MCQ response without e
   assert.equal(JSON.stringify(row).includes('"answer":"A"'), false);
 });
 
+test("Universal legacy questions derive a usable chapter from their canonical subject ID", () => {
+  const row = mapUniversalQuestionForStudent("q_" + "c".repeat(64), {
+    question: "শুদ্ধ বানান কোনটি?",
+    options: { A: "ক", B: "খ", C: "গ", D: "ঘ" },
+    answer: "B",
+    subjectId: "bn"
+  });
+  assert.equal(row.subjectName, "বাংলা");
+  assert.equal(row.chapter, "বাংলা");
+});
+
 test("Universal image-only BCS questions retain their image data for student display", () => {
   const row = mapUniversalQuestionForStudent("q_" + "b".repeat(64), {
     question: "",
