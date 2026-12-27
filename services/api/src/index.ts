@@ -622,9 +622,61 @@ async function ensureUniversalReviewSchema(db:D1Database){
  `CREATE INDEX IF NOT EXISTS idx_universal_questions_status ON universal_questions(status)`,
  `CREATE TABLE IF NOT EXISTS universal_import_batches(id TEXT PRIMARY KEY,scope TEXT NOT NULL CHECK(scope='bcs-only'),source_files_json TEXT NOT NULL,total INTEGER NOT NULL,created_count INTEGER NOT NULL,merged_count INTEGER NOT NULL,review_count INTEGER NOT NULL,status TEXT NOT NULL CHECK(status IN ('completed','failed')),created_at TEXT NOT NULL)`,
  `CREATE TABLE IF NOT EXISTS universal_review_queue(id TEXT PRIMARY KEY,batch_id TEXT NOT NULL REFERENCES universal_import_batches(id),question_id TEXT,source_ref_json TEXT NOT NULL,payload_json TEXT NOT NULL,reasons_json TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','resolved','dismissed')),created_at TEXT NOT NULL,updated_at TEXT NOT NULL)`,
- `CREATE INDEX IF NOT EXISTS idx_universal_review_queue_status ON universal_review_queue(status,created_at)`
+ `CREATE INDEX IF NOT EXISTS idx_universal_review_queue_status ON universal_review_queue(status,created_at)`,
+ `CREATE TABLE IF NOT EXISTS universal_firebase_sync(id TEXT PRIMARY KEY,status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','synced','failed')),attempts INTEGER NOT NULL DEFAULT 0,last_error TEXT,updated_at TEXT NOT NULL)`,
+ `CREATE INDEX IF NOT EXISTS idx_universal_firebase_sync_status ON universal_firebase_sync(status,updated_at)`
  ];
  for(const statement of sql)await db.prepare(statement).run();
+}
+function firestoreValue(value:any):any{
+ if(value===null||value===undefined)return {nullValue:null};
+ if(typeof value==="string")return {stringValue:value};
+ if(typeof value==="boolean")return {booleanValue:value};
+ if(typeof value==="number")return Number.isInteger(value)?{integerValue:String(value)}:{doubleValue:value};
+ if(Array.isArray(value))return {arrayValue:{values:value.map(firestoreValue)}};
+ if(typeof value==="object")return {mapValue:{fields:Object.fromEntries(Object.entries(value).filter(([,v])=>v!==undefined).map(([k,v])=>[k,firestoreValue(v)]))}};
+ return {stringValue:String(value)};
+}
+function firestoreFields(value:any){return Object.fromEntries(Object.entries(value).filter(([,v])=>v!==undefined).map(([k,v])=>[k,firestoreValue(v)]))}
+async function syncUniversalPublishedToFirebase(env:Env,limit=25){
+ await ensureUniversalReviewSchema(env.CONTENT_DB);
+ const batchSize=Math.max(1,Math.min(50,Math.trunc(limit)||25)),now=new Date().toISOString();
+ const missing=await env.CONTENT_DB.prepare("SELECT q.id FROM universal_questions q LEFT JOIN universal_firebase_sync s ON s.id=q.id WHERE q.status='published' AND s.id IS NULL ORDER BY q.id LIMIT ?").bind(batchSize).all<{id:string}>();
+ if(missing.results?.length)await env.CONTENT_DB.batch(missing.results.map(row=>env.CONTENT_DB.prepare("INSERT OR IGNORE INTO universal_firebase_sync(id,status,attempts,last_error,updated_at) VALUES(?,'pending',0,NULL,?)").bind(row.id,now)));
+ const pending=await env.CONTENT_DB.prepare("SELECT q.id,q.payload_json FROM universal_questions q JOIN universal_firebase_sync s ON s.id=q.id WHERE q.status='published' AND s.status='pending' ORDER BY q.id LIMIT ?").bind(batchSize).all<{id:string,payload_json:string}>();
+ let synced=0,failed=0,paused=false,lastError="";
+ if(pending.results?.length){
+  const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT||"{}") as any,base="projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/";
+  for(const row of pending.results){
+   try{
+    const payload=JSON.parse(row.payload_json||"{}"),answer=String(payload.answer||"");
+    if(!["A","B","C","D"].includes(answer))throw Error("সঠিক উত্তর A/B/C/D নয়");
+    const mapped=mapUniversalQuestionForStudent(row.id,payload);
+    if(!mapped.question.trim()||!mapped.subjectId.trim()||!mapped.chapter.trim()||!["A","B","C","D"].every(k=>mapped.options[k].trim()))throw Error("প্রশ্নের বিষয়, অধ্যায়, চারটি অপশন বা প্রশ্নের তথ্য অসম্পূর্ণ");
+    const question={questionText:mapped.question,subjectId:mapped.subjectId,subject:mapped.subjectName,chapter:mapped.chapter,topicId:mapped.topicId,topic:mapped.topic,subtopicId:mapped.subtopicId,subtopic:mapped.subtopic,options:mapped.options,explanation:mapped.explanation,questionImages:mapped.questionImages,explanationImages:mapped.explanationImages,difficulty:mapped.difficulty,exam:mapped.exam,examCategory:mapped.examCategory,examAppearances:mapped.examAppearances,questionNumber:mapped.questionNumber,status:"published",answerKeySeparated:true,verificationStatus:"verified",source:"universal-db"};
+    const fields=firestoreFields(question);fields.updatedAt={timestampValue:new Date().toISOString()};
+    const writes=[{update:{name:base+"questions/"+encodeURIComponent(row.id),fields}},{update:{name:base+"questionAnswers/"+encodeURIComponent(row.id),fields:{correctOptionKey:{stringValue:answer}}}}];
+    const response=await fetch("https://firestore.googleapis.com/v1/"+base+"documents:commit",{method:"POST",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({writes})});
+    if(!response.ok){
+     const raw=await response.text().catch(()=>"");let detail:any={};try{detail=JSON.parse(raw)}catch{}
+     const reason=String(detail?.error?.status||detail?.error?.message||raw||"Firestore write failed").slice(0,500);
+     const quota=response.status===429||String(detail?.error?.status||"")==="RESOURCE_EXHAUSTED"||/quota|resource.?exhausted/i.test(reason);
+     const transient=quota||response.status>=500;
+     lastError="Firestore HTTP "+response.status+": "+reason;
+     await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET attempts=attempts+1,last_error=?,updated_at=? WHERE id=?").bind(lastError,new Date().toISOString(),row.id).run();
+     if(!transient){await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='failed' WHERE id=?").bind(row.id).run();failed++}else paused=true;
+     if(transient)break;
+    }else{
+     await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='synced',attempts=attempts+1,last_error=NULL,updated_at=? WHERE id=?").bind(new Date().toISOString(),row.id).run();synced++;
+    }
+   }catch(error){
+    lastError=error instanceof Error?error.message:String(error);
+    await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='failed',attempts=attempts+1,last_error=?,updated_at=? WHERE id=?").bind(lastError,new Date().toISOString(),row.id).run();failed++;
+   }
+  }
+ }
+ const counts=await env.CONTENT_DB.prepare("SELECT status,COUNT(*) AS count FROM universal_firebase_sync GROUP BY status").all<{status:string,count:number}>();
+ return {synced,failed,paused,lastError,counts:Object.fromEntries((counts.results||[]).map(x=>[x.status,Number(x.count)]))};
 }
 async function universalReviewRequest(req:Request,env:Env){
  const idToken=bearerToken(req.headers.get("Authorization")||"");
@@ -692,12 +744,28 @@ async function universalReviewRequest(req:Request,env:Env){
   if(!String(payload?.question||payload?.questionText||"").trim()||!String(payload?.subjectId||"").trim()||!["A","B","C","D"].includes(String(payload?.answer||""))||!["A","B","C","D"].every(k=>String(options[k]||"").trim())){
    return respond(req,{success:false,message:"প্রশ্ন, বিষয়, চারটি অপশন ও সঠিক উত্তর যাচাই না হওয়া পর্যন্ত প্রকাশ করা যাবে না।"},422);
   }
-  const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET status='published',updated_at=? WHERE id=? AND status IN ('draft','review')").bind(new Date().toISOString(),id).run();
+  const publishedAt=new Date().toISOString();
+  const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET status='published',updated_at=? WHERE id=? AND status IN ('draft','review')").bind(publishedAt,id).run();
   if(!Number(result.meta?.changes||0))return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
-  return respond(req,{success:true,id,status:"published"});
+  await env.CONTENT_DB.prepare("INSERT INTO universal_firebase_sync(id,status,attempts,last_error,updated_at) VALUES(?,'pending',0,NULL,?) ON CONFLICT(id) DO UPDATE SET status='pending',last_error=NULL,updated_at=excluded.updated_at").bind(id,publishedAt).run();
+  let firebaseSync:any={status:"pending"};
+  try{firebaseSync=await syncUniversalPublishedToFirebase(env,1)}catch(error){console.error("Universal Firebase sync deferred",id,error);firebaseSync={status:"pending",message:error instanceof Error?error.message:String(error)}}
+  return respond(req,{success:true,id,status:"published",firebaseSync});
  }
  if(b.action==="decide"){
   const result=await decideReviewItem(env.CONTENT_DB,{authorize,id:String(b.id||""),decision:String(b.decision||""),correctedQuestion:b.correctedQuestion||null,reviewerId:actor.uid});
+  return respond(req,{success:true,...result});
+ }
+ if(b.action==="syncStatus"){
+  const counts=await env.CONTENT_DB.prepare("SELECT status,COUNT(*) AS count FROM universal_firebase_sync GROUP BY status").all<{status:string,count:number}>();
+  return respond(req,{success:true,counts:Object.fromEntries((counts.results||[]).map(x=>[x.status,Number(x.count)]))});
+ }
+ if(b.action==="retryFirebaseSync"){
+  const id=String(b.id||"");
+  if(id&&!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
+  if(id)await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='pending',last_error=NULL,updated_at=? WHERE id=? AND EXISTS(SELECT 1 FROM universal_questions WHERE id=? AND status='published')").bind(new Date().toISOString(),id,id).run();
+  else await env.CONTENT_DB.prepare("UPDATE universal_firebase_sync SET status='pending',last_error=NULL,updated_at=? WHERE status='failed' AND id IN (SELECT id FROM universal_questions WHERE status='published')").bind(new Date().toISOString()).run();
+  const result=await syncUniversalPublishedToFirebase(env,id?1:25);
   return respond(req,{success:true,...result});
  }
  return respond(req,{success:false,message:"অনুরোধের ধরন সঠিক নয়।"},400);
@@ -755,4 +823,4 @@ async function paymentRequest(req:Request,env:Env){
  return respond(req,{success:false,message:"অনুরোধের ধরন সঠিক নয়।"},400);
 }
 
-export default {async fetch(req:Request,env:Env){const u=new URL(req.url);if(req.method==="OPTIONS"){const origin=req.headers.get("Origin");return origin&&ALLOWED_ORIGINS.includes(origin)?respond(req,{success:true}):out({success:false,error:"ORIGIN_NOT_ALLOWED"},403);}const origin=req.headers.get("Origin");if(origin&&!ALLOWED_ORIGINS.includes(origin))return respond(req,{success:false,error:"ORIGIN_NOT_ALLOWED"},403);if(req.method==="GET"&&u.pathname==="/health")return respond(req,{success:true,service:"chakriq-auth-otp",environment:env.APP_ENV||"development",status:"running",passwordReset:"email-otp"});const route=u.pathname==="/auth/password-reset/send-otp"?"send":u.pathname==="/auth/password-reset/verify-otp"?"verify":u.pathname==="/auth/password-reset/complete"?"complete":u.pathname==="/questions/check-answer"?"answer":u.pathname==="/questions/answer-key"?"answerkey":u.pathname==="/practice/history"?"history":u.pathname==="/questions/list"?"questionlist":u.pathname==="/tests/start"?"teststart":u.pathname==="/tests/submit"?"test":u.pathname==="/questions/smart-import"?"import":u.pathname==="/content/sync"?"content":u.pathname==="/chapter-practice/catalog"?"catalog":u.pathname==="/admin/dashboard/stats"?"dashstats":u.pathname==="/admin/dashboard/sync"?"dashsync":u.pathname==="/admin/dashboard/backfill"?"dashbackfill":u.pathname==="/admin/students"?"students":u.pathname==="/admin/roles"?"roles":u.pathname==="/payments"?"payments":u.pathname==="/admin/universal-review"?"universalreview":null;if(req.method!=="POST"||!route)return respond(req,{success:false,error:"NOT_FOUND"},404);try{if(!await limited(req,env,route==="send"?"send":route==="verify"?"verify":route==="content"||route==="questionlist"||route==="catalog"||route==="universalreview"?"content":route==="import"?"import":"answer"))return respond(req,{success:false,message:"Too many requests. Please wait and try again."},429);if(route==="send")return await sendOtp(req,env);if(route==="verify")return await verifyOtp(req,env);if(route==="answer")return await checkAnswer(req,env);if(route==="answerkey")return await questionAnswerKeyRequest(req,env);if(route==="history")return await practiceHistoryRequest(req,env);if(route==="questionlist")return await publishedQuestionsRequest(req,env);if(route==="catalog")return await chapterPracticeCatalogRequest(req,env);if(route==="import")return await smartImport(req,env);if(route==="content")return await syncContent(req,env);if(route==="teststart")return await startModelTest(req,env);if(route==="test")return await submitModelTest(req,env);if(route==="dashstats")return await adminDashboardStatsRequest(req,env);if(route==="dashsync")return await syncDashboardContentRequest(req,env);if(route==="dashbackfill")return await backfillDashboardContentRequest(req,env);if(route==="students")return await adminStudentRequest(req,env);if(route==="roles")return await adminRoleRequest(req,env);if(route==="payments")return await paymentRequest(req,env);if(route==="universalreview")return await universalReviewRequest(req,env);return await complete(req,env)}catch(e){const detail=e instanceof Error?{name:e.name,message:e.message,stack:e.stack}:String(e);console.error("ChakriQ API error",JSON.stringify(detail));const m=e instanceof Error?e.message:"";if(m==="BODY_SIZE")return respond(req,{success:false,message:"Request body is too large."},413);if(m==="BAD_JSON")return respond(req,{success:false,message:"Invalid JSON."},400);return respond(req,{success:false,message:"The request could not be completed. Please try again later."},500)}}};
+export default {async scheduled(_controller:any,env:Env,ctx:any){ctx.waitUntil(syncUniversalPublishedToFirebase(env,25).catch(error=>console.error("Scheduled Universal-to-Firebase sync failed",error)))},async fetch(req:Request,env:Env){const u=new URL(req.url);if(req.method==="OPTIONS"){const origin=req.headers.get("Origin");return origin&&ALLOWED_ORIGINS.includes(origin)?respond(req,{success:true}):out({success:false,error:"ORIGIN_NOT_ALLOWED"},403);}const origin=req.headers.get("Origin");if(origin&&!ALLOWED_ORIGINS.includes(origin))return respond(req,{success:false,error:"ORIGIN_NOT_ALLOWED"},403);if(req.method==="GET"&&u.pathname==="/health")return respond(req,{success:true,service:"chakriq-auth-otp",environment:env.APP_ENV||"development",status:"running",passwordReset:"email-otp"});const route=u.pathname==="/auth/password-reset/send-otp"?"send":u.pathname==="/auth/password-reset/verify-otp"?"verify":u.pathname==="/auth/password-reset/complete"?"complete":u.pathname==="/questions/check-answer"?"answer":u.pathname==="/questions/answer-key"?"answerkey":u.pathname==="/practice/history"?"history":u.pathname==="/questions/list"?"questionlist":u.pathname==="/tests/start"?"teststart":u.pathname==="/tests/submit"?"test":u.pathname==="/questions/smart-import"?"import":u.pathname==="/content/sync"?"content":u.pathname==="/chapter-practice/catalog"?"catalog":u.pathname==="/admin/dashboard/stats"?"dashstats":u.pathname==="/admin/dashboard/sync"?"dashsync":u.pathname==="/admin/dashboard/backfill"?"dashbackfill":u.pathname==="/admin/students"?"students":u.pathname==="/admin/roles"?"roles":u.pathname==="/payments"?"payments":u.pathname==="/admin/universal-review"?"universalreview":null;if(req.method!=="POST"||!route)return respond(req,{success:false,error:"NOT_FOUND"},404);try{if(!await limited(req,env,route==="send"?"send":route==="verify"?"verify":route==="content"||route==="questionlist"||route==="catalog"||route==="universalreview"?"content":route==="import"?"import":"answer"))return respond(req,{success:false,message:"Too many requests. Please wait and try again."},429);if(route==="send")return await sendOtp(req,env);if(route==="verify")return await verifyOtp(req,env);if(route==="answer")return await checkAnswer(req,env);if(route==="answerkey")return await questionAnswerKeyRequest(req,env);if(route==="history")return await practiceHistoryRequest(req,env);if(route==="questionlist")return await publishedQuestionsRequest(req,env);if(route==="catalog")return await chapterPracticeCatalogRequest(req,env);if(route==="import")return await smartImport(req,env);if(route==="content")return await syncContent(req,env);if(route==="teststart")return await startModelTest(req,env);if(route==="test")return await submitModelTest(req,env);if(route==="dashstats")return await adminDashboardStatsRequest(req,env);if(route==="dashsync")return await syncDashboardContentRequest(req,env);if(route==="dashbackfill")return await backfillDashboardContentRequest(req,env);if(route==="students")return await adminStudentRequest(req,env);if(route==="roles")return await adminRoleRequest(req,env);if(route==="payments")return await paymentRequest(req,env);if(route==="universalreview")return await universalReviewRequest(req,env);return await complete(req,env)}catch(e){const detail=e instanceof Error?{name:e.name,message:e.message,stack:e.stack}:String(e);console.error("ChakriQ API error",JSON.stringify(detail));const m=e instanceof Error?e.message:"";if(m==="BODY_SIZE")return respond(req,{success:false,message:"Request body is too large."},413);if(m==="BAD_JSON")return respond(req,{success:false,message:"Invalid JSON."},400);return respond(req,{success:false,message:"The request could not be completed. Please try again later."},500)}}};
