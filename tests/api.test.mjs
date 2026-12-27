@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import worker, { bearerToken, classifyProgressRecoveryWriteFailure, sameProgressRecoverySnapshot, canApplyProgressRecoveryConflict, mapUniversalQuestionForStudent } from "../services/api/src/index.ts";
+import worker, { bearerToken, classifyProgressRecoveryWriteFailure, sameProgressRecoverySnapshot, canApplyProgressRecoveryConflict, mapUniversalQuestionForStudent, isFirestoreAvailabilityError } from "../services/api/src/index.ts";
 
 test("Bearer authorization parser accepts standard headers", () => {
   assert.equal(bearerToken("Bearer abc.def.ghi"), "abc.def.ghi");
@@ -291,4 +291,21 @@ test("practice attempt idempotency checks D1 before Firebase after recovery", ()
   const firebaseLookup = handler.indexOf('firestoreGet(env,"users/"+encodeURIComponent(who.uid)+"/practiceAttempts/"+encodeURIComponent(attemptId))');
   assert.ok(d1Lookup >= 0 && firebaseLookup > d1Lookup, "a prior D1 fallback attempt must be returned before a recovered Firebase lookup");
   assert.match(handler, /historyStore:"cloudflare"/);
+});
+
+
+test("Firestore fallback classifies transient outages but excludes permission and validation failures", () => {
+  assert.equal(isFirestoreAvailabilityError(new Error("FIRESTORE_READ_FAILED:429")), true);
+  assert.equal(isFirestoreAvailabilityError(new Error("FIRESTORE_READ_FAILED:503")), true);
+  assert.equal(isFirestoreAvailabilityError(new Error("fetch failed: connection reset")), true);
+  assert.equal(isFirestoreAvailabilityError(new Error("deadline exceeded")), true);
+  assert.equal(isFirestoreAvailabilityError(new Error("FIRESTORE_READ_FAILED:403")), false);
+  assert.equal(isFirestoreAvailabilityError(new Error("invalid document path")), false);
+});
+
+test("Firebase question, entitlement, and model-test reads use D1 on availability failures", () => {
+  const source = readFileSync(new URL("../services/api/src/index.ts", import.meta.url), "utf8");
+  assert.match(source, /if\(!isFirestoreAvailabilityError\(error\)\)throw error;\s*console\.error\("UNIVERSAL_CHECK_FIREBASE_AVAILABILITY_FALLBACK"/);
+  assert.match(source, /if\(!isFirestoreAvailabilityError\(error\)\)throw error;\s*const cached=await env\.OTP_DB\.prepare\("SELECT is_premium/);
+  assert.match(source, /catch\(e\)\{if\(!isFirestoreAvailabilityError\(e\)\)throw e;test=await d1ModelTest\(env,testId\)/);
 });
