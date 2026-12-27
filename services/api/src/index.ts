@@ -29,7 +29,7 @@ async function schema(db:D1Database){
     ["mcq_policy_cache","CREATE TABLE IF NOT EXISTS mcq_policy_cache(id INTEGER PRIMARY KEY CHECK(id=1),policy_json TEXT NOT NULL,updated_at INTEGER NOT NULL)"],
     ["mcq_practice_attempts","CREATE TABLE IF NOT EXISTS mcq_practice_attempts(id TEXT PRIMARY KEY,uid TEXT NOT NULL,question_id TEXT NOT NULL,subject_id TEXT NOT NULL,chapter TEXT NOT NULL,selected_option TEXT NOT NULL,correct_option TEXT NOT NULL,is_correct INTEGER NOT NULL,attempted_at TEXT NOT NULL,created_at INTEGER NOT NULL)"],
     ["idx_mcq_practice_attempts_uid_time","CREATE INDEX IF NOT EXISTS idx_mcq_practice_attempts_uid_time ON mcq_practice_attempts(uid,attempted_at)"],
-    ["student_bookmarks","CREATE TABLE IF NOT EXISTS student_bookmarks(uid TEXT NOT NULL,question_id TEXT NOT NULL,question_text TEXT NOT NULL DEFAULT '',subject_id TEXT NOT NULL DEFAULT '',chapter TEXT NOT NULL DEFAULT '',created_at TEXT NOT NULL,updated_at INTEGER NOT NULL,PRIMARY KEY(uid,question_id))"],
+    ["student_bookmarks","CREATE TABLE IF NOT EXISTS student_bookmarks(uid TEXT NOT NULL,question_id TEXT NOT NULL,question_text TEXT NOT NULL DEFAULT '',subject_id TEXT NOT NULL DEFAULT '',chapter TEXT NOT NULL DEFAULT '',created_at TEXT NOT NULL,updated_at INTEGER NOT NULL,is_saved INTEGER NOT NULL DEFAULT 1,PRIMARY KEY(uid,question_id))"],
     ["idx_student_bookmarks_uid_time","CREATE INDEX IF NOT EXISTS idx_student_bookmarks_uid_time ON student_bookmarks(uid,updated_at DESC)"]
    ] as const;
    for(const [name,sql] of steps){try{await db.prepare(sql).run()}catch(error){const detail=error instanceof Error?{name:error.name,message:error.message,stack:error.stack}:String(error);console.error("D1_SCHEMA_STEP_FAILED",JSON.stringify({step:name,error:detail}));throw error}}
@@ -438,21 +438,25 @@ async function studentBookmarksRequest(req:Request,env:Env){
  await schema(env.OTP_DB);
  if(action==="list"){
   const limit=Math.min(200,Math.max(1,Number(b.limit)||100));
-  const result=await env.OTP_DB.prepare("SELECT question_id,question_text,subject_id,chapter,created_at,updated_at FROM student_bookmarks WHERE uid=? ORDER BY updated_at DESC LIMIT ?").bind(who.uid,limit).all<any>();
-  const rows=(result.results||[]).map((x:any)=>({id:x.question_id,questionId:x.question_id,questionText:x.question_text,subjectId:x.subject_id,chapter:x.chapter,createdAt:x.created_at,updatedAt:x.updated_at,historyStore:"cloudflare-d1"}));
+  const result=await env.OTP_DB.prepare("SELECT question_id,question_text,subject_id,chapter,created_at,updated_at,is_saved FROM student_bookmarks WHERE uid=? ORDER BY updated_at DESC LIMIT ?").bind(who.uid,limit).all<any>();
+  const rows=(result.results||[]).map((x:any)=>({id:x.question_id,questionId:x.question_id,questionText:x.question_text,subjectId:x.subject_id,chapter:x.chapter,createdAt:x.created_at,updatedAt:x.updated_at,saved:Number(x.is_saved)===1,historyStore:"cloudflare-d1"}));
   return respond(req,{success:true,rows,bookmarkStore:"cloudflare-d1"});
  }
  const id=String(b.questionId||"");
  if(!/^[A-Za-z0-9_-]{1,150}$/.test(id))return respond(req,{success:false,message:"প্রশ্নের ID সঠিক নয়।"},400);
+ if(action==="backfill"){
+  const items=Array.isArray(b.items)?b.items.slice(0,100):[];for(const item of items){const qid=String(item?.questionId||"");if(!/^[A-Za-z0-9_-]{1,150}$/.test(qid))continue;const now=Date.now();await env.OTP_DB.prepare("INSERT OR IGNORE INTO student_bookmarks(uid,question_id,question_text,subject_id,chapter,created_at,updated_at,is_saved) VALUES(?,?,?,?,?,?,?,1)").bind(who.uid,qid,String(item.questionText||"").slice(0,4000),String(item.subjectId||"").slice(0,120),String(item.chapter||"").slice(0,240),new Date(now).toISOString(),now).run()}return respond(req,{success:true,bookmarkStore:"cloudflare-d1"});
+ }
  if(action==="save"){
   const questionText=String(b.questionText||"").slice(0,4000),subjectId=String(b.subjectId||"").slice(0,120),chapter=String(b.chapter||"").slice(0,240),now=Date.now();
-  await env.OTP_DB.prepare("INSERT INTO student_bookmarks(uid,question_id,question_text,subject_id,chapter,created_at,updated_at) VALUES(?,?,?,?,?,?,?) ON CONFLICT(uid,question_id) DO UPDATE SET question_text=excluded.question_text,subject_id=excluded.subject_id,chapter=excluded.chapter,updated_at=excluded.updated_at").bind(who.uid,id,questionText,subjectId,chapter,new Date(now).toISOString(),now).run();
+  await env.OTP_DB.prepare("INSERT INTO student_bookmarks(uid,question_id,question_text,subject_id,chapter,created_at,updated_at,is_saved) VALUES(?,?,?,?,?,?,?,1) ON CONFLICT(uid,question_id) DO UPDATE SET question_text=excluded.question_text,subject_id=excluded.subject_id,chapter=excluded.chapter,updated_at=excluded.updated_at,is_saved=1").bind(who.uid,id,questionText,subjectId,chapter,new Date(now).toISOString(),now).run();
   return respond(req,{success:true,saved:true,bookmarkStore:"cloudflare-d1"});
  }
  if(action==="remove"){
-  await env.OTP_DB.prepare("DELETE FROM student_bookmarks WHERE uid=? AND question_id=?").bind(who.uid,id).run();
+  const now=Date.now();await env.OTP_DB.prepare("INSERT INTO student_bookmarks(uid,question_id,question_text,subject_id,chapter,created_at,updated_at,is_saved) VALUES(?,?, '', '', '',?,?,0) ON CONFLICT(uid,question_id) DO UPDATE SET updated_at=excluded.updated_at,is_saved=0").bind(who.uid,id,new Date(now).toISOString(),now).run();
   return respond(req,{success:true,saved:false,bookmarkStore:"cloudflare-d1"});
  }
+ if(action==="clear"){await env.OTP_DB.prepare("DELETE FROM student_bookmarks WHERE uid=? AND question_id=?").bind(who.uid,id).run();return respond(req,{success:true,bookmarkStore:"cloudflare-d1"});}
  return respond(req,{success:false,message:"দাগানের অনুরোধ সঠিক নয়।"},400);
 }
 
