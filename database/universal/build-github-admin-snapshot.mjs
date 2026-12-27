@@ -9,7 +9,7 @@ const sourcePath='data/bcs_db/dataset/bcs_preliminary_question_bank.json';
 const outputPath=resolve(root,'data/bcs_db/dataset/universal_admin_questions.json');
 try{await access(outputPath);throw new Error('Admin snapshot already exists; refusing to overwrite it.');}catch(error){if(error.message.includes('refusing to overwrite'))throw error;}
 const sourceBytes=await readFile(resolve(root,sourcePath));
-const sourceSha=createHash('sha1').update('blob '+sourceBytes.length+'\\0').update(sourceBytes).digest('hex');
+const sourceSha=createHash('sha1').update('blob '+sourceBytes.length+'\0').update(sourceBytes).digest('hex');
 if(sourceSha!=='cba62cd88d130cb6f5e6a4a2c8f3a2645f8ca9c1')throw new Error('Canonical BCS source blob changed; refusing to build snapshot.');
 const doc=JSON.parse(sourceBytes.toString('utf8'));
 const mapped=mapBcsDataset(doc,sourcePath);
@@ -32,5 +32,5 @@ const reviewQueue=await Promise.all(reviews.map(async item=>{
  return {id,batchId,questionId:item.candidate.id??null,source:item.source,payload:item.candidate,reasons:item.reasons,status:'open',createdAt:now,updatedAt:now,version:1};
 }));
 const snapshot={schemaVersion:1,updatedAt:now,backfillComplete:true,reviewQueueBackfillComplete:true,source:{file:sourcePath,gitBlobSha:sourceSha,exams:41,subjects:10,totalRows:5350,created:5314,merged:24,review:12},questions,reviewQueue};
-await writeFile(outputPath,JSON.stringify(snapshot,null,2)+'\\n');
+await writeFile(outputPath,JSON.stringify(snapshot,null,2)+'\n');
 console.log(JSON.stringify({outputPath,sourceSha,questions:questions.length,reviewQueue:reviewQueue.length,stats,bytes:(await readFile(outputPath)).length},null,2));
