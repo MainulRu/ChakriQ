@@ -492,14 +492,14 @@ async function adminProgressRecoveryConflictListRequest(req:Request,env:Env){
   try{
    const conflict=await env.OTP_DB.prepare("SELECT id,uid,attempt_id,question_id,reason,existing_json FROM student_progress_recovery_conflicts WHERE id=?").bind(id).first<any>();
    if(!conflict)return respond(req,{success:false,message:"Conflict পাওয়া যায়নি।"},404);
-   const d1=await env.OTP_DB.prepare("SELECT question_id,subject_id,chapter,topic_id,subtopic_id,selected_option,correct_option,is_correct,attempted_at FROM mcq_practice_attempts WHERE uid=? AND id=?").bind(conflict.uid,conflict.attempt_id).first<any>();
+   const d1=await env.OTP_DB.prepare("SELECT question_id,subject_id,chapter,selected_option,correct_option,is_correct,attempted_at FROM mcq_practice_attempts WHERE uid=? AND id=?").bind(conflict.uid,conflict.attempt_id).first<any>();
    let firebase:any=null;
    if(conflict.reason==="existing_firebase_record_differs"||conflict.reason==="firebase_create_precondition_conflict"){
     firebase=await firestoreGet(env,"users/"+encodeURIComponent(String(conflict.uid))+"/practiceAttempts/"+encodeURIComponent(String(conflict.attempt_id)));
    }
    const ff=firebase?.fields||{};
    const firebaseRecord=firebase?{questionId:fsString(firebase,"questionId"),subjectId:fsString(firebase,"subjectId"),chapter:fsString(firebase,"chapter"),topicId:fsString(firebase,"topicId"),subtopicId:fsString(firebase,"subtopicId"),selectedOption:fsString(firebase,"selectedOption"),correctOption:fsString(firebase,"correctOption"),isCorrect:ff.isCorrect?.booleanValue??null,attemptedAt:ff.attemptedAt?.timestampValue||null}:null;
-   const d1Record=d1?{questionId:String(d1.question_id),subjectId:String(d1.subject_id||""),chapter:String(d1.chapter||""),topicId:String(d1.topic_id||""),subtopicId:String(d1.subtopic_id||""),selectedOption:String(d1.selected_option),correctOption:String(d1.correct_option),isCorrect:Number(d1.is_correct)===1,attemptedAt:String(d1.attempted_at)}:null;
+   const d1Record=d1?{questionId:String(d1.question_id),subjectId:String(d1.subject_id||""),chapter:String(d1.chapter||""),topicId:"",subtopicId:"",selectedOption:String(d1.selected_option),correctOption:String(d1.correct_option),isCorrect:Number(d1.is_correct)===1,attemptedAt:String(d1.attempted_at)}:null;
    const keys=["questionId","subjectId","chapter","topicId","subtopicId","selectedOption","correctOption","isCorrect"];
    const differences=d1Record&&firebaseRecord?keys.filter(key=>String((d1Record as any)[key]??"")!==String((firebaseRecord as any)[key]??"")):[];
    return respond(req,{success:true,attemptId:String(conflict.attempt_id),questionId:String(conflict.question_id),reason:String(conflict.reason),d1:d1Record,firebase:firebaseRecord,differences,source:"Cloudflare D1 + Firebase"});
