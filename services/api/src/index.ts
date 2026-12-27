@@ -641,15 +641,16 @@ function firestoreFields(value:any){return Object.fromEntries(Object.entries(val
 async function syncUniversalPublishedToFirebase(env:Env,limit=25){
  await ensureUniversalReviewSchema(env.CONTENT_DB);
  const batchSize=Math.max(1,Math.min(50,Math.trunc(limit)||25)),now=new Date().toISOString();
- const missing=await env.CONTENT_DB.prepare("SELECT q.id FROM universal_questions q LEFT JOIN universal_firebase_sync s ON s.id=q.id WHERE q.status='published' AND s.id IS NULL ORDER BY q.id LIMIT ?").bind(batchSize).all<{id:string}>();
+ const missing=await env.CONTENT_DB.prepare("SELECT q.id FROM universal_questions q LEFT JOIN universal_firebase_sync s ON s.id=q.id WHERE q.status='published' AND json_extract(q.payload_json,'$.verificationStatus')='verified' AND s.id IS NULL ORDER BY q.id LIMIT ?").bind(batchSize).all<{id:string}>();
  if(missing.results?.length)await env.CONTENT_DB.batch(missing.results.map(row=>env.CONTENT_DB.prepare("INSERT OR IGNORE INTO universal_firebase_sync(id,status,attempts,last_error,updated_at) VALUES(?,'pending',0,NULL,?)").bind(row.id,now)));
- const pending=await env.CONTENT_DB.prepare("SELECT q.id,q.payload_json FROM universal_questions q JOIN universal_firebase_sync s ON s.id=q.id WHERE q.status='published' AND s.status='pending' ORDER BY q.id LIMIT ?").bind(batchSize).all<{id:string,payload_json:string}>();
+ const pending=await env.CONTENT_DB.prepare("SELECT q.id,q.payload_json FROM universal_questions q JOIN universal_firebase_sync s ON s.id=q.id WHERE q.status='published' AND json_extract(q.payload_json,'$.verificationStatus')='verified' AND s.status='pending' ORDER BY q.id LIMIT ?").bind(batchSize).all<{id:string,payload_json:string}>();
  let synced=0,failed=0,paused=false,lastError="";
  if(pending.results?.length){
   const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT||"{}") as any,base="projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/";
   for(const row of pending.results){
    try{
     const payload=JSON.parse(row.payload_json||"{}"),answer=String(payload.answer||"");
+    if(payload.verificationStatus!=="verified")throw Error("প্রশ্নটির মানব যাচাই সম্পন্ন হয়নি");
     if(!["A","B","C","D"].includes(answer))throw Error("সঠিক উত্তর A/B/C/D নয়");
     const mapped=mapUniversalQuestionForStudent(row.id,payload);
     if(!mapped.question.trim()||!mapped.subjectId.trim()||!mapped.chapter.trim()||!["A","B","C","D"].every(k=>mapped.options[k].trim()))throw Error("প্রশ্নের বিষয়, অধ্যায়, চারটি অপশন বা প্রশ্নের তথ্য অসম্পূর্ণ");
@@ -695,9 +696,9 @@ async function universalReviewRequest(req:Request,env:Env){
  }
  if(b.action==="listDrafts"){
   const limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):"";
-  const rows=await env.CONTENT_DB.prepare("SELECT id,payload_json,status,created_at,updated_at FROM universal_questions WHERE status IN ('draft','review') AND id>? ORDER BY id LIMIT ?").bind(after,limit).all<{id:string,payload_json:string,status:string,created_at:string,updated_at:string}>();
+  const rows=await env.CONTENT_DB.prepare("SELECT id,payload_json,status,created_at,updated_at FROM universal_questions WHERE (status IN ('draft','review') OR (status='published' AND COALESCE(json_extract(payload_json,'$.verificationStatus'),'pending')!='verified')) AND id>? ORDER BY id LIMIT ?").bind(after,limit).all<{id:string,payload_json:string,status:string,created_at:string,updated_at:string}>();
   const items=(rows.results||[]).map(row=>{let payload:any={};try{payload=JSON.parse(row.payload_json)}catch{}return{id:row.id,payload,status:row.status,createdAt:row.created_at,updatedAt:row.updated_at}});
-  const total=await env.CONTENT_DB.prepare("SELECT COUNT(*) AS count FROM universal_questions WHERE status IN ('draft','review')").first<{count:number}>();
+  const total=await env.CONTENT_DB.prepare("SELECT COUNT(*) AS count FROM universal_questions WHERE status IN ('draft','review') OR (status='published' AND COALESCE(json_extract(payload_json,'$.verificationStatus'),'pending')!='verified')").first<{count:number}>();
   return respond(req,{success:true,items,nextCursor:items.length===limit?items[items.length-1].id:null,total:Number(total?.count||0)});
  }
  if(b.action==="updateDraft"){
@@ -746,6 +747,21 @@ async function universalReviewRequest(req:Request,env:Env){
   payload.verificationStatus="verified";payload.verifiedBy=actor.uid;payload.verifiedAt=new Date().toISOString();payload.reviewedBy=actor.uid;payload.reviewedAt=payload.verifiedAt;
   await env.CONTENT_DB.prepare("UPDATE universal_questions SET payload_json=?,updated_at=? WHERE id=? AND status IN ('draft','review')").bind(JSON.stringify(payload),payload.verifiedAt,id).run();
   return respond(req,{success:true,id,verificationStatus:"verified"});
+ }
+ if(b.action==="verifyPublished"){
+  const id=String(b.id||"");
+  if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
+  const row=await env.CONTENT_DB.prepare("SELECT payload_json FROM universal_questions WHERE id=? AND status='published'").bind(id).first<{payload_json:string}>();
+  if(!row)return respond(req,{success:false,message:"প্রকাশিত প্রশ্নটি পাওয়া যায়নি।"},404);
+  let payload:any;try{payload=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
+  const options=payload?.options||{};
+  if(!String(payload?.question||payload?.questionText||"").trim()||!String(payload?.subjectId||"").trim()||!String(payload?.chapter||payload?.subjectBn||payload?.subjectName||"").trim()||!["A","B","C","D"].includes(String(payload?.answer||""))||!["A","B","C","D"].every(k=>String(options[k]||"").trim()))return respond(req,{success:false,message:"মানব যাচাইয়ের আগে প্রশ্ন, বিষয়, অধ্যায়, চারটি অপশন ও সঠিক উত্তর পূরণ করুন।"},422);
+  payload.verificationStatus="verified";payload.verifiedBy=actor.uid;payload.verifiedAt=new Date().toISOString();payload.reviewedBy=actor.uid;payload.reviewedAt=payload.verifiedAt;
+  await env.CONTENT_DB.prepare("UPDATE universal_questions SET payload_json=?,updated_at=? WHERE id=? AND status='published'").bind(JSON.stringify(payload),payload.verifiedAt,id).run();
+  await env.CONTENT_DB.prepare("INSERT INTO universal_firebase_sync(id,status,attempts,last_error,updated_at) VALUES(?,'pending',0,NULL,?) ON CONFLICT(id) DO UPDATE SET status='pending',last_error=NULL,updated_at=excluded.updated_at").bind(id,payload.verifiedAt).run();
+  let firebaseSync:any={status:"pending"};
+  try{firebaseSync=await syncUniversalPublishedToFirebase(env,1)}catch(error){console.error("Universal Firebase sync deferred",id,error);firebaseSync={status:"pending",message:error instanceof Error?error.message:String(error)}}
+  return respond(req,{success:true,id,verificationStatus:"verified",firebaseSync});
  }
  if(b.action==="publishDraft"){
   const id=String(b.id||"");
