@@ -17,10 +17,32 @@ export class UniversalStatusStore {
     const raw=Number(url.searchParams.get("limit")||50),limit=Math.max(1,Math.min(100,Number.isFinite(raw)?raw:50));
     const statusSet=new Set((url.searchParams.get("status")||"draft,review").split(",").filter(x=>["draft","review","published"].includes(x)));
     const cursor=String(url.searchParams.get("after")||"");
-    const rows=await this.state.storage.list<UniversalStatusRecord>({prefix:"record:",limit:1000});
-    const all=[...rows.entries()].map(([key,value])=>({key,value})).filter(x=>!x.value.deleted&&statusSet.has(x.value.status)&&x.key.slice(7)>cursor).sort((a,b)=>a.key.localeCompare(b.key));
-    const page=all.slice(0,limit),items=page.map(x=>x.value);
-    return this.out({success:true,items,nextCursor:page.length===limit?page[page.length-1].value.id:null,hasMore:all.length>limit});
+    let scanAfter=cursor?("record:"+cursor):undefined,items:UniversalStatusRecord[]=[],exhausted=false;
+    while(items.length<limit&&!exhausted){
+     const rows=await this.state.storage.list<UniversalStatusRecord>({prefix:"record:",limit:1000,...(scanAfter?{startAfter:scanAfter}:{})});
+     const entries=[...rows.entries()];
+     if(!entries.length){exhausted=true;break}
+     for(const [key,value] of entries){if(!value.deleted&&statusSet.has(value.status))items.push(value);scanAfter=key;if(items.length>=limit)break}
+     if(entries.length<1000)exhausted=true;
+    }
+    return this.out({success:true,items,nextCursor:items.length===limit?items[items.length-1].id:null,hasMore:!exhausted});
+   }
+   if(method==="GET"&&url.pathname==="/meta"){
+    return this.out({success:true,backfillComplete:!!(await this.state.storage.get("meta:backfill-complete")),sequence:await this.state.storage.get<number>("meta:sequence")||0});
+   }
+   if(method==="POST"&&url.pathname==="/import"){
+    const b=await request.json() as {items?:Array<{id:string;payload:unknown;status:"draft"|"review"|"published";updatedAt?:string;updatedBy?:string;version?:number}>;complete?:boolean};
+    const items=Array.isArray(b.items)?b.items:[];if(items.length>250)return this.out({success:false,error:"IMPORT_BATCH_TOO_LARGE"},413);
+    let imported=0,skipped=0;
+    for(const item of items){
+     if(!/^q_[a-f0-9]{64}$/.test(String(item.id||""))||!["draft","review","published"].includes(item.status)||item.payload===undefined)return this.out({success:false,error:"INVALID_IMPORT_ITEM"},400);
+     const key=this.key(item.id),existing=await this.state.storage.get<UniversalStatusRecord>(key);
+     if(existing){skipped++;continue}
+     const record:UniversalStatusRecord={id:item.id,payload:item.payload,status:item.status,version:Math.max(1,Number(item.version)||1),updatedAt:String(item.updatedAt||new Date().toISOString()),updatedBy:String(item.updatedBy||"backfill")};
+     await this.state.storage.put(key,record);imported++;
+    }
+    if(b.complete===true)await this.state.storage.put("meta:backfill-complete",true);
+    return this.out({success:true,imported,skipped,backfillComplete:!!(await this.state.storage.get("meta:backfill-complete"))});
    }
    if(method==="GET"&&url.pathname==="/events"){
     const after=Math.max(0,Number(url.searchParams.get("after")||0)),limit=Math.max(1,Math.min(200,Number(url.searchParams.get("limit")||100)));
