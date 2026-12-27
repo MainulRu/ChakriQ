@@ -43,7 +43,7 @@ export async function decideReviewItem(db,{authorize,id,decision,correctedQuesti
   let questionId=null;
   if(decision==='approve'){
     validateQuestion(correctedQuestion);
-    const normalized=value=>String(value).normalize('NFKC').trim().replace(/\\s+/g,' ').toLowerCase();
+    const normalized=value=>String(value).normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
     const sortedOptions=['A','B','C','D'].map(k=>normalized(correctedQuestion.options[k])).sort();
     const identityHash=await digest(JSON.stringify([normalized(correctedQuestion.question),sortedOptions]));
     const record={...correctedQuestion,id:'q_'+identityHash,status:'draft',reviewedAt:now,reviewedBy:reviewerId};
