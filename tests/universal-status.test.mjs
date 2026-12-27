@@ -448,7 +448,7 @@ test("Review queue can be imported, listed, decided, and creates a Draft in Dura
   assert.equal((await questionQueue.json()).items[0].payload.question, "সংশোধিত প্রশ্ন");
 });
 
-test("Review decisions made in Durable Object enqueue D1 reconciliation", async () => {
+test("Review decisions use the GitHub outbox without creating D1 reconciliation", async () => {
   const { store } = makeStore();
   const id = "r_" + "3".repeat(64);
   await store.fetch(new Request("https://do/reviews/import", {
@@ -460,13 +460,10 @@ test("Review decisions made in Durable Object enqueue D1 reconciliation", async 
     body: JSON.stringify({ id, mutationId: "review-dismiss-1", decision: "dismiss", reviewerId: "admin-1" })
   }));
   assert.equal(decision.status, 200);
-  const queue = await store.fetch(new Request("https://do/d1-review-outbox?limit=10"));
-  const items = (await queue.json()).items;
-  assert.equal(items.length, 1);
-  assert.equal(items[0].record.status, "dismissed");
-  const ack = await store.fetch(new Request("https://do/d1-review-outbox/ack", {
-    method: "POST", headers: { "content-type": "application/json" },
-    body: JSON.stringify({ id, version: items[0].version })
-  }));
-  assert.equal((await ack.json()).acknowledged, true);
+  const githubQueue = await store.fetch(new Request("https://do/github-review-outbox?limit=10"));
+  const githubItems = (await githubQueue.json()).items;
+  assert.equal(githubItems.length, 1);
+  assert.equal(githubItems[0].record.status, "dismissed");
+  const d1Queue = await store.fetch(new Request("https://do/d1-review-outbox?limit=10"));
+  assert.equal((await d1Queue.json()).items.length, 0);
 });
