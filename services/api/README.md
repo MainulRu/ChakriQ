@@ -56,11 +56,24 @@ The GitHub Actions workflow deploys from main when services/api/** changes. Conf
 
 ## Universal BCS student compatibility
 
+The GitHub canonical dataset and `universal_admin_questions.json` are the master source for Admin Draft/Review lists and edits. Admin Draft/Review reads use the GitHub snapshot with a Durable Object overlay; mutations are stored in the Durable Object and replicated to GitHub through its independent outbox. These Admin question CRUD and Review paths do not read, write, or mirror Universal Admin question records through D1. Existing D1 data is retained untouched. Firebase remains the primary live student database; Cloudflare D1 remains a legacy/secondary runtime fallback only where the existing student and content services still explicitly use it.
+
 When the app uses the Cloudflare fallback for `POST /questions/list`, the API returns both legacy published MCQs and rows from `universal_questions` whose status is exactly `published`. Universal BCS records are mapped to the existing student response shape: canonical app subject ID, taxonomy label as the chapter fallback, question/explanation images, and all BCS exam appearances. The answer field is never included in the list response.
 
 For Universal IDs (`q_<sha256>`), `POST /questions/answer-key` and `POST /questions/check-answer` read the answer only from the protected D1 payload after verifying that the question is published. Existing legacy Firestore/D1 answer paths remain unchanged.
 
 **Important:** Draft and Review Universal questions remain hidden from students. An Admin must complete human verification before publishing a new Draft/Review question. Editing a verified draft resets verification to pending. A question that is already `published` is treated as approved: it does not require a second human-verification step. All published Universal questions, including older published records without verification metadata, are eligible for mirroring into Firestore `questions` and the protected `questionAnswers` document using the same canonical `q_<sha256>` ID. The sync process preserves existing verification metadata and does not fabricate verification details. If Firestore returns quota exhaustion or a transient server error, a D1 sync queue retains the pending mirror and the Worker retries up to 25 questions every 15 minutes. Permanent mirror failures are recorded for an Admin retry through `POST /admin/universal-review` with `action: retryFirebaseSync`. The original Firebase-to-D1 published-question sync and legacy content tables remain unchanged.
+
+## Universal Admin GitHub-only storage
+
+- Master dataset: `data/bcs_db/dataset/bcs_preliminary_question_bank.json`.
+- Admin snapshot: `data/bcs_db/dataset/universal_admin_questions.json`.
+- Draft/Review list reads: GitHub snapshot, overlaid by newer Durable Object status records.
+- Admin edits, verification, status changes and deletion: Durable Object; full-payload mutations sync back to GitHub.
+- Review decisions: Durable Object review store and GitHub review outbox.
+- D1 is not used for Admin Draft/Review CRUD or Review decisions. Do not backfill, truncate, or modify existing D1 rows as part of this workflow.
+- Firebase remains the primary live student data store. This Admin workflow does not automatically publish Drafts; an Admin must explicitly verify and publish.
+- Student-facing Published question mirroring remains a separate compatibility workflow. Do not treat the legacy D1 sync queue as the Master Dataset.
 
 ## Universal status mirror retry
 
