@@ -334,7 +334,6 @@ async function loadPublishedQuestions(subjectIdFilter="",chapterFilter="",topicI
  }
  if(!result&&cqUser&&primaryError){
   try{const idToken=await cqUser.getIdToken(),response=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/list",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({subjectId:subjectIdFilter,chapter:chapterFilter,topicId:topicIdFilter,subtopicId:subtopicIdFilter})}),data=await response.json().catch(()=>({}));if(!response.ok||!data.success||!Array.isArray(data.rows))throw Error(data.message||"Cloudflare D1 থেকে প্রশ্ন লোড করা যায়নি।");result=data.rows}catch(error){console.warn("Cloudflare question fallback unavailable; trying public GitHub JSON:",error)}}
- }
  if(!result){
   try{result=(await loadGithubFallbackQuestions()).filter(q=>(!subjectIdFilter||q.subjectId===subjectIdFilter)&&(!chapterFilter||q.chapter===chapterFilter)&&(!topicIdFilter||q.topicId===topicIdFilter)&&(!subtopicIdFilter||q.subtopicId===subtopicIdFilter));}
   catch(error){if(primaryError)throw primaryError;throw error}
