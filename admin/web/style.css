@@ -1153,3 +1153,6 @@ body.cq-filter-picker-open{overflow:hidden}
 .progress-recovery-resolution-state{flex-basis:100%;color:#0f766e;font-size:11px}
 .progress-recovery-save-resolution:disabled{opacity:.65;cursor:wait}
 @media(max-width:520px){.progress-recovery-decision{align-items:stretch}.progress-recovery-resolution,.progress-recovery-resolution-note,.progress-recovery-save-resolution{width:100%;min-width:0}}
+
+.progress-recovery-apply{align-self:flex-start;margin-top:7px;font-size:12px;padding:8px 11px;border-color:#0f766e;color:#0f766e}
+.progress-recovery-apply:disabled{opacity:.65;cursor:wait}
