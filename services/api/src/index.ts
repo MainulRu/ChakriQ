@@ -883,7 +883,7 @@ async function syncUniversalGitHubStatus(env:Env,limit=25){
  if(!env.GITHUB_TOKEN)return {processed:0,synced:0,retry:0,conflict:0,failed:0,skipped:true};
  await ensureUniversalReviewSchema(env.CONTENT_DB);
  const batchSize=Math.max(1,Math.min(50,Math.trunc(limit)||25)),now=new Date().toISOString();
- const rows=await env.CONTENT_DB.prepare("SELECT id,source_refs_json,question_status,version,attempts FROM universal_github_sync WHERE status IN ('pending','retry','failed') AND attempts<8 AND next_attempt_at<=? ORDER BY updated_at,id LIMIT ?").bind(now,batchSize).all<{id:string;source_refs_json:string;question_status:string;version:number;attempts:number}>();
+ const rows=await env.CONTENT_DB.prepare("SELECT id,source_refs_json,question_status,version,attempts FROM universal_github_sync WHERE status IN ('pending','retry') AND attempts<8 AND next_attempt_at<=? ORDER BY updated_at,id LIMIT ?").bind(now,batchSize).all<{id:string;source_refs_json:string;question_status:string;version:number;attempts:number}>();
  const items=rows.results||[];
  if(!items.length)return {processed:0,synced:0,retry:0,conflict:0,failed:0};
  const target=new Map(items.map(item=>[item.id,item]));
@@ -939,10 +939,12 @@ async function syncUniversalGitHubStatus(env:Env,limit=25){
     const key=String(question.exam_slug||"")+"|"+String(question.question_number??"");
     const candidates=referenceIndex.get(key);
     if(!candidates?.length)continue;
-    const id=await identity(question),item=id?target.get(id):undefined;
-    if(!item||!candidates.some(candidate=>candidate.id===id))continue;
-    found.add(id);
-    if(question.status!==item.question_status)question.status=item.question_status;
+    // Source references remain stable when an Admin edits the question text/options
+    // and therefore changes its content-derived Universal ID.
+    for(const item of candidates){
+     found.add(item.id);
+     if(question.status!==item.question_status)question.status=item.question_status;
+    }
    }
    const matched=items.filter(item=>found.has(item.id)),unmatched=items.filter(item=>!found.has(item.id));
    for(const item of unmatched){
@@ -1093,7 +1095,9 @@ async function universalReviewRequest(req:Request,env:Env){
   }
   const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET id=?,identity_hash=?,payload_json=?,updated_at=? WHERE id=? AND status IN ('draft','review')").bind(nextId,identityHash,JSON.stringify(payload),updatedAt,id).run();
   if(!Number(result.meta?.changes||0))return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
-  if(nextId!==id)await enqueueUniversalGitHubStatus(env,id,"deleted",updatedAt,prior);
+  if(nextId!==id){
+   await env.CONTENT_DB.prepare("UPDATE universal_github_sync SET status='synced',last_error='Superseded by edited question ID',updated_at=? WHERE id=? AND status IN ('pending','retry','failed','conflict')").bind(updatedAt,id).run();
+  }
   await enqueueUniversalGitHubStatus(env,nextId,row.status as any,updatedAt,payload);
   if(env.UNIVERSAL_STATUS&&nextId!==id){
    try{await universalStatusCall(env,"/delete","POST",{id,mutationId:crypto.randomUUID(),expectedVersion:Number(priorStatusRecord?.record?.version||0),updatedBy:actor.uid})}
