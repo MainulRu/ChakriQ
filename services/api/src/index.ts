@@ -844,7 +844,7 @@ async function universalReviewRequest(req:Request,env:Env){
  if(!actor)return respond(req,{success:false,message:"সেশন মেয়াদোত্তীর্ণ।"},401);
  if(!actor.admin)return respond(req,{success:false,message:"প্রশ্ন পর্যালোচনার অনুমতি নেই।"},403);
  const b=await body(req);
- await ensureUniversalReviewSchema(env.CONTENT_DB);
+ if(!["listDrafts","backfillStatusStore","setStatus"].includes(String(b.action)))await ensureUniversalReviewSchema(env.CONTENT_DB);
  const {listReviewQueue,decideReviewItem}=await import("../../../database/universal/review-service.mjs");
  const authorize=async()=>actor.admin===true;
  if(b.action==="list"){
@@ -860,6 +860,7 @@ async function universalReviewRequest(req:Request,env:Env){
    const items=(page.items||[]).map((record:any)=>({id:record.id,payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version}));
    return respond(req,{success:true,items,nextCursor:page.nextCursor,total:Number(meta.counts?.draft||0)+Number(meta.counts?.review||0),statusStore:"Durable Object",backfillComplete:true});
   }
+  await ensureUniversalReviewSchema(env.CONTENT_DB);
   const rows=await env.CONTENT_DB.prepare("SELECT id,payload_json,status,created_at,updated_at FROM universal_questions WHERE status IN ('draft','review') AND id>? ORDER BY id LIMIT ?").bind(after,limit).all<{id:string,payload_json:string,status:string,created_at:string,updated_at:string}>();
   const items=(rows.results||[]).map(row=>{let payload:any={};try{payload=JSON.parse(row.payload_json)}catch{}return{id:row.id,payload,status:row.status,createdAt:row.created_at,updatedAt:row.updated_at}});
   const total=await env.CONTENT_DB.prepare("SELECT COUNT(*) AS count FROM universal_questions WHERE status IN ('draft','review')").first<{count:number}>();
@@ -867,6 +868,7 @@ async function universalReviewRequest(req:Request,env:Env){
  }
  if(b.action==="backfillStatusStore"){
   const limit=Math.max(1,Math.min(200,Number(b.limit)||100)),after=b.after?String(b.after):"";
+  await ensureUniversalReviewSchema(env.CONTENT_DB);
   const rows=await env.CONTENT_DB.prepare("SELECT id,payload_json,status,created_at,updated_at FROM universal_questions WHERE status IN ('draft','review','published') AND id>? ORDER BY id LIMIT ?").bind(after,limit).all<{id:string,payload_json:string,status:string,created_at:string,updated_at:string}>();
   const source=rows.results||[],items=source.map(row=>({id:row.id,payload:JSON.parse(row.payload_json),status:row.status,updatedAt:row.updated_at,updatedBy:"d1-backfill",version:1}));
   const complete=source.length<limit;
@@ -898,6 +900,7 @@ async function universalReviewRequest(req:Request,env:Env){
   if(!/^q_[a-f0-9]{64}$/.test(id)||!["draft","review"].includes(status))return respond(req,{success:false,message:"প্রশ্নের ID বা অবস্থা সঠিক নয়।"},400);
   let current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
   if(!current.record){
+   await ensureUniversalReviewSchema(env.CONTENT_DB);
    const source=await env.CONTENT_DB.prepare("SELECT payload_json,status,updated_at FROM universal_questions WHERE id=? AND status IN ('draft','review')").bind(id).first<{payload_json:string,status:string,updated_at:string}>();
    if(!source)return respond(req,{success:false,message:"প্রশ্নটি পাওয়া যায়নি বা ইতিমধ্যে প্রকাশিত।"},404);
    await universalStatusCall(env,"/import","POST",{items:[{id,payload:JSON.parse(source.payload_json),status:source.status,updatedAt:source.updated_at,updatedBy:"d1-bootstrap",version:1}]});
