@@ -1533,7 +1533,7 @@ async function universalReviewRequest(req:Request,env:Env){
  const b=await body(req);
  const action=String(b.action||"");
  if(!canPerformUniversalReviewAction(actor,action))return respond(req,{success:false,message:"এই কাজটি করার জন্য আপনার নির্দিষ্ট Role Permission নেই।"},403);
- if(!["list","decide","listDrafts","backfillStatusStore","setStatus","retryStatusMirror","retryFirebaseSync","updateDraft","deleteDraft","verifyDraft","verifyPublished","publishDraft"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
+ if(!["list","listPublished","decide","listDrafts","backfillStatusStore","setStatus","retryStatusMirror","retryFirebaseSync","updateDraft","deleteDraft","verifyDraft","verifyPublished","publishDraft"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
  const {decideReviewItem}=await import("../../../database/universal/review-service.mjs");
  const authorize=async()=>canPerformUniversalReviewAction(actor,action);
  if(b.action==="list"){
@@ -1553,6 +1553,22 @@ async function universalReviewRequest(req:Request,env:Env){
   const all=[...merged.values()].filter((item:any)=>item.status===status&&(!after||String(item.id)>after)).sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)));
   const items=all.slice(0,limit);
   return respond(req,{success:true,items,nextCursor:all.length>limit?items[items.length-1]?.id||null:null,total:all.length,statusStore:"GitHub Master Dataset",backfillComplete:true});
+ }
+ if(b.action==="listPublished"){
+  const master=await readUniversalGitHubAdminSnapshot(env);
+  if(master.sourceMissing||!Array.isArray(master.questions))throw new Error("GITHUB_ADMIN_QUESTION_SNAPSHOT_MISSING");
+  const merged=new Map<string,any>();
+  for(const record of master.questions||[]){
+   if(!record.deleted&&String(record.status)==="published")merged.set(String(record.id),{id:String(record.id),payload:record.payload||{},status:"published",version:Number(record.version||0),updatedAt:String(record.updatedAt||""),source:"GitHub Master Dataset"});
+  }
+  if(env.UNIVERSAL_STATUS){let cursor="",pages=0;try{do{
+   const page=await universalStatusCall(env,"/records?status=published&limit=100&after="+encodeURIComponent(cursor));
+   for(const record of page.items||[]){const id=String(record.id||""),prior=merged.get(id);if(!id)continue;if(record.deleted||record.status!=="published"){merged.delete(id);continue}
+    if(!prior||Number(record.version||0)>Number(prior.version||0)||(Number(record.version||0)===Number(prior.version||0)&&String(record.updatedAt||"")>String(prior.updatedAt||"")))merged.set(id,{id,payload:record.payload||{},status:"published",version:Number(record.version||0),updatedAt:String(record.updatedAt||""),source:"Durable Object overlay"});
+   }const next=page.nextCursor||"";if(!next||next===cursor||!(page.items||[]).length)break;cursor=next;pages++;
+  }while(pages<300)}catch(error){console.error("Universal Published Durable Object overlay deferred",error)}}
+  const items=[...merged.values()].filter((record:any)=>!record.deleted&&record.status==="published").sort((x:any,y:any)=>String(x.id).localeCompare(String(y.id)));
+  return respond(req,{success:true,items,total:items.length,statusStore:"GitHub Master Dataset + Durable Object",source:"universal"});
  }
  if(b.action==="listDrafts"){
   const limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):"";
