@@ -466,7 +466,7 @@ function renderReviewPage(){
    const q=item.q;let actions="";
    if(item.universalId){
     if(q.status!=="published")actions+=(permissions.canEdit?'<button class="secondary" data-edit="universal:'+esc(item.universalId)+'">এডিট</button>':"");
-    actions+=(permissions.canVerify&&q.verificationStatus!=="verified"?'<button class="secondary" data-universal-verify="'+esc(item.universalId)+'" data-universal-verify-status="'+esc(q.status)+'">মানব যাচাই সম্পন্ন</button>':q.verificationStatus==="verified"?'<span class="tag">আগে যাচাই হয়েছে</span>':"");
+    actions+=(q.status!=="published"&&permissions.canVerify&&q.verificationStatus!=="verified"?'<button class="secondary" data-universal-verify="'+esc(item.universalId)+'" data-universal-verify-status="'+esc(q.status)+'">মানব যাচাই সম্পন্ন</button>':q.status!=="published"&&q.verificationStatus==="verified"?'<span class="tag">আগে যাচাই হয়েছে</span>':"");
     if(q.status!=="published")actions+=(permissions.canPublish?'<button class="primary" data-universal-publish="'+esc(item.universalId)+'" '+(!item.structurallyValid||q.verificationStatus!=="verified"?"disabled":"")+'>আলাদাভাবে প্রকাশ</button>':"");
     if(q.status!=="published")actions+=(permissions.canVerify&&q.status!=="review"?'<button class="secondary" data-universal-review="'+esc(item.universalId)+'">পর্যালোচনায় রাখুন</button>':"");
     if(q.status!=="published")actions+=(permissions.canVerify&&q.status==="review"?'<button class="secondary" data-universal-draft="'+esc(item.universalId)+'">Draft করুন</button>':"");
