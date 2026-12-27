@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { applyUniversalGitHubStatus } from "../services/api/src/universal-github.ts";
+import { applyUniversalGitHubStatus, canonicalBcsQuestionId } from "../services/api/src/universal-github.ts";
 
 const item = (id, status, updatedAt, version = 1, refs = [{ examSlug: "10th_bcs", questionNumber: "5" }]) => ({
   id, question_status: status, source_updated_at: updatedAt, version, source_refs_json: JSON.stringify(refs)
@@ -76,4 +76,23 @@ test("same timestamp deliveries use the highest version deterministically", () =
   assert.equal(dataset.questions[0].status, "review");
   assert.equal(result.appliedIds.has("q_version_2"), true);
   assert.equal(result.appliedIds.has("q_version_3"), true);
+});
+
+test("GitHub fallback derives the same stable canonical ID from source question content", async () => {
+  const row = {
+    question: "  বাংলাদেশের   রাজধানী কী? ",
+    option_a: "ঢাকা", option_b: "চট্টগ্রাম", option_c: "খুলনা", option_d: "রাজশাহী",
+    question_image_paths: []
+  };
+  const reordered = {
+    ...row,
+    question: "বাংলাদেশের রাজধানী কী?",
+    option_a: "রাজশাহী", option_b: "খুলনা", option_c: "চট্টগ্রাম", option_d: "ঢাকা"
+  };
+  assert.equal(await canonicalBcsQuestionId(row), await canonicalBcsQuestionId(reordered));
+  assert.match(await canonicalBcsQuestionId(row), /^q_[a-f0-9]{64}$/);
+});
+
+test("GitHub fallback rejects rows without a question or required options", async () => {
+  await assert.rejects(() => canonicalBcsQuestionId({ question: "", option_a: "", option_b: "", option_c: "", option_d: "" }), /INVALID_CANONICAL_BCS_QUESTION/);
 });
