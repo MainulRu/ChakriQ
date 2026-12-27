@@ -1,1 +1,1 @@
-Normalize review queue snapshot fields while preserving all existing admin data.
+Ensure GitHub Admin snapshot metadata and review fields match the tested schema.
