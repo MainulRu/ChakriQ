@@ -76,3 +76,15 @@ export function applyUniversalGitHubStatus(dataset: any, items: UniversalGitHubS
   }
   return { appliedIds, conflictIds, changed };
 }
+
+export async function canonicalBcsQuestionId(row: any): Promise<string> {
+  const normalize = (value: any) => String(value ?? "").normalize("NFKC").trim().replace(/\\s+/g, " ").toLowerCase();
+  const question = normalize(row?.question);
+  const images = (Array.isArray(row?.question_image_paths) ? row.question_image_paths : []).map(normalize).filter(Boolean).sort();
+  const options = ["A", "B", "C", "D"].map(key => normalize(row?.["option_" + key.toLowerCase()])).sort();
+  if ((!question && !images.length) || options.some(value => !value)) throw new Error("INVALID_CANONICAL_BCS_QUESTION");
+  const identity = JSON.stringify([question || { imageOnly: images }, options]);
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(identity));
+  const hex = [...new Uint8Array(digest)].map(value => value.toString(16).padStart(2, "0")).join("");
+  return "q_" + hex;
+}
