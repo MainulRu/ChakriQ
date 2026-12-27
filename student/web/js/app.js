@@ -599,7 +599,10 @@ async function loadModelTests(){
  const view=$("#testsView");view.innerHTML=head("মডেল টেস্ট","সময় ধরে পরীক্ষা দিন এবং শেষে ফলাফল দেখুন",false)+'<div class="empty-bank">মডেল টেস্ট লোড হচ্ছে…</div>';
  if(!cqDb){view.innerHTML=head("মডেল টেস্ট","",false)+'<div class="empty-bank">ডেটাবেস সংযোগ পাওয়া যায়নি।</div>';return}
  try{
-  const entitlement=await getStudentEntitlements(),snap=await cqDb.collection("modelTests").where("status","==","published").limit(50).get(),all=snap.docs.map(d=>({id:d.id,...d.data()})),items=entitlement.premium?all:all.filter(x=>(entitlement.freeTestIds||[]).includes(x.id));
+  const entitlement=await getStudentEntitlements();let all=[];
+  try{const snap=await cqDb.collection("modelTests").where("status","==","published").limit(50).get();all=snap.docs.map(d=>({id:d.id,...d.data()}))}
+  catch(firebaseError){if(!/429|resource.?exhausted|quota|unavailable|network/i.test(String(firebaseError?.code||firebaseError?.message||"")))throw firebaseError;const token=await cqUser.getIdToken(),fallback=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/content/public-list",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({collection:"modelTests"})}),data=await fallback.json().catch(()=>({}));if(!fallback.ok||!data.success)throw firebaseError;all=Array.isArray(data.items)?data.items:[]}
+  const items=entitlement.premium?all:all.filter(x=>(entitlement.freeTestIds||[]).includes(x.id));
   view.innerHTML=head("মডেল টেস্ট",items.length+"টি আপনার জন্য উন্মুক্ত",false)+(items.length?'<div class="model-test-list">'+items.map(x=>'<article class="model-test-card"><h3>'+escapeHTML(x.title)+'</h3><p>'+escapeHTML(x.description||"")+'</p><div class="test-meta">'+Number(x.questionIds?.length||0)+'টি প্রশ্ন · '+Number(x.durationMinutes||0)+' মিনিট</div><button class="primary-btn" data-start-test="'+x.id+'">পরীক্ষা শুরু করুন</button></article>').join("")+'</div>' :'<div class="empty-bank">Free প্ল্যানে আপনার জন্য কোনো মডেল টেস্ট নির্ধারিত নেই। Premium নিলে সব মডেল টেস্ট খুলবে। <button class="primary-btn" id="openPremiumProfile">Premium দেখুন</button></div>');
   $("#openPremiumProfile")?.addEventListener("click",()=>showProfile());
   view.querySelectorAll("[data-start-test]").forEach((b,i)=>b.onclick=()=>startModelTest(items[i]));
