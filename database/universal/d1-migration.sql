@@ -32,3 +32,26 @@ CREATE TABLE IF NOT EXISTS universal_review_queue (
   updated_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_universal_review_queue_status ON universal_review_queue(status, created_at);
+
+-- Versioned write-back queue for status-only GitHub JSON synchronization.
+CREATE TABLE IF NOT EXISTS universal_github_sync (
+  id TEXT PRIMARY KEY,
+  source_refs_json TEXT NOT NULL DEFAULT '[]',
+  question_status TEXT NOT NULL CHECK(question_status IN ('draft','review','published','deleted')),
+  version INTEGER NOT NULL DEFAULT 1,
+  source_updated_at TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','synced','retry','conflict','failed')),
+  attempts INTEGER NOT NULL DEFAULT 0,
+  last_error TEXT,
+  next_attempt_at TEXT NOT NULL,
+  synced_sha TEXT,
+  updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_universal_github_sync_due
+  ON universal_github_sync(status,next_attempt_at,updated_at);
+CREATE TABLE IF NOT EXISTS universal_github_sync_state (
+  id INTEGER PRIMARY KEY CHECK(id=1),
+  cursor TEXT NOT NULL DEFAULT '',
+  complete INTEGER NOT NULL DEFAULT 0,
+  updated_at TEXT NOT NULL
+);
