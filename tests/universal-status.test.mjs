@@ -23,11 +23,11 @@ function makeStore() {
       return new Map(entries);
     }
   };
-  return new UniversalStatusStore({ storage }, {});
+  return { store: new UniversalStatusStore({ storage }, {}), values };
 }
 
 test("status mutations enqueue a D1 mirror and only matching versions can acknowledge it", async () => {
-  const store = makeStore();
+  const { store } = makeStore();
   const id = "q_" + "a".repeat(64);
   const create = await store.fetch(new Request("https://do/record", {
     method: "POST",
@@ -90,4 +90,50 @@ test("status mutations enqueue a D1 mirror and only matching versions can acknow
 
   const empty = await store.fetch(new Request("https://do/outbox?limit=10"));
   assert.equal((await empty.json()).items.length, 0);
+});
+
+test("delete mutations enqueue a versioned D1 tombstone", async () => {
+  const { store } = makeStore();
+  const id = "q_" + "d".repeat(64);
+  const created = await store.fetch(new Request("https://do/record", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id, mutationId: "delete-create", payload: { question: "remove me" }, status: "draft" })
+  }));
+  assert.equal(created.status, 200);
+  const removed = await store.fetch(new Request("https://do/delete", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id, mutationId: "delete-1", expectedVersion: 1 })
+  }));
+  assert.equal(removed.status, 200);
+  const result = await removed.json();
+  assert.equal(result.record.deleted, true);
+  assert.equal(result.record.version, 2);
+  const queue = await store.fetch(new Request("https://do/outbox?limit=10"));
+  const items = (await queue.json()).items;
+  assert.equal(items.length, 1);
+  assert.equal(items[0].deleted, true);
+  assert.equal(items[0].version, 2);
+});
+
+test("outbox scans past deferred entries instead of starving later due entries", async () => {
+  const { store, values } = makeStore();
+  const deferred = new Date(Date.now() + 60 * 60 * 1000).toISOString();
+  for (let i = 0; i < 1001; i++) {
+    const id = "q_" + i.toString(16).padStart(64, "0");
+    values.set("outbox:d1:" + id, {
+      store: "d1", id, payload: {}, status: "draft", version: 1,
+      updatedAt: new Date().toISOString(), attempts: 1, nextAttemptAt: deferred
+    });
+  }
+  const dueId = "q_" + "f".repeat(64);
+  values.set("outbox:d1:" + dueId, {
+    store: "d1", id: dueId, payload: {}, status: "draft", version: 1,
+    updatedAt: new Date().toISOString(), attempts: 0, nextAttemptAt: new Date().toISOString()
+  });
+  const response = await store.fetch(new Request("https://do/outbox?limit=10"));
+  const items = (await response.json()).items;
+  assert.equal(items.length, 1);
+  assert.equal(items[0].id, dueId);
 });
