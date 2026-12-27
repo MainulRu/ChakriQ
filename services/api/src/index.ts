@@ -1272,13 +1272,19 @@ async function universalReviewRequest(req:Request,env:Env){
   return respond(req,{success:true,...result,statusStoreSync});
  }
  if(b.action==="syncStatus"){
-  const counts=await env.CONTENT_DB.prepare("SELECT status,COUNT(*) AS count FROM universal_firebase_sync GROUP BY status").all<{status:string,count:number}>();
-  let statusStore:any={configured:!!env.UNIVERSAL_STATUS,pendingD1Mirror:null};
-  if(env.UNIVERSAL_STATUS){try{const queue=await universalStatusCall(env,"/outbox?limit=100");statusStore.pendingD1Mirror=(queue.items||[]).length;statusStore.sampleLimit=100}catch(error){statusStore.error=error instanceof Error?error.message:String(error)}}
-  const githubCounts=await env.CONTENT_DB.prepare("SELECT status,COUNT(*) AS count FROM universal_github_sync GROUP BY status").all<{status:string,count:number}>();
+  const [counts,githubCounts,firebaseErrors,githubErrors]=await Promise.all([
+   env.CONTENT_DB.prepare("SELECT status,COUNT(*) AS count FROM universal_firebase_sync GROUP BY status").all<{status:string,count:number}>(),
+   env.CONTENT_DB.prepare("SELECT status,COUNT(*) AS count FROM universal_github_sync GROUP BY status").all<{status:string,count:number}>(),
+   env.CONTENT_DB.prepare("SELECT id,status,attempts,last_error,next_attempt_at,updated_at FROM universal_firebase_sync WHERE status IN ('failed','pending') AND (last_error IS NOT NULL OR status='failed') ORDER BY CASE status WHEN 'failed' THEN 0 ELSE 1 END,updated_at DESC LIMIT 10").all<any>(),
+   env.CONTENT_DB.prepare("SELECT id,status,attempts,last_error,next_attempt_at,updated_at FROM universal_github_sync WHERE status IN ('retry','failed','conflict') OR last_error IS NOT NULL ORDER BY CASE status WHEN 'failed' THEN 0 WHEN 'conflict' THEN 1 ELSE 2 END,updated_at DESC LIMIT 10").all<any>()
+  ]);
+  let statusStore:any={configured:!!env.UNIVERSAL_STATUS,pendingD1Mirror:null,items:[]};
+  if(env.UNIVERSAL_STATUS){try{const queue=await universalStatusCall(env,"/outbox?limit=100"),items=queue.items||[];statusStore.pendingD1Mirror=items.length;statusStore.sampleLimit=100;statusStore.items=items.slice(0,10).map((x:any)=>({id:String(x.id||""),version:Number(x.version||0),attempts:Number(x.attempts||0),lastError:String(x.lastError||x.error||""),updatedAt:String(x.updatedAt||"")}))}catch(error){statusStore.error=error instanceof Error?error.message:String(error)}}
   const githubState=await env.CONTENT_DB.prepare("SELECT complete,cursor FROM universal_github_sync_state WHERE id=1").first<{complete:number;cursor:string}>();
-  const githubSync={counts:Object.fromEntries((githubCounts.results||[]).map(x=>[x.status,Number(x.count)])),backfillComplete:!!githubState?.complete,backfillCursor:String(githubState?.cursor||"")};
-  return respond(req,{success:true,counts:Object.fromEntries((counts.results||[]).map(x=>[x.status,Number(x.count)])),statusStore,githubSync});
+  const toIssues=(rows:any[])=>rows.map((x:any)=>({id:String(x.id||""),status:String(x.status||""),attempts:Number(x.attempts||0),error:String(x.last_error||""),nextAttemptAt:String(x.next_attempt_at||""),updatedAt:String(x.updated_at||"")}));
+  const githubSync={counts:Object.fromEntries((githubCounts.results||[]).map(x=>[x.status,Number(x.count)])),backfillComplete:!!githubState?.complete,backfillCursor:String(githubState?.cursor||""),issues:toIssues(githubErrors.results||[])};
+  const firebaseSync={counts:Object.fromEntries((counts.results||[]).map(x=>[x.status,Number(x.count)])),issues:toIssues(firebaseErrors.results||[])};
+  return respond(req,{success:true,counts:firebaseSync.counts,firebaseSync,statusStore,githubSync});
  }
  if(b.action==="retryStatusMirror"){
   if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"Durable Object binding চালু নেই। D1 status এখনো প্রাথমিক স্টোর হিসেবে চলছে।"},503);
