@@ -1,1 +1,1 @@
-Build the Universal Admin question and review snapshot from the canonical BCS dataset.
+Normalize review queue snapshot fields while preserving all existing admin data.
