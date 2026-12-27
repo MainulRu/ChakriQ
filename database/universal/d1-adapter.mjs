@@ -81,10 +81,11 @@ export async function persistBcsBatch(db,{batchId,sourceFiles,results,approval,n
       if(!/^q_[a-f0-9]{64}$/.test(record.id))throw new Error('A persisted question has a non-canonical ID');
       const identityHash=record.id.slice(2);
       let payload={...record,status:'draft'};
-      let status='draft';
+      let status='draft',expectedPayload=null;
       if(item.action==='merge'){
         const existing=await db.prepare('SELECT identity_hash,payload_json,status FROM universal_questions WHERE id=?').bind(record.id).first();
         if(existing){
+          expectedPayload=existing.payload_json;
           if(existing.identity_hash!==identityHash)throw new Error('Existing question identity hash does not match its canonical ID');
           let original;
           try{original=JSON.parse(existing.payload_json)}catch{throw new Error('Existing question payload is invalid JSON')}
@@ -96,14 +97,16 @@ export async function persistBcsBatch(db,{batchId,sourceFiles,results,approval,n
           payload.status=status;
         }
       }
-      statements.push(db.prepare(`INSERT INTO universal_questions
-        (id,identity_hash,payload_json,status,created_at,updated_at)
-        VALUES(?,?,?,?,?,?)
-        ON CONFLICT(id) DO UPDATE SET
-          payload_json=excluded.payload_json,
-          status=universal_questions.status,
-          updated_at=excluded.updated_at`)
-        .bind(record.id,identityHash,json(payload),status,now,now));
+      if(item.action==='create'||expectedPayload===null){
+        statements.push(db.prepare(`INSERT INTO universal_questions
+          (id,identity_hash,payload_json,status,created_at,updated_at)
+          VALUES(?,?,?,?,?,?) ON CONFLICT DO NOTHING`)
+          .bind(record.id,identityHash,json(payload),status,now,now));
+      }else{
+        statements.push(db.prepare(`UPDATE universal_questions SET payload_json=?,updated_at=?
+          WHERE id=? AND identity_hash=? AND payload_json=?`)
+          .bind(json(payload),now,record.id,identityHash,expectedPayload));
+      }
     }else{
       const sourceRef=item.source??record.sourceRefs?.[0]??{};
       const reviewId='r_'+hash(batchId+'|'+json(sourceRef)+'|'+json(item.reasons));
