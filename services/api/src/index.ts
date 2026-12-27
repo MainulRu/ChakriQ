@@ -886,7 +886,6 @@ async function syncUniversalGitHubStatus(env:Env,limit=25){
  const rows=await env.CONTENT_DB.prepare("SELECT id,source_refs_json,question_status,version,attempts FROM universal_github_sync WHERE status IN ('pending','retry') AND attempts<8 AND next_attempt_at<=? ORDER BY updated_at,id LIMIT ?").bind(now,batchSize).all<{id:string;source_refs_json:string;question_status:string;version:number;attempts:number}>();
  const items=rows.results||[];
  if(!items.length)return {processed:0,synced:0,retry:0,conflict:0,failed:0};
- const target=new Map(items.map(item=>[item.id,item]));
  const referenceIndex=new Map<string,any[]>();
  for(const item of items){
   let refs:any[]=[];try{refs=JSON.parse(item.source_refs_json||"[]")}catch{}
@@ -898,14 +897,6 @@ async function syncUniversalGitHubStatus(env:Env,limit=25){
  }
  const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/bcs_preliminary_question_bank.json",api="https://api.github.com";
  const headers={authorization:"Bearer "+env.GITHUB_TOKEN,accept:"application/vnd.github+json","content-type":"application/json","x-github-api-version":"2022-11-28","user-agent":"ChakriQ-Status-Sync"};
- const identity=async(question:any)=>{
-  const norm=(value:any)=>String(value??"").normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase();
-  const questionText=norm(question.question),images=(Array.isArray(question.question_image_paths)?question.question_image_paths:[]).map(norm).filter(Boolean).sort();
-  if(!questionText&&!images.length)return null;
-  const options=["option_a","option_b","option_c","option_d"].map(key=>norm(question[key])).sort();
-  if(options.some(value=>!value))return null;
-  return "q_"+await hash(JSON.stringify([questionText||{imageOnly:images},options]));
- };
  const defer=async(message:string,permanent=false)=>{
   let retry=0,failed=0;
   for(const item of items){
