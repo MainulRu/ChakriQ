@@ -645,10 +645,20 @@ async function submitActiveModelTest(auto=false){
 
 async function loadStudentJobs(){
  const view=$("#jobsView");view.innerHTML=head("চাকরির সার্কুলার","সর্বশেষ প্রকাশিত নিয়োগ বিজ্ঞপ্তি",false)+'<div class="empty-bank">বিজ্ঞপ্তি লোড হচ্ছে…</div>';
- if(!cqDb){view.innerHTML=head("চাকরির সার্কুলার","",false)+'<div class="empty-bank">ডেটাবেস সংযোগ পাওয়া যায়নি।</div>';return}
  try{
-  const snap=await cqDb.collection("jobCirculars").where("status","==","published").limit(100).get();
-  const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.deadline||"9999").localeCompare(String(b.deadline||"9999")));
+  let items=[];
+  try{
+   if(!cqDb)throw Error("Firebase unavailable");
+   const snap=await cqDb.collection("jobCirculars").where("status","==","published").limit(100).get();
+   items=snap.docs.map(d=>({id:d.id,...d.data()}));
+  }catch(firebaseError){
+   console.warn("Job circular Firebase read failed; trying D1 fallback",firebaseError);
+   const response=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/content/public-list",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({collection:"jobCirculars"})});
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok||!data.success)throw Error(data.message||"Cloudflare fallback unavailable");
+   items=Array.isArray(data.items)?data.items:[];
+  }
+  items.sort((a,b)=>String(a.deadline||"9999").localeCompare(String(b.deadline||"9999")));
   view.innerHTML=head("চাকরির সার্কুলার",items.length+"টি প্রকাশিত বিজ্ঞপ্তি",false)+(items.length?'<div class="job-list">'+items.map(x=>'<article class="job-item"><span class="job-org">'+escapeHTML(x.organization||"প্রতিষ্ঠান")+'</span><h3>'+escapeHTML(x.title)+'</h3><p>কর্মস্থল: '+escapeHTML(x.location||"উল্লেখ নেই")+'</p><p>আবেদনের শেষ তারিখ: <b>'+escapeHTML(x.deadline||"উল্লেখ নেই")+'</b></p><p class="job-description">'+escapeHTML(x.description||"বিস্তারিত তথ্য নেই")+'</p>'+(x.applyUrl?'<a class="job-apply" href="'+escapeHTML(x.applyUrl)+'" target="_blank" rel="noopener noreferrer">আবেদন করুন ↗</a>':"")+'</article>').join("")+'</div>':'<div class="empty-bank">এখনো কোনো বিজ্ঞপ্তি প্রকাশ করা হয়নি।</div>');
  }catch(e){console.error(e);view.innerHTML=head("চাকরির সার্কুলার","লোড করা যায়নি",false)+'<div class="empty-bank">বিজ্ঞপ্তি আনতে সমস্যা হয়েছে। আবার চেষ্টা করুন।</div>'}
 }
