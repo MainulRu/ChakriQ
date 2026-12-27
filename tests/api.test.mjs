@@ -309,3 +309,16 @@ test("Firebase question, entitlement, and model-test reads use D1 on availabilit
   assert.match(source, /if\(!isFirestoreAvailabilityError\(error\)\)throw error;\s*const cached=await env\.OTP_DB\.prepare\("SELECT is_premium/);
   assert.match(source, /catch\(e\)\{if\(!isFirestoreAvailabilityError\(e\)\)throw e;test=await d1ModelTest\(env,testId\)/);
 });
+
+
+test("model test session and result writes fall back to D1 on transient Firebase outages", () => {
+  const source = readFileSync(new URL("../services/api/src/index.ts", import.meta.url), "utf8");
+  const start = source.indexOf("async function startModelTest");
+  const end = source.indexOf("async function adminDashboardStatsRequest", start);
+  assert.ok(start >= 0 && end > start);
+  const handlers = source.slice(start, end);
+  assert.match(handlers, /status===408\|\|status===429\|\|status>=500\|\|\(!status&&isFirestoreAvailabilityError\(writeError\)\)/);
+  assert.match(handlers, /saveD1ModelSession\(env,who\.uid,testId,started,expires\)/);
+  assert.match(handlers, /saveD1ModelAttempt\(env,who\.uid,testId,fields,submittedAt\)/);
+  assert.match(handlers, /isFirestoreAvailabilityError\(commitError\)/);
+});
