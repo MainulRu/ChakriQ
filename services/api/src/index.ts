@@ -98,7 +98,7 @@ function isFirestoreQuotaError(error:unknown){
  const message=error instanceof Error?error.message:String(error??"");
  return /FIRESTORE[^:]*:429|RESOURCE_EXHAUSTED|quota.{0,40}(exceed|limit)|resource.?exhausted/i.test(message);
 }
-function isFirestoreAvailabilityError(error:unknown){const message=error instanceof Error?error.message:String(error??"");return isFirestoreQuotaError(error)||/FIRESTORE[^:]*:(408|429|5\d\d)|fetch failed|network|connection reset|temporarily unavailable|timeout|deadline exceeded/i.test(message)}
+export function isFirestoreAvailabilityError(error:unknown){const message=error instanceof Error?error.message:String(error??"");return isFirestoreQuotaError(error)||/FIRESTORE[^:]*:(408|429|5\d\d)|fetch failed|network|connection reset|temporarily unavailable|timeout|deadline exceeded/i.test(message)}
 let contentReady:Promise<void>|null=null;
 async function ensureContentSchema(env:Env){
  if(!contentReady)contentReady=(async()=>{
@@ -711,7 +711,7 @@ async function questionAnswerKeyRequest(req:Request,env:Env){
  if(!question||fsString(question,"status")!=="published"||question.fields?.answerKeySeparated?.booleanValue!==true)return respond(req,{success:false,message:"প্রকাশিত প্রশ্নটি পাওয়া যায়নি।"},404);
  let answer:any,correct="";
  try{answer=await firestoreGet(env,"questionAnswers/"+encodeURIComponent(id));correct=fsString(answer,"correctOptionKey")}
- catch(error){if(!(error instanceof Error)||error.message!=="FIRESTORE_READ_FAILED:429")throw error;correct=await d1Answer(env,id)}
+ catch(error){if(!isFirestoreAvailabilityError(error))throw error;correct=await d1Answer(env,id)}
  if(!["A","B","C","D"].includes(correct))return respond(req,{success:false,message:"এই প্রশ্নের উত্তর এখনো পাওয়া যায়নি।"},404);
  return respond(req,{success:true,correctOption:correct});
 }
@@ -745,8 +745,8 @@ async function checkAnswer(req:Request,env:Env){
       question=firebaseQuestion.question;
      }
     }catch(error){
-     if(!isFirestoreQuotaError(error))throw error;
-     console.error("UNIVERSAL_CHECK_FIREBASE_QUOTA_FALLBACK",error instanceof Error?error.message:String(error));
+     if(!isFirestoreAvailabilityError(error))throw error;
+     console.error("UNIVERSAL_CHECK_FIREBASE_AVAILABILITY_FALLBACK",error instanceof Error?error.message:String(error));
     }
     if(!universalPayload)try{universalPayload=await publishedUniversalQuestion(env,id)}catch(error){console.error("UNIVERSAL_ANSWER_D1_READ_FAILED",error instanceof Error?error.message:String(error))}
     if(!universalPayload)universalPayload=await publishedGitHubUniversalQuestion(id).catch(error=>{console.error("UNIVERSAL_CHECK_GITHUB_READ_FAILED",error instanceof Error?error.message:String(error));return null});
@@ -754,7 +754,7 @@ async function checkAnswer(req:Request,env:Env){
     if(!question)question=await firestoreGet(env,"questions/"+encodeURIComponent(id));
    }else{
    try{question=await firestoreGet(env,"questions/"+encodeURIComponent(id))}
-   catch(error){if(!(error instanceof Error)||error.message!=="FIRESTORE_READ_FAILED:429")throw error;question=await d1Question(env,id);if(!question)return respond(req,{success:false,message:"প্রশ্নটি Cloudflare বিকল্প ডেটাবেসেও পাওয়া যায়নি।"},404)}
+   catch(error){if(!isFirestoreAvailabilityError(error))throw error;question=await d1Question(env,id);if(!question)return respond(req,{success:false,message:"প্রশ্নটি Cloudflare বিকল্প ডেটাবেসেও পাওয়া যায়নি।"},404)}
   }
 
   if(!question||fsString(question,"status")!=="published"||question.fields?.answerKeySeparated?.booleanValue!==true)return respond(req,{success:false,message:"প্রশ্নটি পাওয়া যায়নি বা এখনো নিরাপদভাবে প্রস্তুত নয়।"},404);
@@ -810,7 +810,7 @@ async function premiumState(env:Env,uid:string){
   await env.OTP_DB.prepare("INSERT INTO mcq_entitlement_cache(uid,is_premium,expires_at,updated_at) VALUES(?,?,?,?) ON CONFLICT(uid) DO UPDATE SET is_premium=excluded.is_premium,expires_at=excluded.expires_at,updated_at=excluded.updated_at").bind(uid,active?1:0,Number.isFinite(expires)?new Date(expires).toISOString():null,Date.now()).run();
   return active;
  }catch(error){
-  if(!(error instanceof Error)||error.message!=="FIRESTORE_READ_FAILED:429")throw error;
+  if(!isFirestoreAvailabilityError(error))throw error;
   const cached=await env.OTP_DB.prepare("SELECT is_premium,expires_at FROM mcq_entitlement_cache WHERE uid=?").bind(uid).first<{is_premium:number;expires_at:string|null}>();
   return !!cached&&Number(cached.is_premium)===1&&!!cached.expires_at&&Date.parse(cached.expires_at)>Date.now();
  }
@@ -823,7 +823,7 @@ async function featurePolicy(env:Env){
   await env.OTP_DB.prepare("INSERT INTO mcq_policy_cache(id,policy_json,updated_at) VALUES(1,?,?) ON CONFLICT(id) DO UPDATE SET policy_json=excluded.policy_json,updated_at=excluded.updated_at").bind(JSON.stringify(policy),Date.now()).run();
   return policy;
  }catch(error){
-  if(!(error instanceof Error)||error.message!=="FIRESTORE_READ_FAILED:429")throw error;
+  if(!isFirestoreAvailabilityError(error))throw error;
   const row=await env.OTP_DB.prepare("SELECT policy_json,updated_at FROM mcq_policy_cache WHERE id=1").first<{policy_json:string;updated_at:number}>();
   if(!row||Date.now()-Number(row.updated_at)>6*60*60*1000)return fallback;
   try{const cached=JSON.parse(row.policy_json);if(!cached||!Number.isInteger(cached.dailyMcqLimit)||cached.dailyMcqLimit<1||cached.dailyMcqLimit>10000||!Array.isArray(cached.freeTestIds))return fallback;return cached}catch{return fallback}
@@ -869,13 +869,13 @@ async function startModelTest(req:Request,env:Env){
  const token=bearerToken(req.headers.get("Authorization")||"");if(!token)return respond(req,{success:false,message:"পরীক্ষা শুরু করতে লগইন করুন।"},401);
  const who=await firebaseUser(env,token);if(!who)return respond(req,{success:false,message:"লগইন সেশন মেয়াদোত্তীর্ণ। আবার লগইন করুন।"},401);
  const b=await body(req),testId=String(b.testId||"");if(!/^[A-Za-z0-9_-]{1,150}$/.test(testId))return respond(req,{success:false,message:"পরীক্ষার তথ্য সঠিক নয়।"},400);
- let test=null,source="firebase";try{test=await firestoreGet(env,"modelTests/"+encodeURIComponent(testId))}catch(e){if(!isFirestoreQuotaError(e))throw e;test=await d1ModelTest(env,testId);source="cloudflare-d1"}
+ let test=null,source="firebase";try{test=await firestoreGet(env,"modelTests/"+encodeURIComponent(testId))}catch(e){if(!isFirestoreAvailabilityError(e))throw e;test=await d1ModelTest(env,testId);source="cloudflare-d1"}
  if(!test||fsString(test,"status")!=="published")return respond(req,{success:false,message:"পরীক্ষাটি পাওয়া যায়নি বা প্রকাশিত নয়।"},404);
  const premium=await premiumState(env,who.uid),policy=await featurePolicy(env);if(!premium&&!policy.freeTestIds.includes(testId))return respond(req,{success:false,code:"PREMIUM_REQUIRED",message:"এই মডেল টেস্টটি Premium শিক্ষার্থীদের জন্য। Premium নিলে সব মডেল টেস্ট দিতে পারবেন।"},403);
  const ids=(test.fields?.questionIds?.arrayValue?.values||[]).map((x:any)=>String(x.stringValue||"")).filter((x:string)=>/^[A-Za-z0-9_-]{1,150}$/.test(x)),duration=Number(test.fields?.durationMinutes?.integerValue||0);
  if(!ids.length||ids.length>100||duration<1||duration>240)return respond(req,{success:false,message:"পরীক্ষার সেটিংস সঠিক নয়।"},409);
  const path=testSessionPath(who.uid,testId),now=Date.now();let existing=null;
- if(source==="firebase"){try{existing=await firestoreGet(env,path)}catch(e){if(!isFirestoreQuotaError(e))throw e;existing=await d1ModelSession(env,who.uid,testId);source="cloudflare-d1"}}else existing=await d1ModelSession(env,who.uid,testId);
+ if(source==="firebase"){try{existing=await firestoreGet(env,path)}catch(e){if(!isFirestoreAvailabilityError(e))throw e;existing=await d1ModelSession(env,who.uid,testId);source="cloudflare-d1"}}else existing=await d1ModelSession(env,who.uid,testId);
  if(existing){if(existing.fields?.submittedAt?.timestampValue)return respond(req,{success:false,message:"এই পরীক্ষার ফলাফল আগেই জমা দেওয়া হয়েছে।"},409);const end=fsTimestamp(existing,"expiresAt");if(!Number.isFinite(end)||now>end+30000)return respond(req,{success:false,message:"পরীক্ষার সময় শেষ হয়েছে।"},410);return respond(req,{success:true,remainingSeconds:Math.max(0,Math.ceil((end-now)/1000)),resumed:true,source})}
  const started=new Date(now).toISOString(),expires=new Date(now+duration*60000).toISOString();
  if(source==="cloudflare-d1"){const saved=await saveD1ModelSession(env,who.uid,testId,started,expires);return respond(req,{success:true,remainingSeconds:Math.max(0,Math.ceil((fsTimestamp(saved,"expiresAt")-Date.now())/1000)),resumed:false,source})}
@@ -894,16 +894,16 @@ async function submitModelTest(req:Request,env:Env){
  await ensureContentSchema(env);
  const d1Saved=await env.CONTENT_DB.prepare("SELECT result_json FROM model_test_attempts WHERE uid=? AND test_id=?").bind(who.uid,testId).first<any>();
  if(d1Saved){let saved:any;try{saved=JSON.parse(d1Saved.result_json)}catch{return respond(req,{success:false,message:"সংরক্ষিত ফলাফল পড়া যাচ্ছে না। সহায়তায় যোগাযোগ করুন।"},503)}return respond(req,{success:true,alreadySubmitted:true,...modelResultFields(saved.fields||saved),premium:await premiumState(env,who.uid),source:"cloudflare-d1"})}
- let session=null,test=null,source="firebase";try{session=await firestoreGet(env,testSessionPath(who.uid,testId))}catch(e){if(!isFirestoreQuotaError(e))throw e;session=await d1ModelSession(env,who.uid,testId);source="cloudflare-d1"}
+ let session=null,test=null,source="firebase";try{session=await firestoreGet(env,testSessionPath(who.uid,testId))}catch(e){if(!isFirestoreAvailabilityError(e))throw e;session=await d1ModelSession(env,who.uid,testId);source="cloudflare-d1"}
  if(!session)return respond(req,{success:false,message:"পরীক্ষার সেশন পাওয়া যায়নি।"},409);
- if(session.fields?.submittedAt?.timestampValue){let saved=null;if(source==="firebase"){try{saved=await firestoreGet(env,"users/"+encodeURIComponent(who.uid)+"/modelTestAttemptSummaries/"+encodeURIComponent(testId))}catch(e){if(!isFirestoreQuotaError(e))throw e;saved=await (async()=>{const r=await env.CONTENT_DB.prepare("SELECT result_json FROM model_test_attempts WHERE uid=? AND test_id=?").bind(who.uid,testId).first<any>();return r?JSON.parse(r.result_json):null})();source="cloudflare-d1"}}else{const r=await env.CONTENT_DB.prepare("SELECT result_json FROM model_test_attempts WHERE uid=? AND test_id=?").bind(who.uid,testId).first<any>();saved=r?JSON.parse(r.result_json):null}if(!saved)return respond(req,{success:false,message:"ফলাফল আগে জমা হয়েছে, কিন্তু সংরক্ষিত সারাংশ পাওয়া যায়নি।"},409);return respond(req,{success:true,alreadySubmitted:true,...modelResultFields(saved.fields||saved),premium:await premiumState(env,who.uid),source})}
+ if(session.fields?.submittedAt?.timestampValue){let saved=null;if(source==="firebase"){try{saved=await firestoreGet(env,"users/"+encodeURIComponent(who.uid)+"/modelTestAttemptSummaries/"+encodeURIComponent(testId))}catch(e){if(!isFirestoreAvailabilityError(e))throw e;saved=await (async()=>{const r=await env.CONTENT_DB.prepare("SELECT result_json FROM model_test_attempts WHERE uid=? AND test_id=?").bind(who.uid,testId).first<any>();return r?JSON.parse(r.result_json):null})();source="cloudflare-d1"}}else{const r=await env.CONTENT_DB.prepare("SELECT result_json FROM model_test_attempts WHERE uid=? AND test_id=?").bind(who.uid,testId).first<any>();saved=r?JSON.parse(r.result_json):null}if(!saved)return respond(req,{success:false,message:"ফলাফল আগে জমা হয়েছে, কিন্তু সংরক্ষিত সারাংশ পাওয়া যায়নি।"},409);return respond(req,{success:true,alreadySubmitted:true,...modelResultFields(saved.fields||saved),premium:await premiumState(env,who.uid),source})}
  const expiry=fsTimestamp(session,"expiresAt");if(!Number.isFinite(expiry)||Date.now()>expiry+30000)return respond(req,{success:false,message:"পরীক্ষার সময় শেষ হয়েছে। ফলাফল আর জমা দেওয়া যাবে না।"},410);
- if(source==="firebase"){try{test=await firestoreGet(env,"modelTests/"+encodeURIComponent(testId))}catch(e){if(!isFirestoreQuotaError(e))throw e;test=await d1ModelTest(env,testId);source="cloudflare-d1"}}else test=await d1ModelTest(env,testId);
+ if(source==="firebase"){try{test=await firestoreGet(env,"modelTests/"+encodeURIComponent(testId))}catch(e){if(!isFirestoreAvailabilityError(e))throw e;test=await d1ModelTest(env,testId);source="cloudflare-d1"}}else test=await d1ModelTest(env,testId);
  if(!test||fsString(test,"status")!=="published")return respond(req,{success:false,message:"পরীক্ষাটি পাওয়া যায়নি বা প্রকাশিত নয়।"},404);
  const ids=(test.fields?.questionIds?.arrayValue?.values||[]).map((x:any)=>String(x.stringValue||"")).filter((x:string)=>/^[A-Za-z0-9_-]{1,150}$/.test(x));if(!ids.length||ids.length>100)return respond(req,{success:false,message:"পরীক্ষার প্রশ্ন তালিকা সঠিক নয়।"},409);
  const keys=Object.keys(answers);if(keys.some(k=>!ids.includes(k))||keys.some(k=>!["A","B","C","D"].includes(String(answers[k])))||keys.length>ids.length)return respond(req,{success:false,message:"উত্তরের তালিকা সঠিক নয়।"},400);
  let correct=0;const detail:any={};
- for(const id of ids){let q=null,key="";if(source==="firebase"){try{q=await firestoreGet(env,"questions/"+encodeURIComponent(id));const a=await firestoreGet(env,"questionAnswers/"+encodeURIComponent(id));key=fsString(a,"correctOptionKey")}catch(e){if(!isFirestoreQuotaError(e))throw e;source="cloudflare-d1";q=await d1Question(env,id);key=await d1Answer(env,id)}}else{q=await d1Question(env,id);key=await d1Answer(env,id)}
+ for(const id of ids){let q=null,key="";if(source==="firebase"){try{q=await firestoreGet(env,"questions/"+encodeURIComponent(id));const a=await firestoreGet(env,"questionAnswers/"+encodeURIComponent(id));key=fsString(a,"correctOptionKey")}catch(e){if(!isFirestoreAvailabilityError(e))throw e;source="cloudflare-d1";q=await d1Question(env,id);key=await d1Answer(env,id)}}else{q=await d1Question(env,id);key=await d1Answer(env,id)}
  if(!q||fsString(q,"status")!=="published"||q.fields?.answerKeySeparated?.booleanValue!==true)return respond(req,{success:false,message:"পরীক্ষার একটি প্রশ্ন D1/Firebase-এ প্রকাশিত অবস্থায় পাওয়া যায়নি।"},409);if(!["A","B","C","D"].includes(key))return respond(req,{success:false,message:"পরীক্ষার একটি উত্তর নিরাপদভাবে পাওয়া যায়নি।"},409);const selected=String(answers[id]||""),isCorrect=selected===key&&selected!=="";if(isCorrect)correct++;detail[id]={selectedOption:selected,correctOption:key,isCorrect}}
  const submittedAt=new Date().toISOString(),fields={testId:{stringValue:testId},title:{stringValue:fsString(test,"title")},totalQuestions:{integerValue:String(ids.length)},answeredQuestions:{integerValue:String(keys.length)},correctAnswers:{integerValue:String(correct)},scorePercent:{doubleValue:Math.round(correct/ids.length*10000)/100},submittedAt:{timestampValue:submittedAt},details:{mapValue:{fields:Object.fromEntries(ids.map(id=>[id,{mapValue:{fields:{selectedOption:{stringValue:String(answers[id]||"")},correctOption:{stringValue:detail[id].correctOption},isCorrect:{booleanValue:detail[id].isCorrect}}}}]))}}};
  if(source==="cloudflare-d1"){const ok=await saveD1ModelAttempt(env,who.uid,testId,fields,submittedAt);if(!ok)return respond(req,{success:false,message:"এই মডেল টেস্টের ফলাফল আগেই জমা হয়েছে।"},409)}
