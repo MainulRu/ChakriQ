@@ -53,6 +53,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CHAKRIQ_GITHUB_TOKEN: ${{ secrets.CHAKRIQ_GITHUB_TOKEN }}
         run: |
           if [ -n "$FIREBASE_SERVICE_ACCOUNT" ]; then
             printf '%s' "$FIREBASE_SERVICE_ACCOUNT" | wrangler secret put FIREBASE_SERVICE_ACCOUNT --config wrangler.toml
@@ -77,4 +78,9 @@ jobs:
           fi
           if [ -n "$OPENAI_API_KEY" ]; then
             printf '%s' "$OPENAI_API_KEY" | wrangler secret put OPENAI_API_KEY --config wrangler.toml
+          fi
+          if [ -n "$CHAKRIQ_GITHUB_TOKEN" ]; then
+            printf '%s' "$CHAKRIQ_GITHUB_TOKEN" | wrangler secret put GITHUB_TOKEN --config wrangler.toml
+          else
+            echo "::warning::Add CHAKRIQ_GITHUB_TOKEN as a repository secret with Contents read/write access to enable full Admin GitHub snapshot replication."
           fi
