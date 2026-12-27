@@ -76,6 +76,10 @@ async function firestoreGet(env:Env,path:string){
  return await r.json() as any
 }
 function fsString(doc:any,key:string){return doc?.fields?.[key]?.stringValue||""}
+function isFirestoreQuotaError(error:unknown){
+ const message=error instanceof Error?error.message:String(error??"");
+ return /FIRESTORE[^:]*:429|RESOURCE_EXHAUSTED|quota.{0,40}(exceed|limit)|resource.?exhausted/i.test(message);
+}
 let contentReady:Promise<void>|null=null;
 async function ensureContentSchema(env:Env){
  if(!contentReady)contentReady=(async()=>{
@@ -323,6 +327,24 @@ async function publishedQuestionsRequest(req:Request,env:Env){
  if(!who)return respond(req,{success:false,message:"লগইন সেশন মেয়াদোত্তীর্ণ। আবার লগইন করুন।"},401);
  const b=await body(req),subjectId=String(b.subjectId||""),chapter=String(b.chapter||""),topicId=String(b.topicId||""),subtopicId=String(b.subtopicId||"");
  if(subjectId.length>100||chapter.length>200||topicId.length>100||subtopicId.length>100)return respond(req,{success:false,message:"বিষয়, অধ্যায় বা টপিকের নাম সঠিক নয়।"},400);
+ const matches=(q:any)=>(
+  (!subjectId||q.subjectId===subjectId)&&(!chapter||q.chapter===chapter)&&
+  (!topicId||q.topicId===topicId)&&(!subtopicId||q.subtopicId===subtopicId)&&
+  q.subjectId&&q.chapter&&(q.question||q.questionImages?.length)&&["A","B","C","D"].every(k=>q.options?.[k])
+ );
+ // Firebase is the primary published-question source. Only quota exhaustion activates D1.
+ try{
+  const docs=await firestorePublishedQuestionDocs(env);
+  const rows=docs.map(mapPublishedFirestoreQuestion).filter(matches);
+  return respond(req,{success:true,rows,source:"firebase"});
+ }catch(error){
+  if(!isFirestoreQuotaError(error)){
+   console.error("QUESTION_LIST_FIREBASE_READ_FAILED",error instanceof Error?error.message:String(error));
+   return respond(req,{success:false,message:"Firebase থেকে প্রশ্ন পড়া যাচ্ছে না। সংযোগ বা অনুমতি পরীক্ষা করুন।"},502);
+  }
+  console.error("QUESTION_LIST_FIREBASE_QUOTA_FALLBACK",error instanceof Error?error.message:String(error));
+ }
+ // D1 is the quota fallback. GitHub is used only if D1 is also unavailable.
  try{
   await ensureContentSchema(env);
   await ensureUniversalReviewSchema(env.CONTENT_DB);
@@ -344,16 +366,16 @@ async function publishedQuestionsRequest(req:Request,env:Env){
   universalSql+=" ORDER BY id LIMIT 1000";
   const universalResult=await env.CONTENT_DB.prepare(universalSql).bind(...universalArgs).all<any>();
   const universalRows=(universalResult.results||[]).map((row:any)=>mapUniversalQuestionForStudent(String(row.id),JSON.parse(row.payload_json||"{}")));
-  const rows=[...legacyRows,...universalRows].filter((q:any)=>q.subjectId&&q.chapter&&(q.question||q.questionImages.length)&&["A","B","C","D"].every(k=>q.options[k]));
-  return respond(req,{success:true,rows,source:"cloudflare-d1"});
+  const rows=[...legacyRows,...universalRows].filter(matches);
+  return respond(req,{success:true,rows,source:"cloudflare-d1",fallback:true});
  }catch(error){
   console.error("QUESTION_LIST_D1_READ_FAILED",error instanceof Error?error.message:String(error));
   try{
-   const rows=await githubPublishedQuestionsFallback(env,{subjectId,chapter,topicId,subtopicId});
-   return respond(req,{success:true,rows,source:"github-json+firebase-published-status",fallback:true});
+   const rows=await githubPublishedQuestionsFallback({subjectId,chapter,topicId,subtopicId});
+   return respond(req,{success:true,rows,source:"github-json",fallback:true});
   }catch(fallbackError){
    console.error("QUESTION_LIST_GITHUB_FALLBACK_FAILED",fallbackError instanceof Error?fallbackError.message:String(fallbackError));
-   return respond(req,{success:false,message:"Cloudflare D1 থেকে প্রশ্ন পড়া যাচ্ছে না এবং GitHub Dataset fallback-এর Published তালিকাও পাওয়া যায়নি।"},503);
+   return respond(req,{success:false,message:"Firebase ও Cloudflare D1 পড়া যাচ্ছে না এবং GitHub Dataset fallback-এর Published তালিকাও পাওয়া যায়নি।"},503);
   }
  }
 }
