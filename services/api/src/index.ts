@@ -1,3 +1,4 @@
+import { applyUniversalGitHubStatus } from "./universal-github.ts";
 export interface Env{APP_ENV:string;OTP_DB:D1Database;CONTENT_DB:D1Database;UNIVERSAL_STATUS?:DurableObjectNamespace;BREVO_API_KEY:string;BREVO_SENDER_EMAIL:string;FIREBASE_SERVICE_ACCOUNT:string;GITHUB_TOKEN?:string;OPENAI_API_KEY?:string;OPENAI_MODEL?:string;GROQ_API_KEY?:string;GEMINI_API_KEY?:string;AI?:{run:(model:string,input:unknown)=>Promise<any>}}
 const TTL=300,WAIT=60,MAX=5,TOKEN_TTL=600;
 const ALLOWED_ORIGINS=["https://mainulru.github.io","https://appassets.androidplatform.net"];
@@ -986,22 +987,29 @@ async function syncUniversalStatusOutbox(env:Env,limit=25){
   const id=String(item.id||""),status=String(item.status||""),version=Number(item.version),updatedAt=String(item.updatedAt||""),deleted=item.deleted===true;
   if(!/^q_[a-f0-9]{64}$/.test(id)||(!deleted&&!["draft","review","published"].includes(status))||!Number.isFinite(version)||!updatedAt)continue;
   try{
+   let githubStatus=deleted?"deleted":status,githubUpdatedAt=updatedAt,githubPayload=item.payload;
    if(deleted){
     await env.CONTENT_DB.prepare("DELETE FROM universal_questions WHERE id=? AND updated_at<=?").bind(id,updatedAt).run();
-    const current=await env.CONTENT_DB.prepare("SELECT updated_at FROM universal_questions WHERE id=?").bind(id).first<{updated_at:string}>();
-    if(current&&String(current.updated_at)>updatedAt)throw new Error("D1 contains a newer record than the delete event");
+    const current=await env.CONTENT_DB.prepare("SELECT status,updated_at,payload_json FROM universal_questions WHERE id=?").bind(id).first<{status:string;updated_at:string;payload_json:string}>();
+    if(current&&String(current.updated_at)>updatedAt){
+     githubStatus=current.status;githubUpdatedAt=String(current.updated_at);
+     try{githubPayload=JSON.parse(current.payload_json)}catch{githubPayload={}}
+    }
    }else{
     const payload=item.payload&&typeof item.payload==="object"?item.payload:{};
-    const identityHash=id.slice(2);
-    const payloadJson=JSON.stringify(payload);
+    const identityHash=id.slice(2),payloadJson=JSON.stringify(payload);
     await env.CONTENT_DB.prepare("INSERT INTO universal_questions(id,identity_hash,payload_json,status,created_at,updated_at) VALUES(?,?,?,?,COALESCE((SELECT created_at FROM universal_questions WHERE id=?),?),?) ON CONFLICT(id) DO UPDATE SET identity_hash=excluded.identity_hash,payload_json=excluded.payload_json,status=excluded.status,updated_at=excluded.updated_at WHERE universal_questions.updated_at<=excluded.updated_at").bind(id,identityHash,payloadJson,status,id,updatedAt,updatedAt).run();
     const current=await env.CONTENT_DB.prepare("SELECT status,updated_at,payload_json FROM universal_questions WHERE id=?").bind(id).first<{status:string;updated_at:string;payload_json:string}>();
     if(!current)throw new Error("D1 mirror record is missing after upsert");
-    if(String(current.updated_at)>updatedAt)throw new Error("D1 contains a newer record than the Durable Object event");
-    if(String(current.updated_at)===updatedAt&&(current.status!==status||current.payload_json!==payloadJson))throw new Error("D1 mirror does not match the Durable Object payload");
+    if(String(current.updated_at)>updatedAt){
+     githubStatus=current.status;githubUpdatedAt=String(current.updated_at);
+     try{githubPayload=JSON.parse(current.payload_json)}catch{githubPayload={}}
+    }else if(String(current.updated_at)===updatedAt&&(current.status!==status||current.payload_json!==payloadJson)){
+     throw new Error("D1 mirror does not match the Durable Object payload");
+    }
    }
-   await enqueueUniversalGitHubStatus(env,id,deleted?"deleted":status,updatedAt,item.payload);
-   await universalStatusCall(env,"/replica","POST",{store:"d1",id,version,status:deleted?"deleted":status,error:""});
+   if(item.syncGitHub!==false)await enqueueUniversalGitHubStatus(env,id,githubStatus,githubUpdatedAt,githubPayload);
+   await universalStatusCall(env,"/replica","POST",{store:"d1",id,version,status:githubStatus,error:""});
    await universalStatusCall(env,"/outbox/ack","POST",{id,version});
    synced++;
   }catch(error){
