@@ -82,3 +82,12 @@ GitHub হলো version-controlled master dataset ও backup/final snapshot sou
 - Backup/restore test সফল না হওয়া পর্যন্ত পুরোনো ডেটা বা database মুছে ফেলা যাবে না।
 
 **বাস্তবায়ন অবস্থা:** এই নথি স্থাপত্যের প্রস্তাব ও নির্দেশিকা। এতে বর্ণিত সব ব্যবস্থা কোডে ইতিমধ্যে বাস্তবায়িত হয়েছে—এমন দাবি করা হচ্ছে না।
+
+
+
+১. GitHub - সম্পূর্ণ MCQ Dataset, JSON, Version History, Backup এবং পরিবর্তনের রেকর্ড।
+
+২. Firebase — Primary Live Database
+দ্রুত MCQ Read/Write, Admin Edit, Student History, Authentication এবং Live Data।
+
+৩. Cloudflare D1 — Secondary Live Database Firebase unavailable বা quota শেষ হলে MCQ Read/Write চালু রাখবে।
