@@ -1,5 +1,6 @@
 import { applyUniversalGitHubStatus } from "./universal-github.ts";
 import { universalRetryDelayMs } from "./universal-sync-retry.ts";
+// Keep upstream provider diagnostics redacted at every Admin sync API response boundary.
 import { canManuallyRetryGitHubSync, safeSyncError } from "./sync-monitor.ts";
 export interface Env{APP_ENV:string;OTP_DB:D1Database;CONTENT_DB:D1Database;UNIVERSAL_STATUS?:DurableObjectNamespace;BREVO_API_KEY:string;BREVO_SENDER_EMAIL:string;FIREBASE_SERVICE_ACCOUNT:string;GITHUB_TOKEN?:string;OPENAI_API_KEY?:string;OPENAI_MODEL?:string;GROQ_API_KEY?:string;GEMINI_API_KEY?:string;AI?:{run:(model:string,input:unknown)=>Promise<any>}}
 const TTL=300,WAIT=60,MAX=5,TOKEN_TTL=600;
