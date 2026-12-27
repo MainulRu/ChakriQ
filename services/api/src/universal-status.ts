@@ -4,7 +4,9 @@ export interface UniversalStatusRecord {
 }
 type Mutation={id:string;mutationId:string;payload?:unknown;status?:"draft"|"review"|"published";updatedBy?:string;expectedVersion?:number};
 export class UniversalStatusStore {
- constructor(private state:DurableObjectState,private env:unknown){}
+ private state:DurableObjectState;
+ private env:unknown;
+ constructor(state:DurableObjectState,env:unknown){this.state=state;this.env=env;}
  private key(id:string){return "record:"+id}
  async fetch(request:Request):Promise<Response>{
   const url=new URL(request.url),method=request.method;
