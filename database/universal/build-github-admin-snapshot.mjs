@@ -16,7 +16,13 @@ const mapped=mapBcsDataset(doc,sourcePath);
 const index=new Map(),reviews=[];
 const stats={create:0,merge:0,review:0};
 for(const {row,source} of mapped){
- const incoming=adapt(row,source),h=identity(incoming),result=importRecord(h?index.get(h):null,incoming);
+ const incoming=adapt(row,source),h=identity(incoming),existing=h?index.get(h):null;
+ let result=importRecord(existing,incoming);
+ // Match the approved production batch rule: unanswered rows remain in Review
+ // unless a duplicate already has a verified answer to preserve.
+ if((!incoming.answer||!['A','B','C','D'].includes(incoming.answer))&&(!existing||!existing.answer)){
+  result={action:'review',reasons:[...new Set([...(result.reasons||[]),'answer_missing'])],record:{...result.record,status:'review'}};
+ }
  stats[result.action]++;
  if(result.action==='review')reviews.push({source:incoming.sourceRefs[0],reasons:result.reasons,candidate:result.record});
  if(h&&result.action!=='review')index.set(h,result.record);
