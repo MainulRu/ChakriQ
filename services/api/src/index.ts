@@ -237,6 +237,11 @@ async function githubPublishedQuestionsFallback(env:Env,filters:{subjectId:strin
   const subject=String(row.subject_bn||dataset.taxonomy.find((item:any)=>String(item.id)===String(row.subject_id))?.subject_bn||"");
   const payload={question:String(row.question||""),options,answer:String(row.correct_answer||"").toUpperCase(),subjectId:bcsHomeSubjectId(subject),subjectName:subject,subjectBn:subject,chapter:subject,topicId:"",subtopicId:"",solve_note:String(row.solve_note||""),question_image_paths:Array.isArray(row.question_image_paths)?row.question_image_paths:[],solve_note_image_paths:Array.isArray(row.solve_note_image_paths)?row.solve_note_image_paths:[],examHistory:[{examSlug:String(row.exam_slug||""),questionNumber:row.question_number,exam}],sourceMetadata:{sourceSubjectBn:subject,sourceSubjectEn:String(row.subject_en||""),sourceQuestionNumber:row.question_number,sourceExamSlug:String(row.exam_slug||"")}};
   if(!canonical.has(id))canonical.set(id,payload);
+  else{
+   const existing=canonical.get(id);
+   const key=String(row.exam_slug||"")+":"+String(row.question_number??"");
+   if(!existing.examHistory.some((item:any)=>String(item.examSlug||"")+":"+String(item.questionNumber??"")===key))existing.examHistory.push(...payload.examHistory);
+  }
  }
  const rows:any[]=[];
  for(const doc of docs){
