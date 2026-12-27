@@ -989,7 +989,7 @@ async function syncUniversalStatusOutbox(env:Env,limit=25){
     await env.CONTENT_DB.prepare("DELETE FROM universal_questions WHERE id=? AND updated_at<=?").bind(id,updatedAt).run();
     const current=await env.CONTENT_DB.prepare("SELECT status,updated_at,payload_json FROM universal_questions WHERE id=?").bind(id).first<{status:string;updated_at:string;payload_json:string}>();
     if(current&&String(current.updated_at)>updatedAt){
-     githubStatus=current.status;githubUpdatedAt=String(current.updated_at);
+     githubStatus=current.status as "draft"|"review"|"published";githubUpdatedAt=String(current.updated_at);
      try{githubPayload=JSON.parse(current.payload_json)}catch{githubPayload={}}
     }
    }else{
