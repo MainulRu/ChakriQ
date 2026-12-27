@@ -106,14 +106,14 @@ export class UniversalStatusStore {
      const key="review:"+id,record=await this.state.storage.get<any>(key);if(!record||record.status!=="open")return {kind:"missing"};
      const now=new Date().toISOString(),status=b.decision==="approve"?"resolved":"dismissed";
      const next={...record,status,updatedAt:now,reviewedBy:String(b.reviewerId||"admin"),decision:String(b.decision),version:Number(record.version||1)+1};
-     const writes:Record<string,unknown>={[key]:next,[idemKey]:{id,status,questionId:b.decision==="approve"?b.questionId:null},["outbox:github-review:"+id]:{id,record:next,version:Number(record.version||1)+1,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now},["outbox:d1-review:"+id]:{id,record:next,version:Number(record.version||1)+1,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now}};
+     const writes:Record<string,unknown>={[key]:next,[idemKey]:{id,status,questionId:b.decision==="approve"?b.questionId:null},["outbox:github-review:"+id]:{id,record:next,version:Number(record.version||1)+1,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now}};
      if(b.decision==="approve"){
       const questionId=String(b.questionId),questionKey="record:"+questionId,existing=await this.state.storage.get<UniversalStatusRecord>(questionKey);
       if(!existing){
        const payload={...b.correctedQuestion,id:questionId,status:"draft",reviewedAt:now,reviewedBy:String(b.reviewerId||"admin")};
        const question:UniversalStatusRecord={id:questionId,payload,status:"draft",version:1,updatedAt:now,updatedBy:String(b.reviewerId||"admin")};
        writes[questionKey]=question;
-       writes["outbox:d1:"+questionId]={store:"d1",id:questionId,payload,status:"draft",deleted:false,syncGitHub:true,version:1,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now};
+       
        writes["outbox:github:"+questionId]={store:"github",id:questionId,payload,status:"draft",deleted:false,version:1,updatedAt:now,updatedBy:String(b.reviewerId||"admin"),attempts:0,lastError:"",nextAttemptAt:now};
       }
      }
