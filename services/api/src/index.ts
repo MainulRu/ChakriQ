@@ -656,10 +656,17 @@ async function universalReviewRequest(req:Request,env:Env){
   let prior:any;try{prior=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
   const edited=b.question||{},options=edited.options||{};
   if(!String(edited.question||"").trim()||!String(edited.subjectId||"").trim()||!String(edited.chapter||"").trim()||!["A","B","C","D"].includes(String(edited.answer||""))||!["A","B","C","D"].every(k=>String(options[k]||"").trim()))return respond(req,{success:false,message:"বিষয়, অধ্যায়, প্রশ্ন, চারটি অপশন ও সঠিক উত্তর পূরণ করুন।"},422);
-  const payload={...prior,question:String(edited.question).trim(),subjectId:String(edited.subjectId).trim(),subjectName:String(edited.subjectName||edited.subjectBn||"").trim(),subjectBn:String(edited.subjectBn||edited.subjectName||"").trim(),chapter:String(edited.chapter).trim(),topicId:String(edited.topicId||""),subtopicId:String(edited.subtopicId||""),options:{A:String(options.A).trim(),B:String(options.B).trim(),C:String(options.C).trim(),D:String(options.D).trim()},answer:String(edited.answer),explanation:String(edited.explanation||""),difficulty:String(edited.difficulty||prior.difficulty||"medium")};
-  const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET payload_json=?,updated_at=? WHERE id=? AND status IN ('draft','review')").bind(JSON.stringify(payload),new Date().toISOString(),id).run();
+  const subjectBn=String(edited.subjectBn||edited.subjectName||"").trim();
+  const payload={...prior,question:String(edited.question).trim(),subjectId:String(edited.subjectId).trim(),subjectName:subjectBn,subjectBn,chapter:String(edited.chapter).trim(),topicId:String(edited.topicId||""),subtopicId:String(edited.subtopicId||""),options:{A:String(options.A).trim(),B:String(options.B).trim(),C:String(options.C).trim(),D:String(options.D).trim()},answer:String(edited.answer),explanation:String(edited.explanation||""),difficulty:String(edited.difficulty||prior.difficulty||"medium"),sourceMetadata:{...(prior.sourceMetadata||{}),sourceSubjectBn:subjectBn}};
+  const normalized=(value:string)=>String(value).normalize("NFKC").trim().replace(/\\s+/g," ").toLowerCase();
+  const sortedOptions=["A","B","C","D"].map(k=>normalized(payload.options[k])).sort();
+  const identityHash=await hash(JSON.stringify([normalized(payload.question),sortedOptions])),nextId="q_"+identityHash;
+  const duplicate=await env.CONTENT_DB.prepare("SELECT id FROM universal_questions WHERE identity_hash=? AND id<>?").bind(identityHash,id).first<{id:string}>();
+  if(duplicate)return respond(req,{success:false,message:"এই প্রশ্ন ও অপশন Universal DB-তে আগে থেকেই আছে। সম্ভাব্য ডুপ্লিকেট হিসেবে সংরক্ষণ করা হয়নি।"},409);
+  payload.id=nextId;payload.status=row.status;
+  const result=await env.CONTENT_DB.prepare("UPDATE universal_questions SET id=?,identity_hash=?,payload_json=?,updated_at=? WHERE id=? AND status IN ('draft','review')").bind(nextId,identityHash,JSON.stringify(payload),new Date().toISOString(),id).run();
   if(!Number(result.meta?.changes||0))return respond(req,{success:false,message:"প্রশ্নটি অন্য অনুরোধে পরিবর্তিত হয়েছে। রিফ্রেশ করে দেখুন।"},409);
-  return respond(req,{success:true,id,status:row.status});
+  return respond(req,{success:true,id:nextId,previousId:id,status:row.status});
  }
  if(b.action==="setStatus"){
   const id=String(b.id||""),status=String(b.status||"");
