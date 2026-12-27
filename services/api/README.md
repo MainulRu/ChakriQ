@@ -87,3 +87,9 @@ When both Firebase and D1 are unavailable, Dashboard fallback reports the Publis
 ## Durable Object status diagnostics
 
 Super Admins can make a read-only request to `GET /admin/universal-status/diagnostics` with a Firebase ID token in the Authorization Bearer header. The endpoint reads only Durable Object metadata, replica markers, and a bounded sample of the pending D1 mirror outbox; it does not query or mutate D1, Firebase Firestore, or GitHub. The response includes `backfill.complete`, the cursor and sequence, total/active/deleted record counts, Draft/Review/Published counts, replica status counts, and whether the pending outbox exceeds the 100-item sample. A completed backfill flag is reported as stored metadata and is not itself proof that the source dataset was complete when imported.
+
+## Durable Object to GitHub full-payload Admin snapshot
+
+Every Durable Object question mutation now creates an independent GitHub outbox item containing the complete question payload, status, version, update metadata, and deletion tombstone. This queue does not depend on D1. The scheduled Worker writes the batch to `data/bcs_db/dataset/universal_admin_questions.json` using GitHub Contents API SHA conflict retries, then acknowledges only matching versions. Failed writes remain in the Durable Object with capped exponential retry. The snapshot preserves the complete Admin question payload (including options, answer, explanation, taxonomy, image references, and exam history); it is separate from the canonical student dataset.
+
+If D1 Draft listing is unavailable, Admin listing merges Durable Object records with the GitHub snapshot. If D1 cannot provide the backfill source, the Super Admin backfill action can import snapshot records into the Durable Object. GitHub snapshot data is a recovery replica; the Durable Object remains the authoritative live Admin status store when configured.
