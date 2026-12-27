@@ -423,7 +423,8 @@ async function practiceHistoryRequest(req:Request,env:Env){
  const limit=Math.min(200,Math.max(1,Number((await body(req)).limit)||100));
  const result=await env.OTP_DB.prepare("SELECT id,question_id,subject_id,chapter,topic_id,subtopic_id,selected_option,correct_option,is_correct,attempted_at FROM mcq_practice_attempts WHERE uid=? ORDER BY created_at DESC LIMIT ?").bind(who.uid,limit).all<any>();
  const rows=(result.results||[]).map((x:any)=>({id:x.id,questionId:x.question_id,subjectId:x.subject_id,chapter:x.chapter,topicId:x.topic_id||"",subtopicId:x.subtopic_id||"",selectedOption:x.selected_option,correctOption:x.correct_option,isCorrect:Number(x.is_correct)===1,attemptedAt:x.attempted_at,historyStore:"cloudflare"}));
- return respond(req,{success:true,rows,historyStore:"cloudflare"});
+ let modelTestRows:any[]=[];try{await ensureContentSchema(env);const tests=await env.CONTENT_DB.prepare("SELECT test_id,result_json,submitted_at FROM model_test_attempts WHERE uid=? ORDER BY submitted_at DESC LIMIT ?").bind(who.uid,Math.min(100,limit)).all<any>();modelTestRows=(tests.results||[]).map((x:any)=>{let fields:any={};try{fields=JSON.parse(x.result_json)}catch{}return {id:x.test_id,testId:x.test_id,title:"মডেল টেস্ট",submittedAt:x.submitted_at,...modelResultFields(fields),historyStore:"cloudflare-d1"}})}catch(error){console.warn("Model test history D1 read unavailable",error instanceof Error?error.message:String(error))}
+ return respond(req,{success:true,rows,modelTestRows,historyStore:"cloudflare"});
 }
 
 async function questionAnswerKeyRequest(req:Request,env:Env){
