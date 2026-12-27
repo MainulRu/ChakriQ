@@ -457,7 +457,7 @@ async function recoverStudentProgressRequest(req:Request,env:Env){
   const write=await fetch(docUrl+"?currentDocument.exists=false",{method:"PATCH",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({fields})});
   if(write.ok){synced++;continue}
   const detail=await write.text().catch(()=>"");
-  if(write.status===409||/ALREADY_EXISTS|FAILED_PRECONDITION/i.test(detail)){conflicts++;continue}
+  if(write.status===409||/ALREADY_EXISTS|FAILED_PRECONDITION/i.test(detail)){conflicts++;await env.OTP_DB.prepare("INSERT OR IGNORE INTO student_progress_recovery_conflicts(id,uid,attempt_id,question_id,reason,existing_json,created_at) VALUES(?,?,?,?,?,?,?)").bind(who.uid+":"+String(row.id),who.uid,String(row.id),String(row.question_id),"firebase_create_precondition_conflict",JSON.stringify({writeStatus:write.status}),Date.now()).run();continue}
   return respond(req,{success:false,message:"Firebase recovery sync সাময়িকভাবে বন্ধ হয়েছে।",synced,alreadyPresent,conflicts,hasMore:true,next:{createdAt:Number(last.created_at),id:String(last.id)}},503);
  }
  return respond(req,{success:true,synced,alreadyPresent,conflicts,hasMore:rows.length===limit,next:rows.length===limit?{createdAt:Number(last.created_at),id:String(last.id)}:null,progressStore:"firebase"});
