@@ -23,8 +23,21 @@
         "explanation": "string",
         "questionImages": "string[]",
         "explanationImages": "string[]",
-        "status": "draft|review|published"
-      }
+        "status": "draft|review|published",
+        "subjectEn": "string",
+        "subjectBn": "string",
+        "chapterId": "string|null",
+        "chapterNo": "number|string|null",
+        "chapterName": "string",
+        "topicNo": "string",
+        "topicName": "string",
+        "topic": "string",
+        "sources": "object[]",
+        "hasQuestionImage": "boolean",
+        "hasExplanationImage": "boolean",
+        "hasImage": "boolean"
+      },
+      "idPolicy": "Existing q_<sha256> IDs remain immutable; source identifiers are retained in sourceRefs. Canonical field additions are additive and require importer migration before production use."
     },
     "subjects": {
       "id": "string"
