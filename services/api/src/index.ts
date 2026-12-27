@@ -83,6 +83,7 @@ function isFirestoreQuotaError(error:unknown){
  const message=error instanceof Error?error.message:String(error??"");
  return /FIRESTORE[^:]*:429|RESOURCE_EXHAUSTED|quota.{0,40}(exceed|limit)|resource.?exhausted/i.test(message);
 }
+function isFirestoreAvailabilityError(error:unknown){const message=error instanceof Error?error.message:String(error??"");return isFirestoreQuotaError(error)||/FIRESTORE[^:]*:(408|429|5\\d\\d)|fetch failed|network|connection reset|temporarily unavailable|timeout|deadline exceeded/i.test(message)}
 let contentReady:Promise<void>|null=null;
 async function ensureContentSchema(env:Env){
  if(!contentReady)contentReady=(async()=>{
@@ -574,12 +575,13 @@ async function checkAnswer(req:Request,env:Env){
   stage="practice-attempt-auth";
   const access=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT) as any;
   stage="practice-attempt-write";
-  const attemptedAt=new Date().toISOString(),subjectId=fsString(question,"subjectId"),chapter=fsString(question,"chapter"),topicId=fsString(question,"topicId"),subtopicId=fsString(question,"subtopicId"),base="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/users/"+encodeURIComponent(who.uid)+"/practiceAttempts/"+encodeURIComponent(attemptId),fields={questionId:{stringValue:id},subjectId:{stringValue:subjectId},chapter:{stringValue:chapter},topicId:{stringValue:topicId},subtopicId:{stringValue:subtopicId},selectedOption:{stringValue:selected},correctOption:{stringValue:correct},isCorrect:{booleanValue:isCorrect},attemptedAt:{timestampValue:attemptedAt}},write=await fetch(base,{method:"PATCH",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({fields})});
+  const attemptedAt=new Date().toISOString(),subjectId=fsString(question,"subjectId"),chapter=fsString(question,"chapter"),topicId=fsString(question,"topicId"),subtopicId=fsString(question,"subtopicId"),base="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/databases/(default)/documents/users/"+encodeURIComponent(who.uid)+"/practiceAttempts/"+encodeURIComponent(attemptId),fields={questionId:{stringValue:id},subjectId:{stringValue:subjectId},chapter:{stringValue:chapter},topicId:{stringValue:topicId},subtopicId:{stringValue:subtopicId},selectedOption:{stringValue:selected},correctOption:{stringValue:correct},isCorrect:{booleanValue:isCorrect},attemptedAt:{timestampValue:attemptedAt}};
+  let write:any=null,writeError:unknown=null;try{write=await fetch(base,{method:"PATCH",headers:{authorization:"Bearer "+access,"content-type":"application/json"},body:JSON.stringify({fields})})}catch(error){writeError=error}
   let historyStore="firebase";
-  if(!write.ok){
-   const detail=await write.text().catch(()=> "");
-   console.error("Practice attempt write failed",write.status,detail.slice(0,500));
-   if(write.status!==429)return respond(req,{success:false,message:"উত্তর যাচাই হয়েছে, কিন্তু অনুশীলনের ইতিহাস সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503);
+  if(writeError||!write?.ok){
+   const status=Number(write?.status||0),detail=write?await write.text().catch(()=> ""):String(writeError||"");
+   console.error("Practice attempt write failed",status,detail.slice(0,500));
+   if(!(status===408||status===429||status>=500||(!status&&isFirestoreAvailabilityError(writeError))))return respond(req,{success:false,message:"উত্তর যাচাই হয়েছে, কিন্তু অনুশীলনের ইতিহাস সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503);
    stage="practice-attempt-d1-fallback";
    await schema(env.OTP_DB);
    await env.OTP_DB.prepare("INSERT INTO mcq_practice_attempts(id,uid,question_id,subject_id,chapter,selected_option,correct_option,is_correct,attempted_at,created_at,topic_id,subtopic_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING").bind(attemptId,who.uid,id,subjectId,chapter,selected,correct,isCorrect?1:0,attemptedAt,Date.now(),topicId,subtopicId).run();
