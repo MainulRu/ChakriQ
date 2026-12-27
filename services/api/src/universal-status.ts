@@ -78,7 +78,7 @@ export class UniversalStatusStore {
     const event={sequence,mutationId,operation:url.pathname.slice(1),id,version:next.version,status:next.status,updatedAt:now,updatedBy:next.updatedBy};
     const result={record:next,sequence};
     const writes:Record<string,unknown>={[this.key(id)]:next,[idemKey]:result,["meta:sequence"]:sequence,["event:"+sequence]:event};
-    if(url.pathname==="/status")writes["outbox:d1:"+id]={store:"d1",id,status:next.status,version:next.version,updatedAt:now,attempts:0,lastError:""};
+    if(url.pathname==="/status"||url.pathname==="/record")writes["outbox:d1:"+id]={store:"d1",id,payload:next.payload,status:next.status,version:next.version,updatedAt:now,attempts:0,lastError:""};
     await this.state.storage.put(writes);
     return this.out({success:true,replayed:false,...result});
    }
