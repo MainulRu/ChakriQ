@@ -1917,6 +1917,13 @@ async function universalStatusDiagnosticsRequest(req:Request,env:Env){
     if(Array.isArray(value)){for(const child of value)fieldAudit(target,path+"[]",child)}
     else if(value&&typeof value==="object"){for(const [key,child] of Object.entries(value))fieldAudit(target,path+"."+key,child)}
    };
+   const firestoreFieldAudit=(target:Record<string,{occurrences:number;types:Record<string,number>}>,path:string,value:any)=>{
+    const type=value&&typeof value==="object"?Object.keys(value)[0]||"unknown":"unknown";
+    const item=target[path]||(target[path]={occurrences:0,types:{}});
+    item.occurrences++;item.types[type]=(item.types[type]||0)+1;
+    if(type==="mapValue"){for(const [key,child] of Object.entries(value.mapValue?.fields||{}))firestoreFieldAudit(target,path+"."+key,child)}
+    if(type==="arrayValue"){for(const child of value.arrayValue?.values||[])firestoreFieldAudit(target,path+"[]",child)}
+   };
    const durableObject={recordCount:0,fields:{} as Record<string,{occurrences:number;types:Record<string,number>}>};
    let cursor="",pages=0;
    do{
@@ -1939,13 +1946,7 @@ async function universalStatusDiagnosticsRequest(req:Request,env:Env){
      const data=await response.json() as any;
      for(const document of data.documents||[]){
       summary.documentCount++;
-      for(const [key,value] of Object.entries(document.fields||{})){
-       const fieldValue=value as any;
-       const firestoreType=fieldValue&&typeof fieldValue==="object"?Object.keys(fieldValue)[0]||"unknown":"unknown";
-       const item=summary.fields[key]||(summary.fields[key]={occurrences:0,types:{}});
-       item.occurrences++;item.types[firestoreType]=(item.types[firestoreType]||0)+1;
-       if(firestoreType==="mapValue"&&fieldValue.mapValue?.fields)fieldAudit(summary.fields,key+".map",Object.fromEntries(Object.entries(fieldValue.mapValue.fields).map(([nested,nestedValue]:any)=>[nested,nestedValue&&typeof nestedValue==="object"?Object.keys(nestedValue)[0]||"unknown":"unknown"])));
-      }
+      for(const [key,value] of Object.entries(document.fields||{}))firestoreFieldAudit(summary.fields,key,value);
      }
      pageToken=String(data.nextPageToken||"");pageCount++;
      if(!pageToken)break;
