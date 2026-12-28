@@ -67,3 +67,44 @@ Use a least-privilege read identity. Do not commit tokens or private output. The
 5. Reconcile all Model Test question IDs against the complete published GitHub MCQ dataset.
 6. Exercise the D1 batch and fallback flow against the actual D1 runtime.
 7. Only after review, design any separate additive synchronization change with tests and explicit rollout approval.
+
+## Worker-to-live-D1 audit (2026-12-28, read-only)
+
+### Confirmed live schemas
+
+- `chakriq-auth-otp-db.student_bookmarks`: `uid`, `question_id`, `question_text`, `subject_id`, `chapter`, `created_at`, `updated_at`, `is_saved`.
+- `chakriq-auth-otp-db.mcq_practice_attempts`: `id`, `uid`, `question_id`, `subject_id`, `chapter`, `selected_option`, `correct_option`, `is_correct`, `attempted_at`, `created_at`, `topic_id`, `subtopic_id`.
+- `mcq_entitlement_cache`: `uid`, `is_premium`, `expires_at`, `updated_at`.
+- `mcq_policy_cache`: `id`, `policy_json`, `updated_at`.
+- `mcq_daily_usage`: `uid`, `usage_day`, `used`.
+- `chakriq-content-db.model_test_sessions`: `uid`, `test_id`, `started_at`, `expires_at`, `submitted_at`, `session_json`.
+- `chakriq-content-db.model_test_attempts`: `uid`, `test_id`, `result_json`, `submitted_at`.
+- `chakriq-content-db.app_config_cache`: `document_id`, `payload_json`, `updated_at`.
+
+The Worker writes practice-attempt topic fields and the live D1 schema contains both columns. Bookmark Firebase camelCase fields map to the D1 snake_case columns. The Model Test session/result columns match the Worker SQL. These are schema-level matches only; no student record values were inspected.
+
+### Aggregate live state (no student identifiers or payloads read)
+
+- Auth D1: zero practice-attempt rows and zero bookmark rows; one entitlement-cache row, one policy-cache row, and five daily-usage rows.
+- Content D1: zero Model Test sessions, zero Model Test attempts, zero app-config cache rows, and zero published Model Test definition rows.
+- Model Test sync state is marked complete but has `document_count=0`. A complete empty sync is not a usable Model Test fallback.
+- These counts do not establish whether Firebase contains corresponding records.
+
+### Worker behavior gaps found
+
+1. `practiceHistoryRequest` reads MCQ attempts only from D1, while `checkAnswer` writes to Firebase first and uses D1 only on Firebase availability failure. Therefore, normal Firebase-written attempts are omitted from the returned practice history.
+2. `studentProgressRequest` aggregates only D1 attempts. It likewise omits normal Firebase-written attempts.
+3. `studentBookmarksRequest` lists and mutates D1 only. Firestore Rules also define `users/{uid}/bookmarks`, and the user-facing architecture requires Firebase primary with D1 fallback. This route does not currently implement that primary/fallback contract.
+4. `featurePolicy` reads the nested `appConfig/paymentSettings.featurePolicy` fields and caches a reduced policy object in `mcq_policy_cache`. The payment route separately caches the full `paymentSettings` Firestore fields in `app_config_cache`. The live full-config cache is currently empty, so only the mapping code—not a populated cache round-trip—has been verified.
+5. The Model Test fallback uses `dashboard_content_items` for definitions, not a dedicated `model_tests` table. The live definition set is empty; session/result tables alone cannot provide test questions.
+6. Model Test result JSON is reused for both attempt and summary fallback reads in D1. This is an intentional one-row representation, but it is not a one-to-one Firestore document mirror.
+
+### Required next implementation and validation work
+
+- Restore Firebase-primary reads for practice history and progress; use D1 only when Firestore is unavailable, and normalize both sources to the same response shape.
+- Implement Firebase-primary bookmark list/save/remove behavior consistent with the current Firestore Rules; retain D1 as availability fallback. Do not bulk-delete or rewrite existing bookmark records.
+- Add tests for Firebase-success reads, Firestore quota fallback, timestamp normalization, and source labels for history/progress/bookmarks.
+- Keep Model Test fallback disabled until published definitions are actually synced and all referenced question IDs are reconciled against the complete published GitHub dataset.
+- Run the authenticated Firebase aggregate field audit before claiming full Firebase↔D1 parity.
+
+No D1 records, schemas, or Worker deployments were changed during this audit.
