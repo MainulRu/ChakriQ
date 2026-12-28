@@ -1716,12 +1716,15 @@ async function universalReviewRequest(req:Request,env:Env){
   const start=indexed.findIndex((record:any)=>record.id>after);
   const baseCandidates=start<0?[]:indexed.slice(start,start+limit+100);
   const merged=new Map<string,any>(baseCandidates.map((record:any)=>[record.id,record]));
+  let overlayHasMore=false,overlayLastId="";
   if(env.UNIVERSAL_STATUS){
    try{
     const page=await universalStatusCall(env,"/records?status=draft,review,published&limit=100&after="+encodeURIComponent(after));
+    overlayHasMore=Boolean(page.nextCursor||page.hasMore);
     for(const record of page.items||[]){
      const id=String(record.id||"");
      if(!id||id<=after)continue;
+     if(id>overlayLastId)overlayLastId=id;
      const prior=merged.get(id);
      if(!prior||Number(record.version||0)>Number(prior.version||0)||(Number(record.version||0)===Number(prior.version||0)&&String(record.updatedAt||"")>String(prior.updatedAt||""))){
       if(record.deleted||!["draft","review"].includes(String(record.status)))merged.delete(id);
@@ -1732,8 +1735,12 @@ async function universalReviewRequest(req:Request,env:Env){
   }
   const all=[...merged.values()].sort((a:any,b:any)=>a.id.localeCompare(b.id));
   const items=all.slice(0,limit);
+  const baseHasMore=start>=0&&start+baseCandidates.length<indexed.length;
+  const hasMore=all.length>limit||baseHasMore||overlayHasMore;
+  const fallbackCursor=[baseCandidates[baseCandidates.length-1]?.id||"",overlayLastId].sort().pop()||"";
+  const nextCursor=hasMore?(items.length<limit?fallbackCursor:items[items.length-1]?.id||fallbackCursor):null;
   const total=indexed.length;
-  return respond(req,{success:true,items,nextCursor:all.length>limit?items[items.length-1]?.id||null:null,total,statusStore:"GitHub Master Dataset",backfillComplete:true});
+  return respond(req,{success:true,items,nextCursor,total,statusStore:"GitHub Master Dataset",backfillComplete:true});
  }
  if(b.action==="backfillStatusStore"){
   if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"Status Store এখনো চালু হয়নি।"},503);
