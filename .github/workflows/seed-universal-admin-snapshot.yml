@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: seed-universal-admin-snapshot
+  group: universal-admin-snapshot-and-shards
   cancel-in-progress: false
 
 jobs:
