@@ -1493,15 +1493,41 @@ async function backfillUniversalReviewQueue(env:Env,limit=100){
  const result=await universalStatusCall(env,"/reviews/import","POST",{items,complete,cursor});
  return {processed:source.length,complete:!!result.backfillComplete,cursor,source:sourceName};
 }
+type UniversalAdminSnapshotCache={expiresAt:number;snapshot:any;draftRecords:any[]};
+let universalAdminSnapshotCache:UniversalAdminSnapshotCache|null=null;
+let universalAdminSnapshotPending:Promise<any>|null=null;
 async function readUniversalGitHubAdminSnapshot(env:Env){
- const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_admin_questions.json";
- const response=await fetch(url,{headers:{"cache-control":"no-cache"}});
- if(response.status===404)return {schemaVersion:1,questions:[],reviewQueue:[],sourceMissing:true};
- if(!response.ok)throw new Error("GITHUB_ADMIN_SNAPSHOT_READ_FAILED:"+response.status);
- const raw=await response.text();
- const snapshot=JSON.parse(raw.replace(/\\n\\s*$/,"")) as any;
- if(!snapshot||!Array.isArray(snapshot.questions))throw new Error("GITHUB_ADMIN_SNAPSHOT_INVALID");
- return snapshot;
+ const now=Date.now();
+ if(universalAdminSnapshotCache&&universalAdminSnapshotCache.expiresAt>now)return universalAdminSnapshotCache.snapshot;
+ if(universalAdminSnapshotPending)return universalAdminSnapshotPending;
+ universalAdminSnapshotPending=(async()=>{
+  const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_admin_questions.json";
+  const response=await fetch(url,{headers:{"cache-control":"no-cache"}});
+  if(response.status===404){
+   const snapshot={schemaVersion:1,questions:[],reviewQueue:[],sourceMissing:true};
+   universalAdminSnapshotCache={expiresAt:Date.now()+10000,snapshot,draftRecords:[]};
+   return snapshot;
+  }
+  if(!response.ok)throw new Error("GITHUB_ADMIN_SNAPSHOT_READ_FAILED:"+response.status);
+  const raw=await response.text();
+  const snapshot=JSON.parse(raw.replace(/\\n\\s*$/,"")) as any;
+  if(!snapshot||!Array.isArray(snapshot.questions))throw new Error("GITHUB_ADMIN_SNAPSHOT_INVALID");
+  const draftRecords=(snapshot.questions||[])
+   .filter((record:any)=>!record.deleted&&["draft","review"].includes(String(record.status)))
+   .map((record:any)=>({id:String(record.id),payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version,source:"GitHub Master Dataset"}))
+   .sort((a:any,b:any)=>a.id.localeCompare(b.id));
+  universalAdminSnapshotCache={expiresAt:Date.now()+10000,snapshot,draftRecords};
+  return snapshot;
+ })();
+ try{return await universalAdminSnapshotPending}
+ finally{universalAdminSnapshotPending=null}
+}
+function getUniversalAdminDraftRecords(snapshot:any){
+ if(universalAdminSnapshotCache?.snapshot===snapshot)return universalAdminSnapshotCache.draftRecords;
+ return (snapshot.questions||[])
+  .filter((record:any)=>!record.deleted&&["draft","review"].includes(String(record.status)))
+  .map((record:any)=>({id:String(record.id),payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version,source:"GitHub Master Dataset"}))
+  .sort((a:any,b:any)=>a.id.localeCompare(b.id));
 }
 async function syncUniversalStatusGitHubOutbox(env:Env,limit=25){
  if(!env.UNIVERSAL_STATUS||!env.GITHUB_TOKEN)return {processed:0,synced:0,failed:0,skipped:true};
@@ -1686,25 +1712,27 @@ async function universalReviewRequest(req:Request,env:Env){
   const limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):"";
   const master=await readUniversalGitHubAdminSnapshot(env);
   if(master.sourceMissing||!Array.isArray(master.questions))throw new Error("GITHUB_ADMIN_QUESTION_SNAPSHOT_MISSING");
-  const merged=new Map<string,any>();
-  for(const record of master.questions||[]){
-   if(!record.deleted&&["draft","review","published"].includes(String(record.status)))merged.set(String(record.id),{id:record.id,payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version,source:"GitHub Master Dataset"});
-  }
+  const indexed=getUniversalAdminDraftRecords(master);
+  const start=indexed.findIndex((record:any)=>record.id>after);
+  const baseCandidates=start<0?[]:indexed.slice(start,start+limit+100);
+  const merged=new Map<string,any>(baseCandidates.map((record:any)=>[record.id,record]));
   if(env.UNIVERSAL_STATUS){
    try{
     const page=await universalStatusCall(env,"/records?status=draft,review,published&limit=100&after="+encodeURIComponent(after));
     for(const record of page.items||[]){
-     const prior=merged.get(String(record.id));
+     const id=String(record.id||"");
+     if(!id||id<=after)continue;
+     const prior=merged.get(id);
      if(!prior||Number(record.version||0)>Number(prior.version||0)||(Number(record.version||0)===Number(prior.version||0)&&String(record.updatedAt||"")>String(prior.updatedAt||""))){
-      if(record.deleted)merged.delete(String(record.id));
-      else merged.set(String(record.id),{id:record.id,payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version,source:"Durable Object overlay"});
+      if(record.deleted||!["draft","review"].includes(String(record.status)))merged.delete(id);
+      else merged.set(id,{id,payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version,source:"Durable Object overlay"});
      }
     }
    }catch(error){console.error("Universal GitHub Draft DO overlay deferred",error)}
   }
-  const all=[...merged.values()].filter((record:any)=>["draft","review"].includes(String(record.status))&&String(record.id)>after).sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)));
+  const all=[...merged.values()].sort((a:any,b:any)=>a.id.localeCompare(b.id));
   const items=all.slice(0,limit);
-  const total=[...merged.values()].filter((record:any)=>!record.deleted&&["draft","review"].includes(String(record.status))).length;
+  const total=indexed.length;
   return respond(req,{success:true,items,nextCursor:all.length>limit?items[items.length-1]?.id||null:null,total,statusStore:"GitHub Master Dataset",backfillComplete:true});
  }
  if(b.action==="backfillStatusStore"){
