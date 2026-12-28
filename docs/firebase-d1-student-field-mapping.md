@@ -8,23 +8,32 @@ Status: D1 schemas and sync-state inspected live; Firebase field audit pending a
 | --- | --- | --- | --- |
 | modelTests | chakriq-content-db.dashboard_content_items | (collection_name,document_id), payload_json, status | Worker d1ModelTest reads only published items and requires dashboard_content_sync_state.complete=1. Generic cached definitions, not a dedicated modelTests table. |
 | modelTestSessions | chakriq-content-db.model_test_sessions | (uid,test_id); session_json; started_at, expires_at, submitted_at | Worker d1ModelSession/saveD1ModelSession; JSON stores Firestore-shaped testId/startedAt/expiresAt, submittedAt reconstructed from column. |
-| modelTestAttempts | chakriq-content-db.model_test_attempts | (uid,test_id); result_json; submitted_at | Worker saveD1ModelAttempt stores Firestore-shaped fields JSON and marks D1 session submitted. |
-| modelTestAttemptSummaries | chakriq-content-db.model_test_attempts | Same (uid,test_id) result_json | Worker uses same D1 result as fallback for Firebase summary. Firebase atomic commit writes both collections; D1 has one row. Not evidence of historical parity. |
+| modelTestAttempts | chakriq-content-db.model_test_attempts | (uid,test_id); result_json; submitted_at | Worker saveD1ModelAttempt inserts only for an existing unsubmitted session and batches result insertion with session closure. |
+| modelTestAttemptSummaries | chakriq-content-db.model_test_attempts | Same (uid,test_id) result_json | D1 uses one result row as fallback for Firebase attempt/summary reads. Firebase commit writes attempt, summary and session atomically; D1 batch provides atomic result/session transition but does not create two separate summary documents. Not evidence of historical parity. |
 | appConfig | chakriq-content-db.app_config_cache | document_id; payload_json; updated_at | Payment settings Worker explicitly caches paymentSettings; do not assume every appConfig document is cached. |
 | practiceAttempts | chakriq-auth-otp-db.mcq_practice_attempts | id; uid; question_id; subject_id; chapter; selected_option; correct_option; is_correct; attempted_at; created_at; topic_id; subtopic_id | Worker history and progress read from this table; write uses insert-on-conflict do nothing. |
 | bookmarks | chakriq-auth-otp-db.student_bookmarks | (uid,question_id); question_text; subject_id; chapter; created_at; updated_at; is_saved | Worker list/save/remove/clear routes use this table. Remove marks is_saved=0; clear deletes individual row in existing implementation. This document does not authorize changes. |
 | Student Progress | chakriq-auth-otp-db.mcq_practice_attempts (derived) | uid, subject_id, is_correct; aggregate counts | Worker computes total/correct and subject groups from attempts. Recovery tables are not the authoritative progress source. |
 
-### Code evidence (default main commit e4210c71e050c21dfb8b2ad5ab69afe098124009)
+### Code evidence
 
-`services/api/src/index.ts` lines 450–463 (history), 642–675 (progress/bookmarks), 728–789 (practice attempts), 830–908 (model tests), 1841–1842 (payment cache). Inspected read-only via GitHub. No deployment or code change.
+The original main-branch implementation was inspected at commit e4210c71e050c21dfb8b2ad5ab69afe098124009. The proposed PR branch adds the following Model Test changes in services/api/src/index.ts:
+- Submission answer keys are read from githubUniversalIndex() rather than Firebase questions/questionAnswers or D1 content_questions/content_answers.
+- The current githubUniversalIndex() calls fetchCanonicalBcsDataset(), which is specifically the BCS preliminary dataset. This is not yet proof of complete coverage of every published MCQ category in the GitHub Master Dataset.
+- D1 submission persistence uses a batch for result insertion and session closure; the regression tests execute the exact Worker SQL in SQLite, not against a live Cloudflare D1 runtime.
+- Payment settings cache-write failures no longer invalidate a successful Firebase read; quota/network fallback remains scoped to paymentSettings.
 
-### Additional live D1 verification (2026-12-28)\n\nRead-only query of `dashboard_content_sync_state` in `chakriq-content-db` returned `modelTests.complete=1` with `document_count=0`; `dashboard_content_items` contains no published model-test rows. Therefore D1 cannot currently serve as a model-test definition fallback, and no Model Test question-ID parity comparison can be completed from D1. This is a verified empty-sync state, not proof that Firebase has no model tests. Do not enable D1 model-test fallback or GitHub-only grading in production until the authoritative Firebase definitions are audited and the question IDs are reconciled against the actual published GitHub question dataset.\n\n### Newly identified gaps and risks
+### Additional live D1 verification (2026-12-28)
 
-- Model-test submission still reads MCQ questions and answers from Firebase or D1 (`questions`, `questionAnswers`, `d1Question`, `d1Answer`; lines 902–904). This conflicts with the required GitHub-only MCQ content architecture. A separate implementation must use the GitHub MCQ reader and server-side answer validation before production cutover. Do not disable existing fallback until published GitHub data and parity are verified.
-- D1 model-test definition fallback requires complete dashboard sync and published status; verify completeness and stale cache behavior before relying on it.
-- D1 result insertion and session update are sequential, not atomic. A failure after result insert can leave session state inconsistent; retry and reconciliation behavior need separate tests.
-- Existing Firebase model-test commit writes attempt, summary and session atomically; D1 stores one result and separately updates session. Treat as functional mapping, not equivalent transaction semantics.
+Read-only query of dashboard_content_sync_state in chakriq-content-db returned modelTests.complete=1 with document_count=0; dashboard_content_items contains no published model-test rows. Therefore D1 cannot currently serve as a model-test definition fallback, and no Model Test question-ID parity comparison can be completed from D1. This is a verified empty-sync state, not proof that Firebase has no model tests.
+
+### Newly identified gaps and risks
+
+- The PR changes Model Test grading to GitHub-only, which aligns with the required MCQ content read architecture in principle. However, the current GitHub reader is BCS-preliminary-only. Do not enable this grading path in production until every referenced question ID in the authoritative published Model Test definitions is reconciled against the complete published GitHub MCQ dataset.
+- D1 model-test definition fallback requires complete dashboard sync and published status. Live D1 currently reports zero model-test documents; do not assume the definitions are available there.
+- Firebase session creation may succeed while quota is exhausted later at submission. The PR adds a guarded session mirror to D1 before fallback submission; it refuses to overwrite an existing result and verifies the mirrored timestamps.
+- D1 result insertion and session closure are submitted as a D1 batch. Local SQLite regression tests cover duplicate submission, missing/already-submitted sessions, rollback, and Firebase-session mirroring. These tests model transaction semantics; a live D1 integration test remains outstanding.
+- Firebase model-test commit writes attempt, summary and session atomically. D1 stores one result row and uses it for both attempt/summary fallback reads; confirm client consumers do not require separate D1 summary rows.
 - Existing bookmark clear deletes a row. Preserve current production data and do not run clear or any destructive reconciliation as part of audit.
 - App configuration evidence confirms paymentSettings only, not universal appConfig coverage.
 - Student progress is derived from attempts, not an independent D1 progress document; do not invent a Firebase progress collection or migration target.
@@ -55,4 +64,6 @@ Use a least-privilege read identity. Do not commit tokens or private output. The
 2. Compare each reported field with the Worker consumers and verified D1 columns.
 3. Identify unmapped collections and decide whether an existing route is authoritative.
 4. Produce a read-only gap report with counts and conflict categories; no values or identifiers.
-5. Only after review, design a separate additive synchronization change with tests and explicit rollout approval.
+5. Reconcile all Model Test question IDs against the complete published GitHub MCQ dataset.
+6. Exercise the D1 batch and fallback flow against the actual D1 runtime.
+7. Only after review, design any separate additive synchronization change with tests and explicit rollout approval.
