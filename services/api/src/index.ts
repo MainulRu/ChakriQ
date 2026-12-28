@@ -1349,6 +1349,27 @@ async function readUniversalQuestionStatusSnapshot():Promise<UniversalQuestionSt
  universalQuestionStatusCache={expiresAt:Date.now()+5000,snapshot};
  return snapshot;
 }
+async function readUniversalQuestionStatusSnapshotFromGitHub(env:Env):Promise<UniversalQuestionStatusSnapshot>{
+ if(!env.GITHUB_TOKEN)throw new Error("GITHUB_TOKEN_MISSING");
+ const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/universal_question_statuses.json";
+ const headers={authorization:"Bearer "+env.GITHUB_TOKEN,accept:"application/vnd.github+json","x-github-api-version":"2022-11-28","user-agent":"ChakriQ-Verified-Status-Read"};
+ const response=await fetch("https://api.github.com/repos/"+repo+"/contents/"+path+"?ref=main",{headers});
+ if(response.status===404)return {schemaVersion:1,updatedAt:"",questionStatuses:[]};
+ if(!response.ok)throw new Error("GITHUB_STATUS_VERIFY_READ_FAILED:"+response.status);
+ const file=await response.json() as any;
+ let encoded=String(file.content||"");
+ if(!encoded.trim()){
+  const blobResponse=await fetch("https://api.github.com/repos/"+repo+"/git/blobs/"+String(file.sha||""),{headers});
+  if(!blobResponse.ok)throw new Error("GITHUB_STATUS_VERIFY_BLOB_FAILED:"+blobResponse.status);
+  const blob=await blobResponse.json() as any;
+  if(blob.encoding!=="base64"||typeof blob.content!=="string")throw new Error("GITHUB_STATUS_VERIFY_BLOB_INVALID");
+  encoded=blob.content;
+ }
+ const bytes=Uint8Array.from(atob(encoded.replace(/\s/g,"")),c=>c.charCodeAt(0));
+ const snapshot=JSON.parse(new TextDecoder().decode(bytes)) as UniversalQuestionStatusSnapshot;
+ if(!snapshot||snapshot.schemaVersion!==1||!Array.isArray(snapshot.questionStatuses))throw new Error("GITHUB_STATUS_VERIFY_SNAPSHOT_INVALID");
+ return snapshot;
+}
 async function writeUniversalQuestionStatus(env:Env,id:string,status:"draft"|"review"|"published"|"deleted",updatedBy:string,baseVersion=0){
  if(!env.GITHUB_TOKEN)throw new Error("GITHUB_TOKEN_MISSING");
  const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/universal_question_statuses.json",api="https://api.github.com";
@@ -1830,15 +1851,16 @@ async function universalReviewRequest(req:Request,env:Env){
   // Never merge the legacy Published Overlay; it may contain stale records.
   const master=await readUniversalGitHubAdminSnapshot(env);
   if(master.sourceMissing||!Array.isArray(master.questions))throw new Error("GITHUB_ADMIN_QUESTION_SNAPSHOT_MISSING");
-  const merged=new Map<string,any>();
-  for(const record of master.questions||[]){
-   if(!record.deleted&&String(record.status)==="published")merged.set(String(record.id),{id:String(record.id),payload:record.payload||{},status:"published",version:Number(record.version||0),updatedAt:String(record.updatedAt||""),source:"GitHub Master Dataset"});
-  }
-  // MCQ Management list is authoritative from GitHub only.
-  // Durable Object records remain available for status operations/sync, but cannot
-  // reintroduce an older Published record into this list.
-  const items=[...merged.values()].filter((record:any)=>!record.deleted&&record.status==="published").sort((x:any,y:any)=>String(x.id).localeCompare(String(y.id)));
-  return respond(req,{success:true,items,total:items.length,statusStore:"GitHub Master Dataset + Durable Object",source:"universal"});
+  // Read the latest lifecycle statuses directly from GitHub API, bypassing raw
+  // content CDN and per-isolate caches so the Published list cannot lag a write.
+  const statusSnapshot=await readUniversalQuestionStatusSnapshotFromGitHub(env);
+  const statusById=new Map((statusSnapshot.questionStatuses||[]).map(item=>[String(item.id),item]));
+  const items=(master.questions||[]).flatMap((record:any)=>{
+   const id=String(record?.id||""),status=statusById.get(id);
+   if(!id||!status||status.status!=="published"||status.deleted===true)return [];
+   return [{id,payload:record.payload||{},status:"published",version:Number(status.version||record.version||0),updatedAt:String(status.updatedAt||record.updatedAt||""),source:"GitHub Question Status Snapshot"}];
+  }).sort((x:any,y:any)=>String(x.id).localeCompare(String(y.id)));
+  return respond(req,{success:true,items,total:items.length,statusStore:"GitHub Question Status Snapshot",source:"universal"});
  }
  if(b.action==="listDrafts"){
   const limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):"";
@@ -2091,9 +2113,14 @@ async function universalReviewRequest(req:Request,env:Env){
   let githubStatus:any;
   try{
    githubStatus=await writeUniversalQuestionStatus(env,id,"published",actor.uid,currentVersion);
+   // Count this question as published only after reading the canonical GitHub file back.
+   const verifiedSnapshot=await readUniversalQuestionStatusSnapshotFromGitHub(env);
+   const verifiedRecord=(verifiedSnapshot.questionStatuses||[]).find(item=>String(item.id)===id);
+   if(!verifiedRecord||verifiedRecord.status!=="published"||verifiedRecord.deleted===true)throw new Error("GITHUB_STATUS_READBACK_NOT_PUBLISHED");
+   githubStatus=verifiedRecord;
   }catch(error){
-   console.error("Universal direct GitHub publish failed",id,error);
-   return respond(req,{success:false,message:"GitHub-এ Publish Status সংরক্ষণ করা যায়নি। প্রশ্নটি Published দেখানো হবে না; আবার চেষ্টা করুন।"},503);
+   console.error("Universal direct GitHub publish/verification failed",id,error);
+   return respond(req,{success:false,message:"GitHub-এ Publish সংরক্ষণ ও যাচাই সম্পন্ন হয়নি। সফল হিসেবে গণনা করা হয়নি; আবার চেষ্টা করুন।"},503);
   }
   if(env.UNIVERSAL_STATUS){
    try{await universalStatusCall(env,"/status","POST",{id,status:"published",mutationId:crypto.randomUUID(),expectedVersion:currentVersion,updatedBy:actor.uid,syncD1:false,syncGitHub:false,syncFirebase:false})}
