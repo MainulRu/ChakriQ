@@ -1393,11 +1393,12 @@ function overlayUniversalQuestionStatuses(dataset:any,statuses:UniversalQuestion
  for(const record of dataset.questions||[]){
   const status=byId.get(String(record?.id||""));
   if(!status)continue;
-  const incomingVersion=Number(status.version||0),currentVersion=Number(record.version||0);
-  if(incomingVersion<currentVersion||(incomingVersion===currentVersion&&String(status.updatedAt||"")<=String(record.updatedAt||"")))continue;
+  // The compact snapshot is authoritative for lifecycle status only. Its
+  // timestamps can predate a later master-content refresh, so never reject a
+  // Publish/Draft transition based on the master content's updatedAt value.
   record.status=status.status;
-  record.version=incomingVersion;
-  record.updatedAt=status.updatedAt;
+  record.version=Math.max(Number(record.version||0),Number(status.version||0));
+  if(String(status.updatedAt||"")>String(record.updatedAt||""))record.updatedAt=status.updatedAt;
   if(status.updatedBy)record.updatedBy=status.updatedBy;
   record.deleted=status.deleted===true||status.status==="deleted";
   applied++;
