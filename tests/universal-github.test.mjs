@@ -96,3 +96,29 @@ test("GitHub fallback derives the same stable canonical ID from source question 
 test("GitHub fallback rejects rows without a question or required options", async () => {
   await assert.rejects(() => canonicalBcsQuestionId({ question: "", option_a: "", option_b: "", option_c: "", option_d: "" }), /INVALID_CANONICAL_BCS_QUESTION/);
 });
+
+test("universal snapshot publication updates wrapper and canonical payload status", () => {
+  const id = "q_" + "d".repeat(64);
+  const dataset = { schemaVersion: 1, uniqueQuestions: 1, questions: [{
+    id, status: "draft", deleted: false,
+    payload: { id, status: "draft", question: "Q", sourceRefs: [{ examSlug: "10th_bcs", sourceId: "5" }] }
+  }] };
+  const result = applyUniversalGitHubStatus(dataset, [item("q_publish", "published", "2026-12-28T00:00:00.000Z", 1, [{ examSlug: "10th_bcs", questionNumber: "5" }])]);
+  assert.equal(dataset.questions[0].status, "published");
+  assert.equal(dataset.questions[0].payload.status, "published");
+  assert.equal(result.appliedIds.has("q_publish"), true);
+  assert.equal(result.conflictIds.size, 0);
+});
+
+test("universal snapshot deletion removes only the matching canonical record", () => {
+  const id = "q_" + "e".repeat(64);
+  const keepId = "q_" + "f".repeat(64);
+  const dataset = { schemaVersion: 1, uniqueQuestions: 2, questions: [
+    { id, status: "published", payload: { id, status: "published", sourceRefs: [{ examSlug: "10th_bcs", sourceId: "5" }] } },
+    { id: keepId, status: "draft", payload: { id: keepId, status: "draft", sourceRefs: [{ examSlug: "11th_bcs", sourceId: "7" }] } }
+  ] };
+  const result = applyUniversalGitHubStatus(dataset, [item("q_delete", "deleted", "2026-12-28T00:00:00.000Z", 1, [{ examSlug: "10th_bcs", questionNumber: "5" }])]);
+  assert.deepEqual(dataset.questions.map(row => row.id), [keepId]);
+  assert.equal(dataset.uniqueQuestions, 1);
+  assert.equal(result.appliedIds.has("q_delete"), true);
+});
