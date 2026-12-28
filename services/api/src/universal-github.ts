@@ -76,7 +76,7 @@ export function applyUniversalGitHubStatus(dataset: any, items: UniversalGitHubS
     const winner = [...winners].sort((a, b) =>
       String(a.source_updated_at || "").localeCompare(String(b.source_updated_at || "")) ||
       Number(a.version) - Number(b.version) || String(a.id).localeCompare(String(b.id))
-    ).at(-1)!;
+    )[winners.length - 1];
     if (winner.question_status === "deleted") {
       if (!snapshot) {
         const examSlug = String(question.exam_slug || "");
