@@ -1,0 +1,42 @@
+name: Build Universal Admin Draft Shards
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/bcs_db/dataset/universal_admin_questions.json"
+      - "database/universal/build-admin-shards.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: universal-admin-snapshot-and-shards
+  cancel-in-progress: false
+
+jobs:
+  build-shards:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout GitHub master snapshot
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build paginated draft shards (GitHub source only)
+        run: node database/universal/build-admin-shards.mjs
+      - name: Commit generated shards and manifest
+        run: |
+          git add data/bcs_db/dataset/admin-shards/
+          if git diff --cached --quiet; then
+            echo "Draft shards already match the GitHub master snapshot."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh paginated Universal Admin draft shards"
+          git push origin HEAD:main
