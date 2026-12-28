@@ -2,18 +2,32 @@
 
 Status: D1 schemas inspected live; Firebase field audit pending authenticated execution. No sync or migration is authorized by this document.
 
-## Verified D1 targets
+## Verified D1 targets and Worker consumers
 
-| Firebase collection | D1 target | Key / payload | Status |
+| Firebase collection | D1 target | Key / payload | Evidence / limitations |
 | --- | --- | --- | --- |
-| modelTests | Not established | No corresponding table in the inspected D1 databases; inspect Worker routes before proposing one | Gap to investigate |
-| modelTestSessions | chakriq-content-db.model_test_sessions | (uid,test_id); session_json; started_at, expires_at, submitted_at | Candidate; not field parity |
-| modelTestAttempts | chakriq-content-db.model_test_attempts | (uid,test_id); result_json; submitted_at | Candidate; not field parity |
-| modelTestAttemptSummaries | Not established | Do not assume equivalence to model_test_attempts | Gap to investigate |
-| appConfig | chakriq-content-db.app_config_cache | document_id; payload_json; updated_at | Candidate; not field parity |
-| practiceAttempts | chakriq-auth-otp-db.mcq_practice_attempts | id; uid; question_id; subject_id; chapter; selected_option; correct_option; is_correct; attempted_at; created_at; topic_id; subtopic_id | Candidate; not field parity |
-| bookmarks | chakriq-auth-otp-db.student_bookmarks | (uid,question_id); question_text; subject_id; chapter; created_at; updated_at; is_saved | Candidate; not field parity |
-| Student Progress | No direct Firestore progress target established by current audit | Recovery tables are not a replacement for authoritative progress | Gap to investigate |
+| modelTests | chakriq-content-db.dashboard_content_items | (collection_name,document_id), payload_json, status | Worker d1ModelTest reads only published items and requires dashboard_content_sync_state.complete=1. Generic cached definitions, not a dedicated modelTests table. |
+| modelTestSessions | chakriq-content-db.model_test_sessions | (uid,test_id); session_json; started_at, expires_at, submitted_at | Worker d1ModelSession/saveD1ModelSession; JSON stores Firestore-shaped testId/startedAt/expiresAt, submittedAt reconstructed from column. |
+| modelTestAttempts | chakriq-content-db.model_test_attempts | (uid,test_id); result_json; submitted_at | Worker saveD1ModelAttempt stores Firestore-shaped fields JSON and marks D1 session submitted. |
+| modelTestAttemptSummaries | chakriq-content-db.model_test_attempts | Same (uid,test_id) result_json | Worker uses same D1 result as fallback for Firebase summary. Firebase atomic commit writes both collections; D1 has one row. Not evidence of historical parity. |
+| appConfig | chakriq-content-db.app_config_cache | document_id; payload_json; updated_at | Payment settings Worker explicitly caches paymentSettings; do not assume every appConfig document is cached. |
+| practiceAttempts | chakriq-auth-otp-db.mcq_practice_attempts | id; uid; question_id; subject_id; chapter; selected_option; correct_option; is_correct; attempted_at; created_at; topic_id; subtopic_id | Worker history and progress read from this table; write uses insert-on-conflict do nothing. |
+| bookmarks | chakriq-auth-otp-db.student_bookmarks | (uid,question_id); question_text; subject_id; chapter; created_at; updated_at; is_saved | Worker list/save/remove/clear routes use this table. Remove marks is_saved=0; clear deletes individual row in existing implementation. This document does not authorize changes. |
+| Student Progress | chakriq-auth-otp-db.mcq_practice_attempts (derived) | uid, subject_id, is_correct; aggregate counts | Worker computes total/correct and subject groups from attempts. Recovery tables are not the authoritative progress source. |
+
+### Code evidence (default main commit e4210c71e050c21dfb8b2ad5ab69afe098124009)
+
+`services/api/src/index.ts` lines 450–463 (history), 642–675 (progress/bookmarks), 728–789 (practice attempts), 830–908 (model tests), 1841–1842 (payment cache). Inspected read-only via GitHub. No deployment or code change.
+
+### Newly identified gaps and risks
+
+- Model-test submission still reads MCQ questions and answers from Firebase or D1 (`questions`, `questionAnswers`, `d1Question`, `d1Answer`; lines 902–904). This conflicts with the required GitHub-only MCQ content architecture. A separate implementation must use the GitHub MCQ reader and server-side answer validation before production cutover. Do not disable existing fallback until published GitHub data and parity are verified.
+- D1 model-test definition fallback requires complete dashboard sync and published status; verify completeness and stale cache behavior before relying on it.
+- D1 result insertion and session update are sequential, not atomic. A failure after result insert can leave session state inconsistent; retry and reconciliation behavior need separate tests.
+- Existing Firebase model-test commit writes attempt, summary and session atomically; D1 stores one result and separately updates session. Treat as functional mapping, not equivalent transaction semantics.
+- Existing bookmark clear deletes a row. Preserve current production data and do not run clear or any destructive reconciliation as part of audit.
+- App configuration evidence confirms paymentSettings only, not universal appConfig coverage.
+- Student progress is derived from attempts, not an independent D1 progress document; do not invent a Firebase progress collection or migration target.
 
 ## Evidence and rules
 
