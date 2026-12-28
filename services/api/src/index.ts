@@ -1366,7 +1366,7 @@ async function writeUniversalQuestionStatus(env:Env,id:string,status:"draft"|"re
    if(blob.encoding!=="base64"||typeof blob.content!=="string")throw new Error("GITHUB_STATUS_BLOB_INVALID");
    encoded=blob.content;
   }
-  const bytes=Uint8Array.from(atob(encoded.replace(/\\s/g,"")),c=>c.charCodeAt(0));
+  const bytes=Uint8Array.from(atob(encoded.replace(/\s/g,"")),c=>c.charCodeAt(0));
   const snapshot=JSON.parse(new TextDecoder().decode(bytes)) as UniversalQuestionStatusSnapshot;
   if(!snapshot||snapshot.schemaVersion!==1||!Array.isArray(snapshot.questionStatuses))throw new Error("GITHUB_STATUS_SNAPSHOT_INVALID");
   const byId=new Map(snapshot.questionStatuses.map(item=>[String(item.id),item]));
@@ -1381,7 +1381,7 @@ async function writeUniversalQuestionStatus(env:Env,id:string,status:"draft"|"re
   byId.set(id,record);
   snapshot.questionStatuses=[...byId.values()].sort((a,b)=>String(a.id).localeCompare(String(b.id)));
   snapshot.updatedAt=new Date().toISOString();
-  const content=JSON.stringify(snapshot)+"\\n",contentBytes=new TextEncoder().encode(content);
+  const content=JSON.stringify(snapshot)+"\n",contentBytes=new TextEncoder().encode(content);
   let binary="";for(const byte of contentBytes)binary+=String.fromCharCode(byte);
   const put=await fetch(api+"/repos/"+repo+"/contents/"+path,{method:"PUT",headers,body:JSON.stringify({message:"Update Universal MCQ status directly in GitHub",content:btoa(binary),sha:file.sha,branch:"main"})});
   if(!put.ok){
