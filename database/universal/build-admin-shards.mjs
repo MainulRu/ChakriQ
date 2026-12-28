@@ -4,7 +4,7 @@ import {resolve} from 'node:path';
 const snapshotPath=resolve('data/bcs_db/dataset/universal_admin_questions.json');
 const outputDir=resolve('data/bcs_db/dataset/admin-shards');
 const manifestPath=resolve(outputDir,'manifest.json');
-const shardSize=200; // Keep each GitHub Admin page bounded to a small JSON file; GitHub remains the only source.
+const shardSize=200; // Keep each GitHub Admin page bounded to a small JSON file; GitHub remains the only source of truth.
 
 const snapshot=JSON.parse(await readFile(snapshotPath,'utf8'));
 if(snapshot?.schemaVersion!==1||!Array.isArray(snapshot.questions)) {
