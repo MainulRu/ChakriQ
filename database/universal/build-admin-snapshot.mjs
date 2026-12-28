@@ -17,7 +17,7 @@ async function ensureDedicatedReviewSnapshot(){
   if(error?.code!=='ENOENT')throw error;
   const master=JSON.parse(await readFile(output,'utf8'));
   const dedicated={schemaVersion:1,updatedAt:String(master.updatedAt||now),reviewQueue:Array.isArray(master.reviewQueue)?master.reviewQueue:[]};
-  await writeFile(reviewOutput,JSON.stringify(dedicated,null,2)+'\\n');
+  await writeFile(reviewOutput,JSON.stringify(dedicated,null,2)+'\n');
   console.log(JSON.stringify({status:'dedicated-review-snapshot-created',file:reviewOutput,reviews:dedicated.reviewQueue.length}));
  }
 }
