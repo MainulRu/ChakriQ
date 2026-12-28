@@ -414,51 +414,13 @@ async function publishedQuestionsRequest(req:Request,env:Env){
   (!topicId||q.topicId===topicId)&&(!subtopicId||q.subtopicId===subtopicId)&&
   q.subjectId&&q.chapter&&(q.question||q.questionImages?.length)&&["A","B","C","D"].every(k=>q.options?.[k])
  );
- // Firebase is the primary published-question source. Only quota exhaustion activates D1.
+ // GitHub is the exclusive read source for MCQ content and Publish status.
  try{
-  const docs=await firestorePublishedQuestionDocs(env);
-  const rows=docs.map(mapPublishedFirestoreQuestion).filter(matches);
-  return respond(req,{success:true,rows,source:"firebase"});
+  const rows=await githubPublishedQuestionsFallback({subjectId,chapter,topicId,subtopicId});
+  return respond(req,{success:true,rows,source:"github-json"});
  }catch(error){
-  if(!isFirestoreQuotaError(error)){
-   console.error("QUESTION_LIST_FIREBASE_READ_FAILED",error instanceof Error?error.message:String(error));
-   return respond(req,{success:false,message:"Firebase থেকে প্রশ্ন পড়া যাচ্ছে না। সংযোগ বা অনুমতি পরীক্ষা করুন।"},502);
-  }
-  console.error("QUESTION_LIST_FIREBASE_QUOTA_FALLBACK",error instanceof Error?error.message:String(error));
- }
- // D1 is the quota fallback. GitHub is used only if D1 is also unavailable.
- try{
-  await ensureContentSchema(env);
-  await ensureUniversalReviewSchema(env.CONTENT_DB);
-  let sql="SELECT id,question_json FROM content_questions WHERE status='published'";
-  const args:any[]=[];
-  if(subjectId){sql+=" AND json_extract(question_json,'$.subjectId')=?";args.push(subjectId)}
-  if(chapter){sql+=" AND json_extract(question_json,'$.chapter')=?";args.push(chapter)}
-  if(topicId){sql+=" AND json_extract(question_json,'$.topicId')=?";args.push(topicId)}
-  if(subtopicId){sql+=" AND json_extract(question_json,'$.subtopicId')=?";args.push(subtopicId)}
-  sql+=" ORDER BY id LIMIT 1000";
-  const result=await env.CONTENT_DB.prepare(sql).bind(...args).all<any>();
-  const legacyRows=(result.results||[]).map((row:any)=>{const q=JSON.parse(row.question_json||"{}");return{id:String(row.id),subjectId:String(q.subjectId||""),subjectName:String(q.subject||""),chapter:String(q.chapter||""),topicId:String(q.topicId||""),topic:String(q.topic||""),subtopicId:String(q.subtopicId||""),subtopic:String(q.subtopic||""),question:String(q.questionText||""),options:{A:String(q.options?.A||""),B:String(q.options?.B||""),C:String(q.options?.C||""),D:String(q.options?.D||"")},explanation:String(q.explanation||""),questionImages:Array.isArray(q.questionImages)?q.questionImages:(Array.isArray(q.question_image_paths)?q.question_image_paths:[]),explanationImages:Array.isArray(q.explanationImages)?q.explanationImages:(Array.isArray(q.solve_note_image_paths)?q.solve_note_image_paths:[]),difficulty:String(q.difficulty||""),exam:q.exam||null,examCategory:String(q.examCategory||""),examAppearances:Array.isArray(q.examAppearances)?q.examAppearances:(q.exam?[q.exam]:[]),questionNumber:String(q.questionNumber||"")}});
-  let universalSql="SELECT id,payload_json FROM universal_questions WHERE status='published'";
-  const universalArgs:any[]=[];
-  if(subjectId){universalSql+=" AND json_extract(payload_json,'$.subjectId')=?";universalArgs.push(subjectId)}
-  if(chapter){universalSql+=" AND COALESCE(json_extract(payload_json,'$.chapter'),json_extract(payload_json,'$.sourceMetadata.sourceSubjectBn'),'')=?";universalArgs.push(chapter)}
-  if(topicId){universalSql+=" AND COALESCE(json_extract(payload_json,'$.topicId'),'')=?";universalArgs.push(topicId)}
-  if(subtopicId){universalSql+=" AND COALESCE(json_extract(payload_json,'$.subtopicId'),'')=?";universalArgs.push(subtopicId)}
-  universalSql+=" ORDER BY id LIMIT 1000";
-  const universalResult=await env.CONTENT_DB.prepare(universalSql).bind(...universalArgs).all<any>();
-  const universalRows=(universalResult.results||[]).map((row:any)=>mapUniversalQuestionForStudent(String(row.id),JSON.parse(row.payload_json||"{}")));
-  const rows=[...legacyRows,...universalRows].filter(matches);
-  return respond(req,{success:true,rows,source:"cloudflare-d1",fallback:true});
- }catch(error){
-  console.error("QUESTION_LIST_D1_READ_FAILED",error instanceof Error?error.message:String(error));
-  try{
-   const rows=await githubPublishedQuestionsFallback({subjectId,chapter,topicId,subtopicId});
-   return respond(req,{success:true,rows,source:"github-json",fallback:true});
-  }catch(fallbackError){
-   console.error("QUESTION_LIST_GITHUB_FALLBACK_FAILED",fallbackError instanceof Error?fallbackError.message:String(fallbackError));
-   return respond(req,{success:false,message:"Firebase ও Cloudflare D1 পড়া যাচ্ছে না এবং GitHub Dataset fallback-এর Published তালিকাও পাওয়া যায়নি।"},503);
-  }
+  console.error("QUESTION_LIST_GITHUB_READ_FAILED",error instanceof Error?error.message:String(error));
+  return respond(req,{success:false,message:"GitHub থেকে প্রশ্নের তালিকা পড়া যাচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন।"},503);
  }
 }
 
