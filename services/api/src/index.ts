@@ -1779,26 +1779,9 @@ async function universalReviewRequest(req:Request,env:Env){
   for(const record of master.questions||[]){
    if(!record.deleted&&String(record.status)==="published")merged.set(String(record.id),{id:String(record.id),payload:record.payload||{},status:"published",version:Number(record.version||0),updatedAt:String(record.updatedAt||""),source:"GitHub Master Dataset"});
   }
-  if(env.UNIVERSAL_STATUS){
-   let cursor="",pages=0;
-   try{
-    do{
-     const page=await universalStatusCall(env,"/published-overlay?after="+encodeURIComponent(cursor));
-     if(!Array.isArray(page.items))throw new Error("INVALID_PUBLISHED_OVERLAY");
-     for(const record of page.items){
-      const id=String(record.id||""),prior=merged.get(id);if(!id)continue;
-      const newer=!prior||Number(record.version||0)>Number(prior.version||0)||(Number(record.version||0)===Number(prior.version||0)&&String(record.updatedAt||"")>String(prior.updatedAt||""));
-      if(!newer)continue;
-      if(record.deleted||record.status!=="published"){merged.delete(id);continue}
-      merged.set(id,{id,payload:record.payload||{},status:"published",version:Number(record.version||0),updatedAt:String(record.updatedAt||""),source:"Durable Object overlay"});
-     }
-     const next=String(page.nextCursor||"");
-     if(!next)break;
-     if(next===cursor||++pages>100)throw new Error("PUBLISHED_OVERLAY_PAGINATION_FAILED");
-     cursor=next;
-    }while(true);
-   }catch(error){console.error("Universal Published Durable Object overlay failed",error);return respond(req,{success:false,message:"Universal DB প্রকাশিত তালিকা সম্পূর্ণ যাচাই করা যায়নি। আবার চেষ্টা করুন।"},503)}
-  }
+  // MCQ Management list is authoritative from GitHub only.
+  // Durable Object records remain available for status operations/sync, but cannot
+  // reintroduce an older Published record into this list.
   const items=[...merged.values()].filter((record:any)=>!record.deleted&&record.status==="published").sort((x:any,y:any)=>String(x.id).localeCompare(String(y.id)));
   return respond(req,{success:true,items,total:items.length,statusStore:"GitHub Master Dataset + Durable Object",source:"universal"});
  }
@@ -1819,48 +1802,24 @@ async function universalReviewRequest(req:Request,env:Env){
    baseHasMore=start>=0&&start+baseCandidates.length<indexed.length;
    total=indexed.length;
   }
-  const merged=new Map<string,any>(baseCandidates.map((record:any)=>[String(record.id),record]));
-  let overlayHasMore=false,overlayLastId="";
-  if(env.UNIVERSAL_STATUS){
-   try{
-    const page=await universalStatusCall(env,"/records?status=draft,review,published&limit=100&after="+encodeURIComponent(after));
-    overlayHasMore=Boolean(page.nextCursor||page.hasMore);
-    for(const record of page.items||[]){
-     const id=String(record.id||"");
-     if(!id||id<=after)continue;
-     if(id>overlayLastId)overlayLastId=id;
-     const prior=merged.get(id);
-     if(!prior||Number(record.version||0)>Number(prior.version||0)||(Number(record.version||0)===Number(prior.version||0)&&String(record.updatedAt||"")>String(prior.updatedAt||""))){
-      if(record.deleted||!["draft","review"].includes(String(record.status)))merged.delete(id);
-      else merged.set(id,{id,payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version,source:"Durable Object overlay"});
-     }
-    }
-   }catch(error){console.error("Universal GitHub Draft DO overlay deferred",error)}
-  }
-  const all=[...merged.values()].sort((a:any,b:any)=>a.id.localeCompare(b.id));
+  // Draft/Review MCQ Management pages also read only the GitHub master dataset.
+  // Do not merge Durable Object or D1-originated records into the admin list.
+  const all=baseCandidates.sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)));
   const items=all.slice(0,limit);
-  const hasMore=all.length>limit||baseHasMore||overlayHasMore;
-  const fallbackCursor=[baseCandidates[baseCandidates.length-1]?.id||"",overlayLastId].sort().pop()||"";
-  const nextCursor=hasMore?(items.length<limit?fallbackCursor:items[items.length-1]?.id||fallbackCursor):null;
+  const hasMore=all.length>limit||baseHasMore;
+  const nextCursor=hasMore?(items[items.length-1]?.id||null):null;
   return respond(req,{success:true,items,nextCursor,total,statusStore:"GitHub Master Dataset",backfillComplete:true});
  }
  if(b.action==="backfillStatusStore"){
   if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"Status Store এখনো চালু হয়নি।"},503);
   const limit=Math.max(1,Math.min(200,Number(b.limit)||100)),meta=await universalStatusCall(env,"/meta"),after=String(meta.backfillCursor||"");
   if(meta.backfillComplete)return respond(req,{success:true,processed:0,backfillComplete:true,nextCursor:null,source:"GitHub Master Dataset"});
-  let source:any[]=[],complete=false,sourceName="GitHub Master Dataset";
+  let source:any[]=[],complete=false;
   const snapshot=await readUniversalGitHubAdminSnapshot(env);
-  if(!snapshot.sourceMissing){
-   const all=(snapshot.questions||[]).filter((item:any)=>!item.deleted&&["draft","review","published"].includes(String(item.status))&&String(item.id)>after).sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)));
-   source=all.slice(0,limit).map((item:any)=>({id:item.id,payload_json:JSON.stringify(item.payload??{}),status:item.status,updated_at:item.updatedAt,updatedBy:item.updatedBy||"github-backfill",version:item.version||1}));
-   complete=all.length<=limit;
-  }else{
-   sourceName="D1 fallback";
-   await ensureUniversalReviewSchema(env.CONTENT_DB);
-   const rows=await env.CONTENT_DB.prepare("SELECT id,payload_json,status,created_at,updated_at FROM universal_questions WHERE status IN ('draft','review','published') AND id>? ORDER BY id LIMIT ?").bind(after,limit).all<{id:string,payload_json:string,status:string,created_at:string,updated_at:string}>();
-   source=rows.results||[];
-   complete=source.length<limit;
-  }
+  if(snapshot.sourceMissing||!Array.isArray(snapshot.questions))return respond(req,{success:false,message:"GitHub Master Dataset পাওয়া যাচ্ছে না; D1 থেকে MCQ status backfill করা হবে না।"},503);
+  const all=(snapshot.questions||[]).filter((item:any)=>!item.deleted&&["draft","review","published"].includes(String(item.status))&&String(item.id)>after).sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)));
+  source=all.slice(0,limit).map((item:any)=>({id:item.id,payload_json:JSON.stringify(item.payload??{}),status:item.status,updated_at:item.updatedAt,updatedBy:item.updatedBy||"github-backfill",version:item.version||1}));
+  complete=all.length<=limit;
   const items=source.map((row:any)=>({id:row.id,payload:typeof row.payload_json==="string"?JSON.parse(row.payload_json):row.payload,status:row.status,updatedAt:row.updated_at||row.updatedAt,updatedBy:row.updatedBy||"github-backfill",version:Number(row.version)||1}));
   const imported=await universalStatusCall(env,"/import","POST",{items,complete,advanceCursor:true});
   return respond(req,{success:true,...imported,processed:source.length,nextCursor:source.length===limit?source[source.length-1].id:null,backfillComplete:complete,source:sourceName});
