@@ -236,7 +236,7 @@ export function mapUniversalQuestionForStudent(id:string,payload:any){
   const institutionName=String(item?.institutionName||exam.institutionName||payload?.institutionName||"");
   const name=String(item?.examName||exam.title||exam.name||slug.replace(/_/g," ")||"");
   const date=String(item?.examDate||exam.date||exam.examDate||"");
-  return {appearanceId:String(item?.appearanceId||[institutionId,slug,String(item?.questionNumber??"")].filter(Boolean).join(":")),categoryId:String(item?.categoryId||exam.categoryId||payload?.categoryId||(slug.toLowerCase().includes("bcs")?"bcs":institutionId||"other")),institutionId,institutionName,name,year:String(item?.year||exam.year||date.match(/^\\d{4}/)?.[0]||""),stage:String(item?.stage||exam.stage||(slug.toLowerCase().includes("bcs")?"প্রিলিমিনারি":"")),set:String(item?.setCode||exam.setCode||exam.set_code||""),date,questionNumber:String(item?.questionNumber??item?.sourceId??"")};
+  return {appearanceId:String(item?.appearanceId||[institutionId,slug,String(item?.questionNumber??"")].filter(Boolean).join(":")),categoryId:String(item?.categoryId||exam.categoryId||payload?.categoryId||(slug.toLowerCase().includes("bcs")?"bcs":institutionId||"other")),institutionId,institutionName,name,year:String(item?.year||exam.year||date.match(/^\d{4}/)?.[0]||""),stage:String(item?.stage||exam.stage||(slug.toLowerCase().includes("bcs")?"প্রিলিমিনারি":"")),set:String(item?.setCode||exam.setCode||exam.set_code||""),date,questionNumber:String(item?.questionNumber??item?.sourceId??"")};
  }).sort((a:any,b:any)=>String(b.date).localeCompare(String(a.date))||String(b.name).localeCompare(String(a.name),"bn",{numeric:true}));
  const latest=history[0]||null,subjectId=String(payload?.subjectId||"");
  const subjectLabels:Record<string,string>={bn:"বাংলা",bangla:"বাংলা",en:"English",english:"English",math:"গণিত",mathematics:"গণিত",gk:"সাধারণ জ্ঞান",science:"বিজ্ঞান",ict:"কম্পিউটার",computer:"কম্পিউটার",mental_ability:"মানসিক দক্ষতা",other:"অন্যান্য"};
@@ -1559,7 +1559,7 @@ async function readUniversalGitHubAdminDraftPage(after:string,limit:number){
  const records:any[]=[];
  while(shardIndex<manifest.shards.length&&records.length<limit+100){
   const entry=manifest.shards[shardIndex];
-  if(!entry||!/^drafts-\\d{4}\\.json$/.test(String(entry.file||"")))throw new Error("GITHUB_ADMIN_SHARD_ENTRY_INVALID");
+  if(!entry||!/^drafts-\d{4}\.json$/.test(String(entry.file||"")))throw new Error("GITHUB_ADMIN_SHARD_ENTRY_INVALID");
   const shard=await readUniversalAdminShardFile(String(entry.file));
   if(!shard||shard.schemaVersion!==1||!Array.isArray(shard.records))throw new Error("GITHUB_ADMIN_SHARD_INVALID:"+entry.file);
   if(String(shard.snapshotUpdatedAt||"")!==String(manifest.snapshotUpdatedAt||""))throw new Error("GITHUB_ADMIN_SHARD_VERSION_MISMATCH:"+entry.file);
