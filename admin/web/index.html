@@ -164,8 +164,8 @@
 <section id="page-universal-review" class="page-view panel" hidden>
 <div class="heading"><div><small>UNIVERSAL DATABASE REVIEW</small><h1>Universal DB Review Queue</h1><p>BCS-এর ৪১টি canonical JSON ফাইল থেকে চিহ্নিত অসম্পূর্ণ প্রশ্ন যাচাই করুন। অনুমোদিত প্রশ্ন Draft হবে; স্বয়ংক্রিয়ভাবে Published হবে না।</p></div><button type="button" class="secondary" id="refreshUniversalReview">রিফ্রেশ</button></div>
 <p id="universalReviewStatus" class="msg" role="status">Review তালিকা লোড হচ্ছে…</p>
-<div class="actions"><button type="button" class="secondary" id="refreshUniversalSyncStatus">Sync Status দেখুন</button><button type="button" class="secondary" id="retryUniversalD1Sync">D1 Mirror Retry</button><button type="button" class="secondary" id="retryUniversalFirebaseSync">Firebase Sync Retry</button><button type="button" class="secondary" id="retryUniversalGitHubSync">GitHub JSON Sync Retry</button></div>
-<p id="universalSyncStatus" class="msg" role="status">GitHub JSON, Firebase, D1 ও Durable Object sync status লোড হয়নি।</p><div id="universalSyncDetails" aria-live="polite"></div>
+<div class="actions"><button type="button" class="secondary" id="refreshUniversalSyncStatus">Sync Status দেখুন</button><button type="button" class="secondary" id="retryUniversalD1Sync">D1 Mirror Retry</button><button type="button" class="secondary" id="retryUniversalFirebaseSync">Firebase Sync Retry</button><button type="button" class="secondary" id="retryUniversalGitHubSync">Question Status GitHub Retry</button><button type="button" class="secondary" id="retryUniversalReviewGitHubSync">Review Queue GitHub Retry</button></div>
+<p id="universalSyncStatus" class="msg" role="status">GitHub JSON, Firebase, D1 ও Durable Object sync status লোড হয়নি।</p><p id="universalReviewGitHubSyncStatus" class="msg" role="status">Review Queue GitHub Sync status লোড হয়নি।</p><div id="universalSyncDetails" aria-live="polite"></div>
 <div id="universalReviewList">তথ্য লোড হচ্ছে…</div><button type="button" class="secondary" id="loadMoreUniversalReview" hidden>আরও প্রশ্ন দেখুন</button>
 </section>
 <section id="questionStudio" class="page-view" hidden>
