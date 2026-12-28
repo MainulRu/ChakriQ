@@ -182,5 +182,14 @@ class FirebasePrimaryStudentReadTests(unittest.TestCase):
         self.assertIn("pageSize=", helper)
         self.assertIn("timestampValue", helper)
 
+
+    def test_payment_policy_supports_nested_and_root_level_firestore_fields(self):
+        start = self.source.index("async function featurePolicy(")
+        end = self.source.index("\\nasync function consumeFreeMcq(", start)
+        body = self.source[start:end]
+        self.assertIn("nested[key]??root[key]", body)
+        self.assertIn('field("dailyMcqLimit")', body)
+        self.assertIn('field("freeTestIds")', body)
+
 if __name__ == "__main__":
     unittest.main()
