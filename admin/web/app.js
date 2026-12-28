@@ -1017,7 +1017,7 @@ function renderAdminPreviousQuestions(){
   b.textContent="বন্ধ করুন";
   try{
    const answer={correctOptionKey:q.answer||""};
-   const opts=q.options||{},correct=optionKey(answer.correctOptionKey)||"A";
+   const opts=q.options||{},correct=optionKey(answer.correctOptionKey)||"";
    const editor=document.createElement("div");editor.className="previous-inline-editor";
    const subjectChoices=Object.entries(adminSubjectLabels).filter(([id])=>id!=="mental_ability"||q.subjectId==="mental_ability");
    const currentSubjectId=String(q.subjectId||"");
@@ -1034,7 +1034,7 @@ function renderAdminPreviousQuestions(){
     const explanation=clean(editor.querySelector("[data-edit-explanation]").value);
     const subjectId=editor.querySelector("[data-edit-subject]").value,subject=subjectId===currentSubjectId?(q.subject||adminSubjectLabels[subjectId]||subjectId):adminSubjectLabels[subjectId];
     if(!subject){status.textContent="বিষয় নির্বাচন করুন।";return}
-    if(!questionText||!["A","B","C","D"].every(k=>options[k])){status.textContent="প্রশ্ন ও চারটি অপশন পূরণ করুন।";return}
+    if((!questionText&&!q.sourceMetadata?.questionImages?.length&&!q.questionImages?.length)||!["A","B","C","D"].every(k=>options[k])){status.textContent="প্রশ্ন ও চারটি অপশন পূরণ করুন।";return}
     if(!correctOptionKey){status.textContent="সঠিক উত্তর নির্বাচন করুন।";return}
     save.disabled=true;status.textContent="সংরক্ষণ হচ্ছে…";
     try{
