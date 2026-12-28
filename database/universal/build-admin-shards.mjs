@@ -4,7 +4,7 @@ import {resolve} from 'node:path';
 const snapshotPath=resolve('data/bcs_db/dataset/universal_admin_questions.json');
 const outputDir=resolve('data/bcs_db/dataset/admin-shards');
 const manifestPath=resolve(outputDir,'manifest.json');
-const shardSize=200;
+const shardSize=200; // Keep each GitHub Admin page bounded to a small JSON file.
 
 const snapshot=JSON.parse(await readFile(snapshotPath,'utf8'));
 if(snapshot?.schemaVersion!==1||!Array.isArray(snapshot.questions)) {
@@ -40,7 +40,7 @@ for(let offset=0,index=0;offset<records.length;offset+=shardSize,index++){
     schemaVersion:1,
     snapshotUpdatedAt:String(snapshot.updatedAt||''),
     records:page
-  })+'\\n');
+  })+'\n');
   shards.push({
     file:filename,
     firstId:page[0].id,
@@ -55,7 +55,7 @@ const manifest={
   shardSize,
   shards
 };
-await writeFile(manifestPath,JSON.stringify(manifest,null,2)+'\\n');
+await writeFile(manifestPath,JSON.stringify(manifest,null,2)+'\n');
 console.log(JSON.stringify({
   status:'built',
   source:'GitHub master snapshot',
