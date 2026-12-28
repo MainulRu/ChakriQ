@@ -10,7 +10,11 @@ const ADMIN_ACTIONS = new Set([
   "verifyPublished",
   "setStatus",
   "publishDraft",
-  "deleteDraft"
+  "deleteDraft",
+  "createPublished",
+  "updatePublished",
+  "reviewPublished",
+  "deletePublished"
 ]);
 
 const MODERATOR_ACTIONS = new Set([
