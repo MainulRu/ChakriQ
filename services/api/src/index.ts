@@ -193,7 +193,7 @@ async function syncContent(req:Request,env:Env){
  const statements:any[]=[];
  for(const item of items as any[]){
   const id=String(item?.id||"");
-  if(!/^[A-Za-z0-9_-]{1,150}$/.test(id))return respond(req,{success:false,message:"প্রশ্নের ID সঠিক নয়।"},400);
+  if(!id||id!==id.trim()||id.includes("/")||/[\u0000-\u001f\u007f]/.test(id)||new TextEncoder().encode(id).length>1500)return respond(req,{success:false,message:"প্রশ্নের ID সঠিক নয়।"},400);
   if(action==="delete"||action==="unpublish"){
    statements.push(env.CONTENT_DB.prepare("DELETE FROM content_questions WHERE id=?").bind(id));
    continue;
