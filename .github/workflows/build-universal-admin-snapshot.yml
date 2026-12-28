@@ -6,7 +6,6 @@ on:
     paths:
       - "database/universal/build-admin-snapshot.mjs"
       - "database/universal/build-admin-shards.mjs"
-      - "data/bcs_db/dataset/universal_admin_questions.json"
   workflow_dispatch:
 
 permissions:
