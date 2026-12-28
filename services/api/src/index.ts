@@ -1751,7 +1751,7 @@ async function universalReviewRequest(req:Request,env:Env){
  const b=await body(req);
  const action=String(b.action||"");
  if(!canPerformUniversalReviewAction(actor,action))return respond(req,{success:false,message:"এই কাজটি করার জন্য আপনার নির্দিষ্ট Role Permission নেই।"},403);
- if(!["list","listPublished","decide","listDrafts","backfillStatusStore","setStatus","retryStatusMirror","retryFirebaseSync","retryReviewGitHubSync","updateDraft","deleteDraft","verifyDraft","verifyPublished","publishDraft"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
+ if(!["list","listPublished","decide","listDrafts","backfillStatusStore","setStatus","retryStatusMirror","retryFirebaseSync","retryReviewGitHubSync","updateDraft","deleteDraft","verifyDraft","verifyPublished","publishDraft","createPublished","updatePublished","reviewPublished","deletePublished"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
  const {decideReviewItem}=await import("../../../database/universal/review-service.mjs");
  const authorize=async()=>canPerformUniversalReviewAction(actor,action);
  if(b.action==="list"){
@@ -1864,6 +1864,43 @@ async function universalReviewRequest(req:Request,env:Env){
   const items=source.map((row:any)=>({id:row.id,payload:typeof row.payload_json==="string"?JSON.parse(row.payload_json):row.payload,status:row.status,updatedAt:row.updated_at||row.updatedAt,updatedBy:row.updatedBy||"github-backfill",version:Number(row.version)||1}));
   const imported=await universalStatusCall(env,"/import","POST",{items,complete,advanceCursor:true});
   return respond(req,{success:true,...imported,processed:source.length,nextCursor:source.length===limit?source[source.length-1].id:null,backfillComplete:complete,source:sourceName});
+ }
+ if(["createPublished","updatePublished","reviewPublished","deletePublished"].includes(action)){
+  if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"GitHub Status Store unavailable"},503);
+  const create=action==="createPublished",edit=action==="updatePublished";
+  let id=String(b.id||""),row:any=null,prior:any={};
+  if(!create){
+   if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"Invalid question ID"},400);
+   row=await readUniversalAdminQuestion(env,id,["published"]);
+   if(!row)return respond(req,{success:false,message:"প্রকাশিত প্রশ্নটি পাওয়া যায়নি।"},404);
+   prior=JSON.parse(row.payload_json);
+  }
+  let payload=prior;
+  if(create||edit){
+   const e=b.question||{},o=e.options||{},subject=String(e.subjectBn||e.subjectName||"").trim();
+   if(!String(e.question||"").trim()||!String(e.subjectId||"").trim()||!["A","B","C","D"].includes(String(e.answer||""))||!["A","B","C","D"].every(k=>String(o[k]||"").trim()))return respond(req,{success:false,message:"বিষয়, প্রশ্ন, চারটি অপশন ও সঠিক উত্তর পূরণ করুন।"},422);
+   const normalized=(v:string)=>String(v).normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase();
+   const calculated="q_"+await hash(JSON.stringify([normalized(e.question),["A","B","C","D"].map(k=>normalized(o[k])).sort()]));
+   if(create)id=calculated;
+   if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"Invalid question identity"},400);
+   payload={...prior,question:String(e.question).trim(),subjectId:String(e.subjectId).trim(),subjectName:subject,subjectBn:subject,chapter:String(e.chapter||""),chapterName:String(e.chapter||""),topicId:String(e.topicId||""),topicName:String(e.topic||prior.topicName||""),subtopicId:String(e.subtopicId||""),subtopicName:String(e.subtopic||prior.subtopicName||""),options:{A:String(o.A).trim(),B:String(o.B).trim(),C:String(o.C).trim(),D:String(o.D).trim()},answer:String(e.answer),explanation:String(e.explanation||""),difficulty:String(e.difficulty||prior.difficulty||"medium"),...(create?{id,examHistory:Array.isArray(e.examHistory)?e.examHistory:[],verificationStatus:"pending"}:{})};
+  }
+  try{
+   const master=await readUniversalGitHubAdminSnapshot(env);
+   if(master.sourceMissing)return respond(req,{success:false,message:"GitHub master unavailable"},503);
+   let current:any;
+   if(create){
+    if((master.questions||[]).some((x:any)=>String(x.id)===id&&!x.deleted)|| (await universalStatusCall(env,"/record?id="+encodeURIComponent(id))).record)return respond(req,{success:false,message:"এই প্রশ্নটি আগে থেকেই আছে।"},409);
+    current={record:null};
+   }else{
+    current=await ensureUniversalStatusRecord(env,id,prior,"published",row.updated_at,actor.uid);
+    if(universalStatusPayloadIsStale(current?.record,prior,row.updated_at,"published"))return respond(req,{success:false,message:"প্রশ্নের নতুন সংস্করণ আছে। রিফ্রেশ করুন।"},409);
+   }
+   const status=action==="reviewPublished"?"review":"published",mutationId=crypto.randomUUID(),expectedVersion=Number(current?.record?.version||0);
+   if(action==="deletePublished")await universalStatusCall(env,"/delete","POST",{id,mutationId,expectedVersion,updatedBy:actor.uid,syncD1:false});
+   else await universalStatusCall(env,"/record","POST",{id,payload:{...payload,status},status,mutationId,expectedVersion,updatedBy:actor.uid,syncD1:false});
+   return respond(req,{success:true,id,status:action==="deletePublished"?"deleted":status,githubSync:"queued"});
+  }catch(error){console.error("GitHub published mutation failed",id,error);return respond(req,{success:false,message:"GitHub পরিবর্তন সংরক্ষণ করা যায়নি। রিফ্রেশ করে আবার চেষ্টা করুন।"},503)}
  }
  if(b.action==="updateDraft"){
   const id=String(b.id||"");
