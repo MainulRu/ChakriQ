@@ -107,12 +107,27 @@ jobs:
             throw new Error("Admin snapshot reviewCount metadata does not match the actual review queue count");
           }
 
+          const reviewUrl = "https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_admin_review_queue.json";
+          const reviewResponse = await fetch(reviewUrl, { cache: "no-store" });
+          if (!reviewResponse.ok) throw new Error("Dedicated Review Queue snapshot unavailable: HTTP " + reviewResponse.status);
+          const reviewSnapshot = await reviewResponse.json();
+          if (reviewSnapshot.schemaVersion !== 1 || !Array.isArray(reviewSnapshot.reviewQueue)) {
+            throw new Error("Dedicated Review Queue snapshot schema is invalid");
+          }
+          const dedicatedReviewIds = new Set();
+          for (const [index, item] of reviewSnapshot.reviewQueue.entries()) {
+            if (!item || !/^r_[a-f0-9]{64}$/.test(item.id || "")) throw new Error("Invalid dedicated review ID at index " + index);
+            if (dedicatedReviewIds.has(item.id)) throw new Error("Duplicate dedicated review ID: " + item.id);
+            dedicatedReviewIds.add(item.id);
+          }
+
           console.log(JSON.stringify({
             snapshot: "verified",
             totalQuestions: snapshot.questions.length,
             draftQuestions: snapshot.questions.filter(item => item.status === "draft").length,
             publishedQuestions: snapshot.questions.filter(item => item.status === "published").length,
-            reviewQueue: snapshot.reviewQueue.length,
+            legacyReviewQueue: snapshot.reviewQueue.length,
+            dedicatedReviewQueue: reviewSnapshot.reviewQueue.length,
             masterSource: snapshot.masterSource
           }));
           NODE
