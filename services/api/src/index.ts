@@ -1532,10 +1532,11 @@ function getUniversalAdminDraftRecords(snapshot:any){
 type UniversalAdminDraftShardManifest={schemaVersion:number;snapshotUpdatedAt:string;totalDrafts:number;shards:Array<{file:string;firstId:string;lastId:string;count:number}>};
 const universalAdminShardCache=new Map<string,{expiresAt:number;value:any}>();
 const universalAdminShardPending=new Map<string,Promise<any>>();
-async function readUniversalAdminShardFile(file:string){
- const now=Date.now(),cached=universalAdminShardCache.get(file);
+async function readUniversalAdminShardFile(file:string,versionKey=""){
+ const cacheKey=file+"|"+versionKey;
+ const now=Date.now(),cached=universalAdminShardCache.get(cacheKey);
  if(cached&&cached.expiresAt>now)return cached.value;
- const pending=universalAdminShardPending.get(file);
+ const pending=universalAdminShardPending.get(cacheKey);
  if(pending)return pending;
  const request=(async()=>{
   const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/admin-shards/"+file;
@@ -1543,12 +1544,12 @@ async function readUniversalAdminShardFile(file:string){
   if(response.status===404)return null;
   if(!response.ok)throw new Error("GITHUB_ADMIN_SHARD_READ_FAILED:"+file+":"+response.status);
   const value=await response.json() as any;
-  universalAdminShardCache.set(file,{expiresAt:Date.now()+30000,value});
+  universalAdminShardCache.set(cacheKey,{expiresAt:Date.now()+30000,value});
   return value;
  })();
- universalAdminShardPending.set(file,request);
+ universalAdminShardPending.set(cacheKey,request);
  try{return await request}
- finally{universalAdminShardPending.delete(file)}
+ finally{universalAdminShardPending.delete(cacheKey)}
 }
 async function readUniversalGitHubAdminDraftPage(after:string,limit:number){
  const manifest=await readUniversalAdminShardFile("manifest.json") as UniversalAdminDraftShardManifest|null;
@@ -1560,7 +1561,7 @@ async function readUniversalGitHubAdminDraftPage(after:string,limit:number){
  while(shardIndex<manifest.shards.length&&records.length<limit+100){
   const entry=manifest.shards[shardIndex];
   if(!entry||!/^drafts-\d{4}\.json$/.test(String(entry.file||"")))throw new Error("GITHUB_ADMIN_SHARD_ENTRY_INVALID");
-  const shard=await readUniversalAdminShardFile(String(entry.file));
+  const shard=await readUniversalAdminShardFile(String(entry.file),String(manifest.snapshotUpdatedAt||""));
   if(!shard||shard.schemaVersion!==1||!Array.isArray(shard.records))throw new Error("GITHUB_ADMIN_SHARD_INVALID:"+entry.file);
   if(String(shard.snapshotUpdatedAt||"")!==String(manifest.snapshotUpdatedAt||""))throw new Error("GITHUB_ADMIN_SHARD_VERSION_MISMATCH:"+entry.file);
   for(const record of shard.records){
