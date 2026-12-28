@@ -293,10 +293,15 @@ async function fetchCanonicalUniversalDataset(){
  })();
  try{return await bcsDatasetLoad}catch(error){cachedBcsDataset=null;cachedBcsDatasetUntil=0;throw error}finally{bcsDatasetLoad=null}
 }
-let cachedBcsUniversalIndex:{dataset:any;rows:any[];byId:Map<string,any>}|null=null;
+let cachedBcsUniversalIndex:{dataset:any;statusUpdatedAt:string;rows:any[];byId:Map<string,any>}|null=null;
 async function githubUniversalIndex(){
  const dataset=await fetchCanonicalUniversalDataset();
- if(cachedBcsUniversalIndex?.dataset===dataset)return cachedBcsUniversalIndex;
+ // Student MCQ reads remain GitHub-only: apply the canonical status-only snapshot
+ // so Publish actions become visible without rewriting the master question dataset.
+ const statusSnapshot=await readUniversalQuestionStatusSnapshot();
+ overlayUniversalQuestionStatuses(dataset,statusSnapshot);
+ const statusUpdatedAt=String(statusSnapshot.updatedAt||"");
+ if(cachedBcsUniversalIndex?.dataset===dataset&&cachedBcsUniversalIndex.statusUpdatedAt===statusUpdatedAt)return cachedBcsUniversalIndex;
  const byId=new Map<string,any>(),rows:any[]=[];
  for(const record of dataset.questions){
   const id=String(record?.id||record?.payload?.id||"");
@@ -310,7 +315,7 @@ async function githubUniversalIndex(){
   if(!mapped.subjectId||!mapped.chapter||(!mapped.question&&!mapped.questionImages?.length)||!["A","B","C","D"].every(key=>mapped.options?.[key]))continue;
   byId.set(id,payload);rows.push(mapped);
  }
- const index={dataset,rows,byId};
+ const index={dataset,statusUpdatedAt,rows,byId};
  cachedBcsUniversalIndex=index;
  return index;
 }
