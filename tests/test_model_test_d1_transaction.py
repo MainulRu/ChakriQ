@@ -146,7 +146,7 @@ class FirebasePrimaryStudentReadTests(unittest.TestCase):
 
     def function_body(self, name, next_name):
         start = self.source.index(f"async function {name}(")
-        end = self.source.index(f"\\nasync function {next_name}(", start)
+        end = self.source.index(f"\nasync function {next_name}(", start)
         return self.source[start:end]
 
     def test_practice_history_reads_firebase_before_d1_fallback(self):
