@@ -751,7 +751,7 @@ async function loadAdminPreviousQuestions(){
    const appearances=history.map(h=>{const e=h.exam||{},date=String(e.date||h.date||h.examDate||"");return{name:String(e.title||e.name||h.examTitle||h.examName||h.examSlug||"পরীক্ষার নাম নেই"),year:String(e.year||h.year||date.slice(0,4)||""),stage:String(e.stage||h.stage||"প্রিলিমিনারি"),set:String(e.set||e.set_code||h.set||h.setCode||""),categoryId:String(e.categoryId||h.institutionId||"bcs")}});
    const first=appearances[0]||null;
    return {id:"universal:"+item.id,universalId:item.id,_source:"universal",status:"published",questionText:String(p.question||p.questionText||""),options:p.options||{},subject:String(source.sourceSubjectBn||p.subjectBn||p.subjectName||p.subject||p.subjectId||"বিষয় নেই"),subjectId:String(p.subjectId||""),chapter:String(p.chapterName||p.chapter||""),topic:String(p.topicName||p.topic||""),topicId:String(p.topicId||""),subtopicId:String(p.subtopicId||""),explanation:String(p.explanation||p.solve_note||""),examAppearances:appearances,exam:first,examCategory:first?.categoryId||"bcs",answer:String(p.answer||""),sourceMetadata:source,universalStatusSource:item.source||"GitHub Master Dataset"};
-  }).filter(q=>q.questionText.trim());
+  });
   previousQuestionCache=universalRows;
   renderAdminPreviousQuestions();
  }catch(e){
@@ -933,15 +933,10 @@ function openPreviousInlineAddForm(box){
    if(context.year&&!meta.year)meta.year=Number(context.year);
    if(!meta.name&&meta.categoryId)meta.name=adminInstitutionLabels[meta.categoryId]||meta.categoryId;
    q.importMetadata=meta.name?meta:null;
-   if(await mergeExistingQuestionAppearance(q,meta)){status.textContent="নতুন MCQ তৈরি হয়নি; বিদ্যমান Question ID-এর Exam History আপডেট/যাচাই হয়েছে।";button.disabled=false;button.textContent="সরাসরি প্রকাশ করুন";return}
-   const data={...docData(q,"published"),verificationStatus:"verified",verifiedBy:user.uid,verifiedAt:firebase.firestore.FieldValue.serverTimestamp()};
-   const ref=db.collection("questions").doc(),batch=db.batch();
-   batch.set(ref,data);batch.set(db.collection("questionAnswers").doc(ref.id),answerData(q));
-   await batch.commit();
-   try{await syncDashboardDoc("questions",ref.id,{...data,status:"published"});await syncPublishedQuestions([ref.id])}
-   catch(syncError){console.warn("Published MCQ mirror sync failed:",syncError);status.textContent="Firestore-এ প্রকাশ হয়েছে; Cloudflare D1 সিঙ্ক বাকি: "+syncError.message}
+   const history=meta.name?[{institutionId:meta.categoryId||"",examName:meta.name,year:meta.year||null,stage:meta.stage||"",set:meta.set||""}]:[];
+   await universalReviewApi({action:"createPublished",question:{question:q.question,subjectId:subjectId(q.subject),subjectBn:q.subject,chapter:q.chapter,topic:q.topic,subtopic:q.subtopic,options:q.options,answer:q.correctOptionKey,explanation:q.explanation,difficulty:q.difficulty,examHistory:history}});
    await loadAdminPreviousQuestions();
-   if(!status.textContent.startsWith("Firestore-এ"))msg("#globalMsg","নতুন MCQ সরাসরি প্রকাশ হয়েছে।");
+   msg("#globalMsg","নতুন MCQ GitHub পরিবর্তন সারিতে সংরক্ষিত হয়েছে।");
   }catch(err){status.textContent=err.message;button.disabled=false;button.textContent="সরাসরি প্রকাশ করুন"}
  };
 }
@@ -1000,10 +995,8 @@ function renderAdminPreviousQuestions(){
   if(!confirm("প্রশ্নটি পর্যালোচনার জন্য পাঠাবেন?"))return;
   b.disabled=true;
   try{
-   const id=b.dataset.prevReview;
-   await db.collection("questions").doc(id).update({status:"review",updatedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:user.uid});
-   await syncDashboardDoc("questions",id,{status:"review"});
-   await removeMirroredQuestions([id]);
+   const id=b.dataset.prevReview.replace(/^universal:/,"");
+   await universalReviewApi({action:"reviewPublished",id});
    await loadAdminPreviousQuestions();await loadReview();
   }catch(e){alert("পর্যালোচনায় পাঠানো যায়নি: "+e.message);b.disabled=false}
  });
@@ -1012,9 +1005,8 @@ function renderAdminPreviousQuestions(){
   if(!confirm("প্রশ্ন ও তার উত্তর স্থায়ীভাবে মুছে ফেলবেন?"))return;
   b.disabled=true;
   try{
-   const id=b.dataset.prevDelete,batch=db.batch();
-   batch.delete(db.collection("questions").doc(id));batch.delete(db.collection("questionAnswers").doc(id));
-   await batch.commit();await removeMirroredQuestions([id]);await syncDashboardDoc("questions",id,null,"delete");await loadAdminPreviousQuestions();
+   const id=b.dataset.prevDelete.replace(/^universal:/,"");
+   await universalReviewApi({action:"deletePublished",id});await loadAdminPreviousQuestions();
   }catch(e){alert("মুছে ফেলা যায়নি: "+e.message);b.disabled=false}
  });
  box.querySelectorAll("[data-prev-edit]").forEach(b=>b.onclick=async()=>{
@@ -1024,7 +1016,7 @@ function renderAdminPreviousQuestions(){
   card.querySelectorAll(".previous-inline-editor").forEach(x=>x.remove());
   b.textContent="বন্ধ করুন";
   try{
-   const answerSnap=await db.collection("questionAnswers").doc(q.id).get(),answer=answerSnap.exists?answerSnap.data():{};
+   const answer={correctOptionKey:q.answer||""};
    const opts=q.options||{},correct=optionKey(answer.correctOptionKey)||"A";
    const editor=document.createElement("div");editor.className="previous-inline-editor";
    const subjectChoices=Object.entries(adminSubjectLabels).filter(([id])=>id!=="mental_ability"||q.subjectId==="mental_ability");
@@ -1045,20 +1037,10 @@ function renderAdminPreviousQuestions(){
     if(!questionText||!["A","B","C","D"].every(k=>options[k])){status.textContent="প্রশ্ন ও চারটি অপশন পূরণ করুন।";return}
     if(!correctOptionKey){status.textContent="সঠিক উত্তর নির্বাচন করুন।";return}
     save.disabled=true;status.textContent="সংরক্ষণ হচ্ছে…";
-    let firestoreSaved=false;
     try{
-     const batch=db.batch(),now=firebase.firestore.FieldValue.serverTimestamp();
-     batch.update(db.collection("questions").doc(q.id),{questionText,options,explanation,subject,subjectId,updatedAt:now,updatedBy:user.uid});
-     batch.set(db.collection("questionAnswers").doc(q.id),{correctOptionKey,updatedAt:now,updatedBy:user.uid},{merge:true});
-     await batch.commit();firestoreSaved=true;
-     q.questionText=questionText;q.options=options;q.explanation=explanation;q.subject=subject;q.subjectId=subjectId;
-     const freshQuestion=await db.collection("questions").doc(q.id).get();
-     await contentMirrorApi({action:"upsert",items:[{id:q.id,question:freshQuestion.data(),correctOptionKey}]});
-     alert("প্রশ্ন সফলভাবে আপডেট হয়েছে।");await loadAdminPreviousQuestions();
-    }catch(err){
-     if(firestoreSaved){alert("প্রশ্ন Firestore-এ সংরক্ষিত হয়েছে, তবে Cloudflare D1 সিঙ্ক হয়নি: "+err.message);await loadAdminPreviousQuestions()}
-     else{status.textContent="সংরক্ষণ হয়নি: "+err.message;save.disabled=false}
-    }
+     await universalReviewApi({action:"updatePublished",id:q.universalId,question:{question:questionText,options,answer:correctOptionKey,explanation,subjectId,subjectBn:subject,chapter:q.chapter,topicId:q.topicId,subtopicId:q.subtopicId}});
+     alert("GitHub পরিবর্তন সারিতে সংরক্ষিত হয়েছে।");await loadAdminPreviousQuestions();
+    }catch(err){status.textContent="সংরক্ষণ হয়নি: "+err.message;save.disabled=false}
    };
   }catch(err){b.textContent="✎ Edit";alert("প্রশ্নের উত্তর লোড হয়নি: "+err.message)}
  });
