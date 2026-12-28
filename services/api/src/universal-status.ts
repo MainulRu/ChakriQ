@@ -29,6 +29,14 @@ export class UniversalStatusStore {
     }
     return this.out({success:true,items,nextCursor:items.length===limit?items[items.length-1].id:null,hasMore:!exhausted});
    }
+   if(method==="GET"&&url.pathname==="/status-index"){
+    const rawLimit=Number(url.searchParams.get("limit")||1000),limit=Math.max(1,Math.min(1000,Number.isFinite(rawLimit)?rawLimit:1000));
+    const cursor=String(url.searchParams.get("after")||"");
+    const rows=await this.state.storage.list<UniversalStatusRecord>({prefix:"record:",limit,...(cursor?{startAfter:"record:"+cursor}:{})});
+    const entries=[...rows.entries()];
+    const items=entries.map(([key,record])=>({id:key.slice(7),status:record.status,deleted:record.deleted===true,version:Number(record.version)||0,updatedAt:String(record.updatedAt||"")}));
+    return this.out({success:true,items,nextCursor:entries.length===limit?entries[entries.length-1][0].slice(7):null,hasMore:entries.length===limit});
+   }
    if(method==="GET"&&url.pathname==="/published-overlay"){
     const cursor=String(url.searchParams.get("after")||"");
     const rows=await this.state.storage.list<UniversalStatusRecord>({prefix:"record:",limit:1000,...(cursor?{startAfter:"record:"+cursor}:{})});

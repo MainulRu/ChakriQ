@@ -540,3 +540,25 @@ test("Firebase outbox rebuild queues existing Published records without D1", asy
   assert.equal(item.version, 7);
   assert.equal(item.payload.answer, "C");
 });
+
+test("read-only status index paginates IDs and versions without returning payloads", async () => {
+  const { store } = makeStore();
+  const ids = ["q_" + "1".repeat(64), "q_" + "2".repeat(64), "q_" + "3".repeat(64)];
+  for (let i = 0; i < ids.length; i++) {
+    const response = await store.fetch(new Request("https://do/record", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id: ids[i], mutationId: "index-" + i, payload: {secret: "not-exported"}, status: i === 2 ? "published" : "draft" })
+    }));
+    assert.equal(response.status, 200);
+  }
+  const first = await (await store.fetch(new Request("https://do/status-index?limit=2"))).json();
+  assert.equal(first.items.length, 2);
+  assert.equal(first.hasMore, true);
+  assert.equal(first.nextCursor, ids[1]);
+  assert.equal("payload" in first.items[0], false);
+  const second = await (await store.fetch(new Request("https://do/status-index?limit=2&after=" + ids[1]))).json();
+  assert.equal(second.items.length, 1);
+  assert.equal(second.hasMore, false);
+  assert.equal(second.items[0].id, ids[2]);
+  assert.equal(second.items[0].status, "published");
+});
