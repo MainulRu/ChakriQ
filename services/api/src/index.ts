@@ -2214,7 +2214,25 @@ async function universalStatusDiagnosticsRequest(req:Request,env:Env){
 }
 
 export default {
- async scheduled(_controller:any,env:Env,ctx:any){
+ async scheduled(controller:any,env:Env,ctx:any){
+  const cron=String(controller?.cron||"");
+  // Isolate canonical question-status work from the larger 15-minute maintenance
+  // run. Small independent batches avoid exhausting the Worker's 2-second CPU
+  // budget while the legacy status queue is being drained.
+  if(cron==="* * * * *"){
+   ctx.waitUntil((async()=>{
+    try{const result=await syncUniversalGitHubStatus(env,10);console.log("Scheduled canonical GitHub status sync (10-item batch)",JSON.stringify(result))}
+    catch(error){console.error("Scheduled canonical GitHub status sync deferred",error instanceof Error?error.message:String(error))}
+   })());
+   return;
+  }
+  if(cron==="*/5 * * * *"){
+   ctx.waitUntil((async()=>{
+    try{const backfill=await queueUniversalGitHubBackfill(env,100);console.log("Scheduled canonical GitHub status backfill (100-item batch)",JSON.stringify(backfill))}
+    catch(error){console.error("Scheduled canonical GitHub status backfill deferred",error instanceof Error?error.message:String(error))}
+   })());
+   return;
+  }
   // Durable Object -> GitHub is the emergency snapshot path. Keep it independent
   // from every D1 schema check/read. Question-status and Review Queue snapshots
   // are separate GitHub files, so their writers no longer rewrite the same payload.
@@ -2236,14 +2254,6 @@ export default {
    ctx.waitUntil(syncUniversalReviewD1Outbox(env,25).catch(error=>console.error("Scheduled Universal Review D1 reconciliation deferred",error instanceof Error?error.message:String(error))));
   }
   ctx.waitUntil(syncUniversalPublishedToFirebase(env,25).catch(error=>console.error("Scheduled Universal-to-Firebase sync deferred",error instanceof Error?error.message:String(error))));
-  // The legacy canonical-question status sync has its own D1 dependency.
-  // A failed D1 backfill must not suppress its retry attempt or the DO snapshot.
-  ctx.waitUntil((async()=>{
-   try{const backfill=await queueUniversalGitHubBackfill(env,250);console.log("Scheduled canonical GitHub status backfill",JSON.stringify(backfill))}
-   catch(error){console.error("Scheduled canonical GitHub status backfill deferred",error instanceof Error?error.message:String(error))}
-   try{const result=await syncUniversalGitHubStatus(env,250);console.log("Scheduled canonical GitHub status sync",JSON.stringify(result))}
-   catch(error){console.error("Scheduled canonical GitHub status sync deferred",error instanceof Error?error.message:String(error))}
-  })());
  },
  async fetch(req:Request,env:Env){const u=new URL(req.url);if(req.method==="OPTIONS"){const origin=req.headers.get("Origin");return origin&&ALLOWED_ORIGINS.includes(origin)?respond(req,{success:true}):out({success:false,error:"ORIGIN_NOT_ALLOWED"},403);}const origin=req.headers.get("Origin");if(origin&&!ALLOWED_ORIGINS.includes(origin))return respond(req,{success:false,error:"ORIGIN_NOT_ALLOWED"},403);if(req.method==="GET"&&u.pathname==="/health")return respond(req,{success:true,service:"chakriq-auth-otp",environment:env.APP_ENV||"development",status:"running",passwordReset:"email-otp"});if(req.method==="GET"&&u.pathname==="/admin/universal-status/diagnostics")return await universalStatusDiagnosticsRequest(req,env);const route=u.pathname==="/auth/password-reset/send-otp"?"send":u.pathname==="/auth/password-reset/verify-otp"?"verify":u.pathname==="/auth/password-reset/complete"?"complete":u.pathname==="/questions/check-answer"?"answer":u.pathname==="/questions/answer-key"?"answerkey":u.pathname==="/practice/history"?"history":u.pathname==="/bookmarks"?"bookmarks":u.pathname==="/progress"?"progress":u.pathname==="/progress/recover"?"progressrecover":u.pathname==="/progress/recovery-report"?"progressrecoveryreport":u.pathname==="/admin/dashboard/progress-recovery"?"dashprogressrecovery":u.pathname==="/admin/dashboard/progress-recovery/conflicts"?"dashprogressrecoveryconflicts":u.pathname==="/content/public-list"?"publiclist":u.pathname==="/questions/list"?"questionlist":u.pathname==="/tests/start"?"teststart":u.pathname==="/tests/submit"?"test":u.pathname==="/questions/smart-import"?"import":u.pathname==="/content/sync"?"content":u.pathname==="/chapter-practice/catalog"?"catalog":u.pathname==="/admin/dashboard/stats"?"dashstats":u.pathname==="/admin/dashboard/sync"?"dashsync":u.pathname==="/admin/dashboard/backfill"?"dashbackfill":u.pathname==="/admin/students"?"students":u.pathname==="/admin/roles"?"roles":u.pathname==="/payments"?"payments":u.pathname==="/admin/universal-review"?"universalreview":null;if(req.method!=="POST"||!route)return respond(req,{success:false,error:"NOT_FOUND"},404);try{let withinRateLimit=true;try{withinRateLimit=await limited(req,env,route==="send"?"send":route==="verify"?"verify":route==="content"||route==="publiclist"||route==="questionlist"||route==="catalog"||route==="universalreview"?"content":route==="import"?"import":"answer")}catch(error){if(route!=="universalreview")throw error;console.error("UNIVERSAL_ADMIN_RATE_LIMIT_STORE_UNAVAILABLE; continuing with Firebase authentication and role authorization",error instanceof Error?error.message:String(error))}if(!withinRateLimit)return respond(req,{success:false,message:"Too many requests. Please wait and try again."},429);if(route==="send")return await sendOtp(req,env);if(route==="verify")return await verifyOtp(req,env);if(route==="answer")return await checkAnswer(req,env);if(route==="answerkey")return await questionAnswerKeyRequest(req,env);if(route==="history")return await practiceHistoryRequest(req,env);if(route==="bookmarks")return await studentBookmarksRequest(req,env);if(route==="progress")return await studentProgressRequest(req,env);if(route==="progressrecover")return await recoverStudentProgressRequest(req,env);if(route==="progressrecoveryreport")return await studentProgressRecoveryReportRequest(req,env);if(route==="dashprogressrecovery")return await adminProgressRecoveryStatsRequest(req,env);if(route==="dashprogressrecoveryconflicts")return await adminProgressRecoveryConflictListRequest(req,env);if(route==="publiclist")return await publicContentListRequest(req,env);if(route==="questionlist")return await publishedQuestionsRequest(req,env);if(route==="catalog")return await chapterPracticeCatalogRequest(req,env);if(route==="import")return await smartImport(req,env);if(route==="content")return await syncContent(req,env);if(route==="teststart")return await startModelTest(req,env);if(route==="test")return await submitModelTest(req,env);if(route==="dashstats")return await adminDashboardStatsRequest(req,env);if(route==="dashsync")return await syncDashboardContentRequest(req,env);if(route==="dashbackfill")return await backfillDashboardContentRequest(req,env);if(route==="students")return await adminStudentRequest(req,env);if(route==="roles")return await adminRoleRequest(req,env);if(route==="payments")return await paymentRequest(req,env);if(route==="universalreview")return await universalReviewRequest(req,env);return await complete(req,env)}catch(e){const detail=e instanceof Error?{name:e.name,message:e.message,stack:e.stack}:String(e);console.error("ChakriQ API error",JSON.stringify(detail));const m=e instanceof Error?e.message:"";if(m==="BODY_SIZE")return respond(req,{success:false,message:"Request body is too large."},413);if(m==="BAD_JSON")return respond(req,{success:false,message:"Invalid JSON."},400);if(route==="universalreview"){const diagnosticCode=/^GITHUB_ADMIN_(SNAPSHOT|QUESTION_SNAPSHOT|REVIEW_SNAPSHOT)_[A-Z_]+(?::\d{3})?$/.test(m)?m:"UNIVERSAL_REVIEW_BACKEND_UNAVAILABLE";return respond(req,{success:false,error:diagnosticCode,message:"Universal Admin তালিকা লোড হয়নি। GitHub snapshot ও backend সংযোগ পরীক্ষা করুন।",diagnosticCode},503);}return respond(req,{success:false,message:"The request could not be completed. Please try again later."},500)}}};
 
