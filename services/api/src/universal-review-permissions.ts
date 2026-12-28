@@ -35,7 +35,8 @@ const SUPER_ADMIN_ACTIONS = new Set([
   "statusStoreDiagnostics",
   "retryStatusMirror",
   "retryGitHubSync",
-  "retryFirebaseSync"
+  "retryFirebaseSync",
+  "retryReviewGitHubSync"
 ]);
 
 export function canPerformUniversalReviewAction(
