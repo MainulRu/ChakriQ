@@ -1570,23 +1570,16 @@ async function readUniversalGitHubReviewSnapshot(){
 }
 async function backfillUniversalReviewQueue(env:Env,limit=100){
  if(!env.UNIVERSAL_STATUS)return {processed:0,skipped:true};
- const meta=await universalStatusCall(env,"/meta");if(meta.reviewQueue?.backfillComplete)return {processed:0,complete:true};
+ const meta=await universalStatusCall(env,"/meta");if(meta.reviewQueue?.backfillComplete)return {processed:0,complete:true,source:"GitHub Review snapshot"};
  const batchSize=Math.max(1,Math.min(250,limit)),after=String(meta.reviewQueue?.cursor||"");
- let source:any[]=[],sourceName="D1",snapshotComplete=false;
- try{
-  await ensureUniversalReviewSchema(env.CONTENT_DB);
-  const rows=await env.CONTENT_DB.prepare("SELECT id,batch_id,question_id,source_ref_json,payload_json,reasons_json,status,created_at,updated_at FROM universal_review_queue WHERE id>? ORDER BY id LIMIT ?").bind(after,batchSize).all<any>();
-  source=rows.results||[];
- }catch(error){
-  sourceName="GitHub review snapshot";console.error("Scheduled Review queue D1 backfill unavailable",error);
-  const snapshot=await readUniversalGitHubReviewSnapshot();snapshotComplete=true;
-  const all=(snapshot.reviewQueue||[]).filter((item:any)=>String(item.id)>after).sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)));
-  source=all.slice(0,batchSize);
- }
- const items=source.map((row:any)=>{let sourceRef:any=row.source||{},payload:any=row.payload||{},reasons:any=row.reasons||[];try{if(typeof row.source_ref_json==="string")sourceRef=JSON.parse(row.source_ref_json||"{}")}catch{}try{if(typeof row.payload_json==="string")payload=JSON.parse(row.payload_json||"{}")}catch{}try{if(typeof row.reasons_json==="string")reasons=JSON.parse(row.reasons_json||"[]")}catch{}return{...row,source:sourceRef,payload,reasons}});
- const complete=source.length<batchSize&&(sourceName==="D1"||snapshotComplete),cursor=source.length?source[source.length-1].id:after;
+ const snapshot=await readUniversalGitHubReviewSnapshot();
+ if(snapshot.sourceMissing||!Array.isArray(snapshot.reviewQueue))throw new Error("GITHUB_ADMIN_REVIEW_SNAPSHOT_MISSING");
+ const all=(snapshot.reviewQueue||[]).filter((item:any)=>String(item.id)>after).sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)));
+ const source=all.slice(0,batchSize);
+ const items=source.map((item:any)=>({id:item.id,batch_id:item.batchId||item.batch_id||"",question_id:item.questionId||item.question_id||null,source:item.source||{},payload:item.payload||{},reasons:Array.isArray(item.reasons)?item.reasons:[],status:item.status||"open",created_at:item.createdAt||item.created_at||"",updated_at:item.updatedAt||item.updated_at||""}));
+ const complete=all.length<=batchSize,cursor=source.length?source[source.length-1].id:after;
  const result=await universalStatusCall(env,"/reviews/import","POST",{items,complete,cursor});
- return {processed:source.length,complete:!!result.backfillComplete,cursor,source:sourceName};
+ return {processed:source.length,complete:!!result.backfillComplete,cursor,source:"GitHub Review snapshot"};
 }
 type UniversalAdminSnapshotCache={expiresAt:number;snapshot:any;draftRecords:any[]};
 let universalAdminSnapshotCache:UniversalAdminSnapshotCache|null=null;
@@ -2321,19 +2314,18 @@ export default {
   // are separate GitHub files, so their writers no longer rewrite the same payload.
   if(env.UNIVERSAL_STATUS){
    ctx.waitUntil((async()=>{
-    // Backfill first: successful D1 reads enqueue GitHub outbox items in the DO.
-    // If D1 is exhausted, each backfill falls back to the existing GitHub snapshot
-    // and the GitHub writers still run regardless of that D1 failure.
-    try{const backfill=await backfillUniversalStatusStore(env,250);console.log("Scheduled Universal DO backfill",JSON.stringify(backfill))}
-    catch(error){console.error("Scheduled Universal DO backfill deferred",error instanceof Error?error.message:String(error))}
+    // GitHub is the only MCQ Admin source. Durable Objects provide short-lived
+    // coordination/outbox delivery; no MCQ content or status is read from or
+    // written to Cloudflare D1 by this scheduled workflow.
+    try{const backfill=await backfillUniversalStatusStore(env,250);console.log("Scheduled GitHub question-status cache backfill",JSON.stringify(backfill))}
+    catch(error){console.error("Scheduled GitHub question-status cache backfill deferred",error instanceof Error?error.message:String(error))}
     try{const rebuilt=await universalStatusCall(env,"/github-outbox/rebuild","POST",{limit:250});console.log("Scheduled GitHub snapshot outbox rebuild",JSON.stringify(rebuilt))}catch(error){console.error("Scheduled GitHub snapshot outbox rebuild deferred",error instanceof Error?error.message:String(error))}
     const questions=await syncUniversalStatusGitHubOutbox(env,25);
-    try{const backfill=await backfillUniversalReviewQueue(env,250);console.log("Scheduled Universal Review queue backfill",JSON.stringify(backfill))}
-    catch(error){console.error("Scheduled Universal Review queue backfill deferred",error instanceof Error?error.message:String(error))}
+    try{const backfill=await backfillUniversalReviewQueue(env,250);console.log("Scheduled GitHub Review queue cache backfill",JSON.stringify(backfill))}
+    catch(error){console.error("Scheduled GitHub Review queue cache backfill deferred",error instanceof Error?error.message:String(error))}
     const reviews=await syncUniversalReviewGitHubOutbox(env,25);
-    console.log("Scheduled Universal GitHub snapshot sync completed",JSON.stringify({questions,reviews}));
-   })().catch(error=>console.error("Scheduled Universal GitHub snapshot sync failed",error instanceof Error?error.message:String(error))));
-   ctx.waitUntil(syncUniversalReviewD1Outbox(env,25).catch(error=>console.error("Scheduled Universal Review D1 reconciliation deferred",error instanceof Error?error.message:String(error))));
+    console.log("Scheduled GitHub snapshot sync completed",JSON.stringify({questions,reviews}));
+   })().catch(error=>console.error("Scheduled GitHub snapshot sync failed",error instanceof Error?error.message:String(error))));
   }
   ctx.waitUntil(syncUniversalPublishedToFirebase(env,25).catch(error=>console.error("Scheduled Universal-to-Firebase sync deferred",error instanceof Error?error.message:String(error))));
  },
