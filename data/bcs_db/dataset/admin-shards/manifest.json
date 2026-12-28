@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "snapshotUpdatedAt": "2026-12-27T21:53:15.895Z",
+  "totalDrafts": 5314,
+  "shardSize": 200,
+  "shards": [
+    {
+      "file": "drafts-0001.json",
+      "firstId": "q_00366ea2d20adbd54638310eaa9fc69a201718896793ccc48706043945f23127",
+      "lastId": "q_0a1616740d138589f18a17950a54e6f3ab15a53d037e1491cb5a50efe23170b2",
+      "count": 200
+    },
+    {
+      "file": "drafts-0002.json",
+      "firstId": "q_0a17454c7ae5739e7507604eaa26973e7c26b29e0aad745ab7e06d20fbff7808",
+      "lastId": "q_145373eed2763801a635023f7aacc41e35d2cf0393dc1581955a1900b7267347",
+      "count": 200
+    },
+    {
+      "file": "drafts-0003.json",
+      "firstId": "q_14538713001f70e9f8b075a039d311a9abeae80bc50f1828232fad44fa309616",
+      "lastId": "q_1e66d26cac61b12dbdc38835b8e0dd9d999c2f3238ee7ea6c4a6fe0609cbc3df",
+      "count": 200
+    },
+    {
+      "file": "drafts-0004.json",
+      "firstId": "q_1e6bdcd5dc1a948b3051e7285265bc444854acb475de5466356dfe6582a0d768",
+      "lastId": "q_2776e3067c61fae2e71c3a9b2b63d54b023908805dae07c7b40359305199a5b5",
+      "count": 200
+    },
+    {
+      "file": "drafts-0005.json",
+      "firstId": "q_277edc3a0a1340e154975fd3e888fe62cc4be2a5479bb72e23fdc66f68e86d2f",
+      "lastId": "q_31952ded24055b27993cf047a1efeaab190f7b4408853890b8c3a895a63065f2",
+      "count": 200
+    },
+    {
+      "file": "drafts-0006.json",
+      "firstId": "q_31990e2cf9f54e3293fe4970de399bb884f2d41b09d19e780f3bc53a244fb68f",
+      "lastId": "q_3abcabb0f76a93a6c6c1d142ebc9e105a3357e8a9f39e14693ae31370847573c",
+      "count": 200
+    },
+    {
+      "file": "drafts-0007.json",
+      "firstId": "q_3abf7cd7295879292dc30d746a22b82e0a5234ff45c7ee88e7fa218d1b12f9b9",
+      "lastId": "q_45c4136f9f2bf9c520682840792c7aa2556b21a2cfe7f57ef24efd19491867a4",
+      "count": 200
+    },
+    {
+      "file": "drafts-0008.json",
+      "firstId": "q_4600a7b0408c02a9c88c15330770c8092a5470bc25d6ea5ced74cec5ac7a1be3",
+      "lastId": "q_4fa3c8309f584d2193b8cfb969a1011e86b66bdf4aadf734dbe910b7cb318018",
+      "count": 200
+    },
+    {
+      "file": "drafts-0009.json",
+      "firstId": "q_4fa966859a7c80c74dc97dae6c4c95ed5c7c7ea3aeb46e1d575046f28d284a85",
+      "lastId": "q_59448c89c78f53a68d4fb36ff7b2c9d1b8a4d3c2adfc7a06b131f263d263296a",
+      "count": 200
+    },
+    {
+      "file": "drafts-0010.json",
+      "firstId": "q_594896291764ac770ea2114c6b1b43f6415de3a62d635ad1db32c8533c78f72f",
+      "lastId": "q_6320fb05bb8433f77ffb7558af7024670eb0e7e7e99800f3d1c75ea3da3a3bc8",
+      "count": 200
+    },
+    {
+      "file": "drafts-0011.json",
+      "firstId": "q_63241625f48cd7bf9dcc868042857ae20271412d7d79f1b9b4ddee753bb17899",
+      "lastId": "q_6cb982865b6ae955db05ae1eeff3b8868482a0d7c073236d90e2dd2584f84dae",
+      "count": 200
+    },
+    {
+      "file": "drafts-0012.json",
+      "firstId": "q_6cbc7c7fad2d2ca190ffebb8e7d6e74e61c99aa5d94426b6e5da8570de6a37a6",
+      "lastId": "q_755c4fc51e1e4ff3d96e88238b6b2d4ddad79035714fc20268a293290fba3da4",
+      "count": 200
+    },
+    {
+      "file": "drafts-0013.json",
+      "firstId": "q_756904d0708715a8f38f6e40e0ae84e71fe110bdad44bb523b2195084fe948f3",
+      "lastId": "q_7f455cb2e9a95adbedac436d645648d99a94c481a2361d0fdbe426c8ec678e46",
+      "count": 200
+    },
+    {
+      "file": "drafts-0014.json",
+      "firstId": "q_7f47b3d29e612516dcb2e8d758860329d8204eff5ef37f332f759a6808711b30",
+      "lastId": "q_898a319771d9189094a08b5579ae7b70cb0848afe640dd02c49325e6b1d15f1b",
+      "count": 200
+    },
+    {
+      "file": "drafts-0015.json",
+      "firstId": "q_899b235ac0d80bc1a1fe218b86dfd75a236923a13d80e5729ab0eef61a4b0d5a",
+      "lastId": "q_92ee6d03243048ae8e03698d1fe3c5544d739084653b3cc95c37be1242dc925e",
+      "count": 200
+    },
+    {
+      "file": "drafts-0016.json",
+      "firstId": "q_92f0f4e73236a34b0304efcda42a782e2a9c466b05a2c54f6783243533f24f23",
+      "lastId": "q_9c7b9e247305e8021e8f17f865fe4941f7ce83280299b7b869e9819da1853129",
+      "count": 200
+    },
+    {
+      "file": "drafts-0017.json",
+      "firstId": "q_9c7cdfecd4248e0099324c8a86dbc98e2d4ab1af44029c814c733fd95f893d22",
+      "lastId": "q_a5c07f7898d1a1ffbff9a59b4130738ef013d846883f7d1a9b49296fc4dbf80f",
+      "count": 200
+    },
+    {
+      "file": "drafts-0018.json",
+      "firstId": "q_a5c4820aa729da67d7a2444a1abcff725fe2a8c637b4b0ea8e78178e8e5e1944",
+      "lastId": "q_adb924b9514932660536cff6187ab6106a385c2367b83e2e0398ce44bc021d3f",
+      "count": 200
+    },
+    {
+      "file": "drafts-0019.json",
+      "firstId": "q_adbabcaa6c5ad5059bff65e4ea537c073d219e8b22394946b9c5b7ea7a5f402b",
+      "lastId": "q_b69420e4c352a6120e1f374a9ced9453793f9eb30f7c2d5a73b1a97917083c19",
+      "count": 200
+    },
+    {
+      "file": "drafts-0020.json",
+      "firstId": "q_b6a0b828b26907fb090afa8ab2734c5f39889135f10d3638574e2fab42dcf834",
+      "lastId": "q_bfd094e02f221f8ec44cf3b5c4bb975b277de235a54e2ac0e9d62c557248a6cf",
+      "count": 200
+    },
+    {
+      "file": "drafts-0021.json",
+      "firstId": "q_bfd95539a741a3bfbd18f67b56b6a2a229d19d8ebd8a9da8f023e50b95ca130f",
+      "lastId": "q_c9fcd8fad81103754c79be1c3a95373f3d12c1a76977080f9578234bcaa7ff76",
+      "count": 200
+    },
+    {
+      "file": "drafts-0022.json",
+      "firstId": "q_ca0a548657b0ca028c641ed8ea79c6d9619fd8c6b58bac2a29471f31f9992960",
+      "lastId": "q_d3b123bb48c7c07577f854468a30dc3177788c3b937e000e2953b71bfe1d6908",
+      "count": 200
+    },
+    {
+      "file": "drafts-0023.json",
+      "firstId": "q_d3b455fa1a30c045ff616f3790137030cb56f0ebcfab323a4cdbb87670a6b8a2",
+      "lastId": "q_dd98c7b0b3e453a8257ed267385d168b1d9ff3b3d62f81a17109f99e14793112",
+      "count": 200
+    },
+    {
+      "file": "drafts-0024.json",
+      "firstId": "q_dd9b4baeb7951c73cda59de8b121f0334e32c4da55236e121bf4cd09e11214e1",
+      "lastId": "q_e710ac3aab1e2db2551de2466fa68240b140e33488b7e36c37bc927fdb216049",
+      "count": 200
+    },
+    {
+      "file": "drafts-0025.json",
+      "firstId": "q_e72a18bd5fe594b0a5c74893e1f3b56d4a13a694cd4f26c7e4fcc6f484f5a077",
+      "lastId": "q_f056b4725080c9d3ce9bcffdb30ac8413251c1eb26283f6ec3fb83a3aa29e1b0",
+      "count": 200
+    },
+    {
+      "file": "drafts-0026.json",
+      "firstId": "q_f05b0563b4c75a6d36723811a642140f828e26d001e2dd56677f46f164d6dca0",
+      "lastId": "q_faadc646df13c3d3f3ad847fe4d52aaaeb1d340026c9752122cc332637a166f3",
+      "count": 200
+    },
+    {
+      "file": "drafts-0027.json",
+      "firstId": "q_fab3219f7bfda756043f4ca2e403eaa2e11fa3f608be333b794b6ec28e24c361",
+      "lastId": "q_ffd1c011e182bd48961f43aae21f621d81e1f14225da3e02b246c9da95e63ce6",
+      "count": 114
+    }
+  ]
+}
