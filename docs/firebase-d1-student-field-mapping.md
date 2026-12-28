@@ -126,3 +126,7 @@ The Worker now follows Firebase-primary / D1-fallback for the student endpoints 
 - D1 currently has no published Model Test definitions. Do not mark the Model Test fallback complete or merge/deploy until actual Firebase Model Test definitions are checked, additively synced, and every referenced question ID is verified against the full canonical GitHub MCQ dataset.
 - Existing Firebase and D1 records were not bulk modified by this code change. No Worker deployment or PR merge was performed.
 
+### Payment policy field compatibility
+
+The Worker now reads the policy values from `featurePolicy` when present and falls back to the legacy root-level `paymentSettings` fields (`dailyMcqLimit`, `freeTestIds`, `freePapersEnabled`, `adsEnabled`, `premiumCoursesEnabled`) when a nested value is absent. The admin settings response uses the same fallback. This is based on the observed Firestore document shape; no live payment configuration was edited.
+
