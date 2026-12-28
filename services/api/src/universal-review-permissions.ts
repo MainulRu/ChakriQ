@@ -33,6 +33,7 @@ const SUPER_ADMIN_ACTIONS = new Set([
   ...ADMIN_ACTIONS,
   "backfillStatusStore",
   "statusStoreDiagnostics",
+  "syncStatus",
   "retryStatusMirror",
   "retryGitHubSync",
   "retryFirebaseSync",
