@@ -141,3 +141,47 @@ class ModelTestD1TransactionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class FirebasePrimaryStudentReadTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source = WORKER.read_text(encoding="utf-8")
+
+    def function_body(self, name, next_name):
+        start = self.source.index(f"async function {name}(")
+        end = self.source.index(f"\\nasync function {next_name}(", start)
+        return self.source[start:end]
+
+    def test_practice_history_reads_firebase_before_d1_fallback(self):
+        body = self.function_body("practiceHistoryRequest", "recoverStudentProgressRequest")
+        self.assertIn('firestoreListDocuments(env,"users/"+encodeURIComponent(who.uid)+"/practiceAttempts"', body)
+        self.assertIn("isFirestoreAvailabilityError(error)", body)
+        self.assertIn("FROM mcq_practice_attempts WHERE uid=?", body)
+        self.assertIn('historyStore="firebase"', body)
+        self.assertIn('historyStore="cloudflare"', body)
+
+    def test_student_progress_reads_firebase_before_d1_fallback(self):
+        body = self.function_body("studentProgressRequest", "studentBookmarksRequest")
+        self.assertIn('firestoreListDocuments(env,"users/"+encodeURIComponent(who.uid)+"/practiceAttempts"', body)
+        self.assertIn("isFirestoreAvailabilityError(error)", body)
+        self.assertIn("FROM mcq_practice_attempts WHERE uid=?", body)
+        self.assertIn('progressStore="firebase"', body)
+        self.assertIn('progressStore="cloudflare-d1"', body)
+
+    def test_bookmarks_use_firebase_primary_and_d1_fallback(self):
+        body = self.function_body("studentBookmarksRequest", "questionAnswerKeyRequest")
+        self.assertIn("firestoreListDocuments(env,path,1000)", body)
+        self.assertIn("const existing=await firestoreGet(env,docPath)", body)
+        self.assertIn('method:"DELETE"', body)
+        self.assertIn("FROM student_bookmarks WHERE uid=? AND is_saved=1", body)
+        self.assertIn('bookmarkStore:"firebase"', body)
+        self.assertIn('bookmarkStore:"cloudflare-d1"', body)
+
+    def test_firestore_collection_reader_paginates_and_normalizes_timestamps(self):
+        start = self.source.index("async function firestoreListDocuments(")
+        end = self.source.index("\nfunction mapPracticeAttemptDocument(", start)
+        helper = self.source[start:end]
+        self.assertIn("nextPageToken", helper)
+        self.assertIn("pageSize=", helper)
+        self.assertIn("timestampValue", helper)
+
