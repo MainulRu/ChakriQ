@@ -203,7 +203,7 @@ test("Unknown recovery verification compares canonical timestamps and rejects ma
 });
 
 
-test("Bookmark backfill accepts a batch without requiring a single questionId", () => {
+test("Bookmark backfill accepts bounded batches and creates only missing Firebase documents", () => {
   const source = readFileSync(new URL("../services/api/src/index.ts", import.meta.url), "utf8");
   const start = source.indexOf("async function studentBookmarksRequest");
   const end = source.indexOf("async function questionAnswerKeyRequest", start);
@@ -212,45 +212,50 @@ test("Bookmark backfill accepts a batch without requiring a single questionId", 
   const backfill = handler.indexOf('if(action==="backfill")');
   const idValidation = handler.indexOf('if(!/^[A-Za-z0-9_-]{1,150}$/.test(id))');
   assert.ok(backfill >= 0 && idValidation > backfill, "batch backfill must run before single-question ID validation");
-  assert.match(handler, /INSERT OR IGNORE INTO student_bookmarks/);
   assert.match(handler, /items\.slice\(0,100\)/);
+  assert.match(handler, /const existing=await firestoreGet\(env,docPath\)/);
+  assert.match(handler, /currentDocument\.exists=false/);
+  assert.match(handler, /if\(existing\)\{alreadyPresent\+\+;continue\}/);
 });
 
 
-test("student bookmark operations remain UID-scoped and bounded", () => {
+test("student bookmark operations remain UID-scoped, Firebase-first, and bounded", () => {
   const source = readFileSync(new URL("../services/api/src/index.ts", import.meta.url), "utf8");
   const start = source.indexOf("async function studentBookmarksRequest");
   const end = source.indexOf("async function questionAnswerKeyRequest", start);
   assert.ok(start >= 0 && end > start);
   const handler = source.slice(start, end);
   assert.match(handler, /firebaseUser\(env,token\)/);
+  assert.match(handler, /users\/"\+encodeURIComponent\(who\.uid\)\+"\/bookmarks/);
+  assert.match(handler, /firestoreListDocuments\(env,path,1000\)/);
   assert.match(handler, /WHERE uid=\?/);
-  assert.match(handler, /VALUES\(\?,\?,\?,\?,\?,\?,\?,1\)/);
   assert.match(handler, /items\.slice\(0,100\)/);
-  assert.match(handler, /INSERT OR IGNORE INTO student_bookmarks/);
+  assert.match(handler, /currentDocument\.exists=false/);
   assert.match(handler, /ON CONFLICT\(uid,question_id\) DO UPDATE/);
   assert.match(handler, /DELETE FROM student_bookmarks WHERE uid=\? AND question_id=\?/);
   assert.match(handler, /is_saved=0/);
+  assert.match(handler, /bookmarkStore:"cloudflare-d1"/);
 });
 
 
-test("student progress and practice history queries are UID-scoped", () => {
+test("student progress and practice history are Firebase-first with UID-scoped D1 fallback", () => {
   const source = readFileSync(new URL("../services/api/src/index.ts", import.meta.url), "utf8");
   const progressStart = source.indexOf("async function studentProgressRequest");
   const bookmarkStart = source.indexOf("async function studentBookmarksRequest", progressStart);
   assert.ok(progressStart >= 0 && bookmarkStart > progressStart);
   const progress = source.slice(progressStart, bookmarkStart);
   assert.match(progress, /firebaseUser\(env,token\)/);
-  assert.match(progress, /WHERE uid=\?/);
-  assert.match(progress, /GROUP BY subject_id/);
-  assert.match(progress, /progressStore:"cloudflare-d1"/);
+  assert.match(progress, /firestoreListDocuments\(env,"users\/"\+encodeURIComponent\(who\.uid\)\+"\/practiceAttempts",5000\)/);
+  assert.match(progress, /FROM mcq_practice_attempts WHERE uid=\?/);
+  assert.match(progress, /progressStore="cloudflare-d1"/);
   const historyStart = source.indexOf("async function practiceHistoryRequest");
   const recoveryStart = source.indexOf("async function recoverStudentProgressRequest", historyStart);
   assert.ok(historyStart >= 0 && recoveryStart > historyStart);
   const history = source.slice(historyStart, recoveryStart);
-  assert.match(history, /WHERE uid=\?/);
+  assert.match(history, /firestoreListDocuments\(env,"users\/"\+encodeURIComponent\(who\.uid\)\+"\/practiceAttempts",5000\)/);
+  assert.match(history, /FROM mcq_practice_attempts WHERE uid=\?/);
   assert.match(history, /ORDER BY created_at DESC LIMIT \?/);
-  assert.match(history, /historyStore:"cloudflare"/);
+  assert.match(history, /historyStore="cloudflare"/);
 });
 
 
