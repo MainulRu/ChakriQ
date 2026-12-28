@@ -1529,6 +1529,48 @@ function getUniversalAdminDraftRecords(snapshot:any){
   .map((record:any)=>({id:String(record.id),payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version,source:"GitHub Master Dataset"}))
   .sort((a:any,b:any)=>a.id.localeCompare(b.id));
 }
+type UniversalAdminDraftShardManifest={schemaVersion:number;snapshotUpdatedAt:string;totalDrafts:number;shards:Array<{file:string;firstId:string;lastId:string;count:number}>};
+const universalAdminShardCache=new Map<string,{expiresAt:number;value:any}>();
+const universalAdminShardPending=new Map<string,Promise<any>>();
+async function readUniversalAdminShardFile(file:string){
+ const now=Date.now(),cached=universalAdminShardCache.get(file);
+ if(cached&&cached.expiresAt>now)return cached.value;
+ const pending=universalAdminShardPending.get(file);
+ if(pending)return pending;
+ const request=(async()=>{
+  const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/admin-shards/"+file;
+  const response=await fetch(url,{headers:{"cache-control":"max-age=30"}});
+  if(response.status===404)return null;
+  if(!response.ok)throw new Error("GITHUB_ADMIN_SHARD_READ_FAILED:"+file+":"+response.status);
+  const value=await response.json() as any;
+  universalAdminShardCache.set(file,{expiresAt:Date.now()+30000,value});
+  return value;
+ })();
+ universalAdminShardPending.set(file,request);
+ try{return await request}
+ finally{universalAdminShardPending.delete(file)}
+}
+async function readUniversalGitHubAdminDraftPage(after:string,limit:number){
+ const manifest=await readUniversalAdminShardFile("manifest.json") as UniversalAdminDraftShardManifest|null;
+ if(!manifest)return null;
+ if(manifest.schemaVersion!==1||!Array.isArray(manifest.shards)||!Number.isFinite(Number(manifest.totalDrafts)))throw new Error("GITHUB_ADMIN_SHARD_MANIFEST_INVALID");
+ let shardIndex=manifest.shards.findIndex(shard=>String(shard.lastId)>after);
+ if(shardIndex<0)return {records:[],hasMore:false,total:Number(manifest.totalDrafts)};
+ const records:any[]=[];
+ while(shardIndex<manifest.shards.length&&records.length<limit+100){
+  const entry=manifest.shards[shardIndex];
+  if(!entry||!/^drafts-\\d{4}\\.json$/.test(String(entry.file||"")))throw new Error("GITHUB_ADMIN_SHARD_ENTRY_INVALID");
+  const shard=await readUniversalAdminShardFile(String(entry.file));
+  if(!shard||shard.schemaVersion!==1||!Array.isArray(shard.records))throw new Error("GITHUB_ADMIN_SHARD_INVALID:"+entry.file);
+  if(String(shard.snapshotUpdatedAt||"")!==String(manifest.snapshotUpdatedAt||""))throw new Error("GITHUB_ADMIN_SHARD_VERSION_MISMATCH:"+entry.file);
+  for(const record of shard.records){
+   const id=String(record?.id||"");
+   if(id>after)records.push(record);
+  }
+  shardIndex++;
+ }
+ return {records,hasMore:shardIndex<manifest.shards.length,total:Number(manifest.totalDrafts)};
+}
 async function syncUniversalStatusGitHubOutbox(env:Env,limit=25){
  if(!env.UNIVERSAL_STATUS||!env.GITHUB_TOKEN)return {processed:0,synced:0,failed:0,skipped:true};
  const page=await universalStatusCall(env,"/github-outbox?limit="+Math.max(1,Math.min(100,limit))),items=Array.isArray(page.items)?page.items:[];
@@ -1710,12 +1752,22 @@ async function universalReviewRequest(req:Request,env:Env){
  }
  if(b.action==="listDrafts"){
   const limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):"";
-  const master=await readUniversalGitHubAdminSnapshot(env);
-  if(master.sourceMissing||!Array.isArray(master.questions))throw new Error("GITHUB_ADMIN_QUESTION_SNAPSHOT_MISSING");
-  const indexed=getUniversalAdminDraftRecords(master);
-  const start=indexed.findIndex((record:any)=>record.id>after);
-  const baseCandidates=start<0?[]:indexed.slice(start,start+limit+100);
-  const merged=new Map<string,any>(baseCandidates.map((record:any)=>[record.id,record]));
+  let baseCandidates:any[]=[],baseHasMore=false,total=0;
+  const shardPage=await readUniversalGitHubAdminDraftPage(after,limit);
+  if(shardPage){
+   baseCandidates=shardPage.records;
+   baseHasMore=shardPage.hasMore;
+   total=shardPage.total;
+  }else{
+   const master=await readUniversalGitHubAdminSnapshot(env);
+   if(master.sourceMissing||!Array.isArray(master.questions))throw new Error("GITHUB_ADMIN_QUESTION_SNAPSHOT_MISSING");
+   const indexed=getUniversalAdminDraftRecords(master);
+   const start=indexed.findIndex((record:any)=>record.id>after);
+   baseCandidates=start<0?[]:indexed.slice(start,start+limit+100);
+   baseHasMore=start>=0&&start+baseCandidates.length<indexed.length;
+   total=indexed.length;
+  }
+  const merged=new Map<string,any>(baseCandidates.map((record:any)=>[String(record.id),record]));
   let overlayHasMore=false,overlayLastId="";
   if(env.UNIVERSAL_STATUS){
    try{
@@ -1735,11 +1787,9 @@ async function universalReviewRequest(req:Request,env:Env){
   }
   const all=[...merged.values()].sort((a:any,b:any)=>a.id.localeCompare(b.id));
   const items=all.slice(0,limit);
-  const baseHasMore=start>=0&&start+baseCandidates.length<indexed.length;
   const hasMore=all.length>limit||baseHasMore||overlayHasMore;
   const fallbackCursor=[baseCandidates[baseCandidates.length-1]?.id||"",overlayLastId].sort().pop()||"";
   const nextCursor=hasMore?(items.length<limit?fallbackCursor:items[items.length-1]?.id||fallbackCursor):null;
-  const total=indexed.length;
   return respond(req,{success:true,items,nextCursor,total,statusStore:"GitHub Master Dataset",backfillComplete:true});
  }
  if(b.action==="backfillStatusStore"){
