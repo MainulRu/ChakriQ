@@ -9,18 +9,22 @@ WORKER = ROOT / "services" / "api" / "src" / "index.ts"
 
 def extract_sql(variable):
     source = WORKER.read_text(encoding="utf-8")
-    match = re.search(r'prepare\("([^"]+)"\)\.bind', source)
-    # Select by the unique SQL marker rather than line numbers.
-    if variable == "insert":
-        marker = 'INSERT INTO model_test_attempts'
-    else:
-        marker = 'UPDATE model_test_sessions SET submitted_at'
-    start = source.index('prepare("', source.index("async function saveD1ModelAttempt"))
-    candidates = re.findall(r'prepare\("([^"]+)"\)\.bind', source[source.index("async function saveD1ModelAttempt"):source.index("function modelResultFields")])
+    marker = "INSERT INTO model_test_attempts" if variable == "insert" else "UPDATE model_test_sessions SET submitted_at"
+    segment = source[source.index("async function saveD1ModelAttempt"):source.index("function modelResultFields")]
+    candidates = re.findall(r'prepare\("([^"]+)"\)\.bind', segment)
     selected = next((sql for sql in candidates if marker in sql), None)
     if selected is None:
         raise AssertionError(f"Worker SQL not found: {marker}")
     return selected
+
+
+def extract_mirror_sql():
+    source = WORKER.read_text(encoding="utf-8")
+    segment = source[source.index("async function mirrorFirebaseModelSessionToD1"):source.index("async function saveD1ModelAttempt")]
+    candidates = re.findall(r'prepare\("([^"]+)"\)\.bind', segment)
+    if len(candidates) != 1:
+        raise AssertionError("Expected exactly one Firebase session mirror SQL statement")
+    return candidates[0]
 
 
 class ModelTestD1TransactionTests(unittest.TestCase):
@@ -40,6 +44,7 @@ class ModelTestD1TransactionTests(unittest.TestCase):
         """)
         self.insert = extract_sql("insert")
         self.update = extract_sql("update")
+        self.mirror = extract_mirror_sql()
 
     def tearDown(self):
         self.db.close()
@@ -57,6 +62,42 @@ class ModelTestD1TransactionTests(unittest.TestCase):
                 (timestamp, "student-1", "test-1", "student-1", "test-1", timestamp)
             ).rowcount
         return inserted, updated
+
+    def test_firebase_session_is_mirrored_to_d1(self):
+        self.db.execute(
+            "UPDATE model_test_sessions SET started_at=?,expires_at=?,session_json=?",
+            ("old-start", "old-expiry", "{}")
+        )
+        self.db.commit()
+        self.db.execute(
+            self.mirror,
+            ("student-1", "test-1", "new-start", "new-expiry",
+             '{"testId":{"stringValue":"test-1"}}', "student-1", "test-1")
+        )
+        row = self.db.execute(
+            "SELECT started_at,expires_at,session_json FROM model_test_sessions"
+        ).fetchone()
+        self.assertEqual(row[0:2], ("new-start", "new-expiry"))
+        self.assertIn("test-1", row[2])
+
+    def test_firebase_session_mirror_never_overwrites_existing_result(self):
+        self.db.execute(
+            "INSERT INTO model_test_attempts VALUES('student-1','test-1','{}','submitted')"
+        )
+        self.db.commit()
+        self.db.execute(
+            "UPDATE model_test_sessions SET started_at='old-start',expires_at='old-expiry'"
+        )
+        self.db.commit()
+        self.db.execute(
+            self.mirror,
+            ("student-1", "test-1", "new-start", "new-expiry",
+             '{"testId":{"stringValue":"test-1"}}', "student-1", "test-1")
+        )
+        row = self.db.execute(
+            "SELECT started_at,expires_at FROM model_test_sessions"
+        ).fetchone()
+        self.assertEqual(row, ("old-start", "old-expiry"))
 
     def test_first_submission_persists_result_and_closes_session(self):
         self.assertEqual(self.batch("2026-12-28T10:00:00Z"), (1, 1))
