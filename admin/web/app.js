@@ -1582,14 +1582,15 @@ function renderUniversalDraftPage(){
  $("#universalDraftPageStatus").textContent="পৃষ্ঠা "+(universalDraftPage+1)+" / "+pages+" · "+pageItems.length+"টি";$("#universalDraftPageStatusBottom").textContent="পৃষ্ঠা "+(universalDraftPage+1)+" / "+pages+" · "+pageItems.length+"টি";$("#universalDraftPrevPage").disabled=universalDraftPage===0;$("#universalDraftNextPage").disabled=universalDraftPage>=pages-1;
 }
 async function loadUniversalDrafts(reset=true){
- if(universalDraftLoading||!reset)return;universalDraftLoading=true;const previousItems=universalDraftItems;const previousGroups=universalReviewGroups;universalDraftItems=[];
+ if(universalDraftLoading||!reset)return;universalDraftLoading=true;const previousItems=universalDraftItems;const previousGroups=universalReviewGroups;universalDraftItems=[];let loadedPage=0;
+ const summary=$("#reviewFilterSummary");if(summary)summary.textContent="GitHub থেকে প্রশ্ন লোড হচ্ছে…";
  try{
   let cursor=null,seen=new Set(),page=0;
   do{
-   const data=await universalReviewApi({action:"listDrafts",limit:100,after:cursor}),items=data.items||[];page++;universalDraftTotal=Number(data.total||0);
+   const data=await universalReviewApi({action:"listDrafts",limit:100,after:cursor}),items=data.items||[];page++;loadedPage=page;universalDraftTotal=Number(data.total||0);
    items.forEach(item=>{if(!seen.has(item.id)){seen.add(item.id);universalDraftItems.push(item)}});
    const next=data.nextCursor||null;if(!next||next===cursor||!items.length)break;cursor=next;
-  }while(page<300);
+   // Render each successful batch before requesting the next page.
   const groups=new Map();
   universalDraftItems.forEach(item=>{
    const p=item.payload||{},source=p.sourceMetadata||{},history=Array.isArray(p.examHistory)?p.examHistory:[],appearances=history.map(h=>{const e=h.exam||{},date=String(e.date||h.date||"");return{name:String(e.title||h.examTitle||h.examName||h.examSlug||"BCS"),year:String(e.year||h.year||date.slice(0,4)||""),stage:String(e.stage||"প্রিলিমিনারি"),set:String(e.set||e.set_code||h.set||h.setCode||""),categoryId:"bcs"}}),latest=appearances[appearances.length-1]||{name:"পরীক্ষার নাম নেই",year:"",stage:"",set:"",categoryId:"bcs"};
@@ -1600,8 +1601,9 @@ async function loadUniversalDrafts(reset=true){
    groups.get(key).items.push({id:item.id,universalId:item.id,payload:p,q,answer,structurallyValid:valid,subjectFilterValue:subject,examFilterValues:allAppearances.map(x=>x.name).filter(Boolean),yearFilterValues:allAppearances.map(x=>x.year).filter(Boolean),setFilterValues:allAppearances.map(x=>x.set).filter(Boolean)});
   });
   universalReviewGroups=[...groups.values()];if($("#draftCount"))$("#draftCount").textContent=universalDraftTotal.toLocaleString("bn-BD");if($("#dashPending"))$("#dashPending").textContent=universalDraftTotal.toLocaleString("bn-BD");fillCombinedReviewFilters();reviewPage=0;renderReviewPage();
-  const status=$("#reviewFilterSummary");if(status){const missingQuestion=universalDraftItems.filter(x=>!String(x.payload?.question||x.payload?.questionText||"").trim()).length,missingExplanation=universalDraftItems.filter(x=>!String(x.payload?.explanation||x.payload?.solve_note||"").trim()).length,missingChapter=universalDraftItems.filter(x=>!String(x.payload?.chapterName||x.payload?.chapter||"").trim()).length,ready=universalDraftItems.filter(x=>{const p=x.payload||{},answer=String(p.answer||"").toUpperCase(),options=p.options||{};return !!(String(p.question||p.questionText||"").trim()&&String(p.subjectId||"").trim()&&["A","B","C","D"].includes(answer)&&["A","B","C","D"].every(k=>String(options[k]||"").trim()))}).length;status.textContent+=" · Universal DB: "+universalDraftTotal.toLocaleString("bn-BD")+"টি · প্রাথমিকভাবে যাচাইযোগ্য: "+ready.toLocaleString("bn-BD")+"টি · প্রশ্ন অনুপস্থিত: "+missingQuestion.toLocaleString("bn-BD")+"টি · ব্যাখ্যা নেই: "+missingExplanation.toLocaleString("bn-BD")+"টি · অধ্যায় নির্ধারিত নয়: "+missingChapter.toLocaleString("bn-BD")+"টি";}
- }catch(error){console.error("Universal question list load failed",error);const status=$("#reviewFilterSummary");if(status)status.textContent="Universal DB তালিকা লোড হয়নি: "+error.message;universalDraftItems=previousItems;universalReviewGroups=previousGroups;fillCombinedReviewFilters();renderReviewPage()}
+  }while(page<300);
+  const status=$("#reviewFilterSummary");if(status){const missingQuestion=universalDraftItems.filter(x=>!String(x.payload?.question||x.payload?.questionText||"").trim()).length,missingExplanation=universalDraftItems.filter(x=>!String(x.payload?.explanation||x.payload?.solve_note||"").trim()).length,missingChapter=universalDraftItems.filter(x=>!String(x.payload?.chapterName||x.payload?.chapter||"").trim()).length,ready=universalDraftItems.filter(x=>{const p=x.payload||{},answer=String(p.answer||"").toUpperCase(),options=p.options||{};return !!(String(p.question||p.questionText||"").trim()&&String(p.subjectId||"").trim()&&["A","B","C","D"].includes(answer)&&["A","B","C","D"].every(k=>String(options[k]||"").trim()))}).length;status.textContent=(data.nextCursor?"আরও প্রশ্ন লোড হচ্ছে… · ":"")+status.textContent+" · Universal DB: "+universalDraftTotal.toLocaleString("bn-BD")+"টি · প্রাথমিকভাবে যাচাইযোগ্য: "+ready.toLocaleString("bn-BD")+"টি · প্রশ্ন অনুপস্থিত: "+missingQuestion.toLocaleString("bn-BD")+"টি · ব্যাখ্যা নেই: "+missingExplanation.toLocaleString("bn-BD")+"টি · অধ্যায় নির্ধারিত নয়: "+missingChapter.toLocaleString("bn-BD")+"টি";}
+ }catch(error){console.error("Universal question list load failed",error);const status=$("#reviewFilterSummary");if(!loadedPage){universalDraftItems=previousItems;universalReviewGroups=previousGroups;fillCombinedReviewFilters();renderReviewPage()}if(status)status.textContent=(loadedPage?"আংশিক প্রশ্ন লোড হয়েছে ("+universalDraftItems.length+"). বাকি প্রশ্ন আসেনি: ":"Universal DB তালিকা লোড হয়নি: ")+error.message+" · পুনরায় লোড করুন"}
  finally{universalDraftLoading=false}
 }
 ["#universalDraftSubjectFilter","#universalDraftExamFilter","#universalDraftYearFilter","#universalDraftSetFilter"].forEach(s=>$(s)?.addEventListener("change",()=>{universalDraftPage=0;renderUniversalDraftPage()}));
