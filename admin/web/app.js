@@ -1585,11 +1585,11 @@ async function loadUniversalDrafts(reset=true){
  if(universalDraftLoading||!reset)return;universalDraftLoading=true;const previousItems=universalDraftItems;const previousGroups=universalReviewGroups;universalDraftItems=[];let loadedPage=0;
  const summary=$("#reviewFilterSummary");if(summary)summary.textContent="GitHub থেকে প্রশ্ন লোড হচ্ছে…";
  try{
-  let cursor=null,seen=new Set(),page=0;
+  let cursor=null,seen=new Set(),page=0,hasMore=false;
   do{
-   const data=await universalReviewApi({action:"listDrafts",limit:100,after:cursor}),items=data.items||[];page++;loadedPage=page;universalDraftTotal=Number(data.total||0);
+   const request={action:"listDrafts",limit:100,after:cursor};let data;for(let attempt=0;attempt<4;attempt++){try{data=await universalReviewApi(request,{refreshToken:attempt>0});break}catch(error){if(attempt===3||(error.status&&![429,502,503,504].includes(error.status)))throw error;if(summary)summary.textContent="লোড হওয়া "+universalDraftItems.length+"টি প্রশ্ন রাখা হয়েছে · পরবর্তী অংশ আবার চেষ্টা করা হচ্ছে…";await new Promise(resolve=>setTimeout(resolve,1000*(attempt+1)));}}const items=data.items||[];page++;loadedPage=page;universalDraftTotal=Number(data.total||0);
    items.forEach(item=>{if(!seen.has(item.id)){seen.add(item.id);universalDraftItems.push(item)}});
-   const next=data.nextCursor||null;const done=!next||next===cursor||!items.length;cursor=next;
+   const next=data.nextCursor||null;if(next&&(next===cursor||!items.length))throw new Error("INVALID_DRAFT_CURSOR");const done=!next;hasMore=!done;cursor=next;
    // Render each successful batch before requesting the next page.
   const groups=new Map();
   universalDraftItems.forEach(item=>{
@@ -1603,7 +1603,7 @@ async function loadUniversalDrafts(reset=true){
   universalReviewGroups=[...groups.values()];if($("#draftCount"))$("#draftCount").textContent=universalDraftTotal.toLocaleString("bn-BD");if($("#dashPending"))$("#dashPending").textContent=universalDraftTotal.toLocaleString("bn-BD");fillCombinedReviewFilters();reviewPage=0;renderReviewPage();
    if(done)break;
   }while(page<300);
-  const status=$("#reviewFilterSummary");if(status){const missingQuestion=universalDraftItems.filter(x=>!String(x.payload?.question||x.payload?.questionText||"").trim()).length,missingExplanation=universalDraftItems.filter(x=>!String(x.payload?.explanation||x.payload?.solve_note||"").trim()).length,missingChapter=universalDraftItems.filter(x=>!String(x.payload?.chapterName||x.payload?.chapter||"").trim()).length,ready=universalDraftItems.filter(x=>{const p=x.payload||{},answer=String(p.answer||"").toUpperCase(),options=p.options||{};return !!(String(p.question||p.questionText||"").trim()&&String(p.subjectId||"").trim()&&["A","B","C","D"].includes(answer)&&["A","B","C","D"].every(k=>String(options[k]||"").trim()))}).length;status.textContent=(data.nextCursor?"আরও প্রশ্ন লোড হচ্ছে… · ":"")+status.textContent+" · Universal DB: "+universalDraftTotal.toLocaleString("bn-BD")+"টি · প্রাথমিকভাবে যাচাইযোগ্য: "+ready.toLocaleString("bn-BD")+"টি · প্রশ্ন অনুপস্থিত: "+missingQuestion.toLocaleString("bn-BD")+"টি · ব্যাখ্যা নেই: "+missingExplanation.toLocaleString("bn-BD")+"টি · অধ্যায় নির্ধারিত নয়: "+missingChapter.toLocaleString("bn-BD")+"টি";}
+  const status=$("#reviewFilterSummary");if(status){const missingQuestion=universalDraftItems.filter(x=>!String(x.payload?.question||x.payload?.questionText||"").trim()).length,missingExplanation=universalDraftItems.filter(x=>!String(x.payload?.explanation||x.payload?.solve_note||"").trim()).length,missingChapter=universalDraftItems.filter(x=>!String(x.payload?.chapterName||x.payload?.chapter||"").trim()).length,ready=universalDraftItems.filter(x=>{const p=x.payload||{},answer=String(p.answer||"").toUpperCase(),options=p.options||{};return !!(String(p.question||p.questionText||"").trim()&&String(p.subjectId||"").trim()&&["A","B","C","D"].includes(answer)&&["A","B","C","D"].every(k=>String(options[k]||"").trim()))}).length;status.textContent=(hasMore?"আরও প্রশ্ন লোড হচ্ছে… · ":"")+status.textContent+" · Universal DB: "+universalDraftTotal.toLocaleString("bn-BD")+"টি · প্রাথমিকভাবে যাচাইযোগ্য: "+ready.toLocaleString("bn-BD")+"টি · প্রশ্ন অনুপস্থিত: "+missingQuestion.toLocaleString("bn-BD")+"টি · ব্যাখ্যা নেই: "+missingExplanation.toLocaleString("bn-BD")+"টি · অধ্যায় নির্ধারিত নয়: "+missingChapter.toLocaleString("bn-BD")+"টি";}
  }catch(error){console.error("Universal question list load failed",error);const status=$("#reviewFilterSummary");if(!loadedPage){universalDraftItems=previousItems;universalReviewGroups=previousGroups;fillCombinedReviewFilters();renderReviewPage()}if(status)status.textContent=(loadedPage?"আংশিক প্রশ্ন লোড হয়েছে ("+universalDraftItems.length+"). বাকি প্রশ্ন আসেনি: ":"Universal DB তালিকা লোড হয়নি: ")+error.message+" · পুনরায় লোড করুন"}
  finally{universalDraftLoading=false}
 }
@@ -1614,8 +1614,8 @@ $("#universalDraftPrevPage")?.addEventListener("click",()=>{if(universalDraftPag
 $("#universalDraftNextPage")?.addEventListener("click",()=>{if((universalDraftPage+1)*50<universalDraftFiltered.length){universalDraftPage++;renderUniversalDraftPage()}});
 $("#refreshUniversalDrafts")?.addEventListener("click",()=>loadUniversalDrafts(true));
 let universalReviewCursor=null,universalReviewItems=new Map(),universalReviewLoading=false;
-async function universalReviewApi(payload){
- const response=await fetch(UNIVERSAL_REVIEW_API,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+await user.getIdToken()},body:JSON.stringify(payload)});
+async function universalReviewApi(payload,{refreshToken=false}={}){
+ const response=await fetch(UNIVERSAL_REVIEW_API,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+await user.getIdToken(refreshToken)},body:JSON.stringify(payload)});
  const raw=await response.text();
  let data={};try{data=JSON.parse(raw)}catch{}
  if(!response.ok||!data.success){const error=new Error(data.message||data.error||("HTTP "+response.status+(raw&&!data.message?" · "+raw.slice(0,160):"")));error.status=response.status;error.action=payload.action;throw error;}
