@@ -52,15 +52,66 @@ jobs:
           const response = await fetch(url, { cache: "no-store" });
           if (!response.ok) throw new Error("GitHub Admin snapshot unavailable: HTTP " + response.status);
           const snapshot = await response.json();
-          if (!Array.isArray(snapshot.questions) || snapshot.questions.length !== 5314) {
-            throw new Error("Unexpected Admin Draft snapshot question count");
+          if (snapshot.schemaVersion !== 1) {
+            throw new Error("Unsupported Admin snapshot schemaVersion: " + snapshot.schemaVersion);
           }
-          if (!Array.isArray(snapshot.reviewQueue) || snapshot.reviewQueue.length !== 12) {
-            throw new Error("Unexpected Admin Review Queue count");
+          if (!Array.isArray(snapshot.questions) || !Array.isArray(snapshot.reviewQueue)) {
+            throw new Error("Admin snapshot must contain questions and reviewQueue arrays");
           }
+
+          const questionIds = new Set();
+          for (const [index, record] of snapshot.questions.entries()) {
+            const label = "questions[" + index + "]";
+            if (!record || typeof record !== "object" || !/^q_[a-f0-9]{64}$/.test(record.id || "")) {
+              throw new Error("Invalid canonical question ID at " + label);
+            }
+            if (questionIds.has(record.id)) throw new Error("Duplicate canonical question ID: " + record.id);
+            questionIds.add(record.id);
+            if (!["draft", "published"].includes(record.status)) {
+              throw new Error("Invalid question status at " + label + ": " + record.status);
+            }
+            const payload = record.payload;
+            if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+              throw new Error("Missing question payload at " + label);
+            }
+            const hasQuestionText = typeof payload.question === "string" && payload.question.trim().length > 0;
+            const hasQuestionImages = Array.isArray(payload.questionImages) && payload.questionImages.length > 0;
+            if (!hasQuestionText && !hasQuestionImages) {
+              throw new Error("Question text or question image is required at " + label);
+            }
+            if (!payload.options || typeof payload.options !== "object" || Array.isArray(payload.options)) {
+              throw new Error("Question options are missing or invalid at " + label);
+            }
+          }
+
+          const reviewIds = new Set();
+          for (const [index, item] of snapshot.reviewQueue.entries()) {
+            const label = "reviewQueue[" + index + "]";
+            if (!item || typeof item !== "object" || !/^r_[a-f0-9]{64}$/.test(item.id || "")) {
+              throw new Error("Invalid review item ID at " + label);
+            }
+            if (reviewIds.has(item.id)) throw new Error("Duplicate review item ID: " + item.id);
+            reviewIds.add(item.id);
+            if (!item.payload || typeof item.payload !== "object" || Array.isArray(item.payload)) {
+              throw new Error("Missing review item payload at " + label);
+            }
+            if (!item.source || typeof item.source !== "object" || Array.isArray(item.source)) {
+              throw new Error("Missing review item source at " + label);
+            }
+          }
+
+          if (snapshot.uniqueQuestions !== undefined && snapshot.uniqueQuestions !== snapshot.questions.length) {
+            throw new Error("Admin snapshot uniqueQuestions metadata does not match the actual question count");
+          }
+          if (snapshot.reviewCount !== undefined && snapshot.reviewCount !== snapshot.reviewQueue.length) {
+            throw new Error("Admin snapshot reviewCount metadata does not match the actual review queue count");
+          }
+
           console.log(JSON.stringify({
             snapshot: "verified",
-            draftQuestions: snapshot.questions.length,
+            totalQuestions: snapshot.questions.length,
+            draftQuestions: snapshot.questions.filter(item => item.status === "draft").length,
+            publishedQuestions: snapshot.questions.filter(item => item.status === "published").length,
             reviewQueue: snapshot.reviewQueue.length,
             masterSource: snapshot.masterSource
           }));
