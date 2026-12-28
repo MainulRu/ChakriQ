@@ -1915,7 +1915,7 @@ async function universalReviewRequest(req:Request,env:Env){
     await writeUniversalQuestionStatus(env,id,"deleted",actor.uid,expectedVersion);
     await universalStatusCall(env,"/delete","POST",{id,mutationId,expectedVersion,updatedBy:actor.uid,syncD1:false,syncGitHub:false,syncFirebase:false});
    }else{
-    await universalStatusCall(env,"/record","POST",{id,payload:{...payload,status},status,mutationId,expectedVersion,updatedBy:actor.uid,syncD1:false,syncGitHub:action==="reviewPublished"?false:true,syncFirebase:false});
+    await universalStatusCall(env,"/record","POST",{id,payload:{...payload,status},status,mutationId,expectedVersion,updatedBy:actor.uid,syncD1:false,syncGitHub:true,syncFirebase:false});
     await writeUniversalQuestionStatus(env,id,status as "review"|"published",actor.uid,expectedVersion);
    }
    return respond(req,{success:true,id,status:action==="deletePublished"?"deleted":status,statusStore:"GitHub question status snapshot",githubSync:"synced",d1Sync:"disabled"});
