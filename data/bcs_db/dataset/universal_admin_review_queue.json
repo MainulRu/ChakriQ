@@ -1,0 +1,1360 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-27T21:53:15.895Z",
+  "reviewQueue": [
+    {
+      "id": "r_6743757bf740f65877330af66c58be803b49e112b67bf44682e6df3aaa55af59",
+      "source": {
+        "type": "bcs_dataset",
+        "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+        "sourceId": "81",
+        "page": null,
+        "examSlug": "11st_bcs",
+        "sourceMetadata": {
+          "sourceSubjectId": 8,
+          "sourceSubjectBn": "গাণিতিক যুক্তি",
+          "sourceSubjectEn": "Mathematical Reasoning",
+          "sourceExamSlug": "11st_bcs",
+          "sourceExamTitle": "11st BCS",
+          "sourceExamDate": "1991-10-17",
+          "sourceQuestionNumber": 81
+        }
+      },
+      "payload": {
+        "question": "পাশাপাশি দুটি বর্গক্ষেত্রের প্রত্যেক বাহু ২০ ফুট। BC=৬, CF = 5 ফুট, DE = কত?",
+        "options": {
+          "A": "১৫ ফুট",
+          "B": "১২ ফুট",
+          "C": "২০ ফুট",
+          "D": "১৮ ফুট"
+        },
+        "answer": "",
+        "subjectId": "math",
+        "subjectEn": "Mathematical Reasoning",
+        "subjectBn": "গাণিতিক যুক্তি",
+        "chapterId": null,
+        "chapterNo": null,
+        "chapterName": "",
+        "topicNo": "",
+        "topicName": "",
+        "topic": "",
+        "sources": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "questionNumber": 81
+          }
+        ],
+        "hasQuestionImage": false,
+        "hasExplanationImage": false,
+        "hasImage": false,
+        "chapterIds": [],
+        "topicIds": [],
+        "explanation": "সঠিক উত্তর নেই। চিত্র না থাকায় প্রশ্নটি বাতিল করা হয়েছে।",
+        "questionImages": [],
+        "explanationImages": [],
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "11st BCS",
+            "examSlug": "11st_bcs",
+            "questionNumber": 81,
+            "examDate": "1991-10-17",
+            "year": 1991,
+            "setCode": "পদ্মা",
+            "totalMarks": 100,
+            "exam": {
+              "slug": "11st_bcs",
+              "title": "11st BCS",
+              "date": "1991-10-17",
+              "total_marks": 100,
+              "set_code": "পদ্মা",
+              "total_questions": 100,
+              "actual_questions": 100
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 8,
+          "sourceSubjectBn": "গাণিতিক যুক্তি",
+          "sourceSubjectEn": "Mathematical Reasoning",
+          "sourceExamSlug": "11st_bcs",
+          "sourceExamTitle": "11st BCS",
+          "sourceExamDate": "1991-10-17",
+          "sourceQuestionNumber": 81
+        },
+        "sourceRefs": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "sourceId": "81",
+            "page": null,
+            "examSlug": "11st_bcs",
+            "sourceMetadata": {
+              "sourceSubjectId": 8,
+              "sourceSubjectBn": "গাণিতিক যুক্তি",
+              "sourceSubjectEn": "Mathematical Reasoning",
+              "sourceExamSlug": "11st_bcs",
+              "sourceExamTitle": "11st BCS",
+              "sourceExamDate": "1991-10-17",
+              "sourceQuestionNumber": 81
+            }
+          }
+        ],
+        "status": "draft"
+      },
+      "reasons": [
+        "answer_missing"
+      ],
+      "status": "open",
+      "version": 1,
+      "updatedAt": "2026-12-27T21:50:02.993Z",
+      "batchId": "bcs-dataset-5350-cba62cd88d130cb6f5e6a4a2c8f3a2645f8ca9c1",
+      "questionId": null,
+      "createdAt": "2026-12-27T21:50:02.993Z"
+    },
+    {
+      "id": "r_325bc2712d929a718e394ae389ef303f42c48281929f0829541fa24cea6b077b",
+      "source": {
+        "type": "bcs_dataset",
+        "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+        "sourceId": "91",
+        "page": null,
+        "examSlug": "24th_bcs",
+        "sourceMetadata": {
+          "sourceSubjectId": 8,
+          "sourceSubjectBn": "গাণিতিক যুক্তি",
+          "sourceSubjectEn": "Mathematical Reasoning",
+          "sourceExamSlug": "24th_bcs",
+          "sourceExamTitle": "24th BCS",
+          "sourceExamDate": "2003-08-08",
+          "sourceQuestionNumber": 91
+        }
+      },
+      "payload": {
+        "question": "১² + ৩² + ৫² + ...... + ৩১² সমান কত?",
+        "options": {
+          "A": "২৫৮",
+          "B": "২৫৬",
+          "C": "২৫৪",
+          "D": "২৫২"
+        },
+        "answer": "",
+        "subjectId": "math",
+        "subjectEn": "Mathematical Reasoning",
+        "subjectBn": "গাণিতিক যুক্তি",
+        "chapterId": null,
+        "chapterNo": null,
+        "chapterName": "",
+        "topicNo": "",
+        "topicName": "",
+        "topic": "",
+        "sources": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "questionNumber": 91
+          }
+        ],
+        "hasQuestionImage": false,
+        "hasExplanationImage": true,
+        "hasImage": true,
+        "chapterIds": [],
+        "topicIds": [],
+        "explanation": "সঠিক উত্তর নেই।",
+        "questionImages": [],
+        "explanationImages": [
+          "images/24th_bcs/q91_img1.jpg"
+        ],
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "24th BCS",
+            "examSlug": "24th_bcs",
+            "questionNumber": 91,
+            "examDate": "2003-08-08",
+            "year": 2003,
+            "setCode": "পদ্ম",
+            "totalMarks": 100,
+            "exam": {
+              "slug": "24th_bcs",
+              "title": "24th BCS",
+              "date": "2003-08-08",
+              "total_marks": 100,
+              "set_code": "পদ্ম",
+              "total_questions": 100,
+              "actual_questions": 100
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 8,
+          "sourceSubjectBn": "গাণিতিক যুক্তি",
+          "sourceSubjectEn": "Mathematical Reasoning",
+          "sourceExamSlug": "24th_bcs",
+          "sourceExamTitle": "24th BCS",
+          "sourceExamDate": "2003-08-08",
+          "sourceQuestionNumber": 91
+        },
+        "sourceRefs": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "sourceId": "91",
+            "page": null,
+            "examSlug": "24th_bcs",
+            "sourceMetadata": {
+              "sourceSubjectId": 8,
+              "sourceSubjectBn": "গাণিতিক যুক্তি",
+              "sourceSubjectEn": "Mathematical Reasoning",
+              "sourceExamSlug": "24th_bcs",
+              "sourceExamTitle": "24th BCS",
+              "sourceExamDate": "2003-08-08",
+              "sourceQuestionNumber": 91
+            }
+          }
+        ],
+        "status": "draft"
+      },
+      "reasons": [
+        "answer_missing"
+      ],
+      "status": "open",
+      "version": 1,
+      "updatedAt": "2026-12-27T21:50:02.993Z",
+      "batchId": "bcs-dataset-5350-cba62cd88d130cb6f5e6a4a2c8f3a2645f8ca9c1",
+      "questionId": null,
+      "createdAt": "2026-12-27T21:50:02.993Z"
+    },
+    {
+      "id": "r_4f557ec045d66190dd4a1fcda3cf3cdceae2db702e454c5f78f85a2db9d2b168",
+      "source": {
+        "type": "bcs_dataset",
+        "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+        "sourceId": "65",
+        "page": null,
+        "examSlug": "25th_bcs",
+        "sourceMetadata": {
+          "sourceSubjectId": 4,
+          "sourceSubjectBn": "আন্তর্জাতিক বিষয়াবলি",
+          "sourceSubjectEn": "International Affairs",
+          "sourceExamSlug": "25th_bcs",
+          "sourceExamTitle": "25th BCS",
+          "sourceExamDate": "2004-03-09",
+          "sourceQuestionNumber": 65
+        }
+      },
+      "payload": {
+        "question": "কোন দেশটি ল্যাটিন আমেরিকার অন্তর্ভুক্ত নয়?",
+        "options": {
+          "A": "ব্রাজিল",
+          "B": "আর্জেটিনা",
+          "C": "পেরু",
+          "D": "পানামা"
+        },
+        "answer": "",
+        "subjectId": "gk",
+        "subjectEn": "International Affairs",
+        "subjectBn": "আন্তর্জাতিক বিষয়াবলি",
+        "chapterId": null,
+        "chapterNo": null,
+        "chapterName": "",
+        "topicNo": "",
+        "topicName": "",
+        "topic": "",
+        "sources": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "questionNumber": 65
+          }
+        ],
+        "hasQuestionImage": false,
+        "hasExplanationImage": false,
+        "hasImage": false,
+        "chapterIds": [],
+        "topicIds": [],
+        "explanation": "যদি ভৌগোলিকভাবে ল্যাটিন আমেরিকা বলতে পুরো দক্ষিণ আমেরিকা থেকে উত্তর আমেরিকার মেক্সিকোর উত্তর সীমান্ত পর্যন্ত অঞ্চলকে বোঝায়। সে হিসেবে, প্রশ্নে উল্লিখিত চারটি দেশই ল্যাটিন আমেরিকার অন্তর্ভুক্ত। এ অঞ্চলে মোট ২০টি স্বাধীন দেশ রয়েছে। দেশগুলো হলো- ইকুয়েডর, আর্জেন্টিনা, উরুগুয়ে, কিউবা, কোস্টারিকা, কলম্বিয়া, এল সালভেদর, গুয়াতেমালা, ডোমিনিকান রিপাবলিক, চিলি, নিকারাগুয়া, পানামা, প্যারাগুয়ে, পেরু, বলিভিয়া, ভেনিজুয়েলা, ব্রাজিল, মেক্সিকো, হন্ডুরাস ও হাইতি। বর্তমানে ক্যারিবিয়ান এলাকার জ্যামাইকা এবং ত্রিনিদাদ ও টোবাগোকেও ল্যাটিন আমেরিকার দেশ হিসেবে বিবেচনা করা হয়।",
+        "questionImages": [],
+        "explanationImages": [],
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "25th BCS",
+            "examSlug": "25th_bcs",
+            "questionNumber": 65,
+            "examDate": "2004-03-09",
+            "year": 2004,
+            "setCode": "সুরমা",
+            "totalMarks": 100,
+            "exam": {
+              "slug": "25th_bcs",
+              "title": "25th BCS",
+              "date": "2004-03-09",
+              "total_marks": 100,
+              "set_code": "সুরমা",
+              "total_questions": 100,
+              "actual_questions": 100
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 4,
+          "sourceSubjectBn": "আন্তর্জাতিক বিষয়াবলি",
+          "sourceSubjectEn": "International Affairs",
+          "sourceExamSlug": "25th_bcs",
+          "sourceExamTitle": "25th BCS",
+          "sourceExamDate": "2004-03-09",
+          "sourceQuestionNumber": 65
+        },
+        "sourceRefs": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "sourceId": "65",
+            "page": null,
+            "examSlug": "25th_bcs",
+            "sourceMetadata": {
+              "sourceSubjectId": 4,
+              "sourceSubjectBn": "আন্তর্জাতিক বিষয়াবলি",
+              "sourceSubjectEn": "International Affairs",
+              "sourceExamSlug": "25th_bcs",
+              "sourceExamTitle": "25th BCS",
+              "sourceExamDate": "2004-03-09",
+              "sourceQuestionNumber": 65
+            }
+          }
+        ],
+        "status": "draft"
+      },
+      "reasons": [
+        "answer_missing"
+      ],
+      "status": "open",
+      "version": 1,
+      "updatedAt": "2026-12-27T21:50:02.993Z",
+      "batchId": "bcs-dataset-5350-cba62cd88d130cb6f5e6a4a2c8f3a2645f8ca9c1",
+      "questionId": null,
+      "createdAt": "2026-12-27T21:50:02.993Z"
+    },
+    {
+      "id": "r_75ef7c4d26522fabaeb3b56963d97209164983f2ac77184d7409bc924a81cbd6",
+      "source": {
+        "type": "bcs_dataset",
+        "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+        "sourceId": "91",
+        "page": null,
+        "examSlug": "26th_bcs",
+        "sourceMetadata": {
+          "sourceSubjectId": 3,
+          "sourceSubjectBn": "বাংলাদেশ বিষয়াবলি",
+          "sourceSubjectEn": "Bangladesh Affairs",
+          "sourceExamSlug": "26th_bcs",
+          "sourceExamTitle": "26th BCS",
+          "sourceExamDate": "2000-12-13",
+          "sourceQuestionNumber": 91
+        }
+      },
+      "payload": {
+        "question": "বাংলাদেশের GDP তে কৃষিখাতের অবদান কত?",
+        "options": {
+          "A": "৭০ শতাংশ",
+          "B": "৭৩ শতাংশ",
+          "C": "৭৫ শতাংশ",
+          "D": "৭৭ শতাংশ"
+        },
+        "answer": "",
+        "subjectId": "gk",
+        "subjectEn": "Bangladesh Affairs",
+        "subjectBn": "বাংলাদেশ বিষয়াবলি",
+        "chapterId": null,
+        "chapterNo": null,
+        "chapterName": "",
+        "topicNo": "",
+        "topicName": "",
+        "topic": "",
+        "sources": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "questionNumber": 91
+          }
+        ],
+        "hasQuestionImage": false,
+        "hasExplanationImage": false,
+        "hasImage": false,
+        "chapterIds": [],
+        "topicIds": [],
+        "explanation": "অর্থনৈতিক সমীক্ষা ২০২৩ অনুসারে বাংলাদেশের GDP তে কৃষিখাতের অবদান ১১.২০%, শিল্পখাতের অবদান ৩৭.৫৬% এবং সেবা খাতের অবদান ৫১.২৪%",
+        "questionImages": [],
+        "explanationImages": [],
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "26th BCS",
+            "examSlug": "26th_bcs",
+            "questionNumber": 91,
+            "examDate": "2000-12-13",
+            "year": 2000,
+            "setCode": "সুরমা",
+            "totalMarks": 200,
+            "exam": {
+              "slug": "26th_bcs",
+              "title": "26th BCS",
+              "date": "2000-12-13",
+              "total_marks": 200,
+              "set_code": "সুরমা",
+              "total_questions": 200,
+              "actual_questions": 200
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 3,
+          "sourceSubjectBn": "বাংলাদেশ বিষয়াবলি",
+          "sourceSubjectEn": "Bangladesh Affairs",
+          "sourceExamSlug": "26th_bcs",
+          "sourceExamTitle": "26th BCS",
+          "sourceExamDate": "2000-12-13",
+          "sourceQuestionNumber": 91
+        },
+        "sourceRefs": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "sourceId": "91",
+            "page": null,
+            "examSlug": "26th_bcs",
+            "sourceMetadata": {
+              "sourceSubjectId": 3,
+              "sourceSubjectBn": "বাংলাদেশ বিষয়াবলি",
+              "sourceSubjectEn": "Bangladesh Affairs",
+              "sourceExamSlug": "26th_bcs",
+              "sourceExamTitle": "26th BCS",
+              "sourceExamDate": "2000-12-13",
+              "sourceQuestionNumber": 91
+            }
+          }
+        ],
+        "status": "draft"
+      },
+      "reasons": [
+        "answer_missing"
+      ],
+      "status": "open",
+      "version": 1,
+      "updatedAt": "2026-12-27T21:50:02.993Z",
+      "batchId": "bcs-dataset-5350-cba62cd88d130cb6f5e6a4a2c8f3a2645f8ca9c1",
+      "questionId": null,
+      "createdAt": "2026-12-27T21:50:02.993Z"
+    },
+    {
+      "id": "r_dbe623a46953aa07983aab9d48a61c8d566985f476d0531c80b438bd58a1d838",
+      "source": {
+        "type": "bcs_dataset",
+        "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+        "sourceId": "100",
+        "page": null,
+        "examSlug": "34th_bcs",
+        "sourceMetadata": {
+          "sourceSubjectId": 9,
+          "sourceSubjectBn": "মানসিক দক্ষতা",
+          "sourceSubjectEn": "Mental Ability",
+          "sourceExamSlug": "34th_bcs",
+          "sourceExamTitle": "34th BCS",
+          "sourceExamDate": "2013-05-24",
+          "sourceQuestionNumber": 100
+        }
+      },
+      "payload": {
+        "question": "",
+        "options": {
+          "A": "T, X",
+          "B": "X, T",
+          "C": "S, T",
+          "D": "T, B"
+        },
+        "answer": "",
+        "subjectId": "mental",
+        "subjectEn": "Mental Ability",
+        "subjectBn": "মানসিক দক্ষতা",
+        "chapterId": null,
+        "chapterNo": null,
+        "chapterName": "",
+        "topicNo": "",
+        "topicName": "",
+        "topic": "",
+        "sources": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "questionNumber": 100
+          }
+        ],
+        "hasQuestionImage": true,
+        "hasExplanationImage": false,
+        "hasImage": true,
+        "chapterIds": [],
+        "topicIds": [],
+        "explanation": "সঠিক উত্তর অপশনে নেই।",
+        "questionImages": [
+          "images/34th_bcs/q100_img1.png"
+        ],
+        "explanationImages": [],
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "34th BCS",
+            "examSlug": "34th_bcs",
+            "questionNumber": 100,
+            "examDate": "2013-05-24",
+            "year": 2013,
+            "setCode": "সুরমা",
+            "totalMarks": 100,
+            "exam": {
+              "slug": "34th_bcs",
+              "title": "34th BCS",
+              "date": "2013-05-24",
+              "total_marks": 100,
+              "set_code": "সুরমা",
+              "total_questions": 100,
+              "actual_questions": 100
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 9,
+          "sourceSubjectBn": "মানসিক দক্ষতা",
+          "sourceSubjectEn": "Mental Ability",
+          "sourceExamSlug": "34th_bcs",
+          "sourceExamTitle": "34th BCS",
+          "sourceExamDate": "2013-05-24",
+          "sourceQuestionNumber": 100
+        },
+        "sourceRefs": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "sourceId": "100",
+            "page": null,
+            "examSlug": "34th_bcs",
+            "sourceMetadata": {
+              "sourceSubjectId": 9,
+              "sourceSubjectBn": "মানসিক দক্ষতা",
+              "sourceSubjectEn": "Mental Ability",
+              "sourceExamSlug": "34th_bcs",
+              "sourceExamTitle": "34th BCS",
+              "sourceExamDate": "2013-05-24",
+              "sourceQuestionNumber": 100
+            }
+          }
+        ],
+        "status": "draft"
+      },
+      "reasons": [
+        "answer_missing"
+      ],
+      "status": "open",
+      "version": 1,
+      "updatedAt": "2026-12-27T21:50:02.993Z",
+      "batchId": "bcs-dataset-5350-cba62cd88d130cb6f5e6a4a2c8f3a2645f8ca9c1",
+      "questionId": null,
+      "createdAt": "2026-12-27T21:50:02.993Z"
+    },
+    {
+      "id": "r_ca024972e0c4e90ca6cf1b1a0f8d219779fab55438875800e6420fcf7f313cf0",
+      "source": {
+        "type": "bcs_dataset",
+        "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+        "sourceId": "161",
+        "page": null,
+        "examSlug": "35th_bcs",
+        "sourceMetadata": {
+          "sourceSubjectId": 8,
+          "sourceSubjectBn": "গাণিতিক যুক্তি",
+          "sourceSubjectEn": "Mathematical Reasoning",
+          "sourceExamSlug": "35th_bcs",
+          "sourceExamTitle": "35th BCS",
+          "sourceExamDate": "2015-03-06",
+          "sourceQuestionNumber": 161
+        }
+      },
+      "payload": {
+        "question": "কলার দাম 20% কমে যাওয়ায় 12 টাকায় পূর্ব অপেক্ষা 2টি কলা বেশি পাওয়া গেলে বর্তমানে একটি কলার দাম কত টাকা?",
+        "options": {
+          "A": "1.50",
+          "B": "2.50",
+          "C": "3.00",
+          "D": "4.00"
+        },
+        "answer": "",
+        "subjectId": "math",
+        "subjectEn": "Mathematical Reasoning",
+        "subjectBn": "গাণিতিক যুক্তি",
+        "chapterId": null,
+        "chapterNo": null,
+        "chapterName": "",
+        "topicNo": "",
+        "topicName": "",
+        "topic": "",
+        "sources": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "questionNumber": 161
+          }
+        ],
+        "hasQuestionImage": false,
+        "hasExplanationImage": true,
+        "hasImage": true,
+        "chapterIds": [],
+        "topicIds": [],
+        "explanation": "সঠিক উত্তর ১.২০ টাকা, যা অপশনে নেই (defective)। গণিত: দাম ২০% কমায় ১২ টাকায় ২০% অতিরিক্ত টাকায় ২টি কলা বেশি পাওয়া যায়; ১২ টাকার ২০% = ২.৪০ টাকা = ২টি কলার বর্তমান দাম, সুতরাং ১টি কলার বর্তমান দাম ১.২০ টাকা। অপশন A-এর ১.৫০ টাকা হলো দাম কমার আগের মূল্য, প্রশ্নে বর্তমান দাম চাওয়া হয়েছে। [বিদ্যাবাড়ি: অপশনে সঠিক উত্তর নেই]",
+        "questionImages": [],
+        "explanationImages": [
+          "images/35th_bcs/q161_img1.png"
+        ],
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "35th BCS",
+            "examSlug": "35th_bcs",
+            "questionNumber": 161,
+            "examDate": "2015-03-06",
+            "year": 2015,
+            "setCode": "চামেলি",
+            "totalMarks": 200,
+            "exam": {
+              "slug": "35th_bcs",
+              "title": "35th BCS",
+              "date": "2015-03-06",
+              "total_marks": 200,
+              "set_code": "চামেলি",
+              "total_questions": 200,
+              "actual_questions": 200
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 8,
+          "sourceSubjectBn": "গাণিতিক যুক্তি",
+          "sourceSubjectEn": "Mathematical Reasoning",
+          "sourceExamSlug": "35th_bcs",
+          "sourceExamTitle": "35th BCS",
+          "sourceExamDate": "2015-03-06",
+          "sourceQuestionNumber": 161
+        },
+        "sourceRefs": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "sourceId": "161",
+            "page": null,
+            "examSlug": "35th_bcs",
+            "sourceMetadata": {
+              "sourceSubjectId": 8,
+              "sourceSubjectBn": "গাণিতিক যুক্তি",
+              "sourceSubjectEn": "Mathematical Reasoning",
+              "sourceExamSlug": "35th_bcs",
+              "sourceExamTitle": "35th BCS",
+              "sourceExamDate": "2015-03-06",
+              "sourceQuestionNumber": 161
+            }
+          }
+        ],
+        "status": "draft"
+      },
+      "reasons": [
+        "answer_missing"
+      ],
+      "status": "open",
+      "version": 1,
+      "updatedAt": "2026-12-27T21:50:02.993Z",
+      "batchId": "bcs-dataset-5350-cba62cd88d130cb6f5e6a4a2c8f3a2645f8ca9c1",
+      "questionId": null,
+      "createdAt": "2026-12-27T21:50:02.993Z"
+    },
+    {
+      "id": "r_f98d22173dfab5a0eab5db6d5c05b67c3a17651bc07a1a34b77ae742d5a1d08c",
+      "source": {
+        "type": "bcs_dataset",
+        "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+        "sourceId": "113",
+        "page": null,
+        "examSlug": "36th_bcs",
+        "sourceMetadata": {
+          "sourceSubjectId": 4,
+          "sourceSubjectBn": "আন্তর্জাতিক বিষয়াবলি",
+          "sourceSubjectEn": "International Affairs",
+          "sourceExamSlug": "36th_bcs",
+          "sourceExamTitle": "36th BCS",
+          "sourceExamDate": "2016-01-08",
+          "sourceQuestionNumber": 113
+        }
+      },
+      "payload": {
+        "question": "বর্তমানে NAM-এর সদস্য সংখ্যা–",
+        "options": {
+          "A": "৩৩",
+          "B": "১৫",
+          "C": "৭৭",
+          "D": "২১"
+        },
+        "answer": "",
+        "subjectId": "gk",
+        "subjectEn": "International Affairs",
+        "subjectBn": "আন্তর্জাতিক বিষয়াবলি",
+        "chapterId": null,
+        "chapterNo": null,
+        "chapterName": "",
+        "topicNo": "",
+        "topicName": "",
+        "topic": "",
+        "sources": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "questionNumber": 113
+          }
+        ],
+        "hasQuestionImage": false,
+        "hasExplanationImage": false,
+        "hasImage": false,
+        "chapterIds": [],
+        "topicIds": [],
+        "explanation": "NAM-এর সদস্য সংখ্যা ১২০ (কেজিসি ৩৬তম বিসিএস উত্তরে গৃহীত উত্তর)। কিন্তু এখানে অপশনগুলো ৩৩/১৫/৭৭/২১ — ১২০ অপশনে নেই। প্রশ্নটি ত্রুটিপূর্ণ, ফাঁকা রাখা হয়েছে।",
+        "questionImages": [],
+        "explanationImages": [],
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "36th BCS",
+            "examSlug": "36th_bcs",
+            "questionNumber": 113,
+            "examDate": "2016-01-08",
+            "year": 2016,
+            "setCode": "দোলনচাঁপা",
+            "totalMarks": 200,
+            "exam": {
+              "slug": "36th_bcs",
+              "title": "36th BCS",
+              "date": "2016-01-08",
+              "total_marks": 200,
+              "set_code": "দোলনচাঁপা",
+              "total_questions": 200,
+              "actual_questions": 200
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 4,
+          "sourceSubjectBn": "আন্তর্জাতিক বিষয়াবলি",
+          "sourceSubjectEn": "International Affairs",
+          "sourceExamSlug": "36th_bcs",
+          "sourceExamTitle": "36th BCS",
+          "sourceExamDate": "2016-01-08",
+          "sourceQuestionNumber": 113
+        },
+        "sourceRefs": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "sourceId": "113",
+            "page": null,
+            "examSlug": "36th_bcs",
+            "sourceMetadata": {
+              "sourceSubjectId": 4,
+              "sourceSubjectBn": "আন্তর্জাতিক বিষয়াবলি",
+              "sourceSubjectEn": "International Affairs",
+              "sourceExamSlug": "36th_bcs",
+              "sourceExamTitle": "36th BCS",
+              "sourceExamDate": "2016-01-08",
+              "sourceQuestionNumber": 113
+            }
+          }
+        ],
+        "status": "draft"
+      },
+      "reasons": [
+        "answer_missing"
+      ],
+      "status": "open",
+      "version": 1,
+      "updatedAt": "2026-12-27T21:50:02.993Z",
+      "batchId": "bcs-dataset-5350-cba62cd88d130cb6f5e6a4a2c8f3a2645f8ca9c1",
+      "questionId": null,
+      "createdAt": "2026-12-27T21:50:02.993Z"
+    },
+    {
+      "id": "r_f14cd3f3d34b54bcb685e7162813b8ff0f5850071c794d4d572e4f54ce203549",
+      "source": {
+        "type": "bcs_dataset",
+        "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+        "sourceId": "120",
+        "page": null,
+        "examSlug": "36th_bcs",
+        "sourceMetadata": {
+          "sourceSubjectId": 4,
+          "sourceSubjectBn": "আন্তর্জাতিক বিষয়াবলি",
+          "sourceSubjectEn": "International Affairs",
+          "sourceExamSlug": "36th_bcs",
+          "sourceExamTitle": "36th BCS",
+          "sourceExamDate": "2016-01-08",
+          "sourceQuestionNumber": 120
+        }
+      },
+      "payload": {
+        "question": "মাদার তেরেসা কোন দেশে জন্মগ্রহণ করেন?",
+        "options": {
+          "A": "ভারত",
+          "B": "আলজেরিয়া",
+          "C": "আলবেনিয়া",
+          "D": "ফ্রান্স"
+        },
+        "answer": "",
+        "subjectId": "gk",
+        "subjectEn": "International Affairs",
+        "subjectBn": "আন্তর্জাতিক বিষয়াবলি",
+        "chapterId": null,
+        "chapterNo": null,
+        "chapterName": "",
+        "topicNo": "",
+        "topicName": "",
+        "topic": "",
+        "sources": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "questionNumber": 120
+          }
+        ],
+        "hasQuestionImage": false,
+        "hasExplanationImage": false,
+        "hasImage": false,
+        "chapterIds": [],
+        "topicIds": [],
+        "explanation": "মাদার তেরেসা তৎকালীন যুগোস্লাভিয়ার (বর্তমান উত্তর মেসিডোনিয়া) স্কপিয়েতে জন্মগ্রহণ করেন। কেজিসি ৩৬তম বিসিএস উত্তরে গৃহীত উত্তর 'মেসিডোনিয়া' — কিন্তু এখানে অপশনগুলো ভারত/আলজেরিয়া/আলবেনিয়া/ফ্রান্স, 'মেসিডোনিয়া' নেই। প্রশ্নটি ত্রুটিপূর্ণ, ফাঁকা রাখা হয়েছে।",
+        "questionImages": [],
+        "explanationImages": [],
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "36th BCS",
+            "examSlug": "36th_bcs",
+            "questionNumber": 120,
+            "examDate": "2016-01-08",
+            "year": 2016,
+            "setCode": "দোলনচাঁপা",
+            "totalMarks": 200,
+            "exam": {
+              "slug": "36th_bcs",
+              "title": "36th BCS",
+              "date": "2016-01-08",
+              "total_marks": 200,
+              "set_code": "দোলনচাঁপা",
+              "total_questions": 200,
+              "actual_questions": 200
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 4,
+          "sourceSubjectBn": "আন্তর্জাতিক বিষয়াবলি",
+          "sourceSubjectEn": "International Affairs",
+          "sourceExamSlug": "36th_bcs",
+          "sourceExamTitle": "36th BCS",
+          "sourceExamDate": "2016-01-08",
+          "sourceQuestionNumber": 120
+        },
+        "sourceRefs": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "sourceId": "120",
+            "page": null,
+            "examSlug": "36th_bcs",
+            "sourceMetadata": {
+              "sourceSubjectId": 4,
+              "sourceSubjectBn": "আন্তর্জাতিক বিষয়াবলি",
+              "sourceSubjectEn": "International Affairs",
+              "sourceExamSlug": "36th_bcs",
+              "sourceExamTitle": "36th BCS",
+              "sourceExamDate": "2016-01-08",
+              "sourceQuestionNumber": 120
+            }
+          }
+        ],
+        "status": "draft"
+      },
+      "reasons": [
+        "answer_missing"
+      ],
+      "status": "open",
+      "version": 1,
+      "updatedAt": "2026-12-27T21:50:02.993Z",
+      "batchId": "bcs-dataset-5350-cba62cd88d130cb6f5e6a4a2c8f3a2645f8ca9c1",
+      "questionId": null,
+      "createdAt": "2026-12-27T21:50:02.993Z"
+    },
+    {
+      "id": "r_36178f5339a529ccb573f8c922e8bf39014547da7af18560651822ed6c38712c",
+      "source": {
+        "type": "bcs_dataset",
+        "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+        "sourceId": "83",
+        "page": null,
+        "examSlug": "38th_bcs",
+        "sourceMetadata": {
+          "sourceSubjectId": 3,
+          "sourceSubjectBn": "বাংলাদেশ বিষয়াবলি",
+          "sourceSubjectEn": "Bangladesh Affairs",
+          "sourceExamSlug": "38th_bcs",
+          "sourceExamTitle": "38th BCS",
+          "sourceExamDate": "2017-12-29",
+          "sourceQuestionNumber": 83
+        }
+      },
+      "payload": {
+        "question": "বাংলাদেশ ইকোনমিক রিভিউ, ২০১৬ অনুসারে বাংলাদেশের শিশু মৃত্যুর হার (প্রতি হাজার জীবিত জন্মে)–",
+        "options": {
+          "A": "২৫",
+          "B": "২৭",
+          "C": "২৯",
+          "D": "৩১"
+        },
+        "answer": "",
+        "subjectId": "gk",
+        "subjectEn": "Bangladesh Affairs",
+        "subjectBn": "বাংলাদেশ বিষয়াবলি",
+        "chapterId": null,
+        "chapterNo": null,
+        "chapterName": "",
+        "topicNo": "",
+        "topicName": "",
+        "topic": "",
+        "sources": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "questionNumber": 83
+          }
+        ],
+        "hasQuestionImage": false,
+        "hasExplanationImage": false,
+        "hasImage": false,
+        "chapterIds": [],
+        "topicIds": [],
+        "explanation": "বাংলাদেশ ইকোনমিক রিভিউ ২০১৬ অনুযায়ী শিশু মৃত্যুর হার ছিল ৩০ (প্রতি হাজার জীবিত জন্মে) — যা অপশনে নেই (দেওয়া: ২৫/২৭/২৯/৩১)। কেজিসি ৩৮তম বিসিএস উত্তরে গৃহীত উত্তরও ৩০। প্রশ্নটি ত্রুটিপূর্ণ, ফাঁকা রাখা হয়েছে।",
+        "questionImages": [],
+        "explanationImages": [],
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "38th BCS",
+            "examSlug": "38th_bcs",
+            "questionNumber": 83,
+            "examDate": "2017-12-29",
+            "year": 2017,
+            "setCode": "সুরমা",
+            "totalMarks": 200,
+            "exam": {
+              "slug": "38th_bcs",
+              "title": "38th BCS",
+              "date": "2017-12-29",
+              "total_marks": 200,
+              "set_code": "সুরমা",
+              "total_questions": 200,
+              "actual_questions": 200
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 3,
+          "sourceSubjectBn": "বাংলাদেশ বিষয়াবলি",
+          "sourceSubjectEn": "Bangladesh Affairs",
+          "sourceExamSlug": "38th_bcs",
+          "sourceExamTitle": "38th BCS",
+          "sourceExamDate": "2017-12-29",
+          "sourceQuestionNumber": 83
+        },
+        "sourceRefs": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "sourceId": "83",
+            "page": null,
+            "examSlug": "38th_bcs",
+            "sourceMetadata": {
+              "sourceSubjectId": 3,
+              "sourceSubjectBn": "বাংলাদেশ বিষয়াবলি",
+              "sourceSubjectEn": "Bangladesh Affairs",
+              "sourceExamSlug": "38th_bcs",
+              "sourceExamTitle": "38th BCS",
+              "sourceExamDate": "2017-12-29",
+              "sourceQuestionNumber": 83
+            }
+          }
+        ],
+        "status": "draft"
+      },
+      "reasons": [
+        "answer_missing"
+      ],
+      "status": "open",
+      "version": 1,
+      "updatedAt": "2026-12-27T21:50:02.993Z",
+      "batchId": "bcs-dataset-5350-cba62cd88d130cb6f5e6a4a2c8f3a2645f8ca9c1",
+      "questionId": null,
+      "createdAt": "2026-12-27T21:50:02.993Z"
+    },
+    {
+      "id": "r_e66a0f99c451fd205c22778963cec41a976931d21d61259c384de892922f11df",
+      "source": {
+        "type": "bcs_dataset",
+        "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+        "sourceId": "58",
+        "page": null,
+        "examSlug": "39th_bcs",
+        "sourceMetadata": {
+          "sourceSubjectId": 8,
+          "sourceSubjectBn": "গাণিতিক যুক্তি",
+          "sourceSubjectEn": "Mathematical Reasoning",
+          "sourceExamSlug": "39th_bcs",
+          "sourceExamTitle": "39th BCS",
+          "sourceExamDate": "2018-08-03",
+          "sourceQuestionNumber": 58
+        }
+      },
+      "payload": {
+        "question": "c={x:x ঋণাত্মক পূর্ণসংখ্যা এবং x²<18; c সেটের উপাদানগুলো হবে-",
+        "options": {
+          "A": "{1, 2, 3, 5}",
+          "B": "{1, 3, 5, 7}",
+          "C": "{2, 4, 6, 8}",
+          "D": "{1, 2, 3, 4}"
+        },
+        "answer": "",
+        "subjectId": "math",
+        "subjectEn": "Mathematical Reasoning",
+        "subjectBn": "গাণিতিক যুক্তি",
+        "chapterId": null,
+        "chapterNo": null,
+        "chapterName": "",
+        "topicNo": "",
+        "topicName": "",
+        "topic": "",
+        "sources": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "questionNumber": 58
+          }
+        ],
+        "hasQuestionImage": false,
+        "hasExplanationImage": true,
+        "hasImage": true,
+        "chapterIds": [],
+        "topicIds": [],
+        "explanation": "প্রশ্নে ঋণাত্মক পূর্ণসংখ্যা চাওয়া হয়েছে (x<0, x²<18 → {-4,-3,-2,-1}), কিন্তু অপশনগুলো সবই ধনাত্মক। সঠিক উত্তর অপশনে নেই — প্রশ্নটি ত্রুটিপূর্ণ, ফাঁকা রাখা হয়েছে। (বিড়ালিয় ৩৯তম বিসিএস নোট: 'অপশনে সঠিক উত্তর নেই')",
+        "questionImages": [],
+        "explanationImages": [
+          "images/39th_bcs/q58_img1.jpg"
+        ],
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "39th BCS",
+            "examSlug": "39th_bcs",
+            "questionNumber": 58,
+            "examDate": "2018-08-03",
+            "year": 2018,
+            "setCode": "সুরমা",
+            "totalMarks": 100,
+            "exam": {
+              "slug": "39th_bcs",
+              "title": "39th BCS",
+              "date": "2018-08-03",
+              "total_marks": 100,
+              "set_code": "সুরমা",
+              "total_questions": 100,
+              "actual_questions": 100
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 8,
+          "sourceSubjectBn": "গাণিতিক যুক্তি",
+          "sourceSubjectEn": "Mathematical Reasoning",
+          "sourceExamSlug": "39th_bcs",
+          "sourceExamTitle": "39th BCS",
+          "sourceExamDate": "2018-08-03",
+          "sourceQuestionNumber": 58
+        },
+        "sourceRefs": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "sourceId": "58",
+            "page": null,
+            "examSlug": "39th_bcs",
+            "sourceMetadata": {
+              "sourceSubjectId": 8,
+              "sourceSubjectBn": "গাণিতিক যুক্তি",
+              "sourceSubjectEn": "Mathematical Reasoning",
+              "sourceExamSlug": "39th_bcs",
+              "sourceExamTitle": "39th BCS",
+              "sourceExamDate": "2018-08-03",
+              "sourceQuestionNumber": 58
+            }
+          }
+        ],
+        "status": "draft"
+      },
+      "reasons": [
+        "answer_missing"
+      ],
+      "status": "open",
+      "version": 1,
+      "updatedAt": "2026-12-27T21:50:02.993Z",
+      "batchId": "bcs-dataset-5350-cba62cd88d130cb6f5e6a4a2c8f3a2645f8ca9c1",
+      "questionId": null,
+      "createdAt": "2026-12-27T21:50:02.993Z"
+    },
+    {
+      "id": "r_f42bb3ddb172b56c3c60631248053c5af618ce8aa1019104b3b9832467eb8886",
+      "source": {
+        "type": "bcs_dataset",
+        "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+        "sourceId": "76",
+        "page": null,
+        "examSlug": "39th_bcs",
+        "sourceMetadata": {
+          "sourceSubjectId": 9,
+          "sourceSubjectBn": "মানসিক দক্ষতা",
+          "sourceSubjectEn": "Mental Ability",
+          "sourceExamSlug": "39th_bcs",
+          "sourceExamTitle": "39th BCS",
+          "sourceExamDate": "2018-08-03",
+          "sourceQuestionNumber": 76
+        }
+      },
+      "payload": {
+        "question": "ঘড়িতে যখন ৮টা বাজে তখন ঘণ্টার কাঁটা ও মিনিটের কাঁটার মধ্যবর্তী কোণ কত ডিগ্রি হবে?",
+        "options": {
+          "A": "৯০°",
+          "B": "৯৫°",
+          "C": "১০৫°",
+          "D": "১১০°"
+        },
+        "answer": "",
+        "subjectId": "mental",
+        "subjectEn": "Mental Ability",
+        "subjectBn": "মানসিক দক্ষতা",
+        "chapterId": null,
+        "chapterNo": null,
+        "chapterName": "",
+        "topicNo": "",
+        "topicName": "",
+        "topic": "",
+        "sources": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "questionNumber": 76
+          }
+        ],
+        "hasQuestionImage": false,
+        "hasExplanationImage": true,
+        "hasImage": true,
+        "chapterIds": [],
+        "topicIds": [],
+        "explanation": "৮টায় ঘণ্টার ও মিনিটের কাঁটার মধ্যবর্তী কোণ = ৮×৩০° = ২৪০°, ছোট কোণ = ৩৬০°−২৪০° = ১২০°। ১২০° অপশনে নেই (দেওয়া: ৯০/৯৫/১০৫/১১০) — প্রশ্নটি ত্রুটিপূর্ণ, ফাঁকা রাখা হয়েছে।",
+        "questionImages": [],
+        "explanationImages": [
+          "images/39th_bcs/q76_img1.png"
+        ],
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "39th BCS",
+            "examSlug": "39th_bcs",
+            "questionNumber": 76,
+            "examDate": "2018-08-03",
+            "year": 2018,
+            "setCode": "সুরমা",
+            "totalMarks": 100,
+            "exam": {
+              "slug": "39th_bcs",
+              "title": "39th BCS",
+              "date": "2018-08-03",
+              "total_marks": 100,
+              "set_code": "সুরমা",
+              "total_questions": 100,
+              "actual_questions": 100
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 9,
+          "sourceSubjectBn": "মানসিক দক্ষতা",
+          "sourceSubjectEn": "Mental Ability",
+          "sourceExamSlug": "39th_bcs",
+          "sourceExamTitle": "39th BCS",
+          "sourceExamDate": "2018-08-03",
+          "sourceQuestionNumber": 76
+        },
+        "sourceRefs": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "sourceId": "76",
+            "page": null,
+            "examSlug": "39th_bcs",
+            "sourceMetadata": {
+              "sourceSubjectId": 9,
+              "sourceSubjectBn": "মানসিক দক্ষতা",
+              "sourceSubjectEn": "Mental Ability",
+              "sourceExamSlug": "39th_bcs",
+              "sourceExamTitle": "39th BCS",
+              "sourceExamDate": "2018-08-03",
+              "sourceQuestionNumber": 76
+            }
+          }
+        ],
+        "status": "draft"
+      },
+      "reasons": [
+        "answer_missing"
+      ],
+      "status": "open",
+      "version": 1,
+      "updatedAt": "2026-12-27T21:50:02.993Z",
+      "batchId": "bcs-dataset-5350-cba62cd88d130cb6f5e6a4a2c8f3a2645f8ca9c1",
+      "questionId": null,
+      "createdAt": "2026-12-27T21:50:02.993Z"
+    },
+    {
+      "id": "r_7c0b8acead20b11cf3e3237d4e0e2971239840aa3970fd92702a8a1d40d17060",
+      "source": {
+        "type": "bcs_dataset",
+        "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+        "sourceId": "110",
+        "page": null,
+        "examSlug": "47th_bcs",
+        "sourceMetadata": {
+          "sourceSubjectId": 4,
+          "sourceSubjectBn": "আন্তর্জাতিক বিষয়াবলি",
+          "sourceSubjectEn": "International Affairs",
+          "sourceExamSlug": "47th_bcs",
+          "sourceExamTitle": "47th BCS",
+          "sourceExamDate": "2025-09-19",
+          "sourceQuestionNumber": 110
+        }
+      },
+      "payload": {
+        "question": "ইরানের ফার্দো (Fordow) পারমাণবিক সমৃদ্ধকরণ কেন্দ্রটি কোন প্রদেশে অবস্থিত?",
+        "options": {
+          "A": "ইসফাহান",
+          "B": "ইলাম",
+          "C": "বুমেহর",
+          "D": "আলবোজ"
+        },
+        "answer": "",
+        "subjectId": "gk",
+        "subjectEn": "International Affairs",
+        "subjectBn": "আন্তর্জাতিক বিষয়াবলি",
+        "chapterId": null,
+        "chapterNo": null,
+        "chapterName": "",
+        "topicNo": "",
+        "topicName": "",
+        "topic": "",
+        "sources": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "questionNumber": 110
+          }
+        ],
+        "hasQuestionImage": false,
+        "hasExplanationImage": false,
+        "hasImage": false,
+        "chapterIds": [],
+        "topicIds": [],
+        "explanation": "ইরানের ফার্দো (Fordow) পারমাণবিক সমৃদ্ধকরণ কেন্দ্রটি ‘কোম’ প্রদেশে অবস্থিত। এটি তেহেরানের উত্তরে ১৪০ কি.মি. দূরে অবস্থিত।",
+        "questionImages": [],
+        "explanationImages": [],
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "47th BCS",
+            "examSlug": "47th_bcs",
+            "questionNumber": 110,
+            "examDate": "2025-09-19",
+            "year": 2025,
+            "setCode": "রক্তকমল",
+            "totalMarks": 200,
+            "exam": {
+              "slug": "47th_bcs",
+              "title": "47th BCS",
+              "date": "2025-09-19",
+              "total_marks": 200,
+              "set_code": "রক্তকমল",
+              "total_questions": 200,
+              "actual_questions": 200
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 4,
+          "sourceSubjectBn": "আন্তর্জাতিক বিষয়াবলি",
+          "sourceSubjectEn": "International Affairs",
+          "sourceExamSlug": "47th_bcs",
+          "sourceExamTitle": "47th BCS",
+          "sourceExamDate": "2025-09-19",
+          "sourceQuestionNumber": 110
+        },
+        "sourceRefs": [
+          {
+            "type": "bcs_dataset",
+            "file": "data/bcs_db/dataset/bcs_preliminary_question_bank.json",
+            "sourceId": "110",
+            "page": null,
+            "examSlug": "47th_bcs",
+            "sourceMetadata": {
+              "sourceSubjectId": 4,
+              "sourceSubjectBn": "আন্তর্জাতিক বিষয়াবলি",
+              "sourceSubjectEn": "International Affairs",
+              "sourceExamSlug": "47th_bcs",
+              "sourceExamTitle": "47th BCS",
+              "sourceExamDate": "2025-09-19",
+              "sourceQuestionNumber": 110
+            }
+          }
+        ],
+        "status": "draft"
+      },
+      "reasons": [
+        "answer_missing"
+      ],
+      "status": "open",
+      "version": 1,
+      "updatedAt": "2026-12-27T21:50:02.993Z",
+      "batchId": "bcs-dataset-5350-cba62cd88d130cb6f5e6a4a2c8f3a2645f8ca9c1",
+      "questionId": null,
+      "createdAt": "2026-12-27T21:50:02.993Z"
+    }
+  ]
+}
