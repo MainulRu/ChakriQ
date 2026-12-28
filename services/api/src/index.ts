@@ -2009,9 +2009,10 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="retryReviewGitHubSync"){
   if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"Review Queue Sync Store চালু নেই।"},503);
   const retry=await universalStatusCall(env,"/github-review-outbox/retry","POST",b.id?{id:String(b.id)}:{});
-  if(!Number(retry.retried||0))return respond(req,{success:false,message:"Retry করার মতো Failed Review GitHub Sync পাওয়া যায়নি।"},409);
+  // A clean Pending item has retried=0 too; always drain the outbox after
+  // resetting failed entries so the manual action also processes first attempts.
   const result=await syncUniversalReviewGitHubOutbox(env,Math.min(100,Number(retry.retried)||25));
-  return respond(req,{success:true,...result,retried:retry.retried});
+  return respond(req,{success:true,...result,retried:Number(retry.retried||0)});
  }
  if(b.action==="retryFirebaseSync"){
   const id=String(b.id||"");
