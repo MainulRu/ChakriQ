@@ -29,6 +29,13 @@ export class UniversalStatusStore {
     }
     return this.out({success:true,items,nextCursor:items.length===limit?items[items.length-1].id:null,hasMore:!exhausted});
    }
+   if(method==="GET"&&url.pathname==="/published-overlay"){
+    const cursor=String(url.searchParams.get("after")||"");
+    const rows=await this.state.storage.list<UniversalStatusRecord>({prefix:"record:",limit:1000,...(cursor?{startAfter:"record:"+cursor}:{})});
+    const entries=[...rows.entries()];
+    const items=entries.map(([key,record])=>({id:key.slice(7),status:record.status,deleted:record.deleted===true,version:Number(record.version)||0,updatedAt:String(record.updatedAt||""),...(record.status==="published"&&!record.deleted?{payload:record.payload}:{})}));
+    return this.out({success:true,items,nextCursor:entries.length===1000?entries[entries.length-1][0].slice(7):null});
+   }
    if(method==="GET"&&url.pathname==="/meta"){
     const counts={draft:0,review:0,published:0};let totalRecords=0,deletedRecords=0,reviewQueueTotal=0,reviewQueueOpen=0,after:string|undefined,done=false;
     while(!done){
