@@ -1637,7 +1637,9 @@ async function loadUniversalSyncStatus(){
  try{
   const data=await universalReviewApi({action:"syncStatus"}),github=data.githubSync||{},firebase=data.firebaseSync||{counts:data.counts||{}},statusStore=data.statusStore||{},bn=n=>Number(n||0).toLocaleString("bn-BD");
   output.textContent="GitHub JSON — "+syncCountText(github.counts||{})+" · Backfill: "+(github.backfillComplete?"সম্পূর্ণ":"চলমান")+" | Firebase — "+syncCountText(firebase.counts||{})+" | D1 mirror — "+(statusStore.configured?"Durable Object চালু":"D1 fallback")+(statusStore.pendingD1Mirror==null?"":" · Pending: "+bn(statusStore.pendingD1Mirror))+(statusStore.error?" · "+statusStore.error:"");
-  if(details)details.innerHTML=renderSyncIssues("Firebase: সাম্প্রতিক সমস্যা",firebase.issues)+renderSyncIssues("GitHub JSON: সাম্প্রতিক সমস্যা",github.issues)+renderSyncIssues("Durable Object → D1 Outbox",statusStore.items);
+  const reviewGitHub=data.reviewGitHubSync||{},reviewOutput=$("#universalReviewGitHubSyncStatus");
+  if(reviewOutput)reviewOutput.textContent="Review Queue GitHub JSON — Pending: "+bn(reviewGitHub.counts?.pending)+" · Retry/Failed: "+bn(reviewGitHub.counts?.retry)+" · মোট: "+bn(reviewGitHub.total);
+  if(details)details.innerHTML=renderSyncIssues("Firebase: সাম্প্রতিক সমস্যা",firebase.issues)+renderSyncIssues("Question Status GitHub JSON: সাম্প্রতিক সমস্যা",github.issues)+renderSyncIssues("Review Queue GitHub JSON: সাম্প্রতিক সমস্যা",reviewGitHub.issues)+renderSyncIssues("Durable Object → D1 Outbox",statusStore.items);
  }catch(error){output.textContent="Sync Status পাওয়া যায়নি: "+error.message;if(details)details.textContent=""}
 }
 $("#refreshUniversalSyncStatus")?.addEventListener("click",loadUniversalSyncStatus);
@@ -1653,6 +1655,7 @@ async function retryUniversalSync(buttonId,action,label){
 $("#retryUniversalD1Sync")?.addEventListener("click",()=>retryUniversalSync("#retryUniversalD1Sync","retryStatusMirror","D1 Mirror Retry"));
 $("#retryUniversalFirebaseSync")?.addEventListener("click",()=>retryUniversalSync("#retryUniversalFirebaseSync","retryFirebaseSync","Firebase Sync Retry"));
 $("#retryUniversalGitHubSync")?.addEventListener("click",()=>retryUniversalSync("#retryUniversalGitHubSync","retryGitHubSync","GitHub JSON Sync Retry"));
+$("#retryUniversalReviewGitHubSync")?.addEventListener("click",()=>retryUniversalSync("#retryUniversalReviewGitHubSync","retryReviewGitHubSync","Review Queue GitHub JSON Sync Retry"));
 function renderUniversalReviewItem(item){
  const q=item.payload||{},opts=q.options||{},id=item.id;
  universalReviewItems.set(id,item);
