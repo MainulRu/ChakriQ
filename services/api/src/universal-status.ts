@@ -16,7 +16,7 @@ export class UniversalStatusStore {
     return this.out({success:true,record:await this.state.storage.get<UniversalStatusRecord>(this.key(id))||null});
    }
    if(method==="GET"&&url.pathname==="/records"){
-    const raw=Number(url.searchParams.get("limit")||50),limit=Math.max(1,Math.min(100,Number.isFinite(raw)?raw:50));
+    const raw=Number(url.searchParams.get("limit")||50),limit=Math.max(1,Math.min(1000,Number.isFinite(raw)?raw:50));
     const statusSet=new Set((url.searchParams.get("status")||"draft,review").split(",").filter(x=>["draft","review","published"].includes(x)));
     const cursor=String(url.searchParams.get("after")||"");
     let scanAfter=cursor?("record:"+cursor):undefined,items:UniversalStatusRecord[]=[],exhausted=false;
