@@ -121,6 +121,22 @@ jobs:
             dedicatedReviewIds.add(item.id);
           }
 
+          const statusUrl = "https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_question_statuses.json";
+          const statusResponse = await fetch(statusUrl, { cache: "no-store" });
+          if (!statusResponse.ok) throw new Error("Dedicated question status snapshot unavailable: HTTP " + statusResponse.status);
+          const statusSnapshot = await statusResponse.json();
+          if (statusSnapshot.schemaVersion !== 1 || !Array.isArray(statusSnapshot.questionStatuses)) {
+            throw new Error("Dedicated question status snapshot schema is invalid");
+          }
+          const statusIds = new Set();
+          for (const [index, item] of statusSnapshot.questionStatuses.entries()) {
+            if (!item || !/^q_[a-f0-9]{64}$/.test(item.id || "")) throw new Error("Invalid question status ID at index " + index);
+            if (statusIds.has(item.id)) throw new Error("Duplicate question status ID: " + item.id);
+            statusIds.add(item.id);
+            if (!["draft", "review", "published", "deleted"].includes(item.status)) throw new Error("Invalid question status at index " + index);
+            if (!Number.isFinite(Number(item.version)) || !item.updatedAt) throw new Error("Question status version/timestamp missing at index " + index);
+          }
+
           console.log(JSON.stringify({
             snapshot: "verified",
             totalQuestions: snapshot.questions.length,
@@ -128,6 +144,7 @@ jobs:
             publishedQuestions: snapshot.questions.filter(item => item.status === "published").length,
             legacyReviewQueue: snapshot.reviewQueue.length,
             dedicatedReviewQueue: reviewSnapshot.reviewQueue.length,
+            dedicatedQuestionStatuses: statusSnapshot.questionStatuses.length,
             masterSource: snapshot.masterSource
           }));
           NODE
