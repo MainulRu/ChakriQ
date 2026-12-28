@@ -1025,8 +1025,14 @@ async function adminDashboardStatsRequest(req:Request,env:Env){
    if(newer){record.status=status.status;record.version=Number(status.version||0);record.updatedAt=status.updatedAt;record.deleted=status.deleted===true||status.status==="deleted";}
   }
   await ensureUniversalReviewSchema(env.CONTENT_DB);
-  const outstanding=await env.CONTENT_DB.prepare("SELECT COUNT(*) AS total FROM universal_github_sync WHERE status!='synced'").first<any>();
-  if(Number(outstanding?.total||0)===0){
+  // Do not use a transiently empty sync queue as the completeness signal:
+  // the initial backfill inserts rows in batches, so the queue can briefly
+  // reach zero between batches. Require the backfill cursor to be complete
+  // and the GitHub snapshot to cover every current master question instead.
+  const backfillState=await env.CONTENT_DB.prepare("SELECT complete FROM universal_github_sync_state WHERE id=1").first<any>();
+  const snapshotIds=new Set(statusSnapshot.questionStatuses.map((item:any)=>String(item?.id||"")).filter(Boolean));
+  const snapshotComplete=Number(backfillState?.complete)===1&&master.questions.every((record:any)=>record?.id&&snapshotIds.has(String(record.id)));
+  if(snapshotComplete){
    const counts:any={published:0,draft:0,review:0};
    for(const record of master.questions){
     if(record?.deleted===true)continue;
@@ -1034,7 +1040,7 @@ async function adminDashboardStatsRequest(req:Request,env:Env){
     if(state==="published"||state==="draft"||state==="review")counts[state]++;
    }
    stats.dashPublishedQuestions=counts.published;stats.dashDraftQuestions=counts.draft;stats.dashReviewQuestions=counts.review;
-  }else unavailable.push("প্রশ্নের অবস্থা (GitHub Status Sync queue এখনো সম্পূর্ণ হয়নি)");
+  }else unavailable.push("প্রশ্নের অবস্থা (প্রাথমিক GitHub Status Snapshot সম্পূর্ণ হয়নি)");
   stats.dashSubjects=subjectDataset.taxonomy.length;
  }catch(error){console.error("DASHBOARD_GITHUB_SOURCE_FAILED",error instanceof Error?error.message:String(error));unavailable.push("প্রশ্ন, বিষয় (GitHub JSON পড়া যায়নি)")}
  try{
