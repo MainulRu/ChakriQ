@@ -2048,9 +2048,9 @@ async function universalReviewRequest(req:Request,env:Env){
   }
   try{await env.CONTENT_DB.prepare("UPDATE universal_questions SET payload_json=?,status='published',updated_at=? WHERE id=? AND status IN ('draft','review')").bind(JSON.stringify(payload),publishedAt,id).run()}catch(error){console.error("Universal publish D1 mirror deferred",id,error)}
   try{await enqueueUniversalGitHubStatus(env,id,"published",publishedAt,payload)}catch(error){console.error("Universal publish GitHub enqueue deferred",id,error)}
-  let firebaseSync:any={status:"pending"};
-  try{firebaseSync=await syncUniversalPublishedToFirebase(env,1)}catch(error){console.error("Universal Firebase sync deferred",id,error);firebaseSync={status:"pending",message:error instanceof Error?error.message:String(error)}}
-  return respond(req,{success:true,id,status:"published",firebaseSync});
+  // Firebase mirroring is handled by the scheduled Durable Object outbox worker.
+  // Do not run the GitHub backfill/rebuild and Firestore writes in the publish request.
+  return respond(req,{success:true,id,status:"published",firebaseSync:{status:"queued"}});
  }
  if(b.action==="decide"){
   const reviewId=String(b.id||""),decision=String(b.decision||""),correctedQuestion=b.correctedQuestion||null;
