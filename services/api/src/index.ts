@@ -1606,22 +1606,33 @@ async function readUniversalGitHubAdminDraftPage(after:string,limit:number){
  const manifest=await readUniversalAdminShardFile("manifest.json") as UniversalAdminDraftShardManifest|null;
  if(!manifest)return null;
  if(manifest.schemaVersion!==1||!Array.isArray(manifest.shards)||!Number.isFinite(Number(manifest.totalDrafts)))throw new Error("GITHUB_ADMIN_SHARD_MANIFEST_INVALID");
+ const statuses=await readUniversalQuestionStatusSnapshot();
+ const excludedIds=new Set((statuses.questionStatuses||[]).filter(item=>item.deleted===true||!["draft","review"].includes(String(item.status))).map(item=>String(item.id)));
+ const isInDraftShards=(id:string)=>manifest.shards.some(shard=>id>=String(shard.firstId||"")&&id<=String(shard.lastId||""));
+ const excludedCount=[...excludedIds].filter(isInDraftShards).length;
+ const total=Math.max(0,Number(manifest.totalDrafts)-excludedCount);
  let shardIndex=manifest.shards.findIndex(shard=>String(shard.lastId)>after);
- if(shardIndex<0)return {records:[],hasMore:false,total:Number(manifest.totalDrafts)};
+ if(shardIndex<0)return {records:[],hasMore:false,total};
  const records:any[]=[];
- while(shardIndex<manifest.shards.length&&records.length<limit+100){
+ while(shardIndex<manifest.shards.length&&records.length<=limit){
   const entry=manifest.shards[shardIndex];
   if(!entry||!/^drafts-\d{4}\.json$/.test(String(entry.file||"")))throw new Error("GITHUB_ADMIN_SHARD_ENTRY_INVALID");
   const shard=await readUniversalAdminShardFile(String(entry.file),String(manifest.snapshotUpdatedAt||""));
   if(!shard||shard.schemaVersion!==1||!Array.isArray(shard.records))throw new Error("GITHUB_ADMIN_SHARD_INVALID:"+entry.file);
   if(String(shard.snapshotUpdatedAt||"")!==String(manifest.snapshotUpdatedAt||""))throw new Error("GITHUB_ADMIN_SHARD_VERSION_MISMATCH:"+entry.file);
-  for(const record of shard.records){
+  // Shards are a content index generated at snapshot time. Apply the newer
+  // compact GitHub status overlay before exposing records so deleted or
+  // published questions cannot remain actionable as Drafts.
+  const pageRecords=(shard.records||[]).map((record:any)=>({...record}));
+  overlayUniversalQuestionStatuses({questions:pageRecords},statuses);
+  for(const record of pageRecords){
    const id=String(record?.id||"");
-   if(id>after)records.push(record);
+   if(id>after&&!record.deleted&&["draft","review"].includes(String(record.status)))records.push(record);
+   if(records.length>limit)break;
   }
   shardIndex++;
  }
- return {records,hasMore:shardIndex<manifest.shards.length,total:Number(manifest.totalDrafts)};
+ return {records:records.slice(0,limit),hasMore:records.length>limit||shardIndex<manifest.shards.length,total};
 }
 async function syncUniversalStatusGitHubOutbox(env:Env,limit=25){
  if(!env.UNIVERSAL_STATUS||!env.GITHUB_TOKEN)return {processed:0,synced:0,failed:0,skipped:true};
