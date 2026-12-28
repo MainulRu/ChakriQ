@@ -470,7 +470,7 @@ async function publishReviewItems(items,buttonSelector="#publishReviewPage",scop
   if(!reviewPermissions().canPublish)throw Error("প্রকাশের অনুমতি শুধু Admin/Super Admin-এর আছে।");
   const ready=items.filter(x=>x.structurallyValid&&x.q.status!=="published");if(!ready.length)throw Error("প্রকাশযোগ্য সম্পূর্ণ প্রশ্ন নেই।");
   const invalid=items.length-ready.length;
-  if(!confirm(scopeLabel+" মোট "+items.length+"টি প্রশ্নের মধ্যে "+ready.length+"টি সম্পূর্ণ প্রশ্ন প্রকাশ করবেন?"+(invalid?"\\nতথ্য অসম্পূর্ণ "+invalid+"টি প্রশ্ন বাদ থাকবে.":"")+"\\n\\nFirebase ও Universal DB—দুই উৎসের প্রশ্নই নিজ নিজ সংরক্ষণস্থলে প্রকাশ হবে."))return;
+  if(!confirm("""+scopeLabel+" মোট "+items.length+"টি প্রশ্নের মধ্যে "+ready.length+"টি সম্পূর্ণ প্রশ্ন প্রকাশ করবেন?"+(invalid?"\\nতথ্য অসম্পূর্ণ "+invalid+"টি প্রশ্ন বাদ থাকবে.":"")+"\\n\\nFirebase ও Universal DB—দুই উৎসের প্রশ্নই নিজ নিজ সংরক্ষণস্থলে প্রকাশ হবে."))return;
   const button=$(buttonSelector);if(button){button.disabled=true;button.textContent="প্রকাশ হচ্ছে…"}
   const firebaseItems=ready.filter(x=>!x.universalId),universalItems=ready.filter(x=>x.universalId),now=firebase.firestore.FieldValue.serverTimestamp();
   for(let i=0;i<firebaseItems.length;i+=10){
