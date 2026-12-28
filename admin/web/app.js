@@ -1589,7 +1589,7 @@ async function loadUniversalDrafts(reset=true){
   do{
    const data=await universalReviewApi({action:"listDrafts",limit:100,after:cursor}),items=data.items||[];page++;loadedPage=page;universalDraftTotal=Number(data.total||0);
    items.forEach(item=>{if(!seen.has(item.id)){seen.add(item.id);universalDraftItems.push(item)}});
-   const next=data.nextCursor||null;if(!next||next===cursor||!items.length)break;cursor=next;
+   const next=data.nextCursor||null;const done=!next||next===cursor||!items.length;cursor=next;
    // Render each successful batch before requesting the next page.
   const groups=new Map();
   universalDraftItems.forEach(item=>{
@@ -1601,6 +1601,7 @@ async function loadUniversalDrafts(reset=true){
    groups.get(key).items.push({id:item.id,universalId:item.id,payload:p,q,answer,structurallyValid:valid,subjectFilterValue:subject,examFilterValues:allAppearances.map(x=>x.name).filter(Boolean),yearFilterValues:allAppearances.map(x=>x.year).filter(Boolean),setFilterValues:allAppearances.map(x=>x.set).filter(Boolean)});
   });
   universalReviewGroups=[...groups.values()];if($("#draftCount"))$("#draftCount").textContent=universalDraftTotal.toLocaleString("bn-BD");if($("#dashPending"))$("#dashPending").textContent=universalDraftTotal.toLocaleString("bn-BD");fillCombinedReviewFilters();reviewPage=0;renderReviewPage();
+   if(done)break;
   }while(page<300);
   const status=$("#reviewFilterSummary");if(status){const missingQuestion=universalDraftItems.filter(x=>!String(x.payload?.question||x.payload?.questionText||"").trim()).length,missingExplanation=universalDraftItems.filter(x=>!String(x.payload?.explanation||x.payload?.solve_note||"").trim()).length,missingChapter=universalDraftItems.filter(x=>!String(x.payload?.chapterName||x.payload?.chapter||"").trim()).length,ready=universalDraftItems.filter(x=>{const p=x.payload||{},answer=String(p.answer||"").toUpperCase(),options=p.options||{};return !!(String(p.question||p.questionText||"").trim()&&String(p.subjectId||"").trim()&&["A","B","C","D"].includes(answer)&&["A","B","C","D"].every(k=>String(options[k]||"").trim()))}).length;status.textContent=(data.nextCursor?"আরও প্রশ্ন লোড হচ্ছে… · ":"")+status.textContent+" · Universal DB: "+universalDraftTotal.toLocaleString("bn-BD")+"টি · প্রাথমিকভাবে যাচাইযোগ্য: "+ready.toLocaleString("bn-BD")+"টি · প্রশ্ন অনুপস্থিত: "+missingQuestion.toLocaleString("bn-BD")+"টি · ব্যাখ্যা নেই: "+missingExplanation.toLocaleString("bn-BD")+"টি · অধ্যায় নির্ধারিত নয়: "+missingChapter.toLocaleString("bn-BD")+"টি";}
  }catch(error){console.error("Universal question list load failed",error);const status=$("#reviewFilterSummary");if(!loadedPage){universalDraftItems=previousItems;universalReviewGroups=previousGroups;fillCombinedReviewFilters();renderReviewPage()}if(status)status.textContent=(loadedPage?"আংশিক প্রশ্ন লোড হয়েছে ("+universalDraftItems.length+"). বাকি প্রশ্ন আসেনি: ":"Universal DB তালিকা লোড হয়নি: ")+error.message+" · পুনরায় লোড করুন"}
