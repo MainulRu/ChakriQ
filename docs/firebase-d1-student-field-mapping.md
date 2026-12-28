@@ -1,6 +1,6 @@
 # Firebase ↔ D1 student/app field mapping (read-only discovery)
 
-Status: D1 schemas inspected live; Firebase field audit pending authenticated execution. No sync or migration is authorized by this document.
+Status: D1 schemas and sync-state inspected live; Firebase field audit pending authenticated execution. No sync or migration is authorized by this document.
 
 ## Verified D1 targets and Worker consumers
 
@@ -19,7 +19,7 @@ Status: D1 schemas inspected live; Firebase field audit pending authenticated ex
 
 `services/api/src/index.ts` lines 450–463 (history), 642–675 (progress/bookmarks), 728–789 (practice attempts), 830–908 (model tests), 1841–1842 (payment cache). Inspected read-only via GitHub. No deployment or code change.
 
-### Newly identified gaps and risks
+### Additional live D1 verification (2026-12-28)\n\nRead-only query of `dashboard_content_sync_state` in `chakriq-content-db` returned `modelTests.complete=1` with `document_count=0`; `dashboard_content_items` contains no published model-test rows. Therefore D1 cannot currently serve as a model-test definition fallback, and no Model Test question-ID parity comparison can be completed from D1. This is a verified empty-sync state, not proof that Firebase has no model tests. Do not enable D1 model-test fallback or GitHub-only grading in production until the authoritative Firebase definitions are audited and the question IDs are reconciled against the actual published GitHub question dataset.\n\n### Newly identified gaps and risks
 
 - Model-test submission still reads MCQ questions and answers from Firebase or D1 (`questions`, `questionAnswers`, `d1Question`, `d1Answer`; lines 902–904). This conflicts with the required GitHub-only MCQ content architecture. A separate implementation must use the GitHub MCQ reader and server-side answer validation before production cutover. Do not disable existing fallback until published GitHub data and parity are verified.
 - D1 model-test definition fallback requires complete dashboard sync and published status; verify completeness and stale cache behavior before relying on it.
