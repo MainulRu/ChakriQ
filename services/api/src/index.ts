@@ -1331,15 +1331,45 @@ async function recordUniversalGitHubReplica(env:Env,item:any,status:string,error
  try{await universalStatusCall(env,"/replica","POST",{store:"github",id:item.id,version:Number(item.version),status,error})}
  catch(cause){console.error("Universal GitHub replica status update deferred",item.id,cause)}
 }
+type UniversalQuestionStatusSnapshot={schemaVersion:number;updatedAt:string;questionStatuses:Array<{id:string;status:"draft"|"review"|"published"|"deleted";version:number;updatedAt:string;updatedBy?:string;deleted?:boolean}>};
+let universalQuestionStatusCache:{expiresAt:number;snapshot:UniversalQuestionStatusSnapshot}|null=null;
+async function readUniversalQuestionStatusSnapshot():Promise<UniversalQuestionStatusSnapshot>{
+ const now=Date.now();
+ if(universalQuestionStatusCache&&universalQuestionStatusCache.expiresAt>now)return universalQuestionStatusCache.snapshot;
+ const response=await fetch("https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_question_statuses.json",{headers:{"cache-control":"no-cache"}});
+ if(response.status===404)return {schemaVersion:1,updatedAt:"",questionStatuses:[]};
+ if(!response.ok)throw new Error("GITHUB_QUESTION_STATUS_SNAPSHOT_READ_FAILED:"+response.status);
+ const snapshot=await response.json() as UniversalQuestionStatusSnapshot;
+ if(!snapshot||snapshot.schemaVersion!==1||!Array.isArray(snapshot.questionStatuses))throw new Error("GITHUB_QUESTION_STATUS_SNAPSHOT_INVALID");
+ universalQuestionStatusCache={expiresAt:Date.now()+5000,snapshot};
+ return snapshot;
+}
+function overlayUniversalQuestionStatuses(dataset:any,statuses:UniversalQuestionStatusSnapshot){
+ const byId=new Map((statuses.questionStatuses||[]).map(item=>[String(item.id),item]));
+ let applied=0;
+ for(const record of dataset.questions||[]){
+  const status=byId.get(String(record?.id||""));
+  if(!status)continue;
+  const incomingVersion=Number(status.version||0),currentVersion=Number(record.version||0);
+  if(incomingVersion<currentVersion||(incomingVersion===currentVersion&&String(status.updatedAt||"")<=String(record.updatedAt||"")))continue;
+  record.status=status.status;
+  record.version=incomingVersion;
+  record.updatedAt=status.updatedAt;
+  if(status.updatedBy)record.updatedBy=status.updatedBy;
+  record.deleted=status.deleted===true||status.status==="deleted";
+  applied++;
+ }
+ return applied;
+}
 async function syncUniversalGitHubStatus(env:Env,limit=25){
  if(!env.GITHUB_TOKEN)return {processed:0,synced:0,retry:0,conflict:0,failed:0,skipped:true};
  await ensureUniversalReviewSchema(env.CONTENT_DB);
- const batchSize=Math.max(1,Math.min(50,Math.trunc(limit)||25)),now=new Date().toISOString();
+ const batchSize=Math.max(1,Math.min(250,Math.trunc(limit)||25)),now=new Date().toISOString();
  const rows=await env.CONTENT_DB.prepare("SELECT id,source_refs_json,question_status,version,source_updated_at,attempts FROM universal_github_sync WHERE status IN ('pending','retry') AND attempts<8 AND next_attempt_at<=? ORDER BY updated_at,id LIMIT ?").bind(now,batchSize).all<{id:string;source_refs_json:string;question_status:"draft"|"review"|"published"|"deleted";version:number;source_updated_at:string;attempts:number}>();
  const items=rows.results||[];
  if(!items.length)return {processed:0,synced:0,retry:0,conflict:0,failed:0};
- const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/universal_admin_questions.json",api="https://api.github.com";
- const headers={authorization:"Bearer "+env.GITHUB_TOKEN,accept:"application/vnd.github+json","content-type":"application/json","x-github-api-version":"2022-11-28","user-agent":"ChakriQ-Status-Sync"};
+ const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/universal_question_statuses.json",api="https://api.github.com";
+ const headers={authorization:"Bearer "+env.GITHUB_TOKEN,accept:"application/vnd.github+json","content-type":"application/json","x-github-api-version":"2022-11-28","user-agent":"ChakriQ-Status-Snapshot-Sync"};
  const defer=async(message:string,permanent=false)=>{
   let retry=0,failed=0;
   for(const item of items){
@@ -1351,50 +1381,52 @@ async function syncUniversalGitHubStatus(env:Env,limit=25){
   }
   return {retry,failed};
  };
- let synced=0,conflict=0,retry=0,failed=0,lastError="";
+ let synced=0,retry=0,failed=0,lastError="";
  for(let attempt=0;attempt<3;attempt++){
   try{
    const fileResponse=await fetch(api+"/repos/"+repo+"/contents/"+path+"?ref=main",{headers});
-   if(!fileResponse.ok)throw Object.assign(new Error("GitHub contents read HTTP "+fileResponse.status+": "+(await fileResponse.text()).slice(0,300)),{status:fileResponse.status});
+   if(!fileResponse.ok)throw Object.assign(new Error("GitHub status snapshot read HTTP "+fileResponse.status+": "+(await fileResponse.text()).slice(0,300)),{status:fileResponse.status});
    const file=await fileResponse.json() as any;
-   if(!file.sha)throw Error("GitHub contents response did not include a file SHA");
+   if(!file.sha)throw Error("GitHub status snapshot response did not include a file SHA");
    let encoded=String(file.content||"");
    if(!encoded.trim()){
     const blobResponse=await fetch(api+"/repos/"+repo+"/git/blobs/"+file.sha,{headers});
-    if(!blobResponse.ok)throw Object.assign(new Error("GitHub blob read HTTP "+blobResponse.status),{status:blobResponse.status});
+    if(!blobResponse.ok)throw Object.assign(new Error("GitHub status snapshot blob read HTTP "+blobResponse.status),{status:blobResponse.status});
     const blob=await blobResponse.json() as any;
-    if(blob.encoding!=="base64"||typeof blob.content!=="string")throw Error("GitHub blob content is not base64");
+    if(blob.encoding!=="base64"||typeof blob.content!=="string")throw Error("GitHub status snapshot blob is not base64");
     encoded=blob.content;
    }
-   const bytes=Uint8Array.from(atob(encoded.replace(/\s/g,"")),c=>c.charCodeAt(0));
-   const original=new TextDecoder().decode(bytes),dataset=JSON.parse(original);
-   const applied=applyUniversalGitHubStatus(dataset,items);
-   const matched=items.filter(item=>applied.appliedIds.has(item.id)),unmatched=items.filter(item=>applied.conflictIds.has(item.id));
-   // Keep the canonical snapshot write compact: pretty-printing thousands of records on every small status batch needlessly burns Worker CPU.\n   const serialized=JSON.stringify(dataset)+"\n";
-   let savedSha=String(file.sha);
-   if(serialized!==original){
-    const encodedBytes=new TextEncoder().encode(serialized);let binary="";
-    for(const byte of encodedBytes)binary+=String.fromCharCode(byte);
-    const put=await fetch(api+"/repos/"+repo+"/contents/"+path,{method:"PUT",headers,body:JSON.stringify({message:"Sync Universal question statuses",content:btoa(binary),sha:file.sha,branch:"main"})});
-    if(!put.ok){
-     const status=put.status,detail=(await put.text()).slice(0,400);
-     if((status===409||status===422)&&attempt<2)continue;
-     throw Object.assign(new Error("GitHub contents write HTTP "+status+": "+detail),{status});
+   const bytes=Uint8Array.from(atob(encoded.replace(/\\s/g,"")),c=>c.charCodeAt(0));
+   const original=new TextDecoder().decode(bytes),snapshot=JSON.parse(original) as UniversalQuestionStatusSnapshot;
+   if(!snapshot||snapshot.schemaVersion!==1||!Array.isArray(snapshot.questionStatuses))throw Error("GitHub status snapshot schema is invalid");
+   const byId=new Map(snapshot.questionStatuses.map(item=>[String(item.id),item]));
+   const syncedItems:any[]=[];
+   for(const item of items){
+    const id=String(item.id||"");
+    if(!/^q_[a-f0-9]{64}$/.test(id))continue;
+    const incoming={id,status:item.question_status,version:Number(item.version)||1,updatedAt:String(item.source_updated_at||now),deleted:item.question_status==="deleted"};
+    const prior=byId.get(id);
+    if(!prior||Number(prior.version||0)<incoming.version||(Number(prior.version||0)===incoming.version&&String(prior.updatedAt||"")<=incoming.updatedAt)){
+     byId.set(id,incoming);
     }
-    const result=await put.json() as any;
-    savedSha=String(result.content?.sha||"");
+    syncedItems.push(item);
    }
-   const syncedAt=new Date().toISOString();
-   for(const item of matched){
+   snapshot.questionStatuses=[...byId.values()].sort((a,b)=>String(a.id).localeCompare(String(b.id)));
+   snapshot.updatedAt=new Date().toISOString();
+   const serialized=JSON.stringify(snapshot)+"\\n",encodedBytes=new TextEncoder().encode(serialized);
+   let binary="";for(const byte of encodedBytes)binary+=String.fromCharCode(byte);
+   const put=await fetch(api+"/repos/"+repo+"/contents/"+path,{method:"PUT",headers,body:JSON.stringify({message:"Sync Universal question status snapshot",content:btoa(binary),sha:file.sha,branch:"main"})});
+   if(!put.ok){
+    const status=put.status,detail=(await put.text()).slice(0,400);
+    if((status===409||status===422)&&attempt<2)continue;
+    throw Object.assign(new Error("GitHub status snapshot write HTTP "+status+": "+detail),{status});
+   }
+   const result=await put.json() as any,savedSha=String(result.content?.sha||""),syncedAt=new Date().toISOString();
+   for(const item of syncedItems){
     await env.CONTENT_DB.prepare("UPDATE universal_github_sync SET status='synced',attempts=attempts+1,last_error=NULL,synced_sha=?,updated_at=? WHERE id=? AND version=?").bind(savedSha,syncedAt,item.id,item.version).run();
     await recordUniversalGitHubReplica(env,item,"synced");
+    synced++;
    }
-   for(const item of unmatched){
-    const message="Question source reference not found in canonical GitHub JSON";
-    await env.CONTENT_DB.prepare("UPDATE universal_github_sync SET status='conflict',last_error=?,updated_at=? WHERE id=? AND version=?").bind(message,syncedAt,item.id,item.version).run();
-    await recordUniversalGitHubReplica(env,item,"conflict",message);
-   }
-   synced+=matched.length;conflict+=unmatched.length;
    break;
   }catch(error){
    lastError=error instanceof Error?error.message:String(error);
@@ -1403,7 +1435,8 @@ async function syncUniversalGitHubStatus(env:Env,limit=25){
    break;
   }
  }
- return {processed:items.length,synced,retry,conflict,failed,lastError:safeSyncError(lastError)};
+ universalQuestionStatusCache=null;
+ return {processed:items.length,synced,retry,conflict:0,failed,lastError:safeSyncError(lastError),snapshot:"universal_question_statuses.json"};
 }
 function universalStatusPayloadIsStale(record:any,payload:any,updatedAt:string,status?:string){
  return !!record&&(String(record.updatedAt||"")!==String(updatedAt||"")||String(record.status||"")!==String(status||record.status||"")||JSON.stringify(record.payload??null)!==JSON.stringify(payload??null));
