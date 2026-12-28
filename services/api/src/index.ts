@@ -132,6 +132,7 @@ async function ensureContentSchema(env:Env){
   await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS dashboard_content_items (collection_name TEXT NOT NULL CHECK(collection_name IN ('modelTests','jobCirculars','notices')), document_id TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('draft','published')), payload_json TEXT NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY(collection_name,document_id))").run();
   await env.CONTENT_DB.prepare("CREATE INDEX IF NOT EXISTS idx_dashboard_content_status ON dashboard_content_items(collection_name,status)").run();
   await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS dashboard_content_sync_state (collection_name TEXT PRIMARY KEY CHECK(collection_name IN ('questions','modelTests','jobCirculars','notices')), complete INTEGER NOT NULL DEFAULT 0, synced_at TEXT NOT NULL, document_count INTEGER NOT NULL DEFAULT 0)").run();
+  await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS dashboard_student_count_cache (id INTEGER PRIMARY KEY CHECK(id=1),total_students INTEGER NOT NULL,updated_at TEXT NOT NULL)").run();
   const syncStateSql=await env.CONTENT_DB.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='dashboard_content_sync_state'").first<{sql:string}>();
   if(syncStateSql?.sql&&!syncStateSql.sql.includes("'questions'")){
    await env.CONTENT_DB.prepare("ALTER TABLE dashboard_content_sync_state RENAME TO dashboard_content_sync_state_legacy").run();
@@ -1007,41 +1008,72 @@ async function adminDashboardStatsRequest(req:Request,env:Env){
  if(!idToken)return respond(req,{success:false,message:"প্রশাসনিক সেশন প্রয়োজন।"},401);
  const actor=await firebaseUser(env,idToken);
  if(!actor?.admin||!(actor.role==="super_admin"||actor.role==="admin"||actor.email==="mainul.ru.ac.bd@gmail.com"))return respond(req,{success:false,message:"Dashboard statistics দেখার অনুমতি নেই।"},403);
- try{
  await ensureContentSchema(env);
- const [questions,nodes,content,questionMirror,unmirroredUniversal]=await Promise.all([
-  env.CONTENT_DB.prepare("SELECT status,COUNT(*) AS total FROM content_questions GROUP BY status").all<any>(),
-  env.CONTENT_DB.prepare("SELECT type,status,COUNT(*) AS total FROM chapter_practice_nodes GROUP BY type,status").all<any>(),
-  env.CONTENT_DB.prepare("SELECT collection_name,status,COUNT(*) AS total FROM dashboard_content_items GROUP BY collection_name,status").all<any>(),
-  env.CONTENT_DB.prepare("SELECT status,COUNT(*) AS total FROM dashboard_question_items GROUP BY status").all<any>(),
-  env.CONTENT_DB.prepare("SELECT u.status,COUNT(*) AS total FROM universal_questions u WHERE NOT EXISTS(SELECT 1 FROM content_questions c WHERE c.id=u.id) AND NOT EXISTS(SELECT 1 FROM dashboard_question_items d WHERE d.document_id=u.id) GROUP BY u.status").all<any>()
- ]);
- const qRows=questions.results||[],nRows=nodes.results||[],cRows=content.results||[],qmRows=questionMirror.results||[],uqRows=unmirroredUniversal.results||[];
- const qCount=(status:string)=>{const row=qRows.find((x:any)=>String(x.status)===status);return row?Number(row.total):null};
- const universalCount=(status:string)=>{const row=uqRows.find((x:any)=>String(x.status)===status);return Number(row?.total||0)};
- const nodeCount=(type:string)=>{const rows=nRows.filter((x:any)=>String(x.type)===type);return rows.reduce((sum:number,x:any)=>sum+Number(x.total||0),0)};
- const synced=(name:string)=>cRows.filter((x:any)=>String(x.collection_name)===name);
- const state=await env.CONTENT_DB.prepare("SELECT collection_name,complete FROM dashboard_content_sync_state").all<any>();
- const complete=(name:string)=>(state.results||[]).some((x:any)=>x.collection_name===name&&Number(x.complete)===1);
- const count=(name:string,status:string)=>{if(!complete(name))return null;const row=synced(name).find((x:any)=>String(x.status)===status);return Number(row?.total||0)};
- const questionMirrorComplete=complete("questions");
- const questionMirrorCount=(status:string)=>{if(!questionMirrorComplete)return null;const row=qmRows.find((x:any)=>String(x.status)===status);return Number(row?.total||0)};
- const stats:any={dashPublishedQuestions:(qCount("published")??0)+universalCount("published"),dashDraftQuestions:(questionMirrorCount("draft")??0)+universalCount("draft"),dashReviewQuestions:(questionMirrorCount("review")??0)+universalCount("review"),dashPublishedTests:count("modelTests","published"),dashDraftTests:count("modelTests","draft"),dashPublishedCirculars:count("jobCirculars","published"),dashDraftCirculars:count("jobCirculars","draft"),dashPublishedNotices:count("notices","published"),dashDraftNotices:count("notices","draft"),dashSubjects:nodeCount("subject"),dashChapters:nodeCount("chapter")};
+ const stats:any={dashPublishedQuestions:null,dashDraftQuestions:null,dashReviewQuestions:null,dashPublishedTests:null,dashDraftTests:null,dashPublishedCirculars:null,dashDraftCirculars:null,dashPublishedNotices:null,dashDraftNotices:null,dashSubjects:null,dashChapters:null,dashStudents:null};
  const unavailable:string[]=[];
- if(!questionMirrorComplete)unavailable.push("প্রশ্নের খসড়া/যাচাই (Universal DB-এর সংখ্যা অন্তর্ভুক্ত; পুরোনো Firebase প্রশ্নের পূর্ণ ব্যাকফিল বাকি)");
- for(const name of ["modelTests","jobCirculars","notices"])if(!complete(name))unavailable.push(name==="modelTests"?"মডেল টেস্ট (পূর্ণ ব্যাকফিল বাকি)":name==="jobCirculars"?"চাকরির বিজ্ঞপ্তি (পূর্ণ ব্যাকফিল বাকি)":"নোটিশ (পূর্ণ ব্যাকফিল বাকি)");
- return respond(req,{success:true,source:"cloudflare-d1",stats,unavailable,message:"D1 mirror সম্পূর্ণ ব্যাকফিল না হওয়া পর্যন্ত অসম্পূর্ণ collection-এর সংখ্যা দেখানো হচ্ছে না।"});
- }catch(error){
-  console.error("DASHBOARD_D1_READ_FAILED",error instanceof Error?error.message:String(error));
-  try{
-   const [dataset,index]=await Promise.all([fetchCanonicalBcsDataset(),githubUniversalIndex()]);
-   const stats:any={dashPublishedQuestions:index.rows.length,dashDraftQuestions:null,dashReviewQuestions:null,dashPublishedTests:null,dashDraftTests:null,dashPublishedCirculars:null,dashDraftCirculars:null,dashPublishedNotices:null,dashDraftNotices:null,dashSubjects:dataset.taxonomy.length,dashChapters:null,sourceLabel:"GitHub JSON"};
-   return respond(req,{success:true,source:"github-json",stats,unavailable:["Draft/Review (D1 status store unavailable)","মডেল টেস্ট, চাকরির বিজ্ঞপ্তি ও নোটিশ (D1 unavailable)","অধ্যায় গণনা (D1 unavailable)"],message:"D1 পড়া যাচ্ছে না; Published প্রশ্নের সংখ্যা GitHub Dataset-এর synchronized status থেকে দেখানো হচ্ছে।"});
-  }catch(fallbackError){
-   console.error("DASHBOARD_GITHUB_FALLBACK_FAILED",fallbackError instanceof Error?fallbackError.message:String(fallbackError));
-   return respond(req,{success:false,message:"Dashboard-এর D1 এবং GitHub JSON fallback তথ্য পাওয়া যায়নি।"},503);
+ try{
+  const urls=["universal_admin_questions.json","universal_question_statuses.json","bcs_preliminary_question_bank.json"];
+  const responses=await Promise.all(urls.map(file=>fetch("https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/"+file,{headers:{accept:"application/json","cache-control":"no-cache"}})));
+  if(responses.some(r=>!r.ok))throw Error("GitHub JSON read failed");
+  const [master,statusSnapshot,subjectDataset]=await Promise.all(responses.map(r=>r.json())) as any[];
+  if(!Array.isArray(master?.questions)||!Array.isArray(statusSnapshot?.questionStatuses)||!Array.isArray(subjectDataset?.taxonomy))throw Error("GitHub JSON schema invalid");
+  const statusById=new Map(statusSnapshot.questionStatuses.map((x:any)=>[String(x.id),x]));
+  for(const record of master.questions){
+   const status=statusById.get(String(record?.id||""));
+   if(!status)continue;
+   const newer=Number(status.version||0)>Number(record.version||0)||(Number(status.version||0)===Number(record.version||0)&&String(status.updatedAt||"")>String(record.updatedAt||""));
+   if(newer){record.status=status.status;record.version=Number(status.version||0);record.updatedAt=status.updatedAt;record.deleted=status.deleted===true||status.status==="deleted";}
   }
+  await ensureUniversalReviewSchema(env.CONTENT_DB);
+  const outstanding=await env.CONTENT_DB.prepare("SELECT COUNT(*) AS total FROM universal_github_sync WHERE status!='synced'").first<any>();
+  if(Number(outstanding?.total||0)===0){
+   const counts:any={published:0,draft:0,review:0};
+   for(const record of master.questions){
+    if(record?.deleted===true)continue;
+    const state=String(record?.status||record?.payload?.status||"").toLowerCase();
+    if(state==="published"||state==="draft"||state==="review")counts[state]++;
+   }
+   stats.dashPublishedQuestions=counts.published;stats.dashDraftQuestions=counts.draft;stats.dashReviewQuestions=counts.review;
+  }else unavailable.push("প্রশ্নের অবস্থা (GitHub Status Sync queue এখনো সম্পূর্ণ হয়নি)");
+  stats.dashSubjects=subjectDataset.taxonomy.length;
+ }catch(error){console.error("DASHBOARD_GITHUB_SOURCE_FAILED",error instanceof Error?error.message:String(error));unavailable.push("প্রশ্ন, বিষয় (GitHub JSON পড়া যায়নি)")}
+ try{
+  const docs=await firestoreListDocuments(env,"modelTests",10000);
+  if(docs.length>=10000)throw Error("FIRESTORE_MODEL_TEST_COUNT_LIMIT_REACHED");
+  stats.dashPublishedTests=docs.filter((doc:any)=>fsString(doc,"status")==="published").length;
+  stats.dashDraftTests=docs.filter((doc:any)=>fsString(doc,"status")==="draft").length;
+ }catch(error){
+  if(isFirestoreAvailabilityError(error)){
+   try{
+    const [rows,state]=await Promise.all([
+     env.CONTENT_DB.prepare("SELECT status,COUNT(*) AS total FROM dashboard_content_items WHERE collection_name='modelTests' GROUP BY status").all<any>(),
+     env.CONTENT_DB.prepare("SELECT complete FROM dashboard_content_sync_state WHERE collection_name='modelTests'").first<any>()
+    ]);
+    if(Number(state?.complete)===1){const list=rows.results||[];stats.dashPublishedTests=Number(list.find((x:any)=>x.status==="published")?.total||0);stats.dashDraftTests=Number(list.find((x:any)=>x.status==="draft")?.total||0)}
+    else unavailable.push("মডেল টেস্ট (Firebase unavailable; D1 Mirror backfill অসম্পূর্ণ)");
+   }catch{unavailable.push("মডেল টেস্ট (Firebase ও D1 fallback অনুপলব্ধ)")}
+  }else unavailable.push("মডেল টেস্ট (Firebase থেকে গণনা করা যায়নি)");
  }
+ try{
+  const sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT||"{}") as any;
+  if(!sa.project_id)throw Error("Firebase project configuration missing");
+  const access=await admin(env),base="https://identitytoolkit.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/accounts";
+  let pageToken="",total=0;
+  do{
+   const url=base+":batchGet?maxResults=1000"+(pageToken?"&nextPageToken="+encodeURIComponent(pageToken):"");
+   const response=await fetch(url,{headers:{authorization:"Bearer "+access}});
+   const payload=await response.json().catch(()=>({})) as any;
+   if(!response.ok)throw Error("FIREBASE_AUTH_COUNT_FAILED:"+response.status);
+   for(const authUser of (Array.isArray(payload.users)?payload.users:[])){let claims:any={};try{claims=JSON.parse(authUser.customAttributes||"{}")}catch{}if(claims.admin!==true)total++}
+   pageToken=String(payload.nextPageToken||"");
+  }while(pageToken);
+  stats.dashStudents=total;
+  await env.CONTENT_DB.prepare("INSERT INTO dashboard_student_count_cache(id,total_students,updated_at) VALUES(1,?,?) ON CONFLICT(id) DO UPDATE SET total_students=excluded.total_students,updated_at=excluded.updated_at").bind(total,new Date().toISOString()).run();
+ }catch(error){
+  try{const cached=await env.CONTENT_DB.prepare("SELECT total_students FROM dashboard_student_count_cache WHERE id=1").first<any>();if(cached&&Number.isFinite(Number(cached.total_students))){stats.dashStudents=Number(cached.total_students);unavailable.push("শিক্ষার্থী (Firebase Auth unavailable; সর্বশেষ যাচাইকৃত D1 cache দেখানো হয়েছে)")}else unavailable.push("শিক্ষার্থী (Firebase Auth unavailable; D1-এ পূর্বের যাচাইকৃত count নেই)")}catch{unavailable.push("শিক্ষার্থী (Firebase Auth ও D1 fallback অনুপলব্ধ)")}
+ }
+ unavailable.push("চাকরির বিজ্ঞপ্তি (GitHub JSON সোর্স পরে যোগ হবে)","নোটিশ (GitHub JSON সোর্স পরে যোগ হবে)","অধ্যায় (পূর্ণাঙ্গ GitHub Chapter Catalog পরে যোগ হবে)");
+ return respond(req,{success:true,source:"github-firebase",sourceLabel:"GitHub · Firebase Authentication · Firebase/D1 Mirror",stats,unavailable,message:"নির্ধারিত সোর্স থেকে তথ্য গণনা করা হয়; অনুপলব্ধ তথ্য 0 না দেখিয়ে ফাঁকা রাখা হয়।"});
 }
 
 async function syncDashboardContentRequest(req:Request,env:Env){
