@@ -2,7 +2,7 @@ export interface UniversalStatusRecord {
  id:string; payload:unknown; status:"draft"|"review"|"published"; version:number;
  updatedAt:string; updatedBy:string; deleted?:boolean;
 }
-type Mutation={id:string;mutationId:string;payload?:unknown;status?:"draft"|"review"|"published";updatedBy?:string;expectedVersion?:number;syncGitHub?:boolean;syncD1?:boolean};
+type Mutation={id:string;mutationId:string;payload?:unknown;status?:"draft"|"review"|"published";updatedBy?:string;expectedVersion?:number;syncGitHub?:boolean;syncD1?:boolean;syncFirebase?:boolean};
 export class UniversalStatusStore {
  private state:DurableObjectState;
  private env:unknown;
@@ -172,9 +172,9 @@ export class UniversalStatusStore {
      const writes:Record<string,unknown>={[this.key(id)]:next,[idemKey]:result,["meta:sequence"]:sequence,["event:"+sequence]:event};
      if(body.syncD1!==false)writes["outbox:d1:"+id]={store:"d1",id,payload:next.payload,status:next.status,deleted:next.deleted===true,syncGitHub:body.syncGitHub!==false,version:next.version,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now};
      if(body.syncGitHub!==false)writes["outbox:github:"+id]={store:"github",id,payload:next.payload,status:next.status,deleted:next.deleted===true,version:next.version,updatedAt:now,updatedBy:next.updatedBy,attempts:0,lastError:"",nextAttemptAt:now};
-     if(next.status==="published"&&!next.deleted)writes["outbox:firebase:"+id]={store:"firebase",id,payload:next.payload,status:"published",deleted:false,version:next.version,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now};
+     if(body.syncFirebase!==false&&next.status==="published"&&!next.deleted)writes["outbox:firebase:"+id]={store:"firebase",id,payload:next.payload,status:"published",deleted:false,version:next.version,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now};
      await storage.put(writes);
-     if(next.status!=="published"||next.deleted)await storage.delete("outbox:firebase:"+id);
+     if(body.syncFirebase===false||next.status!=="published"||next.deleted)await storage.delete("outbox:firebase:"+id);
      return {kind:"saved",result};
     });
     if(outcome.kind==="replayed")return this.out({success:true,replayed:true,...(outcome.result as object)});
