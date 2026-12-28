@@ -108,3 +108,21 @@ The Worker writes practice-attempt topic fields and the live D1 schema contains 
 - Run the authenticated Firebase aggregate field audit before claiming full Firebase↔D1 parity.
 
 No D1 records, schemas, or Worker deployments were changed during this audit.
+
+## Follow-up implementation (2026-12-28)
+
+The Worker now follows Firebase-primary / D1-fallback for the student endpoints below:
+
+- Practice history lists `users/{uid}/practiceAttempts` from Firestore first; on recognized Firestore quota/network/5xx availability failures only, it reads the D1 fallback table. Both paths return the same normalized row shape and an explicit `historyStore`.
+- Student progress aggregates Firestore practice-attempt documents first and falls back to D1 only on recognized availability failures. The response identifies `progressStore`.
+- Bookmark list reads `users/{uid}/bookmarks` from Firestore first. Save uses create-only semantics (it does not attempt a forbidden Firestore update); remove/delete uses the Firestore document delete endpoint. Recognized availability failures use D1 fallback, and responses identify the store. The optional bookmark backfill action now creates missing Firestore documents only and leaves existing Firebase documents untouched.
+- A shared Firestore collection reader follows `nextPageToken` and normalizes Firestore timestamp values for history/progress/bookmark responses.
+- Regression tests cover Firebase-first source selection, D1 fallback branches, bookmark create/delete handling, and collection pagination. The audit workflow now runs these tests when Worker or test files change.
+
+### Remaining validation blockers
+
+- CI must pass on the updated branch; a source-level regression test is not a live Firestore/D1 integration test.
+- Authenticated Firebase data/field audit still requires a valid service-account-backed workflow or a safe user-run audit. Do not request or store a raw access token in chat.
+- D1 currently has no published Model Test definitions. Do not mark the Model Test fallback complete or merge/deploy until actual Firebase Model Test definitions are checked, additively synced, and every referenced question ID is verified against the full canonical GitHub MCQ dataset.
+- Existing Firebase and D1 records were not bulk modified by this code change. No Worker deployment or PR merge was performed.
+
