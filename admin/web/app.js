@@ -1468,27 +1468,23 @@ async function loadAdminOverview(){
  const ids=["dashPublishedQuestions","dashDraftQuestions","dashReviewQuestions","dashPublishedTests","dashDraftTests","dashPublishedCirculars","dashDraftCirculars","dashPublishedNotices","dashDraftNotices","dashSubjects","dashChapters","dashStudents"];
  const stamp=$("#dashboardUpdatedAt"),refresh=$("#refreshDashboard");
  if(refresh)refresh.disabled=true;
- if(stamp)stamp.textContent="Database থেকে সর্বশেষ তথ্য আনা হচ্ছে…";
+ if(stamp)stamp.textContent="নির্ধারিত সোর্স থেকে সর্বশেষ তথ্য আনা হচ্ছে…";
  ids.forEach(id=>{const n=$("#"+id);if(n)n.textContent="…"});
- const values=Object.fromEntries(ids.map(id=>[id,null]));let failure="";
+ const values=Object.fromEntries(ids.map(id=>[id,null]));
  try{
-  let stats=await dashboardStatsApi();
-  if(!dashboardBackfillAttempted&&["dashPublishedTests","dashDraftTests","dashPublishedCirculars","dashDraftCirculars","dashPublishedNotices","dashDraftNotices"].some(id=>stats[id]===null||stats[id]===undefined)){
-   dashboardBackfillAttempted=true;
-   try{await backfillDashboardContentApi();stats=await dashboardStatsApi()}catch(backfillError){failure="D1 পূর্ণ ব্যাকফিল হয়নি: "+(backfillError.message||backfillError)}
-  }
-  const students=await countAllStudents().catch(e=>{failure+=(failure?" · ":"")+"শিক্ষার্থী: "+(e.message||e);return null});
-  Object.assign(values,stats);values.dashStudents=students;
+  const stats=await dashboardStatsApi();
+  Object.assign(values,stats);
   ids.forEach(id=>{const n=$("#"+id);if(n)n.textContent=values[id]===null||values[id]===undefined?"—":Number(values[id]).toLocaleString("bn-BD")});
   const pendingIds=["dashDraftQuestions","dashReviewQuestions","dashDraftTests","dashDraftCirculars","dashDraftNotices"],pendingNode=$("#dashPending");
   if(pendingNode)pendingNode.textContent=pendingIds.every(id=>values[id]!==null&&values[id]!==undefined)?pendingIds.reduce((sum,id)=>sum+Number(values[id]),0).toLocaleString("bn-BD"):"—";
   const missing=ids.filter(id=>values[id]===null||values[id]===undefined).length,unavailable=stats.unavailable||[];
-  if(stamp)stamp.textContent=(missing?"আংশিক তথ্য · "+missing+"টি হিসাব D1-এ নেই":"সব হিসাব আপডেট হয়েছে")+" · উৎস: "+(stats.sourceLabel||"Cloudflare D1")+(unavailable.length?" · অনুপলব্ধ: "+unavailable.join(", "):"")+(failure?" · "+failure:"")+" · সর্বশেষ: "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date());
+  if(stamp)stamp.textContent=(missing?"আংশিক তথ্য · "+missing+"টি হিসাব অনুপলব্ধ":"সব হিসাব আপডেট হয়েছে")+" · উৎস: "+(stats.sourceLabel||"GitHub · Firebase Authentication · Firebase/D1 Mirror")+(unavailable.length?" · অনুপলব্ধ: "+unavailable.join(", "):"")+" · সর্বশেষ: "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date());
  }catch(e){
   ids.forEach(id=>{const n=$("#"+id);if(n)n.textContent="—"});
   if(stamp)stamp.textContent="Dashboard statistics পাওয়া যায়নি: "+(e.message||e)+" · সর্বশেষ: "+new Intl.DateTimeFormat("bn-BD",{dateStyle:"medium",timeStyle:"short"}).format(new Date());
  }finally{if(refresh)refresh.disabled=false;loadProgressRecoveryStats()}
 }
+
 $("#refreshDashboard")?.addEventListener("click",loadAdminOverview);
 function reportCard(label,value,description){
  return '<article class="overview-card report-card"><div><small>'+esc(label)+'</small><h3>'+(value===null?"—":Number(value).toLocaleString("bn-BD"))+'</h3><p>'+esc(description)+'</p></div></article>';
