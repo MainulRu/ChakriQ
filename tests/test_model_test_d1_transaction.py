@@ -1,0 +1,96 @@
+import pathlib
+import re
+import sqlite3
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+WORKER = ROOT / "services" / "api" / "src" / "index.ts"
+
+
+def extract_sql(variable):
+    source = WORKER.read_text(encoding="utf-8")
+    match = re.search(r'prepare\("([^"]+)"\)\.bind', source)
+    # Select by the unique SQL marker rather than line numbers.
+    if variable == "insert":
+        marker = 'INSERT INTO model_test_attempts'
+    else:
+        marker = 'UPDATE model_test_sessions SET submitted_at'
+    start = source.index('prepare("', source.index("async function saveD1ModelAttempt"))
+    candidates = re.findall(r'prepare\("([^"]+)"\)\.bind', source[source.index("async function saveD1ModelAttempt"):source.index("function modelResultFields")])
+    selected = next((sql for sql in candidates if marker in sql), None)
+    if selected is None:
+        raise AssertionError(f"Worker SQL not found: {marker}")
+    return selected
+
+
+class ModelTestD1TransactionTests(unittest.TestCase):
+    def setUp(self):
+        self.db = sqlite3.connect(":memory:")
+        self.db.executescript("""
+          CREATE TABLE model_test_sessions (
+            uid TEXT NOT NULL, test_id TEXT NOT NULL, submitted_at TEXT,
+            PRIMARY KEY(uid, test_id)
+          );
+          CREATE TABLE model_test_attempts (
+            uid TEXT NOT NULL, test_id TEXT NOT NULL, result_json TEXT NOT NULL,
+            submitted_at TEXT NOT NULL, PRIMARY KEY(uid, test_id)
+          );
+          INSERT INTO model_test_sessions(uid,test_id,submitted_at)
+          VALUES('student-1','test-1',NULL);
+        """)
+        self.insert = extract_sql("insert")
+        self.update = extract_sql("update")
+
+    def tearDown(self):
+        self.db.close()
+
+    def batch(self, timestamp):
+        # SQLite transaction models D1 batch atomicity; statements are read
+        # verbatim from the Worker to prevent the test drifting from its SQL.
+        with self.db:
+            inserted = self.db.execute(
+                self.insert,
+                ("student-1", "test-1", '{"score":1}', timestamp, "student-1", "test-1")
+            ).rowcount
+            updated = self.db.execute(
+                self.update,
+                (timestamp, "student-1", "test-1", "student-1", "test-1", timestamp)
+            ).rowcount
+        return inserted, updated
+
+    def test_first_submission_persists_result_and_closes_session(self):
+        self.assertEqual(self.batch("2026-12-28T10:00:00Z"), (1, 1))
+        self.assertEqual(self.db.execute("SELECT count(*) FROM model_test_attempts").fetchone()[0], 1)
+        self.assertEqual(self.db.execute("SELECT submitted_at FROM model_test_sessions").fetchone()[0],
+                         "2026-12-28T10:00:00Z")
+
+    def test_duplicate_submission_is_rejected_without_new_result(self):
+        self.assertEqual(self.batch("2026-12-28T10:00:00Z"), (1, 1))
+        self.assertEqual(self.batch("2026-12-28T10:01:00Z"), (0, 0))
+        self.assertEqual(self.db.execute("SELECT count(*) FROM model_test_attempts").fetchone()[0], 1)
+
+    def test_missing_or_already_submitted_session_cannot_create_result(self):
+        self.db.execute("UPDATE model_test_sessions SET submitted_at='earlier'")
+        self.db.commit()
+        self.assertEqual(self.batch("2026-12-28T10:02:00Z"), (0, 0))
+        self.assertEqual(self.db.execute("SELECT count(*) FROM model_test_attempts").fetchone()[0], 0)
+
+    def test_sql_failure_rolls_back_both_statements(self):
+        with self.assertRaises(sqlite3.IntegrityError):
+            with self.db:
+                self.db.execute(
+                    self.insert,
+                    ("student-1", "test-1", '{"score":1}', "2026-12-28T10:03:00Z",
+                     "student-1", "test-1")
+                )
+                # Force an error after the first statement has inserted.
+                self.db.execute(
+                    "INSERT INTO model_test_attempts(uid,test_id,result_json,submitted_at) VALUES(?,?,?,?)",
+                    ("student-1", "test-1", '{"score":2}', "2026-12-28T10:03:01Z")
+                )
+        self.assertEqual(self.db.execute("SELECT count(*) FROM model_test_attempts").fetchone()[0], 0)
+        self.assertIsNone(self.db.execute("SELECT submitted_at FROM model_test_sessions").fetchone()[0])
+
+
+if __name__ == "__main__":
+    unittest.main()
