@@ -10,6 +10,8 @@ on:
     branches: [audit/firebase-student-app-fields]
     paths:
       - 'tools/audit-firebase-student-fields.mjs'
+      - 'services/api/src/index.ts'
+      - 'tests/test_model_test_d1_transaction.py'
       - '.github/workflows/audit-firebase-student-fields.yml'
 permissions:
   contents: read
