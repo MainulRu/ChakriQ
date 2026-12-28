@@ -2007,17 +2007,29 @@ async function universalReviewRequest(req:Request,env:Env){
  }
  if(b.action==="publishDraft"){
   const id=String(b.id||"");
-  if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্ন ID সঠিক নয়।"},400);
-  const row=await readUniversalAdminQuestion(env,id,["draft","review"]);
-  if(!row)return respond(req,{success:false,message:"Draft প্রশ্নটি পাওয়া যায়নি বা ইতিমধ্যে প্রকাশিত।"},404);
-  let payload:any;try{payload=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
-  let currentVersion=0,currentStatus=row.status==="review"?"review":"draft";
+  if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্নের ID সঠিক নয়।"},400);
+  let row:any=null,currentRecord:any=null;
   if(env.UNIVERSAL_STATUS){
    try{
-    let current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
-    if(!current.record){
-     current=await ensureUniversalStatusRecord(env,id,payload,currentStatus,row.updated_at||new Date().toISOString(),actor.uid);
-    }
+    const current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
+    currentRecord=current.record||null;
+   }catch(error){
+    console.error("Universal publish status read failed",id,error);
+    return respond(req,{success:false,message:"Status Store থেকে সর্বশেষ প্রশ্নের সংস্করণ পড়া যায়নি। আবার চেষ্টা করুন।"},503);
+   }
+  }
+  if(currentRecord&&!currentRecord.deleted&&["draft","review"].includes(String(currentRecord.status))){
+   row={id,payload_json:JSON.stringify(currentRecord.payload??{}),status:currentRecord.status,updated_at:String(currentRecord.updatedAt||"")};
+  }else if(!currentRecord){
+   row=await readUniversalAdminQuestion(env,id,["draft","review"]);
+  }
+  if(!row)return respond(req,{success:false,message:"Draft প্রশ্নটি পাওয়া যায়নি বা ইতিমধ্যে প্রকাশিত।"},404);
+  let payload:any;try{payload=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
+  let currentVersion=Number(currentRecord?.version||0),currentStatus=String(currentRecord?.status||row.status||"draft");
+  if(env.UNIVERSAL_STATUS){
+   try{
+    let current=currentRecord?{record:currentRecord}:null;
+    if(!current?.record)current=await ensureUniversalStatusRecord(env,id,payload,currentStatus as any,row.updated_at||new Date().toISOString(),actor.uid);
     if(!current?.record||current.record.deleted)return respond(req,{success:false,message:"Status Store-এ প্রশ্নটি পাওয়া যায়নি। তালিকা রিফ্রেশ করুন।"},409);
     currentStatus=String(current.record.status||currentStatus);
     if(currentStatus==="published")return respond(req,{success:false,message:"প্রশ্নটি ইতিমধ্যে প্রকাশিত হয়েছে।"},409);
@@ -2037,7 +2049,7 @@ async function universalReviewRequest(req:Request,env:Env){
   let publishedAt=new Date().toISOString();
   if(env.UNIVERSAL_STATUS){
    try{
-    const saved=await universalStatusCall(env,"/status","POST",{id,status:"published",mutationId:crypto.randomUUID(),expectedVersion:currentVersion,updatedBy:actor.uid,syncD1:false});
+    const saved=await universalStatusCall(env,"/status","POST",{id,status:"published",mutationId:crypto.randomUUID(),expectedVersion:currentVersion,updatedBy:actor.uid,syncD1:true});
     publishedAt=String(saved.record?.updatedAt||publishedAt);
    }catch(error){
     console.error("Universal publish status store failed",id,error);
@@ -2046,11 +2058,10 @@ async function universalReviewRequest(req:Request,env:Env){
     return respond(req,{success:false,message:"Status Store-এ প্রকাশের অবস্থা সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন; D1 status অপরিবর্তিত রাখা হয়েছে।"},503);
    }
   }
-  try{await env.CONTENT_DB.prepare("UPDATE universal_questions SET payload_json=?,status='published',updated_at=? WHERE id=? AND status IN ('draft','review')").bind(JSON.stringify(payload),publishedAt,id).run()}catch(error){console.error("Universal publish D1 mirror deferred",id,error)}
-  try{await enqueueUniversalGitHubStatus(env,id,"published",publishedAt,payload)}catch(error){console.error("Universal publish GitHub enqueue deferred",id,error)}
-  // Firebase mirroring is handled by the scheduled Durable Object outbox worker.
-  // Do not run the GitHub backfill/rebuild and Firestore writes in the publish request.
-  return respond(req,{success:true,id,status:"published",firebaseSync:{status:"queued"}});
+  // D1, GitHub, and Firebase replicas are queued atomically by the Durable Object
+  // status mutation and reconciled by scheduled outbox workers.
+  return respond(req,{success:true,id,status:"published",firebaseSync:{status:"queued"},replicas:{d1:"queued",github:"queued"}});
+
  }
  if(b.action==="decide"){
   const reviewId=String(b.id||""),decision=String(b.decision||""),correctedQuestion=b.correctedQuestion||null;
