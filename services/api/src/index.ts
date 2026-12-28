@@ -1927,7 +1927,7 @@ async function universalStatusDiagnosticsRequest(req:Request,env:Env){
    const durableObject={recordCount:0,fields:{} as Record<string,{occurrences:number;types:Record<string,number>}>};
    let cursor="",pages=0;
    do{
-    const page=await universalStatusCall(env,"/records?limit=100&status=draft,review,published"+(cursor?"&after="+encodeURIComponent(cursor):""));
+    const page=await universalStatusCall(env,"/records?limit=1000&status=draft,review,published"+(cursor?"&after="+encodeURIComponent(cursor):""));
     if(!Array.isArray(page.items))throw new Error("DO_RECORD_EXPORT_INVALID");
     for(const record of page.items){durableObject.recordCount++;if(record.payload&&typeof record.payload==="object")fieldAudit(durableObject.fields,"payload",record.payload)}
     cursor=String(page.nextCursor||"");pages++;
