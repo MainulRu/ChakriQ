@@ -2011,25 +2011,42 @@ async function universalReviewRequest(req:Request,env:Env){
   const row=await readUniversalAdminQuestion(env,id,["draft","review"]);
   if(!row)return respond(req,{success:false,message:"Draft প্রশ্নটি পাওয়া যায়নি বা ইতিমধ্যে প্রকাশিত।"},404);
   let payload:any;try{payload=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
+  let currentVersion=0,currentStatus=row.status==="review"?"review":"draft";
+  if(env.UNIVERSAL_STATUS){
+   try{
+    let current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
+    if(!current.record){
+     current=await ensureUniversalStatusRecord(env,id,payload,currentStatus,row.updated_at||new Date().toISOString(),actor.uid);
+    }
+    if(!current?.record||current.record.deleted)return respond(req,{success:false,message:"Status Store-এ প্রশ্নটি পাওয়া যায়নি। তালিকা রিফ্রেশ করুন।"},409);
+    currentStatus=String(current.record.status||currentStatus);
+    if(currentStatus==="published")return respond(req,{success:false,message:"প্রশ্নটি ইতিমধ্যে প্রকাশিত হয়েছে।"},409);
+    if(!["draft","review"].includes(currentStatus))return respond(req,{success:false,message:"প্রশ্নটির বর্তমান অবস্থা প্রকাশের উপযোগী নয়।"},409);
+    if(current.record.payload&&typeof current.record.payload==="object")payload=current.record.payload;
+    currentVersion=Number(current.record.version||0);
+   }catch(error){
+    console.error("Universal publish status read failed",id,error);
+    return respond(req,{success:false,message:"Status Store থেকে সর্বশেষ প্রশ্নের সংস্করণ পড়া যায়নি। আবার চেষ্টা করুন।"},503);
+   }
+  }
   const options=payload?.options||{};
   const hasQuestionText=!!String(payload?.question||payload?.questionText||"").trim(),hasQuestionImage=Array.isArray(payload?.questionImages)&&payload.questionImages.some((image:any)=>String(image||"").trim());
   if((!hasQuestionText&&!hasQuestionImage)||!String(payload?.subjectId||"").trim()||!["A","B","C","D"].includes(String(payload?.answer||""))||!["A","B","C","D"].every(k=>String(options[k]||"").trim())){
    return respond(req,{success:false,message:"প্রশ্ন, বিষয়, চারটি অপশন ও সঠিক উত্তর যাচাই না হওয়া পর্যন্ত প্রকাশ করা যাবে না।"},422);
   }
-  const publishedAt=new Date().toISOString();
+  let publishedAt=new Date().toISOString();
   if(env.UNIVERSAL_STATUS){
    try{
-    const current=await ensureUniversalStatusRecord(env,id,payload,row.status==="review"?"review":"draft",row.updated_at||publishedAt,actor.uid);
-    if(universalStatusPayloadIsStale(current?.record,payload,row.updated_at))return respond(req,{success:false,message:"Status Store-এ প্রশ্নটির নতুন সংস্করণ আছে। তালিকা রিফ্রেশ করে আবার প্রকাশ করুন।"},409);
-    const currentStatus=["draft","review","published"].includes(String(current?.record?.status))?current.record.status:(row.status==="review"?"review":"draft");
-    const refreshed=await universalStatusCall(env,"/record","POST",{id,payload,status:currentStatus,mutationId:crypto.randomUUID(),expectedVersion:Number(current?.record?.version||0),updatedBy:actor.uid,syncD1:false});
-    if(refreshed.record?.status!=="published")await universalStatusCall(env,"/status","POST",{id,status:"published",mutationId:crypto.randomUUID(),expectedVersion:Number(refreshed.record?.version||0),updatedBy:actor.uid,syncD1:false});
+    const saved=await universalStatusCall(env,"/status","POST",{id,status:"published",mutationId:crypto.randomUUID(),expectedVersion:currentVersion,updatedBy:actor.uid,syncD1:false});
+    publishedAt=String(saved.record?.updatedAt||publishedAt);
    }catch(error){
     console.error("Universal publish status store failed",id,error);
+    const message=error instanceof Error?error.message:"";
+    if(/VERSION_CONFLICT|409/.test(message))return respond(req,{success:false,message:"প্রশ্নটির সংস্করণ একই সময়ে পরিবর্তিত হয়েছে। তালিকা রিফ্রেশ করে আবার প্রকাশ করুন।"},409);
     return respond(req,{success:false,message:"Status Store-এ প্রকাশের অবস্থা সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন; D1 status অপরিবর্তিত রাখা হয়েছে।"},503);
    }
   }
-  try{await env.CONTENT_DB.prepare("UPDATE universal_questions SET status='published',updated_at=? WHERE id=? AND status IN ('draft','review')").bind(publishedAt,id).run()}catch(error){console.error("Universal publish D1 mirror deferred",id,error)}
+  try{await env.CONTENT_DB.prepare("UPDATE universal_questions SET payload_json=?,status='published',updated_at=? WHERE id=? AND status IN ('draft','review')").bind(JSON.stringify(payload),publishedAt,id).run()}catch(error){console.error("Universal publish D1 mirror deferred",id,error)}
   try{await enqueueUniversalGitHubStatus(env,id,"published",publishedAt,payload)}catch(error){console.error("Universal publish GitHub enqueue deferred",id,error)}
   let firebaseSync:any={status:"pending"};
   try{firebaseSync=await syncUniversalPublishedToFirebase(env,1)}catch(error){console.error("Universal Firebase sync deferred",id,error);firebaseSync={status:"pending",message:error instanceof Error?error.message:String(error)}}
