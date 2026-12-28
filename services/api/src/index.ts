@@ -1371,7 +1371,7 @@ async function syncUniversalGitHubStatus(env:Env,limit=25){
  if(!env.GITHUB_TOKEN)return {processed:0,synced:0,retry:0,conflict:0,failed:0,skipped:true};
  await ensureUniversalReviewSchema(env.CONTENT_DB);
  const batchSize=Math.max(1,Math.min(250,Math.trunc(limit)||25)),now=new Date().toISOString();
- const rows=await env.CONTENT_DB.prepare("SELECT id,source_refs_json,question_status,version,source_updated_at,attempts FROM universal_github_sync WHERE status IN ('pending','retry') AND attempts<8 AND next_attempt_at<=? ORDER BY updated_at,id LIMIT ?").bind(now,batchSize).all<{id:string;source_refs_json:string;question_status:"draft"|"review"|"published"|"deleted";version:number;source_updated_at:string;attempts:number}>();
+ const rows=await env.CONTENT_DB.prepare("SELECT id,source_refs_json,question_status,version,source_updated_at,attempts FROM universal_github_sync WHERE status IN ('pending','retry') AND attempts<8 AND next_attempt_at<=? ORDER BY CASE question_status WHEN 'published' THEN 0 WHEN 'deleted' THEN 1 WHEN 'review' THEN 2 ELSE 3 END,updated_at,id LIMIT ?").bind(now,batchSize).all<{id:string;source_refs_json:string;question_status:"draft"|"review"|"published"|"deleted";version:number;source_updated_at:string;attempts:number}>();
  const items=rows.results||[];
  if(!items.length)return {processed:0,synced:0,retry:0,conflict:0,failed:0};
  const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/universal_question_statuses.json",api="https://api.github.com";
@@ -2279,7 +2279,7 @@ export default {
   // budget while the legacy status queue is being drained.
   if(cron==="* * * * *"){
    ctx.waitUntil((async()=>{
-    try{const result=await syncUniversalGitHubStatus(env,10);console.log("Scheduled canonical GitHub status sync (10-item batch)",JSON.stringify(result))}
+    try{const result=await syncUniversalGitHubStatus(env,25);console.log("Scheduled canonical GitHub status sync (10-item batch)",JSON.stringify(result))}
     catch(error){console.error("Scheduled canonical GitHub status sync deferred",error instanceof Error?error.message:String(error))}
    })());
    return;
