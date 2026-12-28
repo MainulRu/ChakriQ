@@ -1809,7 +1809,7 @@ async function universalReviewRequest(req:Request,env:Env){
  const b=await body(req);
  const action=String(b.action||"");
  if(!canPerformUniversalReviewAction(actor,action))return respond(req,{success:false,message:"এই কাজটি করার জন্য আপনার নির্দিষ্ট Role Permission নেই।"},403);
- if(!["list","listPublished","decide","listDrafts","backfillStatusStore","setStatus","retryStatusMirror","retryFirebaseSync","retryReviewGitHubSync","updateDraft","deleteDraft","verifyDraft","verifyPublished","publishDraft","createPublished","updatePublished","reviewPublished","deletePublished"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
+ if(!["list","listPublished","decide","listDrafts","backfillStatusStore","setStatus","syncStatus","retryStatusMirror","retryGitHubSync","retryFirebaseSync","retryReviewGitHubSync","updateDraft","deleteDraft","verifyDraft","verifyPublished","publishDraft","createPublished","updatePublished","reviewPublished","deletePublished"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
  const {decideReviewItem}=await import("../../../database/universal/review-service.mjs");
  const authorize=async()=>canPerformUniversalReviewAction(actor,action);
  if(b.action==="list"){
@@ -2131,23 +2131,21 @@ async function universalReviewRequest(req:Request,env:Env){
   }catch(error){console.error("Universal GitHub Review decision failed",reviewId,error);return respond(req,{success:false,message:"GitHub Status Store-এ Review সিদ্ধান্ত সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
  }
  if(b.action==="syncStatus"){
-  const [firebaseState,githubCounts,githubErrors,reviewGitHubState]=await Promise.all([
+  const [firebaseState,questionStatuses,reviewGitHubState]=await Promise.all([
    env.UNIVERSAL_STATUS?universalStatusCall(env,"/firebase-outbox/status"):Promise.resolve({counts:{pending:0,failed:0},issues:[],backfillComplete:false}),
-   env.CONTENT_DB.prepare("SELECT status,COUNT(*) AS count FROM universal_github_sync GROUP BY status").all<{status:string,count:number}>(),
-   env.CONTENT_DB.prepare("SELECT id,status,attempts,last_error,next_attempt_at,updated_at FROM universal_github_sync WHERE status IN ('retry','failed','conflict') OR last_error IS NOT NULL ORDER BY CASE status WHEN 'failed' THEN 0 WHEN 'conflict' THEN 1 ELSE 2 END,updated_at DESC LIMIT 10").all<any>(),
+   readUniversalQuestionStatusSnapshot(),
    env.UNIVERSAL_STATUS?universalStatusCall(env,"/github-review-outbox/status"):Promise.resolve({counts:{pending:0,retry:0},issues:[],total:0})
   ]);
-  let statusStore:any={configured:!!env.UNIVERSAL_STATUS,pendingD1Mirror:null,items:[]};
-  if(env.UNIVERSAL_STATUS){try{const queue=await universalStatusCall(env,"/outbox?limit=100"),items=queue.items||[];statusStore.pendingD1Mirror=items.length;statusStore.sampleLimit=100;statusStore.items=items.slice(0,10).map((x:any)=>({id:String(x.id||""),version:Number(x.version||0),attempts:Number(x.attempts||0),lastError:safeSyncError(x.lastError||x.error||""),updatedAt:String(x.updatedAt||"")}))}catch(error){statusStore.error=safeSyncError(error instanceof Error?error.message:String(error))}}
-  const githubState=await env.CONTENT_DB.prepare("SELECT complete,cursor FROM universal_github_sync_state WHERE id=1").first<{complete:number;cursor:string}>();
-  const toIssues=(rows:any[])=>rows.map((x:any)=>({id:String(x.id||""),status:String(x.status||""),attempts:Number(x.attempts||0),error:safeSyncError(x.last_error||""),nextAttemptAt:String(x.next_attempt_at||""),updatedAt:String(x.updated_at||"")}));
-  const githubSync={counts:Object.fromEntries((githubCounts.results||[]).map(x=>[x.status,Number(x.count)])),backfillComplete:!!githubState?.complete,issues:toIssues(githubErrors.results||[])};
+  const questionStatusCounts:Record<string,number>={draft:0,review:0,published:0,deleted:0};
+  for(const item of questionStatuses.questionStatuses||[])questionStatusCounts[item.status]=(questionStatusCounts[item.status]||0)+1;
+  const statusStore:any={configured:true,source:"GitHub question status snapshot",pendingD1Mirror:0,d1Mirror:"disabled"};
+  const githubSync={source:"GitHub direct write",counts:{pending:0,synced:questionStatuses.questionStatuses.length,retry:0,failed:0},questionStatusCounts,backfillComplete:true,issues:[]};
   const firebaseSync={counts:firebaseState.counts||{pending:0,failed:0},issues:(firebaseState.issues||[]).map((x:any)=>({...x,error:safeSyncError(x.error||"")})),source:"Durable Object outbox",backfillComplete:firebaseState.backfillComplete===true};
   const reviewGitHubSync={counts:reviewGitHubState.counts||{pending:0,retry:0},issues:(reviewGitHubState.issues||[]).map((x:any)=>({...x,error:safeSyncError(x.error||"")})),total:Number(reviewGitHubState.total||0)};
   return respond(req,{success:true,counts:firebaseSync.counts,firebaseSync,statusStore,githubSync,reviewGitHubSync});
  }
  if(b.action==="retryStatusMirror"||b.action==="retryGitHubSync"){
-  return respond(req,{success:false,message:"MCQ Status এখন সরাসরি GitHub-এ সংরক্ষিত হয়। D1 Status Sync বন্ধ করা হয়েছে; এই পুরোনো Retry Queue আর ব্যবহার করা হয় না।"},410);
+  return respond(req,{success:true,disabled:true,processed:0,synced:0,statusStore:"GitHub direct",d1Sync:"disabled",message:"MCQ Status সরাসরি GitHub-এ সংরক্ষিত হয়; পুরোনো D1 Sync Queue ব্যবহার করা হয় না।"});
  }
  if(b.action==="retryReviewGitHubSync"){
   if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"Review Queue Sync Store চালু নেই।"},503);
