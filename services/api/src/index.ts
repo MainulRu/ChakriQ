@@ -1897,8 +1897,8 @@ async function universalReviewRequest(req:Request,env:Env){
     if(universalStatusPayloadIsStale(current?.record,prior,row.updated_at,"published"))return respond(req,{success:false,message:"প্রশ্নের নতুন সংস্করণ আছে। রিফ্রেশ করুন।"},409);
    }
    const status=action==="reviewPublished"?"review":"published",mutationId=crypto.randomUUID(),expectedVersion=Number(current?.record?.version||0);
-   if(action==="deletePublished")await universalStatusCall(env,"/delete","POST",{id,mutationId,expectedVersion,updatedBy:actor.uid,syncD1:false});
-   else await universalStatusCall(env,"/record","POST",{id,payload:{...payload,status},status,mutationId,expectedVersion,updatedBy:actor.uid,syncD1:false});
+   if(action==="deletePublished")await universalStatusCall(env,"/delete","POST",{id,mutationId,expectedVersion,updatedBy:actor.uid,syncD1:false,syncFirebase:false});
+   else await universalStatusCall(env,"/record","POST",{id,payload:{...payload,status},status,mutationId,expectedVersion,updatedBy:actor.uid,syncD1:false,syncFirebase:false});
    return respond(req,{success:true,id,status:action==="deletePublished"?"deleted":status,githubSync:"queued"});
   }catch(error){console.error("GitHub published mutation failed",id,error);return respond(req,{success:false,message:"GitHub পরিবর্তন সংরক্ষণ করা যায়নি। রিফ্রেশ করে আবার চেষ্টা করুন।"},503)}
  }
