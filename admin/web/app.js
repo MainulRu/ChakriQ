@@ -414,47 +414,13 @@ function fillCombinedReviewFilters(){
  fill("#reviewSubjectFilter",subjectValues,"সব বিষয়");fill("#reviewExamFilter",examValues,"সব পরীক্ষা");fill("#reviewYearFilter",yearValues,"সব সাল");fill("#reviewSetFilter",setValues,"সব সেট");
 }
 async function loadReview(reset=true){
- const version=++reviewLoadVersion;
  if(!user)return;
- const list=$("#reviewList");if(reset)list.textContent="সব খসড়া ও পর্যালোচনার প্রশ্ন আনা হচ্ছে…";
- try{
-  const snap=await db.collection("questions").where("status","in",["draft","review"]).orderBy(firebase.firestore.FieldPath.documentId()).get();
-  if(version!==reviewLoadVersion)return;
-  if(!snap.size){
-   $("#draftCount").textContent="০";if($("#dashPending"))$("#dashPending").textContent="০";
-   reviewExamGroups=[];reviewFilteredItems=[];fillCombinedReviewFilters();renderReviewPage();return;
-  }
-  // Populate filters from question documents before loading separate answer docs.
-  const subjectValues=new Set(),examValues=new Set(),yearValues=new Set(),setValues=new Set();
-  const filterRows=snap.docs.map(d=>{
-   const q=d.data()||{},appearances=adminQuestionAppearances(q);
-   const subject=clean(q.subject||adminSubjectLabels[String(q.subjectId||"")]||q.subjectId||"");
-   if(subject)subjectValues.add(subject);
-   const allAppearances=appearances.length?appearances:[{name:q.examName||q.chapter||"পরীক্ষার নাম নেই",year:q.examYear||"",stage:"",set:"",categoryId:q.examCategory||""}];
-   allAppearances.forEach(e=>{if(e.name)examValues.add(clean(e.name));if(e.year)yearValues.add(String(e.year));if(e.set)setValues.add(clean(e.set))});
-   return {q,appearances,subject,allAppearances};
-  });
-  const fillReviewFilter=(sel,values,label)=>{const el=$(sel);if(!el)return;const old=el.value;el.innerHTML='<option value="">'+label+'</option>'+[...values].filter(Boolean).sort((a,b)=>a.localeCompare(b,"bn",{numeric:true})).map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");if([...el.options].some(o=>o.value===old))el.value=old};
-  fillReviewFilter("#reviewSubjectFilter",subjectValues,"সব বিষয়");
-  fillReviewFilter("#reviewExamFilter",examValues,"সব পরীক্ষা");
-  fillReviewFilter("#reviewYearFilter",yearValues,"সব সাল");
-  fillReviewFilter("#reviewSetFilter",setValues,"সব সেট");
-  if(version!==reviewLoadVersion)return;
-  const answers=await Promise.all(snap.docs.map(d=>db.collection("questionAnswers").doc(d.id).get().catch(()=>null)));
-  const groups=new Map();
-  if(version!==reviewLoadVersion)return;
-  snap.docs.forEach((d,i)=>{
-   const {q,appearances,subject,allAppearances}=filterRows[i];
-   const e=q.exam||appearances[0]||{},title=clean(e.name||q.examName||q.chapter)||"পরীক্ষার নাম নেই",category=clean(e.categoryId||q.examCategory||""),year=String(e.year||q.examYear||""),stage=clean(e.stage||""),set=clean(e.set||""),key=[title,year,stage,set,category].join("|").toLocaleLowerCase();
-   if(!groups.has(key))groups.set(key,{key,title,year,stage,set,category,items:[]});
-   const a=answers[i],answer=a?.exists?a.data().correctOptionKey:"";
-   const valid=!!(q.questionText?.trim()&&q.subjectId?.trim()&&q.chapter?.trim()&&["A","B","C","D"].every(k=>typeof q.options?.[k]==="string"&&q.options[k].trim())&&a?.exists&&["A","B","C","D"].includes(answer));
-   groups.get(key).items.push({id:d.id,ref:d.ref,q,answer,structurallyValid:valid,subjectFilterValue:subject,examFilterValues:allAppearances.map(x=>clean(x.name)).filter(Boolean),yearFilterValues:allAppearances.map(x=>String(x.year||"")).filter(Boolean),setFilterValues:allAppearances.map(x=>clean(x.set)).filter(Boolean)});
-  });
-  reviewExamGroups=[...groups.values()];fillCombinedReviewFilters();
-  $("#draftCount").textContent=snap.size.toLocaleString("bn-BD");if($("#dashPending"))$("#dashPending").textContent=snap.size.toLocaleString("bn-BD");
-  reviewPage=0;renderReviewPage();
- }catch(err){if(version===reviewLoadVersion){reviewExamGroups=[];fillCombinedReviewFilters();renderReviewPage();const summary=$("#reviewFilterSummary");if(summary)summary.textContent="Firebase তালিকা লোড হয়নি; D1-এর প্রশ্ন দেখানো হচ্ছে। কারণ: "+(err.code?err.code+" — ":"")+err.message;console.error("ChakriQ Firebase Draft/Review load failed",err)}}
+ // MCQ Draft/Review content is sourced only from the GitHub Universal Dataset.
+ // Firebase is intentionally not queried here.
+ reviewExamGroups=[];reviewFilteredItems=[];reviewPage=0;
+ if($("#draftCount"))$("#draftCount").textContent=Number(universalDraftTotal||0).toLocaleString("bn-BD");
+ if($("#dashPending"))$("#dashPending").textContent=Number(universalDraftTotal||0).toLocaleString("bn-BD");
+ fillCombinedReviewFilters();renderReviewPage();
 }
 function renderReviewPage(){
  const list=$("#reviewList");if(!list)return;
@@ -1618,21 +1584,6 @@ function renderUniversalDraftPage(){
 async function loadUniversalDrafts(reset=true){
  if(universalDraftLoading||!reset)return;universalDraftLoading=true;const previousItems=universalDraftItems;const previousGroups=universalReviewGroups;universalDraftItems=[];
  try{
-  let backfillCursor=null,backfillPages=0,backfillComplete=false;
-  try{
-   do{
-    if(Date.now()<Number(sessionStorage.getItem("cqStatusBackfillRetryAt")||0))break;
-    let sync;try{sync=await universalReviewApi({action:"backfillStatusStore",limit:200,...(backfillCursor?{after:backfillCursor}:{})});}catch(error){if([404,405,503].includes(error.status))sessionStorage.setItem("cqStatusBackfillRetryAt",String(Date.now()+300000));throw error;}
-    backfillPages++;backfillComplete=sync.backfillComplete===true;
-    const next=sync.nextCursor||null;
-    if(!backfillComplete&&(!next||next===backfillCursor))throw new Error("Status Store Backfill-এর অগ্রগতি পাওয়া যায়নি।");
-    backfillCursor=next;
-    if(!backfillComplete)await new Promise(resolve=>setTimeout(resolve,120));
-   }while(!backfillComplete&&backfillPages<60);
-   if(!backfillComplete)throw new Error("Status Store Backfill সম্পূর্ণ হয়নি। আবার লোড করুন।");
-  }catch(backfillError){
-   console.warn("Durable Object Backfill unavailable; loading the existing D1 review list instead.",backfillError);
-  }
   let cursor=null,seen=new Set(),page=0;
   do{
    const data=await universalReviewApi({action:"listDrafts",limit:100,after:cursor}),items=data.items||[];page++;universalDraftTotal=Number(data.total||0);
@@ -1648,7 +1599,7 @@ async function loadUniversalDrafts(reset=true){
    const answer=String(p.answer||""),valid=!!(q.questionText.trim()&&q.subjectId.trim()&&["A","B","C","D"].includes(answer)&&["A","B","C","D"].every(k=>String(q.options[k]||"").trim()));
    groups.get(key).items.push({id:item.id,universalId:item.id,payload:p,q,answer,structurallyValid:valid,subjectFilterValue:subject,examFilterValues:allAppearances.map(x=>x.name).filter(Boolean),yearFilterValues:allAppearances.map(x=>x.year).filter(Boolean),setFilterValues:allAppearances.map(x=>x.set).filter(Boolean)});
   });
-  universalReviewGroups=[...groups.values()];fillCombinedReviewFilters();reviewPage=0;renderReviewPage();
+  universalReviewGroups=[...groups.values()];if($("#draftCount"))$("#draftCount").textContent=universalDraftTotal.toLocaleString("bn-BD");if($("#dashPending"))$("#dashPending").textContent=universalDraftTotal.toLocaleString("bn-BD");fillCombinedReviewFilters();reviewPage=0;renderReviewPage();
   const status=$("#reviewFilterSummary");if(status){const missingQuestion=universalDraftItems.filter(x=>!String(x.payload?.question||x.payload?.questionText||"").trim()).length,missingExplanation=universalDraftItems.filter(x=>!String(x.payload?.explanation||x.payload?.solve_note||"").trim()).length,missingChapter=universalDraftItems.filter(x=>!String(x.payload?.chapterName||x.payload?.chapter||"").trim()).length,ready=universalDraftItems.filter(x=>{const p=x.payload||{},answer=String(p.answer||"").toUpperCase(),options=p.options||{};return !!(String(p.question||p.questionText||"").trim()&&String(p.subjectId||"").trim()&&["A","B","C","D"].includes(answer)&&["A","B","C","D"].every(k=>String(options[k]||"").trim()))}).length;status.textContent+=" · Universal DB: "+universalDraftTotal.toLocaleString("bn-BD")+"টি · প্রাথমিকভাবে যাচাইযোগ্য: "+ready.toLocaleString("bn-BD")+"টি · প্রশ্ন অনুপস্থিত: "+missingQuestion.toLocaleString("bn-BD")+"টি · ব্যাখ্যা নেই: "+missingExplanation.toLocaleString("bn-BD")+"টি · অধ্যায় নির্ধারিত নয়: "+missingChapter.toLocaleString("bn-BD")+"টি";}
  }catch(error){console.error("Universal question list load failed",error);const status=$("#reviewFilterSummary");if(status)status.textContent="Universal DB তালিকা লোড হয়নি: "+error.message;universalDraftItems=previousItems;universalReviewGroups=previousGroups;fillCombinedReviewFilters();renderReviewPage()}
  finally{universalDraftLoading=false}
