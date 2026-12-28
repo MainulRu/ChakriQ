@@ -856,9 +856,14 @@ async function saveD1ModelSession(env:Env,uid:string,testId:string,start:string,
 }
 async function saveD1ModelAttempt(env:Env,uid:string,testId:string,fields:any,submittedAt:string){
  await ensureContentSchema(env);
- const r=await env.CONTENT_DB.prepare("INSERT OR IGNORE INTO model_test_attempts(uid,test_id,result_json,submitted_at) VALUES(?,?,?,?)").bind(uid,testId,JSON.stringify(fields),submittedAt).run();
- if(Number(r.meta?.changes||0)!==1)return false;
- await env.CONTENT_DB.prepare("UPDATE model_test_sessions SET submitted_at=? WHERE uid=? AND test_id=? AND submitted_at IS NULL").bind(submittedAt,uid,testId).run();return true;
+ // D1 batch executes in a transaction. Only an existing unsubmitted session may
+ // produce a result; the second statement is gated on that exact result timestamp.
+ const results=await env.CONTENT_DB.batch([
+  env.CONTENT_DB.prepare("INSERT INTO model_test_attempts(uid,test_id,result_json,submitted_at) SELECT ?,?,?,? WHERE EXISTS (SELECT 1 FROM model_test_sessions WHERE uid=? AND test_id=? AND submitted_at IS NULL) ON CONFLICT(uid,test_id) DO NOTHING").bind(uid,testId,JSON.stringify(fields),submittedAt,uid,testId),
+  env.CONTENT_DB.prepare("UPDATE model_test_sessions SET submitted_at=? WHERE uid=? AND test_id=? AND submitted_at IS NULL AND EXISTS (SELECT 1 FROM model_test_attempts WHERE uid=? AND test_id=? AND submitted_at=?)").bind(submittedAt,uid,testId,uid,testId,submittedAt)
+ ]);
+ if(results.some((r:any)=>!r.success))throw new Error("D1_MODEL_ATTEMPT_TRANSACTION_FAILED");
+ return Number(results[0]?.meta?.changes||0)===1&&Number(results[1]?.meta?.changes||0)===1;
 }
 function modelResultFields(f:any){const raw=f?.details?.mapValue?.fields||{};return {correctAnswers:Number(f?.correctAnswers?.integerValue||0),totalQuestions:Number(f?.totalQuestions?.integerValue||0),answeredQuestions:Number(f?.answeredQuestions?.integerValue||0),scorePercent:Number(f?.scorePercent?.doubleValue||0),details:Object.fromEntries(Object.entries(raw).map(([id,v]:[string,any])=>[id,{selectedOption:v?.mapValue?.fields?.selectedOption?.stringValue||"",correctOption:v?.mapValue?.fields?.correctOption?.stringValue||"",isCorrect:v?.mapValue?.fields?.isCorrect?.booleanValue===true}]))};}
 
