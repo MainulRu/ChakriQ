@@ -1972,37 +1972,51 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="publishDraft"){
   const id=String(b.id||"");
   if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্নের ID সঠিক নয়।"},400);
-  let row:any=null,currentRecord:any=null;
+  // GitHub Master Dataset + its compact status snapshot are authoritative for
+  // Admin MCQ lifecycle. A stale Durable Object record must never hide a Draft
+  // that the GitHub-only Draft list is showing.
+  let masterRecord:any=null,currentRecord:any=null;
+  try{
+   const master=await readUniversalGitHubAdminSnapshot(env);
+   if(!master.sourceMissing&&Array.isArray(master.questions))masterRecord=(master.questions||[]).find((item:any)=>String(item.id)===id)||null;
+  }catch(error){
+   console.error("Universal publish GitHub master read failed",id,error);
+   return respond(req,{success:false,message:"GitHub Master Dataset থেকে Draft প্রশ্নটি পড়া যায়নি। আবার চেষ্টা করুন।"},503);
+  }
+  if(!masterRecord||masterRecord.deleted||!["draft","review"].includes(String(masterRecord.status))){
+   return respond(req,{success:false,message:"GitHub Master Dataset-এ Draft প্রশ্নটি পাওয়া যায়নি; তালিকা রিফ্রেশ করুন।"},404);
+  }
+  let payload:any=masterRecord.payload??{};
+  try{payload=JSON.parse(JSON.stringify(payload))}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
+  let currentVersion=0;
   if(env.UNIVERSAL_STATUS){
    try{
     const current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
     currentRecord=current.record||null;
+    if(!currentRecord){
+     const imported=await ensureUniversalStatusRecord(env,id,payload,String(masterRecord.status) as any,String(masterRecord.updatedAt||new Date().toISOString()),actor.uid);
+     currentRecord=imported?.record||null;
+    }
+    if(!currentRecord)return respond(req,{success:false,message:"Status Store-এ প্রশ্নটি প্রস্তুত করা যায়নি। তালিকা রিফ্রেশ করে আবার চেষ্টা করুন।"},409);
+    // Repair stale status/payload from the canonical GitHub snapshot before
+    // publishing. Do not mirror this repair to D1; the following publish
+    // mutation queues the normal D1 and GitHub replicas.
+    if(currentRecord.deleted===true||String(currentRecord.status)!==String(masterRecord.status)||JSON.stringify(currentRecord.payload??null)!==JSON.stringify(payload??null)){
+     const repaired=await universalStatusCall(env,"/record","POST",{
+      id,payload,status:String(masterRecord.status),mutationId:crypto.randomUUID(),
+      expectedVersion:Number(currentRecord.version||0),updatedBy:actor.uid,
+      syncD1:false,syncGitHub:false
+     });
+     currentRecord=repaired.record||null;
+    }
+    if(!currentRecord||currentRecord.deleted)return respond(req,{success:false,message:"Status Store-এ প্রশ্নটি প্রস্তুত করা যায়নি। আবার চেষ্টা করুন।"},409);
+    if(!["draft","review"].includes(String(currentRecord.status)))return respond(req,{success:false,message:"প্রশ্নটির বর্তমান অবস্থা প্রকাশের উপযোগী নয়। তালিকা রিফ্রেশ করুন।"},409);
+    currentVersion=Number(currentRecord.version||0);
    }catch(error){
-    console.error("Universal publish status read failed",id,error);
-    return respond(req,{success:false,message:"Status Store থেকে সর্বশেষ প্রশ্নের সংস্করণ পড়া যায়নি। আবার চেষ্টা করুন।"},503);
-   }
-  }
-  if(currentRecord&&!currentRecord.deleted&&["draft","review"].includes(String(currentRecord.status))){
-   row={id,payload_json:JSON.stringify(currentRecord.payload??{}),status:currentRecord.status,updated_at:String(currentRecord.updatedAt||"")};
-  }else{
-   row=await readUniversalAdminQuestion(env,id,["draft","review"]);
-  }
-  if(!row)return respond(req,{success:false,message:"Draft প্রশ্নটি পাওয়া যায়নি বা ইতিমধ্যে প্রকাশিত।"},404);
-  let payload:any;try{payload=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
-  let currentVersion=Number(currentRecord?.version||0),currentStatus=String(currentRecord?.status||row.status||"draft");
-  if(env.UNIVERSAL_STATUS){
-   try{
-    let current=currentRecord?{record:currentRecord}:null;
-    if(!current?.record)current=await ensureUniversalStatusRecord(env,id,payload,currentStatus as any,row.updated_at||new Date().toISOString(),actor.uid);
-    if(!current?.record||current.record.deleted)return respond(req,{success:false,message:"Status Store-এ প্রশ্নটি পাওয়া যায়নি। তালিকা রিফ্রেশ করুন।"},409);
-    currentStatus=String(current.record.status||currentStatus);
-    if(currentStatus==="published")return respond(req,{success:false,message:"প্রশ্নটি ইতিমধ্যে প্রকাশিত হয়েছে।"},409);
-    if(!["draft","review"].includes(currentStatus))return respond(req,{success:false,message:"প্রশ্নটির বর্তমান অবস্থা প্রকাশের উপযোগী নয়।"},409);
-    if(current.record.payload&&typeof current.record.payload==="object")payload=current.record.payload;
-    currentVersion=Number(current.record.version||0);
-   }catch(error){
-    console.error("Universal publish status read failed",id,error);
-    return respond(req,{success:false,message:"Status Store থেকে সর্বশেষ প্রশ্নের সংস্করণ পড়া যায়নি। আবার চেষ্টা করুন।"},503);
+    console.error("Universal publish status reconcile failed",id,error);
+    const message=error instanceof Error?error.message:"";
+    if(/VERSION_CONFLICT|409/.test(message))return respond(req,{success:false,message:"প্রশ্নটির অবস্থা একই সময়ে পরিবর্তিত হয়েছে। তালিকা রিফ্রেশ করে আবার প্রকাশ করুন।"},409);
+    return respond(req,{success:false,message:"Status Store-এ প্রশ্নটি প্রস্তুত করা যায়নি। আবার চেষ্টা করুন।"},503);
    }
   }
   const options=payload?.options||{};
