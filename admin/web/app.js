@@ -775,27 +775,27 @@ $("#notificationForm")?.addEventListener("submit",async e=>{
 let previousQuestionCache=[];
 let previousExamGroups=[];
 async function loadAdminPreviousQuestions(){
- const box=$("#previousQuestionList");if(!box)return;box.textContent="বিগত প্রশ্ন লোড হচ্ছে…";
- const rows=[];
- try{let cursor=null;while(true){
-  let query=db.collection("questions").where("status","==","published").orderBy(firebase.firestore.FieldPath.documentId()).limit(250);
-  if(cursor)query=query.startAfter(cursor);const snap=await query.get();
-  rows.push(...snap.docs.map(d=>({...d.data(),id:d.id,ref:d.ref,_source:"firebase"})));
-  if(snap.size<250)break;cursor=snap.docs[snap.docs.length-1];
- }}catch(e){console.warn('Firebase Published Admin list unavailable:',e)}
+ const box=$("#previousQuestionList");if(!box)return;box.textContent="GitHub Universal Dataset থেকে বিগত প্রশ্ন লোড হচ্ছে…";
+ previousQuestionCache=[];
  try{
   const data=await universalReviewApi({action:"listPublished"});
-  const universalRows=(data.items||[]).map(item=>{
+  if(data?.success===false)throw new Error(data.error||data.message||"GitHub Universal Dataset request failed");
+  if(!Array.isArray(data?.items))throw new Error("প্রকাশিত প্রশ্নের তালিকা পাওয়া যায়নি।");
+  const universalRows=data.items.map(item=>{
    const p=item.payload||{},source=p.sourceMetadata||{},history=Array.isArray(p.examHistory)?p.examHistory:[];
    const appearances=history.map(h=>{const e=h.exam||{},date=String(e.date||h.date||h.examDate||"");return{name:String(e.title||e.name||h.examTitle||h.examName||h.examSlug||"পরীক্ষার নাম নেই"),year:String(e.year||h.year||date.slice(0,4)||""),stage:String(e.stage||h.stage||"প্রিলিমিনারি"),set:String(e.set||e.set_code||h.set||h.setCode||""),categoryId:String(e.categoryId||h.institutionId||"bcs")}});
    const first=appearances[0]||null;
    return {id:"universal:"+item.id,universalId:item.id,_source:"universal",status:"published",questionText:String(p.question||p.questionText||""),options:p.options||{},subject:String(source.sourceSubjectBn||p.subjectBn||p.subjectName||p.subject||p.subjectId||"বিষয় নেই"),subjectId:String(p.subjectId||""),chapter:String(p.chapterName||p.chapter||""),topic:String(p.topicName||p.topic||""),topicId:String(p.topicId||""),subtopicId:String(p.subtopicId||""),explanation:String(p.explanation||p.solve_note||""),examAppearances:appearances,exam:first,examCategory:first?.categoryId||"bcs",answer:String(p.answer||""),sourceMetadata:source,universalStatusSource:item.source||"GitHub Master Dataset"};
   }).filter(q=>q.questionText.trim());
-  const norm=v=>String(v||"").normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase();
-  const seen=new Set(rows.map(q=>[norm(q.questionText),...["A","B","C","D"].map(k=>norm(q.options?.[k]))].join("|")));
-  for(const q of universalRows){const key=[norm(q.questionText),...["A","B","C","D"].map(k=>norm(q.options?.[k]))].join("|");if(!seen.has(key)){seen.add(key);rows.push(q)}}
-  previousQuestionCache=rows;renderAdminPreviousQuestions();
- }catch(e){previousQuestionCache=rows;renderAdminPreviousQuestions();console.error("Universal Published Admin list unavailable:",e);const summary=$("#previousQuestionSummary");if(summary)summary.textContent+=" · Universal DB তালিকা লোড হয়নি: "+e.message}
+  previousQuestionCache=universalRows;
+  renderAdminPreviousQuestions();
+ }catch(e){
+  previousQuestionCache=[];
+  renderAdminPreviousQuestions();
+  console.error("GitHub Universal Dataset Published Admin list unavailable:",e);
+  const summary=$("#previousQuestionSummary");
+  if(summary)summary.textContent="GitHub Universal Dataset থেকে প্রশ্ন লোড হয়নি: "+(e?.message||String(e));
+ }
 }
 function previousExamKey(q){const e=q.exam||{};return [e.name||"",e.year||"",e.stage||"",e.set||"",e.categoryId||""].map(x=>String(x).trim().toLocaleLowerCase()).join("|")}
 
