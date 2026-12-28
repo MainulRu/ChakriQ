@@ -139,9 +139,6 @@ class ModelTestD1TransactionTests(unittest.TestCase):
         self.assertIsNone(self.db.execute("SELECT submitted_at FROM model_test_sessions").fetchone()[0])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 class FirebasePrimaryStudentReadTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -185,3 +182,5 @@ class FirebasePrimaryStudentReadTests(unittest.TestCase):
         self.assertIn("pageSize=", helper)
         self.assertIn("timestampValue", helper)
 
+if __name__ == "__main__":
+    unittest.main()
