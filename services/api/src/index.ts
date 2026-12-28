@@ -1473,6 +1473,15 @@ async function backfillUniversalStatusStore(env:Env,limit=200){
  const result=await universalStatusCall(env,"/import","POST",{items,complete,advanceCursor:true});
  return {processed:source.length,complete:!!result.backfillComplete,source:"GitHub Admin snapshot",cursor:source.length?source[source.length-1].id:after};
 }
+async function readUniversalGitHubReviewSnapshot(){
+ const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_admin_review_queue.json";
+ const response=await fetch(url,{headers:{"cache-control":"no-cache"}});
+ if(response.status===404)return {schemaVersion:1,reviewQueue:[],sourceMissing:true};
+ if(!response.ok)throw new Error("GITHUB_ADMIN_REVIEW_SNAPSHOT_READ_FAILED:"+response.status);
+ const snapshot=await response.json() as any;
+ if(!snapshot||!Array.isArray(snapshot.reviewQueue))throw new Error("GITHUB_ADMIN_REVIEW_SNAPSHOT_INVALID");
+ return snapshot;
+}
 async function backfillUniversalReviewQueue(env:Env,limit=100){
  if(!env.UNIVERSAL_STATUS)return {processed:0,skipped:true};
  const meta=await universalStatusCall(env,"/meta");if(meta.reviewQueue?.backfillComplete)return {processed:0,complete:true};
@@ -1483,8 +1492,8 @@ async function backfillUniversalReviewQueue(env:Env,limit=100){
   const rows=await env.CONTENT_DB.prepare("SELECT id,batch_id,question_id,source_ref_json,payload_json,reasons_json,status,created_at,updated_at FROM universal_review_queue WHERE id>? ORDER BY id LIMIT ?").bind(after,batchSize).all<any>();
   source=rows.results||[];
  }catch(error){
-  sourceName="GitHub snapshot";console.error("Scheduled Review queue D1 backfill unavailable",error);
-  const snapshot=await readUniversalGitHubAdminSnapshot(env);snapshotComplete=snapshot.reviewQueueBackfillComplete===true;
+  sourceName="GitHub review snapshot";console.error("Scheduled Review queue D1 backfill unavailable",error);
+  const snapshot=await readUniversalGitHubReviewSnapshot();snapshotComplete=true;
   const all=(snapshot.reviewQueue||[]).filter((item:any)=>String(item.id)>after).sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)));
   source=all.slice(0,batchSize);
  }
@@ -1650,22 +1659,22 @@ async function syncUniversalReviewGitHubOutbox(env:Env,limit=25){
  if(!env.UNIVERSAL_STATUS||!env.GITHUB_TOKEN)return {processed:0,synced:0,failed:0,skipped:true};
  const page=await universalStatusCall(env,"/github-review-outbox?limit="+Math.max(1,Math.min(100,limit))),items=Array.isArray(page.items)?page.items:[];
  if(!items.length)return {processed:0,synced:0,failed:0};
- const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/universal_admin_questions.json",api="https://api.github.com";
+ const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/universal_admin_review_queue.json",api="https://api.github.com";
  const headers={authorization:"Bearer "+env.GITHUB_TOKEN,accept:"application/vnd.github+json","content-type":"application/json","x-github-api-version":"2022-11-28","user-agent":"ChakriQ-Review-Snapshot"};
  let synced=0,failed=0,lastError="";
  for(let attempt=0;attempt<3;attempt++){
   try{
    const get=await fetch(api+"/repos/"+repo+"/contents/"+path+"?ref=main",{headers});
-   let file:any=null,snapshot:any={schemaVersion:1,questions:[],reviewQueue:[]};
+   let file:any=null,snapshot:any={schemaVersion:1,reviewQueue:[]};
    if(get.status!==404){
     if(!get.ok)throw new Error("GitHub review snapshot read HTTP "+get.status);
     file=await get.json() as any;let encoded=String(file.content||"");
     if(!encoded.trim()){const blob=await fetch(api+"/repos/"+repo+"/git/blobs/"+file.sha,{headers});if(!blob.ok)throw new Error("GitHub review snapshot blob read HTTP "+blob.status);const data=await blob.json() as any;encoded=String(data.content||"")}
-    const bytes=Uint8Array.from(atob(encoded.replace(/\s/g,"")),c=>c.charCodeAt(0));snapshot=JSON.parse(new TextDecoder().decode(bytes));
+    const bytes=Uint8Array.from(atob(encoded.replace(/\s/g,"")),c=>c.charCodeAt(0));snapshot=JSON.parse(new TextDecoder().decode(bytes));if(!snapshot||!Array.isArray(snapshot.reviewQueue))throw new Error("GitHub review snapshot schema is invalid");
    }
    const byId=new Map<string,any>((snapshot.reviewQueue||[]).map((x:any)=>[String(x.id),x]));
    for(const item of items){const id=String(item.id||""),version=Number(item.version||0),record=item.record||{},prior=byId.get(id);if(!/^r_[a-f0-9]{64}$/.test(id))continue;if(prior&&Number(prior.version||0)>version)continue;byId.set(id,{...record,id,version,updatedAt:String(item.updatedAt||record.updatedAt||new Date().toISOString())})}
-   snapshot={...snapshot,schemaVersion:1,updatedAt:new Date().toISOString(),questions:Array.isArray(snapshot.questions)?snapshot.questions:[],reviewQueue:[...byId.values()].sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)))};
+   snapshot={...snapshot,schemaVersion:1,updatedAt:new Date().toISOString(),reviewQueue:[...byId.values()].sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)))};
    const serialized=JSON.stringify(snapshot,null,2)+"\n",bytes=new TextEncoder().encode(serialized);let binary="";for(const byte of bytes)binary+=String.fromCharCode(byte);
    const put=await fetch(api+"/repos/"+repo+"/contents/"+path,{method:"PUT",headers,body:JSON.stringify({message:"Sync Universal Admin Review queue snapshot",content:btoa(binary),...(file?.sha?{sha:file.sha}:{}),branch:"main"})});
    if(!put.ok){const status=put.status,detail=(await put.text()).slice(0,300);if((status===409||status===422)&&attempt<2)continue;throw new Error("GitHub review snapshot write HTTP "+status+": "+detail)}
@@ -1705,7 +1714,7 @@ async function universalReviewRequest(req:Request,env:Env){
  const authorize=async()=>canPerformUniversalReviewAction(actor,action);
  if(b.action==="list"){
   const status=String(b.status||"open"),limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):null;
-  const master=await readUniversalGitHubAdminSnapshot(env);
+  const master=await readUniversalGitHubReviewSnapshot();
   if(master.sourceMissing||!Array.isArray(master.reviewQueue))throw new Error("GITHUB_ADMIN_REVIEW_SNAPSHOT_MISSING");
   const merged=new Map<string,any>((master.reviewQueue||[]).map((item:any)=>[String(item.id),item]));
   if(env.UNIVERSAL_STATUS){
@@ -2171,8 +2180,8 @@ async function universalStatusDiagnosticsRequest(req:Request,env:Env){
 export default {
  async scheduled(_controller:any,env:Env,ctx:any){
   // Durable Object -> GitHub is the emergency snapshot path. Keep it independent
-  // from every D1 schema check/read, and serialize both writers because they
-  // update the same GitHub Contents file.
+  // from every D1 schema check/read. Question-status and Review Queue snapshots
+  // are separate GitHub files, so their writers no longer rewrite the same payload.
   if(env.UNIVERSAL_STATUS){
    ctx.waitUntil((async()=>{
     // Backfill first: successful D1 reads enqueue GitHub outbox items in the DO.
