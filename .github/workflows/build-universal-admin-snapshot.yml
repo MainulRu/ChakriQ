@@ -4,11 +4,17 @@ on:
   push:
     branches: [main]
     paths:
-      - "database/universal/build-admin-snapshot.mjs"\n      - "database/universal/build-admin-shards.mjs"\n      - "data/bcs_db/dataset/universal_admin_questions.json"
+      - "database/universal/build-admin-snapshot.mjs"
+      - "database/universal/build-admin-shards.mjs"
+      - "data/bcs_db/dataset/universal_admin_questions.json"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: universal-admin-snapshot-and-shards
+  cancel-in-progress: false
 
 jobs:
   build-snapshot:
@@ -28,10 +34,23 @@ jobs:
         run: |
           if git diff --quiet -- data/bcs_db/dataset/universal_admin_questions.json; then
             echo "Snapshot already up to date."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/bcs_db/dataset/universal_admin_questions.json
+            git commit -m "Build Universal Admin snapshot from canonical dataset"
+            git push
+          fi
+      - name: Build paginated draft shards from GitHub master
+        run: node database/universal/build-admin-shards.mjs
+      - name: Commit generated draft shards and manifest
+        run: |
+          git add data/bcs_db/dataset/admin-shards/
+          if git diff --cached --quiet; then
+            echo "Draft shards already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/bcs_db/dataset/universal_admin_questions.json
-          git commit -m "Build Universal Admin snapshot from canonical dataset"
+          git commit -m "Build paginated Universal Admin draft shards"
           git push
