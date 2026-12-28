@@ -903,8 +903,8 @@ async function premiumState(env:Env,uid:string){
 async function featurePolicy(env:Env){
  const fallback={dailyMcqLimit:20,freeTestIds:[],freePapersEnabled:true,adsEnabled:true,premiumCoursesEnabled:false};
  try{
-  const d=await firestoreGet(env,"appConfig/paymentSettings"),f=d?.fields?.featurePolicy?.mapValue?.fields||{},n=(k:string,def:number)=>Math.max(0,Math.min(10000,Number(f[k]?.integerValue??f[k]?.doubleValue??def))),ids=(f.freeTestIds?.arrayValue?.values||[]).map((x:any)=>String(x.stringValue||"")).filter(Boolean);
-  const policy={dailyMcqLimit:n("dailyMcqLimit",20),freeTestIds:ids,freePapersEnabled:f.freePapersEnabled?.booleanValue!==false,adsEnabled:f.adsEnabled?.booleanValue!==false,premiumCoursesEnabled:f.premiumCoursesEnabled?.booleanValue===true};
+  const d=await firestoreGet(env,"appConfig/paymentSettings"),root=d?.fields||{},nested=root.featurePolicy?.mapValue?.fields||{},field=(key:string)=>nested[key]??root[key],n=(k:string,def:number)=>Math.max(0,Math.min(10000,Number(field(k)?.integerValue??field(k)?.doubleValue??def))),ids=(field("freeTestIds")?.arrayValue?.values||[]).map((x:any)=>String(x.stringValue||"")).filter(Boolean);
+  const policy={dailyMcqLimit:n("dailyMcqLimit",20),freeTestIds:ids,freePapersEnabled:field("freePapersEnabled")?.booleanValue!==false,adsEnabled:field("adsEnabled")?.booleanValue!==false,premiumCoursesEnabled:field("premiumCoursesEnabled")?.booleanValue===true};
   await env.OTP_DB.prepare("INSERT INTO mcq_policy_cache(id,policy_json,updated_at) VALUES(1,?,?) ON CONFLICT(id) DO UPDATE SET policy_json=excluded.policy_json,updated_at=excluded.updated_at").bind(JSON.stringify(policy),Date.now()).run();
   return policy;
  }catch(error){
@@ -1962,7 +1962,7 @@ async function paymentRequest(req:Request,env:Env){
  if(action==="settings_get"){
   const d=await readSettings(),fields=d?.fields||{};
   const unpack=(arr:any)=>((arr?.arrayValue?.values)||[]).map((v:any)=>{const f=v.mapValue?.fields||{};return Object.fromEntries(Object.entries(f).map(([k,x]:any)=>[k,x.stringValue??x.doubleValue??x.integerValue??x.booleanValue]));});
-  const policy=fields.featurePolicy?.mapValue?.fields||{};return respond(req,{success:true,settings:{plans:unpack(fields.plans),accounts:unpack(fields.accounts),featurePolicy:{dailyMcqLimit:Number(policy.dailyMcqLimit?.integerValue||20),freeTestIds:(policy.freeTestIds?.arrayValue?.values||[]).map((x:any)=>x.stringValue||""),freePapersEnabled:policy.freePapersEnabled?.booleanValue!==false,adsEnabled:policy.adsEnabled?.booleanValue!==false,premiumCoursesEnabled:policy.premiumCoursesEnabled?.booleanValue===true}}});
+  const policy=fields.featurePolicy?.mapValue?.fields||{},field=(key:string)=>policy[key]??fields[key];return respond(req,{success:true,settings:{plans:unpack(fields.plans),accounts:unpack(fields.accounts),featurePolicy:{dailyMcqLimit:Number(field("dailyMcqLimit")?.integerValue??field("dailyMcqLimit")?.doubleValue??20),freeTestIds:(field("freeTestIds")?.arrayValue?.values||[]).map((x:any)=>x.stringValue||""),freePapersEnabled:field("freePapersEnabled")?.booleanValue!==false,adsEnabled:field("adsEnabled")?.booleanValue!==false,premiumCoursesEnabled:field("premiumCoursesEnabled")?.booleanValue===true}}});
  }
  if(!root)return respond(req,{success:false,message:"শুধু Super Admin পেমেন্ট পরিচালনা করতে পারবেন।"},403);
  if(action==="list")return respond(req,{success:true,payments:(await readPayments()).sort((x:any,y:any)=>String(y.createdAt).localeCompare(String(x.createdAt)))});
