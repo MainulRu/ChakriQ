@@ -1561,12 +1561,26 @@ async function universalReviewRequest(req:Request,env:Env){
   for(const record of master.questions||[]){
    if(!record.deleted&&String(record.status)==="published")merged.set(String(record.id),{id:String(record.id),payload:record.payload||{},status:"published",version:Number(record.version||0),updatedAt:String(record.updatedAt||""),source:"GitHub Master Dataset"});
   }
-  if(env.UNIVERSAL_STATUS){let cursor="",pages=0;try{do{
-   const page=await universalStatusCall(env,"/records?status=draft,review,published&limit=100&after="+encodeURIComponent(cursor));
-   for(const record of page.items||[]){const id=String(record.id||""),prior=merged.get(id);if(!id)continue;if(record.deleted||record.status!=="published"){merged.delete(id);continue}
-    if(!prior||Number(record.version||0)>Number(prior.version||0)||(Number(record.version||0)===Number(prior.version||0)&&String(record.updatedAt||"")>String(prior.updatedAt||"")))merged.set(id,{id,payload:record.payload||{},status:"published",version:Number(record.version||0),updatedAt:String(record.updatedAt||""),source:"Durable Object overlay"});
-   }const next=page.nextCursor||"";if(!next||next===cursor||!(page.items||[]).length)break;cursor=next;pages++;
-  }while(pages<300)}catch(error){console.error("Universal Published Durable Object overlay deferred",error)}}
+  if(env.UNIVERSAL_STATUS){
+   let cursor="",pages=0;
+   try{
+    do{
+     const page=await universalStatusCall(env,"/published-overlay?after="+encodeURIComponent(cursor));
+     if(!Array.isArray(page.items))throw new Error("INVALID_PUBLISHED_OVERLAY");
+     for(const record of page.items){
+      const id=String(record.id||""),prior=merged.get(id);if(!id)continue;
+      const newer=!prior||Number(record.version||0)>Number(prior.version||0)||(Number(record.version||0)===Number(prior.version||0)&&String(record.updatedAt||"")>String(prior.updatedAt||""));
+      if(!newer)continue;
+      if(record.deleted||record.status!=="published"){merged.delete(id);continue}
+      merged.set(id,{id,payload:record.payload||{},status:"published",version:Number(record.version||0),updatedAt:String(record.updatedAt||""),source:"Durable Object overlay"});
+     }
+     const next=String(page.nextCursor||"");
+     if(!next)break;
+     if(next===cursor||++pages>100)throw new Error("PUBLISHED_OVERLAY_PAGINATION_FAILED");
+     cursor=next;
+    }while(true);
+   }catch(error){console.error("Universal Published Durable Object overlay failed",error);return respond(req,{success:false,message:"Universal DB প্রকাশিত তালিকা সম্পূর্ণ যাচাই করা যায়নি। আবার চেষ্টা করুন।"},503)}
+  }
   const items=[...merged.values()].filter((record:any)=>!record.deleted&&record.status==="published").sort((x:any,y:any)=>String(x.id).localeCompare(String(y.id)));
   return respond(req,{success:true,items,total:items.length,statusStore:"GitHub Master Dataset + Durable Object",source:"universal"});
  }
