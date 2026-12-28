@@ -2020,7 +2020,7 @@ async function universalReviewRequest(req:Request,env:Env){
   }
   if(currentRecord&&!currentRecord.deleted&&["draft","review"].includes(String(currentRecord.status))){
    row={id,payload_json:JSON.stringify(currentRecord.payload??{}),status:currentRecord.status,updated_at:String(currentRecord.updatedAt||"")};
-  }else if(!currentRecord){
+  }else{
    row=await readUniversalAdminQuestion(env,id,["draft","review"]);
   }
   if(!row)return respond(req,{success:false,message:"Draft প্রশ্নটি পাওয়া যায়নি বা ইতিমধ্যে প্রকাশিত।"},404);
@@ -2046,11 +2046,9 @@ async function universalReviewRequest(req:Request,env:Env){
   if((!hasQuestionText&&!hasQuestionImage)||!String(payload?.subjectId||"").trim()||!["A","B","C","D"].includes(String(payload?.answer||""))||!["A","B","C","D"].every(k=>String(options[k]||"").trim())){
    return respond(req,{success:false,message:"প্রশ্ন, বিষয়, চারটি অপশন ও সঠিক উত্তর যাচাই না হওয়া পর্যন্ত প্রকাশ করা যাবে না।"},422);
   }
-  let publishedAt=new Date().toISOString();
   if(env.UNIVERSAL_STATUS){
    try{
-    const saved=await universalStatusCall(env,"/status","POST",{id,status:"published",mutationId:crypto.randomUUID(),expectedVersion:currentVersion,updatedBy:actor.uid,syncD1:true});
-    publishedAt=String(saved.record?.updatedAt||publishedAt);
+    await universalStatusCall(env,"/status","POST",{id,status:"published",mutationId:crypto.randomUUID(),expectedVersion:currentVersion,updatedBy:actor.uid,syncD1:true});
    }catch(error){
     console.error("Universal publish status store failed",id,error);
     const message=error instanceof Error?error.message:"";
