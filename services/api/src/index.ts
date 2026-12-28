@@ -230,31 +230,20 @@ async function publishedUniversalQuestion(env:Env,id:string){
 }
 
 export function mapUniversalQuestionForStudent(id:string,payload:any){
- const source=payload?.sourceMetadata||{};
- const history=(Array.isArray(payload?.examHistory)?payload.examHistory:[]).map((item:any)=>{
-  const exam=item?.exam||{},slug=String(item?.examSlug||exam.slug||"");
-  const name=String(exam.title||slug.replace(/_/g," ").replace(/\\b\\w/g,(c:string)=>c.toUpperCase())||"BCS");
-  const date=String(exam.date||"");
-  return {appearanceId:slug+":"+String(item?.questionNumber??""),categoryId:"bcs",name,year:date.match(/^\\d{4}/)?.[0]||"",stage:"প্রিলিমিনারি",set:String(exam.set_code||""),date,questionNumber:String(item?.questionNumber??"")};
+ const source=payload?.sourceMetadata||{},history=(Array.isArray(payload?.examHistory)?payload.examHistory:[]).map((item:any)=>{
+  const exam=item?.exam||{},slug=String(item?.examSlug||item?.examId||exam.slug||exam.id||"");
+  const institutionId=String(item?.institutionId||exam.institutionId||payload?.institutionId||"");
+  const institutionName=String(item?.institutionName||exam.institutionName||payload?.institutionName||"");
+  const name=String(item?.examName||exam.title||exam.name||slug.replace(/_/g," ")||"");
+  const date=String(item?.examDate||exam.date||exam.examDate||"");
+  return {appearanceId:String(item?.appearanceId||[institutionId,slug,String(item?.questionNumber??"")].filter(Boolean).join(":")),categoryId:String(item?.categoryId||exam.categoryId||payload?.categoryId||institutionId||"other"),institutionId,institutionName,name,year:String(item?.year||exam.year||date.match(/^\\d{4}/)?.[0]||""),stage:String(item?.stage||exam.stage||""),set:String(item?.setCode||exam.setCode||exam.set_code||""),date,questionNumber:String(item?.questionNumber??item?.sourceId??"")};
  }).sort((a:any,b:any)=>String(b.date).localeCompare(String(a.date))||String(b.name).localeCompare(String(a.name),"bn",{numeric:true}));
- const latest=history[0]||null;
- const subjectId=String(payload?.subjectId||"");
+ const latest=history[0]||null,subjectId=String(payload?.subjectId||"");
  const subjectLabels:Record<string,string>={bn:"বাংলা",bangla:"বাংলা",en:"English",english:"English",math:"গণিত",mathematics:"গণিত",gk:"সাধারণ জ্ঞান",science:"বিজ্ঞান",ict:"কম্পিউটার",computer:"কম্পিউটার",mental_ability:"মানসিক দক্ষতা",other:"অন্যান্য"};
- const subjectName=String(source.sourceSubjectBn||payload?.subjectName||subjectLabels[subjectId.toLowerCase()]||subjectId);
+ const subjectName=String(payload?.subjectBn||source.sourceSubjectBn||payload?.subjectName||payload?.subjectEn||subjectLabels[subjectId.toLowerCase()]||subjectId);
  const questionImages=Array.isArray(payload?.questionImages)?payload.questionImages:(Array.isArray(payload?.question_image_paths)?payload.question_image_paths:[]);
  const explanationImages=Array.isArray(payload?.explanationImages)?payload.explanationImages:(Array.isArray(payload?.solve_note_image_paths)?payload.solve_note_image_paths:[]);
- return {
-  id:String(id),subjectId,subjectName,
-  chapter:String(payload?.chapter||payload?.subjectBn||subjectName),
-  topicId:String(payload?.topicId||""),topic:String(payload?.topic||""),
-  subtopicId:String(payload?.subtopicId||""),subtopic:String(payload?.subtopic||""),
-  question:String(payload?.question||payload?.questionText||""),
-  options:{A:String(payload?.options?.A||""),B:String(payload?.options?.B||""),C:String(payload?.options?.C||""),D:String(payload?.options?.D||"")},
-  explanation:String(payload?.explanation||payload?.solve_note||""),
-  questionImages,explanationImages,difficulty:String(payload?.difficulty||""),
-  exam:latest,examCategory:"bcs",examAppearances:history,
-  questionNumber:String(latest?.questionNumber||source.sourceQuestionNumber||"")
- };
+ return {id:String(id),subjectId,subjectName,chapter:String(payload?.chapterName||payload?.chapter||payload?.subjectBn||subjectName),topicId:String(payload?.topicId||payload?.topicIds?.[0]||""),topic:String(payload?.topicName||payload?.topic||""),subtopicId:String(payload?.subtopicId||payload?.subtopicIds?.[0]||""),subtopic:String(payload?.subtopicName||payload?.subtopic||""),question:String(payload?.question||payload?.questionText||""),options:{A:String(payload?.options?.A||""),B:String(payload?.options?.B||""),C:String(payload?.options?.C||""),D:String(payload?.options?.D||"")},explanation:String(payload?.explanation||payload?.solve_note||payload?.solveNote||""),questionImages,explanationImages,difficulty:String(payload?.difficulty||""),exam:latest,examCategory:String(latest?.categoryId||payload?.categoryId||payload?.institutionId||"other"),examAppearances:history,questionNumber:String(latest?.questionNumber||source.sourceQuestionNumber||"")};
 }
 
 
@@ -283,15 +272,21 @@ function bcsHomeSubjectId(label:string){
  return"other";
 }
 let cachedBcsDataset:any=null,cachedBcsDatasetUntil=0,bcsDatasetLoad:Promise<any>|null=null;
-async function fetchCanonicalBcsDataset(){
+async function fetchCanonicalUniversalDataset(){
  if(cachedBcsDataset&&cachedBcsDatasetUntil>Date.now())return cachedBcsDataset;
  if(bcsDatasetLoad)return bcsDatasetLoad;
  bcsDatasetLoad=(async()=>{
-  const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/bcs_preliminary_question_bank.json";
+  const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_admin_questions.json";
   const response=await fetch(url,{headers:{accept:"application/json"}});
-  if(!response.ok)throw Error("GITHUB_BCS_DATASET_READ_FAILED:"+response.status);
+  if(!response.ok)throw Error("GITHUB_UNIVERSAL_DATASET_READ_FAILED:"+response.status);
   const dataset=await response.json() as any;
-  if(!Array.isArray(dataset?.exams)||dataset.exams.length!==41||!Array.isArray(dataset?.taxonomy)||dataset.taxonomy.length!==10||!Array.isArray(dataset?.questions)||dataset.questions.length!==5350)throw Error("GITHUB_BCS_DATASET_INVALID");
+  if(Number(dataset?.schemaVersion)!==1||!Array.isArray(dataset?.questions))throw Error("GITHUB_UNIVERSAL_DATASET_INVALID");
+  const ids=new Set<string>();
+  for(const item of dataset.questions){
+   const id=String(item?.id||item?.payload?.id||"");
+   if(!/^q_[a-f0-9]{64}$/.test(id)||!item?.payload||typeof item.payload!=="object"||ids.has(id))throw Error("GITHUB_UNIVERSAL_DATASET_RECORD_INVALID");
+   ids.add(id);
+  }
   cachedBcsDataset=dataset;cachedBcsDatasetUntil=Date.now()+300000;
   return dataset;
  })();
@@ -299,27 +294,24 @@ async function fetchCanonicalBcsDataset(){
 }
 let cachedBcsUniversalIndex:{dataset:any;rows:any[];byId:Map<string,any>}|null=null;
 async function githubUniversalIndex(){
- const dataset=await fetchCanonicalBcsDataset();
+ const dataset=await fetchCanonicalUniversalDataset();
  if(cachedBcsUniversalIndex?.dataset===dataset)return cachedBcsUniversalIndex;
- const exams=new Map(dataset.exams.map((exam:any)=>[String(exam.slug),exam]));
- const grouped=new Map<string,any>();
- for(const row of dataset.questions){
-  if(String(row.status||"").toLowerCase()!=="published")continue;
-  let id="";
-  try{id=await canonicalBcsQuestionId(row)}catch{continue}
-  const exam=exams.get(String(row.exam_slug))||null;
-  const appearance={examSlug:String(row.exam_slug||""),questionNumber:row.question_number,exam};
-  const existing=grouped.get(id);
-  if(existing){
-   if(!existing.examHistory.some((item:any)=>String(item.examSlug||"")+":"+String(item.questionNumber??"")===String(appearance.examSlug)+":"+String(appearance.questionNumber??"")))existing.examHistory.push(appearance);
-   continue;
-  }
-  const subject=String(row.subject_bn||dataset.taxonomy.find((item:any)=>String(item.id)===String(row.subject_id))?.subject_bn||"");
-  grouped.set(id,{id,question:String(row.question||""),options:{A:String(row.option_a||""),B:String(row.option_b||""),C:String(row.option_c||""),D:String(row.option_d||"")},answer:String(row.correct_answer||"").toUpperCase(),subjectId:bcsHomeSubjectId(subject),subjectName:subject,subjectBn:subject,chapter:subject,topicId:"",topic:"",subtopicId:"",solve_note:String(row.solve_note||""),question_image_paths:Array.isArray(row.question_image_paths)?row.question_image_paths:[],solve_note_image_paths:Array.isArray(row.solve_note_image_paths)?row.solve_note_image_paths:[],examHistory:[appearance],sourceMetadata:{sourceSubjectBn:subject,sourceSubjectEn:String(row.subject_en||""),sourceQuestionNumber:row.question_number,sourceExamSlug:String(row.exam_slug||"")}});
+ const byId=new Map<string,any>(),rows:any[]=[];
+ for(const record of dataset.questions){
+  const id=String(record?.id||record?.payload?.id||"");
+  const payload=record?.payload||{};
+  const status=String(record?.status||payload?.status||"").toLowerCase();
+  if(record?.deleted===true||status!=="published")continue;
+  if(!/^q_[a-f0-9]{64}$/.test(id))continue;
+  const answer=String(payload.answer||"").toUpperCase();
+  if(!["A","B","C","D"].includes(answer))continue;
+  const mapped=mapUniversalQuestionForStudent(id,payload);
+  if(!mapped.subjectId||!mapped.chapter||(!mapped.question&&!mapped.questionImages?.length)||!["A","B","C","D"].every(key=>mapped.options?.[key]))continue;
+  byId.set(id,payload);rows.push(mapped);
  }
- const byId=grouped,rows=[...grouped.entries()].map(([id,payload])=>mapUniversalQuestionForStudent(id,payload));
- cachedBcsUniversalIndex={dataset,rows,byId};
- return cachedBcsUniversalIndex;
+ const index={dataset,rows,byId};
+ cachedBcsUniversalIndex=index;
+ return index;
 }
 async function githubPublishedQuestionsFallback(filters:{subjectId:string;chapter:string;topicId:string;subtopicId:string}){
  const index=await githubUniversalIndex();
@@ -1342,7 +1334,7 @@ async function syncUniversalGitHubStatus(env:Env,limit=25){
  const rows=await env.CONTENT_DB.prepare("SELECT id,source_refs_json,question_status,version,source_updated_at,attempts FROM universal_github_sync WHERE status IN ('pending','retry') AND attempts<8 AND next_attempt_at<=? ORDER BY updated_at,id LIMIT ?").bind(now,batchSize).all<{id:string;source_refs_json:string;question_status:"draft"|"review"|"published"|"deleted";version:number;source_updated_at:string;attempts:number}>();
  const items=rows.results||[];
  if(!items.length)return {processed:0,synced:0,retry:0,conflict:0,failed:0};
- const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/bcs_preliminary_question_bank.json",api="https://api.github.com";
+ const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/universal_admin_questions.json",api="https://api.github.com";
  const headers={authorization:"Bearer "+env.GITHUB_TOKEN,accept:"application/vnd.github+json","content-type":"application/json","x-github-api-version":"2022-11-28","user-agent":"ChakriQ-Status-Sync"};
  const defer=async(message:string,permanent=false)=>{
   let retry=0,failed=0;
