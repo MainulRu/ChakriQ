@@ -414,6 +414,40 @@ export class UniversalStatusStore {
     const result=await this.state.storage.transaction(async()=>{const prior=await this.state.storage.get<any>(key);if(!prior||Number(prior.version)!==version)return false;if(url.pathname.endsWith("/ack")){await this.state.storage.delete(key);return true}prior.attempts=Number(prior.attempts||0)+1;prior.lastError=String(b.error||"GitHub review snapshot failed").slice(0,300);const now=Date.now(),delay=Math.min(6*60*60*1000,15*60*1000*Math.pow(2,Math.min(5,prior.attempts-1)));prior.nextAttemptAt=new Date(now+delay).toISOString();await this.state.storage.put(key,prior);return true});
     return this.out({success:true,recorded:result,acknowledged:url.pathname.endsWith("/ack")&&result});
    }
+   if(method==="GET"&&url.pathname==="/github-review-outbox/status"){
+    const counts:Record<string,number>={pending:0,retry:0},issues:any[]=[];
+    let after:string|undefined,done=false;
+    while(!done){
+     const rows=await this.state.storage.list<any>({prefix:"outbox:github-review:",limit:1000,...(after?{startAfter:after}:{})});
+     const entries=[...rows.entries()];if(!entries.length)break;
+     for(const [key,item] of entries){
+      after=key;const failed=Number(item.attempts||0)>0||!!item.lastError;
+      counts[failed?"retry":"pending"]++;
+      if(failed)issues.push({id:String(item.id||key.slice("outbox:github-review:".length)),attempts:Number(item.attempts||0),error:String(item.lastError||""),nextAttemptAt:String(item.nextAttemptAt||""),updatedAt:String(item.updatedAt||"")});
+     }
+     if(entries.length<1000)done=true;
+    }
+    issues.sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)));
+    return this.out({success:true,counts,issues:issues.slice(0,10),total:counts.pending+counts.retry});
+   }
+   if(method==="POST"&&url.pathname==="/github-review-outbox/retry"){
+    const b=await request.json().catch(()=>({})) as {id?:string};
+    const id=String(b.id||"");let retried=0;
+    if(id){
+     if(!/^r_[a-f0-9]{64}$/.test(id))return this.out({success:false,error:"INVALID_GITHUB_REVIEW_RETRY_ID"},400);
+     const key="outbox:github-review:"+id,prior=await this.state.storage.get<any>(key);
+     if(prior&&(Number(prior.attempts||0)>0||prior.lastError)){prior.attempts=0;prior.lastError="";prior.nextAttemptAt=new Date().toISOString();await this.state.storage.put(key,prior);retried=1}
+    }else{
+     let after:string|undefined,done=false;
+     while(!done){
+      const rows=await this.state.storage.list<any>({prefix:"outbox:github-review:",limit:1000,...(after?{startAfter:after}:{})});
+      const entries=[...rows.entries()];if(!entries.length)break;
+      for(const [key,item] of entries){after=key;if(Number(item.attempts||0)>0||item.lastError){item.attempts=0;item.lastError="";item.nextAttemptAt=new Date().toISOString();await this.state.storage.put(key,item);retried++}}
+      if(entries.length<1000)done=true;
+     }
+    }
+    return this.out({success:true,retried});
+   }
    if(method==="GET"&&url.pathname==="/replicas"){
     const rows=await this.state.storage.list({prefix:"replica:",limit:1000});return this.out({success:true,items:[...rows.values()]});
    }
