@@ -2013,7 +2013,8 @@ async function universalReviewRequest(req:Request,env:Env){
   let payload:any;try{payload=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
   if(!isVerifiedForPublish(payload))return respond(req,{success:false,message:"মানব যাচাই সম্পন্ন (verificationStatus: verified) না হলে প্রশ্ন প্রকাশ করা যাবে না।"},422);
   const options=payload?.options||{};
-  if(!String(payload?.question||payload?.questionText||"").trim()||!String(payload?.subjectId||"").trim()||!["A","B","C","D"].includes(String(payload?.answer||""))||!["A","B","C","D"].every(k=>String(options[k]||"").trim())){
+  const hasQuestionText=!!String(payload?.question||payload?.questionText||"").trim(),hasQuestionImage=Array.isArray(payload?.questionImages)&&payload.questionImages.some((image:any)=>String(image||"").trim());
+  if((!hasQuestionText&&!hasQuestionImage)||!String(payload?.subjectId||"").trim()||!["A","B","C","D"].includes(String(payload?.answer||""))||!["A","B","C","D"].every(k=>String(options[k]||"").trim())){
    return respond(req,{success:false,message:"প্রশ্ন, বিষয়, চারটি অপশন ও সঠিক উত্তর যাচাই না হওয়া পর্যন্ত প্রকাশ করা যাবে না।"},422);
   }
   const publishedAt=new Date().toISOString();
