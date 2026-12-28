@@ -468,15 +468,27 @@ async function publishReviewItems(items,buttonSelector="#publishReviewPage"){
  let published=0;
  try{
   if(!reviewPermissions().canPublish)throw Error("প্রকাশের অনুমতি শুধু Admin/Super Admin-এর আছে।");
-  const ready=items.filter(x=>x.structurallyValid&&x.q.status!=="published");if(!ready.length)throw Error("প্রকাশযোগ্য সম্পূর্ণ প্রশ্ন নেই।");
-  const invalid=items.length-ready.length;
-  if(!confirm("ফিল্টারে মেলা মোট "+items.length+"টি প্রশ্নের মধ্যে "+ready.length+"টি সম্পূর্ণ প্রশ্ন প্রকাশ করবেন?"+(invalid?"\\nতথ্য অসম্পূর্ণ "+invalid+"টি প্রশ্ন বাদ থাকবে.":"")+"\\n\\nশুধু GitHub Universal Dataset-এর প্রশ্ন প্রকাশ হবে."))return;
+  const candidates=items.filter(x=>x.structurallyValid&&x.q.status!=="published");
+  if(!candidates.length)throw Error("প্রকাশযোগ্য সম্পূর্ণ প্রশ্ন নেই।");
+  if(candidates.some(x=>!x.universalId))throw Error("GitHub নয় এমন প্রশ্ন পাওয়া গেছে; প্রকাশ বন্ধ করা হয়েছে।");
+  // Count unique question IDs, not repeated rows in a filtered/grouped view.
+  const ready=[...new Map(candidates.map(item=>[String(item.universalId),item])).values()];
+  const invalid=items.length-candidates.length;
+  if(!confirm("ফিল্টারে মেলা মোট "+items.length+"টি প্রশ্নের মধ্যে "+ready.length+"টি স্বতন্ত্র সম্পূর্ণ প্রশ্ন প্রকাশ করবেন?"+(invalid?"\\nতথ্য অসম্পূর্ণ "+invalid+"টি প্রশ্ন বাদ থাকবে.":"")+"\\n\\nপ্রতিটি প্রশ্ন GitHub-এ লিখে আবার পড়ে Published নিশ্চিত করা হবে."))return;
   const button=$(buttonSelector);if(button){button.disabled=true;button.textContent="প্রকাশ হচ্ছে…"}
-  if(ready.some(x=>!x.universalId))throw Error("GitHub নয় এমন প্রশ্ন পাওয়া গেছে; প্রকাশ বন্ধ করা হয়েছে।");
-  for(const item of ready){await universalReviewApi({action:"publishDraft",id:item.universalId});published++;if(button)button.textContent="প্রকাশ হচ্ছে… "+published+"/"+ready.length}
-  alert(published+"টি প্রশ্ন প্রকাশ হয়েছে।");await loadReview();await loadUniversalDrafts(true);
- }catch(e){alert((published?published+"টি প্রকাশ হয়েছে; বাকি অংশ হয়নি। ":"প্রকাশ করা যায়নি: ")+e.message);await loadReview();await loadUniversalDrafts(true)}
- finally{const button=$(buttonSelector);if(button)button.disabled=false}
+  for(const item of ready){
+   const id=String(item.universalId),result=await universalReviewApi({action:"publishDraft",id});
+   if(String(result.id||"")!==id||String(result.status||"")!=="published")throw Error("GitHub থেকে এই প্রশ্নের Published নিশ্চিতকরণ পাওয়া যায়নি: "+id);
+   published++;if(button)button.textContent="প্রকাশ হচ্ছে… "+published+"/"+ready.length;
+  }
+  await loadAdminPreviousQuestions();
+  alert(published+"টি প্রশ্ন GitHub-এ যাচাই করে প্রকাশ হয়েছে। MCQ Management-এর Published সংখ্যা আপডেট হয়েছে।");
+  await loadReview();await loadUniversalDrafts(true);
+ }catch(e){
+  await loadAdminPreviousQuestions();
+  alert((published?published+"টি প্রশ্ন GitHub-এ যাচাই করে প্রকাশ হয়েছে; বাকি অংশ হয়নি। ":"প্রকাশ করা যায়নি: ")+e.message);
+  await loadReview();await loadUniversalDrafts(true);
+ }finally{const button=$(buttonSelector);if(button)button.disabled=false}
 }
 $("#reviewSubjectFilter")?.addEventListener("change",()=>{reviewPage=0;renderReviewPage()});$("#reviewExamFilter")?.addEventListener("change",()=>{reviewPage=0;renderReviewPage()});$("#reviewYearFilter")?.addEventListener("change",()=>{reviewPage=0;renderReviewPage()});$("#reviewSetFilter")?.addEventListener("change",()=>{reviewPage=0;renderReviewPage()});$("#reviewStatusFilter")?.addEventListener("change",()=>{reviewPage=0;renderReviewPage()});$("#reviewSearch")?.addEventListener("input",()=>{reviewPage=0;renderReviewPage()});$("#clearReviewFilters")?.addEventListener("click",()=>{["#reviewSubjectFilter","#reviewExamFilter","#reviewYearFilter","#reviewSetFilter","#reviewStatusFilter"].forEach(s=>$(s).value="");$("#reviewSearch").value="";reviewPage=0;renderReviewPage()});$("#reviewPrevPage")?.addEventListener("click",()=>{if(reviewPage>0){reviewPage--;renderReviewPage();$("#reviewList").scrollIntoView({behavior:"smooth",block:"start"})}});$("#reviewNextPage")?.addEventListener("click",()=>{if((reviewPage+1)*50<reviewFilteredItems.length){reviewPage++;renderReviewPage();$("#reviewList").scrollIntoView({behavior:"smooth",block:"start"})}});$("#publishReviewPage")?.addEventListener("click",()=>publishReviewItems(reviewFilteredItems.slice(reviewPage*50,(reviewPage+1)*50),"#publishReviewPage"));$("#publishReviewFiltered")?.addEventListener("click",()=>publishReviewItems(reviewFilteredItems,"#publishReviewFiltered"));
 async function bulkPublishExam(groupIndex){
