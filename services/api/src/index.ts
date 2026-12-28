@@ -1554,6 +1554,9 @@ async function readUniversalGitHubAdminSnapshot(env:Env){
   const raw=await response.text();
   const snapshot=JSON.parse(raw.replace(/\\n\\s*$/,"")) as any;
   if(!snapshot||!Array.isArray(snapshot.questions))throw new Error("GITHUB_ADMIN_SNAPSHOT_INVALID");
+  // Apply the compact status-only overlay in memory; never rewrite or mirror MCQ content.
+  const statusSnapshot=await readUniversalQuestionStatusSnapshot();
+  overlayUniversalQuestionStatuses(snapshot,statusSnapshot);
   const draftRecords=(snapshot.questions||[])
    .filter((record:any)=>!record.deleted&&["draft","review"].includes(String(record.status)))
    .map((record:any)=>({id:String(record.id),payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version,source:"GitHub Master Dataset"}))
