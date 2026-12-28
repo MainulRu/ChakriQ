@@ -87,6 +87,42 @@ test("Universal BCS questions map to the existing student MCQ response without e
   assert.equal(JSON.stringify(row).includes('"answer":"A"'), false);
 });
 
+test("Universal question mapping preserves non-BCS institution and exam metadata", () => {
+  const row = mapUniversalQuestionForStudent("q_" + "9".repeat(64), {
+    question: "বাংলাদেশ ব্যাংকের প্রধান কার্যালয় কোথায়?",
+    options: { A: "ঢাকা", B: "চট্টগ্রাম", C: "খুলনা", D: "রাজশাহী" },
+    answer: "A",
+    subjectId: "gk",
+    subjectBn: "সাধারণ জ্ঞান",
+    chapterName: "বাংলাদেশ বিষয়াবলি",
+    topicIds: ["bangladesh-affairs"],
+    topicName: "বাংলাদেশ",
+    institutionId: "bangladesh-bank",
+    institutionName: "বাংলাদেশ ব্যাংক",
+    examHistory: [{
+      institutionId: "bangladesh-bank",
+      institutionName: "বাংলাদেশ ব্যাংক",
+      examId: "assistant-director-2025",
+      examName: "সহকারী পরিচালক নিয়োগ পরীক্ষা",
+      categoryId: "bank",
+      questionNumber: "42",
+      year: 2025,
+      stage: "লিখিত",
+      setCode: "A",
+      examDate: "2025-04-12"
+    }]
+  });
+  assert.equal(row.subjectName, "সাধারণ জ্ঞান");
+  assert.equal(row.chapter, "বাংলাদেশ বিষয়াবলি");
+  assert.equal(row.topicId, "bangladesh-affairs");
+  assert.equal(row.examCategory, "bank");
+  assert.equal(row.exam.institutionName, "বাংলাদেশ ব্যাংক");
+  assert.equal(row.exam.name, "সহকারী পরিচালক নিয়োগ পরীক্ষা");
+  assert.equal(row.exam.stage, "লিখিত");
+  assert.equal(row.questionNumber, "42");
+  assert.equal(Object.hasOwn(row, "answer"), false);
+});
+
 test("Universal legacy questions derive a usable chapter from their canonical subject ID", () => {
   const row = mapUniversalQuestionForStudent("q_" + "c".repeat(64), {
     question: "শুদ্ধ বানান কোনটি?",
