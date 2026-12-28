@@ -8,7 +8,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: universal-admin-master-snapshot
+  group: universal-admin-snapshot-and-shards
   cancel-in-progress: false
 jobs:
   build:
