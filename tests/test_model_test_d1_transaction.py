@@ -185,7 +185,7 @@ class FirebasePrimaryStudentReadTests(unittest.TestCase):
 
     def test_payment_policy_supports_nested_and_root_level_firestore_fields(self):
         start = self.source.index("async function featurePolicy(")
-        end = self.source.index("\\nasync function consumeFreeMcq(", start)
+        end = self.source.index("\nasync function consumeFreeMcq(", start)
         body = self.source[start:end]
         self.assertIn("nested[key]??root[key]", body)
         self.assertIn('field("dailyMcqLimit")', body)
