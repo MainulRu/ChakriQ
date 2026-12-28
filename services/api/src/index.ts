@@ -1285,13 +1285,17 @@ async function universalStatusCall(env:Env,path:string,method:"GET"|"POST"="GET"
  return result;
 }
 function extractUniversalSourceRefs(payload:any){
- const refs=new Map<string,{examSlug:string;questionNumber:string}>();
+ const refs=new Map<string,any>();
  const sourceRefs=Array.isArray(payload?.sourceRefs)?payload.sourceRefs:[];
  const examHistory=Array.isArray(payload?.examHistory)?payload.examHistory:[];
  for(const ref of [...sourceRefs,...examHistory]){
-  const examSlug=String(ref?.examSlug||ref?.exam?.slug||ref?.slug||"").trim();
-  const questionNumber=String(ref?.sourceId??ref?.questionNumber??ref?.question_number??"").trim();
-  if(examSlug&&questionNumber)refs.set(examSlug+"|"+questionNumber,{examSlug,questionNumber});
+  const institutionId=String(ref?.institutionId||ref?.institution_id||"").trim();
+  const examId=String(ref?.examId||ref?.exam_id||ref?.exam?.id||"").trim();
+  const examSlug=String(ref?.examSlug||ref?.exam_slug||ref?.exam?.slug||ref?.slug||"").trim();
+  const sourceId=String(ref?.sourceId??ref?.source_id??"").trim();
+  const questionNumber=String(ref?.questionNumber??ref?.question_number??ref?.sourceMetadata?.sourceQuestionNumber??"").trim();
+  const identity=institutionId&&examId&&sourceId?"institution|"+institutionId+"|exam|"+examId+"|source|"+sourceId:examId&&sourceId?"exam|"+examId+"|source|"+sourceId:examSlug&&(sourceId||questionNumber)?"slug|"+examSlug+"|question|"+(sourceId||questionNumber):"";
+  if(identity)refs.set(identity,{institutionId,examId,examSlug,sourceId,questionNumber:questionNumber||sourceId});
  }
  return [...refs.values()];
 }
