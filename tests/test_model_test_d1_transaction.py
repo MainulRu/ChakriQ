@@ -32,7 +32,8 @@ class ModelTestD1TransactionTests(unittest.TestCase):
         self.db = sqlite3.connect(":memory:")
         self.db.executescript("""
           CREATE TABLE model_test_sessions (
-            uid TEXT NOT NULL, test_id TEXT NOT NULL, submitted_at TEXT,
+            uid TEXT NOT NULL, test_id TEXT NOT NULL, started_at TEXT,
+            expires_at TEXT, submitted_at TEXT, session_json TEXT,
             PRIMARY KEY(uid, test_id)
           );
           CREATE TABLE model_test_attempts (
