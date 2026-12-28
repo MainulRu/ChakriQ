@@ -1396,7 +1396,7 @@ async function syncUniversalGitHubStatus(env:Env,limit=25){
     if(blob.encoding!=="base64"||typeof blob.content!=="string")throw Error("GitHub status snapshot blob is not base64");
     encoded=blob.content;
    }
-   const bytes=Uint8Array.from(atob(encoded.replace(/\\s/g,"")),c=>c.charCodeAt(0));
+   const bytes=Uint8Array.from(atob(encoded.replace(/\s/g,"")),c=>c.charCodeAt(0));
    const original=new TextDecoder().decode(bytes),snapshot=JSON.parse(original) as UniversalQuestionStatusSnapshot;
    if(!snapshot||snapshot.schemaVersion!==1||!Array.isArray(snapshot.questionStatuses))throw Error("GitHub status snapshot schema is invalid");
    const byId=new Map(snapshot.questionStatuses.map(item=>[String(item.id),item]));
@@ -1413,7 +1413,7 @@ async function syncUniversalGitHubStatus(env:Env,limit=25){
    }
    snapshot.questionStatuses=[...byId.values()].sort((a,b)=>String(a.id).localeCompare(String(b.id)));
    snapshot.updatedAt=new Date().toISOString();
-   const serialized=JSON.stringify(snapshot)+"\\n",encodedBytes=new TextEncoder().encode(serialized);
+   const serialized=JSON.stringify(snapshot)+"\n",encodedBytes=new TextEncoder().encode(serialized);
    let binary="";for(const byte of encodedBytes)binary+=String.fromCharCode(byte);
    const put=await fetch(api+"/repos/"+repo+"/contents/"+path,{method:"PUT",headers,body:JSON.stringify({message:"Sync Universal question status snapshot",content:btoa(binary),sha:file.sha,branch:"main"})});
    if(!put.ok){
