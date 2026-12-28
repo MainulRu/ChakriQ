@@ -1,4 +1,4 @@
-name: Firebase student field audit tests
+name: Firebase student field audit and mapping regression tests
 on:
   pull_request:
     paths:
