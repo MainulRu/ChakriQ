@@ -2216,6 +2216,7 @@ async function universalStatusDiagnosticsRequest(req:Request,env:Env){
 export default {
  async scheduled(controller:any,env:Env,ctx:any){
   const cron=String(controller?.cron||"");
+  // Cron expressions are split in wrangler.toml: minute sync, five-minute backfill, and 15-minute maintenance.
   // Isolate canonical question-status work from the larger 15-minute maintenance
   // run. Small independent batches avoid exhausting the Worker's 2-second CPU
   // budget while the legacy status queue is being drained.
