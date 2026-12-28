@@ -188,7 +188,7 @@ class FirebasePrimaryStudentReadTests(unittest.TestCase):
         end = self.source.index("\nasync function consumeFreeMcq(", start)
         body = self.source[start:end]
         self.assertIn("nested[key]??root[key]", body)
-        self.assertIn('field("dailyMcqLimit")', body)
+        self.assertIn('n("dailyMcqLimit",20)', body)
         self.assertIn('field("freeTestIds")', body)
 
 if __name__ == "__main__":
