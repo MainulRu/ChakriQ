@@ -7,6 +7,7 @@ import {mapBcsDataset} from './mapping.mjs';
 const sourceFile='data/bcs_db/dataset/bcs_preliminary_question_bank.json';
 const batchId='bcs-dataset-5350-cba62cd88d130cb6f5e6a4a2c8f3a2645f8ca9c1';
 const output=resolve('data/bcs_db/dataset/universal_admin_questions.json');
+const reviewOutput=resolve('data/bcs_db/dataset/universal_admin_review_queue.json');
 const doc=JSON.parse(await readFile(resolve(sourceFile),'utf8'));
 const mapped=mapBcsDataset(doc,sourceFile);
 const index=new Map(),results=[];
@@ -63,3 +64,15 @@ try{
 await mkdir(resolve('data/bcs_db/dataset'),{recursive:true});
 await writeFile(output,JSON.stringify(snapshot,null,2)+'\n');
 console.log(JSON.stringify({status:'created',file:output,sourceRows:5350,questions:questions.length,reviews:reviewQueue.length,stats,bytes:(await readFile(output)).length}));
+
+try{
+ const current=JSON.parse(await readFile(reviewOutput,'utf8'));
+ if(current.schemaVersion!==1||!Array.isArray(current.reviewQueue))throw new Error('Dedicated Review Queue snapshot is invalid; refusing to replace it');
+ console.log(JSON.stringify({status:'dedicated-review-snapshot-preserved',file:reviewOutput,reviews:current.reviewQueue.length}));
+}catch(error){
+ if(error?.code!=='ENOENT')throw error;
+ const master=JSON.parse(await readFile(output,'utf8'));
+ const dedicated={schemaVersion:1,updatedAt:String(master.updatedAt||now),reviewQueue:Array.isArray(master.reviewQueue)?master.reviewQueue:[]};
+ await writeFile(reviewOutput,JSON.stringify(dedicated,null,2)+'\\n');
+ console.log(JSON.stringify({status:'dedicated-review-snapshot-created',file:reviewOutput,reviews:dedicated.reviewQueue.length}));
+}
