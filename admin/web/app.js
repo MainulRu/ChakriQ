@@ -470,16 +470,10 @@ async function publishReviewItems(items,buttonSelector="#publishReviewPage"){
   if(!reviewPermissions().canPublish)throw Error("প্রকাশের অনুমতি শুধু Admin/Super Admin-এর আছে।");
   const ready=items.filter(x=>x.structurallyValid&&x.q.status!=="published");if(!ready.length)throw Error("প্রকাশযোগ্য সম্পূর্ণ প্রশ্ন নেই।");
   const invalid=items.length-ready.length;
-  if(!confirm("ফিল্টারে মেলা মোট "+items.length+"টি প্রশ্নের মধ্যে "+ready.length+"টি সম্পূর্ণ প্রশ্ন প্রকাশ করবেন?"+(invalid?"\\nতথ্য অসম্পূর্ণ "+invalid+"টি প্রশ্ন বাদ থাকবে.":"")+"\\n\\nFirebase ও Universal DB—দুই উৎসের প্রশ্নই নিজ নিজ সংরক্ষণস্থলে প্রকাশ হবে."))return;
+  if(!confirm("ফিল্টারে মেলা মোট "+items.length+"টি প্রশ্নের মধ্যে "+ready.length+"টি সম্পূর্ণ প্রশ্ন প্রকাশ করবেন?"+(invalid?"\\nতথ্য অসম্পূর্ণ "+invalid+"টি প্রশ্ন বাদ থাকবে.":"")+"\\n\\nশুধু GitHub Universal Dataset-এর প্রশ্ন প্রকাশ হবে."))return;
   const button=$(buttonSelector);if(button){button.disabled=true;button.textContent="প্রকাশ হচ্ছে…"}
-  const firebaseItems=ready.filter(x=>!x.universalId),universalItems=ready.filter(x=>x.universalId),now=firebase.firestore.FieldValue.serverTimestamp();
-  for(let i=0;i<firebaseItems.length;i+=10){
-   const chunk=firebaseItems.slice(i,i+10),batch=db.batch();
-   chunk.forEach(x=>batch.update(x.ref,{status:"published",updatedAt:now}));
-   await batch.commit();published+=chunk.length;await syncPublishedQuestions(chunk.map(x=>x.id));
-   if(button)button.textContent="প্রকাশ হচ্ছে… "+published+"/"+ready.length;
-  }
-  for(const item of universalItems){await universalReviewApi({action:"publishDraft",id:item.universalId});published++;if(button)button.textContent="প্রকাশ হচ্ছে… "+published+"/"+ready.length}
+  if(ready.some(x=>!x.universalId))throw Error("GitHub নয় এমন প্রশ্ন পাওয়া গেছে; প্রকাশ বন্ধ করা হয়েছে।");
+  for(const item of ready){await universalReviewApi({action:"publishDraft",id:item.universalId});published++;if(button)button.textContent="প্রকাশ হচ্ছে… "+published+"/"+ready.length}
   alert(published+"টি প্রশ্ন প্রকাশ হয়েছে।");await loadReview();await loadUniversalDrafts(true);
  }catch(e){alert((published?published+"টি প্রকাশ হয়েছে; বাকি অংশ হয়নি। ":"প্রকাশ করা যায়নি: ")+e.message);await loadReview();await loadUniversalDrafts(true)}
  finally{const button=$(buttonSelector);if(button)button.disabled=false}
@@ -571,7 +565,7 @@ async function editQuestion(id){
   if(!reviewPermissions().canEdit)throw Error("প্রশ্ন সম্পাদনার অনুমতি নেই।");
   const isUniversal=String(id).startsWith("universal:"),realId=isUniversal?String(id).slice(10):id;
   let q,answerKey,answerSnap,ref;
-  if(isUniversal){const item=universalDraftItems.find(x=>x.id===realId);if(!item)throw Error("Universal DB প্রশ্নটি পাওয়া যায়নি।");const p=item.payload||{},source=p.sourceMetadata||{};q={subject:source.sourceSubjectBn||p.subjectBn||p.subjectName||p.subjectId,chapter:p.chapter,questionText:p.question||p.questionText,options:p.options,explanation:p.explanation,difficulty:p.difficulty,topicId:p.topicId,subtopicId:p.subtopicId};answerKey=p.answer||"A"}
+  if(isUniversal){const item=universalDraftItems.find(x=>x.id===realId);if(!item)throw Error("Universal DB প্রশ্নটি পাওয়া যায়নি।");const p=item.payload||{},source=p.sourceMetadata||{};q={subject:source.sourceSubjectBn||p.subjectBn||p.subjectName||p.subjectId,chapter:p.chapterName||p.chapter,questionText:p.question||p.questionText,options:p.options,explanation:p.explanation,difficulty:p.difficulty,topicId:p.topicId,subtopicId:p.subtopicId};answerKey=p.answer||""}
   else{ref=db.collection("questions").doc(realId);const snap=await ref.get();if(!snap.exists)throw Error("প্রশ্ন পাওয়া যায়নি।");q=snap.data();answerSnap=await db.collection("questionAnswers").doc(realId).get();answerKey=answerSnap.exists?answerSnap.data().correctOptionKey:"A"}
   await loadChapterCatalog();
   editingQuestionId=isUniversal?"universal:"+realId:realId;
@@ -601,7 +595,7 @@ $("#questionEditForm")?.addEventListener("submit",async e=>{
  const options={A:clean($("#editOptionA").value),B:clean($("#editOptionB").value),C:clean($("#editOptionC").value),D:clean($("#editOptionD").value)};
  const correctOptionKey=document.querySelector('input[name="editCorrectAnswer"]:checked')?.value||"";
  const explanation=clean($("#editExplanation").value),difficulty=$("#editDifficulty").value,tags=selectedCatalogQuestionTags("edit");
- if(!subject||!chapter||!question||!Object.values(options).every(Boolean)){msg("#editQuestionMsg","বিষয়, অধ্যায়, প্রশ্ন ও চারটি অপশন পূরণ করুন।",true);return}
+ const existingUniversal=editingQuestionId?.startsWith("universal:")?universalDraftItems.find(x=>x.id===editingQuestionId.slice(10)):null;const hasImage=Array.isArray(existingUniversal?.payload?.questionImages)&&existingUniversal.payload.questionImages.some(Boolean);if(!subject||(!question&&!hasImage)||!Object.values(options).every(Boolean)){msg("#editQuestionMsg","বিষয়, প্রশ্ন বা প্রশ্নের ছবি এবং চারটি অপশন পূরণ করুন।",true);return}
  if(!["A","B","C","D"].includes(correctOptionKey)){msg("#editQuestionMsg","সঠিক উত্তর নির্বাচন করুন।",true);return}
  button.disabled=true;button.textContent="সংরক্ষণ হচ্ছে…";
  try{
