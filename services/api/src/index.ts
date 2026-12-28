@@ -1908,7 +1908,54 @@ async function universalStatusDiagnosticsRequest(req:Request,env:Env){
    if(!replicaCounts[store])replicaCounts[store]={};
    replicaCounts[store][status]=(replicaCounts[store][status]||0)+1;
   }
-  const url=new URL(req.url),include=url.searchParams.get("include"),includeRecords=include==="records",includePublished=include==="published";
+  const url=new URL(req.url),include=url.searchParams.get("include");
+  if(include==="live-fields"){
+   const fieldAudit=(target:Record<string,{occurrences:number;types:Record<string,number>}>,path:string,value:any)=>{
+    const type=value===null?"null":Array.isArray(value)?"array":typeof value;
+    const item=target[path]||(target[path]={occurrences:0,types:{}});
+    item.occurrences++;item.types[type]=(item.types[type]||0)+1;
+    if(Array.isArray(value)){for(const child of value)fieldAudit(target,path+"[]",child)}
+    else if(value&&typeof value==="object"){for(const [key,child] of Object.entries(value))fieldAudit(target,path+"."+key,child)}
+   };
+   const durableObject={recordCount:0,fields:{} as Record<string,{occurrences:number;types:Record<string,number>}>};
+   let cursor="",pages=0;
+   do{
+    const page=await universalStatusCall(env,"/records?limit=100&status=draft,review,published"+(cursor?"&after="+encodeURIComponent(cursor):""));
+    if(!Array.isArray(page.items))throw new Error("DO_RECORD_EXPORT_INVALID");
+    for(const record of page.items){durableObject.recordCount++;if(record.payload&&typeof record.payload==="object")fieldAudit(durableObject.fields,"payload",record.payload)}
+    cursor=String(page.nextCursor||"");pages++;
+    if(!page.hasMore)break;
+    if(!cursor||pages>1000)throw new Error("DO_RECORD_EXPORT_PAGINATION_FAILED");
+   }while(true);
+   const access=await admin(env),serviceAccount=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT) as any;
+   const firebaseCollections:Record<string,any>={};
+   for(const collection of ["questions","questionAnswers"]){
+    const summary={documentCount:0,fields:{} as Record<string,{occurrences:number;types:Record<string,number>}>};
+    let pageToken="",pageCount=0;
+    do{
+     const endpoint="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(serviceAccount.project_id)+"/databases/(default)/documents/"+collection+"?pageSize=1000"+(pageToken?"&pageToken="+encodeURIComponent(pageToken):"");
+     const response=await fetch(endpoint,{headers:{authorization:"Bearer "+access}});
+     if(!response.ok)throw new Error("FIRESTORE_FIELD_AUDIT_FAILED:"+collection+":"+response.status);
+     const data=await response.json() as any;
+     for(const document of data.documents||[]){
+      summary.documentCount++;
+      for(const [key,value] of Object.entries(document.fields||{})){
+       const fieldValue=value as any;
+       const firestoreType=fieldValue&&typeof fieldValue==="object"?Object.keys(fieldValue)[0]||"unknown":"unknown";
+       const item=summary.fields[key]||(summary.fields[key]={occurrences:0,types:{}});
+       item.occurrences++;item.types[firestoreType]=(item.types[firestoreType]||0)+1;
+       if(firestoreType==="mapValue"&&fieldValue.mapValue?.fields)fieldAudit(summary.fields,key+".map",Object.fromEntries(Object.entries(fieldValue.mapValue.fields).map(([nested,nestedValue]:any)=>[nested,nestedValue&&typeof nestedValue==="object"?Object.keys(nestedValue)[0]||"unknown":"unknown"])));
+      }
+     }
+     pageToken=String(data.nextPageToken||"");pageCount++;
+     if(!pageToken)break;
+     if(pageCount>100)throw new Error("FIRESTORE_FIELD_AUDIT_PAGE_LIMIT:"+collection);
+    }while(true);
+    firebaseCollections[collection]=summary;
+   }
+   return respond(req,{success:true,source:"Read-only live field audit",exportedAt:new Date().toISOString(),durableObject,firebase:{projectId:serviceAccount.project_id,collections:firebaseCollections}});
+  }
+  const includeRecords=include==="records",includePublished=include==="published";
   let statusIndex:unknown=null,publishedOverlay:unknown=null;
   if(includeRecords){
    const rawLimit=Number(url.searchParams.get("limit")||1000),limit=Math.max(1,Math.min(1000,Number.isFinite(rawLimit)?rawLimit:1000));
