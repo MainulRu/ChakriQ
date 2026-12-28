@@ -83,7 +83,12 @@ class ModelTestD1TransactionTests(unittest.TestCase):
                     ("student-1", "test-1", '{"score":1}', "2026-12-28T10:03:00Z",
                      "student-1", "test-1")
                 )
-                # Force an error after the first statement has inserted.
+                # Execute both Worker statements, then force a later SQL error.
+                self.db.execute(
+                    self.update,
+                    ("2026-12-28T10:03:00Z", "student-1", "test-1",
+                     "student-1", "test-1", "2026-12-28T10:03:00Z")
+                )
                 self.db.execute(
                     "INSERT INTO model_test_attempts(uid,test_id,result_json,submitted_at) VALUES(?,?,?,?)",
                     ("student-1", "test-1", '{"score":2}', "2026-12-28T10:03:01Z")
