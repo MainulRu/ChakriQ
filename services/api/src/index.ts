@@ -1784,34 +1784,10 @@ async function universalReviewRequest(req:Request,env:Env){
   return respond(req,{success:true,items,nextCursor:all.length>limit?items[items.length-1]?.id||null:null,total:all.length,statusStore:"GitHub Master Dataset",backfillComplete:true});
  }
  if(b.action==="listPublished"){
-  // Flush only the Durable Object's pending GitHub outbox before reading the
-  // canonical GitHub snapshot. Do not merge the full Published Overlay here:
-  // that endpoint can contain legacy/stale Published records.
-  if(env.UNIVERSAL_STATUS&&env.GITHUB_TOKEN){
-   try{
-    await ensureUniversalReviewSchema(env.CONTENT_DB);
-    for(let batch=0;batch<3;batch++){
-     const pending=await universalStatusCall(env,"/github-outbox?limit=100");
-     const queued=Array.isArray(pending.items)?pending.items:[];
-     if(!queued.length)break;
-     for(const item of queued){
-      const id=String(item.id||""),updatedAt=String(item.updatedAt||"");
-      const status=item.deleted===true?"deleted":String(item.status||"");
-      if(!/^q_[a-f0-9]{64}$/.test(id)||!["draft","review","published","deleted"].includes(status)||!updatedAt)continue;
-      await enqueueUniversalGitHubStatus(env,id,status as "draft"|"review"|"published"|"deleted",updatedAt,item.payload);
-     }
-     const compact=await syncUniversalGitHubStatus(env,100);
-     if(Number(compact.failed||0)>0||Number(compact.retry||0)>0)throw new Error("GitHub compact status snapshot sync is still pending");
-     const masterSync=await syncUniversalStatusGitHubOutbox(env,100);
-     if(Number(masterSync.failed||0)>0)throw new Error("GitHub Master Dataset sync is still pending");
-    }
-    universalAdminSnapshotCache=null;
-    universalQuestionStatusCache=null;
-   }catch(error){
-    console.error("Published list GitHub outbox flush deferred",error);
-    return respond(req,{success:false,message:"প্রকাশিত প্রশ্নের GitHub Sync এখনো সম্পূর্ণ হয়নি। কিছুক্ষণ পর Refresh করুন; কোনো প্রশ্ন মুছে যায়নি।"},503);
-   }
-  }
+  // Keep list reads lightweight: pending status writes are flushed by the
+  // scheduled GitHub sync. Doing the full outbox drain in this request can
+  // exceed the Worker's CPU budget and surface as a browser "Failed to fetch".
+  // Never merge the legacy Published Overlay; it may contain stale records.
   const master=await readUniversalGitHubAdminSnapshot(env);
   if(master.sourceMissing||!Array.isArray(master.questions))throw new Error("GITHUB_ADMIN_QUESTION_SNAPSHOT_MISSING");
   const merged=new Map<string,any>();
