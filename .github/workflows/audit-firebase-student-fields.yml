@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'tools/audit-firebase-student-fields.mjs'
+      - 'services/api/src/index.ts'
+      - 'tests/test_model_test_d1_transaction.py'
       - '.github/workflows/audit-firebase-student-fields.yml'
   push:
     branches: [audit/firebase-student-app-fields]
@@ -21,3 +23,7 @@ jobs:
           node-version: '20'
       - run: node --check tools/audit-firebase-student-fields.mjs
       - run: node tools/audit-firebase-student-fields.mjs --self-test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/test_model_test_d1_transaction.py
