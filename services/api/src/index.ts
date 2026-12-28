@@ -1370,7 +1370,7 @@ async function syncUniversalGitHubStatus(env:Env,limit=25){
    const original=new TextDecoder().decode(bytes),dataset=JSON.parse(original);
    const applied=applyUniversalGitHubStatus(dataset,items);
    const matched=items.filter(item=>applied.appliedIds.has(item.id)),unmatched=items.filter(item=>applied.conflictIds.has(item.id));
-   const serialized=JSON.stringify(dataset,null,2)+"\n";
+   // Keep the canonical snapshot write compact: pretty-printing thousands of records on every small status batch needlessly burns Worker CPU.\n   const serialized=JSON.stringify(dataset)+"\n";
    let savedSha=String(file.sha);
    if(serialized!==original){
     const encodedBytes=new TextEncoder().encode(serialized);let binary="";
