@@ -2011,7 +2011,6 @@ async function universalReviewRequest(req:Request,env:Env){
   const row=await readUniversalAdminQuestion(env,id,["draft","review"]);
   if(!row)return respond(req,{success:false,message:"Draft প্রশ্নটি পাওয়া যায়নি বা ইতিমধ্যে প্রকাশিত।"},404);
   let payload:any;try{payload=JSON.parse(row.payload_json)}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
-  if(!isVerifiedForPublish(payload))return respond(req,{success:false,message:"মানব যাচাই সম্পন্ন (verificationStatus: verified) না হলে প্রশ্ন প্রকাশ করা যাবে না।"},422);
   const options=payload?.options||{};
   const hasQuestionText=!!String(payload?.question||payload?.questionText||"").trim(),hasQuestionImage=Array.isArray(payload?.questionImages)&&payload.questionImages.some((image:any)=>String(image||"").trim());
   if((!hasQuestionText&&!hasQuestionImage)||!String(payload?.subjectId||"").trim()||!["A","B","C","D"].includes(String(payload?.answer||""))||!["A","B","C","D"].every(k=>String(options[k]||"").trim())){
