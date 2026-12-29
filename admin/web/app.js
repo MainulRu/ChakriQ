@@ -1695,7 +1695,7 @@ async function loadUniversalReview(reset=true){
  universalReviewLoading=true;if(more){more.disabled=true;more.hidden=true}
  try{
   const data=await universalReviewApi({action:"list",status:"open",limit:50,after:universalReviewCursor});
-  const html=data.items.map(renderUniversalReviewItem).join("");const reviewCount=Number(data.total??data.items.length);if($("#universalDatasetReview"))$("#universalDatasetReview").textContent=reviewCount.toLocaleString("bn-BD");if($("#universalDatasetTotal"))$("#universalDatasetTotal").textContent=(universalDraftTotal+reviewCount).toLocaleString("bn-BD");
+  const html=data.items.map(renderUniversalReviewItem).join("");
   if(reset)list.innerHTML=html||'<div class="empty">এখন কোনো Open Review নেই।</div>';
   else list.insertAdjacentHTML("beforeend",html);
   universalReviewCursor=data.nextCursor||null;
