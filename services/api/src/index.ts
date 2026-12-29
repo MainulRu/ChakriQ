@@ -1710,7 +1710,7 @@ function getUniversalAdminDraftRecords(snapshot:any){
  return (snapshot.questions||[])
   .filter((record:any)=>["draft","review"].includes(String(record.status)))
   .map((record:any)=>({id:String(record.id),payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version,source:"GitHub Master Dataset"}))
-  .sort((a:any,b:any)=>a.id.localeCompare(b.id));
+  .sort((a:any,b:any)=>a.id<b.id?-1:a.id>b.id?1:0);
 }
 type UniversalAdminDraftShardManifest={schemaVersion:number;snapshotUpdatedAt:string;totalDrafts:number;shards:Array<{file:string;firstId:string;lastId:string;count:number}>};
 const universalAdminShardCache=new Map<string,{expiresAt:number;value:any}>();
