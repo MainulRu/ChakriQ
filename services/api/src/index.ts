@@ -1910,10 +1910,10 @@ async function universalReviewRequest(req:Request,env:Env){
   const counts={draft:0,review:0,published:0,deleted:deletedIds.size};
   for(const record of dataset.questions){
    const status=String(record.status||"draft");
-   if(deletedIds.has(String(record.id||"")))continue;
    if(status==="draft"||status==="review"||status==="published")counts[status]++;
   }
-  return respond(req,{success:true,counts,total:counts.draft+counts.review,source:"GitHub Master JSON + Question Status JSON"});
+  // Keep lifecycle status counts independent from the separate deletion overlay.
+  return respond(req,{success:true,counts,total:counts.draft+counts.review+counts.published,source:"GitHub Master JSON + Question Status JSON"});
  }
  if(b.action==="list"){
   const status=String(b.status||"open"),limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):"";
@@ -1963,7 +1963,15 @@ async function universalReviewRequest(req:Request,env:Env){
   // overlaid on every page so published/deleted records are never actionable.
   // D1 and Firebase are deliberately not queried for this Admin list.
   const limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):"";
-  const shardPage=await readUniversalGitHubAdminDraftPage(after,limit);
+  let shardPage:any=null;
+  try{
+   shardPage=await readUniversalGitHubAdminDraftPage(after,limit);
+  }catch(error){
+   // A single missing/stale shard must not stop the complete Admin list.
+   // Fall back to the canonical Master JSON for this page, using the same
+   // cursor so records already loaded by the browser are not repeated.
+   console.error("Universal Admin shard page failed; using Master JSON fallback",JSON.stringify({after,limit,error:error instanceof Error?error.message:String(error)}));
+  }
   if(shardPage){
    const items=(shardPage.records||[]).map((record:any)=>({
     id:String(record.id),
