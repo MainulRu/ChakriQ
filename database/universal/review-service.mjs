@@ -64,6 +64,7 @@ export async function decideReviewItem(db,{authorize,id,decision,correctedQuesti
     // the entire approval on the UNIQUE(identity_hash) constraint.
     const canonical=await db.prepare('SELECT id FROM universal_questions WHERE identity_hash=?').bind(identityHash).first();
     if(canonical?.id)questionId=String(canonical.id);
+    if(questionId)await db.prepare("UPDATE universal_review_queue SET question_id=? WHERE id=? AND status='resolved'").bind(questionId,id).run();
   }
   return {id,status:decision==='approve'?'resolved':'dismissed',questionId};
 }
