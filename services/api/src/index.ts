@@ -293,21 +293,22 @@ async function fetchCanonicalUniversalDataset(){
  })();
  try{return await bcsDatasetLoad}catch(error){cachedBcsDataset=null;cachedBcsDatasetUntil=0;throw error}finally{bcsDatasetLoad=null}
 }
-let cachedBcsUniversalIndex:{dataset:any;statusUpdatedAt:string;rows:any[];byId:Map<string,any>}|null=null;
+let cachedBcsUniversalIndex:{dataset:any;statusUpdatedAt:string;deletionUpdatedAt:string;rows:any[];byId:Map<string,any>}|null=null;
 async function githubUniversalIndex(){
  const dataset=await fetchCanonicalUniversalDataset();
  // Student MCQ reads remain GitHub-only: apply the canonical status-only snapshot
  // so Publish actions become visible without rewriting the master question dataset.
- const statusSnapshot=await readUniversalQuestionStatusSnapshot();
+ const [statusSnapshot,deletionSnapshot]=await Promise.all([readUniversalQuestionStatusSnapshot(),readUniversalQuestionDeletionSnapshot()]);
  overlayUniversalQuestionStatuses(dataset,statusSnapshot);
- const statusUpdatedAt=String(statusSnapshot.updatedAt||"");
- if(cachedBcsUniversalIndex?.dataset===dataset&&cachedBcsUniversalIndex.statusUpdatedAt===statusUpdatedAt)return cachedBcsUniversalIndex;
+ const deletedIds=new Set((deletionSnapshot.questionDeletions||[]).filter(item=>item.deleted===true).map(item=>String(item.id)));
+ const statusUpdatedAt=String(statusSnapshot.updatedAt||""),deletionUpdatedAt=String(deletionSnapshot.updatedAt||"");
+ if(cachedBcsUniversalIndex?.dataset===dataset&&cachedBcsUniversalIndex.statusUpdatedAt===statusUpdatedAt&&cachedBcsUniversalIndex.deletionUpdatedAt===deletionUpdatedAt)return cachedBcsUniversalIndex;
  const byId=new Map<string,any>(),rows:any[]=[];
  for(const record of dataset.questions){
   const id=String(record?.id||record?.payload?.id||"");
   const payload=record?.payload||{};
   const status=String(record?.status||payload?.status||"").toLowerCase();
-  if(record?.deleted===true||status!=="published")continue;
+  if(record?.deleted===true||deletedIds.has(id)||status!=="published")continue;
   if(!/^q_[a-f0-9]{64}$/.test(id))continue;
   const answer=String(payload.answer||"").toUpperCase();
   if(!["A","B","C","D"].includes(answer))continue;
@@ -315,7 +316,7 @@ async function githubUniversalIndex(){
   if(!mapped.subjectId||!mapped.chapter||(!mapped.question&&!mapped.questionImages?.length)||!["A","B","C","D"].every(key=>mapped.options?.[key]))continue;
   byId.set(id,payload);rows.push(mapped);
  }
- const index={dataset,statusUpdatedAt,rows,byId};
+ const index={dataset,statusUpdatedAt,deletionUpdatedAt,rows,byId};
  cachedBcsUniversalIndex=index;
  return index;
 }
@@ -984,6 +985,11 @@ async function adminDashboardStatsRequest(req:Request,env:Env){
   if(responses.some(r=>!r.ok))throw Error("GitHub JSON read failed");
   const [master,statusSnapshot,subjectDataset]=await Promise.all(responses.map(r=>r.json())) as any[];
   if(!Array.isArray(master?.questions)||!Array.isArray(statusSnapshot?.questionStatuses)||!Array.isArray(subjectDataset?.taxonomy))throw Error("GitHub JSON schema invalid");
+  const deletionResponse=await fetch("https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_question_deletions.json",{headers:{accept:"application/json","cache-control":"no-cache"}});
+  if(!deletionResponse.ok)throw Error("GitHub deletion JSON read failed");
+  const deletionSnapshot=await deletionResponse.json() as any;
+  if(!Array.isArray(deletionSnapshot?.questionDeletions))throw Error("GitHub deletion JSON schema invalid");
+  const deletedIds=new Set(deletionSnapshot.questionDeletions.filter((x:any)=>x.deleted===true).map((x:any)=>String(x.id)));
   const statusById=new Map(statusSnapshot.questionStatuses.map((x:any)=>[String(x.id),x]));
   for(const record of master.questions){
    const status=statusById.get(String(record?.id||""));
@@ -1002,7 +1008,7 @@ async function adminDashboardStatsRequest(req:Request,env:Env){
   if(snapshotComplete){
    const counts:any={published:0,draft:0,review:0};
    for(const record of master.questions){
-    if(record?.deleted===true)continue;
+    if(record?.deleted===true||deletedIds.has(String(record.id||"")))continue;
     const state=String(record?.status||record?.payload?.status||"").toLowerCase();
     if(state==="published"||state==="draft"||state==="review")counts[state]++;
    }
@@ -1494,7 +1500,7 @@ function overlayUniversalQuestionStatuses(dataset:any,statuses:UniversalQuestion
   record.version=Math.max(Number(record.version||0),Number(status.version||0));
   if(String(status.updatedAt||"")>String(record.updatedAt||""))record.updatedAt=status.updatedAt;
   if(status.updatedBy)record.updatedBy=status.updatedBy;
-  record.deleted=status.deleted===true||status.status==="deleted";
+  record.deleted=deletedIds.has(String(record.id));
   applied++;
  }
  return applied;
@@ -1686,8 +1692,10 @@ async function readUniversalGitHubAdminSnapshot(env:Env){
   const snapshot=JSON.parse(raw.replace(/\\n\\s*$/,"")) as any;
   if(!snapshot||!Array.isArray(snapshot.questions))throw new Error("GITHUB_ADMIN_SNAPSHOT_INVALID");
   // Apply the compact status-only overlay in memory; never rewrite or mirror MCQ content.
-  const statusSnapshot=await readUniversalQuestionStatusSnapshot();
+  const [statusSnapshot,deletionSnapshot]=await Promise.all([readUniversalQuestionStatusSnapshot(),readUniversalQuestionDeletionSnapshot()]);
   overlayUniversalQuestionStatuses(snapshot,statusSnapshot);
+  const deletedIds=new Set((deletionSnapshot.questionDeletions||[]).filter(item=>item.deleted===true).map(item=>String(item.id)));
+  for(const record of snapshot.questions||[])if(deletedIds.has(String(record.id)))record.deleted=true;
   const draftRecords=(snapshot.questions||[])
    .filter((record:any)=>!record.deleted&&["draft","review"].includes(String(record.status)))
    .map((record:any)=>({id:String(record.id),payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version,source:"GitHub Master Dataset"}))
