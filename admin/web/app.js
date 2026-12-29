@@ -1680,13 +1680,15 @@ function renderUniversalReviewItem(item){
  const q=item.payload||{},opts=q.options||{},id=item.id;
  universalReviewItems.set(id,item);
  const reasons=(item.reasons||[]).map(x=>esc(x)).join(" · ")||"তথ্য যাচাই প্রয়োজন";
+ const note=item.reviewNote||{};
+ const reviewNote=note.category||note.text?'<div class="msg"><strong>📌 পর্যালোচনা নোট</strong><p><strong>ক্যাটাগরি:</strong> '+esc(note.category||"") +'</p><p><strong>কারণ:</strong> '+esc(note.text||"")+'</p></div>':"";
  const meta=item.source?.sourceMetadata||q.sourceMetadata||{};
  const rawExam=String(meta.sourceExamTitle||meta.examName||"");
  const exam=rawExam.replace(/^(\d+)(st|nd|rd|th)\s+BCS$/i,(_,n)=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)])+"তম BCS");
  const questionNo=meta.sourceQuestionNumber?String(meta.sourceQuestionNumber).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]):"";
  const examLabel=exam?exam+(questionNo?" · প্রশ্ন "+questionNo:""):"পরীক্ষার তথ্য নেই";
  return '<article class="reviewitem" data-universal-review="'+esc(id)+'"><div class="reviewquestionhead"><span class="tag">Review</span><strong>'+esc(examLabel)+'</strong><span>'+esc(item.source?.file||"উৎস ফাইল নেই")+'</span><span class="reviewvalidity">'+reasons+'</span></div>'+
- '<label>প্রশ্ন<textarea rows="3" data-uq="question">'+esc(q.question||"")+'</textarea></label>'+
+ reviewNote+'<label>প্রশ্ন<textarea rows="3" data-uq="question">'+esc(q.question||"")+'</textarea></label>'+
  '<div class="formgrid"><label>বিষয় ID<input data-uq="subjectId" value="'+esc(q.subjectId||"")+'" placeholder="যেমন bn, en, math"></label><label>সঠিক উত্তর<select data-uq="answer">'+["A","B","C","D"].map(k=>'<option value="'+k+'" '+(q.answer===k?"selected":"")+'>'+({A:"ক",B:"খ",C:"গ",D:"ঘ"})[k]+'</option>').join("")+'</select></label></div>'+
  '<div class="formgrid">'+["A","B","C","D"].map(k=>'<label>অপশন '+({A:"ক",B:"খ",C:"গ",D:"ঘ"})[k]+'<textarea rows="2" data-uq-option="'+k+'">'+esc(opts[k]||"")+'</textarea></label>').join("")+'</div>'+
  '<label>ব্যাখ্যা<textarea rows="2" data-uq="explanation">'+esc(q.explanation||"")+'</textarea></label>'+
