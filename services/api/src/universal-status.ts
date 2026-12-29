@@ -144,6 +144,40 @@ export class UniversalStatusStore {
     for(let n=after+1;n<=meta&&events.length<limit;n++){const event=await this.state.storage.get("event:"+n);if(event)events.push(event)}
     return this.out({success:true,sequence:meta,events,nextSequence:events.length?after+events.length:after});
    }
+   if(method==="POST"&&url.pathname==="/delete-bulk"){
+    const body=await request.json() as {ids?:string[];mutationId?:string;updatedBy?:string;syncD1?:boolean;syncGitHub?:boolean;syncFirebase?:boolean};
+    const ids=[...new Set((Array.isArray(body.ids)?body.ids:[]).map(id=>String(id||"").trim()))];
+    const mutationId=String(body.mutationId||"");
+    if(!ids.length||ids.length>200||ids.some(id=>!/^q_[a-f0-9]{64}$/.test(id))||!mutationId||mutationId.length>160)return this.out({success:false,error:"INVALID_BULK_DELETE"},400);
+    const outcome=await this.state.storage.transaction(async()=>{
+     const storage=this.state.storage,now=new Date().toISOString(),writes:Record<string,unknown>={};
+     let sequence=await storage.get<number>("meta:sequence")||0,updatedCount=0,alreadyDeletedCount=0;
+     const firebaseKeys:string[]=[];
+     for(const id of ids){
+      const existing=await storage.get<UniversalStatusRecord>(this.key(id));
+      if(!existing)continue;
+      if(existing.deleted===true){alreadyDeletedCount++;continue}
+      const next:UniversalStatusRecord={...existing,version:(existing.version||0)+1,updatedAt:now,updatedBy:String(body.updatedBy||"system"),deleted:true};
+      sequence++;
+      const eventMutationId=mutationId+":"+id;
+      const event={sequence,mutationId:eventMutationId,operation:"delete",id,version:next.version,status:next.status,updatedAt:now,updatedBy:next.updatedBy};
+      writes[this.key(id)]=next;
+      writes["idem:"+eventMutationId]={record:next,sequence};
+      writes["event:"+sequence]=event;
+      if(body.syncD1!==false)writes["outbox:d1:"+id]={store:"d1",id,payload:next.payload,status:next.status,deleted:true,syncGitHub:body.syncGitHub!==false,version:next.version,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now};
+      if(body.syncGitHub!==false)writes["outbox:github:"+id]={store:"github",id,payload:next.payload,status:next.status,deleted:true,version:next.version,updatedAt:now,updatedBy:next.updatedBy,attempts:0,lastError:"",nextAttemptAt:now};
+      firebaseKeys.push("outbox:firebase:"+id);
+      updatedCount++;
+     }
+     if(updatedCount){
+      writes["meta:sequence"]=sequence;
+      await storage.put(writes);
+      if(firebaseKeys.length)await storage.delete(firebaseKeys);
+     }
+     return {updatedCount,alreadyDeletedCount,missingCount:ids.length-updatedCount-alreadyDeletedCount,sequence};
+    });
+    return this.out({success:true,...outcome});
+   }
    if(method==="POST"&&(url.pathname==="/record"||url.pathname==="/status"||url.pathname==="/delete")){
     const body=await request.json() as Mutation;
     const id=String(body.id||""),mutationId=String(body.mutationId||"");

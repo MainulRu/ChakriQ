@@ -1961,12 +1961,10 @@ async function universalReviewRequest(req:Request,env:Env){
    universalQuestionStatusCache=null;universalAdminSnapshotCache=null;universalAdminShardCache.clear();cachedBcsUniversalIndex=null;
    let statusStoreSync="synced";
    if(env.UNIVERSAL_STATUS){
-    for(const id of ids){
-     try{
-      const current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
-      if(current.record&&!current.record.deleted)await universalStatusCall(env,"/delete","POST",{id,mutationId:crypto.randomUUID(),expectedVersion:Number(current.record.version||0),updatedBy:actor.uid,syncD1:false,syncGitHub:false,syncFirebase:false});
-     }catch(error){statusStoreSync="pending";console.error("Bulk published delete status-store reconciliation",id,error)}
-    }
+    try{
+     const reconciled=await universalStatusCall(env,"/delete-bulk","POST",{ids,mutationId:crypto.randomUUID(),updatedBy:actor.uid,syncD1:false,syncGitHub:false,syncFirebase:false});
+     if(reconciled?.success!==true)throw new Error("BULK_STATUS_STORE_RECONCILIATION_FAILED");
+    }catch(error){statusStoreSync="pending";console.error("Bulk published delete status-store reconciliation deferred",error)}
    }else statusStoreSync="unavailable";
    return respond(req,{success:true,status:"deleted",requested:ids.length,deletedIds:ids,updatedCount:updatedIds.length,alreadyDeletedCount:alreadyDeletedIds.length,statusStoreSync,githubSync:"synced",d1Sync:"disabled"});
   }catch(error){
