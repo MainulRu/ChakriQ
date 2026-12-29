@@ -1742,7 +1742,7 @@ async function loadUniversalReview(reset=true){
    if(!correctedQuestion.question||!correctedQuestion.subjectId||["A","B","C","D"].some(k=>!correctedQuestion.options[k])){status.textContent="প্রশ্ন, বিষয় ID এবং চারটি অপশন পূরণ করুন।";return}
    if(!confirm("সংশোধিত প্রশ্নটি যাচাই করে Universal DB-তে Draft হিসেবে অনুমোদন করবেন?"))return;
    button.disabled=true;button.textContent="সংরক্ষণ হচ্ছে…";
-   try{await universalReviewApi({action:"decide",id,decision:"approve",correctedQuestion});status.textContent="প্রশ্নটি Draft হিসেবে অনুমোদিত হয়েছে।";await loadUniversalReview(true)}
+   try{await universalReviewApi({action:"decide",id,decision:"approve",correctedQuestion});status.textContent="প্রশ্নটি Draft হিসেবে অনুমোদিত হয়েছে এবং পর্যালোচনা ও প্রকাশ তালিকায় পাঠানো হয়েছে।";await loadUniversalReview(true);await loadUniversalDrafts(true);await loadReview()}
    catch(error){status.textContent=error.message;button.disabled=false;button.textContent="সংশোধন যাচাই করে Draft অনুমোদন"}
   });
   list.querySelectorAll("[data-universal-dismiss]").forEach(button=>button.onclick=async()=>{
