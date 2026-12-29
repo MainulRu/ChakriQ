@@ -43,11 +43,13 @@ async function renderHomeSubjects(){
 }
 async function renderChapterSubjects(){
  const host=$("#chapterSubjects");if(!host)return;
- const items=[["bn","১. বাংলা"],["en","২. English"],["gk","৩. সাধারণ জ্ঞান"],["math","৪. গণিত"],["science","৫. বিজ্ঞান"],["ict","৬. কম্পিউটার"],["mental","৭. মানসিক দক্ষতা"],["other","অন্যান্য"]];
- const render=counts=>{host.innerHTML=items.map((x,i)=>'<button type="button" class="subject-picker-card tone-'+i+'" data-chapter-subject="'+x[0]+'"><b>'+x[1]+'</b><small>'+formatOnlyOne(counts[x[0]]||0)+'টি প্রশ্ন</small></button>').join("");host.querySelectorAll("[data-chapter-subject]").forEach(b=>b.onclick=async()=>{const id=b.dataset.chapterSubject;if(id==="bn"){showBanglaIndex();return}if(id==="en"){showEnglishIndex();return}home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();setNav("bank");await renderSubjects();activeSubject=subjects.find(x=>x.id===id)||{id,name:subjectLabels[id]||id,sub:"প্রকাশিত MCQ",icon:"📘",chapters:[]};openSubject(id)})};
- let counts={};try{const cached=JSON.parse(localStorage.getItem(HOME_SUBJECT_CACHE_KEY)||"[]");if(Array.isArray(cached))cached.forEach(g=>{const id=studentSubjectId(g.id);counts[id]=(counts[id]||0)+Number(g.questions||0)})}catch(_){}
- render(counts);
- try{const all=await loadPublishedQuestions();counts={};all.forEach(q=>{const id=studentSubjectId(q.subjectId);counts[id]=(counts[id]||0)+1});render(counts)}catch(error){console.warn("Chapter subject counts could not refresh:",error)}
+ const items=[["bn","১. বাংলা","৮০২টি প্রশ্ন"],["en","২. English","১১৫৪৫টি প্রশ্ন"],["gk","৩. সাধারণ জ্ঞান","১৪৯৫টি প্রশ্ন"],["math","৪. গণিত","৮৪৩৬টি প্রশ্ন"],["science","৫. বিজ্ঞান","৮০৯টি প্রশ্ন"],["ict","৬. কম্পিউটার","৬৬৩টি প্রশ্ন"],["mental","৭. মানসিক দক্ষতা","১৬৮টি প্রশ্ন"],["other","অন্যান্য","৮৯১টি প্রশ্ন"]];
+ host.innerHTML=items.map((x,i)=>'<button type="button" class="subject-picker-card tone-'+i+'" data-chapter-subject="'+x[0]+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></button>').join("");
+ host.querySelectorAll("[data-chapter-subject]").forEach(b=>b.onclick=async()=>{
+  const id=b.dataset.chapterSubject;if(id==="bn"){showBanglaIndex();return}if(id==="en"){showEnglishIndex();return}
+  home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();setNav("bank");await renderSubjects();
+  const target=bank.querySelector('[data-subject-id="'+id+'"]');if(target)target.click();
+ });
 }
 function showBanglaIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#banglaIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0);bindChapterPracticeTopicCards()}
 function showEnglishIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#englishIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0);bindChapterPracticeTopicCards()}
