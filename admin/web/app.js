@@ -1605,16 +1605,18 @@ async function loadUniversalDatasetSummary(){
  if(status)status.textContent="GitHub Universal JSON থেকে প্রকৃত সংখ্যা গণনা হচ্ছে…";
  const base="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/";
  try{
-  const [masterResponse,adminResponse]=await Promise.all([
+  const [masterResponse,adminResponse,reviewResponse]=await Promise.all([
    fetch(base+"bcs_preliminary_question_bank.json",{cache:"no-store"}),
-   fetch(base+"universal_admin_questions.json",{cache:"no-store"})
+   fetch(base+"universal_admin_questions.json",{cache:"no-store"}),
+   fetch(base+"universal_admin_review_queue.json",{cache:"no-store"})
   ]);
-  if(!masterResponse.ok||!adminResponse.ok)throw Error("GitHub JSON লোড করা যায়নি ("+masterResponse.status+", "+adminResponse.status+")");
-  const [master,admin]=await Promise.all([masterResponse.json(),adminResponse.json()]);
-  if(!Array.isArray(master.questions)||!Array.isArray(master.exams)||!Array.isArray(admin.questions)||!Array.isArray(admin.reviewQueue))throw Error("Universal JSON-এর কাঠামো প্রত্যাশিত ফরম্যাটে নেই।");
+  if(!masterResponse.ok||!adminResponse.ok||!reviewResponse.ok)throw Error("GitHub JSON লোড করা যায়নি ("+masterResponse.status+", "+adminResponse.status+")");
+  const [master,admin,review]=await Promise.all([masterResponse.json(),adminResponse.json(),reviewResponse.json()]);
+  if(!Array.isArray(master.questions)||!Array.isArray(master.exams)||!Array.isArray(admin.questions)||!Array.isArray(admin.reviewQueue)||!Array.isArray(review.reviewQueue))throw Error("Universal JSON-এর কাঠামো প্রত্যাশিত ফরম্যাটে নেই।");
   const mainTotal=admin.questions.length;
-  const reviewTotal=admin.reviewQueue.filter(item=>item.status==="open"&&(String(item.payload?.question||"").trim()||(Array.isArray(item.payload?.questionImages)&&item.payload.questionImages.length>0))).length;
-  const uniqueTotal=mainTotal+reviewTotal;
+  // Use the dedicated review snapshot for status; retain all canonical review records in coverage totals.
+  const reviewTotal=review.reviewQueue.filter(item=>item.status==="open"&&(String(item.payload?.question||"").trim()||(Array.isArray(item.payload?.questionImages)&&item.payload.questionImages.length>0))).length;
+  const uniqueTotal=mainTotal+review.reviewQueue.length;
   const sourceRows=master.questions.length;
   // Count merged source occurrences, not a difference between dashboard totals.
   const sourceKey=ref=>ref?.examSlug&&ref?.sourceId!=null?JSON.stringify([ref.examSlug,String(ref.sourceId)]):"";
