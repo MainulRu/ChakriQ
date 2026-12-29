@@ -1161,6 +1161,6 @@ body.cq-filter-picker-open{overflow:hidden}
 .progress-recovery-audit-panel{margin:10px 0;padding:12px;border:1px solid var(--border-color,#d1d5db);border-radius:10px;background:var(--surface-soft,#f8fafc);overflow-wrap:anywhere}.progress-recovery-audit-record{display:grid;gap:6px;padding:10px 0;border-bottom:1px solid var(--border-color,#d1d5db)}.progress-recovery-audit-record:last-child{border-bottom:0}.progress-recovery-audit-record pre{margin:0;padding:8px;border-radius:6px;background:var(--surface,#fff);white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,monospace}.progress-recovery-audit-error{color:#b91c1c}
 
 .review-source-title{margin:0 0 8px;color:#475569;font-size:13px;font-weight:700}
-.review-summary.review-source-summary{grid-template-columns:repeat(6,minmax(0,1fr));margin:0 0 14px}
+.review-summary.review-source-summary{grid-template-columns:repeat(5,minmax(0,1fr));margin:0 0 14px}
 @media(max-width:760px){.review-summary.review-source-summary{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.review-summary.review-source-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}}
