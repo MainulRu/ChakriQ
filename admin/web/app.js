@@ -469,7 +469,9 @@ async function publishReviewItems(items,buttonSelector="#publishReviewPage"){
  try{
   if(!reviewPermissions().canPublish)throw Error("প্রকাশের অনুমতি শুধু Admin/Super Admin-এর আছে।");
   const candidates=items.filter(x=>x.structurallyValid&&x.q.status!=="published");
-  const publishExamFilter=$("#reviewExamFilter")?.value||"";
+  const publishExamFilter=String($("#reviewExamFilter")?.value||"").trim();
+  if(!publishExamFilter)throw Error("প্রকাশের আগে নির্দিষ্ট পরীক্ষা নির্বাচন করুন।");
+  if(candidates.some(x=>!(Array.isArray(x.examFilterValues)&&x.examFilterValues.includes(publishExamFilter))))throw Error("নির্বাচিত পরীক্ষার বাইরের প্রশ্ন পাওয়া গেছে; প্রকাশ বন্ধ করা হয়েছে।");
   if(!candidates.length)throw Error("প্রকাশযোগ্য সম্পূর্ণ প্রশ্ন নেই।");
   if(candidates.some(x=>!x.universalId))throw Error("GitHub নয় এমন প্রশ্ন পাওয়া গেছে; প্রকাশ বন্ধ করা হয়েছে।");
   // Count unique question IDs, not repeated rows in a filtered/grouped view.
