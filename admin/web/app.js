@@ -856,7 +856,7 @@ function renderAdminQuestionBankLayout(){
 }
 
 function previousExamFilterKey(q,e){
- const category=e?.categoryId||q.examCategory||"other";
+ const category=e?.categoryId||q?.examCategory||"other";
  return JSON.stringify([category,e?.name||"",String(e?.year||""),e?.stage||"",e?.set||""]);
 }
 const PREVIOUS_FILTER_PICKERS=[
