@@ -16,3 +16,28 @@ test('canonical metadata and source provenance survive duplicate merge',()=>{con
 
 test('canonical BCS taxonomy aliases map to application subjects',()=>{assert.equal(homeSubject('English Language & Literature'),'en');assert.equal(homeSubject('Geography, Environment & Disaster Management'),'gk');assert.equal(homeSubject('Ethics, Values & Good Governance'),'gk');assert.equal(homeSubject('Bangla Language & Literature'),'bn');});
 test('BCS history preserves source date year and set',()=>{const [mapped]=mapBcs({exam:{slug:'10th_bcs',title:'10th BCS',date:'1989-01-01',set_code:'সুরমা',total_marks:100},taxonomy:[{id:1,subject_bn:'বাংলা ভাষা ও সাহিত্য'}],questions:[{id:1,question_number:1,subject_id:1}]},'sample.json');const h=mapped.row.examHistory[0];assert.equal(h.year,1989);assert.equal(h.setCode,'সুরমা');assert.equal(h.totalMarks,100);assert.equal(mapped.row.subjectId,'bn');});
+
+test('same question across different BCS exams keeps one MCQ and both exam history entries',()=>{
+ const first=adapt({...row,question_number:15,exam_slug:'10th_bcs',examHistory:[{examSlug:'10th_bcs',examName:'10th BCS',questionNumber:15}]},source);
+ const second=adapt({...row,id:2,question_number:4,exam_slug:'12nd_bcs',examHistory:[{examSlug:'12nd_bcs',examName:'12th BCS',questionNumber:4}]},source);
+ const merged=importRecord(first,second);
+ assert.equal(merged.action,'merge');
+ assert.equal(merged.record.examHistory.length,2);
+ assert.deepEqual(merged.record.examHistory.map(x=>[x.examSlug,x.questionNumber]),[['10th_bcs',15],['12nd_bcs',4]]);
+});
+test('re-importing the same exam occurrence does not duplicate examHistory when metadata differs',()=>{
+ const first=adapt({...row,question_number:15,exam_slug:'10th_bcs',examHistory:[{examSlug:'10th_bcs',examName:'10th BCS',questionNumber:15,examDate:'1989-01-01'}]},source);
+ const second=adapt({...row,id:2,question_number:15,exam_slug:'10th_bcs',examHistory:[{examSlug:'10th_bcs',examName:'10th BCS',questionNumber:15}]},source);
+ const merged=importRecord(first,second);
+ assert.equal(merged.action,'merge');
+ assert.equal(merged.record.examHistory.length,1);
+ assert.equal(merged.record.examHistory[0].examDate,'1989-01-01');
+});
+test('duplicate merge preserves original answer and explanation',()=>{
+ const first=adapt({...row,explanation:'Original explanation',examHistory:[{examSlug:'10th_bcs',questionNumber:15}]},source);
+ const second=adapt({...row,id:2,answer:'A',explanation:'Changed explanation',examHistory:[{examSlug:'12nd_bcs',questionNumber:4}]},source);
+ const merged=importRecord(first,second);
+ assert.equal(merged.record.answer,'A');
+ assert.equal(merged.record.explanation,'Original explanation');
+ assert.equal(merged.record.examHistory.length,2);
+});
