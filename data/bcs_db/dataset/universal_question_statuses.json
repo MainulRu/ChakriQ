@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T06:43:01.075Z",
+  "updatedAt": "2026-12-29T06:44:12.300Z",
   "questionStatuses": [
     {
       "id": "q_00366ea2d20adbd54638310eaa9fc69a201718896793ccc48706043945f23127",
@@ -22691,9 +22691,34 @@
     {
       "id": "q_9e6d53b2c1d23b0bea55d3332e3a34e98ac87414803e169c8598c3f7f23e86a9",
       "status": "published",
-      "version": 2,
-      "updatedAt": "2026-12-28T19:46:39.497Z",
-      "deleted": false
+      "version": 3,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "deleted": false,
+      "updatedBy": "admin-reconciliation",
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
+      "id": "q_9f35b8f66ab4619eed7474e180ac9bbb1aaa193b94355bf3eded9f40486b16ca",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
     },
     {
       "id": "q_a01928558f70fb3e75015dfe8b0c3cf3692021d3a8574424d09f84bcf7ce1214",
@@ -22703,6 +22728,118 @@
       "deleted": false
     },
     {
+      "id": "q_a381f6163ada1b019455e22ef1fba75abfd6ded7b3ecd84b9b82f4601eabb1db",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
+      "id": "q_a553ccd700f4ee3cdc79e834446662456988551422acb6ac552fbeecf9481fb4",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
+      "id": "q_a5c07f7898d1a1ffbff9a59b4130738ef013d846883f7d1a9b49296fc4dbf80f",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
+      "id": "q_a6362d33c23333c668108faf1d1224248af651bd3a1470508d20ba56f3166cec",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
+      "id": "q_a8d2c0034e617044c5eb16e64cfe9e3b17a33499828154f947e64397b5f0431e",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
+      "id": "q_a9391b9bafad18a9432c733c3848c034988723bec2cc25ffc75dfb6f5cc8b372",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
+      "id": "q_ab0c8ff7f9d3b6ca8ae82a7a8243f988384be090d543067054b9e8ffaf8a9fe4",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
       "id": "q_ab5065ca5dad2cef509b9f3e26c503ce68c29d34c742edb9ba7ace1c6e10b891",
       "status": "published",
       "version": 2,
@@ -22710,11 +22847,59 @@
       "deleted": false
     },
     {
+      "id": "q_ac74688b94f219850f1ec1fc7eff48008ebb3fc073fad1b0174efa45f1dac498",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
+      "id": "q_ac95e08233e538e9984243599ad24e8b5f1df7633a8fe5aeb1fd6a49fc616e9f",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
       "id": "q_b12fe00d27d8a5a449b961c00b34a267fa6848db8ac66a99fac52b0ff1d0be15",
       "status": "published",
       "version": 2,
       "updatedAt": "2026-12-28T19:41:54.876Z",
       "deleted": false
+    },
+    {
+      "id": "q_b1d7a305f9cc3a4b108c0dcf8074cbfb0e345e8e7b2f25118bd77b080d15b388",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
     },
     {
       "id": "q_b3c514b19eef7afca320544e0e28821cf8253069b096eac996be917d1e90c207",
@@ -22738,11 +22923,43 @@
       "deleted": false
     },
     {
+      "id": "q_b8465b28f2c471e4a3af0b1615a9f07c257043afa62e8b8d400971f24eda2906",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
       "id": "q_b87e3968a25dca669a3ecb539d6451032565d795b87a051073cdd9575a000523",
       "status": "published",
       "version": 2,
       "updatedAt": "2026-12-28T19:42:01.684Z",
       "deleted": false
+    },
+    {
+      "id": "q_bbeea161e95c131a8d4e23ce791a023319f1679b96854f5b862da9e5e4179836",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
     },
     {
       "id": "q_bdbee6d604f88f173ce49e0a2303b105d21072112c4aefa0f8d64f23b6828b61",
@@ -22757,6 +22974,38 @@
       "version": 2,
       "updatedAt": "2026-12-28T19:42:07.807Z",
       "deleted": false
+    },
+    {
+      "id": "q_be8d7b33e582f6b2e770358a66e608424ed9a4d45aeb95d64f07902470c8bea9",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
+      "id": "q_beaf0ae9151c701c0f3d32013e504966d94a0035ce5df5902a7011bebcb93879",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
     },
     {
       "id": "q_beafa1f402b3de51cdf0dbbc731af1fc5c4ad264f7f82cd6a72db0f3497a5e51",
@@ -22780,11 +23029,91 @@
       "deleted": false
     },
     {
+      "id": "q_c0ae02f4ab687f86d28c26f0d7f63173fd67b1972986b311c5ee626d3fee0357",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
       "id": "q_c130ad5da15b42969731cefde5c9b863de8656b4879bc83fab8cd4cc16489b5e",
       "status": "published",
       "version": 2,
       "updatedAt": "2026-12-28T19:42:17.642Z",
       "deleted": false
+    },
+    {
+      "id": "q_c130d90043c7dee406a2a7364c4228b25110d0148df35eeca8f11c96411c4eba",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
+      "id": "q_c2151a9818000074092e72d5ad13842c6662ad98dbdd8816ea7a1734bc68c2cb",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
+      "id": "q_c25fade9e4417b2d7377c8c2559b68d87950f83dc8f1abd2a47a374d9e269bf1",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
+      "id": "q_c2b8748674167843da74dea4dbe5061ffa7fc16d26b1a26b2b7d03293af6235b",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
     },
     {
       "id": "q_c36fa308e3f8ec0c6d7ff1932adb5f49609616ad8014abc088bbaa46fba3f3e9",
@@ -22808,6 +23137,86 @@
       "deleted": false
     },
     {
+      "id": "q_c6cfdbb7ccf7bfc0e48cf2017d5c87b29034e5ea44a36848f305743271cbd972",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
+      "id": "q_c6e091f856a641209b4aec59e084d37a55797f6efad984f58f43cd540988548a",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
+      "id": "q_c8445d88e3b1d1b1c247cf3e40e4cceb367f0eb3ac4a5ca78359d297fa0805e1",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
+      "id": "q_c86fd2b5db5b4e888581ac69a807c5456ef8b5bb051818ef01fe24e5542c83b7",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
+      "id": "q_cd389d606ee272bb118145e5a77db7dee8740543534de9e60b3b8cccca9c4f75",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
       "id": "q_ce1e524c05a5b5868457874a6aa7c3c8ecc5c509e67204251af0f1b1ff90ce04",
       "status": "published",
       "version": 2,
@@ -22824,9 +23233,18 @@
     {
       "id": "q_d01109aa194711bfc65e7ceef2ae1af4551b8fd6eabc56c7d84e8d91b772a975",
       "status": "published",
-      "version": 2,
-      "updatedAt": "2026-12-28T19:43:05.750Z",
-      "deleted": false
+      "version": 3,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "deleted": false,
+      "updatedBy": "admin-reconciliation",
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
     },
     {
       "id": "q_d0bb4c25436499cc3a71849d275dfe83e2a081cc64316446e392d647a7d22622",
@@ -22864,6 +23282,22 @@
       "deleted": false
     },
     {
+      "id": "q_d31db9e8573bc4879bc8b7749ed836d8a63fc2497fab2e53ba47c71c4a42fca9",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
       "id": "q_d4aa32613bddb11c6656f6aff5f09f1e044e75479316e54f1457a75e3441d32f",
       "status": "published",
       "version": 2,
@@ -22871,11 +23305,91 @@
       "deleted": false
     },
     {
+      "id": "q_d5ae5a4f669ef81b215ff474af92f0f3dc1bc4de5517e111fc0581c21d11da3a",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
+      "id": "q_d77749bcc96bf987fc4bb5abab055453b88764aea220b619caccb43cc30127c9",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
       "id": "q_da9a85a050af592e5aa03c410b2c5e482ac48983b9ea1845a9807080fcfa63aa",
       "status": "published",
       "version": 2,
       "updatedAt": "2026-12-28T19:42:41.935Z",
       "deleted": false
+    },
+    {
+      "id": "q_ddd88827303a8857cefa999c8a770fbe3f007d9cbd31848cc717b10e53625341",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
+      "id": "q_decf617e4feebe8d7e9ce360950bd5aad9c6eef66d27a1b59b2526a9b45c589b",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
+      "id": "q_df1f38b7f05be49d131378360f7faedb95d54bdf6584ee07788918c5adb3519d",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
     },
     {
       "id": "q_dfbef942c937283d4adba8541583459027afa760dc59f0cf5afffb77486be143",
@@ -22890,6 +23404,38 @@
       "version": 2,
       "updatedAt": "2026-12-28T19:42:45.376Z",
       "deleted": false
+    },
+    {
+      "id": "q_e18ef2c6312ebf9a5b9dfd12065242ae7d0d0a05296eff3d20ef1a8297ee6526",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
+    },
+    {
+      "id": "q_e21482a688b48bdd31810cfae763084ba981f6f986810f87ba20322deb1da076",
+      "status": "published",
+      "version": 1,
+      "updatedAt": "2026-12-29T06:44:12.300Z",
+      "updatedBy": "admin-reconciliation",
+      "deleted": false,
+      "publishedExam": {
+        "name": "12th BCS",
+        "year": "1991",
+        "stage": "প্রিলিমিনারি",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1991-01-01"
+      }
     },
     {
       "id": "q_e42ac3b45a92da6dd77241727cf342d2280688d3994be4bfb850a087b1a3ecc6",
