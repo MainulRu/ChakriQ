@@ -654,6 +654,7 @@ async function bulkDeleteAllQuestions(button,box){
   }else{
    alert("GitHub যাচাই সম্পন্ন: নির্বাচিত "+ids.length.toLocaleString("bn-BD")+"টি MCQ Published তালিকা থেকে বাদ গেছে।\nমূল MCQ ডেটা মুছে ফেলা হয়নি।");
   }
+  await loadReviewSourceSummary();
  }catch(error){alert("Bulk Delete সম্পন্ন হয়নি: "+error.message);}
  finally{button.disabled=false;button.textContent="ফিল্টারের MCQ মুছুন";}
 }
@@ -1015,7 +1016,7 @@ function renderAdminPreviousQuestions(){
   b.disabled=true;
   try{
    const id=b.dataset.prevDelete.replace(/^universal:/,"");
-   await universalReviewApi({action:"deletePublished",id});await loadAdminPreviousQuestions();
+   await universalReviewApi({action:"deletePublished",id});await loadAdminPreviousQuestions();await loadReviewSourceSummary();
   }catch(e){alert("মুছে ফেলা যায়নি: "+e.message);b.disabled=false}
  });
  box.querySelectorAll("[data-prev-edit]").forEach(b=>b.onclick=async()=>{
