@@ -14,7 +14,8 @@ const ADMIN_ACTIONS = new Set([
   "createPublished",
   "updatePublished",
   "reviewPublished",
-  "deletePublished"
+  "deletePublished",
+  "deletePublishedBulk"
 ]);
 
 const MODERATOR_ACTIONS = new Set([
