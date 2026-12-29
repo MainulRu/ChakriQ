@@ -1336,7 +1336,7 @@ async function recordUniversalGitHubReplica(env:Env,item:any,status:string,error
  try{await universalStatusCall(env,"/replica","POST",{store:"github",id:item.id,version:Number(item.version),status,error})}
  catch(cause){console.error("Universal GitHub replica status update deferred",item.id,cause)}
 }
-type UniversalQuestionStatusSnapshot={schemaVersion:number;updatedAt:string;questionStatuses:Array<{id:string;status:"draft"|"review"|"published"|"deleted";version:number;updatedAt:string;updatedBy?:string;deleted?:boolean}>};
+type UniversalQuestionStatusSnapshot={schemaVersion:number;updatedAt:string;questionStatuses:Array<{id:string;status:"draft"|"review"|"published"|"deleted";version:number;updatedAt:string;updatedBy?:string;deleted?:boolean;publishedExam?:{name:string;year:string;stage:string;set:string;categoryId:string;date:string}} >};
 let universalQuestionStatusCache:{expiresAt:number;snapshot:UniversalQuestionStatusSnapshot}|null=null;
 async function readUniversalQuestionStatusSnapshot():Promise<UniversalQuestionStatusSnapshot>{
  const now=Date.now();
@@ -1370,7 +1370,7 @@ async function readUniversalQuestionStatusSnapshotFromGitHub(env:Env):Promise<Un
  if(!snapshot||snapshot.schemaVersion!==1||!Array.isArray(snapshot.questionStatuses))throw new Error("GITHUB_STATUS_VERIFY_SNAPSHOT_INVALID");
  return snapshot;
 }
-async function writeUniversalQuestionStatus(env:Env,id:string,status:"draft"|"review"|"published"|"deleted",updatedBy:string,baseVersion=0){
+async function writeUniversalQuestionStatus(env:Env,id:string,status:"draft"|"review"|"published"|"deleted",updatedBy:string,baseVersion=0,publishedExam?:any){
  if(!env.GITHUB_TOKEN)throw new Error("GITHUB_TOKEN_MISSING");
  const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/universal_question_statuses.json",api="https://api.github.com";
  const headers={authorization:"Bearer "+env.GITHUB_TOKEN,accept:"application/vnd.github+json","content-type":"application/json","x-github-api-version":"2022-11-28","user-agent":"ChakriQ-Direct-GitHub-Status"};
@@ -1398,7 +1398,7 @@ async function writeUniversalQuestionStatus(env:Env,id:string,status:"draft"|"re
    universalAdminShardCache.clear();
    return prior;
   }
-  const record={id,status,version:Math.max(Number(prior?.version||0),Number(baseVersion)||0)+1,updatedAt:new Date().toISOString(),updatedBy,deleted:status==="deleted"};
+  const record={id,status,version:Math.max(Number(prior?.version||0),Number(baseVersion)||0)+1,updatedAt:new Date().toISOString(),updatedBy,deleted:status==="deleted",...(publishedExam?{publishedExam}:prior?.publishedExam?{publishedExam:prior.publishedExam}:{})};
   byId.set(id,record);
   snapshot.questionStatuses=[...byId.values()].sort((a,b)=>String(a.id).localeCompare(String(b.id)));
   snapshot.updatedAt=new Date().toISOString();
@@ -1858,7 +1858,7 @@ async function universalReviewRequest(req:Request,env:Env){
   const items=(master.questions||[]).flatMap((record:any)=>{
    const id=String(record?.id||""),status=statusById.get(id);
    if(!id||!status||status.status!=="published"||status.deleted===true)return [];
-   return [{id,payload:record.payload||{},status:"published",version:Number(status.version||record.version||0),updatedAt:String(status.updatedAt||record.updatedAt||""),source:"GitHub Question Status Snapshot"}];
+   return [{id,payload:record.payload||{},status:"published",version:Number(status.version||record.version||0),updatedAt:String(status.updatedAt||record.updatedAt||""),publishedExam:status.publishedExam||null,source:"GitHub Question Status Snapshot"}];
   }).sort((x:any,y:any)=>String(x.id).localeCompare(String(y.id)));
   return respond(req,{success:true,items,total:items.length,statusStore:"GitHub Question Status Snapshot",source:"universal"});
  }
@@ -2110,9 +2110,14 @@ async function universalReviewRequest(req:Request,env:Env){
   if((!hasQuestionText&&!hasQuestionImage)||!String(payload?.subjectId||"").trim()||!["A","B","C","D"].includes(String(payload?.answer||""))||!["A","B","C","D"].every(k=>String(options[k]||"").trim())){
    return respond(req,{success:false,message:"প্রশ্ন, বিষয়, চারটি অপশন ও সঠিক উত্তর যাচাই না হওয়া পর্যন্ত প্রকাশ করা যাবে না।"},422);
   }
+  const requestedExam=String(b.publishExamName||"").trim();
+  const history=Array.isArray(payload.examHistory)?payload.examHistory:[];
+  const matches=history.filter((h:any)=>{const e=h.exam||{};return requestedExam&&String(e.title||e.name||h.examTitle||h.examName||h.examSlug||"").trim()===requestedExam});
+  const h=matches.length===1?matches[0]:null,e=h?.exam||{};
+  const publishedExam=h?{name:requestedExam,year:String(e.year||h.year||""),stage:String(e.stage||h.stage||""),set:String(e.set||e.set_code||h.set||h.setCode||""),categoryId:String(e.categoryId||h.institutionId||(/bcs|বিসিএস/i.test(requestedExam)?"bcs":"other")),date:String(e.date||h.examDate||h.date||"")}:undefined;
   let githubStatus:any;
   try{
-   githubStatus=await writeUniversalQuestionStatus(env,id,"published",actor.uid,currentVersion);
+   githubStatus=await writeUniversalQuestionStatus(env,id,"published",actor.uid,currentVersion,publishedExam);
    // Count this question as published only after reading the canonical GitHub file back.
    const verifiedSnapshot=await readUniversalQuestionStatusSnapshotFromGitHub(env);
    const verifiedRecord=(verifiedSnapshot.questionStatuses||[]).find(item=>String(item.id)===id);
