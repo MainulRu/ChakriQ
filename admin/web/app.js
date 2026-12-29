@@ -1661,8 +1661,9 @@ async function loadReviewSourceSummary(){
   ]);
   if(!masterResponse.ok)throw Error("GitHub Master JSON পাওয়া যায়নি (HTTP "+masterResponse.status+")");
   if(!statusResponse.ok)throw Error("GitHub Question Status JSON পাওয়া যায়নি (HTTP "+statusResponse.status+")");
-  const [data,statusData]=await Promise.all([masterResponse.json(),statusResponse.json()]);
-  if(!Array.isArray(data.questions)||!Array.isArray(data.reviewQueue)||!Array.isArray(statusData.questionStatuses))throw Error("GitHub JSON-এর কাঠামো সঠিক নয়।");
+  if(!deletionResponse.ok)throw Error("GitHub Question Deletions JSON পাওয়া যায়নি (HTTP "+deletionResponse.status+")");
+  const [data,statusData,deletionData]=await Promise.all([masterResponse.json(),statusResponse.json(),deletionResponse.json()]);
+  if(!Array.isArray(data.questions)||!Array.isArray(data.reviewQueue)||!Array.isArray(statusData.questionStatuses)||!Array.isArray(deletionData.questionDeletions))throw Error("GitHub JSON-এর কাঠামো সঠিক নয়।");
   const unique=Number(data.uniqueQuestions??data.questions.length);
   const sourceRows=Number(data.source?.totalRows??data.sourceRows);
   const duplicates=Number(data.source?.merged??(sourceRows-unique-Number(data.source?.review??data.reviewQueue.length)));
