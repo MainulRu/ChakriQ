@@ -4,7 +4,7 @@ import {listReviewQueue,decideReviewItem} from './review-service.mjs';
 
 function fakeDb({row={id:'r1',batch_id:'b1',question_id:null,payload_json:'{}',status:'open'},canonicalId=null}={}){
   const calls=[];
-  return {calls,prepare(sql){return {sql,bind(...args){return {sql,args,first:async()=>sql.includes('SELECT id FROM universal_questions')?(canonicalId?{id:canonicalId}:null):row,all:async()=>({results:[{...row,source_ref_json:'{"file":"x.json"}',reasons_json:'["invalid_content"]'}]})}}}},async batch(items){calls.push(...items);return items.map(()=>({success:true,meta:{changes:1}}))}};
+  return {calls,prepare(sql){return {sql,bind(...args){return {sql,args,first:async()=>sql.includes('SELECT id FROM universal_questions')?(canonicalId?{id:canonicalId}:null):row,all:async()=>({results:[{...row,source_ref_json:'{"file":"x.json"}',reasons_json:'["invalid_content"]'}]}),run:async()=>({success:true,meta:{changes:1}})}}}},async batch(items){calls.push(...items);return items.map(()=>({success:true,meta:{changes:1}}))}};
 }
 const question={id:'q_fixed',question:'প্রশ্ন',options:{A:'ক',B:'খ',C:'গ',D:'ঘ'},answer:'A',subjectId:'bn'};
 
