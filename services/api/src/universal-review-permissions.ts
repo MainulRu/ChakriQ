@@ -4,6 +4,7 @@ const ADMIN_ACTIONS = new Set([
   "list",
   "listPublished",
   "listDrafts",
+  "statusCounts",
   "updateDraft",
   "decide",
   "verifyDraft",
