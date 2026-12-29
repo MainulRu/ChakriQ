@@ -1361,7 +1361,7 @@ async function recordUniversalGitHubReplica(env:Env,item:any,status:string,error
  try{await universalStatusCall(env,"/replica","POST",{store:"github",id:item.id,version:Number(item.version),status,error})}
  catch(cause){console.error("Universal GitHub replica status update deferred",item.id,cause)}
 }
-type UniversalQuestionStatusSnapshot={schemaVersion:number;updatedAt:string;questionStatuses:Array<{id:string;status:"draft"|"review"|"published";version:number;updatedAt:string;updatedBy?:string;deleted?:boolean;publishedExam?:{name:string;year:string;stage:string;set:string;categoryId:string;date:string}} >};
+type UniversalQuestionStatusSnapshot={schemaVersion:number;updatedAt:string;questionStatuses:Array<{id:string;status:"draft"|"review"|"published";version:number;updatedAt:string;updatedBy?:string;publishedExam?:{name:string;year:string;stage:string;set:string;categoryId:string;date:string}} >};
 let universalQuestionStatusCache:{expiresAt:number;snapshot:UniversalQuestionStatusSnapshot}|null=null;
 async function readUniversalQuestionStatusSnapshot():Promise<UniversalQuestionStatusSnapshot>{
  const now=Date.now();
@@ -1414,7 +1414,7 @@ async function readUniversalQuestionDeletionSnapshotFromGitHub(env:Env):Promise<
  if(!response.ok)throw new Error("GITHUB_DELETION_READ_FAILED:"+response.status);
  const file=await response.json() as any;let encoded=String(file.content||"");
  if(!encoded.trim()){const blob=await fetch("https://api.github.com/repos/"+repo+"/git/blobs/"+String(file.sha||""),{headers});if(!blob.ok)throw new Error("GITHUB_DELETION_BLOB_READ_FAILED:"+blob.status);const value=await blob.json() as any;if(value.encoding!=="base64"||typeof value.content!=="string")throw new Error("GITHUB_DELETION_BLOB_INVALID");encoded=value.content}
- const bytes=Uint8Array.from(atob(encoded.replace(/\\s/g,"")),c=>c.charCodeAt(0)),snapshot=JSON.parse(new TextDecoder().decode(bytes)) as UniversalQuestionDeletionSnapshot;
+ const bytes=Uint8Array.from(atob(encoded.replace(/\s/g,"")),c=>c.charCodeAt(0)),snapshot=JSON.parse(new TextDecoder().decode(bytes)) as UniversalQuestionDeletionSnapshot;
  if(!snapshot||snapshot.schemaVersion!==1||!Array.isArray(snapshot.questionDeletions))throw new Error("GITHUB_DELETION_SNAPSHOT_INVALID");return snapshot;
 }
 async function writeUniversalQuestionDeletions(env:Env,entries:Array<{id:string;priorStatus:"draft"|"review"|"published";deletedBy:string;publishedExam?:any}>){
@@ -1424,12 +1424,12 @@ async function writeUniversalQuestionDeletions(env:Env,entries:Array<{id:string;
   const get=await fetch(api+"/repos/"+repo+"/contents/"+path+"?ref=main",{headers});if(!get.ok)throw new Error("GITHUB_DELETION_READ_FAILED:"+get.status);
   const file=await get.json() as any;let encoded=String(file.content||"");
   if(!encoded.trim()){const blob=await fetch(api+"/repos/"+repo+"/git/blobs/"+file.sha,{headers});if(!blob.ok)throw new Error("GITHUB_DELETION_BLOB_READ_FAILED:"+blob.status);const value=await blob.json() as any;if(value.encoding!=="base64"||typeof value.content!=="string")throw new Error("GITHUB_DELETION_BLOB_INVALID");encoded=value.content}
-  const bytes=Uint8Array.from(atob(encoded.replace(/\\s/g,"")),c=>c.charCodeAt(0)),snapshot=JSON.parse(new TextDecoder().decode(bytes)) as UniversalQuestionDeletionSnapshot;
+  const bytes=Uint8Array.from(atob(encoded.replace(/\s/g,"")),c=>c.charCodeAt(0)),snapshot=JSON.parse(new TextDecoder().decode(bytes)) as UniversalQuestionDeletionSnapshot;
   if(!snapshot||snapshot.schemaVersion!==1||!Array.isArray(snapshot.questionDeletions))throw new Error("GITHUB_DELETION_SNAPSHOT_INVALID");
   const byId=new Map(snapshot.questionDeletions.map(item=>[String(item.id),item])),now=new Date().toISOString(),saved:any[]=[];
   for(const entry of entries){const prior=byId.get(entry.id);if(prior?.deleted===true){saved.push(prior);continue}const record={id:entry.id,deleted:true as const,priorStatus:entry.priorStatus,version:Number(prior?.version||0)+1,deletedAt:now,deletedBy:entry.deletedBy,...(entry.publishedExam?{publishedExam:entry.publishedExam}:{})};byId.set(entry.id,record);saved.push(record)}
   snapshot.questionDeletions=[...byId.values()].sort((a,b)=>String(a.id).localeCompare(String(b.id)));snapshot.updatedAt=now;
-  const content=JSON.stringify(snapshot)+"\\n",contentBytes=new TextEncoder().encode(content);let binary="";for(const byte of contentBytes)binary+=String.fromCharCode(byte);
+  const content=JSON.stringify(snapshot)+"\n",contentBytes=new TextEncoder().encode(content);let binary="";for(const byte of contentBytes)binary+=String.fromCharCode(byte);
   const put=await fetch(api+"/repos/"+repo+"/contents/"+path,{method:"PUT",headers,body:JSON.stringify({message:"Record Universal MCQ deletions separately from lifecycle status",content:btoa(binary),sha:file.sha,branch:"main"})});
   if(!put.ok){const detail=(await put.text()).slice(0,300);if((put.status===409||put.status===422)&&attempt<2)continue;throw new Error("GITHUB_DELETION_WRITE_FAILED:"+put.status+":"+detail)}
   universalQuestionDeletionCache=null;universalAdminSnapshotCache=null;universalAdminShardCache.clear();cachedBcsUniversalIndex=null;
@@ -1548,7 +1548,7 @@ async function syncUniversalGitHubStatus(env:Env,limit=25){
    for(const item of items){
     const id=String(item.id||"");
     if(!/^q_[a-f0-9]{64}$/.test(id))continue;
-    const incoming={id,status:item.question_status,version:Number(item.version)||1,updatedAt:String(item.source_updated_at||now),deleted:item.question_status==="deleted"};
+    const incoming={id,status:item.question_status==="deleted"?"draft":item.question_status,version:Number(item.version)||1,updatedAt:String(item.source_updated_at||now)};
     const prior=byId.get(id);
     if(!prior||Number(prior.version||0)<incoming.version||(Number(prior.version||0)===incoming.version&&String(prior.updatedAt||"")<=incoming.updatedAt)){
      byId.set(id,incoming);
