@@ -32,6 +32,8 @@ auth.onAuthStateChanged(async u=>{user=u;$("#authLoading").hidden=true;if(!u){$(
 $("#loginForm").onsubmit=async e=>{e.preventDefault();msg("#loginMsg","লগইন হচ্ছে…");try{await auth.signInWithEmailAndPassword(clean($("#email").value),$("#password").value)}catch(err){msg("#loginMsg",err.message,true)}};
 $("#logout").onclick=()=>auth.signOut();
 setInterval(()=>{if(user)discoverLatestGithubCsv()},60000);
+setInterval(()=>{if(user&&document.visibilityState==="visible")loadReviewSourceSummary()},30000);
+document.addEventListener("visibilitychange",()=>{if(user&&document.visibilityState==="visible")loadReviewSourceSummary()});
 $("#manualForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),q={subject:clean(f.get("subject")),chapter:clean(f.get("chapter")),topicId:clean(f.get("topicId")),subtopicId:clean(f.get("subtopicId")),question:clean(f.get("question")),options:{A:clean(f.get("A")),B:clean(f.get("B")),C:clean(f.get("C")),D:clean(f.get("D"))},correctOptionKey:clean(f.get("correct")),difficulty:clean(f.get("difficulty")),explanation:clean(f.get("explanation"))};try{const merged=await saveDraft(q,"manual");e.target.reset();msg("#manualMsg",merged?"নতুন প্রশ্ন তৈরি হয়নি; বিদ্যমান Question ID-এর Exam History আপডেট হয়েছে।":"খসড়া সংরক্ষিত হয়েছে।")}catch(err){msg("#manualMsg",err.message,true)}};
 function parseRows(rows){return rows.map(normalize).filter(valid)}
 const GITHUB_LATEST_CSV_MANIFEST_URL="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/question-csv/latest.json";
