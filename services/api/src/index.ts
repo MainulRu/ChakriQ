@@ -989,7 +989,7 @@ async function adminDashboardStatsRequest(req:Request,env:Env){
    const status=statusById.get(String(record?.id||""));
    if(!status)continue;
    const newer=Number(status.version||0)>Number(record.version||0)||(Number(status.version||0)===Number(record.version||0)&&String(status.updatedAt||"")>String(record.updatedAt||""));
-   if(newer){record.status=status.status;record.version=Number(status.version||0);record.updatedAt=status.updatedAt;record.deleted=status.deleted===true||status.status==="deleted";}
+   if(newer){record.status=status.status;record.version=Number(status.version||0);record.updatedAt=status.updatedAt;record.deleted=false;}
   }
   await ensureUniversalReviewSchema(env.CONTENT_DB);
   // Do not use a transiently empty sync queue as the completeness signal:
@@ -1138,10 +1138,12 @@ async function adminStudentRequest(req:Request,env:Env){
   const statuses=await readUniversalQuestionStatusSnapshot();
   const dataset={questions:(master.questions||[]).map((record:any)=>({...record}))};
   overlayUniversalQuestionStatuses(dataset,statuses);
-  const counts={draft:0,review:0,published:0,deleted:0};
+  const deletionSnapshot=await readUniversalQuestionDeletionSnapshot();
+  const deletedIds=new Set((deletionSnapshot.questionDeletions||[]).filter(item=>item.deleted===true).map(item=>String(item.id)));
+  const counts={draft:0,review:0,published:0,deleted:deletedIds.size};
   for(const record of dataset.questions){
    const status=String(record.status||"draft");
-   if(record.deleted===true||status==="deleted"){counts.deleted++;continue}
+   if(deletedIds.has(String(record.id||"")))continue;
    if(status==="draft"||status==="review"||status==="published")counts[status]++;
   }
   return respond(req,{success:true,counts,total:counts.draft+counts.review,source:"GitHub Master JSON + Question Status JSON"});
@@ -1353,7 +1355,7 @@ async function recordUniversalGitHubReplica(env:Env,item:any,status:string,error
  try{await universalStatusCall(env,"/replica","POST",{store:"github",id:item.id,version:Number(item.version),status,error})}
  catch(cause){console.error("Universal GitHub replica status update deferred",item.id,cause)}
 }
-type UniversalQuestionStatusSnapshot={schemaVersion:number;updatedAt:string;questionStatuses:Array<{id:string;status:"draft"|"review"|"published"|"deleted";version:number;updatedAt:string;updatedBy?:string;deleted?:boolean;publishedExam?:{name:string;year:string;stage:string;set:string;categoryId:string;date:string}} >};
+type UniversalQuestionStatusSnapshot={schemaVersion:number;updatedAt:string;questionStatuses:Array<{id:string;status:"draft"|"review"|"published";version:number;updatedAt:string;updatedBy?:string;deleted?:boolean;publishedExam?:{name:string;year:string;stage:string;set:string;categoryId:string;date:string}} >};
 let universalQuestionStatusCache:{expiresAt:number;snapshot:UniversalQuestionStatusSnapshot}|null=null;
 async function readUniversalQuestionStatusSnapshot():Promise<UniversalQuestionStatusSnapshot>{
  const now=Date.now();
@@ -1387,6 +1389,51 @@ async function readUniversalQuestionStatusSnapshotFromGitHub(env:Env):Promise<Un
  if(!snapshot||snapshot.schemaVersion!==1||!Array.isArray(snapshot.questionStatuses))throw new Error("GITHUB_STATUS_VERIFY_SNAPSHOT_INVALID");
  return snapshot;
 }
+
+type UniversalQuestionDeletionSnapshot={schemaVersion:number;updatedAt:string;questionDeletions:Array<{id:string;deleted:true;priorStatus:"draft"|"review"|"published";version:number;deletedAt:string;deletedBy:string;publishedExam?:any}>};
+let universalQuestionDeletionCache:{expiresAt:number;snapshot:UniversalQuestionDeletionSnapshot}|null=null;
+async function readUniversalQuestionDeletionSnapshot():Promise<UniversalQuestionDeletionSnapshot>{
+ const now=Date.now();if(universalQuestionDeletionCache&&universalQuestionDeletionCache.expiresAt>now)return universalQuestionDeletionCache.snapshot;
+ const response=await fetch("https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_question_deletions.json?v="+Date.now(),{headers:{"cache-control":"no-cache"}});
+ if(response.status===404)return {schemaVersion:1,updatedAt:"",questionDeletions:[]};
+ if(!response.ok)throw new Error("GITHUB_QUESTION_DELETION_SNAPSHOT_READ_FAILED:"+response.status);
+ const snapshot=await response.json() as UniversalQuestionDeletionSnapshot;
+ if(!snapshot||snapshot.schemaVersion!==1||!Array.isArray(snapshot.questionDeletions))throw new Error("GITHUB_QUESTION_DELETION_SNAPSHOT_INVALID");
+ universalQuestionDeletionCache={expiresAt:Date.now()+5000,snapshot};return snapshot;
+}
+async function readUniversalQuestionDeletionSnapshotFromGitHub(env:Env):Promise<UniversalQuestionDeletionSnapshot>{
+ if(!env.GITHUB_TOKEN)throw new Error("GITHUB_TOKEN_MISSING");
+ const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/universal_question_deletions.json",headers={authorization:"Bearer "+env.GITHUB_TOKEN,accept:"application/vnd.github+json","x-github-api-version":"2022-11-28","user-agent":"ChakriQ-Deletion-Read"};
+ const response=await fetch("https://api.github.com/repos/"+repo+"/contents/"+path+"?ref=main",{headers});
+ if(!response.ok)throw new Error("GITHUB_DELETION_READ_FAILED:"+response.status);
+ const file=await response.json() as any;let encoded=String(file.content||"");
+ if(!encoded.trim()){const blob=await fetch("https://api.github.com/repos/"+repo+"/git/blobs/"+String(file.sha||""),{headers});if(!blob.ok)throw new Error("GITHUB_DELETION_BLOB_READ_FAILED:"+blob.status);const value=await blob.json() as any;if(value.encoding!=="base64"||typeof value.content!=="string")throw new Error("GITHUB_DELETION_BLOB_INVALID");encoded=value.content}
+ const bytes=Uint8Array.from(atob(encoded.replace(/\\s/g,"")),c=>c.charCodeAt(0)),snapshot=JSON.parse(new TextDecoder().decode(bytes)) as UniversalQuestionDeletionSnapshot;
+ if(!snapshot||snapshot.schemaVersion!==1||!Array.isArray(snapshot.questionDeletions))throw new Error("GITHUB_DELETION_SNAPSHOT_INVALID");return snapshot;
+}
+async function writeUniversalQuestionDeletions(env:Env,entries:Array<{id:string;priorStatus:"draft"|"review"|"published";deletedBy:string;publishedExam?:any}>){
+ if(!env.GITHUB_TOKEN)throw new Error("GITHUB_TOKEN_MISSING");
+ const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/universal_question_deletions.json",api="https://api.github.com",headers={authorization:"Bearer "+env.GITHUB_TOKEN,accept:"application/vnd.github+json","content-type":"application/json","x-github-api-version":"2022-11-28","user-agent":"ChakriQ-Question-Deletion"};
+ for(let attempt=0;attempt<3;attempt++){
+  const get=await fetch(api+"/repos/"+repo+"/contents/"+path+"?ref=main",{headers});if(!get.ok)throw new Error("GITHUB_DELETION_READ_FAILED:"+get.status);
+  const file=await get.json() as any;let encoded=String(file.content||"");
+  if(!encoded.trim()){const blob=await fetch(api+"/repos/"+repo+"/git/blobs/"+file.sha,{headers});if(!blob.ok)throw new Error("GITHUB_DELETION_BLOB_READ_FAILED:"+blob.status);const value=await blob.json() as any;if(value.encoding!=="base64"||typeof value.content!=="string")throw new Error("GITHUB_DELETION_BLOB_INVALID");encoded=value.content}
+  const bytes=Uint8Array.from(atob(encoded.replace(/\\s/g,"")),c=>c.charCodeAt(0)),snapshot=JSON.parse(new TextDecoder().decode(bytes)) as UniversalQuestionDeletionSnapshot;
+  if(!snapshot||snapshot.schemaVersion!==1||!Array.isArray(snapshot.questionDeletions))throw new Error("GITHUB_DELETION_SNAPSHOT_INVALID");
+  const byId=new Map(snapshot.questionDeletions.map(item=>[String(item.id),item])),now=new Date().toISOString(),saved:any[]=[];
+  for(const entry of entries){const prior=byId.get(entry.id);if(prior?.deleted===true){saved.push(prior);continue}const record={id:entry.id,deleted:true as const,priorStatus:entry.priorStatus,version:Number(prior?.version||0)+1,deletedAt:now,deletedBy:entry.deletedBy,...(entry.publishedExam?{publishedExam:entry.publishedExam}:{})};byId.set(entry.id,record);saved.push(record)}
+  snapshot.questionDeletions=[...byId.values()].sort((a,b)=>String(a.id).localeCompare(String(b.id)));snapshot.updatedAt=now;
+  const content=JSON.stringify(snapshot)+"\\n",contentBytes=new TextEncoder().encode(content);let binary="";for(const byte of contentBytes)binary+=String.fromCharCode(byte);
+  const put=await fetch(api+"/repos/"+repo+"/contents/"+path,{method:"PUT",headers,body:JSON.stringify({message:"Record Universal MCQ deletions separately from lifecycle status",content:btoa(binary),sha:file.sha,branch:"main"})});
+  if(!put.ok){const detail=(await put.text()).slice(0,300);if((put.status===409||put.status===422)&&attempt<2)continue;throw new Error("GITHUB_DELETION_WRITE_FAILED:"+put.status+":"+detail)}
+  universalQuestionDeletionCache=null;universalAdminSnapshotCache=null;universalAdminShardCache.clear();cachedBcsUniversalIndex=null;
+  const verified=await readUniversalQuestionDeletionSnapshotFromGitHub(env),verifiedById=new Map(verified.questionDeletions.map(item=>[String(item.id),item]));
+  const missing=entries.filter(item=>verifiedById.get(item.id)?.deleted!==true);if(missing.length)throw new Error("GITHUB_DELETION_VERIFY_FAILED:"+missing.length);
+  return saved;
+ }
+ throw new Error("GITHUB_DELETION_WRITE_CONFLICT");
+}
+
 async function writeUniversalQuestionStatus(env:Env,id:string,status:"draft"|"review"|"published"|"deleted",updatedBy:string,baseVersion=0,publishedExam?:any){
  if(!env.GITHUB_TOKEN)throw new Error("GITHUB_TOKEN_MISSING");
  const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/universal_question_statuses.json",api="https://api.github.com";
@@ -1684,8 +1731,9 @@ async function readUniversalGitHubAdminDraftPage(after:string,limit:number){
  const manifest=await readUniversalAdminShardFile("manifest.json") as UniversalAdminDraftShardManifest|null;
  if(!manifest)return null;
  if(manifest.schemaVersion!==1||!Array.isArray(manifest.shards)||!Number.isFinite(Number(manifest.totalDrafts)))throw new Error("GITHUB_ADMIN_SHARD_MANIFEST_INVALID");
- const statuses=await readUniversalQuestionStatusSnapshot();
- const excludedIds=new Set((statuses.questionStatuses||[]).filter(item=>item.deleted===true||!["draft","review"].includes(String(item.status))).map(item=>String(item.id)));
+ const [statuses,deletions]=await Promise.all([readUniversalQuestionStatusSnapshot(),readUniversalQuestionDeletionSnapshot()]);
+ const deletedIds=new Set((deletions.questionDeletions||[]).filter(item=>item.deleted===true).map(item=>String(item.id)));
+ const excludedIds=new Set([...deletedIds,...(statuses.questionStatuses||[]).filter(item=>!["draft","review"].includes(String(item.status))).map(item=>String(item.id))]);
  const isInDraftShards=(id:string)=>manifest.shards.some(shard=>id>=String(shard.firstId||"")&&id<=String(shard.lastId||""));
  const excludedCount=[...excludedIds].filter(isInDraftShards).length;
  const total=Math.max(0,Number(manifest.totalDrafts)-excludedCount);
@@ -1703,6 +1751,7 @@ async function readUniversalGitHubAdminDraftPage(after:string,limit:number){
   // published questions cannot remain actionable as Drafts.
   const pageRecords=(shard.records||[]).map((record:any)=>({...record}));
   overlayUniversalQuestionStatuses({questions:pageRecords},statuses);
+  for(const record of pageRecords)if(deletedIds.has(String(record.id)))record.deleted=true;
   for(const record of pageRecords){
    const id=String(record?.id||"");
    if(id>after&&!record.deleted&&["draft","review"].includes(String(record.status)))records.push(record);
@@ -1891,7 +1940,7 @@ async function universalReviewRequest(req:Request,env:Env){
   const statusById=new Map((statusSnapshot.questionStatuses||[]).map(item=>[String(item.id),item]));
   const items=(master.questions||[]).flatMap((record:any)=>{
    const id=String(record?.id||""),status=statusById.get(id);
-   if(!id||!status||status.status!=="published"||status.deleted===true)return [];
+   if(!id||!status||status.status!=="published"||deletedIds.has(id))return [];
    return [{id,payload:record.payload||{},status:"published",version:Number(status.version||record.version||0),updatedAt:String(status.updatedAt||record.updatedAt||""),publishedExam:status.publishedExam||null,source:"GitHub Question Status Snapshot"}];
   }).sort((x:any,y:any)=>String(x.id).localeCompare(String(y.id)));
   return respond(req,{success:true,items,total:items.length,statusStore:"GitHub Question Status Snapshot",source:"universal"});
