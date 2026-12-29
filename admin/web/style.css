@@ -1164,3 +1164,12 @@ body.cq-filter-picker-open{overflow:hidden}
 .review-summary.review-source-summary{grid-template-columns:repeat(5,minmax(0,1fr));margin:0 0 14px}
 @media(max-width:760px){.review-summary.review-source-summary{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.review-summary.review-source-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}}
+
+
+/* Fix Bengali glyph clipping in compact mobile admin navigation labels. */
+@media screen and (max-width: 680px) {
+  #app .admin-layout > .sidebar > .side-link > span:not(.side-icon) {
+    line-height: 1.6 !important;
+    padding: 2px 0 3px !important;
+  }
+}
