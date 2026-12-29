@@ -1612,10 +1612,15 @@ async function loadUniversalDatasetSummary(){
   if(!masterResponse.ok||!adminResponse.ok)throw Error("GitHub JSON লোড করা যায়নি ("+masterResponse.status+", "+adminResponse.status+")");
   const [master,admin]=await Promise.all([masterResponse.json(),adminResponse.json()]);
   if(!Array.isArray(master.questions)||!Array.isArray(master.exams)||!Array.isArray(admin.questions)||!Array.isArray(admin.reviewQueue))throw Error("Universal JSON-এর কাঠামো প্রত্যাশিত ফরম্যাটে নেই।");
-  // All six dashboard counters come from GitHub Universal JSON only. D1 remains separate operational storage.
+  // Main Question Bank and source metrics remain GitHub JSON based.
+  // Incomplete Questions is the live operational count from D1 Open Review Queue,
+  // so approved items stop appearing here immediately.
   const mainTotal=admin.questions.length;
-  const reviewTotal=admin.reviewQueue.filter(item=>item?.status==="open").length;
+  const liveReview=await universalReviewApi({action:"list",status:"open",limit:1});
+  const reviewTotal=Number(liveReview.total);
+  if(!Number.isInteger(reviewTotal)||reviewTotal<0)throw Error("D1 Open Review Queue থেকে সঠিক সংখ্যা পাওয়া যায়নি");
   const uniqueTotal=mainTotal+reviewTotal;
+  const githubReviewTotal=admin.reviewQueue.filter(item=>item?.status==="open").length;
   const sourceRows=master.questions.length;
   const sourceKey=ref=>ref?.examSlug&&ref?.sourceId!=null?JSON.stringify([ref.examSlug,String(ref.sourceId)]):"";
   const coveredKeys=new Set();
@@ -1638,7 +1643,7 @@ async function loadUniversalDatasetSummary(){
   }
   const masterKeys=master.questions.map(item=>sourceKey({examSlug:item.exam_slug,sourceId:item.question_number}));
   if(masterKeys.some(key=>!key||!coveredKeys.has(key))||new Set(masterKeys).size!==masterKeys.length||coveredKeys.size!==masterKeys.length)throw Error("Master ও Admin JSON-এর source reference মেলেনি");
-  const duplicateRows=sourceRows-uniqueTotal;
+  const duplicateRows=sourceRows-mainTotal-githubReviewTotal;
   if(duplicateRows<0||duplicateRows!==mergedDuplicateRows)throw Error("GitHub Master ও Admin JSON-এর duplicate হিসাব মেলেনি");
   universalDraftTotal=mainTotal;
   $("#universalDatasetQuestions").textContent=mainTotal.toLocaleString("bn-BD");
@@ -1647,7 +1652,7 @@ async function loadUniversalDatasetSummary(){
   $("#universalDatasetExams").textContent=master.exams.length.toLocaleString("bn-BD");
   $("#universalDatasetSourceRows").textContent=sourceRows.toLocaleString("bn-BD");
   $("#universalDatasetDuplicates").textContent=duplicateRows.toLocaleString("bn-BD");
-  if(status)status.textContent="GitHub Universal JSON যাচাই করা হয়েছে · Question Bank "+mainTotal.toLocaleString("bn-BD")+" · Open Review "+reviewTotal.toLocaleString("bn-BD")+" · মোট "+uniqueTotal.toLocaleString("bn-BD");
+  if(status)status.textContent="GitHub Question Bank ও Source হিসাব · D1 Open Review Queue "+reviewTotal.toLocaleString("bn-BD")+" · মোট "+uniqueTotal.toLocaleString("bn-BD");
  }catch(error){
   if(status)status.textContent="Universal JSON-এর সারসংক্ষেপ লোড হয়নি: "+error.message;
   throw error;
