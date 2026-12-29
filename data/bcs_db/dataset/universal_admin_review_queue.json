@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T16:57:37.292Z",
+  "updatedAt": "2026-12-29T16:32:35.463Z",
   "reviewQueue": [
     {
       "id": "r_325bc2712d929a718e394ae389ef303f42c48281929f0829541fa24cea6b077b",
@@ -111,12 +111,10 @@
       "reasons": [
         "answer_missing"
       ],
-      "status": "resolved",
+      "status": "open",
       "createdAt": "2026-12-27T21:50:02.993Z",
-      "updatedAt": "2026-12-27T22:35:15.362Z",
-      "reviewedBy": "bqEGKzG0G9Y9aTlNTrG6NHMrKGA2",
-      "decision": "approve",
-      "version": 2,
+      "updatedAt": "2026-12-29T16:32:35.463Z",
+      "version": 3,
       "reviewNote": {
         "category": "অপশনে সঠিক উত্তর নেই",
         "text": "মূল ব্যাখ্যায় সঠিক উত্তর নেই বলা হয়েছে। সমাধানের ছবি রয়েছে।"
