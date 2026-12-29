@@ -41,11 +41,12 @@ export async function decideReviewItem(db,{authorize,id,decision,correctedQuesti
   if(!row||row.status!=='open')throw new Error('Review item is missing or no longer open');
   const statements=[];
   let questionId=null;
+  let identityHash=null;
   if(decision==='approve'){
     validateQuestion(correctedQuestion);
     const normalized=value=>String(value).normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
     const sortedOptions=['A','B','C','D'].map(k=>normalized(correctedQuestion.options[k])).sort();
-    const identityHash=await digest(JSON.stringify([normalized(correctedQuestion.question),sortedOptions]));
+    identityHash=await digest(JSON.stringify([normalized(correctedQuestion.question),sortedOptions]));
     const record={...correctedQuestion,id:'q_'+identityHash,status:'draft',verificationStatus:'verified',verifiedAt:now,verifiedBy:reviewerId,reviewedAt:now,reviewedBy:reviewerId};
     questionId=record.id;
     statements.push(db.prepare(`INSERT INTO universal_questions(id,identity_hash,payload_json,status,created_at,updated_at)
