@@ -1851,10 +1851,9 @@ async function universalReviewRequest(req:Request,env:Env){
   // Never merge the legacy Published Overlay; it may contain stale records.
   const master=await readUniversalGitHubAdminSnapshot(env);
   if(master.sourceMissing||!Array.isArray(master.questions))throw new Error("GITHUB_ADMIN_QUESTION_SNAPSHOT_MISSING");
-  // Use the same public, no-cache GitHub status snapshot reader as Draft
-  // listing. A read-only Admin list must not fail solely because the Worker
-  // GitHub write token is unavailable or its Contents API read is rate-limited.
-  // Mutations still require GITHUB_TOKEN and retain their existing safeguards.
+  // Use the public GitHub status snapshot for this read-only Admin listing,
+  // matching Draft listing behavior. Do not require the Worker write token for
+  // a list request; all mutation paths still require GITHUB_TOKEN.
   const statusSnapshot=await readUniversalQuestionStatusSnapshot();
   const statusById=new Map((statusSnapshot.questionStatuses||[]).map(item=>[String(item.id),item]));
   const items=(master.questions||[]).flatMap((record:any)=>{
