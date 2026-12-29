@@ -804,7 +804,7 @@ function adminFormatMathHTML(value){
 }
 function adminDisplayExamName(e){const raw=String(e?.name||"").trim();const m=raw.match(/^([0-9০-৯]+)(?:st|nd|rd|th|তম)?\s*(?:BCS|বিসিএস)$/i);return m?m[1].replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)])+"তম BCS":raw}
 function adminExamText(e){return [adminDisplayExamName(e)||"নাম উল্লেখ নেই",e.year||"",e.stage||""].filter(Boolean).join(" - ").replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)])}
-function adminQuestionAppearances(q){const a=[...(Array.isArray(q.examAppearances)?q.examAppearances:[]),...(q.exam?[q.exam]:[])],seen=new Set();return a.filter(e=>{const k=[e.categoryId||"",e.name||"",e.year||"",e.stage||"",e.set||""].join("|").toLowerCase();if(seen.has(k))return false;seen.add(k);return true})}
+function adminQuestionAppearances(q){const a=[...(Array.isArray(q.examAppearances)?q.examAppearances:[]),...(q.exam?[q.exam]:[])],seen=new Set();return a.filter(e=>{const k=[e.name||"",e.year||"",e.stage||""].map(v=>String(v).trim().toLocaleLowerCase().replace(/\s+/g," ")).join("|");if(seen.has(k))return false;seen.add(k);return true})}
 function adminQuestionInstitution(q,e){
  const base=String(e?.categoryId||q.examCategory||"").toLowerCase(),txt=[e?.name,e?.stage,q.examName].filter(Boolean).join(" ").toLowerCase();
  if((base==="bcs"||/bcs|বিসিএস/.test(txt))&&/written|লিখিত/.test(String(e?.stage||txt).toLowerCase()))return "bcs_written";
