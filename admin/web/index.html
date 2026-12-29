@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102a56"><title>চাকরি কিউ · প্রশাসন</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="./style.css?v=review-summary-live-20261230-1"><style>#questionStudio.review-only-mode #questionStudioHeader,#questionStudio.review-only-mode .shared-import-exam,#questionStudio.review-only-mode #questionStudioTabs{display:none!important}</style></head>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102a56"><title>চাকরি কিউ · প্রশাসন</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="./style.css?v=review-source-six-20261230-1"><style>#questionStudio.review-only-mode #questionStudioHeader,#questionStudio.review-only-mode .shared-import-exam,#questionStudio.review-only-mode #questionStudioTabs{display:none!important}</style></head>
 <body><header><a href="./" class="brand"><b>Q</b> ChakriQ <span>প্রশাসক</span></a><div class="account"><span id="userEmail">লগইন করা হয়নি</span><button id="logout" hidden>সাইন আউট</button></div></header>
 <main><section id="authLoading" class="panel login" role="status">সেশন যাচাই করা হচ্ছে…</section><section id="loginPanel" class="panel login" hidden><h1>প্রশাসক লগইন</h1><p>শুধু অনুমোদিত প্রশাসক অ্যাকাউন্ট প্রবেশ করতে পারবে।</p><form id="loginForm"><label>ইমেইল<input id="email" type="email" required autocomplete="username"></label><label>পাসওয়ার্ড<input id="password" type="password" required autocomplete="current-password"></label><button class="primary">নিরাপদে লগইন</button><p id="loginMsg" class="msg"></p></form></section>
 <section id="app" hidden><div class="admin-layout">
@@ -173,11 +173,12 @@
 <div class="heading" id="reviewOnlyHeader" hidden><div><small>REVIEW & PUBLISH</small><h1>পর্যালোচনা & প্রকাশ</h1><p>খসড়া প্রশ্ন যাচাই ও প্রকাশ করুন।</p></div></div>
 <div class="review-source-title">GitHub Main · Source Summary</div>
 <div class="review-summary review-source-summary" aria-label="GitHub Source-এর সারসংক্ষেপ">
- <div class="review-summary-card"><b id="reviewSourceUnique">—</b><span>মোট ইউনিক MCQ</span></div>
  <div class="review-summary-card"><b id="reviewSourceRows">—</b><span>মূল Source প্রশ্ন</span></div>
+ <div class="review-summary-card"><b id="reviewSourceUnique">—</b><span>মোট ইউনিক MCQ</span></div>
  <div class="review-summary-card"><b id="reviewSourceDuplicates">—</b><span>Duplicate Merge</span></div>
  <div class="review-summary-card"><b id="reviewSourceCreated">—</b><span>তৈরি হয়েছে</span></div>
  <div class="review-summary-card"><b id="reviewSourceReview">—</b><span>Import Review</span></div>
+ <div class="review-summary-card"><b id="reviewSourceDeleted">—</b><span>Deleted (বাদ)</span></div>
 </div>
 <div class="review-summary" aria-label="প্রশ্নের বর্তমান স্ট্যাটাস"><div class="review-summary-card"><b id="reviewSummaryTotal">—</b><span>মোট Draft</span></div><div class="review-summary-card"><b id="reviewSummaryDraft">—</b><span>যাচাই বাকি</span></div><div class="review-summary-card"><b id="reviewSummaryReview">—</b><span>যাচাইকৃত</span></div><div class="review-summary-card"><b id="reviewSummaryPublished">—</b><span>প্রকাশিত</span></div></div>
 <section class="shared-import-exam" aria-label="সকল পদ্ধতিতে প্রশ্ন আমদানির পরীক্ষার পরিচিতি">
