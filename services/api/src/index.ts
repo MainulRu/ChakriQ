@@ -1826,20 +1826,20 @@ async function universalReviewRequest(req:Request,env:Env){
  const b=await body(req);
  const action=String(b.action||"");
  if(!canPerformUniversalReviewAction(actor,action))return respond(req,{success:false,message:"এই কাজটি করার জন্য আপনার নির্দিষ্ট Role Permission নেই।"},403);
- if(!["list","listPublished","listDrafts","backfillStatusStore","setStatus","syncStatus","retryStatusMirror","retryGitHubSync","retryFirebaseSync","retryReviewGitHubSync","updateDraft","deleteDraft","verifyDraft","verifyPublished","publishDraft","createPublished","updatePublished","reviewPublished","deletePublished","deletePublishedBulk"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
- // D1 review approval preserves a single canonical question by identity_hash.
- const {decideReviewItem,listReviewQueue}=await import("../../../database/universal/review-service.mjs");
- const authorize=async()=>canPerformUniversalReviewAction(actor,action);
+ if(!["list","decide","listPublished","listDrafts","backfillStatusStore","setStatus","syncStatus","retryStatusMirror","retryGitHubSync","retryFirebaseSync","retryReviewGitHubSync","updateDraft","deleteDraft","verifyDraft","verifyPublished","publishDraft","createPublished","updatePublished","reviewPublished","deletePublished","deletePublishedBulk"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
+ // GitHub is the source of truth. Durable Object is only the transactional decision/outbox layer.
  if(b.action==="list"){
-  await ensureUniversalReviewSchema(env.CONTENT_DB);
-  const status=String(b.status||"open"),limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):null;
-  const items=await listReviewQueue(env.CONTENT_DB,{authorize,status,limit,after});
-  const [count,approvedByMe]=await Promise.all([
-   env.CONTENT_DB.prepare("SELECT COUNT(*) AS total FROM universal_review_queue WHERE status=?").bind(status).first<any>(),
-   // Count this admin's resolved review decisions plus legacy verified Drafts not linked to a review row.
-   env.CONTENT_DB.prepare("SELECT COUNT(*) AS total FROM universal_review_queue WHERE status='resolved'").first<any>()
+  if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"Durable Object Review Store চালু নেই।"},503);
+  const status=String(b.status||"open"),limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):"";
+  if(!["open","resolved","dismissed"].includes(status))return respond(req,{success:false,message:"Review status সঠিক নয়।"},400);
+  let backfill:any=null;
+  for(let page=0;page<100;page++){backfill=await backfillUniversalReviewQueue(env,250);if(backfill.complete)break}
+  if(!backfill?.complete)return respond(req,{success:false,message:"GitHub Review snapshot Durable Object-এ সম্পূর্ণ প্রস্তুত হয়নি। আবার চেষ্টা করুন।"},503);
+  const [page,resolved]=await Promise.all([
+   universalStatusCall(env,"/reviews?status="+encodeURIComponent(status)+"&limit="+limit+"&after="+encodeURIComponent(after)),
+   universalStatusCall(env,"/reviews?status=resolved&limit=1")
   ]);
-  return respond(req,{success:true,items,nextCursor:items.length===limit?items[items.length-1]?.id||null:null,total:Number(count?.total||0),resolvedCount:Number(approvedByMe?.total||0),statusStore:"Cloudflare D1 universal_review_queue",source:"cloudflare-d1"});
+  return respond(req,{success:true,items:Array.isArray(page.items)?page.items:[],nextCursor:page.nextCursor||null,total:Number(page.total||0),resolvedCount:Number(resolved.total||0),statusStore:"GitHub JSON + Durable Object decision overlay",source:"github-json"});
  }
  if(b.action==="listPublished"){
   // Keep list reads lightweight: pending status writes are flushed by the
@@ -2142,32 +2142,6 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="publishDraft"){
   const id=String(b.id||"");
   if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্নের ID সঠিক নয়।"},400);
-  // D1-approved Drafts are independent of the legacy GitHub JSON/DO review queue.
-  const d1Draft=await env.CONTENT_DB.prepare("SELECT payload_json,status FROM universal_questions WHERE id=?").bind(id).first<any>();
-  if(d1Draft){
-   if(!["draft","review"].includes(String(d1Draft.status)))return respond(req,{success:false,message:"প্রশ্নটি আর Draft/Review অবস্থায় নেই। তালিকা রিফ্রেশ করুন।"},409);
-   let payload:any={};try{payload=JSON.parse(String(d1Draft.payload_json||"{}"))}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
-   const options=payload?.options||{},hasQuestionText=!!String(payload?.question||payload?.questionText||"").trim(),hasQuestionImage=Array.isArray(payload?.questionImages)&&payload.questionImages.some((image:any)=>String(image||"").trim());
-   if((!hasQuestionText&&!hasQuestionImage)||!String(payload?.subjectId||"").trim()||!["A","B","C","D"].includes(String(payload?.answer||""))||!["A","B","C","D"].every(k=>String(options[k]||"").trim()))return respond(req,{success:false,message:"প্রশ্ন, বিষয়, চারটি অপশন ও সঠিক উত্তর যাচাই না হওয়া পর্যন্ত প্রকাশ করা যাবে না।"},422);
-   if(payload.verificationStatus!=="verified")return respond(req,{success:false,message:"প্রকাশের আগে মানব যাচাই সম্পন্ন করুন।"},422);
-   const requestedExam=String(b.publishExamName||"").trim(),history=Array.isArray(payload.examHistory)?payload.examHistory:[];
-   const matches=history.filter((h:any)=>{const e=h.exam||{};return requestedExam&&String(e.title||e.name||h.examTitle||h.examName||h.examSlug||"").trim()===requestedExam});
-   if(requestedExam&&matches.length!==1)return respond(req,{success:false,message:"নির্বাচিত পরীক্ষার সঙ্গে এই প্রশ্নের একটি নির্দিষ্ট Exam History পাওয়া যায়নি; প্রকাশ বন্ধ করা হয়েছে।"},422);
-   const h=matches.length===1?matches[0]:null,e=h?.exam||{};
-   const publishedExam=h?{name:requestedExam,year:String(e.year||h.year||""),stage:String(e.stage||h.stage||""),set:String(e.set||e.set_code||h.set||h.setCode||""),categoryId:String(e.categoryId||h.institutionId||(/bcs|বিসিএস/i.test(requestedExam)?"bcs":"other")),date:String(e.date||h.examDate||h.date||"")}:undefined;
-   const now=new Date().toISOString(),publishedPayload={...payload,status:"published",publishedAt:now,publishedBy:actor.uid,...(publishedExam?{publishedExam}:{})};
-   const updated=await env.CONTENT_DB.prepare("UPDATE universal_questions SET payload_json=?,status='published',updated_at=? WHERE id=? AND status IN ('draft','review')").bind(JSON.stringify(publishedPayload),now,id).run();
-   if(!Number(updated.meta?.changes||0))return respond(req,{success:false,message:"প্রশ্নটি একই সময়ে পরিবর্তিত হয়েছে। তালিকা রিফ্রেশ করুন।"},409);
-   let firebaseSync:any={status:"pending",message:"Firebase Sync Queue-তে পাঠানো হয়নি"};
-   if(env.UNIVERSAL_STATUS){
-    try{
-     const current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
-     await universalStatusCall(env,"/record","POST",{id,payload:publishedPayload,status:"published",mutationId:crypto.randomUUID(),expectedVersion:Number(current.record?.version||0),updatedBy:actor.uid,syncD1:false,syncGitHub:false,syncFirebase:true});
-     firebaseSync=await syncUniversalPublishedToFirebase(env,1);
-    }catch(error){console.error("D1-approved Universal publish Firebase sync deferred",id,error);firebaseSync={status:"pending",message:error instanceof Error?error.message:"Sync pending"}}
-   }
-   return respond(req,{success:true,id,status:"published",statusStore:"Cloudflare D1 universal_questions",source:"cloudflare-d1",firebaseSync});
-  }
   // GitHub Master Dataset + its compact status snapshot remain authoritative for
   // the pre-existing GitHub-originated question lifecycle.
   let masterRecord:any=null,currentRecord:any=null;
@@ -2247,15 +2221,38 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="decide"){
   const reviewId=String(b.id||""),decision=String(b.decision||""),correctedQuestion=b.correctedQuestion||null;
   if(!/^r_[a-f0-9]{64}$/.test(reviewId)||!["approve","dismiss"].includes(decision))return respond(req,{success:false,message:"Review ID বা সিদ্ধান্ত সঠিক নয়।"},400);
+  if(!env.UNIVERSAL_STATUS||!env.GITHUB_TOKEN)return respond(req,{success:false,message:"GitHub snapshot ও Durable Object sync configuration পাওয়া যায়নি।"},503);
   try{
-   const saved=await decideReviewItem(env.CONTENT_DB,{authorize,id:reviewId,decision,correctedQuestion,reviewerId:actor.uid});
-   return respond(req,{success:true,id:reviewId,status:saved.status,questionId:saved.questionId||null,statusStore:"Cloudflare D1 universal_questions",source:"cloudflare-d1",questionAddedToAdminDataset:decision==="approve"&&!!saved.questionId});
+   let backfill:any=null;
+   for(let page=0;page<100;page++){backfill=await backfillUniversalReviewQueue(env,250);if(backfill.complete)break}
+   if(!backfill?.complete)throw new Error("GITHUB_REVIEW_BACKFILL_INCOMPLETE");
+   let questionId:string|null=null,verifiedQuestion:any=null;
+   if(decision==="approve"){
+    const options=correctedQuestion?.options||{};
+    if(!correctedQuestion||typeof correctedQuestion!=="object"||!String(correctedQuestion.question||"").trim()||!String(correctedQuestion.subjectId||"").trim()||!["A","B","C","D"].includes(String(correctedQuestion.answer||""))||!["A","B","C","D"].every(k=>String(options[k]||"").trim()))return respond(req,{success:false,message:"প্রশ্ন, বিষয়, চারটি অপশন ও সঠিক উত্তর যাচাই করুন।"},422);
+    const normalized=(value:string)=>String(value).normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase();
+    const sortedOptions=["A","B","C","D"].map(k=>normalized(options[k])).sort();
+    questionId="q_"+await hash(JSON.stringify([normalized(correctedQuestion.question),sortedOptions]));
+    const now=new Date().toISOString();
+    verifiedQuestion={...correctedQuestion,id:questionId,status:"draft",verificationStatus:"verified",verifiedAt:now,verifiedBy:actor.uid,reviewedAt:now,reviewedBy:actor.uid};
+   }
+   const saved=await universalStatusCall(env,"/reviews/decision","POST",{id:reviewId,mutationId:crypto.randomUUID(),decision,reviewerId:actor.uid,questionId,correctedQuestion:verifiedQuestion});
+   let reviewSync:any={processed:0,synced:0,failed:0},questionSync:any={processed:0,synced:0,failed:0};
+   for(let page=0;page<20;page++){reviewSync=await syncUniversalReviewGitHubOutbox(env,100);if(reviewSync.failed||!reviewSync.processed)break}
+   if(decision==="approve")for(let page=0;page<20;page++){questionSync=await syncUniversalStatusGitHubOutbox(env,100);if(questionSync.failed||!questionSync.processed)break}
+   const reviewSnapshot=await readUniversalGitHubReviewSnapshot();
+   const reviewRecord=(reviewSnapshot.reviewQueue||[]).find((item:any)=>String(item.id)===reviewId);
+   if(!reviewRecord||String(reviewRecord.status)!==(decision==="approve"?"resolved":"dismissed"))throw new Error("GITHUB_REVIEW_DECISION_READBACK_FAILED");
+   if(decision==="approve"){
+    universalAdminSnapshotCache=null;
+    const questionSnapshot=await readUniversalGitHubAdminSnapshot(env);
+    verifiedQuestion=(questionSnapshot.questions||[]).find((item:any)=>String(item.id)===questionId);
+    if(!verifiedQuestion||verifiedQuestion.deleted||String(verifiedQuestion.status)!=="draft"||verifiedQuestion.payload?.verificationStatus!=="verified")throw new Error("GITHUB_APPROVED_DRAFT_READBACK_FAILED");
+   }
+   return respond(req,{success:true,id:reviewId,status:saved.status,questionId,source:"github-json",statusStore:"Durable Object + GitHub JSON",githubSync:"synced",questionAddedToAdminDataset:decision==="approve"&&!!questionId,reviewSync,questionSync});
   }catch(error){
-   const message=error instanceof Error?error.message:"";
-   if(/missing or no longer open/i.test(message))return respond(req,{success:false,message:"Review item পাওয়া যায়নি বা ইতিমধ্যে নিষ্পত্তি হয়েছে।"},404);
-   if(/Corrected question|Question text|All four options|Answer must|Subject is required/i.test(message))return respond(req,{success:false,message:"প্রশ্ন, বিষয়, চারটি অপশন ও সঠিক উত্তর যাচাই করুন।"},422);
-   console.error("Universal D1 Review decision failed",reviewId,error);
-   return respond(req,{success:false,message:"Cloudflare D1-এ Draft অনুমোদন সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503);
+   console.error("GitHub/DO Review decision failed",reviewId,error);
+   return respond(req,{success:false,message:"সিদ্ধান্ত Durable Object-এ সংরক্ষণ বা GitHub JSON-এ যাচাই সম্পন্ন হয়নি। Sync queue-তে থাকলে স্বয়ংক্রিয়ভাবে আবার চেষ্টা হবে। আবার তালিকা রিফ্রেশ করুন।"},503);
   }
  }
  if(b.action==="syncStatus"){
