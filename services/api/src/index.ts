@@ -1706,7 +1706,7 @@ async function readUniversalGitHubAdminSnapshot(env:Env){
 function getUniversalAdminDraftRecords(snapshot:any){
  if(universalAdminSnapshotCache?.snapshot===snapshot)return universalAdminSnapshotCache.draftRecords;
  return (snapshot.questions||[])
-  .filter((record:any)=>!record.deleted&&["draft","review"].includes(String(record.status)))
+  .filter((record:any)=>["draft","review"].includes(String(record.status)))
   .map((record:any)=>({id:String(record.id),payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version,source:"GitHub Master Dataset"}))
   .sort((a:any,b:any)=>a.id.localeCompare(b.id));
 }
@@ -1736,9 +1736,10 @@ async function readUniversalGitHubAdminDraftPage(after:string,limit:number){
  const manifest=await readUniversalAdminShardFile("manifest.json") as UniversalAdminDraftShardManifest|null;
  if(!manifest)return null;
  if(manifest.schemaVersion!==1||!Array.isArray(manifest.shards)||!Number.isFinite(Number(manifest.totalDrafts)))throw new Error("GITHUB_ADMIN_SHARD_MANIFEST_INVALID");
- const [statuses,deletions]=await Promise.all([readUniversalQuestionStatusSnapshot(),readUniversalQuestionDeletionSnapshot()]);
- const deletedIds=new Set((deletions.questionDeletions||[]).filter(item=>item.deleted===true).map(item=>String(item.id)));
- const excludedIds=new Set([...deletedIds,...(statuses.questionStatuses||[]).filter(item=>!["draft","review"].includes(String(item.status))).map(item=>String(item.id))]);
+ const statuses=await readUniversalQuestionStatusSnapshot();
+ // Review & Publish lists lifecycle Draft/Review only. Deletion Registry is
+ // intentionally reserved for Question Bank and MCQ Management.
+ const excludedIds=new Set((statuses.questionStatuses||[]).filter(item=>!["draft","review"].includes(String(item.status))).map(item=>String(item.id)));
  const isInDraftShards=(id:string)=>manifest.shards.some(shard=>id>=String(shard.firstId||"")&&id<=String(shard.lastId||""));
  const excludedCount=[...excludedIds].filter(isInDraftShards).length;
  const total=Math.max(0,Number(manifest.totalDrafts)-excludedCount);
@@ -1751,15 +1752,12 @@ async function readUniversalGitHubAdminDraftPage(after:string,limit:number){
   const shard=await readUniversalAdminShardFile(String(entry.file),String(manifest.snapshotUpdatedAt||""));
   if(!shard||shard.schemaVersion!==1||!Array.isArray(shard.records))throw new Error("GITHUB_ADMIN_SHARD_INVALID:"+entry.file);
   if(String(shard.snapshotUpdatedAt||"")!==String(manifest.snapshotUpdatedAt||""))throw new Error("GITHUB_ADMIN_SHARD_VERSION_MISMATCH:"+entry.file);
-  // Shards are a content index generated at snapshot time. Apply the newer
-  // compact GitHub status overlay before exposing records so deleted or
-  // published questions cannot remain actionable as Drafts.
+  // Apply lifecycle status only. Delete/Restore is not part of this page.
   const pageRecords=(shard.records||[]).map((record:any)=>({...record}));
   overlayUniversalQuestionStatuses({questions:pageRecords},statuses);
-  for(const record of pageRecords)if(deletedIds.has(String(record.id)))record.deleted=true;
   for(const record of pageRecords){
    const id=String(record?.id||"");
-   if(id>after&&!record.deleted&&["draft","review"].includes(String(record.status)))records.push(record);
+   if(id>after&&["draft","review"].includes(String(record.status)))records.push(record);
    if(records.length>limit)break;
   }
   shardIndex++;
