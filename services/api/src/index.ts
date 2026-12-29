@@ -1837,9 +1837,9 @@ async function universalReviewRequest(req:Request,env:Env){
   const [count,approvedByMe]=await Promise.all([
    env.CONTENT_DB.prepare("SELECT COUNT(*) AS total FROM universal_review_queue WHERE status=?").bind(status).first<any>(),
    // Count this admin's resolved review decisions plus legacy verified Drafts not linked to a review row.
-   env.CONTENT_DB.prepare("SELECT COUNT(*) AS total FROM universal_review_queue WHERE status='resolved' AND reviewer_id=?").bind(actor.uid).first<any>()
+   env.CONTENT_DB.prepare("SELECT COUNT(*) AS total FROM universal_review_queue WHERE status='resolved'").first<any>()
   ]);
-  return respond(req,{success:true,items,nextCursor:items.length===limit?items[items.length-1]?.id||null:null,total:Number(count?.total||0),approvedByMe:Number(approvedByMe?.total||0),statusStore:"Cloudflare D1 universal_review_queue",source:"cloudflare-d1"});
+  return respond(req,{success:true,items,nextCursor:items.length===limit?items[items.length-1]?.id||null:null,total:Number(count?.total||0),resolvedCount:Number(approvedByMe?.total||0),statusStore:"Cloudflare D1 universal_review_queue",source:"cloudflare-d1"});
  }
  if(b.action==="listPublished"){
   // Keep list reads lightweight: pending status writes are flushed by the
