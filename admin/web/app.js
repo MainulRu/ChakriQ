@@ -1017,7 +1017,7 @@ function renderAdminPreviousQuestions(){
  });
  box.querySelectorAll("[data-prev-delete]").forEach(b=>b.onclick=async()=>{
   if(!reviewPermissions().canDelete){alert("প্রশ্ন মুছে ফেলার অনুমতি নেই।");return}
-  if(!confirm("প্রশ্নটি Question Bank ও MCQ Management থেকে লুকিয়ে রাখবেন? মূল প্রশ্ন ও Published/Draft Status অক্ষত থাকবে।"))return;
+  if(!confirm("প্রশ্নটি Deleted হিসেবে চিহ্নিত করে Question Bank ও MCQ Management থেকে সরিয়ে দেবেন? এটি আর Published তালিকায় থাকবে না।"))return;
   b.disabled=true;
   try{
    const id=b.dataset.prevDelete.replace(/^universal:/,"");
