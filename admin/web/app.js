@@ -1654,9 +1654,10 @@ async function loadReviewSourceSummary(){
  const ids=["#reviewSourceRows","#reviewSourceUnique","#reviewSourceDuplicates","#reviewSourceCreated","#reviewSourceReview","#reviewSourceDeleted"];
  try{
   const base="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/";
-  const [masterResponse,statusResponse]=await Promise.all([
+  const [masterResponse,statusResponse,deletionResponse]=await Promise.all([
    fetch(base+"universal_admin_questions.json",{cache:"no-store"}),
-   fetch(base+"universal_question_statuses.json",{cache:"no-store"})
+   fetch(base+"universal_question_statuses.json",{cache:"no-store"}),
+   fetch(base+"universal_question_deletions.json",{cache:"no-store"})
   ]);
   if(!masterResponse.ok)throw Error("GitHub Master JSON পাওয়া যায়নি (HTTP "+masterResponse.status+")");
   if(!statusResponse.ok)throw Error("GitHub Question Status JSON পাওয়া যায়নি (HTTP "+statusResponse.status+")");
@@ -1667,7 +1668,7 @@ async function loadReviewSourceSummary(){
   const duplicates=Number(data.source?.merged??(sourceRows-unique-Number(data.source?.review??data.reviewQueue.length)));
   const created=Number(data.source?.created??unique);
   const review=Number(data.source?.review??data.reviewQueue.length);
-  const deleted=statusData.questionStatuses.filter(item=>item?.status==="deleted"||item?.deleted===true).length;
+  const deleted=deletionData.questionDeletions.filter(item=>item?.deleted===true).length;
   const values=[sourceRows,unique,duplicates,created,review,deleted];
   if(values.some(value=>!Number.isFinite(value)||value<0))throw Error("Source Summary-এর কোনো সংখ্যা সঠিক নয়।");
   ids.forEach((selector,index)=>{const el=$(selector);if(el)el.textContent=values[index].toLocaleString("bn-BD")});
