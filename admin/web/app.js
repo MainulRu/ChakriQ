@@ -650,6 +650,7 @@ async function bulkDeleteAllQuestions(button,box){
   }
   let reloadError=null;
   try{await loadAdminPreviousQuestions();}catch(error){reloadError=error.message;}
+  if(box.textContent.includes("লোড হয়নি"))reloadError=box.textContent.trim();
   const remaining=previousQuestionCache.filter(q=>ids.includes(q.id));
   const verified=ids.length-remaining.length;
   if(failed.length||remaining.length||reloadError){
