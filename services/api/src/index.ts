@@ -1854,7 +1854,7 @@ async function universalReviewRequest(req:Request,env:Env){
   // Use the public GitHub status snapshot for this read-only Admin listing,
   // matching Draft listing behavior. Do not require the Worker write token for
   // a list request; all mutation paths still require GITHUB_TOKEN.
-  const statusSnapshot=await readUniversalQuestionStatusSnapshot();
+  const statusSnapshot=b.verify===true?await readUniversalQuestionStatusSnapshotFromGitHub(env):await readUniversalQuestionStatusSnapshot();
   const statusById=new Map((statusSnapshot.questionStatuses||[]).map(item=>[String(item.id),item]));
   const items=(master.questions||[]).flatMap((record:any)=>{
    const id=String(record?.id||""),status=statusById.get(id);
@@ -1908,6 +1908,25 @@ async function universalReviewRequest(req:Request,env:Env){
   let id=String(b.id||""),row:any=null,prior:any={};
   if(!create){
    if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"Invalid question ID"},400);
+   if(action==="deletePublished"){
+    try{
+     const snapshot=await readUniversalQuestionStatusSnapshotFromGitHub(env);
+     const priorStatus=snapshot.questionStatuses.find(x=>String(x.id)===id);
+     if(!priorStatus)return respond(req,{success:false,message:"GitHub-এ প্রশ্নের status পাওয়া যায়নি।"},404);
+     if(priorStatus.status!=="published"&&priorStatus.status!=="deleted")return respond(req,{success:false,message:"প্রশ্নটি Published অবস্থায় নেই।"},409);
+     if(priorStatus.status!=="deleted")await writeUniversalQuestionStatus(env,id,"deleted",actor.uid,Number(priorStatus.version||0));
+     let statusStoreSync="synced";
+     try{
+      const current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
+      if(current.record&&!current.record.deleted)await universalStatusCall(env,"/delete","POST",{id,mutationId:crypto.randomUUID(),expectedVersion:Number(current.record.version||0),updatedBy:actor.uid,syncD1:false,syncGitHub:false,syncFirebase:false});
+     }catch(error){statusStoreSync="pending";console.error("Published delete status-store reconciliation",id,error)}
+     const verified=await readUniversalQuestionStatusSnapshotFromGitHub(env);
+     const saved=verified.questionStatuses.find(x=>String(x.id)===id);
+     if(!saved||saved.status!=="deleted"||saved.deleted!==true)throw Error("GitHub delete verification failed");
+     universalQuestionStatusCache=null;universalAdminSnapshotCache=null;universalAdminShardCache.clear();
+     return respond(req,{success:true,id,status:"deleted",githubSync:"synced",statusStoreSync,d1Sync:"disabled"});
+    }catch(error){console.error("Verified published delete failed",id,error);return respond(req,{success:false,message:"GitHub delete/যাচাই ব্যর্থ: "+(error instanceof Error?error.message:String(error))},503)}
+   }
    row=await readUniversalAdminQuestion(env,id,["published"]);
    if(!row)return respond(req,{success:false,message:"প্রকাশিত প্রশ্নটি পাওয়া যায়নি।"},404);
    prior=JSON.parse(row.payload_json);
