@@ -2074,7 +2074,6 @@ async function universalReviewRequest(req:Request,env:Env){
      const priorStatus=statuses.questionStatuses.find(x=>String(x.id)===id);
      if(!priorStatus||priorStatus.status!=="published")return respond(req,{success:false,message:"প্রশ্নটি Published অবস্থায় নেই।"},409);
      const existing=deletions.questionDeletions.find(x=>String(x.id)===id);
-     if(existing?.deleted===true)return respond(req,{success:true,id,status:"deleted",alreadyDeleted:true,statusStore:"GitHub Question Deletions JSON",lifecycleStatusUnchanged:true});
      await recordUniversalQuestionDeletes(env,[{id,priorStatus:"published",deletedBy:actor.uid,publishedExam:priorStatus.publishedExam}]);
      universalQuestionStatusCache=null;universalQuestionDeletionCache=null;universalAdminSnapshotCache=null;universalAdminShardCache.clear();cachedBcsUniversalIndex=null;
      return respond(req,{success:true,id,status:"deleted",alreadyDeleted:existing?.deleted===true,statusStore:"GitHub Question Deletions + Status JSON",lifecycleStatusUnchanged:false});
