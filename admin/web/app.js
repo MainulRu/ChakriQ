@@ -751,7 +751,7 @@ async function loadAdminPreviousQuestions(){
  const box=$("#previousQuestionList");if(!box)return;box.textContent="GitHub Universal Dataset থেকে বিগত প্রশ্ন লোড হচ্ছে…";
  previousQuestionCache=[];
  try{
-  const data=await universalReviewApi({action:"listPublished",verify:true});
+  const data=await universalReviewApi({action:"listPublished"});
   if(data?.success===false)throw new Error(data.error||data.message||"GitHub Universal Dataset request failed");
   if(!Array.isArray(data?.items))throw new Error("প্রকাশিত প্রশ্নের তালিকা পাওয়া যায়নি।");
   const universalRows=data.items.map(item=>{
