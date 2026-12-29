@@ -28,6 +28,24 @@ export function correctText(q){return norm(q.options[q.answer]);}
 export function globalId(q){const h=identity(q);if(!h)throw Error('invalid question');return 'q_'+h;}
 const union=(a,b)=>[...new Set([...arr(a),...arr(b)])];
 const mergeRefs=(a,b)=>{const m=new Map();for(const v of [...arr(a),...arr(b)])m.set(JSON.stringify(v),v);return [...m.values()];};
+const examHistoryKey=value=>{
+ const examSlug=norm(value?.examSlug??value?.exam?.slug);
+ const examName=norm(value?.examName??value?.exam?.title??value?.exam?.name);
+ const examDate=norm(value?.examDate??value?.exam?.date);
+ const questionNumber=String(value?.questionNumber??'').trim();
+ const institution=norm(value?.institutionId??value?.institutionName);
+ const sourceLabel=norm(value?.sourceLabel);
+ if(examSlug||examName||sourceLabel)return [institution,examSlug,examName,examDate,questionNumber,sourceLabel].join('|');
+ return JSON.stringify(value);
+};
+const mergeExamHistory=(a,b)=>{
+ const map=new Map();
+ for(const item of [...arr(a),...arr(b)]){
+  const key=examHistoryKey(item),previous=map.get(key);
+  map.set(key,previous?{...item,...previous,exam:{...(item?.exam??{}),...(previous?.exam??{})}}:item);
+ }
+ return [...map.values()];
+};
 export function importRecord(existing,incoming){
  const reasons=[];
  if(!incoming.subjectId)reasons.push('subject_missing');
@@ -39,7 +57,7 @@ export function importRecord(existing,incoming){
  if(existing.subjectId&&incoming.subjectId&&existing.subjectId!==incoming.subjectId)return {action:'review',reasons:['subject_conflict'],record:incoming};
  const fill=(a,b)=>a==null||a===''?b:a;
  const questionImages=union(existing.questionImages,incoming.questionImages),explanationImages=union(existing.explanationImages,incoming.explanationImages);
- const record={...existing,answer:existing.answer||incoming.answer,subjectId:existing.subjectId??incoming.subjectId,subjectEn:fill(existing.subjectEn,incoming.subjectEn),subjectBn:fill(existing.subjectBn,incoming.subjectBn),chapterId:fill(existing.chapterId,incoming.chapterId),chapterNo:fill(existing.chapterNo,incoming.chapterNo),chapterName:fill(existing.chapterName,incoming.chapterName),topicNo:fill(existing.topicNo,incoming.topicNo),topicName:fill(existing.topicName,incoming.topicName),topic:fill(existing.topic,incoming.topic),explanation:fill(existing.explanation,incoming.explanation),questionImages,explanationImages,hasQuestionImage:questionImages.length>0,hasExplanationImage:explanationImages.length>0,hasImage:questionImages.length+explanationImages.length>0,chapterIds:union(existing.chapterIds,incoming.chapterIds),topicIds:union(existing.topicIds,incoming.topicIds),sources:mergeRefs(existing.sources,incoming.sources),examHistory:mergeRefs(existing.examHistory,incoming.examHistory),sourceRefs:mergeRefs(existing.sourceRefs,incoming.sourceRefs)};
+ const record={...existing,answer:existing.answer||incoming.answer,subjectId:existing.subjectId??incoming.subjectId,subjectEn:fill(existing.subjectEn,incoming.subjectEn),subjectBn:fill(existing.subjectBn,incoming.subjectBn),chapterId:fill(existing.chapterId,incoming.chapterId),chapterNo:fill(existing.chapterNo,incoming.chapterNo),chapterName:fill(existing.chapterName,incoming.chapterName),topicNo:fill(existing.topicNo,incoming.topicNo),topicName:fill(existing.topicName,incoming.topicName),topic:fill(existing.topic,incoming.topic),explanation:fill(existing.explanation,incoming.explanation),questionImages,explanationImages,hasQuestionImage:questionImages.length>0,hasExplanationImage:explanationImages.length>0,hasImage:questionImages.length+explanationImages.length>0,chapterIds:union(existing.chapterIds,incoming.chapterIds),topicIds:union(existing.topicIds,incoming.topicIds),sources:mergeRefs(existing.sources,incoming.sources),examHistory:mergeExamHistory(existing.examHistory,incoming.examHistory),sourceRefs:mergeRefs(existing.sourceRefs,incoming.sourceRefs)};
  return {action:'merge',reasons:[],record};
 }
 export function dryRun(rows,source,existing=[]){
