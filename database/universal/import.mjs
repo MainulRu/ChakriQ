@@ -35,6 +35,9 @@ const examHistoryKey=value=>{
  const questionNumber=String(value?.questionNumber??'').trim();
  const institution=norm(value?.institutionId??value?.institutionName);
  const sourceLabel=norm(value?.sourceLabel);
+ // A missing optional date/name on re-import must not create a second
+ // occurrence when the exam and question number already identify it.
+ if(examSlug&&questionNumber)return [institution,examSlug,questionNumber].join('|');
  if(examSlug||examName||sourceLabel)return [institution,examSlug,examName,examDate,questionNumber,sourceLabel].join('|');
  return JSON.stringify(value);
 };
