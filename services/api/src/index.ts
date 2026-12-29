@@ -2231,9 +2231,9 @@ async function universalReviewRequest(req:Request,env:Env){
   if(!/^r_[a-f0-9]{64}$/.test(reviewId)||!["approve","dismiss"].includes(decision))return respond(req,{success:false,message:"Review ID বা সিদ্ধান্ত সঠিক নয়।"},400);
   if(!env.UNIVERSAL_STATUS||!env.GITHUB_TOKEN)return respond(req,{success:false,message:"GitHub snapshot ও Durable Object sync configuration পাওয়া যায়নি।"},503);
   try{
-   const reviewSnapshot=await readUniversalGitHubReviewSnapshot();
-   if(reviewSnapshot.sourceMissing||!Array.isArray(reviewSnapshot.reviewQueue))throw new Error("GITHUB_ADMIN_REVIEW_SNAPSHOT_MISSING");
-   const sourceReview=(reviewSnapshot.reviewQueue||[]).find((item:any)=>String(item.id)===reviewId);
+   const sourceReviewSnapshot=await readUniversalGitHubReviewSnapshot();
+   if(sourceReviewSnapshot.sourceMissing||!Array.isArray(sourceReviewSnapshot.reviewQueue))throw new Error("GITHUB_ADMIN_REVIEW_SNAPSHOT_MISSING");
+   const sourceReview=(sourceReviewSnapshot.reviewQueue||[]).find((item:any)=>String(item.id)===reviewId);
    if(!sourceReview)throw new Error("GITHUB_REVIEW_ITEM_NOT_FOUND");
    await universalStatusCall(env,"/reviews/import","POST",{items:[{id:sourceReview.id,batch_id:sourceReview.batchId||sourceReview.batch_id||"",question_id:sourceReview.questionId||sourceReview.question_id||null,source:sourceReview.source||{},payload:sourceReview.payload||{},reasons:Array.isArray(sourceReview.reasons)?sourceReview.reasons:[],status:sourceReview.status||"open",created_at:sourceReview.createdAt||sourceReview.created_at||"",updated_at:sourceReview.updatedAt||sourceReview.updated_at||""}],complete:false});
    let questionId:string|null=null,verifiedQuestion:any=null;
