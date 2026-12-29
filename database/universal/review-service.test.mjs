@@ -36,7 +36,7 @@ test('approval reuses an existing canonical question when identity hash already 
   const db=fakeDb({canonicalId:'q_legacy_canonical'});
   const result=await decideReviewItem(db,{authorize:()=>true,id:'r1',decision:'approve',correctedQuestion:question,reviewerId:'admin'});
   assert.equal(result.questionId,'q_legacy_canonical');
-  assert.match(db.calls[0].sql,/ON CONFLICT\\(identity_hash\\) DO NOTHING/);
+  assert.match(db.calls[0].sql,/ON CONFLICT\(identity_hash\) DO NOTHING/);
 });
 
 test('concurrent review decision that loses the open-status race is not reported as successful',async()=>{
