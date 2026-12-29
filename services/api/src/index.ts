@@ -1149,10 +1149,11 @@ async function adminStudentRequest(req:Request,env:Env){
   const counts={draft:0,review:0,published:0,deleted:deletedIds.size};
   for(const record of dataset.questions){
    const status=String(record.status||"draft");
-   if(deletedIds.has(String(record.id||"")))continue;
    if(status==="draft"||status==="review"||status==="published")counts[status]++;
   }
-  return respond(req,{success:true,counts,total:counts.draft+counts.review,source:"GitHub Master JSON + Question Status JSON"});
+  // Lifecycle counts include deleted questions in their previous status;
+  // deletion remains a separate overlay and does not erase that status.
+  return respond(req,{success:true,counts,total:counts.draft+counts.review+counts.published,source:"GitHub Master JSON + Question Status JSON"});
  }
  if(b.action==="list"){
   const pageToken=String(b.pageToken||"");
