@@ -1144,15 +1144,11 @@ async function adminStudentRequest(req:Request,env:Env){
   const statuses=await readUniversalQuestionStatusSnapshot();
   const dataset={questions:(master.questions||[]).map((record:any)=>({...record}))};
   overlayUniversalQuestionStatuses(dataset,statuses);
-  const deletionSnapshot=await readUniversalQuestionDeletionSnapshot();
-  const deletedIds=new Set((deletionSnapshot.questionDeletions||[]).filter(item=>item.deleted===true).map(item=>String(item.id)));
-  const counts={draft:0,review:0,published:0,deleted:deletedIds.size};
+  const counts={draft:0,review:0,published:0};
   for(const record of dataset.questions){
    const status=String(record.status||"draft");
    if(status==="draft"||status==="review"||status==="published")counts[status]++;
   }
-  // Lifecycle counts include deleted questions in their previous status;
-  // deletion remains a separate overlay and does not erase that status.
   return respond(req,{success:true,counts,total:counts.draft+counts.review+counts.published,source:"GitHub Master JSON + Question Status JSON"});
  }
  if(b.action==="list"){
