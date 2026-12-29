@@ -2124,9 +2124,34 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="publishDraft"){
   const id=String(b.id||"");
   if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্নের ID সঠিক নয়।"},400);
-  // GitHub Master Dataset + its compact status snapshot are authoritative for
-  // Admin MCQ lifecycle. A stale Durable Object record must never hide a Draft
-  // that the GitHub-only Draft list is showing.
+  // D1-approved Drafts are independent of the legacy GitHub JSON/DO review queue.
+  const d1Draft=await env.CONTENT_DB.prepare("SELECT payload_json,status FROM universal_questions WHERE id=?").bind(id).first<any>();
+  if(d1Draft){
+   if(!["draft","review"].includes(String(d1Draft.status)))return respond(req,{success:false,message:"প্রশ্নটি আর Draft/Review অবস্থায় নেই। তালিকা রিফ্রেশ করুন।"},409);
+   let payload:any={};try{payload=JSON.parse(String(d1Draft.payload_json||"{}"))}catch{return respond(req,{success:false,message:"প্রশ্নের তথ্য পড়া যাচ্ছে না।"},422)}
+   const options=payload?.options||{},hasQuestionText=!!String(payload?.question||payload?.questionText||"").trim(),hasQuestionImage=Array.isArray(payload?.questionImages)&&payload.questionImages.some((image:any)=>String(image||"").trim());
+   if((!hasQuestionText&&!hasQuestionImage)||!String(payload?.subjectId||"").trim()||!["A","B","C","D"].includes(String(payload?.answer||""))||!["A","B","C","D"].every(k=>String(options[k]||"").trim()))return respond(req,{success:false,message:"প্রশ্ন, বিষয়, চারটি অপশন ও সঠিক উত্তর যাচাই না হওয়া পর্যন্ত প্রকাশ করা যাবে না।"},422);
+   if(payload.verificationStatus!=="verified")return respond(req,{success:false,message:"প্রকাশের আগে মানব যাচাই সম্পন্ন করুন।"},422);
+   const requestedExam=String(b.publishExamName||"").trim(),history=Array.isArray(payload.examHistory)?payload.examHistory:[];
+   const matches=history.filter((h:any)=>{const e=h.exam||{};return requestedExam&&String(e.title||e.name||h.examTitle||h.examName||h.examSlug||"").trim()===requestedExam});
+   if(requestedExam&&matches.length!==1)return respond(req,{success:false,message:"নির্বাচিত পরীক্ষার সঙ্গে এই প্রশ্নের একটি নির্দিষ্ট Exam History পাওয়া যায়নি; প্রকাশ বন্ধ করা হয়েছে।"},422);
+   const h=matches.length===1?matches[0]:null,e=h?.exam||{};
+   const publishedExam=h?{name:requestedExam,year:String(e.year||h.year||""),stage:String(e.stage||h.stage||""),set:String(e.set||e.set_code||h.set||h.setCode||""),categoryId:String(e.categoryId||h.institutionId||(/bcs|বিসিএস/i.test(requestedExam)?"bcs":"other")),date:String(e.date||h.examDate||h.date||"")}:undefined;
+   const now=new Date().toISOString(),publishedPayload={...payload,status:"published",publishedAt:now,publishedBy:actor.uid,...(publishedExam?{publishedExam}:{})};
+   const updated=await env.CONTENT_DB.prepare("UPDATE universal_questions SET payload_json=?,status='published',updated_at=? WHERE id=? AND status IN ('draft','review')").bind(JSON.stringify(publishedPayload),now,id).run();
+   if(!Number(updated.meta?.changes||0))return respond(req,{success:false,message:"প্রশ্নটি একই সময়ে পরিবর্তিত হয়েছে। তালিকা রিফ্রেশ করুন।"},409);
+   let firebaseSync:any={status:"pending",message:"Firebase Sync Queue-তে পাঠানো হয়নি"};
+   if(env.UNIVERSAL_STATUS){
+    try{
+     const current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
+     await universalStatusCall(env,"/record","POST",{id,payload:publishedPayload,status:"published",mutationId:crypto.randomUUID(),expectedVersion:Number(current.record?.version||0),updatedBy:actor.uid,syncD1:false,syncGitHub:false,syncFirebase:true});
+     firebaseSync=await syncUniversalPublishedToFirebase(env,1);
+    }catch(error){console.error("D1-approved Universal publish Firebase sync deferred",id,error);firebaseSync={status:"pending",message:error instanceof Error?error.message:"Sync pending"}}
+   }
+   return respond(req,{success:true,id,status:"published",statusStore:"Cloudflare D1 universal_questions",source:"cloudflare-d1",firebaseSync});
+  }
+  // GitHub Master Dataset + its compact status snapshot remain authoritative for
+  // the pre-existing GitHub-originated question lifecycle.
   let masterRecord:any=null,currentRecord:any=null;
   try{
    const master=await readUniversalGitHubAdminSnapshot(env);
