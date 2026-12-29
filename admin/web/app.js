@@ -629,37 +629,36 @@ $("#questionEditForm")?.addEventListener("submit",async e=>{
  finally{button.disabled=false;button.textContent="পরিবর্তন সংরক্ষণ"}
 });
 async function bulkDeleteAllQuestions(button,box){
- let deleted=0,ids=[];
+ let deleted=0,failed=[],ids=[];
+ const progress=(label)=>{button.textContent=label+" "+deleted.toLocaleString("bn-BD")+"/"+ids.length.toLocaleString("bn-BD")};
  try{
   if(!reviewPermissions().canDelete)throw Error("ফিল্টারের প্রশ্ন মুছে ফেলার অনুমতি শুধু Admin/Super Admin-এর আছে।");
-  // Only collect cards currently visible after the page filters and subject tab.
-  ids=[...box.querySelectorAll(".cq-bank-mcq:not([hidden])")].map(card=>card.dataset.prevCard).filter(Boolean);
-  const count=ids.length;
-  if(!count)throw Error("বর্তমান ফিল্টারে মুছে ফেলার মতো কোনো প্রশ্ন নেই। আগে প্রতিষ্ঠান/পরীক্ষা/বিষয়/অধ্যায় নির্বাচন করুন।");
-  const first=confirm("বর্তমান ফিল্টারে "+count.toLocaleString("bn-BD")+"টি MCQ আছে।\n\nশুধু এই তালিকার প্রশ্নগুলো এবং তাদের আলাদা সঠিক উত্তর স্থায়ীভাবে মুছে যাবে। ফিল্টারের বাইরে থাকা প্রশ্ন অক্ষত থাকবে।\n\nআপনি কি এগোতে চান?");
-  if(!first)return;
-  const typed=prompt("নিশ্চিত করতে DELETE লিখুন।");
-  if(typed!=="DELETE"){alert("নিশ্চিতকরণ মেলেনি। কোনো প্রশ্ন মুছে ফেলা হয়নি।");return}
-  button.disabled=true;button.textContent="মুছে ফেলা হচ্ছে… ০/"+count.toLocaleString("bn-BD");
-  for(let offset=0;offset<ids.length;offset+=10){
-   const chunk=ids.slice(offset,offset+10),batch=db.batch();
-   chunk.forEach(id=>{batch.delete(db.collection("questions").doc(id));batch.delete(db.collection("questionAnswers").doc(id))});
-   await batch.commit();deleted+=chunk.length;
-   button.textContent="মুছে ফেলা হচ্ছে… "+deleted.toLocaleString("bn-BD")+"/"+count.toLocaleString("bn-BD");
+  ids=[...new Set([...box.querySelectorAll(".cq-bank-mcq:not([hidden])")].map(card=>card.dataset.prevCard).filter(Boolean))];
+  if(!ids.length)throw Error("বর্তমান ফিল্টারে মুছে ফেলার মতো কোনো প্রশ্ন নেই।");
+  if(ids.some(id=>!/^universal:q_[a-f0-9]{64}$/.test(id)))throw Error("এই তালিকায় non-Universal প্রশ্ন আছে। নিরাপত্তার জন্য Bulk Delete বন্ধ রাখা হয়েছে।");
+  if(!confirm("বর্তমান ফিল্টারের "+ids.length.toLocaleString("bn-BD")+"টি প্রকাশিত Universal MCQ মুছবেন? শুধু নির্বাচিত প্রশ্নের প্রকাশিত status পরিবর্তন হবে।"))return;
+  if(prompt("নিশ্চিত করতে DELETE লিখুন।")!=="DELETE")return;
+  button.disabled=true;progress("মুছে ফেলা হচ্ছে…");
+  for(const cardId of ids){
+   const id=cardId.slice("universal:".length);
+   try{
+    const result=await universalReviewApi({action:"deletePublished",id});
+    if(result.id!==id||result.status!=="deleted"||result.githubSync!=="synced")throw Error("GitHub status নিশ্চিত হয়নি");
+    deleted++;
+   }catch(error){failed.push({id,error:error.message});}
+   progress("যাচাই করা হয়েছে…");
   }
-  for(let offset=0;offset<ids.length;offset+=25){
-   const chunk=ids.slice(offset,offset+25);
-   await removeMirroredQuestions(chunk);
-   for(const id of chunk)await syncDashboardDoc("questions",id,null,"delete");
+  let reloadError=null;
+  try{await loadAdminPreviousQuestions();}catch(error){reloadError=error.message;}
+  const remaining=previousQuestionCache.filter(q=>ids.includes(q.id));
+  const verified=ids.length-remaining.length;
+  if(failed.length||remaining.length||reloadError){
+   alert("API সফল: "+deleted+"/"+ids.length+"\nGitHub তালিকায় অনুপস্থিত: "+(reloadError?"যাচাই হয়নি":verified)+"\nব্যর্থ: "+failed.length+(failed.length?"\n"+failed.slice(0,5).map(x=>x.id+": "+x.error).join("\n"):"")+(reloadError?"\nতালিকা পুনরায় লোড ব্যর্থ: "+reloadError:"")+(remaining.length?"\nতালিকায় এখনও "+remaining.length+"টি আছে।":""));
+  }else{
+   alert("GitHub তালিকা যাচাই সম্পন্ন: নির্বাচিত "+ids.length.toLocaleString("bn-BD")+"টি প্রশ্ন আর Published তালিকায় নেই।");
   }
-  alert(deleted.toLocaleString("bn-BD")+"টি ফিল্টার করা MCQ এবং তাদের উত্তর মুছে ফেলা হয়েছে।");
-  await loadAdminPreviousQuestions();await loadReview();await loadAdminOverview();
- }catch(e){
-  alert(deleted?deleted.toLocaleString("bn-BD")+"টি MCQ ইতিমধ্যে Firestore থেকে মুছে গেছে। বাকি সিঙ্ক সম্পন্ন হয়নি: "+e.message:"মুছে ফেলা যায়নি: "+e.message);
-  await loadAdminPreviousQuestions();await loadReview();
- }finally{
-  button.disabled=false;button.textContent="ফিল্টারের MCQ মুছুন";
- }
+ }catch(error){alert("Bulk Delete সম্পন্ন হয়নি: "+error.message);}
+ finally{button.disabled=false;button.textContent="ফিল্টারের MCQ মুছুন";}
 }
 async function bulkDeleteExam(groupIndex){
  let deleted=0;
