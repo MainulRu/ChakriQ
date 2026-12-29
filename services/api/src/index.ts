@@ -1392,7 +1392,7 @@ async function writeUniversalQuestionStatus(env:Env,id:string,status:"draft"|"re
   if(!snapshot||snapshot.schemaVersion!==1||!Array.isArray(snapshot.questionStatuses))throw new Error("GITHUB_STATUS_SNAPSHOT_INVALID");
   const byId=new Map(snapshot.questionStatuses.map(item=>[String(item.id),item]));
   const prior=byId.get(id);
-  if(prior&&prior.status===status&&(prior.deleted===true)===(status==="deleted")){
+  if(prior&&prior.status===status&&(prior.deleted===true)===(status==="deleted")&&(!publishedExam||JSON.stringify(prior.publishedExam||null)===JSON.stringify(publishedExam))){
    universalQuestionStatusCache=null;
    universalAdminSnapshotCache=null;
    universalAdminShardCache.clear();
@@ -2113,6 +2113,7 @@ async function universalReviewRequest(req:Request,env:Env){
   const requestedExam=String(b.publishExamName||"").trim();
   const history=Array.isArray(payload.examHistory)?payload.examHistory:[];
   const matches=history.filter((h:any)=>{const e=h.exam||{};return requestedExam&&String(e.title||e.name||h.examTitle||h.examName||h.examSlug||"").trim()===requestedExam});
+  if(requestedExam&&matches.length!==1)return respond(req,{success:false,message:"নির্বাচিত পরীক্ষার সঙ্গে এই প্রশ্নের একটি নির্দিষ্ট Exam History পাওয়া যায়নি; প্রকাশ বন্ধ করা হয়েছে।"},422);
   const h=matches.length===1?matches[0]:null,e=h?.exam||{};
   const publishedExam=h?{name:requestedExam,year:String(e.year||h.year||""),stage:String(e.stage||h.stage||""),set:String(e.set||e.set_code||h.set||h.setCode||""),categoryId:String(e.categoryId||h.institutionId||(/bcs|বিসিএস/i.test(requestedExam)?"bcs":"other")),date:String(e.date||h.examDate||h.date||"")}:undefined;
   let githubStatus:any;
