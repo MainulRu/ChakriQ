@@ -646,11 +646,10 @@ async function bulkDeleteAllQuestions(button,box){
     if(result.id!==id||result.status!=="deleted"||result.githubSync!=="synced")throw Error("GitHub status নিশ্চিত হয়নি");
     deleted++;
    }catch(error){failed.push({id,error:error.message});}
-   progress("যাচাই করা হয়েছে…");
+   progress("GitHub API সফল…");
   }
   let reloadError=null;
-  try{await loadAdminPreviousQuestions();}catch(error){reloadError=error.message;}
-  if(box.textContent.includes("লোড হয়নি"))reloadError=box.textContent.trim();
+  try{if(!await loadAdminPreviousQuestions())reloadError="GitHub যাচাইকৃত তালিকা লোড হয়নি।";}catch(error){reloadError=error.message;}
   const remaining=previousQuestionCache.filter(q=>ids.includes(q.id));
   const verified=ids.length-remaining.length;
   if(failed.length||remaining.length||reloadError){
@@ -752,7 +751,7 @@ async function loadAdminPreviousQuestions(){
  const box=$("#previousQuestionList");if(!box)return;box.textContent="GitHub Universal Dataset থেকে বিগত প্রশ্ন লোড হচ্ছে…";
  previousQuestionCache=[];
  try{
-  const data=await universalReviewApi({action:"listPublished"});
+  const data=await universalReviewApi({action:"listPublished",verify:true});
   if(data?.success===false)throw new Error(data.error||data.message||"GitHub Universal Dataset request failed");
   if(!Array.isArray(data?.items))throw new Error("প্রকাশিত প্রশ্নের তালিকা পাওয়া যায়নি।");
   const universalRows=data.items.map(item=>{
@@ -765,12 +764,14 @@ async function loadAdminPreviousQuestions(){
   });
   previousQuestionCache=universalRows;
   renderAdminPreviousQuestions();
+  return true;
  }catch(e){
   previousQuestionCache=[];
   renderAdminPreviousQuestions();
   console.error("GitHub Universal Dataset Published Admin list unavailable:",e);
   const summary=$("#previousQuestionSummary");
   if(summary)summary.textContent="GitHub Universal Dataset থেকে প্রশ্ন লোড হয়নি: "+(e?.message||String(e));
+  return false;
  }
 }
 function previousExamKey(q){const e=q.exam||{};return [e.name||"",e.year||"",e.stage||"",e.set||"",e.categoryId||""].map(x=>String(x).trim().toLocaleLowerCase()).join("|")}
