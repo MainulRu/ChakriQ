@@ -2075,8 +2075,8 @@ async function universalReviewRequest(req:Request,env:Env){
      if(!priorStatus||priorStatus.status!=="published")return respond(req,{success:false,message:"প্রশ্নটি Published অবস্থায় নেই।"},409);
      const existing=deletions.questionDeletions.find(x=>String(x.id)===id);
      if(existing?.deleted===true)return respond(req,{success:true,id,status:"deleted",alreadyDeleted:true,statusStore:"GitHub Question Deletions JSON",lifecycleStatusUnchanged:true});
-     await writeUniversalQuestionDeletions(env,[{id,priorStatus:"published",deletedBy:actor.uid,publishedExam:priorStatus.publishedExam}]);
-     universalQuestionDeletionCache=null;universalAdminSnapshotCache=null;universalAdminShardCache.clear();
+     await recordUniversalQuestionDeletes(env,[{id,priorStatus:"published",deletedBy:actor.uid,publishedExam:priorStatus.publishedExam}]);
+     universalQuestionStatusCache=null;universalQuestionDeletionCache=null;universalAdminSnapshotCache=null;universalAdminShardCache.clear();cachedBcsUniversalIndex=null;
      return respond(req,{success:true,id,status:"deleted",alreadyDeleted:existing?.deleted===true,statusStore:"GitHub Question Deletions + Status JSON",lifecycleStatusUnchanged:false});
     }catch(error){console.error("Verified published delete failed",id,error);return respond(req,{success:false,message:"GitHub deletion registry write/যাচাই ব্যর্থ: "+(error instanceof Error?error.message:String(error))},503)}
    }
