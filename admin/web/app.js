@@ -1613,10 +1613,33 @@ async function loadUniversalDatasetSummary(){
   const [master,admin]=await Promise.all([masterResponse.json(),adminResponse.json()]);
   if(!Array.isArray(master.questions)||!Array.isArray(master.exams)||!Array.isArray(admin.questions)||!Array.isArray(admin.reviewQueue))throw Error("Universal JSON-এর কাঠামো প্রত্যাশিত ফরম্যাটে নেই।");
   const mainTotal=admin.questions.length;
-  const reviewTotal=admin.reviewQueue.filter(item=>item.status==="open"&&String(item.payload?.question||"").trim()).length;
+  const reviewTotal=admin.reviewQueue.filter(item=>item.status==="open"&&(String(item.payload?.question||"").trim()||(Array.isArray(item.payload?.questionImages)&&item.payload.questionImages.length>0))).length;
   const uniqueTotal=mainTotal+reviewTotal;
   const sourceRows=master.questions.length;
-  const duplicateRows=Math.max(0,sourceRows-uniqueTotal);
+  // Count merged source occurrences, not a difference between dashboard totals.
+  const sourceKey=ref=>ref?.examSlug&&ref?.sourceId!=null?JSON.stringify([ref.examSlug,String(ref.sourceId)]):"";
+  const duplicateKeys=new Set();
+  const coveredKeys=new Set();
+  let duplicateRows=0;
+  for(const item of admin.questions){
+   const refs=(Array.isArray(item.payload?.sourceRefs)?item.payload.sourceRefs:[]).filter(ref=>ref?.type==="bcs_dataset");
+   const keys=[...new Set(refs.map(sourceKey).filter(Boolean))];
+   if(keys.length!==refs.length)throw Error("Question Bank-এর source reference অসম্পূর্ণ বা পুনরাবৃত্ত");
+   for(const key of keys){
+    if(coveredKeys.has(key))throw Error("একাধিক MCQ-তে একই source reference পাওয়া গেছে");
+    coveredKeys.add(key);
+   }
+   for(const key of keys.slice(1)){duplicateKeys.add(key);duplicateRows++;}
+  }
+  for(const item of admin.reviewQueue){
+   const ref=item.source;
+   if(ref?.type!=="bcs_dataset")continue;
+   const key=sourceKey(ref);
+   if(!key||coveredKeys.has(key))throw Error("Review Queue-এর source reference অসম্পূর্ণ বা পুনরাবৃত্ত");
+   coveredKeys.add(key);
+  }
+  const masterKeys=master.questions.map(item=>sourceKey({examSlug:item.exam_slug,sourceId:item.question_number}));
+  if(masterKeys.some(key=>!key||!coveredKeys.has(key))||new Set(masterKeys).size!==masterKeys.length||coveredKeys.size!==masterKeys.length)throw Error("Master ও Admin JSON-এর source reference মেলেনি");
   universalDraftTotal=mainTotal;
   $("#universalDatasetQuestions").textContent=mainTotal.toLocaleString("bn-BD");
   $("#universalDatasetReview").textContent=reviewTotal.toLocaleString("bn-BD");
