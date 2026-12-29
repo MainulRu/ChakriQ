@@ -1147,7 +1147,7 @@ async function adminStudentRequest(req:Request,env:Env){
   const counts={draft:0,review:0,published:0};
   for(const record of dataset.questions){
    const status=String(record.status||"draft");
-   if(status==="draft"||status==="review"||status==="published")counts[status]++;
+   if(!deletedIds.has(String(record.id))&&(status==="draft"||status==="review"||status==="published"))counts[status]++;
   }
   return respond(req,{success:true,counts,total:counts.draft+counts.review+counts.published,source:"GitHub Master JSON + Question Status JSON"});
  }
@@ -1483,6 +1483,39 @@ async function writeUniversalQuestionStatus(env:Env,id:string,status:"draft"|"re
   return record;
  }
  throw new Error("GITHUB_STATUS_WRITE_CONFLICT");
+}
+async function writeUniversalDeletedStatuses(env:Env,entries:Array<{id:string;priorStatus:"draft"|"review"|"published";deletedBy:string;publishedExam?:any}>){
+ if(!env.GITHUB_TOKEN)throw new Error("GITHUB_TOKEN_MISSING");
+ const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/universal_question_statuses.json",api="https://api.github.com";
+ const headers={authorization:"Bearer "+env.GITHUB_TOKEN,accept:"application/vnd.github+json","content-type":"application/json","x-github-api-version":"2022-11-28","user-agent":"ChakriQ-Verified-Deletion-Status"};
+ for(let attempt=0;attempt<3;attempt++){
+  const get=await fetch(api+"/repos/"+repo+"/contents/"+path+"?ref=main",{headers});if(!get.ok)throw new Error("GITHUB_STATUS_READ_FAILED:"+get.status);
+  const file=await get.json() as any;let encoded=String(file.content||"");
+  if(!encoded.trim()){const blob=await fetch(api+"/repos/"+repo+"/git/blobs/"+file.sha,{headers});if(!blob.ok)throw new Error("GITHUB_STATUS_BLOB_READ_FAILED:"+blob.status);const value=await blob.json() as any;if(value.encoding!=="base64"||typeof value.content!=="string")throw new Error("GITHUB_STATUS_BLOB_INVALID");encoded=value.content}
+  const snapshot=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(encoded.replace(/\s/g,"")),c=>c.charCodeAt(0)))) as UniversalQuestionStatusSnapshot;
+  if(!snapshot||snapshot.schemaVersion!==1||!Array.isArray(snapshot.questionStatuses))throw new Error("GITHUB_STATUS_SNAPSHOT_INVALID");
+  const byId=new Map(snapshot.questionStatuses.map(item=>[String(item.id),item])),now=new Date().toISOString();
+  for(const entry of entries){
+   const prior=byId.get(entry.id);
+   if(prior?.status==="deleted")continue;
+   if(prior&&prior.status!==entry.priorStatus)throw new Error("GITHUB_DELETE_STATUS_CONFLICT:"+entry.id);
+   byId.set(entry.id,{id:entry.id,status:"deleted",version:Number(prior?.version||0)+1,updatedAt:now,updatedBy:entry.deletedBy,...(prior?.publishedExam?{publishedExam:prior.publishedExam}:entry.publishedExam?{publishedExam:entry.publishedExam}:{})});
+  }
+  snapshot.questionStatuses=[...byId.values()].sort((a,b)=>String(a.id).localeCompare(String(b.id)));snapshot.updatedAt=now;
+  const bytes=new TextEncoder().encode(JSON.stringify(snapshot)+"\n");let binary="";for(const byte of bytes)binary+=String.fromCharCode(byte);
+  const put=await fetch(api+"/repos/"+repo+"/contents/"+path,{method:"PUT",headers,body:JSON.stringify({message:"Record verified Universal MCQ lifecycle deletions",content:btoa(binary),sha:file.sha,branch:"main"})});
+  if(!put.ok){if((put.status===409||put.status===422)&&attempt<2)continue;throw new Error("GITHUB_DELETE_STATUS_WRITE_FAILED:"+put.status)}
+  universalQuestionStatusCache=null;universalAdminSnapshotCache=null;universalAdminShardCache.clear();cachedBcsUniversalIndex=null;
+  const [statuses,deletions]=await Promise.all([readUniversalQuestionStatusSnapshotFromGitHub(env),readUniversalQuestionDeletionSnapshotFromGitHub(env)]);
+  const statusIds=new Set(statuses.questionStatuses.filter(x=>x.status==="deleted").map(x=>String(x.id))),deletionIds=new Set(deletions.questionDeletions.filter(x=>x.deleted===true).map(x=>String(x.id)));
+  if(entries.some(x=>!statusIds.has(x.id)||!deletionIds.has(x.id)))throw new Error("GITHUB_DELETE_DUAL_VERIFY_FAILED");
+  return;
+ }
+ throw new Error("GITHUB_DELETE_STATUS_WRITE_CONFLICT");
+}
+async function recordUniversalQuestionDeletes(env:Env,entries:Array<{id:string;priorStatus:"draft"|"review"|"published";deletedBy:string;publishedExam?:any}>){
+ await writeUniversalQuestionDeletions(env,entries);
+ await writeUniversalDeletedStatuses(env,entries);
 }
 function overlayUniversalQuestionStatuses(dataset:any,statuses:UniversalQuestionStatusSnapshot){
  const byId=new Map((statuses.questionStatuses||[]).map(item=>[String(item.id),item]));
@@ -1908,7 +1941,7 @@ async function universalReviewRequest(req:Request,env:Env){
    const status=String(record.status||"draft");
    if(status==="draft"||status==="review"||status==="published")counts[status]++;
   }
-  // Keep lifecycle status counts independent from the separate deletion overlay.
+  // Count active lifecycle states separately from the deletion overlay; never double-count hidden records.
   return respond(req,{success:true,counts,total:counts.draft+counts.review+counts.published,source:"GitHub Master JSON + Question Status JSON"});
  }
  if(b.action==="list"){
@@ -2020,12 +2053,12 @@ async function universalReviewRequest(req:Request,env:Env){
   try{
    const [statuses,deletions]=await Promise.all([readUniversalQuestionStatusSnapshotFromGitHub(env),readUniversalQuestionDeletionSnapshotFromGitHub(env)]);
    const statusById=new Map(statuses.questionStatuses.map(item=>[String(item.id),item])),deletedById=new Map(deletions.questionDeletions.map(item=>[String(item.id),item]));
-   const missing=ids.filter(id=>!statusById.has(id)),invalid=ids.filter(id=>{const item=statusById.get(id);return !!item&&item.status!=="published"});
+   const missing=ids.filter(id=>!statusById.has(id)),invalid=ids.filter(id=>{const item=statusById.get(id);return !!item&&item.status!=="published"&&!(item.status==="deleted"&&deletedById.get(id)?.deleted===true)});
    if(missing.length||invalid.length)return respond(req,{success:false,message:"সব নির্বাচিত প্রশ্নের Published status পাওয়া যায়নি; কোনো প্রশ্ন পরিবর্তন করা হয়নি।",missingIds:missing,invalidStatusIds:invalid},409);
    const alreadyDeletedIds=ids.filter(id=>deletedById.get(id)?.deleted===true),toDelete=ids.filter(id=>!alreadyDeletedIds.includes(id));
-   if(toDelete.length)await writeUniversalQuestionDeletions(env,toDelete.map(id=>({id,priorStatus:"published" as const,deletedBy:actor.uid,publishedExam:statusById.get(id)?.publishedExam})));
+   await recordUniversalQuestionDeletes(env,ids.map(id=>({id,priorStatus:"published" as const,deletedBy:actor.uid,publishedExam:statusById.get(id)?.publishedExam})));
    universalQuestionStatusCache=null;universalQuestionDeletionCache=null;universalAdminSnapshotCache=null;universalAdminShardCache.clear();cachedBcsUniversalIndex=null;
-   return respond(req,{success:true,status:"deleted",requested:ids.length,deletedIds:ids,updatedCount:toDelete.length,alreadyDeletedCount:alreadyDeletedIds.length,statusStore:"GitHub Question Deletions JSON",lifecycleStatusUnchanged:true});
+   return respond(req,{success:true,status:"deleted",requested:ids.length,deletedIds:ids,updatedCount:toDelete.length,alreadyDeletedCount:alreadyDeletedIds.length,statusStore:"GitHub Question Deletions + Status JSON",lifecycleStatusUnchanged:false});
   }catch(error){console.error("Verified bulk published delete failed",error);return respond(req,{success:false,message:"GitHub deletion registry write/যাচাই ব্যর্থ: "+(error instanceof Error?error.message:String(error))},503)}
  }
  if(["createPublished","updatePublished","reviewPublished","deletePublished"].includes(action)){
@@ -2043,7 +2076,7 @@ async function universalReviewRequest(req:Request,env:Env){
      if(existing?.deleted===true)return respond(req,{success:true,id,status:"deleted",alreadyDeleted:true,statusStore:"GitHub Question Deletions JSON",lifecycleStatusUnchanged:true});
      await writeUniversalQuestionDeletions(env,[{id,priorStatus:"published",deletedBy:actor.uid,publishedExam:priorStatus.publishedExam}]);
      universalQuestionDeletionCache=null;universalAdminSnapshotCache=null;universalAdminShardCache.clear();
-     return respond(req,{success:true,id,status:"deleted",statusStore:"GitHub Question Deletions JSON",lifecycleStatusUnchanged:true});
+     return respond(req,{success:true,id,status:"deleted",alreadyDeleted:existing?.deleted===true,statusStore:"GitHub Question Deletions + Status JSON",lifecycleStatusUnchanged:false});
     }catch(error){console.error("Verified published delete failed",id,error);return respond(req,{success:false,message:"GitHub deletion registry write/যাচাই ব্যর্থ: "+(error instanceof Error?error.message:String(error))},503)}
    }
    row=await readUniversalAdminQuestion(env,id,["published"]);
@@ -2136,11 +2169,11 @@ async function universalReviewRequest(req:Request,env:Env){
   try{
    const statusSnapshot=await readUniversalQuestionStatusSnapshotFromGitHub(env),prior=statusSnapshot.questionStatuses.find(x=>String(x.id)===id);
    const priorStatus=prior?.status==="review"?"review":"draft";
-   if(prior&&prior.status==="published")return respond(req,{success:false,message:"প্রকাশিত প্রশ্ন মুছে ফেলা যাবে না।"},409);
+   if(prior&&(prior.status==="published"||prior.status==="deleted"))return respond(req,{success:false,message:"প্রশ্নটি Draft/Review অবস্থায় নেই।"},409);
    const existing=await readUniversalQuestionDeletionSnapshotFromGitHub(env);
-   if(existing.questionDeletions.some(x=>String(x.id)===id&&x.deleted===true))return respond(req,{success:true,id,deleted:true,alreadyDeleted:true,statusStore:"GitHub Question Deletions JSON",lifecycleStatusUnchanged:true});
-   await writeUniversalQuestionDeletions(env,[{id,priorStatus,deletedBy:actor.uid}]);
-   return respond(req,{success:true,id,deleted:true,statusStore:"GitHub Question Deletions JSON",lifecycleStatusUnchanged:true});
+   const alreadyDeleted=existing.questionDeletions.some(x=>String(x.id)===id&&x.deleted===true);
+   await recordUniversalQuestionDeletes(env,[{id,priorStatus,deletedBy:actor.uid}]);
+   return respond(req,{success:true,id,deleted:true,alreadyDeleted,statusStore:"GitHub Question Deletions + Status JSON",lifecycleStatusUnchanged:false});
   }catch(error){console.error("Universal GitHub draft delete failed",id,error);return respond(req,{success:false,message:"GitHub deletion registry write/যাচাই করা যায়নি।"},503)}
  }
  if(b.action==="verifyDraft"){
