@@ -1358,7 +1358,7 @@ async function recordUniversalGitHubReplica(env:Env,item:any,status:string,error
  try{await universalStatusCall(env,"/replica","POST",{store:"github",id:item.id,version:Number(item.version),status,error})}
  catch(cause){console.error("Universal GitHub replica status update deferred",item.id,cause)}
 }
-type UniversalQuestionStatusSnapshot={schemaVersion:number;updatedAt:string;questionStatuses:Array<{id:string;status:"draft"|"review"|"published";version:number;updatedAt:string;updatedBy?:string;publishedExam?:{name:string;year:string;stage:string;set:string;categoryId:string;date:string}} >};
+type UniversalQuestionStatusSnapshot={schemaVersion:number;updatedAt:string;questionStatuses:Array<{id:string;status:"draft"|"review"|"published"|"deleted";version:number;updatedAt:string;updatedBy?:string;publishedExam?:{name:string;year:string;stage:string;set:string;categoryId:string;date:string}} >};
 let universalQuestionStatusCache:{expiresAt:number;snapshot:UniversalQuestionStatusSnapshot}|null=null;
 async function readUniversalQuestionStatusSnapshot():Promise<UniversalQuestionStatusSnapshot>{
  const now=Date.now();
