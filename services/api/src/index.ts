@@ -1132,6 +1132,20 @@ async function adminStudentRequest(req:Request,env:Env){
  const b=await body(req),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT||"{}") as any;
  if(!sa.project_id)return respond(req,{success:false,message:"Firebase project configuration পাওয়া যায়নি।"},500);
  const access=await admin(env),base="https://identitytoolkit.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/accounts";
+ if(b.action==="statusCounts"){
+  const master=await readUniversalGitHubAdminSnapshot(env);
+  if(master.sourceMissing||!Array.isArray(master.questions))throw new Error("GITHUB_ADMIN_QUESTION_SNAPSHOT_MISSING");
+  const statuses=await readUniversalQuestionStatusSnapshot();
+  const dataset={questions:(master.questions||[]).map((record:any)=>({...record}))};
+  overlayUniversalQuestionStatuses(dataset,statuses);
+  const counts={draft:0,review:0,published:0,deleted:0};
+  for(const record of dataset.questions){
+   const status=String(record.status||"draft");
+   if(record.deleted===true||status==="deleted"){counts.deleted++;continue}
+   if(status==="draft"||status==="review"||status==="published")counts[status]++;
+  }
+  return respond(req,{success:true,counts,total:counts.draft+counts.review+counts.published,source:"GitHub Master JSON + Question Status JSON"});
+ }
  if(b.action==="list"){
   const pageToken=String(b.pageToken||"");
   if(pageToken.length>2000)return respond(req,{success:false,message:"পৃষ্ঠা তথ্য সঠিক নয়।"},400);
@@ -1826,7 +1840,7 @@ async function universalReviewRequest(req:Request,env:Env){
  const b=await body(req);
  const action=String(b.action||"");
  if(!canPerformUniversalReviewAction(actor,action))return respond(req,{success:false,message:"এই কাজটি করার জন্য আপনার নির্দিষ্ট Role Permission নেই।"},403);
- if(!["list","decide","listPublished","listDrafts","backfillStatusStore","setStatus","syncStatus","retryStatusMirror","retryGitHubSync","retryFirebaseSync","retryReviewGitHubSync","updateDraft","deleteDraft","verifyDraft","verifyPublished","publishDraft","createPublished","updatePublished","reviewPublished","deletePublished","deletePublishedBulk"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
+ if(!["list","decide","listPublished","listDrafts","statusCounts","backfillStatusStore","setStatus","syncStatus","retryStatusMirror","retryGitHubSync","retryFirebaseSync","retryReviewGitHubSync","updateDraft","deleteDraft","verifyDraft","verifyPublished","publishDraft","createPublished","updatePublished","reviewPublished","deletePublished","deletePublishedBulk"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
  // GitHub is the source of truth. Durable Object is only the transactional decision/outbox layer.
  if(b.action==="list"){
   const status=String(b.status||"open"),limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):"";
