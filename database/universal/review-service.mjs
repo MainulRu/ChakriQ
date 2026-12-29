@@ -54,7 +54,7 @@ export async function decideReviewItem(db,{authorize,id,decision,correctedQuesti
         SELECT 1 FROM universal_review_queue WHERE id=? AND status='open'
       ) ON CONFLICT(identity_hash) DO NOTHING`).bind(record.id,identityHash,JSON.stringify(record),now,now,id));
   }
-  statements.push(db.prepare(`UPDATE universal_review_queue SET status=?,updated_at=? WHERE id=? AND status='open'`).bind(decision==='approve'?'resolved':'dismissed',now,id));
+  statements.push(db.prepare(`UPDATE universal_review_queue SET status=?,updated_at=?,reviewer_id=? WHERE id=? AND status='open'`).bind(decision==='approve'?'resolved':'dismissed',now,reviewerId,id));
   const results=await db.batch(statements);
   const decisionResult=results?.[statements.length-1];
   if(!Number(decisionResult?.meta?.changes||0))throw new Error('Review item is missing or no longer open');
