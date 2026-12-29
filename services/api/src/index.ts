@@ -1843,7 +1843,7 @@ async function universalReviewRequest(req:Request,env:Env){
      if(overlay.item&&String(overlay.item.updatedAt||"")>=String(item.updatedAt||""))current={...item,...overlay.item};
     }catch(error){console.error("Universal review DO overlay unavailable; using GitHub snapshot",item.id,error)}
    }
-   return {id:String(current.id),batchId:current.batchId||current.batch_id||"",questionId:current.questionId||current.question_id||null,source:current.source||{},payload:current.payload||{},reasons:Array.isArray(current.reasons)?current.reasons:[],status:current.status||"open",createdAt:current.createdAt||current.created_at||"",updatedAt:current.updatedAt||current.updated_at||"",reviewedBy:current.reviewedBy||null,decision:current.decision||null};
+   return {...current,id:String(current.id),batchId:current.batchId||current.batch_id||"",questionId:current.questionId||current.question_id||null,source:current.source||{},payload:current.payload||{},reasons:Array.isArray(current.reasons)?current.reasons:[],reviewNote:current.reviewNote||current.review_note||null,status:current.status||"open",createdAt:current.createdAt||current.created_at||"",updatedAt:current.updatedAt||current.updated_at||"",reviewedBy:current.reviewedBy||current.reviewed_by||null,decision:current.decision||null,version:Number(current.version||1)};
   }));
   const visible=merged.filter((item:any)=>item.status===status&&item.id>after);
   const selected=visible.slice(0,limit),nextCursor=visible.length>limit&&selected.length?selected[selected.length-1].id:null;
