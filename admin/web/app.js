@@ -1602,15 +1602,29 @@ $("#refreshUniversalDrafts")?.addEventListener("click",()=>loadUniversalDrafts(t
 let universalReviewCursor=null,universalReviewItems=new Map(),universalReviewLoading=false;
 async function loadUniversalDatasetSummary(){
  const status=$("#universalReviewStatus");
- if(status)status.textContent="Universal JSON-এর সারসংক্ষেপ লোড হচ্ছে…";
+ if(status)status.textContent="GitHub Universal JSON থেকে প্রকৃত সংখ্যা গণনা হচ্ছে…";
+ const base="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/";
  try{
-  const [drafts,reviews]=await Promise.all([universalReviewApi({action:"listDrafts",limit:1}),universalReviewApi({action:"list",status:"open",limit:1})]);
-  universalDraftTotal=Number(drafts.total||0);
-  const reviewTotal=Number(reviews.total??reviews.items?.length??0);
-  $("#universalDatasetQuestions").textContent=universalDraftTotal.toLocaleString("bn-BD");
+  const [masterResponse,adminResponse]=await Promise.all([
+   fetch(base+"bcs_preliminary_question_bank.json",{cache:"no-store"}),
+   fetch(base+"universal_admin_questions.json",{cache:"no-store"})
+  ]);
+  if(!masterResponse.ok||!adminResponse.ok)throw Error("GitHub JSON লোড করা যায়নি ("+masterResponse.status+", "+adminResponse.status+")");
+  const [master,admin]=await Promise.all([masterResponse.json(),adminResponse.json()]);
+  if(!Array.isArray(master.questions)||!Array.isArray(master.exams)||!Array.isArray(admin.questions)||!Array.isArray(admin.reviewQueue))throw Error("Universal JSON-এর কাঠামো প্রত্যাশিত ফরম্যাটে নেই।");
+  const mainTotal=admin.questions.length;
+  const reviewTotal=admin.reviewQueue.filter(item=>item.status==="open").length;
+  const uniqueTotal=mainTotal+reviewTotal;
+  const sourceRows=master.questions.length;
+  const duplicateRows=Math.max(0,sourceRows-uniqueTotal);
+  universalDraftTotal=mainTotal;
+  $("#universalDatasetQuestions").textContent=mainTotal.toLocaleString("bn-BD");
   $("#universalDatasetReview").textContent=reviewTotal.toLocaleString("bn-BD");
-  $("#universalDatasetTotal").textContent=(universalDraftTotal+reviewTotal).toLocaleString("bn-BD");
-  if(status)status.textContent="GitHub Universal JSON থেকে "+universalDraftTotal.toLocaleString("bn-BD")+"টি মূল MCQ এবং "+reviewTotal.toLocaleString("bn-BD")+"টি অসম্পূর্ণ প্রশ্নের হিসাব পাওয়া গেছে।";
+  $("#universalDatasetTotal").textContent=uniqueTotal.toLocaleString("bn-BD");
+  $("#universalDatasetExams").textContent=master.exams.length.toLocaleString("bn-BD");
+  $("#universalDatasetSourceRows").textContent=sourceRows.toLocaleString("bn-BD");
+  $("#universalDatasetDuplicates").textContent=duplicateRows.toLocaleString("bn-BD");
+  if(status)status.textContent="GitHub Universal JSON যাচাই করা হয়েছে · মূল "+mainTotal.toLocaleString("bn-BD")+" · অসম্পূর্ণ "+reviewTotal.toLocaleString("bn-BD")+" · মোট স্বতন্ত্র "+uniqueTotal.toLocaleString("bn-BD");
  }catch(error){
   if(status)status.textContent="Universal JSON-এর সারসংক্ষেপ লোড হয়নি: "+error.message;
   throw error;
