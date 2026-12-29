@@ -1824,25 +1824,13 @@ async function universalReviewRequest(req:Request,env:Env){
  const action=String(b.action||"");
  if(!canPerformUniversalReviewAction(actor,action))return respond(req,{success:false,message:"এই কাজটি করার জন্য আপনার নির্দিষ্ট Role Permission নেই।"},403);
  if(!["list","listPublished","decide","listDrafts","backfillStatusStore","setStatus","syncStatus","retryStatusMirror","retryGitHubSync","retryFirebaseSync","retryReviewGitHubSync","updateDraft","deleteDraft","verifyDraft","verifyPublished","publishDraft","createPublished","updatePublished","reviewPublished","deletePublished","deletePublishedBulk"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
- const {decideReviewItem}=await import("../../../database/universal/review-service.mjs");
+ const {decideReviewItem,listReviewQueue}=await import("../../../database/universal/review-service.mjs");
  const authorize=async()=>canPerformUniversalReviewAction(actor,action);
  if(b.action==="list"){
   const status=String(b.status||"open"),limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):null;
-  const master=await readUniversalGitHubReviewSnapshot();
-  if(master.sourceMissing||!Array.isArray(master.reviewQueue))throw new Error("GITHUB_ADMIN_REVIEW_SNAPSHOT_MISSING");
-  const merged=new Map<string,any>((master.reviewQueue||[]).map((item:any)=>[String(item.id),item]));
-  if(env.UNIVERSAL_STATUS){
-   try{
-    const page=await universalStatusCall(env,"/reviews?status="+encodeURIComponent(status)+"&limit=100&after="+encodeURIComponent(after||""));
-    for(const item of page.items||[]){
-     const prior=merged.get(String(item.id));
-     if(!prior||Number(item.version||0)>Number(prior.version||0)||(Number(item.version||0)===Number(prior.version||0)&&String(item.updatedAt||"")>String(prior.updatedAt||"")))merged.set(String(item.id),item);
-    }
-   }catch(error){console.error("Universal GitHub Review DO overlay deferred",error)}
-  }
-  const all=[...merged.values()].filter((item:any)=>item.status===status&&(!after||String(item.id)>after)).sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)));
-  const items=all.slice(0,limit);
-  return respond(req,{success:true,items,nextCursor:all.length>limit?items[items.length-1]?.id||null:null,total:all.length,statusStore:"GitHub Master Dataset",backfillComplete:true});
+  const items=await listReviewQueue(env.CONTENT_DB,{authorize,status,limit,after});
+  const count=await env.CONTENT_DB.prepare("SELECT COUNT(*) AS total FROM universal_review_queue WHERE status=?").bind(status).first<any>();
+  return respond(req,{success:true,items,nextCursor:items.length===limit?items[items.length-1]?.id||null:null,total:Number(count?.total||0),statusStore:"Cloudflare D1 universal_review_queue",source:"cloudflare-d1"});
  }
  if(b.action==="listPublished"){
   // Keep list reads lightweight: pending status writes are flushed by the
@@ -1865,28 +1853,16 @@ async function universalReviewRequest(req:Request,env:Env){
  }
  if(b.action==="listDrafts"){
   const limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):"";
-  let baseCandidates:any[]=[],baseHasMore=false,total=0;
-  const shardPage=await readUniversalGitHubAdminDraftPage(after,limit);
-  if(shardPage){
-   baseCandidates=shardPage.records;
-   baseHasMore=shardPage.hasMore;
-   total=shardPage.total;
-  }else{
-   const master=await readUniversalGitHubAdminSnapshot(env);
-   if(master.sourceMissing||!Array.isArray(master.questions))throw new Error("GITHUB_ADMIN_QUESTION_SNAPSHOT_MISSING");
-   const indexed=getUniversalAdminDraftRecords(master);
-   const start=indexed.findIndex((record:any)=>record.id>after);
-   baseCandidates=start<0?[]:indexed.slice(start,start+limit+100);
-   baseHasMore=start>=0&&start+baseCandidates.length<indexed.length;
-   total=indexed.length;
-  }
-  // Draft/Review MCQ Management pages also read only the GitHub master dataset.
-  // Do not merge Durable Object or D1-originated records into the admin list.
-  const all=baseCandidates.sort((a:any,b:any)=>String(a.id).localeCompare(String(b.id)));
-  const items=all.slice(0,limit);
-  const hasMore=all.length>limit||baseHasMore;
-  const nextCursor=hasMore?(items[items.length-1]?.id||null):null;
-  return respond(req,{success:true,items,nextCursor,total,statusStore:"GitHub Master Dataset",backfillComplete:true});
+  const [page,count]=await Promise.all([
+   env.CONTENT_DB.prepare("SELECT id,payload_json,status,created_at,updated_at FROM universal_questions WHERE status IN ('draft','review') AND id>? ORDER BY id ASC LIMIT ?").bind(after,limit+1).all<any>(),
+   env.CONTENT_DB.prepare("SELECT COUNT(*) AS total FROM universal_questions WHERE status IN ('draft','review')").first<any>()
+  ]);
+  const rows=page.results||[],hasMore=rows.length>limit,selected=rows.slice(0,limit);
+  const items=selected.map((row:any)=>{
+   let payload:any={};try{payload=JSON.parse(String(row.payload_json||"{}"))}catch{}
+   return {id:String(row.id),payload,status:String(row.status),createdAt:String(row.created_at||""),updatedAt:String(row.updated_at||""),version:1,source:"Cloudflare D1"};
+  });
+  return respond(req,{success:true,items,nextCursor:hasMore?(items[items.length-1]?.id||null):null,total:Number(count?.total||0),statusStore:"Cloudflare D1 universal_questions",source:"cloudflare-d1",backfillComplete:true});
  }
  if(b.action==="backfillStatusStore"){
   if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"Status Store এখনো চালু হয়নি।"},503);
@@ -2228,33 +2204,16 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="decide"){
   const reviewId=String(b.id||""),decision=String(b.decision||""),correctedQuestion=b.correctedQuestion||null;
   if(!/^r_[a-f0-9]{64}$/.test(reviewId)||!["approve","dismiss"].includes(decision))return respond(req,{success:false,message:"Review ID বা সিদ্ধান্ত সঠিক নয়।"},400);
-  if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"GitHub Admin Status Store এখনো চালু হয়নি।"},503);
-  const snapshot=await readUniversalGitHubAdminSnapshot(env);
-  const review=(snapshot.reviewQueue||[]).find((item:any)=>String(item.id)===reviewId);
-  if(!review||review.status!=="open")return respond(req,{success:false,message:"Review item পাওয়া যায়নি বা ইতিমধ্যে নিষ্পত্তি হয়েছে।"},404);
-  let questionId:string|undefined;
-  if(decision==="approve"){
-   if(!correctedQuestion||typeof correctedQuestion!=="object")return respond(req,{success:false,message:"অনুমোদনের আগে সংশোধিত প্রশ্ন দিন।"},422);
-   const normalized=(value:string)=>String(value??"").normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase();
-   if(typeof correctedQuestion.question!=="string"||!correctedQuestion.question.trim()||!correctedQuestion.options||!["A","B","C","D"].every((k:string)=>typeof correctedQuestion.options[k]==="string"&&correctedQuestion.options[k].trim())||!["A","B","C","D"].includes(String(correctedQuestion.answer||""))||!String(correctedQuestion.subjectId||"").trim())return respond(req,{success:false,message:"প্রশ্ন, বিষয়, চারটি অপশন ও সঠিক উত্তর পূরণ করুন।"},422);
-   const sortedOptions=["A","B","C","D"].map(k=>normalized(correctedQuestion.options[k])).sort();
-   questionId="q_"+await hash(JSON.stringify([normalized(correctedQuestion.question),sortedOptions]));
-  }
   try{
-   await universalStatusCall(env,"/reviews/import","POST",{items:[{id:reviewId,batch_id:review.batchId||"",question_id:review.questionId||null,source:review.source||{},payload:review.payload||{},reasons:review.reasons||[],status:review.status,created_at:review.createdAt,updated_at:review.updatedAt}]});
-   const saved=await universalStatusCall(env,"/reviews/decision","POST",{id:reviewId,mutationId:crypto.randomUUID(),decision,reviewerId:actor.uid,...(questionId?{questionId,correctedQuestion}:{})});
-   if(decision==="approve"&&questionId){
-    const existing=(snapshot.questions||[]).find((item:any)=>String(item.id)===questionId);
-    if(!existing){
-     const sourcePayload=review.payload||{},now=new Date().toISOString();
-     const subjectName=String(correctedQuestion.subjectBn||correctedQuestion.subjectName||sourcePayload.subjectBn||sourcePayload.subjectName||correctedQuestion.subjectId||"");
-     const payload={...sourcePayload,id:questionId,subjectId:String(correctedQuestion.subjectId),subjectName,subjectBn:subjectName,chapter:String(correctedQuestion.chapter||sourcePayload.chapterName||sourcePayload.chapter||subjectName),chapterName:String(correctedQuestion.chapter||sourcePayload.chapterName||sourcePayload.chapter||subjectName),topicId:String(correctedQuestion.topicId||sourcePayload.topicId||""),subtopicId:String(correctedQuestion.subtopicId||sourcePayload.subtopicId||""),question:String(correctedQuestion.question).trim(),options:{A:String(correctedQuestion.options.A).trim(),B:String(correctedQuestion.options.B).trim(),C:String(correctedQuestion.options.C).trim(),D:String(correctedQuestion.options.D).trim()},answer:String(correctedQuestion.answer),explanation:String(correctedQuestion.explanation||""),difficulty:String(correctedQuestion.difficulty||sourcePayload.difficulty||"medium"),verificationStatus:"verified",verifiedBy:actor.uid,verifiedAt:now,reviewedBy:actor.uid,reviewedAt:now,sourceMetadata:{...(sourcePayload.sourceMetadata||{}),...(subjectName?{sourceSubjectBn:subjectName}:{})}};
-     await universalStatusCall(env,"/record","POST",{id:questionId,payload,status:"draft",mutationId:crypto.randomUUID(),expectedVersion:0,updatedBy:actor.uid,syncD1:false,syncGitHub:true,syncFirebase:false});
-     await syncUniversalStatusGitHubOutbox(env,1);
-    }
-   }
-   return respond(req,{success:true,id:reviewId,status:saved.status,questionId:saved.questionId||questionId||null,statusStore:"GitHub/Durable Object",githubSync:decision==="approve"?"queued":"queued",questionAddedToAdminDataset:decision==="approve"&&!!questionId});
-  }catch(error){console.error("Universal GitHub Review decision failed",reviewId,error);return respond(req,{success:false,message:"GitHub Status Store-এ Review সিদ্ধান্ত সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
+   const saved=await decideReviewItem(env.CONTENT_DB,{authorize,id:reviewId,decision,correctedQuestion,reviewerId:actor.uid});
+   return respond(req,{success:true,id:reviewId,status:saved.status,questionId:saved.questionId||null,statusStore:"Cloudflare D1 universal_questions",source:"cloudflare-d1",questionAddedToAdminDataset:decision==="approve"&&!!saved.questionId});
+  }catch(error){
+   const message=error instanceof Error?error.message:"";
+   if(/missing or no longer open/i.test(message))return respond(req,{success:false,message:"Review item পাওয়া যায়নি বা ইতিমধ্যে নিষ্পত্তি হয়েছে।"},404);
+   if(/Corrected question|Question text|All four options|Answer must|Subject is required/i.test(message))return respond(req,{success:false,message:"প্রশ্ন, বিষয়, চারটি অপশন ও সঠিক উত্তর যাচাই করুন।"},422);
+   console.error("Universal D1 Review decision failed",reviewId,error);
+   return respond(req,{success:false,message:"Cloudflare D1-এ Draft অনুমোদন সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503);
+  }
  }
  if(b.action==="syncStatus"){
   const [firebaseState,questionStatuses,reviewGitHubState]=await Promise.all([
