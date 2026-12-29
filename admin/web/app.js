@@ -1719,7 +1719,7 @@ async function loadUniversalReview(reset=true){
   else list.insertAdjacentHTML("beforeend",html);
   universalReviewCursor=data.nextCursor||null;
   if(more)more.hidden=!universalReviewCursor;
-  status.textContent=(universalReviewItems.size||data.items.length).toLocaleString("bn-BD")+"টি Review item দেখানো হয়েছে।";
+  status.textContent=(universalReviewItems.size||data.items.length).toLocaleString("bn-BD")+"টি Review item দেখানো হয়েছে · আপনি "+Number(data.approvedByMe||0).toLocaleString("bn-BD")+"টি Draft অনুমোদন করেছেন।";
   list.querySelectorAll("[data-universal-approve]").forEach(button=>button.onclick=async()=>{
    const id=button.dataset.universalApprove,card=button.closest("[data-universal-review]"),original=universalReviewItems.get(id);
    if(!card||!original)return;
