@@ -28,7 +28,7 @@ function activate(name){document.querySelectorAll(".tabs button").forEach(b=>b.c
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>activate(b.dataset.tab));
 // Fail open to a usable login screen if Firebase Auth never resolves its initial session.
 const authStartupFallback=setTimeout(()=>{const loading=$("#authLoading");if(loading&&!loading.hidden){loading.hidden=true;$("#loginPanel").hidden=false;msg("#loginMsg","সেশন যাচাই করতে বেশি সময় লাগছে। ইন্টারনেট সংযোগ পরীক্ষা করে আবার লগইন করুন।",true)}},12000);
-auth.onAuthStateChanged(async u=>{user=u;$("#authLoading").hidden=true;if(!u){$("#loginPanel").hidden=false;$("#app").hidden=true;$("#logout").hidden=true;return}$("#loginPanel").hidden=true;$("#app").hidden=true;$("#authLoading").hidden=false;try{const r=await u.getIdTokenResult();token=r.claims;if(token.admin!==true){msg("#loginMsg","এই অ্যাকাউন্টে প্রশাসনিক অনুমতি নেই।",true);await auth.signOut();return}$("#authLoading").hidden=true;$("#app").hidden=false;$("#logout").hidden=false;$("#userEmail").textContent=u.email||"Admin";loadAdminOverview();await loadReview();loadUniversalStatusSummary();await loadInstitutions();await loadExamMetadata();discoverLatestGithubCsv().catch(()=>{})}catch(err){msg("#loginMsg","সেশন যাচাই করা যায়নি। আবার লগইন করুন।",true);await auth.signOut()}});
+auth.onAuthStateChanged(async u=>{user=u;$("#authLoading").hidden=true;if(!u){$("#loginPanel").hidden=false;$("#app").hidden=true;$("#logout").hidden=true;return}$("#loginPanel").hidden=true;$("#app").hidden=true;$("#authLoading").hidden=false;try{const r=await u.getIdTokenResult();token=r.claims;if(token.admin!==true){msg("#loginMsg","এই অ্যাকাউন্টে প্রশাসনিক অনুমতি নেই।",true);await auth.signOut();return}$("#authLoading").hidden=true;$("#app").hidden=false;$("#logout").hidden=false;$("#userEmail").textContent=u.email||"Admin";loadAdminOverview();await loadReview();loadReviewSourceSummary();loadUniversalStatusSummary();await loadInstitutions();await loadExamMetadata();discoverLatestGithubCsv().catch(()=>{})}catch(err){msg("#loginMsg","সেশন যাচাই করা যায়নি। আবার লগইন করুন।",true);await auth.signOut()}});
 $("#loginForm").onsubmit=async e=>{e.preventDefault();msg("#loginMsg","লগইন হচ্ছে…");try{await auth.signInWithEmailAndPassword(clean($("#email").value),$("#password").value)}catch(err){msg("#loginMsg",err.message,true)}};
 $("#logout").onclick=()=>auth.signOut();
 setInterval(()=>{if(user)discoverLatestGithubCsv()},60000);
@@ -1646,6 +1646,26 @@ async function loadUniversalDatasetSummary(){
 async function loadUniversalDashboard(){
  try{await loadUniversalDatasetSummary()}catch(error){console.error("Universal dashboard summary unavailable",error)}
  await loadUniversalReview(true);
+}
+async function loadReviewSourceSummary(){
+ const ids=["#reviewSourceUnique","#reviewSourceRows","#reviewSourceDuplicates","#reviewSourceCreated","#reviewSourceReview"];
+ try{
+  const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_admin_questions.json";
+  const response=await fetch(url,{cache:"no-store"});
+  if(!response.ok)throw Error("GitHub Master JSON পাওয়া যায়নি (HTTP "+response.status+")");
+  const data=await response.json();
+  if(!Array.isArray(data.questions)||!Array.isArray(data.reviewQueue))throw Error("GitHub Master JSON-এর কাঠামো সঠিক নয়।");
+  const unique=data.questions.length;
+  const review=data.reviewQueue.filter(item=>item?.status==="open").length;
+  const sourceRows=Number(data.sourceRows);
+  if(!Number.isFinite(sourceRows)||sourceRows<unique+review)throw Error("Source Rows-এর হিসাব সঠিক নয়।");
+  const duplicates=sourceRows-unique-review;
+  const values=[unique,sourceRows,duplicates,Number(data.source?.created??unique),review];
+  ids.forEach((selector,index)=>{const el=$(selector);if(el)el.textContent=values[index].toLocaleString("bn-BD")});
+ }catch(error){
+  ids.forEach(selector=>{const el=$(selector);if(el)el.textContent="—"});
+  console.error("GitHub source summary unavailable",error);
+ }
 }
 async function loadUniversalStatusSummary(){
  const ids={total:"#reviewSummaryTotal",draft:"#reviewSummaryDraft",review:"#reviewSummaryReview",published:"#reviewSummaryPublished"};
