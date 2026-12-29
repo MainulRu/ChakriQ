@@ -1869,26 +1869,41 @@ async function universalReviewRequest(req:Request,env:Env){
   return respond(req,{success:true,items,total:items.length,statusStore:"GitHub Question Status Snapshot",source:"universal"});
  }
  if(b.action==="listDrafts"){
-  // Keep the existing paginated Admin loading contract, but read the current
-  // GitHub Admin JSON snapshot and its compact status overlay as the source.
-  // D1 is deliberately not queried for this Admin Draft/Review list.
+  // Read the versioned GitHub shard index first. This avoids downloading and
+  // parsing the full 17 MB Master JSON for every 100-question page.
+  // Shards contain question content; the current GitHub Status Snapshot is
+  // overlaid on every page so published/deleted records are never actionable.
+  // D1 and Firebase are deliberately not queried for this Admin list.
   const limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):"";
+  const shardPage=await readUniversalGitHubAdminDraftPage(after,limit);
+  if(shardPage){
+   const items=(shardPage.records||[]).map((record:any)=>({
+    id:String(record.id),
+    payload:record.payload||{},
+    status:String(record.status||"draft"),
+    createdAt:String(record.createdAt||record.updatedAt||""),
+    updatedAt:String(record.updatedAt||record.createdAt||""),
+    version:Number(record.version||1),
+    source:"GitHub Master Dataset Shards"
+   }));
+   const nextCursor=shardPage.hasMore&&items.length?String(items[items.length-1].id):null;
+   return respond(req,{success:true,items,nextCursor,total:Number(shardPage.total||0),statusStore:"GitHub Master Dataset Shards + Status Snapshot",source:"github-json-shards",backfillComplete:true});
+  }
+  // Compatibility fallback while shard files are unavailable. Keep the
+  // canonical Master JSON + status overlay as the source of truth.
   const snapshot=await readUniversalGitHubAdminSnapshot(env);
   if(snapshot.sourceMissing||!Array.isArray(snapshot.questions))throw new Error("GITHUB_ADMIN_QUESTION_SNAPSHOT_MISSING");
   const all=getUniversalAdminDraftRecords(snapshot);
   const rows=all.filter((record:any)=>String(record.id)>after);
   const selected=rows.slice(0,limit),hasMore=rows.length>limit;
   const items=selected.map((record:any)=>({
-   id:String(record.id),
-   payload:record.payload||{},
-   status:String(record.status||"draft"),
+   id:String(record.id),payload:record.payload||{},status:String(record.status||"draft"),
    createdAt:String(record.createdAt||record.updatedAt||""),
-   updatedAt:String(record.updatedAt||record.createdAt||""),
-   version:Number(record.version||1),
+   updatedAt:String(record.updatedAt||record.createdAt||""),version:Number(record.version||1),
    source:"GitHub Master Dataset"
   }));
   const nextCursor=hasMore&&selected.length?String(selected[selected.length-1].id):null;
-  return respond(req,{success:true,items,nextCursor,total:all.length,statusStore:"GitHub Master Dataset JSON + Status Snapshot",source:"github-json",backfillComplete:true});
+  return respond(req,{success:true,items,nextCursor,total:all.length,statusStore:"GitHub Master Dataset JSON + Status Snapshot (fallback)",source:"github-json",backfillComplete:true});
  }
  if(b.action==="backfillStatusStore"){
   if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"Status Store এখনো চালু হয়নি।"},503);
