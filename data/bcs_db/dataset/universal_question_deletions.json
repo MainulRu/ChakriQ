@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T20:34:11.192Z",
+  "updatedAt": "2026-12-30T00:00:00.000Z",
   "questionDeletions": [
     {
       "id": "q_00366ea2d20adbd54638310eaa9fc69a201718896793ccc48706043945f23127",
@@ -12,7 +12,7 @@
     },
     {
       "id": "q_0165e478d71a2b6a83730e9c3ecaf8c7a66add5b3ba0170a591efa621e03fff7",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 5,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -24,11 +24,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_03023f51c3109f3e8f687be2bd405eb795c06d5b5588a249352aa7fc5a67c8d4",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 5,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -40,11 +43,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_0389086b6c130da77d531c57ef3f504f259ce4e85c65fdf0662fa54115024412",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 5,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -56,11 +62,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_049e876ee23fd44d22bd0ec664230afd19b2efbd8efa219ec083f54955003dec",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 5,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -72,11 +81,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_0501da42e91988ecb765cfbe5143005a79bc9da317d249fb9041e1b76f0b0566",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 5,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -88,7 +100,10 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_05276a6db59505b44d985a79ca9fd4d724b56691cdb5787f71da7b68228eb26c",
@@ -124,7 +139,7 @@
     },
     {
       "id": "q_06f9318dbc3167d692fd917aa28d01cc0496b3df6553284bb7c0e8a95701c8e8",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -136,11 +151,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_0869cceae2d8371b1d8109ab27ecfa77b5f0f9d2257c7c7c9203998de7b91650",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -152,11 +170,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_094fc540dc86debe8091f2a5544bfeac19312cff7203bd771376c6665770542c",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -168,7 +189,10 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_09578057b9d212785ea5b3fbca1c6f0ec040db964c85ecf5e0c498d1aeea84cd",
@@ -276,7 +300,7 @@
     },
     {
       "id": "q_11dad8acaee62aff35f6538516aebc96ad00031ab56552afcdfe19755c76f2ab",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -288,11 +312,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_1303e1067b64f3554ec108a61f831244cd6905549114cdacac8463ba1832551a",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -304,7 +331,10 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_134126d30dff1f24751c35234b5fe5edadd426800c41db1023ece22d0138fd08",
@@ -324,7 +354,7 @@
     },
     {
       "id": "q_136cfe50bf00c65d97fb80c7a796031cba18b91ce600499751624033d29301d4",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -336,11 +366,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_15108f1f827249826f87b143ee9241b5b3fc1a85d6444ab41b8f96ab29d62c7a",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -352,11 +385,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_19d37404db480a10cba3fa6654964d8cf8226cb51f011432256872a592bdcf37",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -368,7 +404,10 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_19d526c906cce749b380305a8cde823f04edbeb1ddf28650bcb44a6282c9efcc",
@@ -404,7 +443,7 @@
     },
     {
       "id": "q_1d6731e96559eda32b2af7d11ef56cd23359669beaff1ffeffa844850a5f03a7",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -416,11 +455,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_1e9c654dece25bdfd1a71ec39344f6a926be12c16a3065b8cb5e7d58793abe2e",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -432,7 +474,10 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_1ea2e2af2c66cc905e3af98a958ac9c17b37731f9e717de32b3500d2a91248e6",
@@ -468,7 +513,7 @@
     },
     {
       "id": "q_24275bc6d892ea33c59f468560fe33c8fec52c69734b643ef064aab1078c0bf2",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -480,11 +525,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_2584474f7c0c8a99ca0bb79f1f3e872d2a1281b6faf9a450eaef5284a8375b73",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -496,7 +544,10 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_2832d504a0125a8de66e7911b196dc7c7612b8c286a8fe831ebb9fb0ed1a64ab",
@@ -532,7 +583,7 @@
     },
     {
       "id": "q_29bb4770f1b08b5318656399f52b69ebc91aa0f78ae158b7f5ac672b9224293a",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -544,11 +595,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_2ae5aeb674931c74ea508fa77d89c641eb9b18340f8bce0d8ac49343fcdb0a89",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -560,7 +614,10 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_2bd46c0e0b4a1d12a5e2b680370d166eb123a6956da4c4ae4acf741ebcafe8b2",
@@ -580,7 +637,7 @@
     },
     {
       "id": "q_2d1071248bc26be4cdc71079980e57827ace8a5b9b0a094d17f9694981a385ab",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -592,11 +649,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_3100f6bf30c00bff1c1d00a116e17bb7a4db4f742df8fe3949bb76781de77ed0",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -608,11 +668,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_3134156ed6cbbef780d0d9ec02ac0c69710ea7b64b4a3e5cef78bd39d70853d7",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -624,7 +687,10 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_31ed077a4907d767a228ea25e1c17a713d5c51ae4102baf439a4a7638c0c4925",
@@ -636,7 +702,7 @@
     },
     {
       "id": "q_3206ddd8e9d2ab647ff5572189d8b6eb6188b845126a76b1a9c2e156c7687efe",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -648,7 +714,10 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_32d129f0d6e9d90d1fefef501ec0e280c6022abddca0ffbb61386c15fa08bb09",
@@ -676,7 +745,7 @@
     },
     {
       "id": "q_386f3eed88b404fbead28bd3d1a538f3e06424f112cfbb6ea54dfc6f522de998",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -688,11 +757,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_3da8c5c3ba038f5c599d8566a2d850af57b8d3b02034237700b04cc3ee34d9e3",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -704,11 +776,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_3fb3efdffc0b8ece1ed90b84778a74731396bc265e6b614393279ca1cd086fe6",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -720,11 +795,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_402736e1d41a2340513895ed32ebd1bab8ed2c99aee989239c517cf19f9cffe7",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -736,11 +814,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_40980696b85f8e98055c2cfc8567c99a12d514608379c2f6f1c3e32f3941e5b7",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -752,7 +833,10 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_4191b447c32571f907c4df71149d0660140fdd665ec79c1a5753b210b1dbcdd9",
@@ -764,7 +848,7 @@
     },
     {
       "id": "q_42be9ace05a505f98c6b67ce6063f8b23383ab5a77a9cb7ff3b312d5407a45a3",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -776,7 +860,10 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_42c74cba0e9c2b09e41beec6398ff751763cfc62d9cd31373d3d39699419ca83",
@@ -788,7 +875,7 @@
     },
     {
       "id": "q_44af2338b16fee6f4880dc34303a66affb3ccaba890ee4293fe97ca8df0280f7",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -800,11 +887,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_462ffb246876157ab1c7334ea10e93c07878aed4f43b434891ab19ad5000251c",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -816,11 +906,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_49230030c99a1cb2baf087eb4959b5ef6d8557b2a3cd09847298e1d24009e499",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -832,11 +925,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_4a5996c946d26d11ccaaccaac4f8d48fa99ba8b10c91adf2d292ce18fb46a312",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -848,11 +944,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_4b175f93677fa9f0d33761572a3682dfe8be0379cf9492a85a07303c8680a420",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -864,11 +963,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_507eeb0c8fa09256b5958e09e60c8969a65097691344cdb888232c4f9265132f",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -880,11 +982,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_530ff9ee5dc9c7a3613782b3b6d8ad18d036f159960a4084f8016c7737e13a45",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -896,11 +1001,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_532f0a13b4d2018e2a43a6e06ca2cb1c8779fc580df4115a65093502c1cee39a",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -912,11 +1020,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_5e0cbba7ac10f28c054439d016da39cc43d53ee4c99fe835b296118917f3baa4",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -928,11 +1039,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_5ffbaf6ca80f3f22f05e9b485af09e361a60a5db0e91849e8d3f903a5866b085",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -944,11 +1058,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_6121eea029de6f58a04aeff536b8c8f86db914b3315d90af6a849cc5d4ed754b",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -960,11 +1077,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_685df6b1865256dba26fb5de18e5f0b13383b6b11fa67d0fcac221f49ff5cd5d",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -976,11 +1096,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_69e058bb56dfefd06cb95dffd4aa979a6d3e55f744371617a8fb97321a87c871",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -992,11 +1115,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_6c557e2468aaed00c0b565559058ab3b7579ac048eaa39f09785607addd6cfd3",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 5,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1008,11 +1134,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_7766f6fd1e1145345bfb2ebbd5e1df4c9e3f319b6c9de645e9923300957e422c",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1024,11 +1153,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_7990d34edbb0c731b3f647a89d11bb5bee25f7493704da6324604e09748a46c5",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1040,11 +1172,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_7aa6882b62c2721854ea8e73d5ffc3916317111415cee3a652e4b8ca130caf9e",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1056,11 +1191,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_7deaed5cff55f166c7676e31bdce0b2f9e531ce6937b4723c86aa4cecde62ead",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1072,11 +1210,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_7ebd05613c808566ca1bb037c558273a5c220fcf2bfce2acacaf6de11ceda362",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1088,11 +1229,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_7ed2c8721e5be7a5f4ac92fbba3eff93ba77600fde2d4a40178a7899f2cea035",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1104,11 +1248,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_8174b72a99fc5e4f498784b8096a4d7227393f2a9c48f042468d3eeda49766d7",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1120,11 +1267,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_84f658a47a5d50ac48ef6f1652c7b7f8a82d997a3b4871dc1f74f59bdc75f9f6",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1136,11 +1286,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_96fe08ba5e9ead2e7c699af41267b492fb7ea22bcc6a0d6a1ad62fb8bcde11c8",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1152,11 +1305,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_9821545f4d908354c882466d8216ffcefd2b5114c1c25144fa920d61052aa103",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1168,11 +1324,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_99a8b9d0a50c0d168dae566aa5630d7b82894f8044adac56103f3d1984ab302a",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1184,11 +1343,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_9b1aae5326112b4b06a45814b4195577249bb2ca9dd3e9d15c689bc45a62ad22",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1200,11 +1362,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_9e6d53b2c1d23b0bea55d3332e3a34e98ac87414803e169c8598c3f7f23e86a9",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1216,11 +1381,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_9f35b8f66ab4619eed7474e180ac9bbb1aaa193b94355bf3eded9f40486b16ca",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1232,11 +1400,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_a381f6163ada1b019455e22ef1fba75abfd6ded7b3ecd84b9b82f4601eabb1db",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1248,11 +1419,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_a553ccd700f4ee3cdc79e834446662456988551422acb6ac552fbeecf9481fb4",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1264,11 +1438,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_a5c07f7898d1a1ffbff9a59b4130738ef013d846883f7d1a9b49296fc4dbf80f",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1280,11 +1457,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_a6362d33c23333c668108faf1d1224248af651bd3a1470508d20ba56f3166cec",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1296,11 +1476,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_a8d2c0034e617044c5eb16e64cfe9e3b17a33499828154f947e64397b5f0431e",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1312,11 +1495,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_a9391b9bafad18a9432c733c3848c034988723bec2cc25ffc75dfb6f5cc8b372",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1328,11 +1514,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_ab0c8ff7f9d3b6ca8ae82a7a8243f988384be090d543067054b9e8ffaf8a9fe4",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1344,11 +1533,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_ac74688b94f219850f1ec1fc7eff48008ebb3fc073fad1b0174efa45f1dac498",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1360,11 +1552,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_ac95e08233e538e9984243599ad24e8b5f1df7633a8fe5aeb1fd6a49fc616e9f",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1376,11 +1571,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_b1d7a305f9cc3a4b108c0dcf8074cbfb0e345e8e7b2f25118bd77b080d15b388",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1392,11 +1590,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_b8465b28f2c471e4a3af0b1615a9f07c257043afa62e8b8d400971f24eda2906",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1408,11 +1609,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_bbeea161e95c131a8d4e23ce791a023319f1679b96854f5b862da9e5e4179836",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1424,11 +1628,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_be8d7b33e582f6b2e770358a66e608424ed9a4d45aeb95d64f07902470c8bea9",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1440,11 +1647,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_beaf0ae9151c701c0f3d32013e504966d94a0035ce5df5902a7011bebcb93879",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1456,11 +1666,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_c0ae02f4ab687f86d28c26f0d7f63173fd67b1972986b311c5ee626d3fee0357",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1472,11 +1685,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_c130d90043c7dee406a2a7364c4228b25110d0148df35eeca8f11c96411c4eba",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1488,11 +1704,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_c2151a9818000074092e72d5ad13842c6662ad98dbdd8816ea7a1734bc68c2cb",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1504,11 +1723,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_c25fade9e4417b2d7377c8c2559b68d87950f83dc8f1abd2a47a374d9e269bf1",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1520,11 +1742,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_c2b8748674167843da74dea4dbe5061ffa7fc16d26b1a26b2b7d03293af6235b",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1536,11 +1761,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_c6cfdbb7ccf7bfc0e48cf2017d5c87b29034e5ea44a36848f305743271cbd972",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1552,11 +1780,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_c6e091f856a641209b4aec59e084d37a55797f6efad984f58f43cd540988548a",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1568,11 +1799,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_c8445d88e3b1d1b1c247cf3e40e4cceb367f0eb3ac4a5ca78359d297fa0805e1",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1584,11 +1818,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_c86fd2b5db5b4e888581ac69a807c5456ef8b5bb051818ef01fe24e5542c83b7",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1600,11 +1837,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_cd389d606ee272bb118145e5a77db7dee8740543534de9e60b3b8cccca9c4f75",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1616,11 +1856,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_d01109aa194711bfc65e7ceef2ae1af4551b8fd6eabc56c7d84e8d91b772a975",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 4,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1632,11 +1875,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_d31db9e8573bc4879bc8b7749ed836d8a63fc2497fab2e53ba47c71c4a42fca9",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1648,11 +1894,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_d5ae5a4f669ef81b215ff474af92f0f3dc1bc4de5517e111fc0581c21d11da3a",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1664,11 +1913,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_d77749bcc96bf987fc4bb5abab055453b88764aea220b619caccb43cc30127c9",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1680,11 +1932,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_ddd88827303a8857cefa999c8a770fbe3f007d9cbd31848cc717b10e53625341",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1696,11 +1951,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_decf617e4feebe8d7e9ce360950bd5aad9c6eef66d27a1b59b2526a9b45c589b",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1712,11 +1970,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_df1f38b7f05be49d131378360f7faedb95d54bdf6584ee07788918c5adb3519d",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1728,11 +1989,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_e18ef2c6312ebf9a5b9dfd12065242ae7d0d0a05296eff3d20ef1a8297ee6526",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1744,11 +2008,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_e21482a688b48bdd31810cfae763084ba981f6f986810f87ba20322deb1da076",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1760,11 +2027,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_eb03844970e91ded37ce31128b949e2bcd73232e121f7d7c396644ac8644c0f5",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1776,11 +2046,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_ecf2ac2607a643ac3a9459e4046cddda019fa1026ff68b7cef99c240cf72a690",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1792,11 +2065,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_eec592b45f9ae8ab34ce9fcfbee98092057ef2c90f819019d43f53d08462b02a",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1808,11 +2084,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_ef187e7107743515d32f940c8d7e145b3465f72b998b84b01d51ba74a8babfdc",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1824,11 +2103,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_efe078a6e1c5c754242815de9299edea7568ea197cee2102fc5f84fda7255054",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1840,11 +2122,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_f1abf79613d0813c1b6f454b4754471f4c053cad06d63909d50b956e4492fd87",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1856,11 +2141,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_f42fb89dc4a07342a75fd6e09c2f9a6693bad855627c40c824ac5b4374849678",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1872,11 +2160,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_fdecb1b3ebd7490149bb1f5f6cfa2691263a1732e8a571c911969915b531819d",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1888,11 +2179,14 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     },
     {
       "id": "q_ff7af35f38228e4861cca65074cf1c456315c0416651d7a95e8967b413aeb50b",
-      "deleted": true,
+      "deleted": false,
       "priorStatus": "published",
       "version": 2,
       "deletedAt": "2026-12-29T13:46:36.473Z",
@@ -1904,7 +2198,10 @@
         "set": "সুরমা",
         "categoryId": "bcs",
         "date": "1991-01-01"
-      }
+      },
+      "restoredAt": "2026-12-30T00:00:00.000Z",
+      "restoredBy": "admin-reconciliation",
+      "restoreReason": "User confirmed these 99 Published questions were not intentionally deleted."
     }
   ]
 }
