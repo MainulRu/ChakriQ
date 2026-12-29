@@ -1569,7 +1569,7 @@ function renderUniversalDraftPage(){
 }
 async function loadUniversalDrafts(reset=true){
  if(universalDraftLoading||!reset)return;universalDraftLoading=true;const previousItems=universalDraftItems;const previousGroups=universalReviewGroups;universalDraftItems=[];let loadedPage=0;
- const summary=$("#reviewFilterSummary");if(summary)summary.textContent="GitHub থেকে প্রশ্ন লোড হচ্ছে…";
+ const summary=$("#reviewFilterSummary");if(summary)summary.textContent="Cloudflare D1 থেকে Draft/Review প্রশ্ন লোড হচ্ছে…";
  try{
   let cursor=null,seen=new Set(),page=0,hasMore=false;
   do{
@@ -1589,7 +1589,7 @@ async function loadUniversalDrafts(reset=true){
   universalReviewGroups=[...groups.values()];if($("#draftCount"))$("#draftCount").textContent=universalDraftTotal.toLocaleString("bn-BD");if($("#dashPending"))$("#dashPending").textContent=universalDraftTotal.toLocaleString("bn-BD");fillCombinedReviewFilters();reviewPage=0;renderReviewPage();
    if(done)break;
   }while(page<300);
-  const status=$("#reviewFilterSummary");if(status){const hasImages=value=>Array.isArray(value)&&value.some(image=>String(image||"").trim()),missingQuestion=universalDraftItems.filter(x=>{const p=x.payload||{};return !String(p.question||p.questionText||"").trim()&&!hasImages(p.questionImages)}).length,missingExplanation=universalDraftItems.filter(x=>{const p=x.payload||{};return !String(p.explanation||p.solve_note||"").trim()&&!hasImages(p.explanationImages)}).length,missingChapter=universalDraftItems.filter(x=>!String(x.payload?.chapterName||x.payload?.chapter||"").trim()).length,ready=universalDraftItems.filter(x=>{const p=x.payload||{},answer=String(p.answer||"").toUpperCase(),options=p.options||{};return !!((String(p.question||p.questionText||"").trim()||hasImages(p.questionImages))&&String(p.subjectId||"").trim()&&["A","B","C","D"].includes(answer)&&["A","B","C","D"].every(k=>String(options[k]||"").trim()))}).length;status.textContent=(hasMore?"আরও প্রশ্ন লোড হচ্ছে… · ":"")+status.textContent+" · Universal DB: "+universalDraftTotal.toLocaleString("bn-BD")+"টি · প্রকাশযোগ্য: "+ready.toLocaleString("bn-BD")+"টি · প্রশ্ন অনুপস্থিত: "+missingQuestion.toLocaleString("bn-BD")+"টি · ব্যাখ্যা নেই: "+missingExplanation.toLocaleString("bn-BD")+"টি · অধ্যায় নির্ধারিত নয়: "+missingChapter.toLocaleString("bn-BD")+"টি";}
+  const status=$("#reviewFilterSummary");if(status){const hasImages=value=>Array.isArray(value)&&value.some(image=>String(image||"").trim()),missingQuestion=universalDraftItems.filter(x=>{const p=x.payload||{};return !String(p.question||p.questionText||"").trim()&&!hasImages(p.questionImages)}).length,missingExplanation=universalDraftItems.filter(x=>{const p=x.payload||{};return !String(p.explanation||p.solve_note||"").trim()&&!hasImages(p.explanationImages)}).length,missingChapter=universalDraftItems.filter(x=>!String(x.payload?.chapterName||x.payload?.chapter||"").trim()).length,ready=universalDraftItems.filter(x=>{const p=x.payload||{},answer=String(p.answer||"").toUpperCase(),options=p.options||{};return !!((String(p.question||p.questionText||"").trim()||hasImages(p.questionImages))&&String(p.subjectId||"").trim()&&["A","B","C","D"].includes(answer)&&["A","B","C","D"].every(k=>String(options[k]||"").trim()))}).length;status.textContent=(hasMore?"আরও প্রশ্ন লোড হচ্ছে… · ":"")+status.textContent+" · Cloudflare D1: "+universalDraftTotal.toLocaleString("bn-BD")+"টি · প্রকাশযোগ্য: "+ready.toLocaleString("bn-BD")+"টি · প্রশ্ন অনুপস্থিত: "+missingQuestion.toLocaleString("bn-BD")+"টি · ব্যাখ্যা নেই: "+missingExplanation.toLocaleString("bn-BD")+"টি · অধ্যায় নির্ধারিত নয়: "+missingChapter.toLocaleString("bn-BD")+"টি";}
  }catch(error){console.error("Universal question list load failed",error);const status=$("#reviewFilterSummary");if(!loadedPage){universalDraftItems=previousItems;universalReviewGroups=previousGroups;fillCombinedReviewFilters();renderReviewPage()}if(status)status.textContent=(loadedPage?"আংশিক প্রশ্ন লোড হয়েছে ("+universalDraftItems.length+"). বাকি প্রশ্ন আসেনি: ":"Universal DB তালিকা লোড হয়নি: ")+error.message+" · পুনরায় লোড করুন"}
  finally{universalDraftLoading=false}
 }
@@ -1602,7 +1602,7 @@ $("#refreshUniversalDrafts")?.addEventListener("click",()=>loadUniversalDrafts(t
 let universalReviewCursor=null,universalReviewItems=new Map(),universalReviewLoading=false;
 async function loadUniversalDatasetSummary(){
  const status=$("#universalReviewStatus");
- if(status)status.textContent="GitHub Universal JSON থেকে প্রকৃত সংখ্যা গণনা হচ্ছে…";
+ if(status)status.textContent="Cloudflare D1 ও GitHub source dataset যাচাই হচ্ছে…";
  const base="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/";
  try{
   const [masterResponse,adminResponse,reviewResponse]=await Promise.all([
@@ -1613,12 +1613,17 @@ async function loadUniversalDatasetSummary(){
   if(!masterResponse.ok||!adminResponse.ok||!reviewResponse.ok)throw Error("GitHub JSON লোড করা যায়নি ("+masterResponse.status+", "+adminResponse.status+")");
   const [master,admin,review]=await Promise.all([masterResponse.json(),adminResponse.json(),reviewResponse.json()]);
   if(!Array.isArray(master.questions)||!Array.isArray(master.exams)||!Array.isArray(admin.questions)||!Array.isArray(admin.reviewQueue)||!Array.isArray(review.reviewQueue))throw Error("Universal JSON-এর কাঠামো প্রত্যাশিত ফরম্যাটে নেই।");
-  const mainTotal=admin.questions.length;
-  // Use the same live API as the list for status; retain canonical review records in coverage totals.
-  const liveReview=await universalReviewApi({action:"list",status:"open",limit:50});
+  const sourceMainTotal=admin.questions.length;
+  // The operational Draft and Review workflow is stored in D1, separate from the legacy GitHub JSON/DO queue.
+  const [draftSummary,liveReview]=await Promise.all([
+   universalReviewApi({action:"listDrafts",limit:1}),
+   universalReviewApi({action:"list",status:"open",limit:50})
+  ]);
+  const mainTotal=Number(draftSummary.total);
+  if(!Number.isInteger(mainTotal)||mainTotal<0)throw Error("D1 Draft তালিকা থেকে সঠিক সংখ্যা পাওয়া যায়নি");
   const reviewTotal=Number(liveReview.total);
   if(!Number.isInteger(reviewTotal)||reviewTotal<0)throw Error("Review API থেকে সঠিক সংখ্যা পাওয়া যায়নি");
-  const uniqueTotal=mainTotal+review.reviewQueue.length;
+  const uniqueTotal=mainTotal+reviewTotal;
   const sourceRows=master.questions.length;
   // Count merged source occurrences, not a difference between dashboard totals.
   const sourceKey=ref=>ref?.examSlug&&ref?.sourceId!=null?JSON.stringify([ref.examSlug,String(ref.sourceId)]):"";
@@ -1651,7 +1656,7 @@ async function loadUniversalDatasetSummary(){
   $("#universalDatasetExams").textContent=master.exams.length.toLocaleString("bn-BD");
   $("#universalDatasetSourceRows").textContent=sourceRows.toLocaleString("bn-BD");
   $("#universalDatasetDuplicates").textContent=duplicateRows.toLocaleString("bn-BD");
-  if(status)status.textContent="GitHub Universal JSON যাচাই করা হয়েছে · মূল "+mainTotal.toLocaleString("bn-BD")+" · অসম্পূর্ণ "+reviewTotal.toLocaleString("bn-BD")+" · মোট স্বতন্ত্র "+uniqueTotal.toLocaleString("bn-BD");
+  if(status)status.textContent="D1 Draft/Review workflow যাচাই করা হয়েছে · Draft "+mainTotal.toLocaleString("bn-BD")+" · Open Review "+reviewTotal.toLocaleString("bn-BD")+" · মোট "+uniqueTotal.toLocaleString("bn-BD")+" · GitHub source coverage "+sourceMainTotal.toLocaleString("bn-BD");
  }catch(error){
   if(status)status.textContent="Universal JSON-এর সারসংক্ষেপ লোড হয়নি: "+error.message;
   throw error;
