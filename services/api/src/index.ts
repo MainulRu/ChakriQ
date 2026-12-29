@@ -1862,8 +1862,14 @@ async function universalReviewRequest(req:Request,env:Env){
  }
  if(b.action==="listDrafts"){
   const limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):"";
+  let cursor:any=null;
+  if(after){try{cursor=JSON.parse(after)}catch{cursor=null}}
+  const validCursor=cursor&&typeof cursor.updatedAt==="string"&&typeof cursor.id==="string";
+  const pageQuery=validCursor
+   ?env.CONTENT_DB.prepare("SELECT id,payload_json,status,created_at,updated_at FROM universal_questions WHERE status IN ('draft','review') AND (updated_at<? OR (updated_at=? AND id<?)) ORDER BY updated_at DESC,id DESC LIMIT ?").bind(cursor.updatedAt,cursor.updatedAt,cursor.id,limit+1)
+   :env.CONTENT_DB.prepare("SELECT id,payload_json,status,created_at,updated_at FROM universal_questions WHERE status IN ('draft','review') ORDER BY updated_at DESC,id DESC LIMIT ?").bind(limit+1);
   const [page,count]=await Promise.all([
-   env.CONTENT_DB.prepare("SELECT id,payload_json,status,created_at,updated_at FROM universal_questions WHERE status IN ('draft','review') AND id>? ORDER BY id ASC LIMIT ?").bind(after,limit+1).all<any>(),
+   pageQuery.all<any>(),
    env.CONTENT_DB.prepare("SELECT COUNT(*) AS total FROM universal_questions WHERE status IN ('draft','review')").first<any>()
   ]);
   const rows=page.results||[],hasMore=rows.length>limit,selected=rows.slice(0,limit);
@@ -1871,7 +1877,9 @@ async function universalReviewRequest(req:Request,env:Env){
    let payload:any={};try{payload=JSON.parse(String(row.payload_json||"{}"))}catch{}
    return {id:String(row.id),payload,status:String(row.status),createdAt:String(row.created_at||""),updatedAt:String(row.updated_at||""),version:1,source:"Cloudflare D1"};
   });
-  return respond(req,{success:true,items,nextCursor:hasMore?(items[items.length-1]?.id||null):null,total:Number(count?.total||0),statusStore:"Cloudflare D1 universal_questions",source:"cloudflare-d1",backfillComplete:true});
+  const last=selected[selected.length-1];
+  const nextCursor=hasMore&&last?JSON.stringify({updatedAt:String(last.updated_at||""),id:String(last.id)}):null;
+  return respond(req,{success:true,items,nextCursor,total:Number(count?.total||0),statusStore:"Cloudflare D1 universal_questions",source:"cloudflare-d1",backfillComplete:true});
  }
  if(b.action==="backfillStatusStore"){
   if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"Status Store এখনো চালু হয়নি।"},503);
