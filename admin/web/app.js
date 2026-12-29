@@ -1600,6 +1600,26 @@ $("#universalDraftPrevPage")?.addEventListener("click",()=>{if(universalDraftPag
 $("#universalDraftNextPage")?.addEventListener("click",()=>{if((universalDraftPage+1)*50<universalDraftFiltered.length){universalDraftPage++;renderUniversalDraftPage()}});
 $("#refreshUniversalDrafts")?.addEventListener("click",()=>loadUniversalDrafts(true));
 let universalReviewCursor=null,universalReviewItems=new Map(),universalReviewLoading=false;
+async function loadUniversalDatasetSummary(){
+ const status=$("#universalReviewStatus");
+ if(status)status.textContent="Universal JSON-এর সারসংক্ষেপ লোড হচ্ছে…";
+ try{
+  const [drafts,reviews]=await Promise.all([universalReviewApi({action:"listDrafts",limit:1}),universalReviewApi({action:"list",status:"open",limit:1})]);
+  universalDraftTotal=Number(drafts.total||0);
+  const reviewTotal=Number(reviews.total??reviews.items?.length??0);
+  $("#universalDatasetQuestions").textContent=universalDraftTotal.toLocaleString("bn-BD");
+  $("#universalDatasetReview").textContent=reviewTotal.toLocaleString("bn-BD");
+  $("#universalDatasetTotal").textContent=(universalDraftTotal+reviewTotal).toLocaleString("bn-BD");
+  if(status)status.textContent="GitHub Universal JSON থেকে "+universalDraftTotal.toLocaleString("bn-BD")+"টি মূল MCQ এবং "+reviewTotal.toLocaleString("bn-BD")+"টি অসম্পূর্ণ প্রশ্নের হিসাব পাওয়া গেছে।";
+ }catch(error){
+  if(status)status.textContent="Universal JSON-এর সারসংক্ষেপ লোড হয়নি: "+error.message;
+  throw error;
+ }
+}
+async function loadUniversalDashboard(){
+ try{await loadUniversalDatasetSummary()}catch(error){console.error("Universal dashboard summary unavailable",error)}
+ await loadUniversalReview(true);
+}
 async function universalReviewApi(payload,{refreshToken=false}={}){
  const response=await fetch(UNIVERSAL_REVIEW_API,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+await user.getIdToken(refreshToken)},body:JSON.stringify(payload)});
  const raw=await response.text();
@@ -1685,12 +1705,12 @@ async function loadUniversalReview(reset=true){
  }catch(error){status.textContent="Review তালিকা লোড হয়নি: "+error.message;if(reset)list.innerHTML='<div class="empty">Review তালিকা পাওয়া যায়নি।</div>'}
  finally{universalReviewLoading=false;if(more)more.disabled=false}
 }
-$("#refreshUniversalReview")?.addEventListener("click",()=>{loadUniversalReview(true);loadUniversalSyncStatus()});
+$("#refreshUniversalReview")?.addEventListener("click",()=>{loadUniversalDashboard();loadUniversalSyncStatus()});
 $("#loadMoreUniversalReview")?.addEventListener("click",()=>loadUniversalReview(false));
 
 
 const adminPages={"students":["শিক্ষার্থী ব্যবস্থাপনা","শিক্ষার্থীর তালিকা, অ্যাকাউন্ট অবস্থা ও Block/Unblock পরিচালনার জন্য নিরাপদ student API ও Firestore rules প্রয়োজন।"],"exams":["পরীক্ষা ও মডেল টেস্ট","পরীক্ষা তৈরি, সময়সীমা, প্রশ্ন বণ্টন ও ফলাফল প্রকাশের backend এখনো যুক্ত হয়নি।"],"subjects":["বিষয় ও অধ্যায়","বিষয় ও অধ্যায়ের master data তৈরি করে Question Bank-এর সঙ্গে সংযুক্ত করা হবে।"],"previous":["বিগত বছরের প্রশ্ন","বিগত বছরের প্রশ্ন আলাদা করে পরীক্ষা, সাল ও সেট অনুযায়ী সাজানো হবে।"],"notices":["নোটিশ ও বিজ্ঞপ্তি","নোটিশ তৈরি এবং শিক্ষার্থীদের কাছে notification পাঠানোর ব্যবস্থা যুক্ত হবে।"],"subscription":["সাবস্ক্রিপশন","Premium plan, subscription status ও payment verification যুক্ত করা হবে।"],"reports":["প্রতিবেদন ও বিশ্লেষণ","শিক্ষার্থীর প্রস্তুতি, পরীক্ষা ও ব্যবহারের বাস্তব তথ্য থেকে রিপোর্ট তৈরি হবে।"],"admins":["প্রশাসক ও দায়িত্ব","Super Admin, Full Admin ও Limited Admin-এর role-based permission যুক্ত করা হবে।"],"logs":["কার্যক্রমের নথি","কে কখন কোন তথ্য তৈরি, পরিবর্তন বা মুছে ফেলেছে তার audit log সংরক্ষণ করা হবে।"],"settings":["সেটিংস","অ্যাপের সাধারণ কনফিগারেশন ও প্রশাসনিক সেটিংস এখানে থাকবে।"]};
-function showAdminPage(page){const reviewOnly=page==="review-publish"||page==="universal-review";$("#questionStudio").classList.toggle("review-only-mode",reviewOnly);$("#questionStudioHeader").hidden=reviewOnly;$("#reviewOnlyHeader").hidden=page!=="review-publish";$("#questionStudio .shared-import-exam").hidden=reviewOnly;$("#questionStudioTabs").hidden=reviewOnly;document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.querySelectorAll(".page-view").forEach(s=>s.hidden=true);if(page==="overview"){$("#page-overview").hidden=false;loadAdminOverview();return}if(page==="questions"){$("#questionStudio").hidden=false;activate("manual");return}if(page==="review-publish"){$("#questionStudio").hidden=false;activate("review");return}if(page==="universal-review"){$("#page-universal-review").hidden=false;$("#questionStudio").hidden=false;activate("review");loadUniversalReview(true);return}if(page==="reports"){$("#page-reports").hidden=false;loadAdminReports();return}if(page==="admins"){$("#page-admins").hidden=false;loadAdminRoles();return}if(page==="subscription"){$("#page-subscription").hidden=false;loadPayments();return}if(page==="students"){$("#page-students").hidden=false;loadStudents();return}if(page==="institutions"){$("#page-institutions").hidden=false;loadInstitutions();return}if(page==="circulars"){$("#page-circulars").hidden=false;loadCirculars();return}if(page==="subjects"){$("#page-subjects").hidden=false;loadSubjects();loadChapterCatalog();return}if(page==="exams"){$("#page-exams").hidden=false;loadModelQuestionPicker();loadModelTests();return}if(page==="previous"){$("#page-previous").hidden=false;loadAdminPreviousQuestions();return}if(page==="notices"){$("#page-notices").hidden=false;loadNotices();return}const info=adminPages[page];if(info){$("#placeholderTitle").textContent=info[0];$("#placeholderDescription").textContent=info[1];$("#page-placeholder").hidden=false}}
+function showAdminPage(page){const reviewOnly=page==="review-publish"||page==="universal-review";$("#questionStudio").hidden=true;$("#questionStudio").classList.toggle("review-only-mode",reviewOnly);$("#questionStudioHeader").hidden=reviewOnly;$("#reviewOnlyHeader").hidden=page!=="review-publish";$("#questionStudio .shared-import-exam").hidden=reviewOnly;$("#questionStudioTabs").hidden=reviewOnly;document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.querySelectorAll(".page-view").forEach(s=>s.hidden=true);if(page==="overview"){$("#page-overview").hidden=false;loadAdminOverview();return}if(page==="questions"){$("#questionStudio").hidden=false;activate("manual");return}if(page==="review-publish"){$("#questionStudio").hidden=false;activate("review");return}if(page==="universal-review"){$("#page-universal-review").hidden=false;loadUniversalDashboard();return}if(page==="reports"){$("#page-reports").hidden=false;loadAdminReports();return}if(page==="admins"){$("#page-admins").hidden=false;loadAdminRoles();return}if(page==="subscription"){$("#page-subscription").hidden=false;loadPayments();return}if(page==="students"){$("#page-students").hidden=false;loadStudents();return}if(page==="institutions"){$("#page-institutions").hidden=false;loadInstitutions();return}if(page==="circulars"){$("#page-circulars").hidden=false;loadCirculars();return}if(page==="subjects"){$("#page-subjects").hidden=false;loadSubjects();loadChapterCatalog();return}if(page==="exams"){$("#page-exams").hidden=false;loadModelQuestionPicker();loadModelTests();return}if(page==="previous"){$("#page-previous").hidden=false;loadAdminPreviousQuestions();return}if(page==="notices"){$("#page-notices").hidden=false;loadNotices();return}const info=adminPages[page];if(info){$("#placeholderTitle").textContent=info[0];$("#placeholderDescription").textContent=info[1];$("#page-placeholder").hidden=false}}
 document.querySelectorAll(".side-link").forEach(b=>b.addEventListener("click",()=>showAdminPage(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showAdminPage(b.dataset.go)));
 
