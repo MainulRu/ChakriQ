@@ -1602,52 +1602,41 @@ $("#refreshUniversalDrafts")?.addEventListener("click",()=>loadUniversalDrafts(t
 let universalReviewCursor=null,universalReviewItems=new Map(),universalReviewLoading=false;
 async function loadUniversalDatasetSummary(){
  const status=$("#universalReviewStatus");
- if(status)status.textContent="GitHub Universal JSON থেকে Dashboard-এর হিসাব লোড হচ্ছে…";
- const base="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/";
+ if(status)status.textContent="একক Universal JSON থেকে Dashboard-এর হিসাব লোড হচ্ছে…";
+ const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_admin_questions.json";
  try{
-  const [masterResponse,adminResponse]=await Promise.all([
-   fetch(base+"bcs_preliminary_question_bank.json",{cache:"no-store"}),
-   fetch(base+"universal_admin_questions.json",{cache:"no-store"})
-  ]);
-  if(!masterResponse.ok||!adminResponse.ok)throw Error("GitHub JSON লোড করা যায়নি ("+masterResponse.status+", "+adminResponse.status+")");
-  const [master,admin]=await Promise.all([masterResponse.json(),adminResponse.json()]);
-  if(!Array.isArray(master.questions)||!Array.isArray(master.exams)||!Array.isArray(admin.questions)||!Array.isArray(admin.reviewQueue))throw Error("Universal JSON-এর কাঠামো প্রত্যাশিত ফরম্যাটে নেই।");
-  // All six dashboard counters come from GitHub Universal JSON only. D1 remains separate operational storage.
-  const mainTotal=admin.questions.length;
-  const reviewTotal=admin.reviewQueue.filter(item=>item?.status==="open").length;
+  const response=await fetch(url,{cache:"no-store"});
+  if(!response.ok)throw Error("Universal JSON লোড করা যায়নি ("+response.status+")");
+  const data=await response.json();
+  if(!Array.isArray(data.questions)||!Array.isArray(data.reviewQueue))throw Error("Universal JSON-এর কাঠামো প্রত্যাশিত ফরম্যাটে নেই।");
+  const mainTotal=data.questions.length;
+  const reviewTotal=data.reviewQueue.filter(item=>item?.status==="open").length;
   const uniqueTotal=mainTotal+reviewTotal;
-  const sourceRows=master.questions.length;
-  const sourceKey=ref=>ref?.examSlug&&ref?.sourceId!=null?JSON.stringify([ref.examSlug,String(ref.sourceId)]):"";
-  const coveredKeys=new Set();
-  let mergedDuplicateRows=0;
-  for(const item of admin.questions){
-   const refs=(Array.isArray(item.payload?.sourceRefs)?item.payload.sourceRefs:[]).filter(ref=>ref?.type==="bcs_dataset");
-   const keys=[...new Set(refs.map(sourceKey).filter(Boolean))];
-   if(keys.length!==refs.length)throw Error("Question Bank-এর source reference অসম্পূর্ণ বা পুনরাবৃত্ত");
-   for(const key of keys){
-    if(coveredKeys.has(key))throw Error("একাধিক MCQ-তে একই source reference পাওয়া গেছে");
-    coveredKeys.add(key);
-   }
-   mergedDuplicateRows+=Math.max(0,keys.length-1);
+  const sourceRows=Number(data.sourceRows);
+  if(!Number.isFinite(sourceRows)||sourceRows<uniqueTotal)throw Error("Universal JSON-এর sourceRows তথ্য সঠিক নয়।");
+  const examSlugs=new Set();
+  const addExam=value=>{if(typeof value==="string"&&value.trim())examSlugs.add(value.trim())};
+  const collectExams=payload=>{
+   if(!payload||typeof payload!=="object")return;
+   for(const history of Array.isArray(payload.examHistory)?payload.examHistory:[])addExam(history?.examSlug||history?.exam?.slug);
+   addExam(payload.sourceMetadata?.sourceExamSlug);
+   for(const ref of Array.isArray(payload.sourceRefs)?payload.sourceRefs:[])addExam(ref?.examSlug||ref?.sourceMetadata?.sourceExamSlug);
+  };
+  for(const item of data.questions)collectExams(item?.payload);
+  for(const item of data.reviewQueue){
+   collectExams(item?.payload);
+   addExam(item?.source?.examSlug||item?.source?.sourceMetadata?.sourceExamSlug);
   }
-  for(const item of admin.reviewQueue){
-   if(item?.status!=="open"||item.source?.type!=="bcs_dataset")continue;
-   const key=sourceKey(item.source);
-   if(!key||coveredKeys.has(key))throw Error("Review Queue-এর source reference অসম্পূর্ণ বা পুনরাবৃত্ত");
-   coveredKeys.add(key);
-  }
-  const masterKeys=master.questions.map(item=>sourceKey({examSlug:item.exam_slug,sourceId:item.question_number}));
-  if(masterKeys.some(key=>!key||!coveredKeys.has(key))||new Set(masterKeys).size!==masterKeys.length||coveredKeys.size!==masterKeys.length)throw Error("Master ও Admin JSON-এর source reference মেলেনি");
+  const examTotal=examSlugs.size;
   const duplicateRows=sourceRows-uniqueTotal;
-  if(duplicateRows<0||duplicateRows!==mergedDuplicateRows)throw Error("GitHub Master ও Admin JSON-এর duplicate হিসাব মেলেনি");
   universalDraftTotal=mainTotal;
   $("#universalDatasetQuestions").textContent=mainTotal.toLocaleString("bn-BD");
   $("#universalDatasetReview").textContent=reviewTotal.toLocaleString("bn-BD");
   $("#universalDatasetTotal").textContent=uniqueTotal.toLocaleString("bn-BD");
-  $("#universalDatasetExams").textContent=master.exams.length.toLocaleString("bn-BD");
+  $("#universalDatasetExams").textContent=examTotal.toLocaleString("bn-BD");
   $("#universalDatasetSourceRows").textContent=sourceRows.toLocaleString("bn-BD");
   $("#universalDatasetDuplicates").textContent=duplicateRows.toLocaleString("bn-BD");
-  if(status)status.textContent="GitHub Universal JSON যাচাই করা হয়েছে · Question Bank "+mainTotal.toLocaleString("bn-BD")+" · Open Review "+reviewTotal.toLocaleString("bn-BD")+" · মোট "+uniqueTotal.toLocaleString("bn-BD");
+  if(status)status.textContent="একক GitHub Universal JSON যাচাই করা হয়েছে · Question Bank "+mainTotal.toLocaleString("bn-BD")+" · Open Review "+reviewTotal.toLocaleString("bn-BD")+" · মোট "+uniqueTotal.toLocaleString("bn-BD");
  }catch(error){
   if(status)status.textContent="Universal JSON-এর সারসংক্ষেপ লোড হয়নি: "+error.message;
   throw error;
