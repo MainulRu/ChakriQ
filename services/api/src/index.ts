@@ -2243,7 +2243,17 @@ async function universalReviewRequest(req:Request,env:Env){
   try{
    await universalStatusCall(env,"/reviews/import","POST",{items:[{id:reviewId,batch_id:review.batchId||"",question_id:review.questionId||null,source:review.source||{},payload:review.payload||{},reasons:review.reasons||[],status:review.status,created_at:review.createdAt,updated_at:review.updatedAt}]});
    const saved=await universalStatusCall(env,"/reviews/decision","POST",{id:reviewId,mutationId:crypto.randomUUID(),decision,reviewerId:actor.uid,...(questionId?{questionId,correctedQuestion}:{})});
-   return respond(req,{success:true,id:reviewId,status:saved.status,questionId:saved.questionId||questionId||null,statusStore:"GitHub/Durable Object",githubSync:"queued"});
+   if(decision==="approve"&&questionId){
+    const existing=(snapshot.questions||[]).find((item:any)=>String(item.id)===questionId);
+    if(!existing){
+     const sourcePayload=review.payload||{},now=new Date().toISOString();
+     const subjectName=String(correctedQuestion.subjectBn||correctedQuestion.subjectName||sourcePayload.subjectBn||sourcePayload.subjectName||correctedQuestion.subjectId||"");
+     const payload={...sourcePayload,id:questionId,subjectId:String(correctedQuestion.subjectId),subjectName,subjectBn:subjectName,chapter:String(correctedQuestion.chapter||sourcePayload.chapterName||sourcePayload.chapter||subjectName),chapterName:String(correctedQuestion.chapter||sourcePayload.chapterName||sourcePayload.chapter||subjectName),topicId:String(correctedQuestion.topicId||sourcePayload.topicId||""),subtopicId:String(correctedQuestion.subtopicId||sourcePayload.subtopicId||""),question:String(correctedQuestion.question).trim(),options:{A:String(correctedQuestion.options.A).trim(),B:String(correctedQuestion.options.B).trim(),C:String(correctedQuestion.options.C).trim(),D:String(correctedQuestion.options.D).trim()},answer:String(correctedQuestion.answer),explanation:String(correctedQuestion.explanation||""),difficulty:String(correctedQuestion.difficulty||sourcePayload.difficulty||"medium"),verificationStatus:"verified",verifiedBy:actor.uid,verifiedAt:now,reviewedBy:actor.uid,reviewedAt:now,sourceMetadata:{...(sourcePayload.sourceMetadata||{}),...(subjectName?{sourceSubjectBn:subjectName}:{})}};
+     await universalStatusCall(env,"/record","POST",{id:questionId,payload,status:"draft",mutationId:crypto.randomUUID(),expectedVersion:0,updatedBy:actor.uid,syncD1:false,syncGitHub:true,syncFirebase:false});
+     await syncUniversalStatusGitHubOutbox(env,1);
+    }
+   }
+   return respond(req,{success:true,id:reviewId,status:saved.status,questionId:saved.questionId||questionId||null,statusStore:"GitHub/Durable Object",githubSync:decision==="approve"?"queued":"queued",questionAddedToAdminDataset:decision==="approve"&&!!questionId});
   }catch(error){console.error("Universal GitHub Review decision failed",reviewId,error);return respond(req,{success:false,message:"GitHub Status Store-এ Review সিদ্ধান্ত সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503)}
  }
  if(b.action==="syncStatus"){
