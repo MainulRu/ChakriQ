@@ -1704,7 +1704,9 @@ async function readUniversalGitHubAdminSnapshot(env:Env){
  finally{universalAdminSnapshotPending=null}
 }
 function getUniversalAdminDraftRecords(snapshot:any){
- if(universalAdminSnapshotCache?.snapshot===snapshot)return universalAdminSnapshotCache.draftRecords;
+ // Build Review & Publish rows from lifecycle status only. The shared
+ // snapshot's cached draftRecords may include deletion-registry filtering
+ // for other consumers; never reuse that cache for this endpoint.
  return (snapshot.questions||[])
   .filter((record:any)=>["draft","review"].includes(String(record.status)))
   .map((record:any)=>({id:String(record.id),payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version,source:"GitHub Master Dataset"}))
@@ -1959,7 +1961,7 @@ async function universalReviewRequest(req:Request,env:Env){
   const limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):"";
   let shardPage:any=null;
   try{
-   shardPage=await readUniversalGitHubAdminDraftPage(after,limit);
+   shardPage=b.forceMaster===true?null:await readUniversalGitHubAdminDraftPage(after,limit);
   }catch(error){
    // A single missing/stale shard must not stop the complete Admin list.
    // Fall back to the canonical Master JSON for this page, using the same
