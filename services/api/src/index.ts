@@ -1945,12 +1945,15 @@ async function universalReviewRequest(req:Request,env:Env){
   const [statusSnapshot,deletionSnapshot]=await Promise.all([b.verify===true?readUniversalQuestionStatusSnapshotFromGitHub(env):readUniversalQuestionStatusSnapshot(),b.verify===true?readUniversalQuestionDeletionSnapshotFromGitHub(env):readUniversalQuestionDeletionSnapshot()]);
   const statusById=new Map((statusSnapshot.questionStatuses||[]).map(item=>[String(item.id),item]));
   const deletedIds=new Set((deletionSnapshot.questionDeletions||[]).filter(item=>item.deleted===true).map(item=>String(item.id)));
+  const masterIds=new Set((master.questions||[]).map((record:any)=>String(record?.id||"")));
+  const publishedStatusIds=[...statusById.values()].filter((item:any)=>item.status==="published").map((item:any)=>String(item.id));
+  const diagnostics={publishedStatusCount:publishedStatusIds.length,missingMasterCount:publishedStatusIds.filter(id=>!masterIds.has(id)).length,deletedPublishedCount:publishedStatusIds.filter(id=>deletedIds.has(id)).length};
   const items=(master.questions||[]).flatMap((record:any)=>{
    const id=String(record?.id||""),status=statusById.get(id);
    if(!id||!status||status.status!=="published"||deletedIds.has(id))return [];
    return [{id,payload:record.payload||{},status:"published",version:Number(status.version||record.version||0),updatedAt:String(status.updatedAt||record.updatedAt||""),publishedExam:status.publishedExam||null,source:"GitHub Question Status Snapshot"}];
   }).sort((x:any,y:any)=>String(x.id).localeCompare(String(y.id)));
-  return respond(req,{success:true,items,total:items.length,statusStore:"GitHub Question Status Snapshot",source:"universal"});
+  return respond(req,{success:true,items,total:items.length,diagnostics,statusStore:"GitHub Question Status Snapshot",source:"universal"});
  }
  if(b.action==="listDrafts"){
   // Read the versioned GitHub shard index first. This avoids downloading and
