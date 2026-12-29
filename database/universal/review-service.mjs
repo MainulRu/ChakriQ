@@ -46,7 +46,7 @@ export async function decideReviewItem(db,{authorize,id,decision,correctedQuesti
     const normalized=value=>String(value).normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
     const sortedOptions=['A','B','C','D'].map(k=>normalized(correctedQuestion.options[k])).sort();
     const identityHash=await digest(JSON.stringify([normalized(correctedQuestion.question),sortedOptions]));
-    const record={...correctedQuestion,id:'q_'+identityHash,status:'draft',reviewedAt:now,reviewedBy:reviewerId};
+    const record={...correctedQuestion,id:'q_'+identityHash,status:'draft',verificationStatus:'verified',verifiedAt:now,verifiedBy:reviewerId,reviewedAt:now,reviewedBy:reviewerId};
     questionId=record.id;
     statements.push(db.prepare(`INSERT INTO universal_questions(id,identity_hash,payload_json,status,created_at,updated_at)
       SELECT ?,?,?, 'draft',?,? WHERE EXISTS(
