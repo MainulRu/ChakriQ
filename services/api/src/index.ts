@@ -1462,13 +1462,13 @@ async function writeUniversalQuestionStatus(env:Env,id:string,status:"draft"|"re
   if(!snapshot||snapshot.schemaVersion!==1||!Array.isArray(snapshot.questionStatuses))throw new Error("GITHUB_STATUS_SNAPSHOT_INVALID");
   const byId=new Map(snapshot.questionStatuses.map(item=>[String(item.id),item]));
   const prior=byId.get(id);
-  if(prior&&prior.status===status&&(prior.deleted===true)===(status==="deleted")&&(!publishedExam||JSON.stringify(prior.publishedExam||null)===JSON.stringify(publishedExam))){
+  if(prior&&prior.status===status&&(!publishedExam||JSON.stringify(prior.publishedExam||null)===JSON.stringify(publishedExam))){
    universalQuestionStatusCache=null;
    universalAdminSnapshotCache=null;
    universalAdminShardCache.clear();
    return prior;
   }
-  const record={id,status,version:Math.max(Number(prior?.version||0),Number(baseVersion)||0)+1,updatedAt:new Date().toISOString(),updatedBy,deleted:status==="deleted",...(publishedExam?{publishedExam}:prior?.publishedExam?{publishedExam:prior.publishedExam}:{})};
+  const record={id,status,version:Math.max(Number(prior?.version||0),Number(baseVersion)||0)+1,updatedAt:new Date().toISOString(),updatedBy,...(publishedExam?{publishedExam}:prior?.publishedExam?{publishedExam:prior.publishedExam}:{})};
   byId.set(id,record);
   snapshot.questionStatuses=[...byId.values()].sort((a,b)=>String(a.id).localeCompare(String(b.id)));
   snapshot.updatedAt=new Date().toISOString();
@@ -1500,7 +1500,7 @@ function overlayUniversalQuestionStatuses(dataset:any,statuses:UniversalQuestion
   record.version=Math.max(Number(record.version||0),Number(status.version||0));
   if(String(status.updatedAt||"")>String(record.updatedAt||""))record.updatedAt=status.updatedAt;
   if(status.updatedBy)record.updatedBy=status.updatedBy;
-  record.deleted=deletedIds.has(String(record.id));
+  record.deleted=false;
   applied++;
  }
  return applied;
