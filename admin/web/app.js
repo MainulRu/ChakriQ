@@ -28,7 +28,7 @@ function activate(name){document.querySelectorAll(".tabs button").forEach(b=>b.c
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>activate(b.dataset.tab));
 // Fail open to a usable login screen if Firebase Auth never resolves its initial session.
 const authStartupFallback=setTimeout(()=>{const loading=$("#authLoading");if(loading&&!loading.hidden){loading.hidden=true;$("#loginPanel").hidden=false;msg("#loginMsg","সেশন যাচাই করতে বেশি সময় লাগছে। ইন্টারনেট সংযোগ পরীক্ষা করে আবার লগইন করুন।",true)}},12000);
-auth.onAuthStateChanged(async u=>{user=u;$("#authLoading").hidden=true;if(!u){$("#loginPanel").hidden=false;$("#app").hidden=true;$("#logout").hidden=true;return}$("#loginPanel").hidden=true;$("#app").hidden=true;$("#authLoading").hidden=false;try{const r=await u.getIdTokenResult();token=r.claims;if(token.admin!==true){msg("#loginMsg","এই অ্যাকাউন্টে প্রশাসনিক অনুমতি নেই।",true);await auth.signOut();return}$("#authLoading").hidden=true;$("#app").hidden=false;$("#logout").hidden=false;$("#userEmail").textContent=u.email||"Admin";loadAdminOverview();await loadReview();await loadInstitutions();await loadExamMetadata();discoverLatestGithubCsv().catch(()=>{})}catch(err){msg("#loginMsg","সেশন যাচাই করা যায়নি। আবার লগইন করুন।",true);await auth.signOut()}});
+auth.onAuthStateChanged(async u=>{user=u;$("#authLoading").hidden=true;if(!u){$("#loginPanel").hidden=false;$("#app").hidden=true;$("#logout").hidden=true;return}$("#loginPanel").hidden=true;$("#app").hidden=true;$("#authLoading").hidden=false;try{const r=await u.getIdTokenResult();token=r.claims;if(token.admin!==true){msg("#loginMsg","এই অ্যাকাউন্টে প্রশাসনিক অনুমতি নেই।",true);await auth.signOut();return}$("#authLoading").hidden=true;$("#app").hidden=false;$("#logout").hidden=false;$("#userEmail").textContent=u.email||"Admin";loadAdminOverview();await loadReview();loadUniversalStatusSummary();await loadInstitutions();await loadExamMetadata();discoverLatestGithubCsv().catch(()=>{})}catch(err){msg("#loginMsg","সেশন যাচাই করা যায়নি। আবার লগইন করুন।",true);await auth.signOut()}});
 $("#loginForm").onsubmit=async e=>{e.preventDefault();msg("#loginMsg","লগইন হচ্ছে…");try{await auth.signInWithEmailAndPassword(clean($("#email").value),$("#password").value)}catch(err){msg("#loginMsg",err.message,true)}};
 $("#logout").onclick=()=>auth.signOut();
 setInterval(()=>{if(user)discoverLatestGithubCsv()},60000);
@@ -1589,6 +1589,7 @@ async function loadUniversalDrafts(reset=true){
   universalReviewGroups=[...groups.values()];if($("#draftCount"))$("#draftCount").textContent=universalDraftTotal.toLocaleString("bn-BD");if($("#dashPending"))$("#dashPending").textContent=universalDraftTotal.toLocaleString("bn-BD");fillCombinedReviewFilters();reviewPage=0;renderReviewPage();
    if(done)break;
   }while(page<300);
+  await loadUniversalStatusSummary();
   const status=$("#reviewFilterSummary");if(status){const hasImages=value=>Array.isArray(value)&&value.some(image=>String(image||"").trim()),missingQuestion=universalDraftItems.filter(x=>{const p=x.payload||{};return !String(p.question||p.questionText||"").trim()&&!hasImages(p.questionImages)}).length,missingExplanation=universalDraftItems.filter(x=>{const p=x.payload||{};return !String(p.explanation||p.solve_note||"").trim()&&!hasImages(p.explanationImages)}).length,missingChapter=universalDraftItems.filter(x=>!String(x.payload?.chapterName||x.payload?.chapter||"").trim()).length,ready=universalDraftItems.filter(x=>{const p=x.payload||{},answer=String(p.answer||"").toUpperCase(),options=p.options||{};return !!((String(p.question||p.questionText||"").trim()||hasImages(p.questionImages))&&String(p.subjectId||"").trim()&&["A","B","C","D"].includes(answer)&&["A","B","C","D"].every(k=>String(options[k]||"").trim()))}).length;status.textContent=(hasMore?"আরও প্রশ্ন লোড হচ্ছে… · ":"")+status.textContent+" · GitHub JSON: "+universalDraftTotal.toLocaleString("bn-BD")+"টি · প্রকাশযোগ্য: "+ready.toLocaleString("bn-BD")+"টি · প্রশ্ন অনুপস্থিত: "+missingQuestion.toLocaleString("bn-BD")+"টি · ব্যাখ্যা নেই: "+missingExplanation.toLocaleString("bn-BD")+"টি · অধ্যায় নির্ধারিত নয়: "+missingChapter.toLocaleString("bn-BD")+"টি";}
  }catch(error){console.error("Universal question list load failed",error);const status=$("#reviewFilterSummary");if(!loadedPage){universalDraftItems=previousItems;universalReviewGroups=previousGroups;fillCombinedReviewFilters();renderReviewPage()}if(status)status.textContent=(loadedPage?"আংশিক প্রশ্ন লোড হয়েছে ("+universalDraftItems.length+"). বাকি প্রশ্ন আসেনি: ":"Universal DB তালিকা লোড হয়নি: ")+error.message+" · পুনরায় লোড করুন"}
  finally{universalDraftLoading=false}
@@ -1645,6 +1646,17 @@ async function loadUniversalDatasetSummary(){
 async function loadUniversalDashboard(){
  try{await loadUniversalDatasetSummary()}catch(error){console.error("Universal dashboard summary unavailable",error)}
  await loadUniversalReview(true);
+}
+async function loadUniversalStatusSummary(){
+ const ids={total:"#reviewSummaryTotal",draft:"#reviewSummaryDraft",review:"#reviewSummaryReview",published:"#reviewSummaryPublished"};
+ try{
+  const data=await universalReviewApi({action:"statusCounts"}),counts=data.counts||{},bn=n=>Number(n||0).toLocaleString("bn-BD");
+  Object.entries(ids).forEach(([key,selector])=>{const el=$(selector);if(el)el.textContent=key==="total"?bn(data.total):bn(counts[key])});
+  const summary=$(".review-summary");if(summary)summary.dataset.source=data.source||"";
+ }catch(error){
+  Object.values(ids).forEach(selector=>{const el=$(selector);if(el)el.textContent="—"});
+  console.error("Universal question status summary unavailable",error);
+ }
 }
 async function universalReviewApi(payload,{refreshToken=false}={}){
  const response=await fetch(UNIVERSAL_REVIEW_API,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+await user.getIdToken(refreshToken)},body:JSON.stringify(payload)});
