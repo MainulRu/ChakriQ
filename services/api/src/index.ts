@@ -1829,17 +1829,25 @@ async function universalReviewRequest(req:Request,env:Env){
  if(!["list","decide","listPublished","listDrafts","backfillStatusStore","setStatus","syncStatus","retryStatusMirror","retryGitHubSync","retryFirebaseSync","retryReviewGitHubSync","updateDraft","deleteDraft","verifyDraft","verifyPublished","publishDraft","createPublished","updatePublished","reviewPublished","deletePublished","deletePublishedBulk"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
  // GitHub is the source of truth. Durable Object is only the transactional decision/outbox layer.
  if(b.action==="list"){
-  if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"Durable Object Review Store চালু নেই।"},503);
   const status=String(b.status||"open"),limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):"";
   if(!["open","resolved","dismissed"].includes(status))return respond(req,{success:false,message:"Review status সঠিক নয়।"},400);
-  let backfill:any=null;
-  for(let page=0;page<100;page++){backfill=await backfillUniversalReviewQueue(env,250);if(backfill.complete)break}
-  if(!backfill?.complete)return respond(req,{success:false,message:"GitHub Review snapshot Durable Object-এ সম্পূর্ণ প্রস্তুত হয়নি। আবার চেষ্টা করুন।"},503);
-  const [page,resolved]=await Promise.all([
-   universalStatusCall(env,"/reviews?status="+encodeURIComponent(status)+"&limit="+limit+"&after="+encodeURIComponent(after)),
-   universalStatusCall(env,"/reviews?status=resolved&limit=1")
-  ]);
-  return respond(req,{success:true,items:Array.isArray(page.items)?page.items:[],nextCursor:page.nextCursor||null,total:Number(page.total||0),resolvedCount:Number(resolved.total||0),statusStore:"GitHub JSON + Durable Object decision overlay",source:"github-json"});
+  // GitHub JSON is the canonical list. Do not require a full Durable Object backfill just to render it.
+  const snapshot=await readUniversalGitHubReviewSnapshot();
+  if(snapshot.sourceMissing||!Array.isArray(snapshot.reviewQueue))throw new Error("GITHUB_ADMIN_REVIEW_SNAPSHOT_MISSING");
+  const source=[...snapshot.reviewQueue].filter((item:any)=>/^r_[a-f0-9]{64}$/.test(String(item.id||""))).sort((x:any,y:any)=>String(x.id).localeCompare(String(y.id)));
+  const merged=await Promise.all(source.map(async(item:any)=>{
+   let current=item;
+   if(env.UNIVERSAL_STATUS){
+    try{
+     const overlay=await universalStatusCall(env,"/review?id="+encodeURIComponent(String(item.id)));
+     if(overlay.item&&String(overlay.item.updatedAt||"")>=String(item.updatedAt||""))current={...item,...overlay.item};
+    }catch(error){console.error("Universal review DO overlay unavailable; using GitHub snapshot",item.id,error)}
+   }
+   return {id:String(current.id),batchId:current.batchId||current.batch_id||"",questionId:current.questionId||current.question_id||null,source:current.source||{},payload:current.payload||{},reasons:Array.isArray(current.reasons)?current.reasons:[],status:current.status||"open",createdAt:current.createdAt||current.created_at||"",updatedAt:current.updatedAt||current.updated_at||"",reviewedBy:current.reviewedBy||null,decision:current.decision||null};
+  }));
+  const visible=merged.filter((item:any)=>item.status===status&&item.id>after);
+  const selected=visible.slice(0,limit),nextCursor=visible.length>limit&&selected.length?selected[selected.length-1].id:null;
+  return respond(req,{success:true,items:selected,nextCursor,total:visible.length,resolvedCount:merged.filter((item:any)=>item.status==="resolved").length,statusStore:"GitHub Review JSON + Durable Object decision overlay",source:"github-json"});
  }
  if(b.action==="listPublished"){
   // Keep list reads lightweight: pending status writes are flushed by the
@@ -2223,9 +2231,11 @@ async function universalReviewRequest(req:Request,env:Env){
   if(!/^r_[a-f0-9]{64}$/.test(reviewId)||!["approve","dismiss"].includes(decision))return respond(req,{success:false,message:"Review ID বা সিদ্ধান্ত সঠিক নয়।"},400);
   if(!env.UNIVERSAL_STATUS||!env.GITHUB_TOKEN)return respond(req,{success:false,message:"GitHub snapshot ও Durable Object sync configuration পাওয়া যায়নি।"},503);
   try{
-   let backfill:any=null;
-   for(let page=0;page<100;page++){backfill=await backfillUniversalReviewQueue(env,250);if(backfill.complete)break}
-   if(!backfill?.complete)throw new Error("GITHUB_REVIEW_BACKFILL_INCOMPLETE");
+   const reviewSnapshot=await readUniversalGitHubReviewSnapshot();
+   if(reviewSnapshot.sourceMissing||!Array.isArray(reviewSnapshot.reviewQueue))throw new Error("GITHUB_ADMIN_REVIEW_SNAPSHOT_MISSING");
+   const sourceReview=(reviewSnapshot.reviewQueue||[]).find((item:any)=>String(item.id)===reviewId);
+   if(!sourceReview)throw new Error("GITHUB_REVIEW_ITEM_NOT_FOUND");
+   await universalStatusCall(env,"/reviews/import","POST",{items:[{id:sourceReview.id,batch_id:sourceReview.batchId||sourceReview.batch_id||"",question_id:sourceReview.questionId||sourceReview.question_id||null,source:sourceReview.source||{},payload:sourceReview.payload||{},reasons:Array.isArray(sourceReview.reasons)?sourceReview.reasons:[],status:sourceReview.status||"open",created_at:sourceReview.createdAt||sourceReview.created_at||"",updated_at:sourceReview.updatedAt||sourceReview.updated_at||""}],complete:false});
    let questionId:string|null=null,verifiedQuestion:any=null;
    if(decision==="approve"){
     const options=correctedQuestion?.options||{};
