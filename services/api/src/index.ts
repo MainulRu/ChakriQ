@@ -1144,7 +1144,7 @@ async function adminStudentRequest(req:Request,env:Env){
    if(record.deleted===true||status==="deleted"){counts.deleted++;continue}
    if(status==="draft"||status==="review"||status==="published")counts[status]++;
   }
-  return respond(req,{success:true,counts,total:counts.draft+counts.review+counts.published,source:"GitHub Master JSON + Question Status JSON"});
+  return respond(req,{success:true,counts,total:counts.draft+counts.review,source:"GitHub Master JSON + Question Status JSON"});
  }
  if(b.action==="list"){
   const pageToken=String(b.pageToken||"");
