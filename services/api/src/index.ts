@@ -1861,25 +1861,26 @@ async function universalReviewRequest(req:Request,env:Env){
   return respond(req,{success:true,items,total:items.length,statusStore:"GitHub Question Status Snapshot",source:"universal"});
  }
  if(b.action==="listDrafts"){
+  // Keep the existing paginated Admin loading contract, but read the current
+  // GitHub Admin JSON snapshot and its compact status overlay as the source.
+  // D1 is deliberately not queried for this Admin Draft/Review list.
   const limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):"";
-  let cursor:any=null;
-  if(after){try{cursor=JSON.parse(after)}catch{cursor=null}}
-  const validCursor=cursor&&typeof cursor.updatedAt==="string"&&typeof cursor.id==="string";
-  const pageQuery=validCursor
-   ?env.CONTENT_DB.prepare("SELECT id,payload_json,status,created_at,updated_at FROM universal_questions WHERE status IN ('draft','review') AND (updated_at<? OR (updated_at=? AND id<?)) ORDER BY updated_at DESC,id DESC LIMIT ?").bind(cursor.updatedAt,cursor.updatedAt,cursor.id,limit+1)
-   :env.CONTENT_DB.prepare("SELECT id,payload_json,status,created_at,updated_at FROM universal_questions WHERE status IN ('draft','review') ORDER BY updated_at DESC,id DESC LIMIT ?").bind(limit+1);
-  const [page,count]=await Promise.all([
-   pageQuery.all<any>(),
-   env.CONTENT_DB.prepare("SELECT COUNT(*) AS total FROM universal_questions WHERE status IN ('draft','review')").first<any>()
-  ]);
-  const rows=page.results||[],hasMore=rows.length>limit,selected=rows.slice(0,limit);
-  const items=selected.map((row:any)=>{
-   let payload:any={};try{payload=JSON.parse(String(row.payload_json||"{}"))}catch{}
-   return {id:String(row.id),payload,status:String(row.status),createdAt:String(row.created_at||""),updatedAt:String(row.updated_at||""),version:1,source:"Cloudflare D1"};
-  });
-  const last=selected[selected.length-1];
-  const nextCursor=hasMore&&last?JSON.stringify({updatedAt:String(last.updated_at||""),id:String(last.id)}):null;
-  return respond(req,{success:true,items,nextCursor,total:Number(count?.total||0),statusStore:"Cloudflare D1 universal_questions",source:"cloudflare-d1",backfillComplete:true});
+  const snapshot=await readUniversalGitHubAdminSnapshot(env);
+  if(snapshot.sourceMissing||!Array.isArray(snapshot.questions))throw new Error("GITHUB_ADMIN_QUESTION_SNAPSHOT_MISSING");
+  const all=getUniversalAdminDraftRecords(snapshot);
+  const rows=all.filter((record:any)=>String(record.id)>after);
+  const selected=rows.slice(0,limit),hasMore=rows.length>limit;
+  const items=selected.map((record:any)=>({
+   id:String(record.id),
+   payload:record.payload||{},
+   status:String(record.status||"draft"),
+   createdAt:String(record.createdAt||record.updatedAt||""),
+   updatedAt:String(record.updatedAt||record.createdAt||""),
+   version:Number(record.version||1),
+   source:"GitHub Master Dataset"
+  }));
+  const nextCursor=hasMore&&selected.length?String(selected[selected.length-1].id):null;
+  return respond(req,{success:true,items,nextCursor,total:all.length,statusStore:"GitHub Master Dataset JSON + Status Snapshot",source:"github-json",backfillComplete:true});
  }
  if(b.action==="backfillStatusStore"){
   if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"Status Store এখনো চালু হয়নি।"},503);
