@@ -1200,7 +1200,7 @@ async function ensureUniversalReviewSchema(db:D1Database){
  `CREATE TABLE IF NOT EXISTS universal_questions(id TEXT PRIMARY KEY,identity_hash TEXT NOT NULL UNIQUE,payload_json TEXT NOT NULL,status TEXT NOT NULL CHECK(status IN ('draft','review','published')),created_at TEXT NOT NULL,updated_at TEXT NOT NULL)`,
  `CREATE INDEX IF NOT EXISTS idx_universal_questions_status ON universal_questions(status)`,
  `CREATE TABLE IF NOT EXISTS universal_import_batches(id TEXT PRIMARY KEY,scope TEXT NOT NULL CHECK(scope='bcs-only'),source_files_json TEXT NOT NULL,total INTEGER NOT NULL,created_count INTEGER NOT NULL,merged_count INTEGER NOT NULL,review_count INTEGER NOT NULL,status TEXT NOT NULL CHECK(status IN ('completed','failed')),created_at TEXT NOT NULL)`,
- `CREATE TABLE IF NOT EXISTS universal_review_queue(id TEXT PRIMARY KEY,batch_id TEXT NOT NULL REFERENCES universal_import_batches(id),question_id TEXT,source_ref_json TEXT NOT NULL,payload_json TEXT NOT NULL,reasons_json TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','resolved','dismissed')),created_at TEXT NOT NULL,updated_at TEXT NOT NULL)`,
+ `CREATE TABLE IF NOT EXISTS universal_review_queue(id TEXT PRIMARY KEY,batch_id TEXT NOT NULL REFERENCES universal_import_batches(id),question_id TEXT,source_ref_json TEXT NOT NULL,payload_json TEXT NOT NULL,reasons_json TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','resolved','dismissed')),reviewer_id TEXT,created_at TEXT NOT NULL,updated_at TEXT NOT NULL)`,
  `CREATE INDEX IF NOT EXISTS idx_universal_review_queue_status ON universal_review_queue(status,created_at)`,
  `CREATE TABLE IF NOT EXISTS universal_firebase_sync(id TEXT PRIMARY KEY,status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','synced','failed')),attempts INTEGER NOT NULL DEFAULT 0,last_error TEXT,next_attempt_at TEXT NOT NULL,updated_at TEXT NOT NULL)`,
  `CREATE INDEX IF NOT EXISTS idx_universal_firebase_sync_status ON universal_firebase_sync(status,updated_at)`,
@@ -1209,6 +1209,9 @@ async function ensureUniversalReviewSchema(db:D1Database){
  `CREATE TABLE IF NOT EXISTS universal_github_sync_state(id INTEGER PRIMARY KEY CHECK(id=1),cursor TEXT NOT NULL DEFAULT '',complete INTEGER NOT NULL DEFAULT 0,updated_at TEXT NOT NULL)`
  ];
  for(const statement of sql)await db.prepare(statement).run();
+ const reviewColumns=await db.prepare("PRAGMA table_info(universal_review_queue)").all<{name:string}>();
+ if(!(reviewColumns.results||[]).some(column=>column.name==="reviewer_id"))await db.prepare("ALTER TABLE universal_review_queue ADD COLUMN reviewer_id TEXT").run();
+ await db.prepare("CREATE INDEX IF NOT EXISTS idx_universal_review_queue_reviewer ON universal_review_queue(reviewer_id,status)").run();
  const firebaseColumns=await db.prepare("PRAGMA table_info(universal_firebase_sync)").all<{name:string}>();
  if(!(firebaseColumns.results||[]).some(column=>column.name==="next_attempt_at"))await db.prepare("ALTER TABLE universal_firebase_sync ADD COLUMN next_attempt_at TEXT").run();
  await db.prepare("UPDATE universal_firebase_sync SET next_attempt_at=updated_at WHERE next_attempt_at IS NULL OR next_attempt_at=''").run();
@@ -1828,10 +1831,14 @@ async function universalReviewRequest(req:Request,env:Env){
  const {decideReviewItem,listReviewQueue}=await import("../../../database/universal/review-service.mjs");
  const authorize=async()=>canPerformUniversalReviewAction(actor,action);
  if(b.action==="list"){
+  await ensureUniversalReviewSchema(env.CONTENT_DB);
   const status=String(b.status||"open"),limit=Math.max(1,Math.min(100,Number(b.limit)||50)),after=b.after?String(b.after):null;
   const items=await listReviewQueue(env.CONTENT_DB,{authorize,status,limit,after});
-  const count=await env.CONTENT_DB.prepare("SELECT COUNT(*) AS total FROM universal_review_queue WHERE status=?").bind(status).first<any>();
-  return respond(req,{success:true,items,nextCursor:items.length===limit?items[items.length-1]?.id||null:null,total:Number(count?.total||0),statusStore:"Cloudflare D1 universal_review_queue",source:"cloudflare-d1"});
+  const [count,approvedByMe]=await Promise.all([
+   env.CONTENT_DB.prepare("SELECT COUNT(*) AS total FROM universal_review_queue WHERE status=?").bind(status).first<any>(),
+   env.CONTENT_DB.prepare("SELECT COUNT(*) AS total FROM universal_review_queue WHERE status='resolved' AND reviewer_id=?").bind(actor.uid).first<any>()
+  ]);
+  return respond(req,{success:true,items,nextCursor:items.length===limit?items[items.length-1]?.id||null:null,total:Number(count?.total||0),approvedByMe:Number(approvedByMe?.total||0),statusStore:"Cloudflare D1 universal_review_queue",source:"cloudflare-d1"});
  }
  if(b.action==="listPublished"){
   // Keep list reads lightweight: pending status writes are flushed by the
