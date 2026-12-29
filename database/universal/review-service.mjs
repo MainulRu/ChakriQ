@@ -61,12 +61,7 @@ export async function decideReviewItem(db,{authorize,id,decision,correctedQuesti
     // A matching canonical question may already exist under a legacy ID.
     // Resolve its real ID after the identity-hash upsert instead of failing
     // the entire approval on the UNIQUE(identity_hash) constraint.
-    const canonical=await db.prepare('SELECT id FROM universal_questions WHERE identity_hash=?').bind(
-      await digest(JSON.stringify([
-        String(correctedQuestion.question).normalize('NFKC').trim().replace(/\\s+/g,' ').toLowerCase(),
-        ['A','B','C','D'].map(k=>String(correctedQuestion.options[k]).normalize('NFKC').trim().replace(/\\s+/g,' ').toLowerCase()).sort()
-      ]))
-    ).first();
+    const canonical=await db.prepare('SELECT id FROM universal_questions WHERE identity_hash=?').bind(identityHash).first();
     if(canonical?.id)questionId=String(canonical.id);
   }
   return {id,status:decision==='approve'?'resolved':'dismissed',questionId};
