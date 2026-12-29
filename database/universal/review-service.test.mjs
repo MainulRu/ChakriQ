@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {listReviewQueue,decideReviewItem} from './review-service.mjs';
 
-function fakeDb({row={id:'r1',batch_id:'b1',question_id:null,payload_json:'{}',status:'open'}}={}){
+function fakeDb({row={id:'r1',batch_id:'b1',question_id:null,payload_json:'{}',status:'open'},canonicalId=null}={}){
   const calls=[];
-  return {calls,prepare(sql){return {sql,bind(...args){return {sql,args,first:async()=>row,all:async()=>({results:[{...row,source_ref_json:'{"file":"x.json"}',reasons_json:'["invalid_content"]'}]})}}}},async batch(items){calls.push(...items);return items.map(()=>({success:true,meta:{changes:1}}))}};
+  return {calls,prepare(sql){return {sql,bind(...args){return {sql,args,first:async()=>sql.includes('SELECT id FROM universal_questions')?(canonicalId?{id:canonicalId}:null):row,all:async()=>({results:[{...row,source_ref_json:'{"file":"x.json"}',reasons_json:'["invalid_content"]'}]})}}}},async batch(items){calls.push(...items);return items.map(()=>({success:true,meta:{changes:1}}))}};
 }
 const question={id:'q_fixed',question:'প্রশ্ন',options:{A:'ক',B:'খ',C:'গ',D:'ঘ'},answer:'A',subjectId:'bn'};
 
@@ -30,6 +30,13 @@ test('approval validates corrected question and writes isolated universal table'
   assert.equal(stored.status,'draft');
   assert.match(db.calls[1].sql,/UPDATE universal_review_queue/);
   assert.ok(db.calls.every(x=>!/content_questions|dashboard_question_items/.test(x.sql)));
+});
+
+test('approval reuses an existing canonical question when identity hash already exists',async()=>{
+  const db=fakeDb({canonicalId:'q_legacy_canonical'});
+  const result=await decideReviewItem(db,{authorize:()=>true,id:'r1',decision:'approve',correctedQuestion:question,reviewerId:'admin'});
+  assert.equal(result.questionId,'q_legacy_canonical');
+  assert.match(db.calls[0].sql,/ON CONFLICT\\(identity_hash\\) DO NOTHING/);
 });
 
 test('concurrent review decision that loses the open-status race is not reported as successful',async()=>{
