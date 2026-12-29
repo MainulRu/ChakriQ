@@ -1902,13 +1902,14 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="statusCounts"){
   const master=await readUniversalGitHubAdminSnapshot(env);
   if(master.sourceMissing||!Array.isArray(master.questions))throw new Error("GITHUB_ADMIN_QUESTION_SNAPSHOT_MISSING");
-  const statuses=await readUniversalQuestionStatusSnapshot();
+  const [statuses,deletions]=await Promise.all([readUniversalQuestionStatusSnapshot(),readUniversalQuestionDeletionSnapshot()]);
   const dataset={questions:(master.questions||[]).map((record:any)=>({...record}))};
   overlayUniversalQuestionStatuses(dataset,statuses);
-  const counts={draft:0,review:0,published:0,deleted:0};
+  const deletedIds=new Set((deletions.questionDeletions||[]).filter(item=>item.deleted===true).map(item=>String(item.id)));
+  const counts={draft:0,review:0,published:0,deleted:deletedIds.size};
   for(const record of dataset.questions){
    const status=String(record.status||"draft");
-   if(record.deleted===true||status==="deleted"){counts.deleted++;continue}
+   if(deletedIds.has(String(record.id||"")))continue;
    if(status==="draft"||status==="review"||status==="published")counts[status]++;
   }
   return respond(req,{success:true,counts,total:counts.draft+counts.review,source:"GitHub Master JSON + Question Status JSON"});
@@ -1944,8 +1945,9 @@ async function universalReviewRequest(req:Request,env:Env){
   // Use the public GitHub status snapshot for this read-only Admin listing,
   // matching Draft listing behavior. Do not require the Worker write token for
   // a list request; all mutation paths still require GITHUB_TOKEN.
-  const statusSnapshot=b.verify===true?await readUniversalQuestionStatusSnapshotFromGitHub(env):await readUniversalQuestionStatusSnapshot();
+  const [statusSnapshot,deletionSnapshot]=await Promise.all([b.verify===true?readUniversalQuestionStatusSnapshotFromGitHub(env):readUniversalQuestionStatusSnapshot(),b.verify===true?readUniversalQuestionDeletionSnapshotFromGitHub(env):readUniversalQuestionDeletionSnapshot()]);
   const statusById=new Map((statusSnapshot.questionStatuses||[]).map(item=>[String(item.id),item]));
+  const deletedIds=new Set((deletionSnapshot.questionDeletions||[]).filter(item=>item.deleted===true).map(item=>String(item.id)));
   const items=(master.questions||[]).flatMap((record:any)=>{
    const id=String(record?.id||""),status=statusById.get(id);
    if(!id||!status||status.status!=="published"||deletedIds.has(id))return [];
