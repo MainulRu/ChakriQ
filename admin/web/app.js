@@ -1651,26 +1651,19 @@ async function loadUniversalDashboard(){
  await loadUniversalReview(true);
 }
 async function loadReviewSourceSummary(){
- const ids=["#reviewSourceRows","#reviewSourceUnique","#reviewSourceDuplicates","#reviewSourceCreated","#reviewSourceReview","#reviewSourceDeleted"];
+ const ids=["#reviewSourceRows","#reviewSourceUnique","#reviewSourceDuplicates","#reviewSourceCreated","#reviewSourceReview"];
  try{
-  const base="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/";
-  const [masterResponse,statusResponse,deletionResponse]=await Promise.all([
-   fetch(base+"universal_admin_questions.json",{cache:"no-store"}),
-   fetch(base+"universal_question_statuses.json",{cache:"no-store"}),
-   fetch(base+"universal_question_deletions.json",{cache:"no-store"})
-  ]);
-  if(!masterResponse.ok)throw Error("GitHub Master JSON পাওয়া যায়নি (HTTP "+masterResponse.status+")");
-  if(!statusResponse.ok)throw Error("GitHub Question Status JSON পাওয়া যায়নি (HTTP "+statusResponse.status+")");
-  if(!deletionResponse.ok)throw Error("GitHub Question Deletions JSON পাওয়া যায়নি (HTTP "+deletionResponse.status+")");
-  const [data,statusData,deletionData]=await Promise.all([masterResponse.json(),statusResponse.json(),deletionResponse.json()]);
-  if(!Array.isArray(data.questions)||!Array.isArray(data.reviewQueue)||!Array.isArray(statusData.questionStatuses)||!Array.isArray(deletionData.questionDeletions))throw Error("GitHub JSON-এর কাঠামো সঠিক নয়।");
+  const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_admin_questions.json";
+  const response=await fetch(url,{cache:"no-store"});
+  if(!response.ok)throw Error("GitHub Master JSON পাওয়া যায়নি (HTTP "+response.status+")");
+  const data=await response.json();
+  if(!Array.isArray(data.questions)||!Array.isArray(data.reviewQueue))throw Error("GitHub Master JSON-এর কাঠামো সঠিক নয়।");
   const unique=Number(data.uniqueQuestions??data.questions.length);
   const sourceRows=Number(data.source?.totalRows??data.sourceRows);
   const duplicates=Number(data.source?.merged??(sourceRows-unique-Number(data.source?.review??data.reviewQueue.length)));
   const created=Number(data.source?.created??unique);
   const review=Number(data.source?.review??data.reviewQueue.length);
-  const deleted=deletionData.questionDeletions.filter(item=>item?.deleted===true).length;
-  const values=[sourceRows,unique,duplicates,created,review,deleted];
+  const values=[sourceRows,unique,duplicates,created,review];
   if(values.some(value=>!Number.isFinite(value)||value<0))throw Error("Source Summary-এর কোনো সংখ্যা সঠিক নয়।");
   ids.forEach((selector,index)=>{const el=$(selector);if(el)el.textContent=values[index].toLocaleString("bn-BD")});
  }catch(error){
