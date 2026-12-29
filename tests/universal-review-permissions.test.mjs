@@ -16,7 +16,7 @@ test("super admin can perform all supported review and sync actions", () => {
   const actor = { role: "super_admin", admin: true };
   for (const action of [
     "list", "listDrafts", "updateDraft", "decide", "verifyDraft",
-    "verifyPublished", "setStatus", "publishDraft", "deleteDraft",
+    "verifyPublished", "setStatus", "publishDraft", "deleteDraft", "deletePublishedBulk",
     "backfillStatusStore", "statusStoreDiagnostics", "retryStatusMirror", "retryGitHubSync",
     "retryFirebaseSync"
   ]) assert.equal(canPerformUniversalReviewAction(actor, action), true);
@@ -26,7 +26,7 @@ test("admin gets explicit content-management permissions but not system sync con
   const actor = { role: "admin", admin: true };
   for (const action of [
     "list", "listDrafts", "updateDraft", "decide", "verifyDraft",
-    "verifyPublished", "setStatus", "publishDraft", "deleteDraft"
+    "verifyPublished", "setStatus", "publishDraft", "deleteDraft", "deletePublishedBulk"
   ]) assert.equal(canPerformUniversalReviewAction(actor, action), true);
   for (const action of [
     "backfillStatusStore", "retryStatusMirror", "retryGitHubSync",
@@ -38,7 +38,7 @@ test("moderator is limited to review and verification actions", () => {
   const actor = { role: "moderator", admin: false };
   for (const action of ["list", "listDrafts", "decide", "verifyDraft", "verifyPublished", "setStatus"])
     assert.equal(canPerformUniversalReviewAction(actor, action), true);
-  for (const action of ["updateDraft", "publishDraft", "deleteDraft", "retryStatusMirror"])
+  for (const action of ["updateDraft", "publishDraft", "deleteDraft", "deletePublishedBulk", "retryStatusMirror"])
     assert.equal(canPerformUniversalReviewAction(actor, action), false);
 });
 
@@ -48,6 +48,7 @@ test("question editor can read drafts and edit, but cannot verify or publish", (
   assert.equal(canPerformUniversalReviewAction(actor, "updateDraft"), true);
   assert.equal(canPerformUniversalReviewAction(actor, "verifyDraft"), false);
   assert.equal(canPerformUniversalReviewAction(actor, "publishDraft"), false);
+  assert.equal(canPerformUniversalReviewAction(actor, "deletePublishedBulk"), false);
 });
 
 test("unknown roles and non-admin legacy actors are denied", () => {

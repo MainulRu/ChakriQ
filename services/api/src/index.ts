@@ -1341,7 +1341,7 @@ let universalQuestionStatusCache:{expiresAt:number;snapshot:UniversalQuestionSta
 async function readUniversalQuestionStatusSnapshot():Promise<UniversalQuestionStatusSnapshot>{
  const now=Date.now();
  if(universalQuestionStatusCache&&universalQuestionStatusCache.expiresAt>now)return universalQuestionStatusCache.snapshot;
- const response=await fetch("https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_question_statuses.json",{headers:{"cache-control":"no-cache"}});
+ const response=await fetch("https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_question_statuses.json?v="+Date.now(),{headers:{"cache-control":"no-cache"}});
  if(response.status===404)return {schemaVersion:1,updatedAt:"",questionStatuses:[]};
  if(!response.ok)throw new Error("GITHUB_QUESTION_STATUS_SNAPSHOT_READ_FAILED:"+response.status);
  const snapshot=await response.json() as UniversalQuestionStatusSnapshot;
@@ -1823,7 +1823,7 @@ async function universalReviewRequest(req:Request,env:Env){
  const b=await body(req);
  const action=String(b.action||"");
  if(!canPerformUniversalReviewAction(actor,action))return respond(req,{success:false,message:"এই কাজটি করার জন্য আপনার নির্দিষ্ট Role Permission নেই।"},403);
- if(!["list","listPublished","decide","listDrafts","backfillStatusStore","setStatus","syncStatus","retryStatusMirror","retryGitHubSync","retryFirebaseSync","retryReviewGitHubSync","updateDraft","deleteDraft","verifyDraft","verifyPublished","publishDraft","createPublished","updatePublished","reviewPublished","deletePublished"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
+ if(!["list","listPublished","decide","listDrafts","backfillStatusStore","setStatus","syncStatus","retryStatusMirror","retryGitHubSync","retryFirebaseSync","retryReviewGitHubSync","updateDraft","deleteDraft","verifyDraft","verifyPublished","publishDraft","createPublished","updatePublished","reviewPublished","deletePublished","deletePublishedBulk"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
  const {decideReviewItem}=await import("../../../database/universal/review-service.mjs");
  const authorize=async()=>canPerformUniversalReviewAction(actor,action);
  if(b.action==="list"){
@@ -1901,6 +1901,78 @@ async function universalReviewRequest(req:Request,env:Env){
   const items=source.map((row:any)=>({id:row.id,payload:typeof row.payload_json==="string"?JSON.parse(row.payload_json):row.payload,status:row.status,updatedAt:row.updated_at||row.updatedAt,updatedBy:row.updatedBy||"github-backfill",version:Number(row.version)||1}));
   const imported=await universalStatusCall(env,"/import","POST",{items,complete,advanceCursor:true});
   return respond(req,{success:true,...imported,processed:source.length,nextCursor:source.length===limit?source[source.length-1].id:null,backfillComplete:complete,source:sourceName});
+ }
+ if(action==="deletePublishedBulk"){
+  if(!env.GITHUB_TOKEN)return respond(req,{success:false,message:"GitHub Status Store unavailable"},503);
+  const ids=[...new Set((Array.isArray(b.ids)?b.ids:[]).map((value:any)=>String(value||"").trim()))];
+  if(!ids.length||ids.length>200||ids.some((id:string)=>!/^q_[a-f0-9]{64}$/.test(id)))return respond(req,{success:false,message:"Bulk delete-এর প্রশ্ন ID সঠিক নয় (সর্বোচ্চ ২০০টি)।"},400);
+  const api="https://api.github.com",repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/universal_question_statuses.json";
+  const headers={authorization:"Bearer "+env.GITHUB_TOKEN,accept:"application/vnd.github+json","content-type":"application/json","x-github-api-version":"2022-11-28","user-agent":"ChakriQ-Bulk-Delete"};
+  let updatedIds:string[]=[],alreadyDeletedIds:string[]=[],verifiedSnapshot:UniversalQuestionStatusSnapshot|null=null;
+  try{
+   for(let attempt=0;attempt<3;attempt++){
+    const get=await fetch(api+"/repos/"+repo+"/contents/"+path+"?ref=main",{headers});
+    if(!get.ok)throw new Error("GITHUB_STATUS_READ_FAILED:"+get.status);
+    const file=await get.json() as any;
+    if(!file.sha)throw new Error("GITHUB_STATUS_FILE_SHA_MISSING");
+    let encoded=String(file.content||"");
+    if(!encoded.trim()){
+     const blobResponse=await fetch(api+"/repos/"+repo+"/git/blobs/"+file.sha,{headers});
+     if(!blobResponse.ok)throw new Error("GITHUB_STATUS_BLOB_READ_FAILED:"+blobResponse.status);
+     const blob=await blobResponse.json() as any;
+     if(blob.encoding!=="base64"||typeof blob.content!=="string")throw new Error("GITHUB_STATUS_BLOB_INVALID");
+     encoded=blob.content;
+    }
+    const bytes=Uint8Array.from(atob(encoded.replace(/\s/g,"")),c=>c.charCodeAt(0));
+    const snapshot=JSON.parse(new TextDecoder().decode(bytes)) as UniversalQuestionStatusSnapshot;
+    if(!snapshot||snapshot.schemaVersion!==1||!Array.isArray(snapshot.questionStatuses))throw new Error("GITHUB_STATUS_SNAPSHOT_INVALID");
+    const byId=new Map(snapshot.questionStatuses.map(item=>[String(item.id),item]));
+    const missing=ids.filter((id:string)=>!byId.has(id));
+    const invalid=ids.filter((id:string)=>{const item=byId.get(id);return !!item&&item.status!=="published"&&item.status!=="deleted"});
+    if(missing.length||invalid.length)return respond(req,{success:false,message:"সব নির্বাচিত প্রশ্নের Published status পাওয়া যায়নি; কোনো প্রশ্ন পরিবর্তন করা হয়নি।",missingIds:missing,invalidStatusIds:invalid},409);
+    const now=new Date().toISOString();
+    updatedIds=[];alreadyDeletedIds=[];
+    for(const id of ids){
+     const prior=byId.get(id)!;
+     if(prior.status==="deleted"&&prior.deleted===true){alreadyDeletedIds.push(id);continue}
+     byId.set(id,{...prior,id,status:"deleted",version:Number(prior.version||0)+1,updatedAt:now,updatedBy:actor.uid,deleted:true});updatedIds.push(id);
+    }
+    if(!updatedIds.length){verifiedSnapshot=snapshot;break}
+    snapshot.questionStatuses=[...byId.values()].sort((a,b)=>String(a.id).localeCompare(String(b.id)));
+    snapshot.updatedAt=now;
+    const content=JSON.stringify(snapshot)+"\n",contentBytes=new TextEncoder().encode(content);
+    let binary="";for(const byte of contentBytes)binary+=String.fromCharCode(byte);
+    const put=await fetch(api+"/repos/"+repo+"/contents/"+path,{method:"PUT",headers,body:JSON.stringify({message:"Bulk delete published Universal MCQs in GitHub status snapshot",content:btoa(binary),sha:file.sha,branch:"main"})});
+    if(!put.ok){
+     const detail=(await put.text()).slice(0,300);
+     if((put.status===409||put.status===422)&&attempt<2)continue;
+     throw new Error("GITHUB_STATUS_WRITE_FAILED:"+put.status+":"+detail);
+    }
+    verifiedSnapshot=await readUniversalQuestionStatusSnapshotFromGitHub(env);
+    const statusById=new Map(verifiedSnapshot.questionStatuses.map(item=>[String(item.id),item]));
+    const notDeleted=ids.filter((id:string)=>{const item=statusById.get(id);return !item||item.status!=="deleted"||item.deleted!==true});
+    if(notDeleted.length)throw new Error("GITHUB_BULK_DELETE_VERIFY_FAILED:"+notDeleted.length);
+    break;
+   }
+   if(!verifiedSnapshot)throw new Error("GITHUB_BULK_DELETE_RETRY_EXHAUSTED");
+   const finalById=new Map(verifiedSnapshot.questionStatuses.map(item=>[String(item.id),item]));
+   const notDeleted=ids.filter((id:string)=>{const item=finalById.get(id);return !item||item.status!=="deleted"||item.deleted!==true});
+   if(notDeleted.length)throw new Error("GITHUB_BULK_DELETE_VERIFY_FAILED:"+notDeleted.length);
+   universalQuestionStatusCache=null;universalAdminSnapshotCache=null;universalAdminShardCache.clear();cachedBcsUniversalIndex=null;
+   let statusStoreSync="synced";
+   if(env.UNIVERSAL_STATUS){
+    for(const id of ids){
+     try{
+      const current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
+      if(current.record&&!current.record.deleted)await universalStatusCall(env,"/delete","POST",{id,mutationId:crypto.randomUUID(),expectedVersion:Number(current.record.version||0),updatedBy:actor.uid,syncD1:false,syncGitHub:false,syncFirebase:false});
+     }catch(error){statusStoreSync="pending";console.error("Bulk published delete status-store reconciliation",id,error)}
+    }
+   }else statusStoreSync="unavailable";
+   return respond(req,{success:true,status:"deleted",requested:ids.length,deletedIds:ids,updatedCount:updatedIds.length,alreadyDeletedCount:alreadyDeletedIds.length,statusStoreSync,githubSync:"synced",d1Sync:"disabled"});
+  }catch(error){
+   console.error("Verified bulk published delete failed",error);
+   return respond(req,{success:false,message:"GitHub bulk delete/যাচাই ব্যর্থ: "+(error instanceof Error?error.message:String(error))},503);
+  }
  }
  if(["createPublished","updatePublished","reviewPublished","deletePublished"].includes(action)){
   if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"GitHub Status Store unavailable"},503);

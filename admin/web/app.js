@@ -629,33 +629,30 @@ $("#questionEditForm")?.addEventListener("submit",async e=>{
  finally{button.disabled=false;button.textContent="পরিবর্তন সংরক্ষণ"}
 });
 async function bulkDeleteAllQuestions(button,box){
- let deleted=0,failed=[],ids=[];
+ let deleted=0,ids=[];
  const progress=(label)=>{button.textContent=label+" "+deleted.toLocaleString("bn-BD")+"/"+ids.length.toLocaleString("bn-BD")};
  try{
   if(!reviewPermissions().canDelete)throw Error("ফিল্টারের প্রশ্ন মুছে ফেলার অনুমতি শুধু Admin/Super Admin-এর আছে।");
   ids=[...new Set([...box.querySelectorAll(".cq-bank-mcq:not([hidden])")].map(card=>card.dataset.prevCard).filter(Boolean))];
   if(!ids.length)throw Error("বর্তমান ফিল্টারে মুছে ফেলার মতো কোনো প্রশ্ন নেই।");
+  if(ids.length>200)throw Error("একবারে সর্বোচ্চ ২০০টি MCQ মুছতে পারবেন। আরও বেশি হলে ফিল্টার ছোট করুন।");
   if(ids.some(id=>!/^universal:q_[a-f0-9]{64}$/.test(id)))throw Error("এই তালিকায় non-Universal প্রশ্ন আছে। নিরাপত্তার জন্য Bulk Delete বন্ধ রাখা হয়েছে।");
-  if(!confirm("বর্তমান ফিল্টারের "+ids.length.toLocaleString("bn-BD")+"টি প্রকাশিত Universal MCQ মুছবেন? শুধু নির্বাচিত প্রশ্নের প্রকাশিত status পরিবর্তন হবে।"))return;
+  if(!confirm("বর্তমান ফিল্টারের "+ids.length.toLocaleString("bn-BD")+"টি প্রকাশিত Universal MCQ মুছবেন? মূল প্রশ্নের তথ্য অক্ষত থাকবে; শুধু Published status পরিবর্তন হবে।"))return;
   if(prompt("নিশ্চিত করতে DELETE লিখুন।")!=="DELETE")return;
-  button.disabled=true;progress("মুছে ফেলা হচ্ছে…");
-  for(const cardId of ids){
-   const id=cardId.slice("universal:".length);
-   try{
-    const result=await universalReviewApi({action:"deletePublished",id});
-    if(result.id!==id||result.status!=="deleted"||result.githubSync!=="synced")throw Error("GitHub status নিশ্চিত হয়নি");
-    deleted++;
-   }catch(error){failed.push({id,error:error.message});}
-   progress("GitHub API সফল…");
-  }
+  button.disabled=true;progress("GitHub-এ একসঙ্গে মুছে ফেলা হচ্ছে…");
+  const result=await universalReviewApi({action:"deletePublishedBulk",ids:ids.map(cardId=>cardId.slice("universal:".length))});
+  if(result?.success!==true||result.status!=="deleted"||!Array.isArray(result.deletedIds))throw Error(result?.message||"GitHub bulk delete নিশ্চিত হয়নি।");
+  const deletedSet=new Set(result.deletedIds);
+  deleted=ids.filter(cardId=>deletedSet.has(cardId.slice("universal:".length))).length;
+  if(deleted!==ids.length)throw Error("GitHub-এ "+deleted+"/"+ids.length+"টি প্রশ্নের status-ই নিশ্চিত হয়েছে।");
+  progress("GitHub status যাচাই হচ্ছে…");
   let reloadError=null;
-  try{if(!await loadAdminPreviousQuestions())reloadError="GitHub যাচাইকৃত তালিকা লোড হয়নি।";}catch(error){reloadError=error.message;}
+  try{if(!await loadAdminPreviousQuestions())reloadError="GitHub যাচাইকৃত তালিকা লোড হয়নি।"}catch(error){reloadError=error.message}
   const remaining=previousQuestionCache.filter(q=>ids.includes(q.id));
-  const verified=ids.length-remaining.length;
-  if(failed.length||remaining.length||reloadError){
-   alert("API সফল: "+deleted+"/"+ids.length+"\nGitHub তালিকায় অনুপস্থিত: "+(reloadError?"যাচাই হয়নি":verified)+"\nব্যর্থ: "+failed.length+(failed.length?"\n"+failed.slice(0,5).map(x=>x.id+": "+x.error).join("\n"):"")+(reloadError?"\nতালিকা পুনরায় লোড ব্যর্থ: "+reloadError:"")+(remaining.length?"\nতালিকায় এখনও "+remaining.length+"টি আছে।":""));
+  if(reloadError||remaining.length){
+   alert("GitHub status সফল: "+deleted+"/"+ids.length+"\nতালিকায় অনুপস্থিত: "+(reloadError?"যাচাই হয়নি":ids.length-remaining.length)+"\nএখনও তালিকায় আছে: "+remaining.length+(reloadError?"\nপুনরায় লোড ব্যর্থ: "+reloadError:""));
   }else{
-   alert("GitHub তালিকা যাচাই সম্পন্ন: নির্বাচিত "+ids.length.toLocaleString("bn-BD")+"টি প্রশ্ন আর Published তালিকায় নেই।");
+   alert("GitHub যাচাই সম্পন্ন: নির্বাচিত "+ids.length.toLocaleString("bn-BD")+"টি MCQ Published তালিকা থেকে বাদ গেছে।\nমূল MCQ ডেটা মুছে ফেলা হয়নি।");
   }
  }catch(error){alert("Bulk Delete সম্পন্ন হয়নি: "+error.message);}
  finally{button.disabled=false;button.textContent="ফিল্টারের MCQ মুছুন";}
