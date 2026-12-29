@@ -51,11 +51,23 @@ export async function decideReviewItem(db,{authorize,id,decision,correctedQuesti
     statements.push(db.prepare(`INSERT INTO universal_questions(id,identity_hash,payload_json,status,created_at,updated_at)
       SELECT ?,?,?, 'draft',?,? WHERE EXISTS(
         SELECT 1 FROM universal_review_queue WHERE id=? AND status='open'
-      ) ON CONFLICT(id) DO NOTHING`).bind(record.id,identityHash,JSON.stringify(record),now,now,id));
+      ) ON CONFLICT(identity_hash) DO NOTHING`).bind(record.id,identityHash,JSON.stringify(record),now,now,id));
   }
   statements.push(db.prepare(`UPDATE universal_review_queue SET status=?,updated_at=? WHERE id=? AND status='open'`).bind(decision==='approve'?'resolved':'dismissed',now,id));
   const results=await db.batch(statements);
   const decisionResult=results?.[statements.length-1];
   if(!Number(decisionResult?.meta?.changes||0))throw new Error('Review item is missing or no longer open');
+  if(decision==='approve'){
+    // A matching canonical question may already exist under a legacy ID.
+    // Resolve its real ID after the identity-hash upsert instead of failing
+    // the entire approval on the UNIQUE(identity_hash) constraint.
+    const canonical=await db.prepare('SELECT id FROM universal_questions WHERE identity_hash=?').bind(
+      await digest(JSON.stringify([
+        String(correctedQuestion.question).normalize('NFKC').trim().replace(/\\s+/g,' ').toLowerCase(),
+        ['A','B','C','D'].map(k=>String(correctedQuestion.options[k]).normalize('NFKC').trim().replace(/\\s+/g,' ').toLowerCase()).sort()
+      ]))
+    ).first();
+    if(canonical?.id)questionId=String(canonical.id);
+  }
   return {id,status:decision==='approve'?'resolved':'dismissed',questionId};
 }
