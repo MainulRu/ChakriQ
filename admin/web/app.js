@@ -764,6 +764,9 @@ async function loadAdminPreviousQuestions(){
   });
   previousQuestionCache=universalRows;
   renderAdminPreviousQuestions();
+  const conflicts=Number(data?.diagnostics?.deletedPublishedCount||0);
+  const summary=$("#previousQuestionSummary");
+  if(summary&&conflicts>0)summary.textContent+=" · সতর্কতা: "+conflicts.toLocaleString("bn-BD")+"টি Published প্রশ্ন Deletion Registry-তে আছে; তাই তালিকায় দেখানো হয়নি।";
   return true;
  }catch(e){
   previousQuestionCache=[];
