@@ -159,7 +159,9 @@ async function renderSubjects(){
   all.forEach(q=>{
    const appearances=questionExamAppearances(q);
    const examList=appearances.length?appearances:[{name:"অন্যান্য প্রকাশিত প্রশ্ন"}];
-   examList.forEach(e=>{
+   // Latest exam cards represent the exam selected during publication, not every historical appearance.
+   const publishedExam=q.publishedExam?.name?q.publishedExam:null;
+   (publishedExam?[publishedExam]:[]).forEach(e=>{
     const examCategory=e.categoryId||q.examCategory||"other";const ek=[examCategory,e.name||"নামহীন পরীক্ষা",e.year||"",e.stage||"",e.set||""].join("|");
     if(!byExam.has(ek))byExam.set(ek,{key:ek,exam:e,categoryId:examCategory,questions:[]});
     if(!byExam.get(ek).questions.some(x=>x.id===q.id))byExam.get(ek).questions.push(q);
