@@ -771,16 +771,8 @@ async function loadAdminPreviousQuestions(){
    const exam=publishedExam;
    return {id:"universal:"+item.id,universalId:item.id,_source:"universal",status:"published",questionText:String(p.question||p.questionText||""),options:p.options||{},questionImages:Array.isArray(p.questionImages)?p.questionImages:[],explanationImages:Array.isArray(p.explanationImages)?p.explanationImages:[],subject:String(p.subjectBn||p.subjectName||p.subject||source.sourceSubjectBn||p.subjectId||"বিষয় নেই"),subjectId:String(p.subjectId||""),chapter:String(p.chapterName||p.chapter||""),topic:String(p.topicName||p.topic||""),topicId:String(p.topicId||""),subtopicId:String(p.subtopicId||""),explanation:String(p.explanation||p.solve_note||""),publishedExam,examAppearances:appearances,exam,examCategory:publishedExam?.categoryId||"other",answer:String(p.answer||""),sourceMetadata:source,universalStatusSource:item.source||"GitHub Master Dataset"};
   });
-  // Build the set of exams that have at least one Published MCQ.
-  // An exam listed only in payload.examHistory is not enough to appear in
-  // Published MCQ history; it must also exist as a publishedExam status.
-  const publishedExamIdentity=e=>[
-   e?.categoryId||"other",e?.name||"",String(e?.year||""),e?.stage||"প্রিলিমিনারি",e?.set||""
-  ].map(value=>String(value).trim().toLocaleLowerCase().replace(/\s+/g," ")).join("|");
-  const publishedExamKeys=new Set(universalRows.filter(q=>q.publishedExam).map(q=>publishedExamIdentity(q.publishedExam)));
-  universalRows.forEach(q=>{
-   q.examAppearances=q.examAppearances.filter(e=>publishedExamKeys.has(publishedExamIdentity(e)));
-  });
+  // Each published question belongs to every exam in its recorded history.
+  // The primary publication exam is also included for legacy records.
   previousQuestionCache=universalRows;
   renderAdminPreviousQuestions();
   const conflicts=Number(data?.diagnostics?.deletedPublishedCount||0);
@@ -827,7 +819,7 @@ function adminFormatMathHTML(value){
 }
 function adminDisplayExamName(e){const raw=String(e?.name||"").trim();const m=raw.match(/^([0-9০-৯]+)(?:st|nd|rd|th|তম)?\s*(?:BCS|বিসিএস)$/i);return m?m[1].replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)])+"তম BCS":raw}
 function adminExamText(e){return [adminDisplayExamName(e)||"নাম উল্লেখ নেই",e.year||"",e.stage||""].filter(Boolean).join(" - ").replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)])}
-function adminQuestionAppearances(q){const a=[...(Array.isArray(q.examAppearances)?q.examAppearances:[]),...(q.exam?[q.exam]:[])],seen=new Set();return a.filter(e=>{const k=adminExamText(e).replace(/[০-৯]/g,d=>String("০১২৩৪৫৬৭৮৯".indexOf(d))).trim().toLocaleLowerCase().replace(/\s+/g," ");if(seen.has(k))return false;seen.add(k);return true})}
+function adminQuestionAppearances(q){const a=[...(Array.isArray(q.examAppearances)?q.examAppearances:[]),...(q.publishedExam?[q.publishedExam]:[]),...(q.exam?[q.exam]:[])],seen=new Set();return a.filter(e=>{const k=adminExamText(e).replace(/[০-৯]/g,d=>String("০১২৩৪৫৬৭৮৯".indexOf(d))).trim().toLocaleLowerCase().replace(/\s+/g," ");if(seen.has(k))return false;seen.add(k);return true})}
 function adminQuestionInstitution(q,e){
  const base=String(e?.categoryId||q.examCategory||"").toLowerCase(),txt=[e?.name,e?.stage,q.examName].filter(Boolean).join(" ").toLowerCase();
  if((base==="bcs"||/bcs|বিসিএস/.test(txt))&&/written|লিখিত/.test(String(e?.stage||txt).toLowerCase()))return "bcs_written";
@@ -844,7 +836,7 @@ function renderAdminQuestionBankLayout(){
  const host=$("#previousBankDashboard");if(!host)return;
  const all=previousQuestionCache,examMap=new Map(),instMap=new Map(),subjectMap=new Map(),chapterMap=new Map();
  all.forEach(q=>{
-  const examList=q.publishedExam?[q.publishedExam]:[];
+  const examList=adminQuestionAppearances(q);
   examList.forEach(e=>{
    const category=e.categoryId||q.examCategory||"other",key=[category,e.name||"নামহীন পরীক্ষা",e.year||"",e.stage||"",e.set||""].join("|");
    if(!examMap.has(key))examMap.set(key,{exam:e,category,items:[]});
@@ -911,9 +903,9 @@ function refreshPreviousFilterPickers(){
 function refreshPreviousExamPicker(){refreshPreviousFilterPickers()}
 function populatePreviousSelectionFilters(){
  const definitions=[
-  ["previousInstitutionFilter",[...new Set(previousQuestionCache.filter(q=>q.publishedExam).map(q=>adminQuestionInstitution(q,q.publishedExam)))].sort((a,b)=>adminInstitutionOrder.indexOf(a)-adminInstitutionOrder.indexOf(b)).map(id=>[id,adminInstitutionLabels[id]||id]),"সব প্রতিষ্ঠান"],
-  ["previousExamFilter",[...new Map(previousQuestionCache.filter(q=>q.publishedExam).map(q=>[previousExamFilterKey(q,q.publishedExam),[previousExamFilterKey(q,q.publishedExam),adminExamText(q.publishedExam)]])).values()].sort((a,b)=>a[1].localeCompare(b[1],"bn",{numeric:true})),"সব পরীক্ষা"],
-  ["previousYearFilter",[...new Set(previousQuestionCache.filter(q=>q.publishedExam).map(q=>String(q.publishedExam.year||"")).filter(Boolean))].sort((a,b)=>Number(b)-Number(a)).map(y=>[y,y.replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)])]),"সব সাল"],
+  ["previousInstitutionFilter",[...new Set(previousQuestionCache.flatMap(q=>adminQuestionAppearances(q).map(e=>adminQuestionInstitution(q,e))))].sort((a,b)=>adminInstitutionOrder.indexOf(a)-adminInstitutionOrder.indexOf(b)).map(id=>[id,adminInstitutionLabels[id]||id]),"সব প্রতিষ্ঠান"],
+  ["previousExamFilter",[...new Map(previousQuestionCache.flatMap(q=>adminQuestionAppearances(q).map(e=>[previousExamFilterKey(q,e),[previousExamFilterKey(q,e),adminExamText(e)]]))).values()].sort((a,b)=>a[1].localeCompare(b[1],"bn",{numeric:true})),"সব পরীক্ষা"],
+  ["previousYearFilter",[...new Set(previousQuestionCache.flatMap(q=>adminQuestionAppearances(q).map(e=>String(e.year||""))).filter(Boolean))].sort((a,b)=>Number(b)-Number(a)).map(y=>[y,y.replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)])]),"সব সাল"],
   ["previousSubjectFilter",[...new Map(previousQuestionCache.map(q=>{const id=String(q.subjectId||q.subject||"unknown");return [id,[id,adminSubjectLabels[id]||q.subject||id]]})).values()].sort((a,b)=>a[1].localeCompare(b[1],"bn")),"সব বিষয়"],
   ["previousChapterFilter",[...new Set(previousQuestionCache.map(q=>String(q.chapter||"")).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"bn")).map(x=>[x,x]),"সব অধ্যায়"]
  ];
@@ -980,8 +972,8 @@ function renderAdminPreviousQuestions(){
  populatePreviousSelectionFilters();
  const institution=$("#previousInstitutionFilter")?.value||"",exam=$("#previousExamFilter")?.value||"",year=$("#previousYearFilter")?.value||"",subject=$("#previousSubjectFilter")?.value||"",chapter=$("#previousChapterFilter")?.value||"",term=clean($("#previousQuestionSearch")?.value||"").toLocaleLowerCase();
  const rows=previousQuestionCache.filter(q=>{
-  const appearances=adminQuestionAppearances(q),institutionMatch=previousBankScope.type!=="institution"||(q.publishedExam&&adminQuestionInstitution(q,q.publishedExam)===previousBankScope.value),subjectMatch=previousBankScope.type!=="subject"||String(q.subjectId||q.subject||"")===previousBankScope.value,chapterMatch=previousBankScope.type!=="chapter"||(String(q.subjectId||q.subject||"")+"|"+String(q.chapter||""))===previousBankScope.value,examMatch=previousBankScope.type!=="exam"||(q.publishedExam&&[q.publishedExam.categoryId||"other",q.publishedExam.name||"",q.publishedExam.year||"",q.publishedExam.stage||"",q.publishedExam.set||""].join("|").toLocaleLowerCase()===previousBankScope.value);
-  const appearancesMatch=(!institution||(q.publishedExam&&adminQuestionInstitution(q,q.publishedExam)===institution))&&(!exam||(q.publishedExam&&previousExamFilterKey(q,q.publishedExam)===exam))&&(!year||(q.publishedExam&&String(q.publishedExam.year||"")===year));
+  const appearances=adminQuestionAppearances(q),scopeExamKey=e=>[e.categoryId||"other",e.name||"",e.year||"",e.stage||"",e.set||""].join("|").toLocaleLowerCase(),institutionMatch=previousBankScope.type!=="institution"||appearances.some(e=>adminQuestionInstitution(q,e)===previousBankScope.value),subjectMatch=previousBankScope.type!=="subject"||String(q.subjectId||q.subject||"")===previousBankScope.value,chapterMatch=previousBankScope.type!=="chapter"||(String(q.subjectId||q.subject||"")+"|"+String(q.chapter||""))===previousBankScope.value,examMatch=previousBankScope.type!=="exam"||appearances.some(e=>scopeExamKey(e)===previousBankScope.value);
+  const appearancesMatch=(!institution&&!exam&&!year)||appearances.some(e=>(!institution||adminQuestionInstitution(q,e)===institution)&&(!exam||previousExamFilterKey(q,e)===exam)&&(!year||String(e.year||"")===year));
   const subjectFilterMatch=!subject||String(q.subjectId||q.subject||"")===subject;
   const chapterFilterMatch=!chapter||String(q.chapter||"")===chapter;
   const selectedScope=previousBankScope.type!=="none"||!!institution||!!exam||!!year||!!subject||!!chapter||!!term;
@@ -990,7 +982,7 @@ function renderAdminPreviousQuestions(){
  const groupsMap=new Map();
  rows.forEach(q=>{const key=previousExamKey(q);if(!groupsMap.has(key))groupsMap.set(key,{key,exam:q.exam||{},items:[]});groupsMap.get(key).items.push(q)});
  previousExamGroups=[...groupsMap.values()];
- const summary=$("#previousQuestionSummary");if(summary)summary.textContent=previousQuestionCache.length.toLocaleString("bn-BD")+"টি প্রকাশিত প্রশ্ন · "+new Set(previousQuestionCache.map(previousExamKey)).size.toLocaleString("bn-BD")+"টি পরীক্ষার সেট · ফিল্টারে "+rows.length.toLocaleString("bn-BD")+"টি প্রশ্ন / "+previousExamGroups.length.toLocaleString("bn-BD")+"টি সেট";
+ const summary=$("#previousQuestionSummary");if(summary)summary.textContent=previousQuestionCache.length.toLocaleString("bn-BD")+"টি প্রকাশিত প্রশ্ন · "+new Set(previousQuestionCache.flatMap(q=>adminQuestionAppearances(q).map(e=>previousExamFilterKey(q,e)))).size.toLocaleString("bn-BD")+"টি পরীক্ষার সেট · ফিল্টারে "+rows.length.toLocaleString("bn-BD")+"টি প্রশ্ন / "+previousExamGroups.length.toLocaleString("bn-BD")+"টি সেট";
  const optionLabels={A:"ক",B:"খ",C:"গ",D:"ঘ"};
  const permissions=reviewPermissions();
  const readKey="chakriq-read-questions";let readSet=new Set();try{readSet=new Set(JSON.parse(localStorage.getItem(readKey)||"[]"))}catch(_){}
