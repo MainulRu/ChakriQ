@@ -103,6 +103,24 @@ test("Published canonical MCQs retain all exam appearances including source and 
   assert.equal(row.questionNumber, "51");
 });
 
+test("Shared instructions with different choices remain separate MCQs", () => {
+  const rows = [
+    { id: "q21", subjectId: "en", question: "Choose the correct sentence.", examAppearances: [{ name: "10th BCS" }] },
+    { id: "q22", subjectId: "en", question: "Choose the correct sentence.", examAppearances: [{ name: "10th BCS" }] },
+    { id: "q23", subjectId: "en", question: "Choose the correct sentence.", examAppearances: [{ name: "10th BCS" }] },
+    { id: "q12", subjectId: "en", question: "Choose the correct sentence!", examAppearances: [{ name: "12th BCS" }] }
+  ];
+  const payloads = new Map([
+    ["q21", { options: { A: "a", B: "b", C: "c", D: "d" } }],
+    ["q22", { options: { A: "e", B: "f", C: "g", D: "h" } }],
+    ["q23", { options: { A: "i", B: "j", C: "k", D: "l" } }],
+    ["q12", { options: { A: "d", B: "c", C: "b", D: "a" } }]
+  ]);
+  const result = mergePublishedDuplicateExamHistory(rows, payloads);
+  assert.equal(result.length, 3);
+  assert.deepEqual(result[0].examAppearances.map(item => item.name), ["12th BCS", "10th BCS"]);
+});
+
 test("Merged published MCQ history deduplicates the same exam despite different appearance IDs", () => {
   const rows = [
     { id: "q10", subjectId: "en", question: "Choose the correct sentence.", examAppearances: [{ appearanceId: "legacy-12-a", categoryId: "bcs", name: "12th BCS", year: "1991", stage: "প্রিলিমিনারি", set: "সুরমা", questionNumber: "18" }] },
