@@ -767,7 +767,7 @@ async function loadAdminPreviousQuestions(){
   // An exam listed only in payload.examHistory is not enough to appear in
   // Published MCQ history; it must also exist as a publishedExam status.
   const publishedExamIdentity=e=>[
-   e?.categoryId||"other",e?.name||"",String(e?.year||""),e?.stage||"",e?.set||""
+   e?.categoryId||"other",e?.name||"",String(e?.year||""),e?.stage||"প্রিলিমিনারি",e?.set||""
   ].map(value=>String(value).trim().toLocaleLowerCase().replace(/\s+/g," ")).join("|");
   const publishedExamKeys=new Set(universalRows.filter(q=>q.publishedExam).map(q=>publishedExamIdentity(q.publishedExam)));
   universalRows.forEach(q=>{
