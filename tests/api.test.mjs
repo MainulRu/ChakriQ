@@ -228,18 +228,17 @@ test("Published MCQs with different question text remain separate even when opti
   assert.equal(result.length, 2);
 });
 
-test("Published MCQs without publishedExam metadata retain only their canonical source exam", () => {
+test("Published MCQs without publication metadata do not expose ambiguous exam history", () => {
   const row = {
     examAppearances: [
-      { name: "12nd BCS", year: "1991", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs", questionNumber: "62" },
+      { name: "12th BCS", year: "1991", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs", questionNumber: "62" },
       { name: "30th BCS", year: "2010", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs", questionNumber: "55" }
     ],
     examCategory: "bcs"
   };
-  filterPublishedExamAppearances(row, null, { sourceExamTitle: "12nd BCS" });
-  assert.deepEqual(row.examAppearances.map(item => item.name), ["12nd BCS"]);
-  assert.equal(row.exam.name, "12nd BCS");
-  assert.equal(row.questionNumber, "62");
+  filterPublishedExamAppearances(row, null, { sourceExamTitle: "12th BCS" });
+  assert.deepEqual(row.examAppearances, []);
+  assert.equal(row.exam, null);
 });
 
 test("Legacy published MCQs without exam metadata retain a single unambiguous appearance", () => {
