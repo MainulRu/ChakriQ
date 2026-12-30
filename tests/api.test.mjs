@@ -133,16 +133,27 @@ test("Published duplicate MCQs differing only by question punctuation share exam
   assert.deepEqual(result[0].examAppearances.map(item => item.name), ["12nd BCS", "10th BCS"]);
 });
 
-test("Published MCQs with the same question stem but different options remain separate", () => {
+test("Published MCQs with the same question stem are common even when options and answers differ", () => {
   const rows = [
     { id: "q10", subjectId: "en", question: "Choose the correct sentence.", examAppearances: [{ appearanceId: "10th", name: "10th BCS" }] },
     { id: "q12", subjectId: "en", question: "Choose the correct sentence.", examAppearances: [{ appearanceId: "12th", name: "12th BCS" }] }
   ];
   const payloads = new Map([
     ["q10", { options: { A: "I asked Javed had he passed", B: "I asked Javed if he had passed", C: "I asked Javed if you had passed", D: "I asked Javed that had he passed" }, answer: "B" }],
-    ["q12", { options: { A: "A few of the three boys got a prize", B: "Each of the three boys got a prize", C: "Every of the three boys got a prize", D: "All of the three boys got a prize" }, answer: "B" }]
+    ["q12", { options: { A: "A few of the three boys got a prize", B: "Each of the three boys got a prize", C: "Every of the three boys got a prize", D: "All of the three boys got a prize" }, answer: "C" }]
   ]);
   const result = mergePublishedDuplicateExamHistory(rows, payloads);
+  assert.equal(result.length, 1);
+  assert.deepEqual(result[0].examAppearances.map(item => item.name).sort(), ["10th BCS", "12th BCS"]);
+  assert.equal(result[0].options, undefined);
+});
+
+test("Common-question matching stays within the same subject", () => {
+  const rows = [
+    { id: "q10", subjectId: "en", question: "Who wrote this book?", examAppearances: [{ name: "10th BCS" }] },
+    { id: "q12", subjectId: "gk", question: "Who wrote this book?", examAppearances: [{ name: "12th BCS" }] }
+  ];
+  const result = mergePublishedDuplicateExamHistory(rows, new Map());
   assert.equal(result.length, 2);
 });
 
