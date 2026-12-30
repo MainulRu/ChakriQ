@@ -165,7 +165,7 @@ test("Published duplicate MCQs differing only by question punctuation share exam
   assert.deepEqual(result[0].examAppearances.map(item => item.name), ["12nd BCS", "10th BCS"]);
 });
 
-test("Published MCQs with the same question stem are common even when options and answers differ", () => {
+test("Published MCQs with the same stem but different options remain separate", () => {
   const rows = [
     { id: "q10", subjectId: "en", question: "Choose the correct sentence.", examAppearances: [{ appearanceId: "10th", name: "10th BCS" }] },
     { id: "q12", subjectId: "en", question: "Choose the correct sentence.", examAppearances: [{ appearanceId: "12th", name: "12th BCS" }] }
@@ -175,8 +175,7 @@ test("Published MCQs with the same question stem are common even when options an
     ["q12", { options: { A: "A few of the three boys got a prize", B: "Each of the three boys got a prize", C: "Every of the three boys got a prize", D: "All of the three boys got a prize" }, answer: "C" }]
   ]);
   const result = mergePublishedDuplicateExamHistory(rows, payloads);
-  assert.equal(result.length, 1);
-  assert.deepEqual(result[0].examAppearances.map(item => item.name).sort(), ["10th BCS", "12th BCS"]);
+  assert.equal(result.length, 2);
 });
 
 test("Common-question matching stays within the same subject", () => {
@@ -202,7 +201,7 @@ test("Published MCQs with reordered options merge when the same option text is c
   assert.deepEqual(result[0].examAppearances.map(item => item.name), ["12th BCS", "10th BCS"]);
 });
 
-test("Published MCQs with reordered options remain separate when the correct option text differs", () => {
+test("Published MCQs with the same options merge even if the stored answer keys differ", () => {
   const rows = [
     { id: "q10", subjectId: "gk", question: "বাংলাদেশের রাজধানী কোনটি?", examAppearances: [{ appearanceId: "10th", name: "10th BCS" }] },
     { id: "q12", subjectId: "gk", question: "বাংলাদেশের রাজধানী কোনটি?", examAppearances: [{ appearanceId: "12th", name: "12th BCS" }] }
@@ -212,7 +211,8 @@ test("Published MCQs with reordered options remain separate when the correct opt
     ["q12", { options: { A: "চট্টগ্রাম", B: "রাজশাহী", C: "ঢাকা", D: "খুলনা" }, answer: "A" }]
   ]);
   const result = mergePublishedDuplicateExamHistory(rows, payloads);
-  assert.equal(result.length, 2);
+  assert.equal(result.length, 1);
+  assert.deepEqual(result[0].examAppearances.map(item => item.name), ["12th BCS", "10th BCS"]);
 });
 
 test("Published MCQs with different question text remain separate even when options and answer match", () => {
