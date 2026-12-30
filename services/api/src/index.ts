@@ -273,41 +273,37 @@ export function mergePublishedDuplicateExamHistory(rows:any[],_payloadById:Map<s
  return groups;
 }
 
-export function filterPublishedExamAppearances(mapped:any,publishedExam:any,sourceMetadata:any={}){
+export function filterPublishedExamAppearances(mapped:any,publishedExams:any,sourceMetadata:any={}){
  const appearances=Array.isArray(mapped.examAppearances)?mapped.examAppearances:[];
- const expected=publishedExam&&typeof publishedExam==="object"?publishedExam:null;
+ const selectedList=(Array.isArray(publishedExams)?publishedExams:[publishedExams]).filter((item:any)=>item&&typeof item==="object"&&String(item.name||"").trim());
  const normalize=(value:any)=>String(value??"").normalize("NFKC").trim().replace(/\s+/g," ").replace(/(\d+)(?:st|nd|rd|th)\b/gi,"$1th").toLocaleLowerCase();
  const fields=["name","year","stage","set","categoryId"];
- const matches=(appearance:any)=>!!expected&&!!String(expected.name||"").trim()&&fields.every(field=>{
+ const matches=(appearance:any,expected:any)=>!!expected&&fields.every(field=>{
   const wanted=normalize(expected[field]);
   if(!wanted)return true;
   const actual=normalize(appearance[field]);
   return !!actual&&actual===wanted;
  });
- const selectedAppearance=appearances.find(matches)||null;
- const selected=selectedAppearance||expected||null;
- const sourceName=String(sourceMetadata?.sourceExamTitle||"").trim();
- const sourceAppearance=sourceName?appearances.find((appearance:any)=>normalize(appearance.name)===normalize(sourceName)):null;
  const allowed:any[]=[];
- // A published canonical MCQ belongs to every exam recorded in its verified
- // import history. Keep the selected publication appearance as a fallback for
- // legacy records whose history does not include it.
- if(selected){
-  allowed.push(...appearances);
-  if(!selectedAppearance)allowed.push(selected);
+ for(const selected of selectedList){
+  const match=appearances.find((appearance:any)=>matches(appearance,selected));
+  const item=match||selected;
+  const key=fields.map(field=>normalize(item[field])).join("|");
+  if(!allowed.some(existing=>fields.map(field=>normalize(existing[field])).join("|")===key))allowed.push(item);
  }
- // Legacy records without publication metadata retain only their source exam.
- if(!selected&&sourceAppearance)allowed.push(sourceAppearance);
- // Older published records may lack both publication and source metadata.
- // Keep their history only when it is unambiguous (exactly one appearance).
- if(!selected&&!sourceAppearance&&appearances.length===1)allowed.push(appearances[0]);
+ const sourceName=String(sourceMetadata?.sourceExamTitle||"").trim();
+ if(!allowed.length&&!selectedList.length&&sourceName){
+  const sourceAppearance=appearances.find((appearance:any)=>normalize(appearance.name)===normalize(sourceName));
+  if(sourceAppearance&&appearances.length===1)allowed.push(sourceAppearance);
+ }
+ if(!allowed.length&&!selectedList.length&&appearances.length===1)allowed.push(appearances[0]);
  mapped.examAppearances=allowed;
- mapped.exam=allowed[0]||selected||sourceAppearance||null;
+ mapped.exam=allowed[0]||null;
+ mapped.publishedExamAppearances=selectedList;
  mapped.examCategory=String(mapped.exam?.categoryId||mapped.examCategory||"other");
  mapped.questionNumber=String(mapped.exam?.questionNumber||mapped.questionNumber||"");
  return mapped;
 }
-
 
 
 function firestoreValueToJs(value:any):any{
@@ -364,7 +360,7 @@ async function githubUniversalIndex(){
  const studentDataset={...dataset,questions:dataset.questions.map((record:any)=>({...record}))};
  overlayUniversalQuestionStatuses(studentDataset,statusSnapshot);
  const deletedIds=new Set((deletionSnapshot.questionDeletions||[]).filter(item=>item.deleted===true).map(item=>String(item.id)));
- const publishedExamById=new Map((statusSnapshot.questionStatuses||[]).map(item=>[String(item.id),item.publishedExam]));
+ const publishedExamById=new Map((statusSnapshot.questionStatuses||[]).map(item=>[String(item.id),Array.isArray(item.publishedExamAppearances)&&item.publishedExamAppearances.length?item.publishedExamAppearances:(item.publishedExam?[item.publishedExam]:[])]));
  const statusUpdatedAt=String(statusSnapshot.updatedAt||""),deletionUpdatedAt=String(deletionSnapshot.updatedAt||"");
  if(cachedBcsUniversalIndex?.dataset===dataset&&cachedBcsUniversalIndex.statusUpdatedAt===statusUpdatedAt&&cachedBcsUniversalIndex.deletionUpdatedAt===deletionUpdatedAt)return cachedBcsUniversalIndex;
  const byId=new Map<string,any>(),rows:any[]=[];
@@ -379,9 +375,9 @@ async function githubUniversalIndex(){
   const mapped:{[key:string]:any}=mapUniversalQuestionForStudent(id,payload);
   // The canonical payload can contain appearances from exams that are not published.
   // Never expose those appearances in the student-facing Published MCQ history.
-  const publishedExam=publishedExamById.get(id);
-  filterPublishedExamAppearances(mapped,publishedExam,payload.sourceMetadata);
-  mapped.publishedExam=publishedExam?.name?{...publishedExam}:null;
+  const publishedExams=publishedExamById.get(id)||[];
+  filterPublishedExamAppearances(mapped,publishedExams,payload.sourceMetadata);
+  mapped.publishedExam=publishedExams[0]?.name?{...publishedExams[0]}:null;
   if(!mapped.subjectId||!mapped.chapter||(!mapped.question&&!mapped.questionImages?.length)||!["A","B","C","D"].every(key=>mapped.options?.[key]))continue;
   byId.set(id,payload);rows.push(mapped);
  }
@@ -1577,13 +1573,16 @@ async function writeUniversalQuestionStatus(env:Env,id:string,status:"draft"|"re
   if(!snapshot||snapshot.schemaVersion!==1||!Array.isArray(snapshot.questionStatuses))throw new Error("GITHUB_STATUS_SNAPSHOT_INVALID");
   const byId=new Map(snapshot.questionStatuses.map(item=>[String(item.id),item]));
   const prior=byId.get(id);
-  if(prior&&prior.status===status&&(!publishedExam||JSON.stringify(prior.publishedExam||null)===JSON.stringify(publishedExam))){
+  const priorPublished=Array.isArray(prior?.publishedExamAppearances)?prior.publishedExamAppearances:(prior?.publishedExam?[prior.publishedExam]:[]);
+  const nextPublished=status==="published"?(publishedExam?[...priorPublished.filter((item:any)=>JSON.stringify(item)!==JSON.stringify(publishedExam)),publishedExam]:priorPublished):[];
+  const samePublished=JSON.stringify(priorPublished)===JSON.stringify(nextPublished);
+  if(prior&&prior.status===status&&samePublished){
    universalQuestionStatusCache=null;
    universalAdminSnapshotCache=null;
    universalAdminShardCache.clear();
    return prior;
   }
-  const record={id,status,version:Math.max(Number(prior?.version||0),Number(baseVersion)||0)+1,updatedAt:new Date().toISOString(),updatedBy,...(publishedExam?{publishedExam}:prior?.publishedExam?{publishedExam:prior.publishedExam}:{})};
+  const record={id,status,version:Math.max(Number(prior?.version||0),Number(baseVersion)||0)+1,updatedAt:new Date().toISOString(),updatedBy,...(nextPublished.length?{publishedExam:nextPublished[nextPublished.length-1],publishedExamAppearances:nextPublished}:{})};
   byId.set(id,record);
   snapshot.questionStatuses=[...byId.values()].sort((a,b)=>String(a.id).localeCompare(String(b.id)));
   snapshot.updatedAt=new Date().toISOString();
@@ -1624,8 +1623,11 @@ async function writePublishedStatusBatch(env:Env,entries:Array<{id:string,publis
   const now=new Date().toISOString();let changed=false;
   for(const e of entries){
    const prior=map.get(e.id);
-   if(prior?.status==="published"&&!prior.deleted)continue;
-   map.set(e.id,{id:e.id,status:"published",version:Number(prior?.version||0)+1,updatedAt:now,updatedBy:actor,...(e.publishedExam?{publishedExam:e.publishedExam}:prior?.publishedExam?{publishedExam:prior.publishedExam}:{})});changed=true;
+   const priorPublished=Array.isArray(prior?.publishedExamAppearances)?prior.publishedExamAppearances:(prior?.publishedExam?[prior.publishedExam]:[]);
+   const nextPublished=e.publishedExam?[...priorPublished.filter((item:any)=>JSON.stringify(item)!==JSON.stringify(e.publishedExam)),e.publishedExam]:priorPublished;
+   const alreadyPublished=prior?.status==="published"&&!prior.deleted;
+   if(alreadyPublished&&JSON.stringify(priorPublished)===JSON.stringify(nextPublished))continue;
+   map.set(e.id,{id:e.id,status:"published",version:Number(prior?.version||0)+1,updatedAt:now,updatedBy:actor,...(nextPublished.length?{publishedExam:nextPublished[nextPublished.length-1],publishedExamAppearances:nextPublished}:{})});changed=true;
   }
   if(changed){
    snapshot.questionStatuses=[...map.values()].sort((a,b)=>String(a.id).localeCompare(String(b.id)));
