@@ -1814,9 +1814,8 @@ async function readUniversalGitHubAdminDraftPage(after:string,limit:number){
  const manifest=await readUniversalAdminShardFile("manifest.json") as UniversalAdminDraftShardManifest|null;
  if(!manifest)return null;
  if(manifest.schemaVersion!==1||!Array.isArray(manifest.shards)||!Number.isFinite(Number(manifest.totalDrafts)))throw new Error("GITHUB_ADMIN_SHARD_MANIFEST_INVALID");
- const [statuses,deletions]=await Promise.all([readUniversalQuestionStatusSnapshot(),readUniversalQuestionDeletionSnapshot()]);
- // Apply both lifecycle status and the independent deletion registry. This
- // prevents a deleted MCQ from remaining visible if one snapshot is briefly stale.
+ const statuses=await readUniversalQuestionStatusSnapshot();
+ // Publication review intentionally includes deleted Draft/Review records.
  const excludedIds=new Set((statuses.questionStatuses||[]).filter(item=>!["draft","review"].includes(String(item.status))).map(item=>String(item.id)));
  const isInDraftShards=(id:string)=>manifest.shards.some(shard=>id>=String(shard.firstId||"")&&id<=String(shard.lastId||""));
  const excludedCount=[...excludedIds].filter(isInDraftShards).length;
