@@ -2372,6 +2372,11 @@ async function universalReviewRequest(req:Request,env:Env){
    let reviewSync:any={processed:0,synced:0,failed:0},questionSync:any={processed:0,synced:0,failed:0};
    for(let page=0;page<20;page++){reviewSync=await syncUniversalReviewGitHubOutbox(env,100);if(reviewSync.failed||!reviewSync.processed)break}
    if(decision==="approve")for(let page=0;page<20;page++){questionSync=await syncUniversalStatusGitHubOutbox(env,100);if(questionSync.failed||!questionSync.processed)break}
+   if(decision==="approve"&&questionId){
+    // Approval of a question whose ID was previously deleted is an explicit
+    // restore: keep the same ID, clear the deletion registry, and return it as Draft.
+    await restoreUniversalQuestionDeletion(env,questionId,actor.uid);
+   }
    const reviewSnapshot=await readUniversalGitHubReviewSnapshot();
    const reviewRecord=(reviewSnapshot.reviewQueue||[]).find((item:any)=>String(item.id)===reviewId);
    if(!reviewRecord||String(reviewRecord.status)!==(decision==="approve"?"resolved":"dismissed"))throw new Error("GITHUB_REVIEW_DECISION_READBACK_FAILED");
