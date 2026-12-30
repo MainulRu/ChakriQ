@@ -246,7 +246,7 @@ export function mapUniversalQuestionForStudent(id:string,payload:any){
 
 /** Expose only the canonical source exam and the exam explicitly selected at publication. */
 /** Collapse published duplicate records that differ only by question punctuation, while preserving their exam appearances. */
-export function mergePublishedDuplicateExamHistory(rows:any[],payloadById:Map<string,any>){
+export function mergePublishedDuplicateExamHistory(rows:any[],_payloadById:Map<string,any>){
  const normalizeText=(value:any)=>String(value??"").normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
  const groups:any[]=[];
  const byCanonicalMcq=new Map<string,any>();
@@ -258,7 +258,6 @@ export function mergePublishedDuplicateExamHistory(rows:any[],payloadById:Map<st
   target.questionNumber=String(target.exam?.questionNumber||target.questionNumber||"");
  };
  for(const row of rows){
-  const payload=payloadById.get(String(row?.id||""));
   const question=normalizeText(row?.question),subject=String(row?.subjectId||"");
   // Common-question matching is based on the normalized question stem
   // within the same subject. Options and answer keys may differ by exam;
