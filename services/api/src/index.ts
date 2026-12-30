@@ -16,11 +16,10 @@ function otp(){const a=new Uint32Array(1),m=Math.floor(0x100000000/1e6)*1e6;do{c
 function token(){const a=new Uint8Array(32);crypto.getRandomValues(a);return b64(a)}
 function pem(p:string){const s=p.replaceAll("-----BEGIN PRIVATE KEY-----","").replaceAll("-----END PRIVATE KEY-----","").replace(/\s/g,""),v=atob(s),a=new Uint8Array(v.length);for(let i=0;i<v.length;i++)a[i]=v.charCodeAt(i);return a.buffer}
 let cached:string|null=null,expires=0;
-const schemaReady=new WeakMap<D1Database,Promise<void>>();
+const schemaReady=new WeakSet<D1Database>();
 async function schema(db:D1Database){
- let pending=schemaReady.get(db);
- if(!pending){
-  pending=(async()=>{
+ if(schemaReady.has(db))return;
+ {
    const steps=[
     ["password_reset_otps","CREATE TABLE IF NOT EXISTS password_reset_otps(email TEXT PRIMARY KEY,uid TEXT NOT NULL,otp_hash TEXT NOT NULL,created_at INTEGER NOT NULL,expires_at INTEGER NOT NULL,attempts INTEGER NOT NULL DEFAULT 0,last_sent_at INTEGER NOT NULL,reset_token_hash TEXT,reset_token_expires_at INTEGER)"],
     ["password_reset_rate_limits","CREATE TABLE IF NOT EXISTS password_reset_rate_limits(bucket_key TEXT PRIMARY KEY,window_start INTEGER NOT NULL,request_count INTEGER NOT NULL)"],
@@ -43,11 +42,7 @@ async function schema(db:D1Database){
     const columnNames=new Set((attemptColumns.results||[]).map((x:any)=>String(x.name)));
    if(!columnNames.has("topic_id"))await db.prepare("ALTER TABLE mcq_practice_attempts ADD COLUMN topic_id TEXT NOT NULL DEFAULT ''").run();
    if(!columnNames.has("subtopic_id"))await db.prepare("ALTER TABLE mcq_practice_attempts ADD COLUMN subtopic_id TEXT NOT NULL DEFAULT ''").run();
-  })();
-  schemaReady.set(db,pending);
-  pending.catch(()=>{if(schemaReady.get(db)===pending)schemaReady.delete(db)});
- }
- await pending;
+  schemaReady.add(db);
 }
 async function admin(env:Env){const now=Math.floor(Date.now()/1000);if(cached&&expires>now+60)return cached;const sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT||"{}") as any;if(!sa.client_email||!sa.private_key||!sa.project_id)throw Error("Firebase service account missing");const h=b64s(JSON.stringify({alg:"RS256",typ:"JWT"})),c=b64s(JSON.stringify({iss:sa.client_email,scope:"https://www.googleapis.com/auth/cloud-platform",aud:"https://oauth2.googleapis.com/token",iat:now,exp:now+3600})),u=h+"."+c,k=await crypto.subtle.importKey("pkcs8",pem(sa.private_key),{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["sign"]),sig=await crypto.subtle.sign("RSASSA-PKCS1-v1_5",k,new TextEncoder().encode(u)),r=await fetch("https://oauth2.googleapis.com/token",{method:"POST",headers:{"content-type":"application/x-www-form-urlencoded"},body:new URLSearchParams({grant_type:"urn:ietf:params:oauth:grant-type:jwt-bearer",assertion:u+"."+b64(new Uint8Array(sig))})}),d=await r.json() as any;if(!r.ok||!d.access_token)throw Error("Firebase Admin token failed");cached=d.access_token;expires=now+Number(d.expires_in||3600);return cached}
 async function userFor(env:Env,email:string){const t=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT) as any,r=await fetch("https://identitytoolkit.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/accounts:lookup",{method:"POST",headers:{authorization:"Bearer "+t,"content-type":"application/json"},body:JSON.stringify({email:[email]})}),d=await r.json() as any;if(!r.ok)throw Error("Firebase lookup failed");const u=d.users?.find((x:any)=>String(x.email||"").trim().toLowerCase()===email);return u?.localId?{uid:u.localId}:null}
