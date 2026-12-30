@@ -485,44 +485,46 @@ async function publishReviewItems(items,buttonSelector="#publishReviewPage"){
   if(!reviewPermissions().canPublish)throw Error("প্রকাশের অনুমতি শুধু Admin/Super Admin-এর আছে।");
   const candidates=items.filter(isFilterBulkPublishReady);
   const publishExamFilter=String($("#reviewExamFilter")?.value||"").trim();
-  // Exam selection is optional when publishing a filtered set. If selected,
-  // every candidate must have that exact exam in its history.
   if(publishExamFilter&&candidates.some(x=>!(Array.isArray(x.examFilterValues)&&x.examFilterValues.includes(publishExamFilter))))throw Error("নির্বাচিত পরীক্ষার বাইরের প্রশ্ন পাওয়া গেছে; প্রকাশ বন্ধ করা হয়েছে.");
   if(!candidates.length)throw Error("প্রকাশযোগ্য সম্পূর্ণ প্রশ্ন নেই।");
-  // Count unique question IDs, not repeated rows in a filtered/grouped view.
   const ready=[...new Map(candidates.map(item=>[String(item.universalId),item])).values()];
   const invalid=items.length-candidates.length;
   if(!confirm("ফিল্টারে মেলা "+items.length+"টি প্রশ্নের মধ্যে চারটি শর্ত পূরণ করা "+ready.length+"টি স্বতন্ত্র প্রশ্ন মানব যাচাই ছাড়াই প্রকাশ করবেন?"+(invalid?"\\nচারটি শর্ত পূরণ না করা "+invalid+"টি প্রশ্ন বাদ থাকবে.":"")+"\\n\\nশর্ত: প্রশ্ন, বিষয়, চারটি অপশন এবং সঠিক উত্তর থাকতে হবে।"))return;
   const button=$(buttonSelector);if(button){button.disabled=true;button.textContent="প্রকাশ হচ্ছে…"}
-  for(const item of ready){
-   const id=String(item.universalId);
-   let completed=false,lastError=null;
-   // Retry only transient/network failures. A bad question or permission error
-   // is recorded and the next question is still processed.
-   for(let attempt=0;attempt<4&&!completed;attempt++){
+  // One authenticated request publishes up to 100 questions with a single
+  // GitHub status-file write and one read-back verification.
+  for(let offset=0;offset<ready.length;offset+=100){
+   const chunk=ready.slice(offset,offset+100),ids=chunk.map(item=>String(item.universalId));
+   let data=null,lastError=null;
+   for(let attempt=0;attempt<4&&!data;attempt++){
     try{
-     const result=await universalReviewApi({action:"publishDraft",id:item.universalId,...(publishExamFilter?{publishExamName:publishExamFilter}:{})});
-     if(String(result.id||"")!==id||String(result.status||"")!=="published")throw Error("GitHub থেকে Published নিশ্চিতকরণ পাওয়া যায়নি");
-     completed=true;published++;
+     data=await universalReviewApi({action:"publishDraftBulk",ids,...(publishExamFilter?{publishExamName:publishExamFilter}:{})});
     }catch(error){
      lastError=error;
      const transient=!error.status||[429,500,502,503,504].includes(Number(error.status));
      if(!transient||attempt===3)break;
-     if(button)button.textContent="প্রকাশ হচ্ছে… "+published+"/"+ready.length+" · Retry "+(attempt+1);
+     if(button)button.textContent="প্রকাশ হচ্ছে… "+attempted+"/"+ready.length+" · Retry "+(attempt+1);
      await wait(1000*Math.pow(2,attempt));
     }
    }
-   attempted++;
-   if(!completed)failed.push({id,message:String(lastError?.message||"অজানা ত্রুটি")});
+   attempted+=chunk.length;
+   if(data&&Array.isArray(data.results)){
+    const confirmed=new Map(data.results.map(row=>[String(row.id),row]));
+    for(const id of ids){
+     const row=confirmed.get(id);
+     if(row&&String(row.status)==="published")published++;
+     else failed.push({id,message:"GitHub read-back verification পাওয়া যায়নি"});
+    }
+   }else{
+    for(const id of ids)failed.push({id,message:String(lastError?.message||"Bulk Publish ব্যর্থ হয়েছে")});
+   }
    if(button)button.textContent="প্রকাশ হচ্ছে… "+attempted+"/"+ready.length+" · সফল "+published+" · ব্যর্থ "+failed.length;
-   // Small gap reduces bursts against GitHub's JSON read/write endpoints.
-   if(attempted<ready.length)await wait(250);
   }
   await loadAdminPreviousQuestions();
   await loadReview();await loadUniversalDrafts(true);
   if(failed.length){
    const details=failed.slice(0,8).map((x,i)=>(i+1)+". "+x.id+" — "+x.message).join("\\n");
-   alert("Bulk Publish সম্পন্ন।\\nসফল: "+published+"টি · ব্যর্থ: "+failed.length+"টি · চেষ্টা: "+attempted+"/"+ready.length+"টি\\n\\nব্যর্থ প্রশ্নগুলো Draft-এ থাকবে। আবার চেষ্টা করতে পারবেন।"+(details?"\\n\\nব্যর্থতার বিবরণ:\\n"+details:"")+(failed.length>8?"\\nআরও "+(failed.length-8)+"টি ব্যর্থ প্রশ্ন আছে।":""));
+   alert("Bulk Publish সম্পন্ন।\\nসফল: "+published+"টি · ব্যর্থ: "+failed.length+"টি · চেষ্টা: "+attempted+"/"+ready.length+"টি\\n\\nব্যর্থ প্রশ্নগুলো Draft-এ থাকবে। আবার চেষ্টা করতে পারবেন।"+(details?"\\n\\nব্যর্থতার বিবরণ:\\n"+details:"")+(failed.length>8?"\\nআরও "+(failed.length-8)+"টি ব্যর্থ প্রশ্ন আছে.":""));
   }else{
    alert(published+"টি প্রশ্ন GitHub-এ যাচাই করে প্রকাশ হয়েছে। MCQ Management-এর Published সংখ্যা আপডেট হয়েছে।");
   }
