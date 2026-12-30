@@ -87,7 +87,7 @@ test("Universal BCS questions map to the existing student MCQ response without e
   assert.equal(JSON.stringify(row).includes('"answer":"A"'), false);
 });
 
-test("Published canonical MCQs show only their published exam and canonical source exam", () => {
+test("Published canonical MCQs exclude Source Exam and keep only the published exam", () => {
   const row = {
     examAppearances: [
       { name: "31st BCS", year: "2011", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs", questionNumber: "51" },
@@ -97,7 +97,7 @@ test("Published canonical MCQs show only their published exam and canonical sour
   };
   filterPublishedExamAppearances(row, {
     name: "12th BCS", year: "1991", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs"
-  }, { sourceExamTitle: "12nd BCS" });
+  }, { sourceExamTitle: "31st BCS" });
   assert.deepEqual(row.examAppearances.map(item => item.name), ["12nd BCS"]);
   assert.equal(row.exam.name, "12nd BCS");
   assert.equal(row.questionNumber, "62");
