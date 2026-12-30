@@ -1780,11 +1780,11 @@ async function readUniversalGitHubAdminSnapshot(env:Env){
  try{return await universalAdminSnapshotPending}
  finally{universalAdminSnapshotPending=null}
 }
-function getUniversalAdminDraftRecords(snapshot:any,deletedIds:Set<string>=new Set()){
- // Exclude deleted records independently of lifecycle status to prevent stale
- // or partially updated status snapshots from resurrecting them in Admin lists.
+function getUniversalAdminDraftRecords(snapshot:any){
+ // Publication review must retain deleted Draft/Review records so an admin can
+ // explicitly restore and publish them. MCQ Management applies its own deletion filter.
  return (snapshot.questions||[])
-  .filter((record:any)=>["draft","review"].includes(String(record.status))&&!deletedIds.has(String(record.id)))
+  .filter((record:any)=>["draft","review"].includes(String(record.status)))
   .map((record:any)=>({id:String(record.id),payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version,source:"GitHub Master Dataset"}))
   .sort((a:any,b:any)=>a.id<b.id?-1:a.id>b.id?1:0);
 }
@@ -1817,9 +1817,7 @@ async function readUniversalGitHubAdminDraftPage(after:string,limit:number){
  const [statuses,deletions]=await Promise.all([readUniversalQuestionStatusSnapshot(),readUniversalQuestionDeletionSnapshot()]);
  // Apply both lifecycle status and the independent deletion registry. This
  // prevents a deleted MCQ from remaining visible if one snapshot is briefly stale.
- const deletedIds=new Set((deletions.questionDeletions||[]).filter(item=>item.deleted===true).map(item=>String(item.id)));
  const excludedIds=new Set((statuses.questionStatuses||[]).filter(item=>!["draft","review"].includes(String(item.status))).map(item=>String(item.id)));
- for(const id of deletedIds)excludedIds.add(id);
  const isInDraftShards=(id:string)=>manifest.shards.some(shard=>id>=String(shard.firstId||"")&&id<=String(shard.lastId||""));
  const excludedCount=[...excludedIds].filter(isInDraftShards).length;
  const total=Math.max(0,Number(manifest.totalDrafts)-excludedCount);
@@ -1837,7 +1835,7 @@ async function readUniversalGitHubAdminDraftPage(after:string,limit:number){
   overlayUniversalQuestionStatuses({questions:pageRecords},statuses);
   for(const record of pageRecords){
    const id=String(record?.id||"");
-   if(id>after&&["draft","review"].includes(String(record.status))&&!deletedIds.has(id))records.push(record);
+   if(id>after&&["draft","review"].includes(String(record.status)))records.push(record);
    if(records.length>limit)break;
   }
   shardIndex++;
@@ -2066,9 +2064,7 @@ async function universalReviewRequest(req:Request,env:Env){
   // canonical Master JSON + status overlay as the source of truth.
   const snapshot=await readUniversalGitHubAdminSnapshot(env);
   if(snapshot.sourceMissing||!Array.isArray(snapshot.questions))throw new Error("GITHUB_ADMIN_QUESTION_SNAPSHOT_MISSING");
-  const deletions=await readUniversalQuestionDeletionSnapshot();
-  const deletedIds=new Set((deletions.questionDeletions||[]).filter((item:any)=>item.deleted===true).map((item:any)=>String(item.id)));
-  const all=getUniversalAdminDraftRecords(snapshot,deletedIds);
+  const all=getUniversalAdminDraftRecords(snapshot);
   const rows=all.filter((record:any)=>String(record.id)>after);
   const selected=rows.slice(0,limit),hasMore=rows.length>limit;
   const items=selected.map((record:any)=>({
@@ -2281,8 +2277,18 @@ async function universalReviewRequest(req:Request,env:Env){
  if(b.action==="publishDraft"){
   const id=String(b.id||"");
   if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"প্রশ্নের ID সঠিক নয়।"},400);
-  // GitHub Master Dataset + its compact status snapshot remain authoritative for
-  // the pre-existing GitHub-originated question lifecycle.
+  // A question deleted from MCQ Management remains available here for an
+  // explicit restore-and-publish action using the same Question ID.
+  try{
+   const deletions=await readUniversalQuestionDeletionSnapshotFromGitHub(env);
+   if((deletions.questionDeletions||[]).some((item:any)=>String(item.id)===id&&item.deleted===true)){
+    await restoreUniversalQuestionDeletion(env,id,actor.uid);
+   }
+  }catch(error){
+   console.error("Universal deleted Draft restore before publish failed",id,error);
+   return respond(req,{success:false,message:"প্রশ্নটি Publish করার আগে Delete অবস্থা ফিরিয়ে আনা যায়নি। আবার চেষ্টা করুন।"},503);
+  }
+  // GitHub Master Dataset + its compact status snapshot remain authoritative.
   let masterRecord:any=null,currentRecord:any=null;
   try{
    const master=await readUniversalGitHubAdminSnapshot(env);
