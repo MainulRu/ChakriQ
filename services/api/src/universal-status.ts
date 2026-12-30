@@ -131,7 +131,6 @@ export class UniversalStatusStore {
       const question:UniversalStatusRecord={id:questionId,payload,status:"draft",version:(Number(existing?.version)||0)+1,updatedAt:now,updatedBy:String(b.reviewerId||"admin"),deleted:false};
       writes[questionKey]=question;
       writes["outbox:github:"+questionId]={store:"github",id:questionId,payload,status:"draft",deleted:false,version:question.version,updatedAt:now,updatedBy:String(b.reviewerId||"admin"),attempts:0,lastError:"",nextAttemptAt:now};
-      writes["outbox:firebase:"+questionId] = null;
      }
      await this.state.storage.put(writes);return {kind:"saved",result:{id,status,questionId:b.decision==="approve"?b.questionId:null}};
     });
