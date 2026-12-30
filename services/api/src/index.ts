@@ -1474,97 +1474,43 @@ async function writeUniversalQuestionDeletions(env:Env,entries:Array<{id:string;
 }
 
 
-async function permanentlyDeleteUniversalQuestions(env:Env,ids:string[],deletedBy:string){
+async function writeDraftStatusBatch(env:Env,entries:Array<{id:string,baseVersion?:number}>,actor:string){
  if(!env.GITHUB_TOKEN)throw new Error("GITHUB_TOKEN_MISSING");
- const unique=[...new Set(ids.map(id=>String(id)))];
- if(!unique.length||unique.some(id=>!/^q_[a-f0-9]{64}$/.test(id)))throw new Error("PERMANENT_DELETE_INVALID_IDS");
- const api="https://api.github.com/repos/MainulRu/ChakriQ",headers={authorization:"Bearer "+env.GITHUB_TOKEN,accept:"application/vnd.github+json","content-type":"application/json","x-github-api-version":"2022-11-28","user-agent":"ChakriQ-Permanent-Question-Delete"};
- const readFile=async(path:string)=>{
-  const response=await fetch(api+"/contents/"+path+"?ref=main",{headers,cache:"no-store"});
-  if(!response.ok)throw new Error("PERMANENT_DELETE_READ_FAILED:"+path+":"+response.status);
-  const file=await response.json() as any;let encoded=String(file.content||"");
+ if(!entries.length||entries.some(x=>!/^q_[a-f0-9]{64}$/.test(x.id)))throw new Error("DRAFT_STATUS_INVALID_IDS");
+ const api="https://api.github.com/repos/MainulRu/ChakriQ",path="data/bcs_db/dataset/universal_question_statuses.json";
+ const headers={authorization:"Bearer "+env.GITHUB_TOKEN,accept:"application/vnd.github+json","content-type":"application/json","x-github-api-version":"2022-11-28","user-agent":"ChakriQ-Unpublish-MCQ"};
+ for(let attempt=0;attempt<3;attempt++){
+  const get=await fetch(api+"/contents/"+path+"?ref=main",{headers,cache:"no-store"});
+  if(!get.ok)throw new Error("DRAFT_STATUS_READ:"+get.status);
+  const file=await get.json() as any;let encoded=String(file.content||"");
   if(!encoded.trim()){
-   const blob=await fetch(api+"/git/blobs/"+String(file.sha||""),{headers});
-   if(!blob.ok)throw new Error("PERMANENT_DELETE_BLOB_READ_FAILED:"+path+":"+blob.status);
+   const blob=await fetch(api+"/git/blobs/"+file.sha,{headers});
+   if(!blob.ok)throw new Error("DRAFT_STATUS_BLOB:"+blob.status);
    const value=await blob.json() as any;
-   if(value.encoding!=="base64"||typeof value.content!=="string")throw new Error("PERMANENT_DELETE_BLOB_INVALID:"+path);
+   if(value.encoding!=="base64"||typeof value.content!=="string")throw new Error("DRAFT_STATUS_BLOB_INVALID");
    encoded=value.content;
   }
-  const bytes=Uint8Array.from(atob(encoded.replace(/\\s/g,"")),c=>c.charCodeAt(0));
-  return {sha:String(file.sha||""),value:JSON.parse(new TextDecoder().decode(bytes))};
- };
- const writeFile=async(path:string,sha:string,value:any,message:string)=>{
-  const bytes=new TextEncoder().encode(JSON.stringify(value,null,2)+"\\n");let binary="";
+  const snapshot=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(encoded.replace(/\s/g,"")),c=>c.charCodeAt(0)))) as UniversalQuestionStatusSnapshot;
+  if(snapshot.schemaVersion!==1||!Array.isArray(snapshot.questionStatuses))throw new Error("DRAFT_STATUS_SCHEMA");
+  const map=new Map(snapshot.questionStatuses.map(x=>[String(x.id),x]));
+  const now=new Date().toISOString();
+  for(const entry of entries){
+   const prior=map.get(entry.id);
+   map.set(entry.id,{id:entry.id,status:"draft",version:Math.max(Number(prior?.version||0),Number(entry.baseVersion||0))+1,updatedAt:now,updatedBy:actor,...(prior?.publishedExam?{publishedExam:prior.publishedExam}:{})});
+  }
+  snapshot.questionStatuses=[...map.values()].sort((a,b)=>String(a.id).localeCompare(String(b.id)));
+  snapshot.updatedAt=now;
+  const bytes=new TextEncoder().encode(JSON.stringify(snapshot)+"\n");let binary="";
   for(const byte of bytes)binary+=String.fromCharCode(byte);
-  const response=await fetch(api+"/contents/"+path,{method:"PUT",headers,body:JSON.stringify({message,content:btoa(binary),sha,branch:"main"})});
-  if(!response.ok)throw new Error("PERMANENT_DELETE_WRITE_FAILED:"+path+":"+response.status+":"+((await response.text()).slice(0,250)));
- };
- let [masterFile,statusFile,deletionFile,manifestFile]=await Promise.all([
-  readFile("data/bcs_db/dataset/universal_admin_questions.json"),
-  readFile("data/bcs_db/dataset/universal_question_statuses.json"),
-  readFile("data/bcs_db/dataset/universal_question_deletions.json"),
-  readFile("data/bcs_db/dataset/admin-shards/manifest.json")
- ]);
- const master=masterFile.value,statuses=statusFile.value,deletions=deletionFile.value,manifest=manifestFile.value;
- if(!Array.isArray(master.questions)||!Array.isArray(statuses.questionStatuses)||!Array.isArray(deletions.questionDeletions)||!Array.isArray(manifest.shards))throw new Error("PERMANENT_DELETE_DATA_SCHEMA_INVALID");
- const masterById=new Map(master.questions.map((x:any)=>[String(x.id),x]));
- const statusById=new Map(statuses.questionStatuses.map((x:any)=>[String(x.id),x]));
- const deletionById=new Map(deletions.questionDeletions.map((x:any)=>[String(x.id),x]));
- const missing=unique.filter(id=>!masterById.has(id));
- if(missing.length)throw new Error("PERMANENT_DELETE_MASTER_RECORD_MISSING:"+missing.join(","));
- const now=new Date().toISOString();
- const deletionEntries=unique.filter(id=>deletionById.get(id)?.deleted!==true).map(id=>{
-  const status=statusById.get(id),priorStatus=["draft","review","published"].includes(String(status?.status))?status.status:"draft";
-  return {id,priorStatus,deletedBy};
- });
- if(deletionEntries.length)await recordUniversalQuestionDeletes(env,deletionEntries as any);
- // Refresh the two snapshots after the temporary deletion tombstone write so
- // the final permanent-removal writes use their current GitHub SHAs.
- [statusFile,deletionFile]=await Promise.all([
-  readFile("data/bcs_db/dataset/universal_question_statuses.json"),
-  readFile("data/bcs_db/dataset/universal_question_deletions.json")
- ]);
- const freshStatuses=statusFile.value,freshDeletions=deletionFile.value;
- statuses.questionStatuses=freshStatuses.questionStatuses;
- deletions.questionDeletions=freshDeletions.questionDeletions;
- const shardUpdates:any[]=[];
- for(const entry of manifest.shards){
-  const file=String(entry.file||"");
-  if(!/^drafts-\\d{4}\\.json$/.test(file))throw new Error("PERMANENT_DELETE_SHARD_NAME_INVALID");
-  const targetIds=unique.filter(id=>id>=String(entry.firstId||"")&&id<=String(entry.lastId||""));
-  if(!targetIds.length)continue;
-  const shardFile=await readFile("data/bcs_db/dataset/admin-shards/"+file),shard=shardFile.value;
-  if(!Array.isArray(shard.records))throw new Error("PERMANENT_DELETE_SHARD_INVALID:"+file);
-  const before=shard.records.length;
-  shard.records=shard.records.filter((x:any)=>!targetIds.includes(String(x.id)));
-  if(before-shard.records.length!==targetIds.filter(id=>masterById.has(id)).length)throw new Error("PERMANENT_DELETE_SHARD_RECORD_MISMATCH:"+file);
-  shardUpdates.push({path:"data/bcs_db/dataset/admin-shards/"+file,sha:shardFile.sha,value:shard,message:"Permanently remove Universal MCQ content from Admin shard"});
-  entry.count=shard.records.length;
-  if(shard.records.length){entry.firstId=String(shard.records[0].id);entry.lastId=String(shard.records[shard.records.length-1].id);}
+  const put=await fetch(api+"/contents/"+path,{method:"PUT",headers,body:JSON.stringify({message:"Return deleted Published Universal MCQs to Draft",content:btoa(binary),sha:file.sha,branch:"main"})});
+  if([409,422].includes(put.status)&&attempt<2)continue;
+  if(!put.ok)throw new Error("DRAFT_STATUS_WRITE:"+put.status+":"+((await put.text()).slice(0,250)));
+  const verified=await readUniversalQuestionStatusSnapshotFromGitHub(env),byId=new Map(verified.questionStatuses.map(x=>[String(x.id),x]));
+  for(const entry of entries)if(byId.get(entry.id)?.status!=="draft")throw new Error("DRAFT_STATUS_VERIFY:"+entry.id);
+  universalQuestionStatusCache=null;universalAdminSnapshotCache=null;universalAdminShardCache.clear();cachedBcsUniversalIndex=null;
+  return entries.map(entry=>byId.get(entry.id));
  }
- master.questions=master.questions.filter((x:any)=>!unique.includes(String(x.id)));
- master.uniqueQuestions=master.questions.length;
- master.updatedAt=now;
- statuses.questionStatuses=statuses.questionStatuses.filter((x:any)=>!unique.includes(String(x.id)));
- statuses.updatedAt=now;
- deletions.questionDeletions=deletions.questionDeletions.filter((x:any)=>!unique.includes(String(x.id)));
- deletions.updatedAt=now;
- manifest.totalDrafts=Math.max(0,Number(manifest.totalDrafts||0)-unique.length);
- for(const update of shardUpdates)await writeFile(update.path,update.sha,update.value,update.message);
- await writeFile("data/bcs_db/dataset/universal_admin_questions.json",masterFile.sha,master,"Permanently delete Universal MCQ content and exam history");
- await writeFile("data/bcs_db/dataset/universal_question_statuses.json",statusFile.sha,statuses,"Remove permanently deleted Universal MCQ lifecycle statuses");
- await writeFile("data/bcs_db/dataset/universal_question_deletions.json",deletionFile.sha,deletions,"Clear permanent-delete tombstones after content removal");
- await writeFile("data/bcs_db/dataset/admin-shards/manifest.json",manifestFile.sha,manifest,"Update Universal Admin shard manifest after permanent deletion");
- await ensureContentSchema(env);
- const statements:any[]=[];
- for(const id of unique){
-  statements.push(env.CONTENT_DB.prepare("DELETE FROM universal_questions WHERE id=?").bind(id));
-  statements.push(env.CONTENT_DB.prepare("DELETE FROM content_questions WHERE id=?").bind(id));
-  statements.push(env.CONTENT_DB.prepare("DELETE FROM content_answers WHERE question_id=?").bind(id));
- }
- await env.CONTENT_DB.batch(statements);
- universalQuestionStatusCache=null;universalQuestionDeletionCache=null;universalAdminSnapshotCache=null;universalAdminShardCache.clear();cachedBcsUniversalIndex=null;
- return {deletedIds:unique,deletedCount:unique.length,source:"GitHub Master + Admin Shards + Status/Deletion snapshots + Cloudflare D1"};
+ throw new Error("DRAFT_STATUS_CONFLICT");
 }
 
 async function writeUniversalQuestionStatus(env:Env,id:string,status:"draft"|"review"|"published",updatedBy:string,baseVersion=0,publishedExam?:any){
@@ -2298,11 +2244,25 @@ async function universalReviewRequest(req:Request,env:Env){
  }
  if(action==="deletePublishedBulk"){
   const ids=[...new Set((Array.isArray(b.ids)?b.ids:[]).map((value:any)=>String(value||"").trim()))];
-  if(!ids.length||ids.length>200||ids.some((id:string)=>!/^q_[a-f0-9]{64}$/.test(id)))return respond(req,{success:false,message:"Bulk delete-এর প্রশ্ন ID সঠিক নয় (সর্বোচ্চ ২০০টি)।"},400);
+  if(!ids.length||ids.length>200||ids.some((id:string)=>!/^q_[a-f0-9]{64}$/.test(id)))return respond(req,{success:false,message:"Bulk Delete-এর প্রশ্ন ID সঠিক নয় (সর্বোচ্চ ২০০টি)।"},400);
   try{
-   const result=await permanentlyDeleteUniversalQuestions(env,ids,actor.uid);
-   return respond(req,{success:true,status:"permanently_deleted",requested:ids.length,...result});
-  }catch(error){console.error("Permanent bulk Universal MCQ delete failed",error);return respond(req,{success:false,message:"স্থায়ীভাবে মুছে ফেলা সম্পন্ন হয়নি: "+(error instanceof Error?error.message:String(error))},503)}
+   const shardCheck=await validatePublishShardRecords(env,ids);
+   if(shardCheck.missing.length||ids.some(id=>!shardCheck.records.has(id)))throw new Error("DRAFT_SHARD_RECORD_MISSING:"+[...shardCheck.missing,...ids.filter(id=>!shardCheck.records.has(id))].join(","));
+   const prepared:Array<{id:string,baseVersion:number,payload:any}>=[];
+   for(const id of ids){
+    const row=await readUniversalAdminQuestion(env,id,["published"]);
+    if(!row)throw new Error("PUBLISHED_QUESTION_NOT_FOUND:"+id);
+    const payload=JSON.parse(row.payload_json);
+    const current=await ensureUniversalStatusRecord(env,id,payload,"published",row.updated_at,actor.uid);
+    if(universalStatusPayloadIsStale(current?.record,payload,row.updated_at,"published"))throw new Error("QUESTION_VERSION_STALE:"+id);
+    prepared.push({id,baseVersion:Number(current?.record?.version||0),payload});
+   }
+   for(const item of prepared){
+    await universalStatusCall(env,"/record","POST",{id:item.id,payload:{...item.payload,status:"draft"},status:"draft",mutationId:crypto.randomUUID(),expectedVersion:item.baseVersion,updatedBy:actor.uid,syncD1:false,syncGitHub:false,syncFirebase:false});
+   }
+   await writeDraftStatusBatch(env,prepared.map(x=>({id:x.id,baseVersion:x.baseVersion})),actor.uid);
+   return respond(req,{success:true,status:"draft",requested:ids.length,restoredIds:ids,restoredCount:ids.length,source:"GitHub question status snapshot + Durable Object"});
+  }catch(error){console.error("Bulk Universal MCQ unpublish failed",error);return respond(req,{success:false,message:"Draft-এ ফেরত পাঠানো সম্পন্ন হয়নি: "+(error instanceof Error?error.message:String(error))},503)}
  }
  if(["createPublished","updatePublished","reviewPublished","deletePublished"].includes(action)){
   if(!env.UNIVERSAL_STATUS)return respond(req,{success:false,message:"GitHub Status Store unavailable"},503);
@@ -2310,12 +2270,6 @@ async function universalReviewRequest(req:Request,env:Env){
   let id=String(b.id||""),row:any=null,prior:any={};
   if(!create){
    if(!/^q_[a-f0-9]{64}$/.test(id))return respond(req,{success:false,message:"Invalid question ID"},400);
-   if(action==="deletePublished"){
-    try{
-     const result=await permanentlyDeleteUniversalQuestions(env,[id],actor.uid);
-     return respond(req,{success:true,id,status:"permanently_deleted",alreadyDeleted:false,...result});
-    }catch(error){console.error("Permanent Universal MCQ delete failed",id,error);return respond(req,{success:false,message:"প্রশ্ন ও পরীক্ষার ইতিহাস স্থায়ীভাবে মুছে ফেলা যায়নি: "+(error instanceof Error?error.message:String(error))},503)}
-   }
    row=await readUniversalAdminQuestion(env,id,["published"]);
    if(!row)return respond(req,{success:false,message:"প্রকাশিত প্রশ্নটি পাওয়া যায়নি।"},404);
    prior=JSON.parse(row.payload_json);
@@ -2341,15 +2295,10 @@ async function universalReviewRequest(req:Request,env:Env){
     current=await ensureUniversalStatusRecord(env,id,prior,"published",row.updated_at,actor.uid);
     if(universalStatusPayloadIsStale(current?.record,prior,row.updated_at,"published"))return respond(req,{success:false,message:"প্রশ্নের নতুন সংস্করণ আছে। রিফ্রেশ করুন।"},409);
    }
-   const status=action==="reviewPublished"?"review":"published",mutationId=crypto.randomUUID(),expectedVersion=Number(current?.record?.version||0);
-   if(action==="deletePublished"){
-    await writeUniversalQuestionStatus(env,id,"deleted",actor.uid,expectedVersion);
-    await universalStatusCall(env,"/delete","POST",{id,mutationId,expectedVersion,updatedBy:actor.uid,syncD1:false,syncGitHub:false,syncFirebase:false});
-   }else{
-    await universalStatusCall(env,"/record","POST",{id,payload:{...payload,status},status,mutationId,expectedVersion,updatedBy:actor.uid,syncD1:false,syncGitHub:true,syncFirebase:false});
-    await writeUniversalQuestionStatus(env,id,status as "review"|"published",actor.uid,expectedVersion);
-   }
-   return respond(req,{success:true,id,status:action==="deletePublished"?"deleted":status,statusStore:"GitHub question status snapshot",githubSync:"synced",d1Sync:"disabled"});
+   const status=action==="reviewPublished"?"review":action==="deletePublished"?"draft":"published",mutationId=crypto.randomUUID(),expectedVersion=Number(current?.record?.version||0);
+   await universalStatusCall(env,"/record","POST",{id,payload:{...payload,status},status,mutationId,expectedVersion,updatedBy:actor.uid,syncD1:false,syncGitHub:action!=="deletePublished",syncFirebase:false});
+   await writeUniversalQuestionStatus(env,id,status as "draft"|"review"|"published",actor.uid,expectedVersion);
+   return respond(req,{success:true,id,status,returnedToReview:action==="deletePublished",statusStore:"GitHub question status snapshot",githubSync:"synced",d1Sync:"disabled"});
   }catch(error){console.error("GitHub published mutation failed",id,error);return respond(req,{success:false,message:"GitHub পরিবর্তন সংরক্ষণ করা যায়নি। রিফ্রেশ করে আবার চেষ্টা করুন।"},503)}
  }
  if(b.action==="updateDraft"){
