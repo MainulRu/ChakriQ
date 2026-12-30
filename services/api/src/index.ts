@@ -302,7 +302,9 @@ export function filterPublishedExamAppearances(mapped:any,publishedExam:any,sour
  const sourceAppearance=sourceName?appearances.find((appearance:any)=>normalize(appearance.name)===normalize(sourceName)):null;
  const allowed:any[]=[];
  if(selected)allowed.push(selected);
- if(sourceAppearance&&!allowed.some(item=>normalize(item.name)===normalize(sourceAppearance.name)))allowed.push(sourceAppearance);
+ // Source Exam is provenance, not a publication appearance. Keep it only for
+ // legacy records that have no publishedExam metadata at all.
+ if(!selected&&sourceAppearance)allowed.push(sourceAppearance);
  // Older published records may lack both publication and source metadata.
  // Keep their history only when it is unambiguous (exactly one appearance).
  if(!selected&&!sourceAppearance&&appearances.length===1)allowed.push(appearances[0]);
