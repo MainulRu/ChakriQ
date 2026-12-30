@@ -103,6 +103,22 @@ test("Published canonical MCQs exclude Source Exam and keep only the published e
   assert.equal(row.questionNumber, "62");
 });
 
+test("Merged published MCQ history deduplicates the same exam despite different appearance IDs", () => {
+  const rows = [
+    { id: "q10", subjectId: "en", question: "Choose the correct sentence.", examAppearances: [{ appearanceId: "legacy-12-a", categoryId: "bcs", name: "12th BCS", year: "1991", stage: "প্রিলিমিনারি", set: "সুরমা", questionNumber: "18" }] },
+    { id: "q12", subjectId: "en", question: "Choose the correct sentence!", examAppearances: [{ appearanceId: "new-12-b", categoryId: "bcs", name: "12th BCS", year: "1991", stage: "প্রিলিমিনারি", set: "সুরমা", questionNumber: "22" }] },
+    { id: "q10b", subjectId: "en", question: "Choose the correct sentence?", examAppearances: [{ appearanceId: "10th-bcs", categoryId: "bcs", name: "10th BCS", year: "1989", stage: "প্রিলিমিনারি", set: "সুরমা", questionNumber: "41" }] }
+  ];
+  const payloads = new Map([
+    ["q10", { options: { A: "a", B: "b", C: "c", D: "d" }, answer: "B" }],
+    ["q12", { options: { A: "a", B: "b", C: "c", D: "d" }, answer: "B" }],
+    ["q10b", { options: { A: "a", B: "b", C: "c", D: "d" }, answer: "B" }]
+  ]);
+  const result = mergePublishedDuplicateExamHistory(rows, payloads);
+  assert.equal(result.length, 1);
+  assert.deepEqual(result[0].examAppearances.map(item => item.name), ["12th BCS", "10th BCS"]);
+});
+
 test("Published duplicate MCQs differing only by question punctuation share exam history", () => {
   const rows = [
     { id: "q10", subjectId: "bn", question: "ক্রিয়া পদের মূল অংশকে বলা হয়-", exam: { name: "10th BCS" }, examAppearances: [{ appearanceId: "10th_bcs:7", name: "10th BCS", date: "1989-01-01", questionNumber: "7" }] },
