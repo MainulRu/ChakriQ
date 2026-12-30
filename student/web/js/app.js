@@ -734,7 +734,7 @@ async function refreshPracticeSummary(){const total=$("#statAttempts"),correct=$
 try{
  if(window.firebase&&firebase.apps.length===0)firebase.initializeApp(CHAKRIQ_FIREBASE_CONFIG);
  if(window.firebase){cqAuth=firebase.auth();cqDb=firebase.firestore();cqStorage=firebase.storage();cqAuth.onAuthStateChanged(user=>{cqUser=user||null;resolveCqAuthReady();const profile=$("#profileBtn");if(profile)profile.textContent=user?(user.email||"").slice(0,2).toUpperCase():"শি";refreshPracticeSummary();syncPendingPracticeAttempts();syncPendingBookmarks();syncStudentProgressRecovery();refreshNotificationBadge();if(!$("#historyView").classList.contains("view-hidden"))loadPracticeHistory();});}
-}else resolveCqAuthReady();
+else resolveCqAuthReady();
 }catch(error){resolveCqAuthReady();console.error("ChakriQ Firebase initialization failed:",error);notify("Firebase সংযোগ স্থাপন করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।")}
 
 renderHomeSubjects();
