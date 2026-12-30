@@ -244,6 +244,30 @@ export function mapUniversalQuestionForStudent(id:string,payload:any){
  return {id:String(id),subjectId,subjectName,chapter:String(payload?.chapterName||payload?.chapter||payload?.subjectBn||subjectName),topicId:String(payload?.topicId||payload?.topicIds?.[0]||""),topic:String(payload?.topicName||payload?.topic||""),subtopicId:String(payload?.subtopicId||payload?.subtopicIds?.[0]||""),subtopic:String(payload?.subtopicName||payload?.subtopic||""),question:String(payload?.question||payload?.questionText||""),options:{A:String(payload?.options?.A||""),B:String(payload?.options?.B||""),C:String(payload?.options?.C||""),D:String(payload?.options?.D||"")},explanation:String(payload?.explanation||payload?.solve_note||payload?.solveNote||""),questionImages,explanationImages,difficulty:String(payload?.difficulty||""),exam:latest,examCategory:String(latest?.categoryId||payload?.categoryId||payload?.institutionId||"other"),examAppearances:history,questionNumber:String(latest?.questionNumber||source.sourceQuestionNumber||"")};
 }
 
+/** Restrict student-visible exam history to the exam explicitly published for this MCQ. */
+export function filterPublishedExamAppearances(mapped:any,publishedExam:any){
+ const expected=publishedExam&&typeof publishedExam==="object"?publishedExam:null;
+ const normalize=(value:any)=>String(value??"").normalize("NFKC").trim().replace(/\\s+/g," ").replace(/(\\d+)(?:st|nd|rd|th)\\b/gi,"$1th").toLocaleLowerCase();
+ if(!expected||!String(expected.name||"").trim()){
+  mapped.examAppearances=[];mapped.exam=null;mapped.questionNumber="";
+  return mapped;
+ }
+ const fields=["name","year","stage","set","categoryId"];
+ mapped.examAppearances=(Array.isArray(mapped.examAppearances)?mapped.examAppearances:[]).filter((appearance:any)=>
+  fields.every(field=>{
+   const wanted=normalize(expected[field]);
+   if(!wanted)return true;
+   const actual=normalize(field==="set"?appearance.set:appearance[field]);
+   return !!actual&&actual===wanted;
+  })
+ );
+ mapped.exam=mapped.examAppearances[0]||null;
+ mapped.examCategory=String(mapped.exam?.categoryId||expected.categoryId||"other");
+ mapped.questionNumber=String(mapped.exam?.questionNumber||"");
+ return mapped;
+}
+
+
 
 function firestoreValueToJs(value:any):any{
  if(!value||typeof value!=="object")return value??null;
@@ -312,8 +336,10 @@ async function githubUniversalIndex(){
   const answer=String(payload.answer||"").toUpperCase();
   if(!["A","B","C","D"].includes(answer))continue;
   const mapped:{[key:string]:any}=mapUniversalQuestionForStudent(id,payload);
-  // Keep the exam explicitly selected at publish time separate from historical appearances.
+  // The canonical payload can contain appearances from exams that are not published.
+  // Never expose those appearances in the student-facing Published MCQ history.
   const publishedExam=publishedExamById.get(id);
+  filterPublishedExamAppearances(mapped,publishedExam);
   mapped.publishedExam=publishedExam?.name?{...publishedExam}:null;
   if(!mapped.subjectId||!mapped.chapter||(!mapped.question&&!mapped.questionImages?.length)||!["A","B","C","D"].every(key=>mapped.options?.[key]))continue;
   byId.set(id,payload);rows.push(mapped);
