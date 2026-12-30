@@ -26,7 +26,7 @@ test("admin gets explicit content-management permissions but not system sync con
   const actor = { role: "admin", admin: true };
   for (const action of [
     "list", "listDrafts", "updateDraft", "decide", "verifyDraft",
-    "verifyPublished", "setStatus", "publishDraft", "deleteDraft", "deletePublishedBulk"
+    "verifyPublished", "setStatus", "publishDraft", "publishDraftBulk", "deleteDraft", "deletePublishedBulk"
   ]) assert.equal(canPerformUniversalReviewAction(actor, action), true);
   for (const action of [
     "backfillStatusStore", "retryStatusMirror", "retryGitHubSync",
