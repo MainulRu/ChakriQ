@@ -87,7 +87,7 @@ test("Universal BCS questions map to the existing student MCQ response without e
   assert.equal(JSON.stringify(row).includes('"answer":"A"'), false);
 });
 
-test("Published canonical MCQs retain every historical exam appearance", () => {
+test("Published canonical MCQs show only their published exam and canonical source exam", () => {
   const row = {
     examAppearances: [
       { name: "31st BCS", year: "2011", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs", questionNumber: "51" },
@@ -97,13 +97,27 @@ test("Published canonical MCQs retain every historical exam appearance", () => {
   };
   filterPublishedExamAppearances(row, {
     name: "12th BCS", year: "1991", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs"
-  });
-  assert.deepEqual(row.examAppearances.map(item => item.name), ["31st BCS", "30th BCS", "12nd BCS"]);
+  }, { sourceExamTitle: "12nd BCS" });
+  assert.deepEqual(row.examAppearances.map(item => item.name), ["12nd BCS"]);
   assert.equal(row.exam.name, "12nd BCS");
   assert.equal(row.questionNumber, "62");
 });
 
-test("Published MCQs without publishedExam metadata retain their exam history", () => {
+test("Published MCQs without publishedExam metadata retain only their canonical source exam", () => {
+  const row = {
+    examAppearances: [
+      { name: "12nd BCS", year: "1991", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs", questionNumber: "62" },
+      { name: "30th BCS", year: "2010", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs", questionNumber: "55" }
+    ],
+    examCategory: "bcs"
+  };
+  filterPublishedExamAppearances(row, null, { sourceExamTitle: "12nd BCS" });
+  assert.deepEqual(row.examAppearances.map(item => item.name), ["12nd BCS"]);
+  assert.equal(row.exam.name, "12nd BCS");
+  assert.equal(row.questionNumber, "62");
+});
+
+test("Legacy published MCQs without exam metadata retain a single unambiguous appearance", () => {
   const row = {
     examAppearances: [
       { name: "10th BCS", year: "1989", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs", questionNumber: "33" }
