@@ -56,3 +56,10 @@ test("unknown roles and non-admin legacy actors are denied", () => {
   assert.equal(canPerformUniversalReviewAction({ role: "admin", admin: false }, "publishDraft"), false);
   assert.equal(canPerformUniversalReviewAction(null, "list"), false);
 });
+
+test("bulk GitHub publishing is limited to Admin and Super Admin", () => {
+  assert.equal(canPerformUniversalReviewAction({ role: "admin", admin: true }, "publishDraftBulk"), true);
+  assert.equal(canPerformUniversalReviewAction({ role: "super_admin", admin: true }, "publishDraftBulk"), true);
+  assert.equal(canPerformUniversalReviewAction({ role: "moderator", admin: false }, "publishDraftBulk"), false);
+  assert.equal(canPerformUniversalReviewAction({ role: "question_editor", admin: false }, "publishDraftBulk"), false);
+});
