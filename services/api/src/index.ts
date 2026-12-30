@@ -273,6 +273,39 @@ export function mergePublishedDuplicateExamHistory(rows:any[],_payloadById:Map<s
  return groups;
 }
 
+/** Group Common Questions by subject, normalized stem, and normalized correct-answer text. */
+export function groupCommonPublishedQuestions(rows:any[],payloadById:Map<string,any>){
+ const normalizeText=(value:any)=>String(value??"").normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
+ const groups:any[]=[];
+ const byCommonKey=new Map<string,any>();
+ const mergeAppearances=(target:any,source:any)=>{
+  const appearances=[...(Array.isArray(target.examAppearances)?target.examAppearances:[]),...(Array.isArray(source.examAppearances)?source.examAppearances:[])],seen=new Set<string>();
+  target.examAppearances=appearances.filter((item:any)=>{
+   const key=[item.categoryId||"",item.name||"",item.year||"",item.stage||""].map(value=>String(value).normalize("NFKC").replace(/\s+/g," ").trim().toLocaleLowerCase()).join("|");
+   if(seen.has(key))return false;seen.add(key);return true;
+  }).sort((a:any,b:any)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.name||"").localeCompare(String(a.name||""),"bn",{numeric:true}));
+  target.exam=target.examAppearances[0]||target.exam||source.exam||null;
+  target.examCategory=String(target.exam?.categoryId||target.examCategory||source.examCategory||"other");
+  target.questionNumber=String(target.exam?.questionNumber||target.questionNumber||"");
+ };
+ for(const row of rows){
+  const payload=payloadById.get(String(row?.id||""))||{};
+  const subject=String(row?.subjectId||"");
+  const question=normalizeText(row?.question);
+  const answerKey=String(payload.answer||"").toUpperCase();
+  const options=payload.options||row?.options||{};
+  const correctAnswer=normalizeText(options[answerKey]??options[answerKey.toLowerCase()]??"");
+  const commonKey=subject&&question&&correctAnswer?JSON.stringify([subject,question,correctAnswer]):"";
+  const target=commonKey?byCommonKey.get(commonKey):null;
+  if(!target){
+   const copy={...row,examAppearances:[...(Array.isArray(row?.examAppearances)?row.examAppearances:[])]};
+   groups.push(copy);
+   if(commonKey)byCommonKey.set(commonKey,copy);
+  }else mergeAppearances(target,row);
+ }
+ return groups;
+}
+
 export function filterPublishedExamAppearances(mapped:any,publishedExams:any,sourceMetadata:any={}){
  const appearances=Array.isArray(mapped.examAppearances)?mapped.examAppearances:[];
  const selectedList=(Array.isArray(publishedExams)?publishedExams:[publishedExams]).filter((item:any)=>item&&typeof item==="object"&&String(item.name||"").trim());
@@ -382,13 +415,15 @@ async function githubUniversalIndex(){
   byId.set(id,payload);rows.push(mapped);
  }
  const studentRows=mergePublishedDuplicateExamHistory(rows,byId);
-  const index={dataset,statusUpdatedAt,deletionUpdatedAt,rows:studentRows,byId};
+ const commonRows=groupCommonPublishedQuestions(rows,byId);
+ const index={dataset,statusUpdatedAt,deletionUpdatedAt,rows:studentRows,commonRows,byId};
  cachedBcsUniversalIndex=index;
  return index;
 }
-async function githubPublishedQuestionsFallback(filters:{subjectId:string;chapter:string;topicId:string;subtopicId:string}){
+async function githubPublishedQuestionsFallback(filters:{subjectId:string;chapter:string;topicId:string;subtopicId:string;commonOnly?:boolean}){
  const index=await githubUniversalIndex();
- return index.rows.filter((mapped:any)=>
+ const sourceRows=filters.commonOnly?index.commonRows:index.rows;
+ return sourceRows.filter((mapped:any)=>
   (!filters.subjectId||mapped.subjectId===filters.subjectId)&&
   (!filters.chapter||mapped.chapter===filters.chapter)&&
   (!filters.topicId||mapped.topicId===filters.topicId)&&
@@ -474,7 +509,7 @@ async function publishedQuestionsRequest(req:Request,env:Env){
  if(!idToken)return respond(req,{success:false,message:"প্রশ্ন দেখতে লগইন করুন।"},401);
  const who=await firebaseUser(env,idToken);
  if(!who)return respond(req,{success:false,message:"লগইন সেশন মেয়াদোত্তীর্ণ। আবার লগইন করুন।"},401);
- const b=await body(req),subjectId=String(b.subjectId||""),chapter=String(b.chapter||""),topicId=String(b.topicId||""),subtopicId=String(b.subtopicId||"");
+ const b=await body(req),subjectId=String(b.subjectId||""),chapter=String(b.chapter||""),topicId=String(b.topicId||""),subtopicId=String(b.subtopicId||""),commonOnly=b.commonOnly===true;
  if(subjectId.length>100||chapter.length>200||topicId.length>100||subtopicId.length>100)return respond(req,{success:false,message:"বিষয়, অধ্যায় বা টপিকের নাম সঠিক নয়।"},400);
  const matches=(q:any)=>(
   (!subjectId||q.subjectId===subjectId)&&(!chapter||q.chapter===chapter)&&
@@ -483,7 +518,7 @@ async function publishedQuestionsRequest(req:Request,env:Env){
  );
  // GitHub is the exclusive read source for MCQ content and Publish status.
  try{
-  const rows=await githubPublishedQuestionsFallback({subjectId,chapter,topicId,subtopicId});
+  const rows=await githubPublishedQuestionsFallback({subjectId,chapter,topicId,subtopicId,commonOnly});
   const response=respond(req,{success:true,rows,source:"github-json"});
   // Published MCQ history is status-dependent; never let browser/CDN caches
   // keep an older unfiltered examAppearances payload.
