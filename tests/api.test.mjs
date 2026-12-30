@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import worker, { bearerToken, classifyProgressRecoveryWriteFailure, sameProgressRecoverySnapshot, canApplyProgressRecoveryConflict, mapUniversalQuestionForStudent, filterPublishedExamAppearances, mergePublishedDuplicateExamHistory, groupCommonPublishedQuestions, isFirestoreAvailabilityError } from "../services/api/src/index.ts";
+import worker, { bearerToken, classifyProgressRecoveryWriteFailure, sameProgressRecoverySnapshot, canApplyProgressRecoveryConflict, mapUniversalQuestionForStudent, filterPublishedExamAppearances, mergePublishedDuplicateExamHistory, groupCommonPublishedQuestions, rateLimitBuckets, isFirestoreAvailabilityError } from "../services/api/src/index.ts";
 
-test("Bearer authorization parser accepts standard headers", () => {
+test("question-list reads use a dedicated rate limit instead of the shared 60-request bucket", () => {\n  assert.deepEqual(rateLimitBuckets("questionlist"), [{ s: "questionlist", n: 180 }]);\n  assert.deepEqual(rateLimitBuckets("content"), [{ s: "all", n: 60 }, { s: "content", n: 60 }]);\n});\n\ntest("Bearer authorization parser accepts standard headers", () => {
   assert.equal(bearerToken("Bearer abc.def.ghi"), "abc.def.ghi");
   assert.equal(bearerToken("bearer   token-value"), "token-value");
   assert.equal(bearerToken("Basic abc"), null);
