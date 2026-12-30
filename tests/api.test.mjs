@@ -209,6 +209,22 @@ test("Common Questions group same subject and question by correct answer text wh
   assert.equal(rows[1].options.D, "Ernest Hemingway");
 });
 
+test("Common Questions compare correct-answer text rather than the answer-key letter", () => {
+  const rows = [
+    { id: "qa", subjectId: "en", question: "Who wrote this novel?", options: { A: "Ernest Hemingway", B: "John Milton", C: "Plato", D: "T. S. Eliot" }, examAppearances: [{ name: "10th BCS" }] },
+    { id: "qb", subjectId: "en", question: "Who wrote this novel?", options: { A: "T. S. Eliot", B: "Plato", C: "Ernest Hemingway", D: "John Milton" }, examAppearances: [{ name: "12th BCS" }] }
+  ];
+  const payloads = new Map([
+    ["qa", { answer: "A", options: rows[0].options }],
+    ["qb", { answer: "C", options: rows[1].options }]
+  ]);
+  const result = groupCommonPublishedQuestions(rows, payloads);
+  assert.equal(result.length, 1);
+  assert.deepEqual(result[0].examAppearances.map(item => item.name), ["12th BCS", "10th BCS"]);
+  assert.deepEqual(rows[0].options, { A: "Ernest Hemingway", B: "John Milton", C: "Plato", D: "T. S. Eliot" });
+  assert.deepEqual(rows[1].options, { A: "T. S. Eliot", B: "Plato", C: "Ernest Hemingway", D: "John Milton" });
+});
+
 test("Common Questions do not group different subjects or different correct answers", () => {
   const rows = [
     { id: "q1", subjectId: "bn", question: "একই প্রশ্ন?", examAppearances: [{ name: "10th BCS" }] },
