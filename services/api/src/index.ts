@@ -43,6 +43,7 @@ async function schema(db:D1Database){
    if(!columnNames.has("topic_id"))await db.prepare("ALTER TABLE mcq_practice_attempts ADD COLUMN topic_id TEXT NOT NULL DEFAULT ''").run();
    if(!columnNames.has("subtopic_id"))await db.prepare("ALTER TABLE mcq_practice_attempts ADD COLUMN subtopic_id TEXT NOT NULL DEFAULT ''").run();
   schemaReady.add(db);
+ }
 }
 async function admin(env:Env){const now=Math.floor(Date.now()/1000);if(cached&&expires>now+60)return cached;const sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT||"{}") as any;if(!sa.client_email||!sa.private_key||!sa.project_id)throw Error("Firebase service account missing");const h=b64s(JSON.stringify({alg:"RS256",typ:"JWT"})),c=b64s(JSON.stringify({iss:sa.client_email,scope:"https://www.googleapis.com/auth/cloud-platform",aud:"https://oauth2.googleapis.com/token",iat:now,exp:now+3600})),u=h+"."+c,k=await crypto.subtle.importKey("pkcs8",pem(sa.private_key),{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["sign"]),sig=await crypto.subtle.sign("RSASSA-PKCS1-v1_5",k,new TextEncoder().encode(u)),r=await fetch("https://oauth2.googleapis.com/token",{method:"POST",headers:{"content-type":"application/x-www-form-urlencoded"},body:new URLSearchParams({grant_type:"urn:ietf:params:oauth:grant-type:jwt-bearer",assertion:u+"."+b64(new Uint8Array(sig))})}),d=await r.json() as any;if(!r.ok||!d.access_token)throw Error("Firebase Admin token failed");cached=d.access_token;expires=now+Number(d.expires_in||3600);return cached}
 async function userFor(env:Env,email:string){const t=await admin(env),sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT) as any,r=await fetch("https://identitytoolkit.googleapis.com/v1/projects/"+encodeURIComponent(sa.project_id)+"/accounts:lookup",{method:"POST",headers:{authorization:"Bearer "+t,"content-type":"application/json"},body:JSON.stringify({email:[email]})}),d=await r.json() as any;if(!r.ok)throw Error("Firebase lookup failed");const u=d.users?.find((x:any)=>String(x.email||"").trim().toLowerCase()===email);return u?.localId?{uid:u.localId}:null}
@@ -118,9 +119,10 @@ function isFirestoreQuotaError(error:unknown){
  return /FIRESTORE[^:]*:429|RESOURCE_EXHAUSTED|quota.{0,40}(exceed|limit)|resource.?exhausted/i.test(message);
 }
 export function isFirestoreAvailabilityError(error:unknown){const message=error instanceof Error?error.message:String(error??"");return isFirestoreQuotaError(error)||/FIRESTORE[^:]*:(408|429|5\d\d)|fetch failed|network|connection reset|temporarily unavailable|timeout|deadline exceeded/i.test(message)}
-let contentReady:Promise<void>|null=null;
+const contentSchemaReady=new WeakSet<D1Database>();
 async function ensureContentSchema(env:Env){
- if(!contentReady)contentReady=(async()=>{
+ if(contentSchemaReady.has(env.CONTENT_DB))return;
+ {
   await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS content_questions (id TEXT PRIMARY KEY,question_json TEXT NOT NULL,status TEXT NOT NULL,updated_at TEXT NOT NULL)").run();
   await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS content_answers (question_id TEXT PRIMARY KEY REFERENCES content_questions(id) ON DELETE CASCADE,correct_option_key TEXT NOT NULL CHECK(correct_option_key IN ('A','B','C','D')),updated_at TEXT NOT NULL)").run();
   await env.CONTENT_DB.prepare("CREATE INDEX IF NOT EXISTS idx_content_questions_status ON content_questions(status)").run();
@@ -145,8 +147,8 @@ async function ensureContentSchema(env:Env){
   await env.CONTENT_DB.prepare("CREATE TABLE IF NOT EXISTS chapter_practice_nodes (id TEXT PRIMARY KEY,parent_id TEXT,type TEXT NOT NULL CHECK(type IN ('subject','chapter','topic','subtopic')),subject_id TEXT NOT NULL,title TEXT NOT NULL,sort_order INTEGER NOT NULL DEFAULT 0,status TEXT NOT NULL DEFAULT 'published' CHECK(status IN ('draft','published')),updated_at TEXT NOT NULL)").run();
   await env.CONTENT_DB.prepare("CREATE INDEX IF NOT EXISTS idx_chapter_practice_parent ON chapter_practice_nodes(parent_id,type,status,sort_order)").run();
   await env.CONTENT_DB.prepare("CREATE UNIQUE INDEX IF NOT EXISTS idx_chapter_practice_unique_node ON chapter_practice_nodes(COALESCE(parent_id,''),type,subject_id,title)").run();
- })();
- await contentReady;
+  contentSchemaReady.add(env.CONTENT_DB);
+ }
 }
 function decodeFirestoreValue(value:any):any{
  if(!value||typeof value!=="object")return value;
