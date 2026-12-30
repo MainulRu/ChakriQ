@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T02:56:00.000+06:00",
+  "updatedAt": "2026-12-30T21:05:48.146Z",
   "questionStatuses": [
     {
       "id": "q_00366ea2d20adbd54638310eaa9fc69a201718896793ccc48706043945f23127",
@@ -14486,9 +14486,27 @@
     {
       "id": "q_6fc4afe94d8cd204d8a515ecf72cee1a1108fa8263838b00ee0192eb5562d35d",
       "status": "published",
-      "version": 4,
-      "updatedAt": "2026-12-30T13:30:50.063Z",
-      "updatedBy": "bqEGKzG0G9Y9aTlNTrG6NHMrKGA2"
+      "version": 5,
+      "updatedAt": "2026-12-30T21:05:48.146Z",
+      "updatedBy": "bqEGKzG0G9Y9aTlNTrG6NHMrKGA2",
+      "publishedExam": {
+        "name": "10th BCS",
+        "year": "1989",
+        "stage": "",
+        "set": "সুরমা",
+        "categoryId": "bcs",
+        "date": "1989-01-01"
+      },
+      "publishedExamAppearances": [
+        {
+          "name": "10th BCS",
+          "year": "1989",
+          "stage": "",
+          "set": "সুরমা",
+          "categoryId": "bcs",
+          "date": "1989-01-01"
+        }
+      ]
     },
     {
       "id": "q_6fd8ea1a6e89f832b2be9e3170ea9e60b3145a28048fbe8be1de064e8602125d",
