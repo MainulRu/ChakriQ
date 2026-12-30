@@ -133,21 +133,20 @@ test("Published duplicate MCQs differing only by question punctuation share exam
   assert.deepEqual(result[0].examAppearances.map(item => item.name), ["12nd BCS", "10th BCS"]);
 });
 
-test("Published MCQs with the same question stem merge even when options differ", () => {
+test("Published MCQs with the same question stem but different options remain separate", () => {
   const rows = [
-    { id: "q10", subjectId: "en", question: "Who is the author of ‘A Farewell to Arms’?", examAppearances: [{ appearanceId: "10th", name: "10th BCS" }] },
-    { id: "q12", subjectId: "en", question: "Who is the author of ‘A Farewell to Arms’?", examAppearances: [{ appearanceId: "12th", name: "12th BCS" }] }
+    { id: "q10", subjectId: "en", question: "Choose the correct sentence.", examAppearances: [{ appearanceId: "10th", name: "10th BCS" }] },
+    { id: "q12", subjectId: "en", question: "Choose the correct sentence.", examAppearances: [{ appearanceId: "12th", name: "12th BCS" }] }
   ];
   const payloads = new Map([
-    ["q10", { options: { A: "H. G. Wells", B: "George Orwel", C: "Thomas Hardy", D: "Ernest Hemingway" }, answer: "D" }],
-    ["q12", { options: { A: "T.S.Eliot", B: "John Milton", C: "Plato", D: "Ernest Hemingway" }, answer: "D" }]
+    ["q10", { options: { A: "I asked Javed had he passed", B: "I asked Javed if he had passed", C: "I asked Javed if you had passed", D: "I asked Javed that had he passed" }, answer: "B" }],
+    ["q12", { options: { A: "A few of the three boys got a prize", B: "Each of the three boys got a prize", C: "Every of the three boys got a prize", D: "All of the three boys got a prize" }, answer: "B" }]
   ]);
   const result = mergePublishedDuplicateExamHistory(rows, payloads);
-  assert.equal(result.length, 1);
-  assert.deepEqual(result[0].examAppearances.map(item => item.name), ["12th BCS", "10th BCS"]);
+  assert.equal(result.length, 2);
 });
 
-test("Published MCQs with different question text merge when options and answer match", () => {
+test("Published MCQs with different question text remain separate even when options and answer match", () => {
   const rows = [
     { id: "q10", subjectId: "bn", question: "ক্রিয়া পদের মূল অংশ কী নামে পরিচিত?", examAppearances: [{ appearanceId: "10th", name: "10th BCS" }] },
     { id: "q12", subjectId: "bn", question: "ক্রিয়া পদের মূল অংশকে কী বলা হয়?", examAppearances: [{ appearanceId: "12th", name: "12th BCS" }] }
@@ -157,8 +156,7 @@ test("Published MCQs with different question text merge when options and answer 
     ["q12", { options: { A: "বিভক্তি", B: "ধাতু", C: "প্রত্যয়", D: "কৃৎ" }, answer: "B" }]
   ]);
   const result = mergePublishedDuplicateExamHistory(rows, payloads);
-  assert.equal(result.length, 1);
-  assert.deepEqual(result[0].examAppearances.map(item => item.name), ["12th BCS", "10th BCS"]);
+  assert.equal(result.length, 2);
 });
 
 test("Published MCQs without publishedExam metadata retain only their canonical source exam", () => {
