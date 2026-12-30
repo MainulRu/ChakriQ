@@ -252,7 +252,7 @@ export function mergePublishedDuplicateExamHistory(rows:any[],payloadById:Map<st
  const byQuestion=new Map<string,any>(),byOptionsAnswer=new Map<string,any>();
  const mergeAppearances=(target:any,source:any)=>{
   const appearances=[...(Array.isArray(target.examAppearances)?target.examAppearances:[]),...(Array.isArray(source.examAppearances)?source.examAppearances:[])],seen=new Set<string>();
-  target.examAppearances=appearances.filter((item:any)=>{const id=String(item.appearanceId||[item.categoryId||"",item.name||"",item.year||"",item.stage||"",item.set||""].join("|")).toLocaleLowerCase();if(seen.has(id))return false;seen.add(id);return true}).sort((a:any,b:any)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.name||"").localeCompare(String(a.name||""),"bn",{numeric:true}));
+  target.examAppearances=appearances.filter((item:any)=>{const id=[item.categoryId||"",item.name||"",item.year||"",item.stage||"",item.set||""].map(value=>String(value).normalize("NFKC").replace(/\\s+/g," ").trim().toLocaleLowerCase()).join("|");if(seen.has(id))return false;seen.add(id);return true}).sort((a:any,b:any)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.name||"").localeCompare(String(a.name||""),"bn",{numeric:true}));
   target.exam=target.examAppearances[0]||target.exam||source.exam||null;
   target.examCategory=String(target.exam?.categoryId||target.examCategory||source.examCategory||"other");
   target.questionNumber=String(target.exam?.questionNumber||target.questionNumber||"");
