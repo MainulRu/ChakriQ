@@ -647,9 +647,9 @@ async function bulkDeleteAllQuestions(button,box){
   if(!ids.length)throw Error("বর্তমান ফিল্টারে মুছে ফেলার মতো কোনো প্রশ্ন নেই।");
   if(ids.length>200)throw Error("একবারে সর্বোচ্চ ২০০টি MCQ মুছতে পারবেন। আরও বেশি হলে ফিল্টার ছোট করুন।");
   if(ids.some(id=>!/^universal:q_[a-f0-9]{64}$/.test(id)))throw Error("এই তালিকায় non-Universal প্রশ্ন আছে। নিরাপত্তার জন্য Bulk Delete বন্ধ রাখা হয়েছে।");
-  if(!confirm("বর্তমান ফিল্টারের "+ids.length.toLocaleString("bn-BD")+"টি প্রকাশিত Universal MCQ মুছবেন? মূল প্রশ্নের তথ্য অক্ষত থাকবে; শুধু Published status পরিবর্তন হবে।"))return;
+  if(!confirm("বর্তমান ফিল্টারের "+ids.length.toLocaleString("bn-BD")+"টি Published MCQ MCQ Management থেকে সরিয়ে Draft হিসেবে Review & Publish-এ ফেরত পাঠাবেন? মূল প্রশ্ন, উত্তর, ব্যাখ্যা ও examHistory অক্ষত থাকবে।"))return;
   if(prompt("নিশ্চিত করতে DELETE লিখুন।")!=="DELETE")return;
-  button.disabled=true;progress("GitHub-এ একসঙ্গে মুছে ফেলা হচ্ছে…");
+  button.disabled=true;progress("Draft-এ ফেরত পাঠানো হচ্ছে…");
   const result=await universalReviewApi({action:"deletePublishedBulk",ids:ids.map(cardId=>cardId.slice("universal:".length))});
   if(result?.success!==true||result.status!=="draft"||!Array.isArray(result.restoredIds))throw Error(result?.message||"GitHub Draft status নিশ্চিত হয়নি।");
   const restoredSet=new Set(result.restoredIds);
