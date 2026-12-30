@@ -244,8 +244,8 @@ export function mapUniversalQuestionForStudent(id:string,payload:any){
  return {id:String(id),subjectId,subjectName,chapter:String(payload?.chapterName||payload?.chapter||payload?.subjectBn||subjectName),topicId:String(payload?.topicId||payload?.topicIds?.[0]||""),topic:String(payload?.topicName||payload?.topic||""),subtopicId:String(payload?.subtopicId||payload?.subtopicIds?.[0]||""),subtopic:String(payload?.subtopicName||payload?.subtopic||""),question:String(payload?.question||payload?.questionText||""),options:{A:String(payload?.options?.A||""),B:String(payload?.options?.B||""),C:String(payload?.options?.C||""),D:String(payload?.options?.D||"")},explanation:String(payload?.explanation||payload?.solve_note||payload?.solveNote||""),questionImages,explanationImages,difficulty:String(payload?.difficulty||""),exam:latest,examCategory:String(latest?.categoryId||payload?.categoryId||payload?.institutionId||"other"),examAppearances:history,questionNumber:String(latest?.questionNumber||source.sourceQuestionNumber||"")};
 }
 
-/** Keep every historical exam appearance for a Published canonical MCQ. */
-export function filterPublishedExamAppearances(mapped:any,publishedExam:any){
+/** Expose only the canonical source exam and the exam explicitly selected at publication. */
+export function filterPublishedExamAppearances(mapped:any,publishedExam:any,sourceMetadata:any={}){
  const appearances=Array.isArray(mapped.examAppearances)?mapped.examAppearances:[];
  const expected=publishedExam&&typeof publishedExam==="object"?publishedExam:null;
  const normalize=(value:any)=>String(value??"").normalize("NFKC").trim().replace(/\s+/g," ").replace(/(\d+)(?:st|nd|rd|th)\b/gi,"$1th").toLocaleLowerCase();
@@ -256,13 +256,20 @@ export function filterPublishedExamAppearances(mapped:any,publishedExam:any){
   const actual=normalize(appearance[field]);
   return !!actual&&actual===wanted;
  });
- // publishedExam identifies the publication action's selected exam, not the
- // only exam where this canonical MCQ appeared. Keep the complete history.
- const selected=appearances.find(matches)||appearances[0]||null;
- mapped.examAppearances=appearances;
- mapped.exam=selected;
- mapped.examCategory=String(selected?.categoryId||expected?.categoryId||mapped.examCategory||"other");
- mapped.questionNumber=String(selected?.questionNumber||mapped.questionNumber||"");
+ const selectedAppearance=appearances.find(matches)||null;
+ const selected=selectedAppearance||expected||null;
+ const sourceName=String(sourceMetadata?.sourceExamTitle||"").trim();
+ const sourceAppearance=sourceName?appearances.find((appearance:any)=>normalize(appearance.name)===normalize(sourceName)):null;
+ const allowed:any[]=[];
+ if(selected)allowed.push(selected);
+ if(sourceAppearance&&!allowed.some(item=>normalize(item.name)===normalize(sourceAppearance.name)))allowed.push(sourceAppearance);
+ // Older published records may lack both publication and source metadata.
+ // Keep their history only when it is unambiguous (exactly one appearance).
+ if(!selected&&!sourceAppearance&&appearances.length===1)allowed.push(appearances[0]);
+ mapped.examAppearances=allowed;
+ mapped.exam=selected||sourceAppearance||allowed[0]||null;
+ mapped.examCategory=String(mapped.exam?.categoryId||mapped.examCategory||"other");
+ mapped.questionNumber=String(mapped.exam?.questionNumber||mapped.questionNumber||"");
  return mapped;
 }
 
@@ -338,7 +345,7 @@ async function githubUniversalIndex(){
   // The canonical payload can contain appearances from exams that are not published.
   // Never expose those appearances in the student-facing Published MCQ history.
   const publishedExam=publishedExamById.get(id);
-  filterPublishedExamAppearances(mapped,publishedExam);
+  filterPublishedExamAppearances(mapped,publishedExam,payload.sourceMetadata);
   mapped.publishedExam=publishedExam?.name?{...publishedExam}:null;
   if(!mapped.subjectId||!mapped.chapter||(!mapped.question&&!mapped.questionImages?.length)||!["A","B","C","D"].every(key=>mapped.options?.[key]))continue;
   byId.set(id,payload);rows.push(mapped);
