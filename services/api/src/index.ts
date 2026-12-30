@@ -247,7 +247,7 @@ export function mapUniversalQuestionForStudent(id:string,payload:any){
 /** Expose only the canonical source exam and the exam explicitly selected at publication. */
 /** Collapse published duplicate records that differ only by question punctuation, while preserving their exam appearances. */
 export function mergePublishedDuplicateExamHistory(rows:any[],payloadById:Map<string,any>){
- const normalizeText=(value:any)=>String(value??"").normalize("NFKC").toLocaleLowerCase().replace(/[“”‘’"]/g,"").replace(/[।,;:!?()[\\]{}\\-–—]/g," ").replace(/\\s+/g," ").trim();
+ const normalizeText=(value:any)=>String(value??"").normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
  const groups:any[]=[];
  const byQuestion=new Map<string,any>(),byOptionsAnswer=new Map<string,any>();
  const mergeAppearances=(target:any,source:any)=>{
