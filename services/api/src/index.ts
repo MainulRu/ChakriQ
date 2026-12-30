@@ -1517,6 +1517,7 @@ async function restoreUniversalQuestionDeletion(env:Env,id:string,updatedBy:stri
   for(const byte of data)binary+=String.fromCharCode(byte);
   const put=await fetch(api+"/repos/"+repo+"/contents/"+path,{method:"PUT",headers,body:JSON.stringify({message:"Restore Universal MCQ after review approval",content:btoa(binary),sha:file.sha,branch:"main"})});
   if(!put.ok){if((put.status===409||put.status===422)&&attempt<2)continue;throw new Error("GITHUB_RESTORE_DELETION_WRITE_FAILED:"+put.status+":"+(await put.text()).slice(0,300))}
+  universalQuestionDeletionCache=null;
   const verified=await readUniversalQuestionDeletionSnapshotFromGitHub(env);
   if(verified.questionDeletions.some(item=>String(item.id)===id&&item.deleted===true))throw new Error("GITHUB_RESTORE_DELETION_VERIFY_FAILED");
   break;
