@@ -651,20 +651,20 @@ async function bulkDeleteAllQuestions(button,box){
   if(prompt("নিশ্চিত করতে DELETE লিখুন।")!=="DELETE")return;
   button.disabled=true;progress("GitHub-এ একসঙ্গে মুছে ফেলা হচ্ছে…");
   const result=await universalReviewApi({action:"deletePublishedBulk",ids:ids.map(cardId=>cardId.slice("universal:".length))});
-  if(result?.success!==true||result.status!=="deleted"||!Array.isArray(result.deletedIds))throw Error(result?.message||"GitHub bulk delete নিশ্চিত হয়নি।");
-  const deletedSet=new Set(result.deletedIds);
-  deleted=ids.filter(cardId=>deletedSet.has(cardId.slice("universal:".length))).length;
-  if(deleted!==ids.length)throw Error("GitHub-এ "+deleted+"/"+ids.length+"টি প্রশ্নের status-ই নিশ্চিত হয়েছে।");
-  progress("GitHub status যাচাই হচ্ছে…");
+  if(result?.success!==true||result.status!=="draft"||!Array.isArray(result.restoredIds))throw Error(result?.message||"GitHub Draft status নিশ্চিত হয়নি।");
+  const restoredSet=new Set(result.restoredIds);
+  deleted=ids.filter(cardId=>restoredSet.has(cardId.slice("universal:".length))).length;
+  if(deleted!==ids.length)throw Error("GitHub-এ "+deleted+"/"+ids.length+"টি প্রশ্ন Draft-এ ফেরত নিশ্চিত হয়েছে।");
+  progress("Draft status যাচাই হচ্ছে…");
   let reloadError=null;
   try{if(!await loadAdminPreviousQuestions())reloadError="GitHub যাচাইকৃত তালিকা লোড হয়নি।"}catch(error){reloadError=error.message}
   const remaining=previousQuestionCache.filter(q=>ids.includes(q.id));
   if(reloadError||remaining.length){
-   alert("GitHub status সফল: "+deleted+"/"+ids.length+"\nতালিকায় অনুপস্থিত: "+(reloadError?"যাচাই হয়নি":ids.length-remaining.length)+"\nএখনও তালিকায় আছে: "+remaining.length+(reloadError?"\nপুনরায় লোড ব্যর্থ: "+reloadError:""));
+   alert("Draft status সফল: "+deleted+"/"+ids.length+"\\nPublished তালিকায় অনুপস্থিত: "+(reloadError?"যাচাই হয়নি":ids.length-remaining.length)+"\\nএখনও Published তালিকায় আছে: "+remaining.length+(reloadError?"\\nপুনরায় লোড ব্যর্থ: "+reloadError:""));
   }else{
-   alert("GitHub যাচাই সম্পন্ন: নির্বাচিত "+ids.length.toLocaleString("bn-BD")+"টি MCQ Published তালিকা থেকে বাদ গেছে।\nমূল MCQ ডেটা মুছে ফেলা হয়নি।");
+   alert("সম্পন্ন: নির্বাচিত "+ids.length.toLocaleString("bn-BD")+"টি MCQ Published তালিকা থেকে সরিয়ে Draft করা হয়েছে।\\nএখন Review & Publish থেকে আবার যাচাই করে Publish করতে পারবেন।");
   }
-  await loadReviewSourceSummary();
+  await loadUniversalDrafts(true);await loadReview();await loadReviewSourceSummary();
  }catch(error){alert("Bulk Delete সম্পন্ন হয়নি: "+error.message);}
  finally{button.disabled=false;button.textContent="ফিল্টারের MCQ মুছুন";}
 }
@@ -1035,12 +1035,12 @@ function renderAdminPreviousQuestions(){
  });
  box.querySelectorAll("[data-prev-delete]").forEach(b=>b.onclick=async()=>{
   if(!reviewPermissions().canDelete){alert("প্রশ্ন মুছে ফেলার অনুমতি নেই।");return}
-  if(!confirm("প্রশ্নটি Deleted হিসেবে চিহ্নিত করে Question Bank ও MCQ Management থেকে সরিয়ে দেবেন? এটি আর Published তালিকায় থাকবে না।"))return;
+  if(!confirm("প্রশ্নটি MCQ Management থেকে সরিয়ে Draft হিসেবে Review & Publish তালিকায় ফেরত পাঠাবেন? মূল প্রশ্ন ও examHistory অক্ষত থাকবে।"))return;
   b.disabled=true;
   try{
    const id=b.dataset.prevDelete.replace(/^universal:/,"");
-   await universalReviewApi({action:"deletePublished",id});await loadAdminPreviousQuestions();await loadReviewSourceSummary();
-  }catch(e){alert("মুছে ফেলা যায়নি: "+e.message);b.disabled=false}
+   const result=await universalReviewApi({action:"deletePublished",id});if(result?.success!==true||result.status!=="draft")throw Error(result?.message||"Draft status নিশ্চিত হয়নি।");await loadAdminPreviousQuestions();await loadUniversalDrafts(true);await loadReview();await loadReviewSourceSummary();
+  }catch(e){alert("Draft-এ ফেরত পাঠানো যায়নি: "+e.message);b.disabled=false}
  });
  box.querySelectorAll("[data-prev-edit]").forEach(b=>b.onclick=async()=>{
   if(!reviewPermissions().canEdit){alert("প্রশ্ন সম্পাদনার অনুমতি নেই।");return}
