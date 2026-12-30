@@ -1518,6 +1518,42 @@ async function writeUniversalQuestionStatus(env:Env,id:string,status:"draft"|"re
  }
  throw new Error("GITHUB_STATUS_WRITE_CONFLICT");
 }
+async function writeUniversalQuestionStatusesBulk(env:Env,entries:Array<{id:string;publishedExam?:any}>,updatedBy:string){
+ if(!env.GITHUB_TOKEN)throw new Error("GITHUB_TOKEN_MISSING");
+ const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/universal_question_statuses.json",api="https://api.github.com";
+ const headers={authorization:"Bearer "+env.GITHUB_TOKEN,accept:"application/vnd.github+json","content-type":"application/json","x-github-api-version":"2022-11-28","user-agent":"ChakriQ-Bulk-GitHub-Publish"};
+ for(let attempt=0;attempt<3;attempt++){
+  const get=await fetch(api+"/repos/"+repo+"/contents/"+path+"?ref=main",{headers});
+  if(!get.ok)throw new Error("GITHUB_STATUS_READ_FAILED:"+get.status);
+  const file=await get.json() as any;let encoded=String(file.content||"");
+  if(!encoded.trim()){
+   const blob=await fetch(api+"/repos/"+repo+"/git/blobs/"+String(file.sha||""),{headers});
+   if(!blob.ok)throw new Error("GITHUB_STATUS_BLOB_READ_FAILED:"+blob.status);
+   const value=await blob.json() as any;
+   if(value.encoding!=="base64"||typeof value.content!=="string")throw new Error("GITHUB_STATUS_BLOB_INVALID");
+   encoded=value.content;
+  }
+  const bytes=Uint8Array.from(atob(encoded.replace(/\\s/g,"")),c=>c.charCodeAt(0));
+  const snapshot=JSON.parse(new TextDecoder().decode(bytes)) as UniversalQuestionStatusSnapshot;
+  if(!snapshot||snapshot.schemaVersion!==1||!Array.isArray(snapshot.questionStatuses))throw new Error("GITHUB_STATUS_SNAPSHOT_INVALID");
+  const byId=new Map(snapshot.questionStatuses.map(item=>[String(item.id),item]));
+  const now=new Date().toISOString(),records:any[]=[];let changed=false;
+  for(const entry of entries){
+   const prior=byId.get(entry.id);
+   if(prior&&prior.status==="published"&&(!entry.publishedExam||JSON.stringify(prior.publishedExam||null)===JSON.stringify(entry.publishedExam))){records.push(prior);continue}
+   const record={id:entry.id,status:"published" as const,version:Math.max(Number(prior?.version||0),0)+1,updatedAt:now,updatedBy,...(entry.publishedExam?{publishedExam:entry.publishedExam}:prior?.publishedExam?{publishedExam:prior.publishedExam}:{})};
+   byId.set(entry.id,record);records.push(record);changed=true;
+  }
+  if(!changed)return records;
+  snapshot.questionStatuses=[...byId.values()].sort((a,b)=>String(a.id).localeCompare(String(b.id)));snapshot.updatedAt=now;
+  const content=JSON.stringify(snapshot)+"\\n",contentBytes=new TextEncoder().encode(content);let binary="";for(const byte of contentBytes)binary+=String.fromCharCode(byte);
+  const put=await fetch(api+"/repos/"+repo+"/contents/"+path,{method:"PUT",headers,body:JSON.stringify({message:"Bulk publish Universal MCQ questions directly in GitHub",content:btoa(binary),sha:file.sha,branch:"main"})});
+  if(!put.ok){const detail=(await put.text()).slice(0,300);if((put.status===409||put.status===422)&&attempt<2)continue;throw new Error("GITHUB_STATUS_WRITE_FAILED:"+put.status+":"+detail)}
+  universalQuestionStatusCache=null;universalAdminSnapshotCache=null;universalAdminShardCache.clear();
+  return records;
+ }
+ throw new Error("GITHUB_STATUS_WRITE_CONFLICT");
+}
 async function restoreUniversalQuestionDeletion(env:Env,id:string,updatedBy:string){
  // Restore is explicit: first move the lifecycle status out of "deleted",
  // then remove the independent deletion-registry entry.
@@ -2000,7 +2036,7 @@ async function universalReviewRequest(req:Request,env:Env){
  const b=await body(req);
  const action=String(b.action||"");
  if(!canPerformUniversalReviewAction(actor,action))return respond(req,{success:false,message:"এই কাজটি করার জন্য আপনার নির্দিষ্ট Role Permission নেই।"},403);
- if(!["list","decide","listPublished","listDrafts","statusCounts","backfillStatusStore","setStatus","syncStatus","retryStatusMirror","retryGitHubSync","retryFirebaseSync","retryReviewGitHubSync","updateDraft","deleteDraft","verifyDraft","verifyPublished","publishDraft","createPublished","updatePublished","reviewPublished","deletePublished","deletePublishedBulk"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
+ if(!["list","decide","listPublished","listDrafts","statusCounts","backfillStatusStore","setStatus","syncStatus","retryStatusMirror","retryGitHubSync","retryFirebaseSync","retryReviewGitHubSync","updateDraft","deleteDraft","verifyDraft","verifyPublished","publishDraft","publishDraftBulk","createPublished","updatePublished","reviewPublished","deletePublished","deletePublishedBulk"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
  // GitHub is the source of truth. Durable Object is only the transactional decision/outbox layer.
  if(b.action==="statusCounts"){
   const master=await readUniversalGitHubAdminSnapshot(env);
@@ -2304,6 +2340,44 @@ async function universalReviewRequest(req:Request,env:Env){
   let firebaseSync:any={status:"pending"};
   try{firebaseSync=await syncUniversalPublishedToFirebase(env,1)}catch(error){console.error("Universal Firebase sync deferred",id,error);firebaseSync={status:"pending",message:error instanceof Error?error.message:String(error)}}
   return respond(req,{success:true,id,verificationStatus:"verified",statusStoreSync:env.UNIVERSAL_STATUS?"synced":"not_configured",firebaseSync});
+ }
+ if(b.action==="publishDraftBulk"){
+  const ids=[...new Set((Array.isArray(b.ids)?b.ids:[]).map((value:any)=>String(value||"").trim()).filter(Boolean))];
+  if(!ids.length||ids.length>100||ids.some((id:string)=>!/^q_[a-f0-9]{64}$/.test(id)))return respond(req,{success:false,message:"প্রশ্নের ID তালিকা সঠিক নয়; একবারে সর্বোচ্চ ১০০টি প্রশ্ন প্রকাশ করা যাবে।"},400);
+  const requestedExam=String(b.publishExamName||"").trim();
+  let master:any,deletions:any;
+  try{[master,deletions]=await Promise.all([readUniversalGitHubAdminSnapshot(env),readUniversalQuestionDeletionSnapshotFromGitHub(env)])}
+  catch(error){console.error("Universal bulk publish source read failed",error);return respond(req,{success:false,message:"GitHub থেকে প্রশ্নের তথ্য পড়া যায়নি। আবার চেষ্টা করুন।"},503)}
+  if(master.sourceMissing||!Array.isArray(master.questions))return respond(req,{success:false,message:"GitHub Master Dataset পাওয়া যায়নি।"},503);
+  const deletedIds=new Set((deletions.questionDeletions||[]).filter((item:any)=>item.deleted===true).map((item:any)=>String(item.id)));
+  const entries:Array<{id:string;publishedExam?:any}>=[];
+  for(const id of ids){
+   if(deletedIds.has(id))return respond(req,{success:false,message:"মুছে ফেলা প্রশ্ন Bulk Publish করা যাবে না; আগে Restore করুন।",failedId:id},409);
+   const record=(master.questions||[]).find((item:any)=>String(item.id)===id);
+   if(!record||record.deleted||!["draft","review"].includes(String(record.status)))return respond(req,{success:false,message:"একটি বা একাধিক প্রশ্ন আর Draft অবস্থায় নেই; তালিকা রিফ্রেশ করুন।",failedId:id},409);
+   const payload=record.payload||{},options=payload.options||{};
+   const hasText=!!String(payload.question||payload.questionText||"").trim(),hasImage=Array.isArray(payload.questionImages)&&payload.questionImages.some((image:any)=>String(image||"").trim());
+   if((!hasText&&!hasImage)||!String(payload.subjectId||"").trim()||!["A","B","C","D"].includes(String(payload.answer||""))||!["A","B","C","D"].every((key:string)=>String(options[key]||"").trim()))return respond(req,{success:false,message:"প্রশ্ন, বিষয়, চারটি অপশন ও সঠিক উত্তর যাচাই না হওয়া পর্যন্ত প্রকাশ করা যাবে না।",failedId:id},422);
+   let publishedExam:any=undefined;
+   if(requestedExam){
+    const history=Array.isArray(payload.examHistory)?payload.examHistory:[],matches=history.filter((h:any)=>{const e=h.exam||{};return String(e.title||e.name||h.examTitle||h.examName||h.examSlug||"").trim()===requestedExam});
+    if(matches.length!==1)return respond(req,{success:false,message:"নির্বাচিত পরীক্ষার সঙ্গে একটি নির্দিষ্ট Exam History পাওয়া যায়নি; প্রকাশ বন্ধ করা হয়েছে।",failedId:id},422);
+    const h=matches[0],e=h.exam||{};
+    publishedExam={name:requestedExam,year:String(e.year||h.year||""),stage:String(e.stage||h.stage||""),set:String(e.set||e.set_code||h.set||h.setCode||""),categoryId:String(e.categoryId||h.institutionId||(/bcs|বিসিএস/i.test(requestedExam)?"bcs":"other")),date:String(e.date||h.examDate||h.date||"")};
+   }
+   entries.push({id,...(publishedExam?{publishedExam}:{})});
+  }
+  let written:any[];
+  try{
+   written=await writeUniversalQuestionStatusesBulk(env,entries,actor.uid);
+   const verified=await readUniversalQuestionStatusSnapshotFromGitHub(env),byId=new Map((verified.questionStatuses||[]).map((item:any)=>[String(item.id),item]));
+   for(const id of ids){const row:any=byId.get(id);if(!row||row.status!=="published"||row.deleted===true)throw new Error("GITHUB_BULK_STATUS_READBACK_NOT_PUBLISHED:"+id)}
+   written=ids.map((id:string)=>byId.get(id));
+  }catch(error){console.error("Universal bulk GitHub publish/verification failed",error);return respond(req,{success:false,message:"GitHub-এ Bulk Publish সংরক্ষণ ও যাচাই সম্পন্ন হয়নি। সফল হিসেবে গণনা করা হয়নি; আবার চেষ্টা করুন।"},503)}
+  if(env.UNIVERSAL_STATUS){
+   for(const row of written){try{const current=await universalStatusCall(env,"/record?id="+encodeURIComponent(String(row.id)));await universalStatusCall(env,"/record","POST",{id:String(row.id),payload:(master.questions||[]).find((item:any)=>String(item.id)===String(row.id))?.payload||{},status:"published",mutationId:crypto.randomUUID(),expectedVersion:Number(current.record?.version||0),updatedBy:actor.uid,syncD1:false,syncGitHub:false,syncFirebase:false})}catch(error){console.error("Universal bulk publish DO cache update deferred",row.id,error)}}
+  }
+  return respond(req,{success:true,published:ids.length,results:written.map((row:any)=>({id:String(row.id),status:String(row.status),version:Number(row.version||0)})),githubSync:"synced",statusStore:"GitHub question status snapshot"});
  }
  if(b.action==="publishDraft"){
   const id=String(b.id||"");
