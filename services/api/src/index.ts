@@ -1780,12 +1780,11 @@ async function readUniversalGitHubAdminSnapshot(env:Env){
  try{return await universalAdminSnapshotPending}
  finally{universalAdminSnapshotPending=null}
 }
-function getUniversalAdminDraftRecords(snapshot:any){
- // Build Review & Publish rows from lifecycle status only. The shared
- // snapshot's cached draftRecords may include deletion-registry filtering
- // for other consumers; never reuse that cache for this endpoint.
+function getUniversalAdminDraftRecords(snapshot:any,deletedIds:Set<string>=new Set()){
+ // Exclude deleted records independently of lifecycle status to prevent stale
+ // or partially updated status snapshots from resurrecting them in Admin lists.
  return (snapshot.questions||[])
-  .filter((record:any)=>["draft","review"].includes(String(record.status)))
+  .filter((record:any)=>["draft","review"].includes(String(record.status))&&!deletedIds.has(String(record.id)))
   .map((record:any)=>({id:String(record.id),payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version,source:"GitHub Master Dataset"}))
   .sort((a:any,b:any)=>a.id<b.id?-1:a.id>b.id?1:0);
 }
@@ -1815,10 +1814,12 @@ async function readUniversalGitHubAdminDraftPage(after:string,limit:number){
  const manifest=await readUniversalAdminShardFile("manifest.json") as UniversalAdminDraftShardManifest|null;
  if(!manifest)return null;
  if(manifest.schemaVersion!==1||!Array.isArray(manifest.shards)||!Number.isFinite(Number(manifest.totalDrafts)))throw new Error("GITHUB_ADMIN_SHARD_MANIFEST_INVALID");
- const statuses=await readUniversalQuestionStatusSnapshot();
- // Review & Publish lists lifecycle Draft/Review only. Deletion Registry is
- // intentionally reserved for Question Bank and MCQ Management.
+ const [statuses,deletions]=await Promise.all([readUniversalQuestionStatusSnapshot(),readUniversalQuestionDeletionSnapshot()]);
+ // Apply both lifecycle status and the independent deletion registry. This
+ // prevents a deleted MCQ from remaining visible if one snapshot is briefly stale.
+ const deletedIds=new Set((deletions.questionDeletions||[]).filter(item=>item.deleted===true).map(item=>String(item.id)));
  const excludedIds=new Set((statuses.questionStatuses||[]).filter(item=>!["draft","review"].includes(String(item.status))).map(item=>String(item.id)));
+ for(const id of deletedIds)excludedIds.add(id);
  const isInDraftShards=(id:string)=>manifest.shards.some(shard=>id>=String(shard.firstId||"")&&id<=String(shard.lastId||""));
  const excludedCount=[...excludedIds].filter(isInDraftShards).length;
  const total=Math.max(0,Number(manifest.totalDrafts)-excludedCount);
@@ -1836,7 +1837,7 @@ async function readUniversalGitHubAdminDraftPage(after:string,limit:number){
   overlayUniversalQuestionStatuses({questions:pageRecords},statuses);
   for(const record of pageRecords){
    const id=String(record?.id||"");
-   if(id>after&&["draft","review"].includes(String(record.status)))records.push(record);
+   if(id>after&&["draft","review"].includes(String(record.status))&&!deletedIds.has(id))records.push(record);
    if(records.length>limit)break;
   }
   shardIndex++;
@@ -2065,7 +2066,9 @@ async function universalReviewRequest(req:Request,env:Env){
   // canonical Master JSON + status overlay as the source of truth.
   const snapshot=await readUniversalGitHubAdminSnapshot(env);
   if(snapshot.sourceMissing||!Array.isArray(snapshot.questions))throw new Error("GITHUB_ADMIN_QUESTION_SNAPSHOT_MISSING");
-  const all=getUniversalAdminDraftRecords(snapshot);
+  const deletions=await readUniversalQuestionDeletionSnapshot();
+  const deletedIds=new Set((deletions.questionDeletions||[]).filter((item:any)=>item.deleted===true).map((item:any)=>String(item.id)));
+  const all=getUniversalAdminDraftRecords(snapshot,deletedIds);
   const rows=all.filter((record:any)=>String(record.id)>after);
   const selected=rows.slice(0,limit),hasMore=rows.length>limit;
   const items=selected.map((record:any)=>({
@@ -2097,10 +2100,10 @@ async function universalReviewRequest(req:Request,env:Env){
   try{
    const [statuses,deletions]=await Promise.all([readUniversalQuestionStatusSnapshotFromGitHub(env),readUniversalQuestionDeletionSnapshotFromGitHub(env)]);
    const statusById=new Map(statuses.questionStatuses.map(item=>[String(item.id),item])),deletedById=new Map(deletions.questionDeletions.map(item=>[String(item.id),item]));
-   const missing=ids.filter(id=>!statusById.has(id)),invalid=ids.filter(id=>{const item=statusById.get(id);return !!item&&item.status!=="published"&&!(item.status==="deleted"&&deletedById.get(id)?.deleted===true)});
-   if(missing.length||invalid.length)return respond(req,{success:false,message:"সব নির্বাচিত প্রশ্নের Published status পাওয়া যায়নি; কোনো প্রশ্ন পরিবর্তন করা হয়নি।",missingIds:missing,invalidStatusIds:invalid},409);
+   const missing=ids.filter(id=>!statusById.has(id)),invalid=ids.filter(id=>{const item=statusById.get(id);return !!item&&!["draft","review","published"].includes(String(item.status))&&!(item.status==="deleted"&&deletedById.get(id)?.deleted===true)});
+   if(missing.length||invalid.length)return respond(req,{success:false,message:"নির্বাচিত প্রশ্নের বৈধ status পাওয়া যায়নি; কোনো প্রশ্ন পরিবর্তন করা হয়নি।",missingIds:missing,invalidStatusIds:invalid},409);
    const alreadyDeletedIds=ids.filter(id=>deletedById.get(id)?.deleted===true),toDelete=ids.filter(id=>!alreadyDeletedIds.includes(id));
-   await recordUniversalQuestionDeletes(env,ids.map(id=>({id,priorStatus:"published" as const,deletedBy:actor.uid,publishedExam:statusById.get(id)?.publishedExam})));
+   await recordUniversalQuestionDeletes(env,toDelete.map(id=>({id,priorStatus:statusById.get(id)!.status as "draft"|"review"|"published",deletedBy:actor.uid,publishedExam:statusById.get(id)?.publishedExam})));
    universalQuestionStatusCache=null;universalQuestionDeletionCache=null;universalAdminSnapshotCache=null;universalAdminShardCache.clear();cachedBcsUniversalIndex=null;
    return respond(req,{success:true,status:"deleted",requested:ids.length,deletedIds:ids,updatedCount:toDelete.length,alreadyDeletedCount:alreadyDeletedIds.length,statusStore:"GitHub Question Deletions + Status JSON",lifecycleStatusUnchanged:false});
   }catch(error){console.error("Verified bulk published delete failed",error);return respond(req,{success:false,message:"GitHub deletion registry write/যাচাই ব্যর্থ: "+(error instanceof Error?error.message:String(error))},503)}
@@ -2115,9 +2118,14 @@ async function universalReviewRequest(req:Request,env:Env){
     try{
      const [statuses,deletions]=await Promise.all([readUniversalQuestionStatusSnapshotFromGitHub(env),readUniversalQuestionDeletionSnapshotFromGitHub(env)]);
      const priorStatus=statuses.questionStatuses.find(x=>String(x.id)===id);
-     if(!priorStatus||priorStatus.status!=="published")return respond(req,{success:false,message:"প্রশ্নটি Published অবস্থায় নেই।"},409);
      const existing=deletions.questionDeletions.find(x=>String(x.id)===id);
-     await recordUniversalQuestionDeletes(env,[{id,priorStatus:"published",deletedBy:actor.uid,publishedExam:priorStatus.publishedExam}]);
+     // Make Delete idempotent: a second click on an already-deleted row is
+     // successful, not a misleading "not Published" conflict.
+     if(existing?.deleted===true||priorStatus?.status==="deleted"){
+      return respond(req,{success:true,id,status:"deleted",alreadyDeleted:true,statusStore:"GitHub Question Deletions + Status JSON"});
+     }
+     if(!priorStatus||!["draft","review","published"].includes(String(priorStatus.status)))return respond(req,{success:false,message:"প্রশ্নটির বৈধ Draft/Review/Published status পাওয়া যায়নি।"},409);
+     await recordUniversalQuestionDeletes(env,[{id,priorStatus:priorStatus.status as "draft"|"review"|"published",deletedBy:actor.uid,publishedExam:priorStatus.publishedExam}]);
      universalQuestionStatusCache=null;universalQuestionDeletionCache=null;universalAdminSnapshotCache=null;universalAdminShardCache.clear();cachedBcsUniversalIndex=null;
      return respond(req,{success:true,id,status:"deleted",alreadyDeleted:existing?.deleted===true,statusStore:"GitHub Question Deletions + Status JSON",lifecycleStatusUnchanged:false});
     }catch(error){console.error("Verified published delete failed",id,error);return respond(req,{success:false,message:"GitHub deletion registry write/যাচাই ব্যর্থ: "+(error instanceof Error?error.message:String(error))},503)}
