@@ -247,7 +247,7 @@ export function mapUniversalQuestionForStudent(id:string,payload:any){
 /** Restrict student-visible exam history to the exam explicitly published for this MCQ. */
 export function filterPublishedExamAppearances(mapped:any,publishedExam:any){
  const expected=publishedExam&&typeof publishedExam==="object"?publishedExam:null;
- const normalize=(value:any)=>String(value??"").normalize("NFKC").trim().replace(/\\s+/g," ").replace(/(\\d+)(?:st|nd|rd|th)\\b/gi,"$1th").toLocaleLowerCase();
+ const normalize=(value:any)=>String(value??"").normalize("NFKC").trim().replace(/\s+/g," ").replace(/(\d+)(?:st|nd|rd|th)\b/gi,"$1th").toLocaleLowerCase();
  if(!expected||!String(expected.name||"").trim()){
   mapped.examAppearances=[];mapped.exam=null;mapped.questionNumber="";
   return mapped;
