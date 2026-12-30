@@ -293,26 +293,24 @@ function bcsHomeSubjectId(label:string){
  if(["মানসিক দক্ষতা","mental ability"].includes(value))return"mental";
  return"other";
 }
-let cachedBcsDataset:any=null,cachedBcsDatasetUntil=0,bcsDatasetLoad:Promise<any>|null=null;
+let cachedBcsDataset:any=null,cachedBcsDatasetUntil=0;
 async function fetchCanonicalUniversalDataset(){
  if(cachedBcsDataset&&cachedBcsDatasetUntil>Date.now())return cachedBcsDataset;
- if(bcsDatasetLoad)return bcsDatasetLoad;
- bcsDatasetLoad=(async()=>{
-  const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_admin_questions.json";
-  const response=await fetch(url,{headers:{accept:"application/json","cache-control":"no-cache"},cache:"no-store"});
-  if(!response.ok)throw Error("GITHUB_UNIVERSAL_DATASET_READ_FAILED:"+response.status);
-  const dataset=await response.json() as any;
-  if(Number(dataset?.schemaVersion)!==1||!Array.isArray(dataset?.questions))throw Error("GITHUB_UNIVERSAL_DATASET_INVALID");
-  const ids=new Set<string>();
-  for(const item of dataset.questions){
-   const id=String(item?.id||item?.payload?.id||"");
-   if(!/^q_[a-f0-9]{64}$/.test(id)||!item?.payload||typeof item.payload!=="object"||ids.has(id))throw Error("GITHUB_UNIVERSAL_DATASET_RECORD_INVALID");
-   ids.add(id);
-  }
-  cachedBcsDataset=dataset;cachedBcsDatasetUntil=Date.now()+300000;
-  return dataset;
- })();
- try{return await bcsDatasetLoad}catch(error){cachedBcsDataset=null;cachedBcsDatasetUntil=0;throw error}finally{bcsDatasetLoad=null}
+ // Worker module instances may serve concurrent requests. Cache completed data,
+ // never a request-bound in-flight Promise shared between separate requests.
+ const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_admin_questions.json";
+ const response=await fetch(url,{headers:{accept:"application/json","cache-control":"no-cache"},cache:"no-store"});
+ if(!response.ok)throw Error("GITHUB_UNIVERSAL_DATASET_READ_FAILED:"+response.status);
+ const dataset=await response.json() as any;
+ if(Number(dataset?.schemaVersion)!==1||!Array.isArray(dataset?.questions))throw Error("GITHUB_UNIVERSAL_DATASET_INVALID");
+ const ids=new Set<string>();
+ for(const item of dataset.questions){
+  const id=String(item?.id||item?.payload?.id||"");
+  if(!/^q_[a-f0-9]{64}$/.test(id)||!item?.payload||typeof item.payload!=="object"||ids.has(id))throw Error("GITHUB_UNIVERSAL_DATASET_RECORD_INVALID");
+  ids.add(id);
+ }
+ cachedBcsDataset=dataset;cachedBcsDatasetUntil=Date.now()+300000;
+ return dataset;
 }
 let cachedBcsUniversalIndex:{dataset:any;statusUpdatedAt:string;deletionUpdatedAt:string;rows:any[];byId:Map<string,any>}|null=null;
 async function githubUniversalIndex(){
