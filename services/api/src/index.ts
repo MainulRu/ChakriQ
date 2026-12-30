@@ -1781,37 +1781,34 @@ async function backfillUniversalReviewQueue(env:Env,limit=100){
 }
 type UniversalAdminSnapshotCache={expiresAt:number;snapshot:any;draftRecords:any[]};
 let universalAdminSnapshotCache:UniversalAdminSnapshotCache|null=null;
-let universalAdminSnapshotPending:Promise<any>|null=null;
 async function readUniversalGitHubAdminSnapshot(env:Env){
  const now=Date.now();
  if(universalAdminSnapshotCache&&universalAdminSnapshotCache.expiresAt>now)return universalAdminSnapshotCache.snapshot;
- if(universalAdminSnapshotPending)return universalAdminSnapshotPending;
- universalAdminSnapshotPending=(async()=>{
-  const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_admin_questions.json";
-  const response=await fetch(url,{headers:{"cache-control":"no-cache"}});
-  if(response.status===404){
-   const snapshot={schemaVersion:1,questions:[],reviewQueue:[],sourceMissing:true};
-   universalAdminSnapshotCache={expiresAt:Date.now()+10000,snapshot,draftRecords:[]};
-   return snapshot;
-  }
-  if(!response.ok)throw new Error("GITHUB_ADMIN_SNAPSHOT_READ_FAILED:"+response.status);
-  const raw=await response.text();
-  const snapshot=JSON.parse(raw.replace(/\\n\\s*$/,"")) as any;
-  if(!snapshot||!Array.isArray(snapshot.questions))throw new Error("GITHUB_ADMIN_SNAPSHOT_INVALID");
-  // Apply the compact status-only overlay in memory; never rewrite or mirror MCQ content.
-  const [statusSnapshot,deletionSnapshot]=await Promise.all([readUniversalQuestionStatusSnapshot(),readUniversalQuestionDeletionSnapshot()]);
-  overlayUniversalQuestionStatuses(snapshot,statusSnapshot);
-  const deletedIds=new Set((deletionSnapshot.questionDeletions||[]).filter(item=>item.deleted===true).map(item=>String(item.id)));
-  for(const record of snapshot.questions||[])if(deletedIds.has(String(record.id)))record.deleted=true;
-  const draftRecords=(snapshot.questions||[])
-   .filter((record:any)=>!record.deleted&&["draft","review"].includes(String(record.status)))
-   .map((record:any)=>({id:String(record.id),payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version,source:"GitHub Master Dataset"}))
-   .sort((a:any,b:any)=>a.id.localeCompare(b.id));
-  universalAdminSnapshotCache={expiresAt:Date.now()+10000,snapshot,draftRecords};
+ // Do not share in-flight Promises across Worker requests. A request-scoped
+ // fetch may be aborted when its originating request ends; another request
+ // awaiting that module-global Promise then fails with a cross-request promise error.
+ const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_admin_questions.json";
+ const response=await fetch(url,{headers:{"cache-control":"no-cache"}});
+ if(response.status===404){
+  const snapshot={schemaVersion:1,questions:[],reviewQueue:[],sourceMissing:true};
+  universalAdminSnapshotCache={expiresAt:Date.now()+10000,snapshot,draftRecords:[]};
   return snapshot;
- })();
- try{return await universalAdminSnapshotPending}
- finally{universalAdminSnapshotPending=null}
+ }
+ if(!response.ok)throw new Error("GITHUB_ADMIN_SNAPSHOT_READ_FAILED:"+response.status);
+ const raw=await response.text();
+ const snapshot=JSON.parse(raw.replace(/\\n\\s*$/,"")) as any;
+ if(!snapshot||!Array.isArray(snapshot.questions))throw new Error("GITHUB_ADMIN_SNAPSHOT_INVALID");
+ // Apply the compact status-only overlay in memory; never rewrite or mirror MCQ content.
+ const [statusSnapshot,deletionSnapshot]=await Promise.all([readUniversalQuestionStatusSnapshot(),readUniversalQuestionDeletionSnapshot()]);
+ overlayUniversalQuestionStatuses(snapshot,statusSnapshot);
+ const deletedIds=new Set((deletionSnapshot.questionDeletions||[]).filter(item=>item.deleted===true).map(item=>String(item.id)));
+ for(const record of snapshot.questions||[])if(deletedIds.has(String(record.id)))record.deleted=true;
+ const draftRecords=(snapshot.questions||[])
+  .filter((record:any)=>!record.deleted&&["draft","review"].includes(String(record.status)))
+  .map((record:any)=>({id:String(record.id),payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version,source:"GitHub Master Dataset"}))
+  .sort((a:any,b:any)=>a.id.localeCompare(b.id));
+ universalAdminSnapshotCache={expiresAt:Date.now()+10000,snapshot,draftRecords};
+ return snapshot;
 }
 function getUniversalAdminDraftRecords(snapshot:any){
  // Publication review must retain deleted Draft/Review records so an admin can
@@ -1823,32 +1820,26 @@ function getUniversalAdminDraftRecords(snapshot:any){
 }
 type UniversalAdminDraftShardManifest={schemaVersion:number;snapshotUpdatedAt:string;totalDrafts:number;shards:Array<{file:string;firstId:string;lastId:string;count:number}>};
 const universalAdminShardCache=new Map<string,{expiresAt:number;value:any}>();
-const universalAdminShardPending=new Map<string,Promise<any>>();
 async function readUniversalAdminShardFile(file:string,versionKey=""){
  const cacheKey=file+"|"+versionKey;
  const now=Date.now(),cached=universalAdminShardCache.get(cacheKey);
  if(cached&&cached.expiresAt>now)return cached.value;
- const pending=universalAdminShardPending.get(cacheKey);
- if(pending)return pending;
- const request=(async()=>{
-  const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/admin-shards/"+file;
-  let value:any=null,lastError:unknown=null;
-  for(let attempt=0;attempt<3;attempt++){
-   try{
-    const response=await fetch(url,{headers:{"cache-control":"max-age=30"}});
-    if(response.status===404)return null;
-    if(!response.ok){if(![429,500,502,503,504].includes(response.status)||attempt===2)throw new Error("GITHUB_ADMIN_SHARD_READ_FAILED:"+file+":"+response.status);lastError=new Error("GITHUB_ADMIN_SHARD_READ_FAILED:"+file+":"+response.status);}
-    else{value=await response.json();break;}
-   }catch(error){lastError=error;if(attempt===2)throw error;}
-   await new Promise(resolve=>setTimeout(resolve,250*(attempt+1)));
-  }
-  if(!value)throw lastError||new Error("GITHUB_ADMIN_SHARD_READ_FAILED:"+file);
-  universalAdminShardCache.set(cacheKey,{expiresAt:Date.now()+30000,value});
-  return value;
- })();
- universalAdminShardPending.set(cacheKey,request);
- try{return await request}
- finally{universalAdminShardPending.delete(cacheKey)}
+ // Keep only completed values in the module cache. In-flight fetch Promises
+ // must remain request-scoped in Cloudflare Workers.
+ const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/admin-shards/"+file;
+ let value:any=null,lastError:unknown=null;
+ for(let attempt=0;attempt<3;attempt++){
+  try{
+   const response=await fetch(url,{headers:{"cache-control":"max-age=30"}});
+   if(response.status===404)return null;
+   if(!response.ok){if(![429,500,502,503,504].includes(response.status)||attempt===2)throw new Error("GITHUB_ADMIN_SHARD_READ_FAILED:"+file+":"+response.status);lastError=new Error("GITHUB_ADMIN_SHARD_READ_FAILED:"+file+":"+response.status);}
+   else{value=await response.json();break;}
+  }catch(error){lastError=error;if(attempt===2)throw error;}
+  await new Promise(resolve=>setTimeout(resolve,250*(attempt+1)));
+ }
+ if(!value)throw lastError||new Error("GITHUB_ADMIN_SHARD_READ_FAILED:"+file);
+ universalAdminShardCache.set(cacheKey,{expiresAt:Date.now()+30000,value});
+ return value;
 }
 async function readUniversalGitHubAdminDraftPage(after:string,limit:number){
  const manifest=await readUniversalAdminShardFile("manifest.json") as UniversalAdminDraftShardManifest|null;
