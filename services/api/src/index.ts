@@ -1506,14 +1506,14 @@ async function restoreUniversalQuestionDeletion(env:Env,id:string,updatedBy:stri
    if(value.encoding!=="base64"||typeof value.content!=="string")throw new Error("GITHUB_RESTORE_DELETION_BLOB_INVALID");
    encoded=value.content;
   }
-  const bytes=Uint8Array.from(atob(encoded.replace(/\\s/g,"")),c=>c.charCodeAt(0));
+  const bytes=Uint8Array.from(atob(encoded.replace(/\s/g,"")),c=>c.charCodeAt(0));
   const snapshot=JSON.parse(new TextDecoder().decode(bytes)) as UniversalQuestionDeletionSnapshot;
   if(!snapshot||snapshot.schemaVersion!==1||!Array.isArray(snapshot.questionDeletions))throw new Error("GITHUB_RESTORE_DELETION_SNAPSHOT_INVALID");
   const priorCount=snapshot.questionDeletions.length;
   snapshot.questionDeletions=snapshot.questionDeletions.filter(item=>String(item.id)!==id);
   if(snapshot.questionDeletions.length===priorCount)break;
   snapshot.updatedAt=new Date().toISOString();
-  const data=new TextEncoder().encode(JSON.stringify(snapshot)+"\\n");let binary="";
+  const data=new TextEncoder().encode(JSON.stringify(snapshot)+"\n");let binary="";
   for(const byte of data)binary+=String.fromCharCode(byte);
   const put=await fetch(api+"/repos/"+repo+"/contents/"+path,{method:"PUT",headers,body:JSON.stringify({message:"Restore Universal MCQ after review approval",content:btoa(binary),sha:file.sha,branch:"main"})});
   if(!put.ok){if((put.status===409||put.status===422)&&attempt<2)continue;throw new Error("GITHUB_RESTORE_DELETION_WRITE_FAILED:"+put.status+":"+(await put.text()).slice(0,300))}
