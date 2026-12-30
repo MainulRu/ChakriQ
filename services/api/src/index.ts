@@ -314,7 +314,7 @@ async function githubUniversalIndex(){
   if(!/^q_[a-f0-9]{64}$/.test(id))continue;
   const answer=String(payload.answer||"").toUpperCase();
   if(!["A","B","C","D"].includes(answer))continue;
-  const mapped=mapUniversalQuestionForStudent(id,payload);
+  const mapped:{[key:string]:any}=mapUniversalQuestionForStudent(id,payload);
   // Keep the exam explicitly selected at publish time separate from historical appearances.
   const publishedExam=publishedExamById.get(id);
   mapped.publishedExam=publishedExam?.name?{...publishedExam}:null;
