@@ -582,6 +582,20 @@ test("Firebase question, entitlement, and model-test reads use D1 on availabilit
 });
 
 
+test("model test start validates every linked question against the canonical Published MCQ index before creating or resuming a session", () => {
+  const source = readFileSync(new URL("../services/api/src/index.ts", import.meta.url), "utf8");
+  const start = source.indexOf("async function startModelTest");
+  const end = source.indexOf("async function submitModelTest", start);
+  assert.ok(start >= 0 && end > start);
+  const handler = source.slice(start, end);
+  const questionValidation = handler.indexOf("githubUniversalIndex()");
+  const missingCheck = handler.indexOf("!publishedIndex.byId.has(id)");
+  const sessionLookup = handler.indexOf("testSessionPath(who.uid,testId)");
+  assert.ok(questionValidation >= 0 && missingCheck > questionValidation, "all linked MCQs must be checked against the canonical Published index");
+  assert.ok(sessionLookup > missingCheck, "do not create or resume a session for a model test with Draft or missing MCQs");
+  assert.match(handler, /MODEL_TEST_HAS_UNPUBLISHED_QUESTIONS/);
+});
+
 test("model test session and result writes fall back to D1 on transient Firebase outages", () => {
   const source = readFileSync(new URL("../services/api/src/index.ts", import.meta.url), "utf8");
   const start = source.indexOf("async function startModelTest");
