@@ -472,8 +472,9 @@ async function publishReviewItems(items,buttonSelector="#publishReviewPage"){
   if(!reviewPermissions().canPublish)throw Error("প্রকাশের অনুমতি শুধু Admin/Super Admin-এর আছে।");
   const candidates=items.filter(x=>x.structurallyValid&&x.q.status!=="published");
   const publishExamFilter=String($("#reviewExamFilter")?.value||"").trim();
-  if(!publishExamFilter)throw Error("প্রকাশের আগে নির্দিষ্ট পরীক্ষা নির্বাচন করুন।");
-  if(candidates.some(x=>!(Array.isArray(x.examFilterValues)&&x.examFilterValues.includes(publishExamFilter))))throw Error("নির্বাচিত পরীক্ষার বাইরের প্রশ্ন পাওয়া গেছে; প্রকাশ বন্ধ করা হয়েছে।");
+  // Exam selection is optional when publishing a filtered set. If selected,
+  // every candidate must have that exact exam in its history.
+  if(publishExamFilter&&candidates.some(x=>!(Array.isArray(x.examFilterValues)&&x.examFilterValues.includes(publishExamFilter))))throw Error("নির্বাচিত পরীক্ষার বাইরের প্রশ্ন পাওয়া গেছে; প্রকাশ বন্ধ করা হয়েছে.");
   if(!candidates.length)throw Error("প্রকাশযোগ্য সম্পূর্ণ প্রশ্ন নেই।");
   if(candidates.some(x=>!x.universalId))throw Error("GitHub নয় এমন প্রশ্ন পাওয়া গেছে; প্রকাশ বন্ধ করা হয়েছে।");
   // Count unique question IDs, not repeated rows in a filtered/grouped view.
@@ -482,7 +483,7 @@ async function publishReviewItems(items,buttonSelector="#publishReviewPage"){
   if(!confirm("ফিল্টারে মেলা মোট "+items.length+"টি প্রশ্নের মধ্যে "+ready.length+"টি স্বতন্ত্র সম্পূর্ণ প্রশ্ন প্রকাশ করবেন?"+(invalid?"\\nতথ্য অসম্পূর্ণ "+invalid+"টি প্রশ্ন বাদ থাকবে.":"")+"\\n\\nপ্রতিটি প্রশ্ন GitHub-এ লিখে আবার পড়ে Published নিশ্চিত করা হবে."))return;
   const button=$(buttonSelector);if(button){button.disabled=true;button.textContent="প্রকাশ হচ্ছে…"}
   for(const item of ready){
-   const id=String(item.universalId),result=await universalReviewApi({action:"publishDraft",id,publishExamName:publishExamFilter});
+   const id=String(item.universalId),result=await universalReviewApi({action:"publishDraft",id,...(publishExamFilter?{publishExamName:publishExamFilter}:{})});
    if(String(result.id||"")!==id||String(result.status||"")!=="published")throw Error("GitHub থেকে এই প্রশ্নের Published নিশ্চিতকরণ পাওয়া যায়নি: "+id);
    published++;if(button)button.textContent="প্রকাশ হচ্ছে… "+published+"/"+ready.length;
   }
