@@ -248,19 +248,18 @@ export function mapUniversalQuestionForStudent(id:string,payload:any){
 /** Keep every recorded exam appearance of a published canonical MCQ. */
 /** Collapse published duplicate records that differ only by question punctuation, while preserving their exam appearances. */
 export function mergePublishedDuplicateExamHistory(rows:any[],_payloadById:Map<string,any>){
- const normalizeText=(value:any)=>String(value??"").normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
+ const normalizeText=(value:any)=>String(value??"").normalize("NFKC").toLocaleLowerCase().replace(/[^\\p{L}\\p{N}\\s]/gu," ").replace(/\\s+/g," ").trim();
  const groups:any[]=[];
  const byCanonicalMcq=new Map<string,any>();
  const mergeAppearances=(target:any,source:any)=>{
   const appearances=[...(Array.isArray(target.examAppearances)?target.examAppearances:[]),...(Array.isArray(source.examAppearances)?source.examAppearances:[])],seen=new Set<string>();
-  target.examAppearances=appearances.filter((item:any)=>{const id=[item.categoryId||"",item.name||"",item.year||"",item.stage||""].map(value=>String(value).normalize("NFKC").replace(/\s+/g," ").trim().toLocaleLowerCase()).join("|");if(seen.has(id))return false;seen.add(id);return true}).sort((a:any,b:any)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.name||"").localeCompare(String(a.name||""),"bn",{numeric:true}));
+  target.examAppearances=appearances.filter((item:any)=>{const id=[item.categoryId||"",item.name||"",item.year||"",item.stage||""].map(value=>String(value).normalize("NFKC").replace(/\\s+/g," ").trim().toLocaleLowerCase()).join("|");if(seen.has(id))return false;seen.add(id);return true}).sort((a:any,b:any)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.name||"").localeCompare(String(a.name||""),"bn",{numeric:true}));
   target.exam=target.examAppearances[0]||target.exam||source.exam||null;
   target.examCategory=String(target.exam?.categoryId||target.examCategory||source.examCategory||"other");
   target.questionNumber=String(target.exam?.questionNumber||target.questionNumber||"");
  };
  for(const row of rows){
   const question=normalizeText(row?.question),subject=String(row?.subjectId||"");
-  // A shared instruction is not enough: retain MCQs with different choices.
   const payload=_payloadById.get(String(row?.id||""))||{};
   const options=payload.options||row?.options||{};
   const choices=["A","B","C","D"].map(key=>normalizeText(options[key]??options[key.toLowerCase()]??"")).sort();
@@ -270,6 +269,35 @@ export function mergePublishedDuplicateExamHistory(rows:any[],_payloadById:Map<s
    groups.push(row);
    if(canonicalKey)byCanonicalMcq.set(canonicalKey,row);
   }else mergeAppearances(target,row);
+ }
+ // Different option sets can still be exam variants of one Common MCQ.
+ // Preserve every row's own options and answer key for its exam bank.
+ const commonGroups=new Map<string,any[]>();
+ const genericStems=new Set(["choose the correct sentence","choose correct sentence","choose the correct option","select the correct answer","select the correct option","fill in the blank","fill in the blanks","choose the right sentence","which sentence is correct","শুদ্ধ বাক্য কোনটি","নিচের কোন বাক্যটি শুদ্ধ"]);
+ for(const row of groups){
+  const payload=_payloadById.get(String(row?.id||""))||{};
+  const subject=String(row?.subjectId||"");
+  const question=normalizeText(row?.question);
+  const answerKey=String(payload.answer||"").toUpperCase();
+  const options=payload.options||row?.options||{};
+  const correctAnswer=normalizeText(options[answerKey]??options[answerKey.toLowerCase()]??"");
+  if(!subject||!question||!correctAnswer||genericStems.has(question))continue;
+  const key=JSON.stringify([subject,question,correctAnswer]);
+  if(!commonGroups.has(key))commonGroups.set(key,[]);
+  commonGroups.get(key)!.push(row);
+ }
+ for(const [key,variants] of commonGroups){
+  const appearances=variants.flatMap(row=>Array.isArray(row.examAppearances)?row.examAppearances:[]);
+  const seen=new Set<string>();
+  const commonAppearances=appearances.filter((item:any)=>{
+   const examKey=[item.categoryId||"",item.name||"",item.year||"",item.stage||""].map((v:any)=>String(v).normalize("NFKC").replace(/\\s+/g," ").trim().toLocaleLowerCase()).join("|");
+   if(seen.has(examKey))return false;seen.add(examKey);return true;
+  }).sort((a:any,b:any)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.name||"").localeCompare(String(a.name||""),"bn",{numeric:true}));
+  if(commonAppearances.length<2)continue;
+  for(const row of variants){
+   row.commonMcqKey=key;
+   row.commonExamAppearances=commonAppearances.map((item:any)=>({...item}));
+  }
  }
  return groups;
 }
