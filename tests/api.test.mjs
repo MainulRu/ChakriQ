@@ -87,20 +87,34 @@ test("Universal BCS questions map to the existing student MCQ response without e
   assert.equal(JSON.stringify(row).includes('"answer":"A"'), false);
 });
 
-test("Published canonical MCQs retain all exam appearances including source and published exam", () => {
+test("Published canonical MCQs expose only exam appearances explicitly published", () => {
   const row = {
     examAppearances: [
       { name: "31st BCS", year: "2011", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs", questionNumber: "51" },
       { name: "30th BCS", year: "2010", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs", questionNumber: "55" },
-      { name: "12nd BCS", year: "1991", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs", questionNumber: "62" }
+      { name: "12th BCS", year: "1991", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs", questionNumber: "62" }
     ]
   };
-  filterPublishedExamAppearances(row, {
+  filterPublishedExamAppearances(row, [{
     name: "12th BCS", year: "1991", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs"
-  }, { sourceExamTitle: "31st BCS" });
-  assert.deepEqual(row.examAppearances.map(item => item.name), ["31st BCS", "30th BCS", "12nd BCS"]);
-  assert.equal(row.exam.name, "31st BCS");
-  assert.equal(row.questionNumber, "51");
+  }], { sourceExamTitle: "31st BCS" });
+  assert.deepEqual(row.examAppearances.map(item => item.name), ["12th BCS"]);
+  assert.equal(row.exam.name, "12th BCS");
+  assert.equal(row.questionNumber, "62");
+});
+
+test("Published canonical MCQs can be explicitly published in multiple exams", () => {
+  const row = {
+    examAppearances: [
+      { name: "31st BCS", year: "2011", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs" },
+      { name: "12th BCS", year: "1991", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs" }
+    ]
+  };
+  filterPublishedExamAppearances(row, [
+    { name: "12th BCS", year: "1991", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs" },
+    { name: "31st BCS", year: "2011", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs" }
+  ]);
+  assert.deepEqual(row.examAppearances.map(item => item.name), ["12th BCS", "31st BCS"]);
 });
 
 test("Shared instructions with different choices remain separate MCQs", () => {
