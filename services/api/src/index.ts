@@ -259,10 +259,11 @@ export function mergePublishedDuplicateExamHistory(rows:any[],_payloadById:Map<s
  };
  for(const row of rows){
   const question=normalizeText(row?.question),subject=String(row?.subjectId||"");
-  // Common-question matching is based on the normalized question stem
-  // within the same subject. Options and answer keys may differ by exam;
-  // this is display/history grouping only and never changes stored records.
-  const canonicalKey=question&&subject?JSON.stringify([subject,question]):"";
+  // A shared instruction is not enough: retain MCQs with different choices.
+  const payload=_payloadById.get(String(row?.id||""))||{};
+  const options=payload.options||row?.options||{};
+  const choices=["A","B","C","D"].map(key=>normalizeText(options[key]??options[key.toLowerCase()]??"")).sort();
+  const canonicalKey=question&&subject&&choices.every(Boolean)?JSON.stringify([subject,question,choices]):"";
   const target=canonicalKey?byCanonicalMcq.get(canonicalKey):null;
   if(!target){
    groups.push(row);
