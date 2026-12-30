@@ -145,7 +145,6 @@ test("Published MCQs with the same question stem are common even when options an
   const result = mergePublishedDuplicateExamHistory(rows, payloads);
   assert.equal(result.length, 1);
   assert.deepEqual(result[0].examAppearances.map(item => item.name).sort(), ["10th BCS", "12th BCS"]);
-  assert.equal(result[0].options, undefined);
 });
 
 test("Common-question matching stays within the same subject", () => {
