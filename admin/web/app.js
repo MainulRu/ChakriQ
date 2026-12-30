@@ -763,6 +763,16 @@ async function loadAdminPreviousQuestions(){
    const exam=publishedExam;
    return {id:"universal:"+item.id,universalId:item.id,_source:"universal",status:"published",questionText:String(p.question||p.questionText||""),options:p.options||{},questionImages:Array.isArray(p.questionImages)?p.questionImages:[],explanationImages:Array.isArray(p.explanationImages)?p.explanationImages:[],subject:String(p.subjectBn||p.subjectName||p.subject||source.sourceSubjectBn||p.subjectId||"বিষয় নেই"),subjectId:String(p.subjectId||""),chapter:String(p.chapterName||p.chapter||""),topic:String(p.topicName||p.topic||""),topicId:String(p.topicId||""),subtopicId:String(p.subtopicId||""),explanation:String(p.explanation||p.solve_note||""),publishedExam,examAppearances:appearances,exam,examCategory:publishedExam?.categoryId||"other",answer:String(p.answer||""),sourceMetadata:source,universalStatusSource:item.source||"GitHub Master Dataset"};
   });
+  // Build the set of exams that have at least one Published MCQ.
+  // An exam listed only in payload.examHistory is not enough to appear in
+  // Published MCQ history; it must also exist as a publishedExam status.
+  const publishedExamIdentity=e=>[
+   e?.categoryId||"other",e?.name||"",String(e?.year||""),e?.stage||"",e?.set||""
+  ].map(value=>String(value).trim().toLocaleLowerCase().replace(/\\s+/g," ")).join("|");
+  const publishedExamKeys=new Set(universalRows.filter(q=>q.publishedExam).map(q=>publishedExamIdentity(q.publishedExam)));
+  universalRows.forEach(q=>{
+   q.examAppearances=q.examAppearances.filter(e=>publishedExamKeys.has(publishedExamIdentity(e)));
+  });
   previousQuestionCache=universalRows;
   renderAdminPreviousQuestions();
   const conflicts=Number(data?.diagnostics?.deletedPublishedCount||0);
