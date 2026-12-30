@@ -7,6 +7,8 @@ const subjects=[
 {id:"ict",name:"কম্পিউটার",sub:"ICT ও প্রযুক্তি",icon:"⌘",chapters:["কম্পিউটার বেসিক","তথ্য ও যোগাযোগ প্রযুক্তি"]}
 ];
 let publishedQuestionsCache=null;
+let resolveCqAuthReady;
+const cqAuthReady=new Promise(resolve=>{resolveCqAuthReady=resolve});
 const bengaliOne=new Intl.NumberFormat("bn-BD").format(1);function formatBengaliNumber(value){return String(value).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)])}
 function formatOnlyOne(value){return formatBengaliNumber(value??0)}
 const $=s=>document.querySelector(s),home=$("#homeView"),bank=$("#bankView"),toast=$("#toast");let activeSubject=null,toastTimer;
@@ -401,6 +403,7 @@ async function loadPublishedQuestions(subjectIdFilter="",chapterFilter="",topicI
  const cacheKey=[subjectIdFilter,chapterFilter,topicIdFilter,subtopicIdFilter].join("|");
  if(!publishedQuestionsCache)publishedQuestionsCache=new Map();
  if(publishedQuestionsCache.has(cacheKey))return publishedQuestionsCache.get(cacheKey);
+ await cqAuthReady;
  if(!cqUser)throw Error("প্রকাশিত প্রশ্ন দেখতে আগে লগইন করুন।");
  const idToken=await cqUser.getIdToken();
  const response=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/list",{method:"POST",cache:"no-store",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({subjectId:subjectIdFilter,chapter:chapterFilter,topicId:topicIdFilter,subtopicId:subtopicIdFilter})});
@@ -730,8 +733,9 @@ async function loadPracticeHistory(){const view=$("#historyView");view.innerHTML
 async function refreshPracticeSummary(){const total=$("#statAttempts"),correct=$("#statCorrect"),rate=$("#statAccuracy");if(!total||!correct||!rate)return;if(!cqUser||!cqDb){total.textContent="০";correct.textContent="০";rate.textContent="০%";return}try{const results=await Promise.allSettled([cqDb.collection("users").doc(cqUser.uid).collection("practiceAttempts").limit(500).get(),loadCloudflarePracticeHistory(200)]),firebaseFailed=results[0].status==="rejected",fb=results[0].status==="fulfilled"?results[0].value.docs.map(d=>({id:d.id,...d.data()})):[],cf=results[1].status==="fulfilled"?results[1].value:[];if(firebaseFailed&&!cf.length){const progress=await loadCloudflareStudentProgress();total.textContent=Number(progress.totalAttempts||0).toLocaleString("bn-BD");correct.textContent=Number(progress.correctAnswers||0).toLocaleString("bn-BD");rate.textContent=Number(progress.accuracy||0).toLocaleString("bn-BD")+"%";return}const rows=mergePracticeRows(fb,cf),n=rows.length,c=rows.filter(x=>x.isCorrect===true).length;total.textContent=n.toLocaleString("bn-BD");correct.textContent=c.toLocaleString("bn-BD");rate.textContent=(n?Math.round(c/n*100):0).toLocaleString("bn-BD")+"%"}catch(error){console.error("Practice summary load failed:",error);try{const progress=await loadCloudflareStudentProgress();total.textContent=Number(progress.totalAttempts||0).toLocaleString("bn-BD");correct.textContent=Number(progress.correctAnswers||0).toLocaleString("bn-BD");rate.textContent=Number(progress.accuracy||0).toLocaleString("bn-BD")+"%"}catch(fallbackError){console.warn("Student progress fallback unavailable:",fallbackError)}}}
 try{
  if(window.firebase&&firebase.apps.length===0)firebase.initializeApp(CHAKRIQ_FIREBASE_CONFIG);
- if(window.firebase){cqAuth=firebase.auth();cqDb=firebase.firestore();cqStorage=firebase.storage();cqAuth.onAuthStateChanged(user=>{cqUser=user||null;const profile=$("#profileBtn");if(profile)profile.textContent=user?(user.email||"").slice(0,2).toUpperCase():"শি";refreshPracticeSummary();syncPendingPracticeAttempts();syncPendingBookmarks();syncStudentProgressRecovery();refreshNotificationBadge();if(!$("#historyView").classList.contains("view-hidden"))loadPracticeHistory();});}
-}catch(error){console.error("ChakriQ Firebase initialization failed:",error);notify("Firebase সংযোগ স্থাপন করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।")}
+ if(window.firebase){cqAuth=firebase.auth();cqDb=firebase.firestore();cqStorage=firebase.storage();cqAuth.onAuthStateChanged(user=>{cqUser=user||null;resolveCqAuthReady();const profile=$("#profileBtn");if(profile)profile.textContent=user?(user.email||"").slice(0,2).toUpperCase():"শি";refreshPracticeSummary();syncPendingPracticeAttempts();syncPendingBookmarks();syncStudentProgressRecovery();refreshNotificationBadge();if(!$("#historyView").classList.contains("view-hidden"))loadPracticeHistory();if(user&&!bank.classList.contains("view-hidden")&&!publishedQuestionsCache)renderSubjects();});}
+}else resolveCqAuthReady();
+}catch(error){resolveCqAuthReady();console.error("ChakriQ Firebase initialization failed:",error);notify("Firebase সংযোগ স্থাপন করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।")}
 
 renderHomeSubjects();
 renderChapterSubjects();
