@@ -146,6 +146,33 @@ test("Published MCQs with the same question stem but different options remain se
   assert.equal(result.length, 2);
 });
 
+test("Published MCQs with reordered options merge when the same option text is correct", () => {
+  const rows = [
+    { id: "q10", subjectId: "gk", question: "বাংলাদেশের রাজধানী কোনটি?", examAppearances: [{ appearanceId: "10th", name: "10th BCS" }] },
+    { id: "q12", subjectId: "gk", question: "বাংলাদেশের রাজধানী কোনটি?", examAppearances: [{ appearanceId: "12th", name: "12th BCS" }] }
+  ];
+  const payloads = new Map([
+    ["q10", { options: { A: "ঢাকা", B: "চট্টগ্রাম", C: "খুলনা", D: "রাজশাহী" }, answer: "A" }],
+    ["q12", { options: { A: "চট্টগ্রাম", B: "রাজশাহী", C: "ঢাকা", D: "খুলনা" }, answer: "C" }]
+  ]);
+  const result = mergePublishedDuplicateExamHistory(rows, payloads);
+  assert.equal(result.length, 1);
+  assert.deepEqual(result[0].examAppearances.map(item => item.name), ["12th BCS", "10th BCS"]);
+});
+
+test("Published MCQs with reordered options remain separate when the correct option text differs", () => {
+  const rows = [
+    { id: "q10", subjectId: "gk", question: "বাংলাদেশের রাজধানী কোনটি?", examAppearances: [{ appearanceId: "10th", name: "10th BCS" }] },
+    { id: "q12", subjectId: "gk", question: "বাংলাদেশের রাজধানী কোনটি?", examAppearances: [{ appearanceId: "12th", name: "12th BCS" }] }
+  ];
+  const payloads = new Map([
+    ["q10", { options: { A: "ঢাকা", B: "চট্টগ্রাম", C: "খুলনা", D: "রাজশাহী" }, answer: "A" }],
+    ["q12", { options: { A: "চট্টগ্রাম", B: "রাজশাহী", C: "ঢাকা", D: "খুলনা" }, answer: "A" }]
+  ]);
+  const result = mergePublishedDuplicateExamHistory(rows, payloads);
+  assert.equal(result.length, 2);
+});
+
 test("Published MCQs with different question text remain separate even when options and answer match", () => {
   const rows = [
     { id: "q10", subjectId: "bn", question: "ক্রিয়া পদের মূল অংশ কী নামে পরিচিত?", examAppearances: [{ appearanceId: "10th", name: "10th BCS" }] },
