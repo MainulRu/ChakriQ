@@ -247,9 +247,9 @@ export function mapUniversalQuestionForStudent(id:string,payload:any){
 /** Expose only the canonical source exam and the exam explicitly selected at publication. */
 /** Collapse published duplicate records that differ only by question punctuation, while preserving their exam appearances. */
 export function mergePublishedDuplicateExamHistory(rows:any[],payloadById:Map<string,any>){
- const normalizeText=(value:any)=>String(value??"").normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
+ const normalizeText=(value:any)=>String(value??"").normalize("NFKC").toLocaleLowerCase().replace(/[^\\p{L}\\p{N}\\s]/gu," ").replace(/\\s+/g," ").trim();
  const groups:any[]=[];
- const byQuestion=new Map<string,any>(),byOptionsAnswer=new Map<string,any>();
+ const byCanonicalMcq=new Map<string,any>();
  const mergeAppearances=(target:any,source:any)=>{
   const appearances=[...(Array.isArray(target.examAppearances)?target.examAppearances:[]),...(Array.isArray(source.examAppearances)?source.examAppearances:[])],seen=new Set<string>();
   target.examAppearances=appearances.filter((item:any)=>{const id=[item.categoryId||"",item.name||"",item.year||"",item.stage||""].map(value=>String(value).normalize("NFKC").replace(/\\s+/g," ").trim().toLocaleLowerCase()).join("|");if(seen.has(id))return false;seen.add(id);return true}).sort((a:any,b:any)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.name||"").localeCompare(String(a.name||""),"bn",{numeric:true}));
@@ -260,27 +260,18 @@ export function mergePublishedDuplicateExamHistory(rows:any[],payloadById:Map<st
  for(const row of rows){
   const payload=payloadById.get(String(row?.id||""));
   const question=normalizeText(row?.question),subject=String(row?.subjectId||"");
-  const options=["A","B","C","D"].map(key=>normalizeText(payload?.options?.[key])).sort();
-  const validOptions=options.every(Boolean),answer=String(payload?.answer||"").toUpperCase();
-  const questionKey=question?JSON.stringify([subject,question]):"";
-  const optionsAnswerKey=validOptions&&["A","B","C","D"].includes(answer)?JSON.stringify([subject,options,answer]):"";
-  const matches=new Set<any>();
-  if(questionKey&&byQuestion.has(questionKey))matches.add(byQuestion.get(questionKey));
-  if(optionsAnswerKey&&byOptionsAnswer.has(optionsAnswerKey))matches.add(byOptionsAnswer.get(optionsAnswerKey));
-  let target:any;
-  if(!matches.size){target=row;groups.push(target)}
-  else{
-   target=matches.values().next().value;
-   for(const other of [...matches].slice(1)){
-    mergeAppearances(target,other);
-    const index=groups.indexOf(other);if(index>=0)groups.splice(index,1);
-    for(const [key,value] of byQuestion)if(value===other)byQuestion.set(key,target);
-    for(const [key,value] of byOptionsAnswer)if(value===other)byOptionsAnswer.set(key,target);
-   }
-   mergeAppearances(target,row);
-  }
-  if(questionKey)byQuestion.set(questionKey,target);
-  if(optionsAnswerKey)byOptionsAnswer.set(optionsAnswerKey,target);
+  const options=["A","B","C","D"].map(key=>normalizeText(payload?.options?.[key]));
+  const answer=String(payload?.answer||"").toUpperCase();
+  // A shared stem alone is not a duplicate: exam papers often reuse generic
+  // prompts such as "Choose the correct sentence." Merge only when the
+  // normalized stem, each option in its original position, and answer all match.
+  const canonicalKey=question&&options.every(Boolean)&&["A","B","C","D"].includes(answer)
+   ?JSON.stringify([subject,question,options,answer]):"";
+  const target=canonicalKey?byCanonicalMcq.get(canonicalKey):null;
+  if(!target){
+   groups.push(row);
+   if(canonicalKey)byCanonicalMcq.set(canonicalKey,row);
+  }else mergeAppearances(target,row);
  }
  return groups;
 }
