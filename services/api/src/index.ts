@@ -279,6 +279,7 @@ export function groupCommonPublishedQuestions(rows:any[],payloadById:Map<string,
  const normalizeText=(value:any)=>String(value??"").normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
  const groups:any[]=[];
  const byCommonKey=new Map<string,any>();
+ const genericStems=new Set(["choose the correct sentence","choose correct sentence","choose the correct option","select the correct answer","select the correct option","fill in the blank","fill in the blanks","choose the right sentence","which sentence is correct","শুদ্ধ বাক্য কোনটি","নিচের কোন বাক্যটি শুদ্ধ"]);
  const mergeAppearances=(target:any,source:any)=>{
   const appearances=[...(Array.isArray(target.examAppearances)?target.examAppearances:[]),...(Array.isArray(source.examAppearances)?source.examAppearances:[])],seen=new Set<string>();
   target.examAppearances=appearances.filter((item:any)=>{
@@ -296,7 +297,7 @@ export function groupCommonPublishedQuestions(rows:any[],payloadById:Map<string,
   const answerKey=String(payload.answer||"").toUpperCase();
   const options=payload.options||row?.options||{};
   const correctAnswer=normalizeText(options[answerKey]??options[answerKey.toLowerCase()]??"");
-  const commonKey=subject&&question&&correctAnswer?JSON.stringify([subject,question,correctAnswer]):"";
+  const commonKey=subject&&question&&correctAnswer&&!genericStems.has(question)?JSON.stringify([subject,question,correctAnswer]):"";
   const target=commonKey?byCommonKey.get(commonKey):null;
   if(!target){
    const copy={...row,examAppearances:[...(Array.isArray(row?.examAppearances)?row.examAppearances:[])]};
