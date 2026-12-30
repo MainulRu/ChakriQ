@@ -2345,15 +2345,29 @@ async function universalReviewRequest(req:Request,env:Env){
   const ids=[...new Set((Array.isArray(b.ids)?b.ids:[]).map((value:any)=>String(value||"").trim()).filter(Boolean))];
   if(!ids.length||ids.length>100||ids.some((id:string)=>!/^q_[a-f0-9]{64}$/.test(id)))return respond(req,{success:false,message:"প্রশ্নের ID তালিকা সঠিক নয়; একবারে সর্বোচ্চ ১০০টি প্রশ্ন প্রকাশ করা যাবে।"},400);
   const requestedExam=String(b.publishExamName||"").trim();
-  let master:any,deletions:any;
-  try{[master,deletions]=await Promise.all([readUniversalGitHubAdminSnapshot(env),readUniversalQuestionDeletionSnapshotFromGitHub(env)])}
-  catch(error){console.error("Universal bulk publish source read failed",error);return respond(req,{success:false,message:"GitHub থেকে প্রশ্নের তথ্য পড়া যায়নি। আবার চেষ্টা করুন।"},503)}
-  if(master.sourceMissing||!Array.isArray(master.questions))return respond(req,{success:false,message:"GitHub Master Dataset পাওয়া যায়নি।"},503);
+  let deletions:any,recordById=new Map<string,any>();
+  try{
+   // The full Master JSON is now very large (~17 MB). Bulk Publish reads only
+   // the draft shards containing the requested IDs, avoiding repeated full-file downloads.
+   const manifest=await readUniversalAdminShardFile("manifest.json") as UniversalAdminDraftShardManifest|null;
+   if(!manifest||manifest.schemaVersion!==1||!Array.isArray(manifest.shards))throw new Error("GITHUB_ADMIN_SHARD_MANIFEST_MISSING_OR_INVALID");
+   const [statuses,deletionSnapshot]=await Promise.all([readUniversalQuestionStatusSnapshot(),readUniversalQuestionDeletionSnapshot()]);
+   deletions=deletionSnapshot;
+   const needed=manifest.shards.filter((shard:any)=>ids.some((id:string)=>id>=String(shard.firstId||"")&&id<=String(shard.lastId||"")));
+   const shardValues=await Promise.all(needed.map((shard:any)=>readUniversalAdminShardFile(String(shard.file||""),String(manifest.snapshotUpdatedAt||""))));
+   for(let index=0;index<needed.length;index++){
+    const shard:any=shardValues[index],entry:any=needed[index];
+    if(!shard||shard.schemaVersion!==1||!Array.isArray(shard.records)||String(shard.snapshotUpdatedAt||"")!==String(manifest.snapshotUpdatedAt||""))throw new Error("GITHUB_ADMIN_SHARD_INVALID:"+String(entry.file||""));
+    const records=shard.records.map((record:any)=>({...record}));
+    overlayUniversalQuestionStatuses({questions:records},statuses);
+    for(const record of records){const id=String(record?.id||"");if(ids.includes(id))recordById.set(id,record);}
+   }
+  }catch(error){console.error("Universal bulk publish sharded source read failed",error);return respond(req,{success:false,message:"GitHub Draft Shard থেকে প্রশ্নের তথ্য পড়া যায়নি। আবার চেষ্টা করুন।"},503)}
   const deletedIds=new Set((deletions.questionDeletions||[]).filter((item:any)=>item.deleted===true).map((item:any)=>String(item.id)));
   const entries:Array<{id:string;publishedExam?:any}>=[];
   for(const id of ids){
    if(deletedIds.has(id))return respond(req,{success:false,message:"মুছে ফেলা প্রশ্ন Bulk Publish করা যাবে না; আগে Restore করুন।",failedId:id},409);
-   const record=(master.questions||[]).find((item:any)=>String(item.id)===id);
+   const record=recordById.get(id);
    if(!record||record.deleted||!["draft","review"].includes(String(record.status)))return respond(req,{success:false,message:"একটি বা একাধিক প্রশ্ন আর Draft অবস্থায় নেই; তালিকা রিফ্রেশ করুন।",failedId:id},409);
    const payload=record.payload||{},options=payload.options||{};
    const hasText=!!String(payload.question||payload.questionText||"").trim(),hasImage=Array.isArray(payload.questionImages)&&payload.questionImages.some((image:any)=>String(image||"").trim());
@@ -2375,7 +2389,7 @@ async function universalReviewRequest(req:Request,env:Env){
    written=ids.map((id:string)=>byId.get(id));
   }catch(error){console.error("Universal bulk GitHub publish/verification failed",error);return respond(req,{success:false,message:"GitHub-এ Bulk Publish সংরক্ষণ ও যাচাই সম্পন্ন হয়নি। সফল হিসেবে গণনা করা হয়নি; আবার চেষ্টা করুন।"},503)}
   if(env.UNIVERSAL_STATUS){
-   for(const row of written){try{const current=await universalStatusCall(env,"/record?id="+encodeURIComponent(String(row.id)));await universalStatusCall(env,"/record","POST",{id:String(row.id),payload:(master.questions||[]).find((item:any)=>String(item.id)===String(row.id))?.payload||{},status:"published",mutationId:crypto.randomUUID(),expectedVersion:Number(current.record?.version||0),updatedBy:actor.uid,syncD1:false,syncGitHub:false,syncFirebase:false})}catch(error){console.error("Universal bulk publish DO cache update deferred",row.id,error)}}
+   for(const row of written){try{const current=await universalStatusCall(env,"/record?id="+encodeURIComponent(String(row.id)));await universalStatusCall(env,"/record","POST",{id:String(row.id),payload:recordById.get(String(row.id))?.payload||{},status:"published",mutationId:crypto.randomUUID(),expectedVersion:Number(current.record?.version||0),updatedBy:actor.uid,syncD1:false,syncGitHub:false,syncFirebase:false})}catch(error){console.error("Universal bulk publish DO cache update deferred",row.id,error)}}
   }
   return respond(req,{success:true,published:ids.length,results:written.map((row:any)=>({id:String(row.id),status:String(row.status),version:Number(row.version||0)})),githubSync:"synced",statusStore:"GitHub question status snapshot"});
  }
