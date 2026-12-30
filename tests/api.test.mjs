@@ -642,3 +642,38 @@ test("answer reveal consumes quota only after a published valid answer is availa
   assert.match(handler, /if\(firebaseQuestion\)\{if\(!\(await chargeQuota\(\)\)\)return limitResponse\(\);/);
   assert.match(handler, /if\(!isFirestoreAvailabilityError\(error\)\)throw error;correct=await d1Answer\(env,id\)/);
 });
+
+
+test("Question Bank shares Common MCQ identity and history across option variants without replacing exam-specific options", () => {
+  const rows = [
+    { id: "q10", subjectId: "en", question: "Who is the author of 'A Farewell to Arms'?", options: { A: "H. G. Wells", B: "George Orwell", C: "Thomas Hardy", D: "Ernest Hemingway" }, examAppearances: [{ name: "10th BCS", year: "1989", questionNumber: "29", categoryId: "bcs" }] },
+    { id: "q12", subjectId: "en", question: "Who is the author of ‘A Farewell to Arms’?", options: { A: "T. S. Eliot", B: "John Milton", C: "Plato", D: "Ernest Hemingway" }, examAppearances: [{ name: "12th BCS", year: "1991", questionNumber: "31", categoryId: "bcs" }] }
+  ];
+  const payloads = new Map([
+    ["q10", { answer: "D", options: rows[0].options }],
+    ["q12", { answer: "D", options: rows[1].options }]
+  ]);
+  const result = mergePublishedDuplicateExamHistory(rows, payloads);
+  assert.equal(result.length, 2, "each exam must retain its own question variant");
+  assert.equal(result[0].commonMcqKey, result[1].commonMcqKey, "both variants share one Global MCQ key");
+  for (const row of result) {
+    assert.deepEqual(row.commonExamAppearances.map(item => item.name), ["12th BCS", "10th BCS"]);
+  }
+  assert.deepEqual(result[0].options, rows[0].options);
+  assert.deepEqual(result[1].options, rows[1].options);
+  assert.deepEqual(result.map(row => row.examAppearances[0].name), ["10th BCS", "12th BCS"]);
+});
+
+test("Generic English instruction stems are not automatically grouped as Common MCQs", () => {
+  const rows = [
+    { id: "generic1", subjectId: "en", question: "Choose the correct sentence.", options: { A: "A", B: "B", C: "C", D: "D" }, examAppearances: [{ name: "10th BCS" }] },
+    { id: "generic2", subjectId: "en", question: "Choose the correct sentence!", options: { A: "E", B: "F", C: "G", D: "H" }, examAppearances: [{ name: "12th BCS" }] }
+  ];
+  const payloads = new Map([
+    ["generic1", { answer: "A", options: rows[0].options }],
+    ["generic2", { answer: "A", options: rows[1].options }]
+  ]);
+  const result = mergePublishedDuplicateExamHistory(rows, payloads);
+  assert.equal(result.length, 2);
+  assert.equal(result.some(row => row.commonMcqKey), false);
+});
