@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import worker, { bearerToken, classifyProgressRecoveryWriteFailure, sameProgressRecoverySnapshot, canApplyProgressRecoveryConflict, mapUniversalQuestionForStudent, isFirestoreAvailabilityError } from "../services/api/src/index.ts";
+import worker, { bearerToken, classifyProgressRecoveryWriteFailure, sameProgressRecoverySnapshot, canApplyProgressRecoveryConflict, mapUniversalQuestionForStudent, filterPublishedExamAppearances, isFirestoreAvailabilityError } from "../services/api/src/index.ts";
 
 test("Bearer authorization parser accepts standard headers", () => {
   assert.equal(bearerToken("Bearer abc.def.ghi"), "abc.def.ghi");
@@ -85,6 +85,22 @@ test("Universal BCS questions map to the existing student MCQ response without e
   assert.deepEqual(row.explanationImages, ["images/10_bcs/e1.png"]);
   assert.equal(Object.hasOwn(row, "answer"), false);
   assert.equal(JSON.stringify(row).includes('"answer":"A"'), false);
+});
+
+test("Student exam history includes only the published exam appearance", () => {
+  const row = {
+    examAppearances: [
+      { name: "31st BCS", year: "2011", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs", questionNumber: "51" },
+      { name: "30th BCS", year: "2010", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs", questionNumber: "55" },
+      { name: "12nd BCS", year: "1991", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs", questionNumber: "62" }
+    ]
+  };
+  filterPublishedExamAppearances(row, {
+    name: "12th BCS", year: "1991", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs"
+  });
+  assert.deepEqual(row.examAppearances.map(item => item.name), ["12nd BCS"]);
+  assert.equal(row.exam.name, "12nd BCS");
+  assert.equal(row.questionNumber, "62");
 });
 
 test("Universal question mapping preserves non-BCS institution and exam metadata", () => {
