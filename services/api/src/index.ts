@@ -244,7 +244,7 @@ export function mapUniversalQuestionForStudent(id:string,payload:any){
  return {id:String(id),subjectId,subjectName,chapter:String(payload?.chapterName||payload?.chapter||payload?.subjectBn||subjectName),topicId:String(payload?.topicId||payload?.topicIds?.[0]||""),topic:String(payload?.topicName||payload?.topic||""),subtopicId:String(payload?.subtopicId||payload?.subtopicIds?.[0]||""),subtopic:String(payload?.subtopicName||payload?.subtopic||""),question:String(payload?.question||payload?.questionText||""),options:{A:String(payload?.options?.A||""),B:String(payload?.options?.B||""),C:String(payload?.options?.C||""),D:String(payload?.options?.D||"")},explanation:String(payload?.explanation||payload?.solve_note||payload?.solveNote||""),questionImages,explanationImages,difficulty:String(payload?.difficulty||""),exam:latest,examCategory:String(latest?.categoryId||payload?.categoryId||payload?.institutionId||"other"),examAppearances:history,questionNumber:String(latest?.questionNumber||source.sourceQuestionNumber||"")};
 }
 
-/** Expose only the canonical source exam and the exam explicitly selected at publication. */
+/** Keep every recorded exam appearance of a published canonical MCQ. */
 /** Collapse published duplicate records that differ only by question punctuation, while preserving their exam appearances. */
 export function mergePublishedDuplicateExamHistory(rows:any[],_payloadById:Map<string,any>){
  const normalizeText=(value:any)=>String(value??"").normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
@@ -288,15 +288,20 @@ export function filterPublishedExamAppearances(mapped:any,publishedExam:any,sour
  const sourceName=String(sourceMetadata?.sourceExamTitle||"").trim();
  const sourceAppearance=sourceName?appearances.find((appearance:any)=>normalize(appearance.name)===normalize(sourceName)):null;
  const allowed:any[]=[];
- if(selected)allowed.push(selected);
- // Source Exam is provenance, not a publication appearance. Keep it only for
- // legacy records that have no publishedExam metadata at all.
+ // A published canonical MCQ belongs to every exam recorded in its verified
+ // import history. Keep the selected publication appearance as a fallback for
+ // legacy records whose history does not include it.
+ if(selected){
+  allowed.push(...appearances);
+  if(!selectedAppearance)allowed.push(selected);
+ }
+ // Legacy records without publication metadata retain only their source exam.
  if(!selected&&sourceAppearance)allowed.push(sourceAppearance);
  // Older published records may lack both publication and source metadata.
  // Keep their history only when it is unambiguous (exactly one appearance).
  if(!selected&&!sourceAppearance&&appearances.length===1)allowed.push(appearances[0]);
  mapped.examAppearances=allowed;
- mapped.exam=selected||sourceAppearance||allowed[0]||null;
+ mapped.exam=allowed[0]||selected||sourceAppearance||null;
  mapped.examCategory=String(mapped.exam?.categoryId||mapped.examCategory||"other");
  mapped.questionNumber=String(mapped.exam?.questionNumber||mapped.questionNumber||"");
  return mapped;
