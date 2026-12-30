@@ -302,6 +302,7 @@ async function githubUniversalIndex(){
  const studentDataset={...dataset,questions:dataset.questions.map((record:any)=>({...record}))};
  overlayUniversalQuestionStatuses(studentDataset,statusSnapshot);
  const deletedIds=new Set((deletionSnapshot.questionDeletions||[]).filter(item=>item.deleted===true).map(item=>String(item.id)));
+ const publishedExamById=new Map((statusSnapshot.questionStatuses||[]).map(item=>[String(item.id),item.publishedExam]));
  const statusUpdatedAt=String(statusSnapshot.updatedAt||""),deletionUpdatedAt=String(deletionSnapshot.updatedAt||"");
  if(cachedBcsUniversalIndex?.dataset===dataset&&cachedBcsUniversalIndex.statusUpdatedAt===statusUpdatedAt&&cachedBcsUniversalIndex.deletionUpdatedAt===deletionUpdatedAt)return cachedBcsUniversalIndex;
  const byId=new Map<string,any>(),rows:any[]=[];
@@ -315,7 +316,7 @@ async function githubUniversalIndex(){
   if(!["A","B","C","D"].includes(answer))continue;
   const mapped=mapUniversalQuestionForStudent(id,payload);
   // Keep the exam explicitly selected at publish time separate from historical appearances.
-  const publishedExam=(statusSnapshot.questionStatuses||[]).find(item=>String(item.id)===id)?.publishedExam;
+  const publishedExam=publishedExamById.get(id);
   mapped.publishedExam=publishedExam?.name?{...publishedExam}:null;
   if(!mapped.subjectId||!mapped.chapter||(!mapped.question&&!mapped.questionImages?.length)||!["A","B","C","D"].every(key=>mapped.options?.[key]))continue;
   byId.set(id,payload);rows.push(mapped);
