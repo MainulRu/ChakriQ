@@ -199,7 +199,7 @@ test("Common Questions group same subject and question by correct answer text wh
     ["qother", { answer: "D", options: rows[2].options }]
   ]);
   const result = groupCommonPublishedQuestions(rows, payloads);
-  assert.equal(result.length, 2);
+  assert.equal(result.length, 1);
   const common = result.find(item => item.examAppearances.length === 2);
   assert.ok(common);
   assert.equal(common.id, "q10");
@@ -236,7 +236,7 @@ test("Common Questions do not group different subjects or different correct answ
     ["q2", { answer: "A", options: { A: "উত্তর দুই", B: "খ", C: "গ", D: "ঘ" } }],
     ["q3", { answer: "A", options: { A: "উত্তর এক", B: "খ", C: "গ", D: "ঘ" } }]
   ]);
-  assert.equal(groupCommonPublishedQuestions(rows, payloads).length, 3);
+  assert.equal(groupCommonPublishedQuestions(rows, payloads).length, 0);
 });
 
 test("Published MCQs with reordered options merge when the same option text is correct", () => {
