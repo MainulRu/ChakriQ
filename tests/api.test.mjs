@@ -87,7 +87,7 @@ test("Universal BCS questions map to the existing student MCQ response without e
   assert.equal(JSON.stringify(row).includes('"answer":"A"'), false);
 });
 
-test("Student exam history includes only the published exam appearance", () => {
+test("Published canonical MCQs retain every historical exam appearance", () => {
   const row = {
     examAppearances: [
       { name: "31st BCS", year: "2011", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs", questionNumber: "51" },
@@ -98,9 +98,28 @@ test("Student exam history includes only the published exam appearance", () => {
   filterPublishedExamAppearances(row, {
     name: "12th BCS", year: "1991", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs"
   });
-  assert.deepEqual(row.examAppearances.map(item => item.name), ["12nd BCS"]);
+  assert.deepEqual(row.examAppearances.map(item => item.name), ["31st BCS", "30th BCS", "12nd BCS"]);
   assert.equal(row.exam.name, "12nd BCS");
   assert.equal(row.questionNumber, "62");
+});
+
+test("Published MCQs without publishedExam metadata retain their exam history", () => {
+  const row = {
+    examAppearances: [
+      { name: "10th BCS", year: "1989", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs", questionNumber: "33" }
+    ],
+    examCategory: "bcs"
+  };
+  filterPublishedExamAppearances(row, null);
+  assert.deepEqual(row.examAppearances.map(item => item.name), ["10th BCS"]);
+  assert.equal(row.exam.name, "10th BCS");
+  assert.equal(row.questionNumber, "33");
+});
+
+test("Latest exam cards group a canonical MCQ under every exam appearance", () => {
+  const web = readFileSync(new URL("../student/web/js/app.js", import.meta.url), "utf8");
+  assert.match(web, /const examCards=appearances\.length\?appearances:\(publishedExam\?\[publishedExam\]:\[\]\);/);
+  assert.match(web, /examCards\.forEach\(e=>/);
 });
 
 test("Universal question mapping preserves non-BCS institution and exam metadata", () => {
