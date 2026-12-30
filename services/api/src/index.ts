@@ -278,7 +278,7 @@ async function fetchCanonicalUniversalDataset(){
  if(bcsDatasetLoad)return bcsDatasetLoad;
  bcsDatasetLoad=(async()=>{
   const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_admin_questions.json";
-  const response=await fetch(url,{headers:{accept:"application/json"}});
+  const response=await fetch(url,{headers:{accept:"application/json","cache-control":"no-cache"},cache:"no-store"});
   if(!response.ok)throw Error("GITHUB_UNIVERSAL_DATASET_READ_FAILED:"+response.status);
   const dataset=await response.json() as any;
   if(Number(dataset?.schemaVersion)!==1||!Array.isArray(dataset?.questions))throw Error("GITHUB_UNIVERSAL_DATASET_INVALID");
@@ -299,12 +299,13 @@ async function githubUniversalIndex(){
  // Student MCQ reads remain GitHub-only: apply the canonical status-only snapshot
  // so Publish actions become visible without rewriting the master question dataset.
  const [statusSnapshot,deletionSnapshot]=await Promise.all([readUniversalQuestionStatusSnapshot(),readUniversalQuestionDeletionSnapshot()]);
- overlayUniversalQuestionStatuses(dataset,statusSnapshot);
+ const studentDataset={...dataset,questions:dataset.questions.map((record:any)=>({...record}))};
+ overlayUniversalQuestionStatuses(studentDataset,statusSnapshot);
  const deletedIds=new Set((deletionSnapshot.questionDeletions||[]).filter(item=>item.deleted===true).map(item=>String(item.id)));
  const statusUpdatedAt=String(statusSnapshot.updatedAt||""),deletionUpdatedAt=String(deletionSnapshot.updatedAt||"");
  if(cachedBcsUniversalIndex?.dataset===dataset&&cachedBcsUniversalIndex.statusUpdatedAt===statusUpdatedAt&&cachedBcsUniversalIndex.deletionUpdatedAt===deletionUpdatedAt)return cachedBcsUniversalIndex;
  const byId=new Map<string,any>(),rows:any[]=[];
- for(const record of dataset.questions){
+ for(const record of studentDataset.questions){
   const id=String(record?.id||record?.payload?.id||"");
   const payload=record?.payload||{};
   const status=String(record?.status||payload?.status||"").toLowerCase();
