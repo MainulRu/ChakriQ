@@ -117,7 +117,7 @@ test("Published duplicate MCQs differing only by question punctuation share exam
   assert.deepEqual(result[0].examAppearances.map(item => item.name), ["12nd BCS", "10th BCS"]);
 });
 
-test("Published MCQs with same question stem but different options remain separate", () => {
+test("Published MCQs with the same question stem merge even when options differ", () => {
   const rows = [
     { id: "q10", subjectId: "en", question: "Who is the author of ‘A Farewell to Arms’?", examAppearances: [{ appearanceId: "10th", name: "10th BCS" }] },
     { id: "q12", subjectId: "en", question: "Who is the author of ‘A Farewell to Arms’?", examAppearances: [{ appearanceId: "12th", name: "12th BCS" }] }
@@ -126,7 +126,23 @@ test("Published MCQs with same question stem but different options remain separa
     ["q10", { options: { A: "H. G. Wells", B: "George Orwel", C: "Thomas Hardy", D: "Ernest Hemingway" }, answer: "D" }],
     ["q12", { options: { A: "T.S.Eliot", B: "John Milton", C: "Plato", D: "Ernest Hemingway" }, answer: "D" }]
   ]);
-  assert.equal(mergePublishedDuplicateExamHistory(rows, payloads).length, 2);
+  const result = mergePublishedDuplicateExamHistory(rows, payloads);
+  assert.equal(result.length, 1);
+  assert.deepEqual(result[0].examAppearances.map(item => item.name), ["12th BCS", "10th BCS"]);
+});
+
+test("Published MCQs with different question text merge when options and answer match", () => {
+  const rows = [
+    { id: "q10", subjectId: "bn", question: "ক্রিয়া পদের মূল অংশ কী নামে পরিচিত?", examAppearances: [{ appearanceId: "10th", name: "10th BCS" }] },
+    { id: "q12", subjectId: "bn", question: "ক্রিয়া পদের মূল অংশকে কী বলা হয়?", examAppearances: [{ appearanceId: "12th", name: "12th BCS" }] }
+  ];
+  const payloads = new Map([
+    ["q10", { options: { A: "বিভক্তি", B: "ধাতু", C: "প্রত্যয়", D: "কৃৎ" }, answer: "B" }],
+    ["q12", { options: { A: "বিভক্তি", B: "ধাতু", C: "প্রত্যয়", D: "কৃৎ" }, answer: "B" }]
+  ]);
+  const result = mergePublishedDuplicateExamHistory(rows, payloads);
+  assert.equal(result.length, 1);
+  assert.deepEqual(result[0].examAppearances.map(item => item.name), ["12th BCS", "10th BCS"]);
 });
 
 test("Published MCQs without publishedExam metadata retain only their canonical source exam", () => {
