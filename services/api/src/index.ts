@@ -2306,27 +2306,54 @@ async function universalReviewRequest(req:Request,env:Env){
   let currentVersion=0;
   if(env.UNIVERSAL_STATUS){
    try{
-    const current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
-    currentRecord=current.record||null;
-    if(!currentRecord){
-     const imported=await ensureUniversalStatusRecord(env,id,payload,String(masterRecord.status) as any,String(masterRecord.updatedAt||new Date().toISOString()),actor.uid);
-     currentRecord=imported?.record||null;
+    // Reconcile the Durable Object against the canonical GitHub snapshot.
+    // Retry version races and create a missing record directly through /record.
+    let ready=false,lastStatusError="";
+    for(let attempt=0;attempt<3&&!ready;attempt++){
+     const current=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
+     currentRecord=current.record||null;
+     if(!currentRecord){
+      try{
+       await universalStatusCall(env,"/record","POST",{
+        id,payload,status:String(masterRecord.status),mutationId:crypto.randomUUID(),
+        expectedVersion:0,updatedBy:actor.uid,syncD1:false,syncGitHub:false,syncFirebase:false
+       });
+      }catch(error){
+       const message=error instanceof Error?error.message:String(error);
+       if(!/VERSION_CONFLICT|409/.test(message))throw error;
+      }
+      continue;
+     }
+     const needsRepair=currentRecord.deleted===true||
+      String(currentRecord.status)!==String(masterRecord.status)||
+      JSON.stringify(currentRecord.payload??null)!==JSON.stringify(payload??null);
+     if(needsRepair){
+      try{
+       await universalStatusCall(env,"/record","POST",{
+        id,payload,status:String(masterRecord.status),mutationId:crypto.randomUUID(),
+        expectedVersion:Number(currentRecord.version||0),updatedBy:actor.uid,
+        syncD1:false,syncGitHub:false,syncFirebase:false
+       });
+      }catch(error){
+       const message=error instanceof Error?error.message:String(error);
+       if(!/VERSION_CONFLICT|409/.test(message))throw error;
+      }
+      continue;
+     }
+     if(currentRecord.deleted!==true&&["draft","review"].includes(String(currentRecord.status))){
+      ready=true;currentVersion=Number(currentRecord.version||0);break;
+     }
+     lastStatusError="STATUS_RECORD_NOT_READY";
     }
-    if(!currentRecord)return respond(req,{success:false,message:"Status Store-এ প্রশ্নটি প্রস্তুত করা যায়নি। তালিকা রিফ্রেশ করে আবার চেষ্টা করুন।"},409);
-    // Repair stale status/payload from the canonical GitHub snapshot before
-    // publishing. Do not mirror this repair to D1; the following publish
-    // mutation queues the normal D1 and GitHub replicas.
-    if(currentRecord.deleted===true||String(currentRecord.status)!==String(masterRecord.status)||JSON.stringify(currentRecord.payload??null)!==JSON.stringify(payload??null)){
-     const repaired=await universalStatusCall(env,"/record","POST",{
-      id,payload,status:String(masterRecord.status),mutationId:crypto.randomUUID(),
-      expectedVersion:Number(currentRecord.version||0),updatedBy:actor.uid,
-      syncD1:false,syncGitHub:false
-     });
-     currentRecord=repaired.record||null;
+    if(!ready){
+     const latest=await universalStatusCall(env,"/record?id="+encodeURIComponent(id));
+     currentRecord=latest.record||null;
+     if(!currentRecord||currentRecord.deleted===true||!["draft","review"].includes(String(currentRecord.status))){
+      console.error("Universal publish Status Store record not ready",id,{record:currentRecord,error:lastStatusError});
+      return respond(req,{success:false,message:"Status Store-এ প্রশ্নটি প্রস্তুত করা যায়নি। আবার চেষ্টা করুন।"},503);
+     }
+     currentVersion=Number(currentRecord.version||0);
     }
-    if(!currentRecord||currentRecord.deleted)return respond(req,{success:false,message:"Status Store-এ প্রশ্নটি প্রস্তুত করা যায়নি। আবার চেষ্টা করুন।"},409);
-    if(!["draft","review"].includes(String(currentRecord.status)))return respond(req,{success:false,message:"প্রশ্নটির বর্তমান অবস্থা প্রকাশের উপযোগী নয়। তালিকা রিফ্রেশ করুন।"},409);
-    currentVersion=Number(currentRecord.version||0);
    }catch(error){
     console.error("Universal publish status reconcile failed",id,error);
     const message=error instanceof Error?error.message:"";
