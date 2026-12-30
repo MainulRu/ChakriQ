@@ -2373,9 +2373,13 @@ async function universalReviewRequest(req:Request,env:Env){
    for(let page=0;page<20;page++){reviewSync=await syncUniversalReviewGitHubOutbox(env,100);if(reviewSync.failed||!reviewSync.processed)break}
    if(decision==="approve")for(let page=0;page<20;page++){questionSync=await syncUniversalStatusGitHubOutbox(env,100);if(questionSync.failed||!questionSync.processed)break}
    if(decision==="approve"&&questionId){
-    // Approval of a question whose ID was previously deleted is an explicit
-    // restore: keep the same ID, clear the deletion registry, and return it as Draft.
-    await restoreUniversalQuestionDeletion(env,questionId,actor.uid);
+    const [deletionSnapshot,statusSnapshot]=await Promise.all([readUniversalQuestionDeletionSnapshotFromGitHub(env),readUniversalQuestionStatusSnapshotFromGitHub(env)]);
+    const wasDeleted=deletionSnapshot.questionDeletions.some(item=>String(item.id)===questionId&&item.deleted===true)||statusSnapshot.questionStatuses.some(item=>String(item.id)===questionId&&item.status==="deleted");
+    if(wasDeleted){
+     // Approval of a question whose ID was previously deleted is an explicit
+     // restore: keep the same ID, clear the deletion registry, and return it as Draft.
+     await restoreUniversalQuestionDeletion(env,questionId,actor.uid);
+    }
    }
    const reviewSnapshot=await readUniversalGitHubReviewSnapshot();
    const reviewRecord=(reviewSnapshot.reviewQueue||[]).find((item:any)=>String(item.id)===reviewId);
