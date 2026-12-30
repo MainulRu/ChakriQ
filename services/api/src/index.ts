@@ -247,25 +247,42 @@ export function mapUniversalQuestionForStudent(id:string,payload:any){
 /** Expose only the canonical source exam and the exam explicitly selected at publication. */
 /** Collapse published duplicate records that differ only by question punctuation, while preserving their exam appearances. */
 export function mergePublishedDuplicateExamHistory(rows:any[],payloadById:Map<string,any>){
- const normalizeText=(value:any)=>String(value??"").normalize("NFKC").toLocaleLowerCase().replace(/[“”‘’"]/g,"").replace(/[।,;:!?()[\]{}\-–—]/g," ").replace(/\s+/g," ").trim();
- const keyFor=(row:any)=>{
-  const payload=payloadById.get(String(row?.id||""));
-  if(!payload||!normalizeText(row?.question))return "";
-  const options=["A","B","C","D"].map(key=>normalizeText(payload?.options?.[key])).sort();
-  if(options.some(value=>!value)||!["A","B","C","D"].includes(String(payload?.answer||"").toUpperCase()))return "";
-  return JSON.stringify([normalizeText(row.question),String(row.subjectId||""),options,String(payload.answer).toUpperCase()]);
+ const normalizeText=(value:any)=>String(value??"").normalize("NFKC").toLocaleLowerCase().replace(/[“”‘’"]/g,"").replace(/[।,;:!?()[\\]{}\\-–—]/g," ").replace(/\\s+/g," ").trim();
+ const groups:any[]=[];
+ const byQuestion=new Map<string,any>(),byOptionsAnswer=new Map<string,any>();
+ const mergeAppearances=(target:any,source:any)=>{
+  const appearances=[...(Array.isArray(target.examAppearances)?target.examAppearances:[]),...(Array.isArray(source.examAppearances)?source.examAppearances:[])],seen=new Set<string>();
+  target.examAppearances=appearances.filter((item:any)=>{const id=String(item.appearanceId||[item.categoryId||"",item.name||"",item.year||"",item.stage||"",item.set||""].join("|")).toLocaleLowerCase();if(seen.has(id))return false;seen.add(id);return true}).sort((a:any,b:any)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.name||"").localeCompare(String(a.name||""),"bn",{numeric:true}));
+  target.exam=target.examAppearances[0]||target.exam||source.exam||null;
+  target.examCategory=String(target.exam?.categoryId||target.examCategory||source.examCategory||"other");
+  target.questionNumber=String(target.exam?.questionNumber||target.questionNumber||"");
  };
- const merged:any[]=[],byKey=new Map<string,any>();
  for(const row of rows){
-  const key=keyFor(row),existing=key?byKey.get(key):null;
-  if(!existing){merged.push(row);if(key)byKey.set(key,row);continue}
-  const appearances=[...(Array.isArray(existing.examAppearances)?existing.examAppearances:[]),...(Array.isArray(row.examAppearances)?row.examAppearances:[])],seen=new Set<string>();
-  existing.examAppearances=appearances.filter((item:any)=>{const id=String(item.appearanceId||[item.categoryId||"",item.name||"",item.year||"",item.stage||"",item.set||""].join("|")).toLocaleLowerCase();if(seen.has(id))return false;seen.add(id);return true}).sort((a:any,b:any)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.name||"").localeCompare(String(a.name||""),"bn",{numeric:true}));
-  existing.exam=existing.examAppearances[0]||existing.exam||row.exam||null;
-  existing.examCategory=String(existing.exam?.categoryId||existing.examCategory||row.examCategory||"other");
-  existing.questionNumber=String(existing.exam?.questionNumber||existing.questionNumber||"");
+  const payload=payloadById.get(String(row?.id||""));
+  const question=normalizeText(row?.question),subject=String(row?.subjectId||"");
+  const options=["A","B","C","D"].map(key=>normalizeText(payload?.options?.[key])).sort();
+  const validOptions=options.every(Boolean),answer=String(payload?.answer||"").toUpperCase();
+  const questionKey=question?JSON.stringify([subject,question]):"";
+  const optionsAnswerKey=validOptions&&["A","B","C","D"].includes(answer)?JSON.stringify([subject,options,answer]):"";
+  const matches=new Set<any>();
+  if(questionKey&&byQuestion.has(questionKey))matches.add(byQuestion.get(questionKey));
+  if(optionsAnswerKey&&byOptionsAnswer.has(optionsAnswerKey))matches.add(byOptionsAnswer.get(optionsAnswerKey));
+  let target:any;
+  if(!matches.size){target=row;groups.push(target)}
+  else{
+   target=matches.values().next().value;
+   for(const other of [...matches].slice(1)){
+    mergeAppearances(target,other);
+    const index=groups.indexOf(other);if(index>=0)groups.splice(index,1);
+    for(const [key,value] of byQuestion)if(value===other)byQuestion.set(key,target);
+    for(const [key,value] of byOptionsAnswer)if(value===other)byOptionsAnswer.set(key,target);
+   }
+   mergeAppearances(target,row);
+  }
+  if(questionKey)byQuestion.set(questionKey,target);
+  if(optionsAnswerKey)byOptionsAnswer.set(optionsAnswerKey,target);
  }
- return merged;
+ return groups;
 }
 
 export function filterPublishedExamAppearances(mapped:any,publishedExam:any,sourceMetadata:any={}){
