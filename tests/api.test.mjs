@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import worker, { bearerToken, classifyProgressRecoveryWriteFailure, sameProgressRecoverySnapshot, canApplyProgressRecoveryConflict, mapUniversalQuestionForStudent, filterPublishedExamAppearances, isFirestoreAvailabilityError } from "../services/api/src/index.ts";
+import worker, { bearerToken, classifyProgressRecoveryWriteFailure, sameProgressRecoverySnapshot, canApplyProgressRecoveryConflict, mapUniversalQuestionForStudent, filterPublishedExamAppearances, mergePublishedDuplicateExamHistory, isFirestoreAvailabilityError } from "../services/api/src/index.ts";
 
 test("Bearer authorization parser accepts standard headers", () => {
   assert.equal(bearerToken("Bearer abc.def.ghi"), "abc.def.ghi");
@@ -101,6 +101,32 @@ test("Published canonical MCQs show only their published exam and canonical sour
   assert.deepEqual(row.examAppearances.map(item => item.name), ["12nd BCS"]);
   assert.equal(row.exam.name, "12nd BCS");
   assert.equal(row.questionNumber, "62");
+});
+
+test("Published duplicate MCQs differing only by question punctuation share exam history", () => {
+  const rows = [
+    { id: "q10", subjectId: "bn", question: "ক্রিয়া পদের মূল অংশকে বলা হয়-", exam: { name: "10th BCS" }, examAppearances: [{ appearanceId: "10th_bcs:7", name: "10th BCS", date: "1989-01-01", questionNumber: "7" }] },
+    { id: "q12", subjectId: "bn", question: "ক্রিয়া পদের মূল অংশকে বলা হয়?", exam: { name: "12nd BCS" }, examAppearances: [{ appearanceId: "12nd_bcs:1", name: "12nd BCS", date: "1991-01-01", questionNumber: "1" }] }
+  ];
+  const payloads = new Map([
+    ["q10", { options: { A: "বিভক্তি", B: "ধাতু", C: "প্রত্যয়", D: "কৃৎ" }, answer: "B" }],
+    ["q12", { options: { A: "বিভক্তি", B: "ধাতু", C: "প্রত্যয়", D: "কৃৎ" }, answer: "B" }]
+  ]);
+  const result = mergePublishedDuplicateExamHistory(rows, payloads);
+  assert.equal(result.length, 1);
+  assert.deepEqual(result[0].examAppearances.map(item => item.name), ["12nd BCS", "10th BCS"]);
+});
+
+test("Published MCQs with same question stem but different options remain separate", () => {
+  const rows = [
+    { id: "q10", subjectId: "en", question: "Who is the author of ‘A Farewell to Arms’?", examAppearances: [{ appearanceId: "10th", name: "10th BCS" }] },
+    { id: "q12", subjectId: "en", question: "Who is the author of ‘A Farewell to Arms’?", examAppearances: [{ appearanceId: "12th", name: "12th BCS" }] }
+  ];
+  const payloads = new Map([
+    ["q10", { options: { A: "H. G. Wells", B: "George Orwel", C: "Thomas Hardy", D: "Ernest Hemingway" }, answer: "D" }],
+    ["q12", { options: { A: "T.S.Eliot", B: "John Milton", C: "Plato", D: "Ernest Hemingway" }, answer: "D" }]
+  ]);
+  assert.equal(mergePublishedDuplicateExamHistory(rows, payloads).length, 2);
 });
 
 test("Published MCQs without publishedExam metadata retain only their canonical source exam", () => {
