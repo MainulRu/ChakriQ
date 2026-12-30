@@ -446,7 +446,14 @@ async function publishedQuestionsRequest(req:Request,env:Env){
  // GitHub is the exclusive read source for MCQ content and Publish status.
  try{
   const rows=await githubPublishedQuestionsFallback({subjectId,chapter,topicId,subtopicId});
-  return respond(req,{success:true,rows,source:"github-json"});
+  const response=respond(req,{success:true,rows,source:"github-json"});
+  // Published MCQ history is status-dependent; never let browser/CDN caches
+  // keep an older unfiltered examAppearances payload.
+  const headers=new Headers(response.headers);
+  headers.set("cache-control","no-store, no-cache, must-revalidate, max-age=0");
+  headers.set("cdn-cache-control","no-store");
+  headers.set("pragma","no-cache");
+  return new Response(response.body,{status:response.status,headers});
  }catch(error){
   console.error("QUESTION_LIST_GITHUB_READ_FAILED",error instanceof Error?error.message:String(error));
   return respond(req,{success:false,message:"GitHub থেকে প্রশ্নের তালিকা পড়া যাচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন।"},503);
