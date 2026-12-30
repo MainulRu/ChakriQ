@@ -106,7 +106,7 @@ test("Published canonical MCQs exclude Source Exam and keep only the published e
 test("Merged published MCQ history deduplicates the same exam despite different appearance IDs", () => {
   const rows = [
     { id: "q10", subjectId: "en", question: "Choose the correct sentence.", examAppearances: [{ appearanceId: "legacy-12-a", categoryId: "bcs", name: "12th BCS", year: "1991", stage: "প্রিলিমিনারি", set: "সুরমা", questionNumber: "18" }] },
-    { id: "q12", subjectId: "en", question: "Choose the correct sentence!", examAppearances: [{ appearanceId: "new-12-b", categoryId: "bcs", name: "12th BCS", year: "1991", stage: "প্রিলিমিনারি", set: "সুরমা", questionNumber: "22" }] },
+    { id: "q12", subjectId: "en", question: "Choose the correct sentence!", examAppearances: [{ appearanceId: "new-12-b", categoryId: "bcs", name: "12th BCS", year: "1991", stage: "প্রিলিমিনারি", set: "যমুনা", questionNumber: "22" }] },
     { id: "q10b", subjectId: "en", question: "Choose the correct sentence?", examAppearances: [{ appearanceId: "10th-bcs", categoryId: "bcs", name: "10th BCS", year: "1989", stage: "প্রিলিমিনারি", set: "সুরমা", questionNumber: "41" }] }
   ];
   const payloads = new Map([
