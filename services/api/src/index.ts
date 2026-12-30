@@ -1799,10 +1799,17 @@ async function readUniversalAdminShardFile(file:string,versionKey=""){
  if(pending)return pending;
  const request=(async()=>{
   const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/admin-shards/"+file;
-  const response=await fetch(url,{headers:{"cache-control":"max-age=30"}});
-  if(response.status===404)return null;
-  if(!response.ok)throw new Error("GITHUB_ADMIN_SHARD_READ_FAILED:"+file+":"+response.status);
-  const value=await response.json() as any;
+  let value:any=null,lastError:unknown=null;
+  for(let attempt=0;attempt<3;attempt++){
+   try{
+    const response=await fetch(url,{headers:{"cache-control":"max-age=30"}});
+    if(response.status===404)return null;
+    if(!response.ok){if(![429,500,502,503,504].includes(response.status)||attempt===2)throw new Error("GITHUB_ADMIN_SHARD_READ_FAILED:"+file+":"+response.status);lastError=new Error("GITHUB_ADMIN_SHARD_READ_FAILED:"+file+":"+response.status);}
+    else{value=await response.json();break;}
+   }catch(error){lastError=error;if(attempt===2)throw error;}
+   await new Promise(resolve=>setTimeout(resolve,250*(attempt+1)));
+  }
+  if(!value)throw lastError||new Error("GITHUB_ADMIN_SHARD_READ_FAILED:"+file);
   universalAdminShardCache.set(cacheKey,{expiresAt:Date.now()+30000,value});
   return value;
  })();
