@@ -244,26 +244,25 @@ export function mapUniversalQuestionForStudent(id:string,payload:any){
  return {id:String(id),subjectId,subjectName,chapter:String(payload?.chapterName||payload?.chapter||payload?.subjectBn||subjectName),topicId:String(payload?.topicId||payload?.topicIds?.[0]||""),topic:String(payload?.topicName||payload?.topic||""),subtopicId:String(payload?.subtopicId||payload?.subtopicIds?.[0]||""),subtopic:String(payload?.subtopicName||payload?.subtopic||""),question:String(payload?.question||payload?.questionText||""),options:{A:String(payload?.options?.A||""),B:String(payload?.options?.B||""),C:String(payload?.options?.C||""),D:String(payload?.options?.D||"")},explanation:String(payload?.explanation||payload?.solve_note||payload?.solveNote||""),questionImages,explanationImages,difficulty:String(payload?.difficulty||""),exam:latest,examCategory:String(latest?.categoryId||payload?.categoryId||payload?.institutionId||"other"),examAppearances:history,questionNumber:String(latest?.questionNumber||source.sourceQuestionNumber||"")};
 }
 
-/** Restrict student-visible exam history to the exam explicitly published for this MCQ. */
+/** Keep every historical exam appearance for a Published canonical MCQ. */
 export function filterPublishedExamAppearances(mapped:any,publishedExam:any){
+ const appearances=Array.isArray(mapped.examAppearances)?mapped.examAppearances:[];
  const expected=publishedExam&&typeof publishedExam==="object"?publishedExam:null;
  const normalize=(value:any)=>String(value??"").normalize("NFKC").trim().replace(/\s+/g," ").replace(/(\d+)(?:st|nd|rd|th)\b/gi,"$1th").toLocaleLowerCase();
- if(!expected||!String(expected.name||"").trim()){
-  mapped.examAppearances=[];mapped.exam=null;mapped.questionNumber="";
-  return mapped;
- }
  const fields=["name","year","stage","set","categoryId"];
- mapped.examAppearances=(Array.isArray(mapped.examAppearances)?mapped.examAppearances:[]).filter((appearance:any)=>
-  fields.every(field=>{
-   const wanted=normalize(expected[field]);
-   if(!wanted)return true;
-   const actual=normalize(field==="set"?appearance.set:appearance[field]);
-   return !!actual&&actual===wanted;
-  })
- );
- mapped.exam=mapped.examAppearances[0]||null;
- mapped.examCategory=String(mapped.exam?.categoryId||expected.categoryId||"other");
- mapped.questionNumber=String(mapped.exam?.questionNumber||"");
+ const matches=(appearance:any)=>!!expected&&!!String(expected.name||"").trim()&&fields.every(field=>{
+  const wanted=normalize(expected[field]);
+  if(!wanted)return true;
+  const actual=normalize(appearance[field]);
+  return !!actual&&actual===wanted;
+ });
+ // publishedExam identifies the publication action's selected exam, not the
+ // only exam where this canonical MCQ appeared. Keep the complete history.
+ const selected=appearances.find(matches)||appearances[0]||null;
+ mapped.examAppearances=appearances;
+ mapped.exam=selected;
+ mapped.examCategory=String(selected?.categoryId||expected?.categoryId||mapped.examCategory||"other");
+ mapped.questionNumber=String(selected?.questionNumber||mapped.questionNumber||"");
  return mapped;
 }
 
