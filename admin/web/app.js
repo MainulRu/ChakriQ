@@ -495,12 +495,26 @@ async function publishReviewItems(items,buttonSelector="#publishReviewPage"){
   // GitHub status-file write and one read-back verification.
   for(let offset=0;offset<ready.length;offset+=100){
    const chunk=ready.slice(offset,offset+100),ids=chunk.map(item=>String(item.universalId));
-   let data=null,lastError=null;
+   let data=null,lastError=null;const fallbackErrors=new Map();
    for(let attempt=0;attempt<4&&!data;attempt++){
     try{
      data=await universalReviewApi({action:"publishDraftBulk",ids,...(publishExamFilter?{publishExamName:publishExamFilter}:{})});
     }catch(error){
      lastError=error;
+     // Older deployed Workers do not know the bulk action yet. Fall back to
+     // the existing authenticated single-question publish route until deploy.
+     if(Number(error.status)===403&&error.action==="publishDraftBulk"){
+      data={results:[]};
+      for(const item of chunk){
+       const id=String(item.universalId);
+       try{
+        const result=await universalReviewApi({action:"publishDraft",id:item.universalId,...(publishExamFilter?{publishExamName:publishExamFilter}:{})});
+        if(String(result.id||"")===id&&String(result.status||"")==="published")data.results.push({id,status:"published"});
+        else fallbackErrors.set(id,"GitHub থেকে Published নিশ্চিতকরণ পাওয়া যায়নি");
+       }catch(fallbackError){fallbackErrors.set(id,String(fallbackError?.message||"Publish ব্যর্থ হয়েছে"))}
+      }
+      break;
+     }
      const transient=!error.status||[429,500,502,503,504].includes(Number(error.status));
      if(!transient||attempt===3)break;
      if(button)button.textContent="প্রকাশ হচ্ছে… "+attempted+"/"+ready.length+" · Retry "+(attempt+1);
@@ -513,10 +527,10 @@ async function publishReviewItems(items,buttonSelector="#publishReviewPage"){
     for(const id of ids){
      const row=confirmed.get(id);
      if(row&&String(row.status)==="published")published++;
-     else failed.push({id,message:"GitHub read-back verification পাওয়া যায়নি"});
+     else failed.push({id,message:fallbackErrors.get(id)||"GitHub read-back verification পাওয়া যায়নি"});
     }
    }else{
-    for(const id of ids)failed.push({id,message:String(lastError?.message||"Bulk Publish ব্যর্থ হয়েছে")});
+    for(const id of ids)failed.push({id,message:fallbackErrors.get(id)||String(lastError?.message||"Bulk Publish ব্যর্থ হয়েছে")});
    }
    if(button)button.textContent="প্রকাশ হচ্ছে… "+attempted+"/"+ready.length+" · সফল "+published+" · ব্যর্থ "+failed.length;
   }
