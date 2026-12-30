@@ -125,13 +125,13 @@ export class UniversalStatusStore {
      const writes:Record<string,unknown>={[key]:next,[idemKey]:{id,status,questionId:b.decision==="approve"?b.questionId:null},["outbox:github-review:"+id]:{id,record:next,version:Number(record.version||1)+1,updatedAt:now,attempts:0,lastError:"",nextAttemptAt:now}};
      if(b.decision==="approve"){
       const questionId=String(b.questionId),questionKey="record:"+questionId,existing=await this.state.storage.get<UniversalStatusRecord>(questionKey);
-      if(!existing){
-       const payload={...b.correctedQuestion,id:questionId,status:"draft",reviewedAt:now,reviewedBy:String(b.reviewerId||"admin")};
-       const question:UniversalStatusRecord={id:questionId,payload,status:"draft",version:1,updatedAt:now,updatedBy:String(b.reviewerId||"admin")};
-       writes[questionKey]=question;
-       
-       writes["outbox:github:"+questionId]={store:"github",id:questionId,payload,status:"draft",deleted:false,version:1,updatedAt:now,updatedBy:String(b.reviewerId||"admin"),attempts:0,lastError:"",nextAttemptAt:now};
-      }
+      const payload={...b.correctedQuestion,id:questionId,status:"draft",reviewedAt:now,reviewedBy:String(b.reviewerId||"admin")};
+      // Re-approving the same question identity restores an existing deleted
+      // record instead of leaving its old deleted flag in place.
+      const question:UniversalStatusRecord={id:questionId,payload,status:"draft",version:(Number(existing?.version)||0)+1,updatedAt:now,updatedBy:String(b.reviewerId||"admin"),deleted:false};
+      writes[questionKey]=question;
+      writes["outbox:github:"+questionId]={store:"github",id:questionId,payload,status:"draft",deleted:false,version:question.version,updatedAt:now,updatedBy:String(b.reviewerId||"admin"),attempts:0,lastError:"",nextAttemptAt:now};
+      writes["outbox:firebase:"+questionId] = null;
      }
      await this.state.storage.put(writes);return {kind:"saved",result:{id,status,questionId:b.decision==="approve"?b.questionId:null}};
     });
