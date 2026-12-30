@@ -1879,10 +1879,11 @@ async function readUniversalGitHubAdminSnapshot(env:Env){
  finally{universalAdminSnapshotPending=null}
 }
 function getUniversalAdminDraftRecords(snapshot:any){
- // Publication review must retain deleted Draft/Review records so an admin can
- // explicitly restore and publish them. MCQ Management applies its own deletion filter.
+ // Publication Review contains only active Draft/Review records.
+ // Deleted questions are managed separately in MCQ Management and must never
+ // appear here, regardless of their previous lifecycle status.
  return (snapshot.questions||[])
-  .filter((record:any)=>record.deleted===true||["draft","review"].includes(String(record.status)))
+  .filter((record:any)=>record.deleted!==true&&!["deleted","Deleted"].includes(String(record.status))&&["draft","review"].includes(String(record.status)))
   .map((record:any)=>({id:String(record.id),payload:record.payload,status:record.status,createdAt:record.updatedAt,updatedAt:record.updatedAt,version:record.version,source:"GitHub Master Dataset"}))
   .sort((a:any,b:any)=>a.id<b.id?-1:a.id>b.id?1:0);
 }
@@ -1920,10 +1921,14 @@ async function readUniversalGitHubAdminDraftPage(after:string,limit:number){
  if(!manifest)return null;
  if(manifest.schemaVersion!==1||!Array.isArray(manifest.shards)||!Number.isFinite(Number(manifest.totalDrafts)))throw new Error("GITHUB_ADMIN_SHARD_MANIFEST_INVALID");
  const [statuses,deletions]=await Promise.all([readUniversalQuestionStatusSnapshot(),readUniversalQuestionDeletionSnapshot()]);
- // Keep active deleted records visible in Publication Review, including records
- // whose previous lifecycle status was Published. They can be restored by Publish.
- const activeDeletedIds=new Set((deletions.questionDeletions||[]).filter(item=>item.deleted===true).map(item=>String(item.id)));
- const excludedIds=new Set((statuses.questionStatuses||[]).filter(item=>!["draft","review"].includes(String(item.status))&&!activeDeletedIds.has(String(item.id))).map(item=>String(item.id)));
+ // Exclude every deleted record from Publication Review. Deletion is
+ // managed in MCQ Management; this page lists only active Draft/Review items.
+ const deletedIds=new Set((deletions.questionDeletions||[]).filter(item=>item.deleted===true).map(item=>String(item.id)));
+ const statusById=new Map((statuses.questionStatuses||[]).map(item=>[String(item.id),String(item.status)]));
+ const excludedIds=new Set([
+  ...deletedIds,
+  ...[...statusById.entries()].filter(([,status])=>!["draft","review"].includes(status)).map(([id])=>id)
+ ]);
  const isInDraftShards=(id:string)=>manifest.shards.some(shard=>id>=String(shard.firstId||"")&&id<=String(shard.lastId||""));
  const excludedCount=[...excludedIds].filter(isInDraftShards).length;
  const total=Math.max(0,Number(manifest.totalDrafts)-excludedCount);
@@ -1941,7 +1946,7 @@ async function readUniversalGitHubAdminDraftPage(after:string,limit:number){
   overlayUniversalQuestionStatuses({questions:pageRecords},statuses);
   for(const record of pageRecords){
    const id=String(record?.id||"");
-   if(id>after&&(["draft","review"].includes(String(record.status))||activeDeletedIds.has(id)))records.push(record);
+   if(id>after&&!deletedIds.has(id)&&record.deleted!==true&&!["deleted","Deleted"].includes(String(record.status))&&["draft","review"].includes(String(record.status)))records.push(record);
    if(records.length>limit)break;
   }
   shardIndex++;
