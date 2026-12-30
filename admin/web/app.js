@@ -491,7 +491,7 @@ async function publishReviewItems(items,buttonSelector="#publishReviewPage"){
    // is recorded and the next question is still processed.
    for(let attempt=0;attempt<4&&!completed;attempt++){
     try{
-     const result=await universalReviewApi({action:"publishDraft",id,...(publishExamFilter?{publishExamName:publishExamFilter}:{})});
+     const result=await universalReviewApi({action:"publishDraft",id:item.universalId,...(publishExamFilter?{publishExamName:publishExamFilter}:{})});
      if(String(result.id||"")!==id||String(result.status||"")!=="published")throw Error("GitHub থেকে Published নিশ্চিতকরণ পাওয়া যায়নি");
      completed=true;published++;
     }catch(error){
