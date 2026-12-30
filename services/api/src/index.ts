@@ -1365,7 +1365,7 @@ let universalQuestionStatusCache:{expiresAt:number;snapshot:UniversalQuestionSta
 async function readUniversalQuestionStatusSnapshot():Promise<UniversalQuestionStatusSnapshot>{
  const now=Date.now();
  if(universalQuestionStatusCache&&universalQuestionStatusCache.expiresAt>now)return universalQuestionStatusCache.snapshot;
- const response=await fetch("https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_question_statuses.json?v="+Date.now(),{headers:{"cache-control":"no-cache"}});
+ const response=await fetch("https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_question_statuses.json?v="+Date.now(),{headers:{"cache-control":"no-cache"},cache:"no-store"});
  if(response.status===404)return {schemaVersion:1,updatedAt:"",questionStatuses:[]};
  if(!response.ok)throw new Error("GITHUB_QUESTION_STATUS_SNAPSHOT_READ_FAILED:"+response.status);
  const snapshot=await response.json() as UniversalQuestionStatusSnapshot;
@@ -1399,7 +1399,7 @@ type UniversalQuestionDeletionSnapshot={schemaVersion:number;updatedAt:string;qu
 let universalQuestionDeletionCache:{expiresAt:number;snapshot:UniversalQuestionDeletionSnapshot}|null=null;
 async function readUniversalQuestionDeletionSnapshot():Promise<UniversalQuestionDeletionSnapshot>{
  const now=Date.now();if(universalQuestionDeletionCache&&universalQuestionDeletionCache.expiresAt>now)return universalQuestionDeletionCache.snapshot;
- const response=await fetch("https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_question_deletions.json?v="+Date.now(),{headers:{"cache-control":"no-cache"}});
+ const response=await fetch("https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/bcs_db/dataset/universal_question_deletions.json?v="+Date.now(),{headers:{"cache-control":"no-cache"},cache:"no-store"});
  if(response.status===404)return {schemaVersion:1,updatedAt:"",questionDeletions:[]};
  if(!response.ok)throw new Error("GITHUB_QUESTION_DELETION_SNAPSHOT_READ_FAILED:"+response.status);
  const snapshot=await response.json() as UniversalQuestionDeletionSnapshot;
