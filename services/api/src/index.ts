@@ -248,12 +248,12 @@ export function mapUniversalQuestionForStudent(id:string,payload:any){
 /** Keep every recorded exam appearance of a published canonical MCQ. */
 /** Collapse published duplicate records that differ only by question punctuation, while preserving their exam appearances. */
 export function mergePublishedDuplicateExamHistory(rows:any[],_payloadById:Map<string,any>){
- const normalizeText=(value:any)=>String(value??"").normalize("NFKC").toLocaleLowerCase().replace(/[^\\p{L}\\p{N}\\s]/gu," ").replace(/\\s+/g," ").trim();
+ const normalizeText=(value:any)=>String(value??"").normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
  const groups:any[]=[];
  const byCanonicalMcq=new Map<string,any>();
  const mergeAppearances=(target:any,source:any)=>{
   const appearances=[...(Array.isArray(target.examAppearances)?target.examAppearances:[]),...(Array.isArray(source.examAppearances)?source.examAppearances:[])],seen=new Set<string>();
-  target.examAppearances=appearances.filter((item:any)=>{const id=[item.categoryId||"",item.name||"",item.year||"",item.stage||""].map(value=>String(value).normalize("NFKC").replace(/\\s+/g," ").trim().toLocaleLowerCase()).join("|");if(seen.has(id))return false;seen.add(id);return true}).sort((a:any,b:any)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.name||"").localeCompare(String(a.name||""),"bn",{numeric:true}));
+  target.examAppearances=appearances.filter((item:any)=>{const id=[item.categoryId||"",item.name||"",item.year||"",item.stage||""].map(value=>String(value).normalize("NFKC").replace(/\s+/g," ").trim().toLocaleLowerCase()).join("|");if(seen.has(id))return false;seen.add(id);return true}).sort((a:any,b:any)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.name||"").localeCompare(String(a.name||""),"bn",{numeric:true}));
   target.exam=target.examAppearances[0]||target.exam||source.exam||null;
   target.examCategory=String(target.exam?.categoryId||target.examCategory||source.examCategory||"other");
   target.questionNumber=String(target.exam?.questionNumber||target.questionNumber||"");
@@ -290,7 +290,7 @@ export function mergePublishedDuplicateExamHistory(rows:any[],_payloadById:Map<s
   const appearances=variants.flatMap(row=>Array.isArray(row.examAppearances)?row.examAppearances:[]);
   const seen=new Set<string>();
   const commonAppearances=appearances.filter((item:any)=>{
-   const examKey=[item.categoryId||"",item.name||"",item.year||"",item.stage||""].map((v:any)=>String(v).normalize("NFKC").replace(/\\s+/g," ").trim().toLocaleLowerCase()).join("|");
+   const examKey=[item.categoryId||"",item.name||"",item.year||"",item.stage||""].map((v:any)=>String(v).normalize("NFKC").replace(/\s+/g," ").trim().toLocaleLowerCase()).join("|");
    if(seen.has(examKey))return false;seen.add(examKey);return true;
   }).sort((a:any,b:any)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.name||"").localeCompare(String(a.name||""),"bn",{numeric:true}));
   if(commonAppearances.length<2)continue;
