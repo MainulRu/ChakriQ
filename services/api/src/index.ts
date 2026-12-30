@@ -260,13 +260,18 @@ export function mergePublishedDuplicateExamHistory(rows:any[],payloadById:Map<st
  for(const row of rows){
   const payload=payloadById.get(String(row?.id||""));
   const question=normalizeText(row?.question),subject=String(row?.subjectId||"");
-  const options=["A","B","C","D"].map(key=>normalizeText(payload?.options?.[key]));
+  const optionEntries=["A","B","C","D"].map(key=>[key,normalizeText(payload?.options?.[key])]);
+  const options=optionEntries.map(([,value])=>value);
   const answer=String(payload?.answer||"").toUpperCase();
-  // A shared stem alone is not a duplicate: exam papers often reuse generic
-  // prompts such as "Choose the correct sentence." Merge only when the
-  // normalized stem, each option in its original position, and answer all match.
-  const canonicalKey=question&&options.every(Boolean)&&["A","B","C","D"].includes(answer)
-   ?JSON.stringify([subject,question,options,answer]):"";
+  // Option labels/positions can change between exam papers. Compare the four
+  // normalized option texts as an unordered set, and identify the correct
+  // answer by its option text rather than by its A/B/C/D label.
+  const correctAnswer=optionEntries.find(([key])=>key===answer)?.[1]||"";
+  const canonicalOptions=[...options].sort();
+  // A shared stem alone is not a duplicate: generic prompts are common.
+  // Require the same subject, stem, all four options, and correct option text.
+  const canonicalKey=question&&options.every(Boolean)&&canonicalOptions.length===4&&new Set(canonicalOptions).size===4&&correctAnswer
+   ?JSON.stringify([subject,question,canonicalOptions,correctAnswer]):"";
   const target=canonicalKey?byCanonicalMcq.get(canonicalKey):null;
   if(!target){
    groups.push(row);
