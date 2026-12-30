@@ -314,6 +314,9 @@ async function githubUniversalIndex(){
   const answer=String(payload.answer||"").toUpperCase();
   if(!["A","B","C","D"].includes(answer))continue;
   const mapped=mapUniversalQuestionForStudent(id,payload);
+  // Keep the exam explicitly selected at publish time separate from historical appearances.
+  const publishedExam=(statusSnapshot.questionStatuses||[]).find(item=>String(item.id)===id)?.publishedExam;
+  mapped.publishedExam=publishedExam?.name?{...publishedExam}:null;
   if(!mapped.subjectId||!mapped.chapter||(!mapped.question&&!mapped.questionImages?.length)||!["A","B","C","D"].every(key=>mapped.options?.[key]))continue;
   byId.set(id,payload);rows.push(mapped);
  }
