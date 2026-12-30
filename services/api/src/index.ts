@@ -2019,7 +2019,8 @@ async function universalReviewRequest(req:Request,env:Env){
   // Use the public GitHub status snapshot for this read-only Admin listing,
   // matching Draft listing behavior. Do not require the Worker write token for
   // a list request; all mutation paths still require GITHUB_TOKEN.
-  const [statusSnapshot,deletionSnapshot]=await Promise.all([b.verify===true?readUniversalQuestionStatusSnapshotFromGitHub(env):readUniversalQuestionStatusSnapshot(),b.verify===true?readUniversalQuestionDeletionSnapshotFromGitHub(env):readUniversalQuestionDeletionSnapshot()]);
+  // MCQ Management must reflect explicit Publish/Restore immediately, not a stale public-cache read.
+  const [statusSnapshot,deletionSnapshot]=await Promise.all([readUniversalQuestionStatusSnapshotFromGitHub(env),readUniversalQuestionDeletionSnapshotFromGitHub(env)]);
   const statusById=new Map((statusSnapshot.questionStatuses||[]).map(item=>[String(item.id),item]));
   const deletedIds=new Set((deletionSnapshot.questionDeletions||[]).filter(item=>item.deleted===true).map(item=>String(item.id)));
   const masterIds=new Set((master.questions||[]).map((record:any)=>String(record?.id||"")));
