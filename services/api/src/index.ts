@@ -1499,7 +1499,7 @@ async function permanentlyDeleteUniversalQuestions(env:Env,ids:string[],deletedB
   const response=await fetch(api+"/contents/"+path,{method:"PUT",headers,body:JSON.stringify({message,content:btoa(binary),sha,branch:"main"})});
   if(!response.ok)throw new Error("PERMANENT_DELETE_WRITE_FAILED:"+path+":"+response.status+":"+((await response.text()).slice(0,250)));
  };
- const [masterFile,statusFile,deletionFile,manifestFile]=await Promise.all([
+ let [masterFile,statusFile,deletionFile,manifestFile]=await Promise.all([
   readFile("data/bcs_db/dataset/universal_admin_questions.json"),
   readFile("data/bcs_db/dataset/universal_question_statuses.json"),
   readFile("data/bcs_db/dataset/universal_question_deletions.json"),
@@ -1518,7 +1518,15 @@ async function permanentlyDeleteUniversalQuestions(env:Env,ids:string[],deletedB
   return {id,priorStatus,deletedBy};
  });
  if(deletionEntries.length)await recordUniversalQuestionDeletes(env,deletionEntries as any);
- const targetShardIds=new Set(unique.filter(id=>manifest.shards.some((x:any)=>id>=String(x.firstId||"")&&id<=String(x.lastId||""))));
+ // Refresh the two snapshots after the temporary deletion tombstone write so
+ // the final permanent-removal writes use their current GitHub SHAs.
+ [statusFile,deletionFile]=await Promise.all([
+  readFile("data/bcs_db/dataset/universal_question_statuses.json"),
+  readFile("data/bcs_db/dataset/universal_question_deletions.json")
+ ]);
+ const freshStatuses=statusFile.value,freshDeletions=deletionFile.value;
+ statuses.questionStatuses=freshStatuses.questionStatuses;
+ deletions.questionDeletions=freshDeletions.questionDeletions;
  const shardUpdates:any[]=[];
  for(const entry of manifest.shards){
   const file=String(entry.file||"");
