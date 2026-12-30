@@ -136,7 +136,10 @@ async function fetchQuestionAnswerKey(questionId){
 async function renderSubjects(){
  bank.innerHTML=head("প্রশ্ন ব্যাংক","বিষয় নির্বাচন করে অধ্যায়ভিত্তিক MCQ অনুশীলন করুন",false)+'<div class="empty-bank">প্রকাশিত প্রশ্নের বিষয় লোড হচ্ছে…</div>';
  try{
-  const all=await loadPublishedQuestions(),groups=new Map(),chapterGroups=new Map();
+  const isLoggedIn=!!cqUser;
+  const all=isLoggedIn?await loadPublishedQuestions():await loadPublishedQuestions("","","","",false,true,true);
+  if(!isLoggedIn){renderBankQuestionList(all,"Common Questions",renderSubjects,true);return}
+  const groups=new Map(),chapterGroups=new Map();
   all.forEach(q=>{
    const subjectId=studentSubjectId(q.subjectId);
    if(!groups.has(subjectId))groups.set(subjectId,{id:subjectId,name:subjectLabels[subjectId]||q.subjectName||subjectId,count:0,chapters:new Set()});
@@ -153,7 +156,7 @@ async function renderSubjects(){
    '<section class="cq-bank-section"><h2>Common Questions</h2><p>একই বিষয়, প্রশ্ন ও সঠিক উত্তর মিলিয়ে একত্র করা প্রশ্ন</p><button type="button" class="primary-btn" id="openCommonQuestions">Common Questions দেখুন</button></section>'+
    '<section class="cq-bank-section"><h2>বিষয় ভিত্তিক</h2><div class="bank-grid">'+(subjectHtml||'<div class="empty-bank">এখনো কোনো বিষয়ে প্রকাশিত প্রশ্ন নেই।</div>')+'</div></section>'+
    '<section class="cq-bank-section"><h2>অধ্যায় ভিত্তিক</h2><div class="chapter-list">'+(chapterHtml||'<div class="empty-bank">এখনো কোনো অধ্যায়ে প্রকাশিত প্রশ্ন নেই।</div>')+'</div></section>';
-  $("#openCommonQuestions").onclick=async()=>{const button=$("#openCommonQuestions");button.disabled=true;button.textContent="লোড হচ্ছে…";try{const commonItems=await loadPublishedQuestions("","","","",false,true);renderBankQuestionList(commonItems,"Common Questions",renderSubjects)}catch(error){notify(error.message||"Common Questions লোড করা যায়নি।");button.disabled=false;button.textContent="Common Questions দেখুন"}};
+  $("#openCommonQuestions").onclick=async()=>{const button=$("#openCommonQuestions");button.disabled=true;button.textContent="লোড হচ্ছে…";try{const commonItems=await loadPublishedQuestions("","","","",false,true,true);renderBankQuestionList(commonItems,"Common Questions",renderSubjects,true)}catch(error){notify(error.message||"Common Questions লোড করা যায়নি।");button.disabled=false;button.textContent="Common Questions দেখুন"}};
   bank.querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>openSubject(b.dataset.sub));
   bank.querySelectorAll("[data-bank-chapter]").forEach(b=>b.onclick=()=>{const g=chapterList[Number(b.dataset.bankChapter)];activeSubject=publishedSubjectCatalog.find(x=>x.id===g.subjectId);if(activeSubject){activeSubject.chapters=[g.chapter];openChapter(0)}});
  }catch(error){console.error("Subject bank load failed:",error);bank.innerHTML=head("প্রশ্ন ব্যাংক","বিষয় লোড করা যায়নি",false)+'<div class="empty-bank">আবার চেষ্টা করুন।</div>'}
@@ -202,8 +205,8 @@ function renderBankQuestionList(items,title,backFn=renderSubjects){
   finally{card.__answerKeyLoading=false}
  };
  privacyToggle?.addEventListener("change",()=>{hideAnswers=privacyToggle.checked;bank.querySelectorAll(".cq-bank-mcq").forEach(card=>{const hint=card.querySelector("[data-answer-hint]");if(hint)hint.hidden=!hideAnswers;if(hideAnswers)card.__hideAnswer?.();else if(card.__revealAnswer)card.__revealAnswer();else card.__revealDirectAnswer?.(card)})});
- // Unchecked mode: start loading every answer immediately; do not wait for scroll visibility.
- bank.querySelectorAll(".cq-bank-mcq").forEach(card=>{card.__revealDirectAnswer=revealDirectAnswer;revealDirectAnswer(card)});
+ // Unchecked mode: load answers immediately for signed-in students only.
+ if(cqUser)bank.querySelectorAll(".cq-bank-mcq").forEach(card=>{card.__revealDirectAnswer=revealDirectAnswer;revealDirectAnswer(card)});
  const subjectNav=bank.querySelector(".cq-question-subjects");
  if(subjectNav){
   const rail=document.createElement("div");
@@ -319,13 +322,14 @@ async function getGithubBcsDataset(){if(githubBcsDatasetPromise)return githubBcs
 async function githubQuestionId(question,options){if(!crypto?.subtle)throw Error("এই ডিভাইসে নিরাপদ প্রশ্ন ID তৈরি করা যাচ্ছে না");const normalize=value=>String(value??"").normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase(),sorted=["A","B","C","D"].map(k=>normalize(options[k])).sort(),bytes=new TextEncoder().encode(JSON.stringify([normalize(question),sorted])),digest=await crypto.subtle.digest("SHA-256",bytes);return "q_"+Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("")}
 async function loadGithubFallbackQuestions(subjectIdFilter="",chapterFilter="",topicIdFilter="",subtopicIdFilter=""){if(githubBcsQuestionsCache)return githubBcsQuestionsCache;const data=await getGithubBcsDataset(),exams=new Map(data.exams.map(x=>[x.slug,x])),subjectMap={1:"bn",2:"en",3:"gk",4:"gk",5:"gk",6:"science",7:"ict",8:"math",9:"mental",10:"other"},merged=new Map();for(const raw of data.questions){const options={A:String(raw.option_a||""),B:String(raw.option_b||""),C:String(raw.option_c||""),D:String(raw.option_d||"")},question=String(raw.question||"");if(!question||!Object.values(options).every(Boolean)||!["A","B","C","D"].includes(String(raw.correct_answer||"")))continue;const id=await githubQuestionId(question,options),sid=subjectMap[Number(raw.subject_id)]||"other",taxonomy=(data.taxonomy||[]).find(x=>Number(x.id)===Number(raw.subject_id)),exam=exams.get(raw.exam_slug)||{},appearance={appearanceId:String(raw.exam_slug||"")+":"+String(raw.question_number||""),categoryId:"bcs",name:String(exam.title||raw.exam_slug||"BCS"),year:String(exam.date||"").slice(0,4),stage:"প্রিলিমিনারি",set:String(exam.set_code||""),date:String(exam.date||""),questionNumber:String(raw.question_number||"")};let q=merged.get(id);if(!q){q={id,subjectId:sid,subjectName:String(taxonomy?.subject_bn||raw.subject_bn||sid),chapter:String(taxonomy?.subject_bn||raw.subject_bn||sid),topicId:"",topic:"",subtopicId:"",subtopic:"",question,options,explanation:String(raw.solve_note||""),questionImages:Array.isArray(raw.question_image_paths)?raw.question_image_paths:[],explanationImages:Array.isArray(raw.solve_note_image_paths)?raw.solve_note_image_paths:[],difficulty:"",exam:appearance,examCategory:"bcs",examAppearances:[],questionNumber:String(raw.question_number||""),correctOption:String(raw.correct_answer)};merged.set(id,q)}if(!q.examAppearances.some(x=>x.appearanceId===appearance.appearanceId))q.examAppearances.push(appearance)}githubBcsQuestionsCache=[...merged.values()].map(q=>({...q,examAppearances:q.examAppearances.sort((a,b)=>String(b.date).localeCompare(String(a.date))),exam:q.examAppearances.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0]||q.exam}));return githubBcsQuestionsCache}
 
-async function loadPublishedQuestions(subjectIdFilter="",chapterFilter="",topicIdFilter="",subtopicIdFilter="",allowBcsGithubFallback=false,commonOnly=false){
+async function loadPublishedQuestions(subjectIdFilter="",chapterFilter="",topicIdFilter="",subtopicIdFilter="",allowBcsGithubFallback=false,commonOnly=false,allowPublicCommon=false){
  const cacheKey=[subjectIdFilter,chapterFilter,topicIdFilter,subtopicIdFilter,commonOnly?"common":"canonical"].join("|");
  if(!publishedQuestionsCache)publishedQuestionsCache=new Map();
  if(publishedQuestionsCache.has(cacheKey))return publishedQuestionsCache.get(cacheKey);
- if(!cqUser)throw Error("প্রকাশিত প্রশ্ন দেখতে আগে লগইন করুন।");
- const idToken=await cqUser.getIdToken();
- const response=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/list",{method:"POST",cache:"no-store",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({subjectId:subjectIdFilter,chapter:chapterFilter,topicId:topicIdFilter,subtopicId:subtopicIdFilter,commonOnly})});
+ if(!cqUser&&!(commonOnly&&allowPublicCommon))throw Error("প্রকাশিত প্রশ্ন দেখতে আগে লগইন করুন।");
+ const headers={"Content-Type":"application/json"};
+ if(cqUser)headers.Authorization="Bearer "+await cqUser.getIdToken();
+ const response=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/list",{method:"POST",cache:"no-store",headers,body:JSON.stringify({subjectId:subjectIdFilter,chapter:chapterFilter,topicId:topicIdFilter,subtopicId:subtopicIdFilter,commonOnly})});
  const data=await response.json().catch(()=>({}));
  if(!response.ok||!data.success||!Array.isArray(data.rows))throw Error(data.message||"GitHub থেকে প্রকাশিত প্রশ্ন লোড করা যায়নি।");
  const result=[...new Map(data.rows.filter(q=>q&&q.id).map(q=>[q.id,q])).values()];
