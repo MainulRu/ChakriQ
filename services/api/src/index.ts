@@ -294,7 +294,7 @@ export function filterPublishedExamAppearances(mapped:any,publishedExams:any,sou
  const sourceName=String(sourceMetadata?.sourceExamTitle||"").trim();
  if(!allowed.length&&!selectedList.length&&sourceName){
   const sourceAppearance=appearances.find((appearance:any)=>normalize(appearance.name)===normalize(sourceName));
-  if(sourceAppearance)allowed.push(sourceAppearance);
+  if(sourceAppearance&&appearances.length===1)allowed.push(sourceAppearance);
  }
  if(!allowed.length&&!selectedList.length&&appearances.length===1)allowed.push(appearances[0]);
  mapped.examAppearances=allowed;
