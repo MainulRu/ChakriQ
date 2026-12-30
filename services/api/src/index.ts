@@ -1487,6 +1487,46 @@ async function writeUniversalQuestionStatus(env:Env,id:string,status:"draft"|"re
  }
  throw new Error("GITHUB_STATUS_WRITE_CONFLICT");
 }
+async function restoreUniversalQuestionDeletion(env:Env,id:string,updatedBy:string){
+ // Restore is explicit: first move the lifecycle status out of "deleted",
+ // then remove the independent deletion-registry entry.
+ await writeUniversalQuestionStatus(env,id,"draft",updatedBy);
+ if(!env.GITHUB_TOKEN)throw new Error("GITHUB_TOKEN_MISSING");
+ const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/universal_question_deletions.json",api="https://api.github.com";
+ const headers={authorization:"Bearer "+env.GITHUB_TOKEN,accept:"application/vnd.github+json","content-type":"application/json","x-github-api-version":"2022-11-28","user-agent":"ChakriQ-Question-Restore"};
+ for(let attempt=0;attempt<3;attempt++){
+  const get=await fetch(api+"/repos/"+repo+"/contents/"+path+"?ref=main",{headers});
+  if(get.status===404)break;
+  if(!get.ok)throw new Error("GITHUB_RESTORE_DELETION_READ_FAILED:"+get.status);
+  const file=await get.json() as any;let encoded=String(file.content||"");
+  if(!encoded.trim()){
+   const blob=await fetch(api+"/repos/"+repo+"/git/blobs/"+file.sha,{headers});
+   if(!blob.ok)throw new Error("GITHUB_RESTORE_DELETION_BLOB_READ_FAILED:"+blob.status);
+   const value=await blob.json() as any;
+   if(value.encoding!=="base64"||typeof value.content!=="string")throw new Error("GITHUB_RESTORE_DELETION_BLOB_INVALID");
+   encoded=value.content;
+  }
+  const bytes=Uint8Array.from(atob(encoded.replace(/\\s/g,"")),c=>c.charCodeAt(0));
+  const snapshot=JSON.parse(new TextDecoder().decode(bytes)) as UniversalQuestionDeletionSnapshot;
+  if(!snapshot||snapshot.schemaVersion!==1||!Array.isArray(snapshot.questionDeletions))throw new Error("GITHUB_RESTORE_DELETION_SNAPSHOT_INVALID");
+  const priorCount=snapshot.questionDeletions.length;
+  snapshot.questionDeletions=snapshot.questionDeletions.filter(item=>String(item.id)!==id);
+  if(snapshot.questionDeletions.length===priorCount)break;
+  snapshot.updatedAt=new Date().toISOString();
+  const data=new TextEncoder().encode(JSON.stringify(snapshot)+"\\n");let binary="";
+  for(const byte of data)binary+=String.fromCharCode(byte);
+  const put=await fetch(api+"/repos/"+repo+"/contents/"+path,{method:"PUT",headers,body:JSON.stringify({message:"Restore Universal MCQ after review approval",content:btoa(binary),sha:file.sha,branch:"main"})});
+  if(!put.ok){if((put.status===409||put.status===422)&&attempt<2)continue;throw new Error("GITHUB_RESTORE_DELETION_WRITE_FAILED:"+put.status+":"+(await put.text()).slice(0,300))}
+  const verified=await readUniversalQuestionDeletionSnapshotFromGitHub(env);
+  if(verified.questionDeletions.some(item=>String(item.id)===id&&item.deleted===true))throw new Error("GITHUB_RESTORE_DELETION_VERIFY_FAILED");
+  break;
+ }
+ universalQuestionDeletionCache=null;universalQuestionStatusCache=null;universalAdminSnapshotCache=null;universalAdminShardCache.clear();cachedBcsUniversalIndex=null;
+ const [statuses,deletions]=await Promise.all([readUniversalQuestionStatusSnapshotFromGitHub(env),readUniversalQuestionDeletionSnapshotFromGitHub(env)]);
+ const status=statuses.questionStatuses.find(item=>String(item.id)===id);
+ if(!status||status.status!=="draft"||deletions.questionDeletions.some(item=>String(item.id)===id&&item.deleted===true))throw new Error("GITHUB_RESTORE_READBACK_FAILED");
+ return {id,status:"draft",restored:true};
+}
 async function writeUniversalDeletedStatuses(env:Env,entries:Array<{id:string;priorStatus:"draft"|"review"|"published";deletedBy:string;publishedExam?:any}>){
  if(!env.GITHUB_TOKEN)throw new Error("GITHUB_TOKEN_MISSING");
  const repo="MainulRu/ChakriQ",path="data/bcs_db/dataset/universal_question_statuses.json",api="https://api.github.com";
