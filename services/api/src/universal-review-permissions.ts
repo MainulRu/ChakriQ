@@ -11,7 +11,6 @@ const ADMIN_ACTIONS = new Set([
   "verifyPublished",
   "setStatus",
   "publishDraft",
-  "publishDraftBulk",
   "deleteDraft",
   "createPublished",
   "updatePublished",
