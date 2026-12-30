@@ -304,7 +304,7 @@ export function groupCommonPublishedQuestions(rows:any[],payloadById:Map<string,
    if(commonKey)byCommonKey.set(commonKey,copy);
   }else mergeAppearances(target,row);
  }
- return groups;
+ return groups.filter(group=>Array.isArray(group.examAppearances)&&group.examAppearances.length>=2);
 }
 
 export function filterPublishedExamAppearances(mapped:any,publishedExams:any,sourceMetadata:any={}){
@@ -506,11 +506,14 @@ async function chapterPracticeCatalogRequest(req:Request,env:Env){
 }
 
 async function publishedQuestionsRequest(req:Request,env:Env){
- const idToken=bearerToken(req.headers.get("Authorization")||"");
- if(!idToken)return respond(req,{success:false,message:"প্রশ্ন দেখতে লগইন করুন।"},401);
- const who=await firebaseUser(env,idToken);
- if(!who)return respond(req,{success:false,message:"লগইন সেশন মেয়াদোত্তীর্ণ। আবার লগইন করুন।"},401);
  const b=await body(req),subjectId=String(b.subjectId||""),chapter=String(b.chapter||""),topicId=String(b.topicId||""),subtopicId=String(b.subtopicId||""),commonOnly=b.commonOnly===true;
+ // Only the published Common Questions catalogue is public; personal practice and answer endpoints remain authenticated.
+ if(!commonOnly){
+  const idToken=bearerToken(req.headers.get("Authorization")||"");
+  if(!idToken)return respond(req,{success:false,message:"প্রশ্ন দেখতে লগইন করুন।"},401);
+  const who=await firebaseUser(env,idToken);
+  if(!who)return respond(req,{success:false,message:"লগইন সেশন মেয়াদোত্তীর্ণ। আবার লগইন করুন।"},401);
+ }
  if(subjectId.length>100||chapter.length>200||topicId.length>100||subtopicId.length>100)return respond(req,{success:false,message:"বিষয়, অধ্যায় বা টপিকের নাম সঠিক নয়।"},400);
  const matches=(q:any)=>(
   (!subjectId||q.subjectId===subjectId)&&(!chapter||q.chapter===chapter)&&
