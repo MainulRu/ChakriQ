@@ -13,7 +13,7 @@ function notify(t){toast.textContent=t;toast.classList.add("show");clearTimeout(
 $("#todayDate").textContent=new Intl.DateTimeFormat("bn-BD",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
 function hideOtherViews(){["historyView","jobsView","previousView","testsView","noticesView"].forEach(id=>$("#"+id)?.classList.add("view-hidden"))}
 function showHome(){home.classList.remove("view-hidden");bank.classList.add("view-hidden");hideOtherViews();setNav("home");window.scrollTo(0,0)}
-function showBank(){home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();renderSubjects();setNav("bank");window.scrollTo(0,0)}
+function showBank(){publishedQuestionsCache=null;home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();renderSubjects();setNav("bank");window.scrollTo(0,0)}
 function showHistory(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#historyView").classList.remove("view-hidden");setNav("history");loadPracticeHistory();window.scrollTo(0,0)}
 function showJobs(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#jobsView").classList.remove("view-hidden");setNav("jobs");loadStudentJobs();window.scrollTo(0,0)}
 function showPrevious(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#previousView").classList.remove("view-hidden");setNav("previous");loadPreviousQuestions();window.scrollTo(0,0)}
@@ -323,10 +323,10 @@ async function loadPublishedQuestions(subjectIdFilter="",chapterFilter="",topicI
  if(publishedQuestionsCache.has(cacheKey))return publishedQuestionsCache.get(cacheKey);
  if(!cqUser)throw Error("প্রকাশিত প্রশ্ন দেখতে আগে লগইন করুন।");
  const idToken=await cqUser.getIdToken();
- const response=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/list",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({subjectId:subjectIdFilter,chapter:chapterFilter,topicId:topicIdFilter,subtopicId:subtopicIdFilter})});
+ const response=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/list",{method:"POST",cache:"no-store",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({subjectId:subjectIdFilter,chapter:chapterFilter,topicId:topicIdFilter,subtopicId:subtopicIdFilter})});
  const data=await response.json().catch(()=>({}));
  if(!response.ok||!data.success||!Array.isArray(data.rows))throw Error(data.message||"GitHub থেকে প্রকাশিত প্রশ্ন লোড করা যায়নি।");
- const result=data.rows;
+ const result=[...new Map(data.rows.filter(q=>q&&q.id).map(q=>[q.id,q])).values()];
  publishedQuestionsCache.set(cacheKey,result);
  return result;
 }
