@@ -482,11 +482,18 @@ async function publishReviewItems(items,buttonSelector="#publishReviewPage"){
   const invalid=items.length-candidates.length;
   if(!confirm("ফিল্টারে মেলা মোট "+items.length+"টি প্রশ্নের মধ্যে "+ready.length+"টি স্বতন্ত্র সম্পূর্ণ প্রশ্ন প্রকাশ করবেন?"+(invalid?"\\nতথ্য অসম্পূর্ণ "+invalid+"টি প্রশ্ন বাদ থাকবে.":"")+"\\n\\nপ্রতিটি প্রশ্ন GitHub-এ লিখে আবার পড়ে Published নিশ্চিত করা হবে."))return;
   const button=$(buttonSelector);if(button){button.disabled=true;button.textContent="প্রকাশ হচ্ছে…"}
-  for(const item of ready){
-   const id=String(item.universalId),result=await universalReviewApi({action:"publishDraft",id,...(publishExamFilter?{publishExamName:publishExamFilter}:{})});
-   if(String(result.id||"")!==id||String(result.status||"")!=="published")throw Error("GitHub থেকে এই প্রশ্নের Published নিশ্চিতকরণ পাওয়া যায়নি: "+id);
-   published++;if(button)button.textContent="প্রকাশ হচ্ছে… "+published+"/"+ready.length;
+  const failures=[];
+  for(let offset=0;offset<ready.length;offset+=100){
+   const ids=ready.slice(offset,offset+100).map(item=>String(item.universalId));
+   let result;
+   try{result=await universalReviewApi({action:"publishDraftBulk",ids,...(publishExamFilter?{publishExamName:publishExamFilter}:{})});}
+   catch(error){failures.push(...ids.map(id=>({id,message:String(error.message||error)})));break;}
+   const confirmed=new Set((result.published||[]).filter(x=>x.status==="published").map(x=>String(x.id)));
+   const reasons=new Map((result.failed||[]).map(x=>[String(x.id),String(x.message||"অজানা সমস্যা")]));
+   for(const id of ids){if(confirmed.has(id))published++;else failures.push({id,message:reasons.get(id)||"GitHub read-back নিশ্চিত হয়নি।"});}
+   if(button)button.textContent="প্রকাশ হচ্ছে… "+Math.min(offset+ids.length,ready.length)+"/"+ready.length;
   }
+  if(failures.length)throw Error("ব্যর্থ: "+failures.length+"টি\n"+failures.map(x=>x.id+" — "+x.message).join("\n"));
   await loadAdminPreviousQuestions();
   alert(published+"টি প্রশ্ন GitHub-এ যাচাই করে প্রকাশ হয়েছে। MCQ Management-এর Published সংখ্যা আপডেট হয়েছে।");
   await loadReview();await loadUniversalDrafts(true);
