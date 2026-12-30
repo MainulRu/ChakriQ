@@ -384,7 +384,7 @@ async function fetchCanonicalUniversalDataset(){
  })();
  try{return await bcsDatasetLoad}catch(error){cachedBcsDataset=null;cachedBcsDatasetUntil=0;throw error}finally{bcsDatasetLoad=null}
 }
-let cachedBcsUniversalIndex:{dataset:any;statusUpdatedAt:string;deletionUpdatedAt:string;rows:any[];byId:Map<string,any>}|null=null;
+let cachedBcsUniversalIndex:{dataset:any;statusUpdatedAt:string;deletionUpdatedAt:string;rows:any[];commonRows:any[];byId:Map<string,any>}|null=null;
 async function githubUniversalIndex(){
  const dataset=await fetchCanonicalUniversalDataset();
  // Student MCQ reads remain GitHub-only: apply the canonical status-only snapshot
