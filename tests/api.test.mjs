@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import worker, { bearerToken, classifyProgressRecoveryWriteFailure, sameProgressRecoverySnapshot, canApplyProgressRecoveryConflict, mapUniversalQuestionForStudent, filterPublishedExamAppearances, mergePublishedDuplicateExamHistory, isFirestoreAvailabilityError } from "../services/api/src/index.ts";
+import worker, { bearerToken, classifyProgressRecoveryWriteFailure, sameProgressRecoverySnapshot, canApplyProgressRecoveryConflict, mapUniversalQuestionForStudent, filterPublishedExamAppearances, mergePublishedDuplicateExamHistory, groupCommonPublishedQuestions, isFirestoreAvailabilityError } from "../services/api/src/index.ts";
 
 test("Bearer authorization parser accepts standard headers", () => {
   assert.equal(bearerToken("Bearer abc.def.ghi"), "abc.def.ghi");
@@ -185,6 +185,42 @@ test("Common-question matching stays within the same subject", () => {
   ];
   const result = mergePublishedDuplicateExamHistory(rows, new Map());
   assert.equal(result.length, 2);
+});
+
+test("Common Questions group same subject and question by correct answer text while preserving original option sets", () => {
+  const rows = [
+    { id: "q10", subjectId: "en", question: "Who is the author of 'A Farewell to Arms'?", options: { A: "H. G. Wells", B: "George Orwell", C: "Thomas Hardy", D: "Ernest Hemingway" }, examAppearances: [{ name: "10th BCS", year: "1989", questionNumber: "29", categoryId: "bcs" }] },
+    { id: "q12", subjectId: "en", question: "Who is the author of ‘A Farewell to Arms’?", options: { A: "T. S. Eliot", B: "John Milton", C: "Plato", D: "Ernest Hemingway" }, examAppearances: [{ name: "12th BCS", year: "1991", questionNumber: "31", categoryId: "bcs" }] },
+    { id: "qother", subjectId: "en", question: "Who is the author of 'A Farewell to Arms'?", options: { A: "Ernest Hemingway", B: "John Milton", C: "Plato", D: "T. S. Eliot" }, examAppearances: [{ name: "13th BCS", year: "1992", categoryId: "bcs" }] }
+  ];
+  const payloads = new Map([
+    ["q10", { answer: "D", options: rows[0].options }],
+    ["q12", { answer: "D", options: rows[1].options }],
+    ["qother", { answer: "A", options: rows[2].options }]
+  ]);
+  const result = groupCommonPublishedQuestions(rows, payloads);
+  assert.equal(result.length, 2);
+  const common = result.find(item => item.examAppearances.length === 2);
+  assert.ok(common);
+  assert.equal(common.id, "q10");
+  assert.deepEqual(common.examAppearances.map(item => item.name), ["12th BCS", "10th BCS"]);
+  assert.equal(common.options.D, "Ernest Hemingway");
+  assert.equal(rows[1].options.A, "T. S. Eliot");
+  assert.equal(rows[1].options.D, "Ernest Hemingway");
+});
+
+test("Common Questions do not group different subjects or different correct answers", () => {
+  const rows = [
+    { id: "q1", subjectId: "bn", question: "একই প্রশ্ন?", examAppearances: [{ name: "10th BCS" }] },
+    { id: "q2", subjectId: "bn", question: "একই প্রশ্ন?", examAppearances: [{ name: "12th BCS" }] },
+    { id: "q3", subjectId: "en", question: "একই প্রশ্ন?", examAppearances: [{ name: "13th BCS" }] }
+  ];
+  const payloads = new Map([
+    ["q1", { answer: "A", options: { A: "উত্তর এক", B: "খ", C: "গ", D: "ঘ" } }],
+    ["q2", { answer: "A", options: { A: "উত্তর দুই", B: "খ", C: "গ", D: "ঘ" } }],
+    ["q3", { answer: "A", options: { A: "উত্তর এক", B: "খ", C: "গ", D: "ঘ" } }]
+  ]);
+  assert.equal(groupCommonPublishedQuestions(rows, payloads).length, 3);
 });
 
 test("Published MCQs with reordered options merge when the same option text is correct", () => {
