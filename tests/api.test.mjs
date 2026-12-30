@@ -196,7 +196,7 @@ test("Common Questions group same subject and question by correct answer text wh
   const payloads = new Map([
     ["q10", { answer: "D", options: rows[0].options }],
     ["q12", { answer: "D", options: rows[1].options }],
-    ["qother", { answer: "A", options: { A: "T. S. Eliot", B: "John Milton", C: "Plato", D: "Ernest Hemingway" } }]
+    ["qother", { answer: "D", options: { A: "T. S. Eliot", B: "John Milton", C: "Plato", D: "Ernest Hemingway" } }]
   ]);
   const result = groupCommonPublishedQuestions(rows, payloads);
   assert.equal(result.length, 2);
