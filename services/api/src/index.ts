@@ -1520,6 +1520,71 @@ async function writeUniversalQuestionStatus(env:Env,id:string,status:"draft"|"re
  }
  throw new Error("GITHUB_STATUS_WRITE_CONFLICT");
 }
+
+/** Publish validation uses the existing manifest as a range index; never downloads the Master. */
+async function writePublishedStatusBatch(env:Env,entries:Array<{id:string,publishedExam?:any}>,actor:string){
+ if(!env.GITHUB_TOKEN)throw new Error("GITHUB_TOKEN_MISSING");
+ const api="https://api.github.com/repos/MainulRu/ChakriQ",path="data/bcs_db/dataset/universal_question_statuses.json";
+ const headers={authorization:"Bearer "+env.GITHUB_TOKEN,accept:"application/vnd.github+json","content-type":"application/json","x-github-api-version":"2022-11-28","user-agent":"ChakriQ-Bulk-Publish"};
+ for(let attempt=0;attempt<3;attempt++){
+  const get=await fetch(api+"/contents/"+path+"?ref=main",{headers,cache:"no-store"});
+  if(!get.ok)throw new Error("STATUS_READ:"+get.status);
+  const file=await get.json() as any;
+  let encoded=String(file.content||"");
+  if(!encoded.trim()){
+   const blob=await fetch(api+"/git/blobs/"+file.sha,{headers});
+   if(!blob.ok)throw new Error("STATUS_BLOB:"+blob.status);
+   encoded=String((await blob.json() as any).content||"");
+  }
+  const snapshot=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(encoded.replace(/\s/g,"")),c=>c.charCodeAt(0)))) as UniversalQuestionStatusSnapshot;
+  if(snapshot.schemaVersion!==1||!Array.isArray(snapshot.questionStatuses))throw new Error("STATUS_SCHEMA");
+  const map=new Map(snapshot.questionStatuses.map(x=>[String(x.id),x]));
+  const now=new Date().toISOString();let changed=false;
+  for(const e of entries){
+   const prior=map.get(e.id);
+   if(prior?.status==="published"&&!prior.deleted)continue;
+   map.set(e.id,{id:e.id,status:"published",version:Number(prior?.version||0)+1,updatedAt:now,updatedBy:actor,...(e.publishedExam?{publishedExam:e.publishedExam}:prior?.publishedExam?{publishedExam:prior.publishedExam}:{})});changed=true;
+  }
+  if(changed){
+   snapshot.questionStatuses=[...map.values()].sort((a,b)=>String(a.id).localeCompare(String(b.id)));
+   snapshot.updatedAt=now;
+   const bytes=new TextEncoder().encode(JSON.stringify(snapshot)+"\n");let binary="";for(const byte of bytes)binary+=String.fromCharCode(byte);
+   const put=await fetch(api+"/contents/"+path,{method:"PUT",headers,body:JSON.stringify({message:"Batch publish verified Universal MCQ statuses",content:btoa(binary),sha:file.sha,branch:"main"})});
+   if([409,422].includes(put.status)&&attempt<2)continue;
+   if(!put.ok)throw new Error("STATUS_WRITE:"+put.status);
+  }
+  const verified=await readUniversalQuestionStatusSnapshotFromGitHub(env);
+  const vm=new Map(verified.questionStatuses.map(x=>[String(x.id),x]));
+  for(const e of entries){const x=vm.get(e.id);if(!x||x.status!=="published"||x.deleted)throw new Error("STATUS_VERIFY:"+e.id);}
+  universalQuestionStatusCache=null;universalAdminSnapshotCache=null;universalAdminShardCache.clear();
+  return entries.map(e=>vm.get(e.id));
+ }
+ throw new Error("STATUS_CONFLICT");
+}
+async function validatePublishShardRecords(env:Env,ids:string[]){
+ const manifest=await readUniversalAdminShardFile("manifest.json") as UniversalAdminDraftShardManifest|null;
+ if(!manifest||manifest.schemaVersion!==1||!Array.isArray(manifest.shards))throw new Error("MANIFEST_UNAVAILABLE");
+ const groups=new Map<string,string[]>(),missing:string[]=[];
+ for(const id of ids){
+  const entry=manifest.shards.find(x=>id>=String(x.firstId)&&id<=String(x.lastId));
+  if(!entry){missing.push(id);continue;}
+  if(!/^drafts-\d{4}\.json$/.test(entry.file))throw new Error("MANIFEST_ENTRY_INVALID");
+  groups.set(entry.file,[...(groups.get(entry.file)||[]),id]);
+ }
+ const records=new Map<string,any>();
+ // Bounded parallelism avoids GitHub burst limits and preserves fail-closed validation.
+ const files=[...groups.keys()];
+ for(let i=0;i<files.length;i+=4){
+  const loaded=await Promise.all(files.slice(i,i+4).map(async file=>({file,data:await readUniversalAdminShardFile(file,String(manifest.snapshotUpdatedAt||""))})));
+  for(const {file,data} of loaded){
+   if(!data||data.schemaVersion!==1||!Array.isArray(data.records)||String(data.snapshotUpdatedAt||"")!==String(manifest.snapshotUpdatedAt||""))throw new Error("SHARD_INVALID:"+file);
+   const wanted=new Set(groups.get(file));
+   for(const record of data.records)if(wanted.has(String(record.id)))records.set(String(record.id),record);
+  }
+ }
+ return {records,missing,shardCount:groups.size};
+}
+
 async function restoreUniversalQuestionDeletion(env:Env,id:string,updatedBy:string){
  // Restore is explicit: first move the lifecycle status out of "deleted",
  // then remove the independent deletion-registry entry.
@@ -2011,7 +2076,7 @@ async function universalReviewRequest(req:Request,env:Env){
  const b=await body(req);
  const action=String(b.action||"");
  if(!canPerformUniversalReviewAction(actor,action))return respond(req,{success:false,message:"এই কাজটি করার জন্য আপনার নির্দিষ্ট Role Permission নেই।"},403);
- if(!["list","decide","listPublished","listDrafts","statusCounts","backfillStatusStore","setStatus","syncStatus","retryStatusMirror","retryGitHubSync","retryFirebaseSync","retryReviewGitHubSync","updateDraft","deleteDraft","verifyDraft","verifyPublished","publishDraft","createPublished","updatePublished","reviewPublished","deletePublished","deletePublishedBulk"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
+ if(!["list","decide","listPublished","listDrafts","statusCounts","backfillStatusStore","setStatus","syncStatus","retryStatusMirror","retryGitHubSync","retryFirebaseSync","retryReviewGitHubSync","updateDraft","deleteDraft","verifyDraft","verifyPublished","publishDraft","publishDraftBulk","createPublished","updatePublished","reviewPublished","deletePublished","deletePublishedBulk"].includes(action))await ensureUniversalReviewSchema(env.CONTENT_DB);
  // GitHub is the source of truth. Durable Object is only the transactional decision/outbox layer.
  if(b.action==="statusCounts"){
   const master=await readUniversalGitHubAdminSnapshot(env);
@@ -2315,6 +2380,32 @@ async function universalReviewRequest(req:Request,env:Env){
   let firebaseSync:any={status:"pending"};
   try{firebaseSync=await syncUniversalPublishedToFirebase(env,1)}catch(error){console.error("Universal Firebase sync deferred",id,error);firebaseSync={status:"pending",message:error instanceof Error?error.message:String(error)}}
   return respond(req,{success:true,id,verificationStatus:"verified",statusStoreSync:env.UNIVERSAL_STATUS?"synced":"not_configured",firebaseSync});
+ }
+
+ if(b.action==="publishDraftBulk"){
+  const ids=Array.isArray(b.ids)?[...new Set(b.ids.map((x:any)=>String(x)))]:[];
+  if(!ids.length||ids.length>100||ids.some(id=>!/^q_[a-f0-9]{64}$/.test(id)))return respond(req,{success:false,message:"১–১০০টি সঠিক Question ID দিন।"},400);
+  let lookup:any,deletions:any;
+  try{[lookup,deletions]=await Promise.all([validatePublishShardRecords(env,ids),readUniversalQuestionDeletionSnapshotFromGitHub(env)]);}
+  catch(error){console.error("Bulk publish shard/deletion read failed",error);return respond(req,{success:false,message:"GitHub Draft Shard বা Delete Registry পড়া যায়নি। কোনো প্রশ্ন প্রকাশ করা হয়নি। আবার চেষ্টা করুন।"},503);}
+  const deleted=new Set((deletions.questionDeletions||[]).filter((x:any)=>x.deleted).map((x:any)=>String(x.id)));
+  const exam=String(b.publishExamName||"").trim(),ready:any[]=[],failed:any[]=[];
+  for(const id of ids){
+   const record=lookup.records.get(id);
+   if(deleted.has(id)){failed.push({id,message:"প্রশ্নটি Deleted; আগে Restore করুন।"});continue;}
+   if(!record||record.deleted||!["draft","review","published"].includes(String(record.status))){failed.push({id,message:"সংশ্লিষ্ট Shard-এ প্রকাশযোগ্য প্রশ্ন পাওয়া যায়নি।"});continue;}
+   const p=record.payload||{},opts=p.options||{};
+   if((!String(p.question||p.questionText||"").trim()&&!(Array.isArray(p.questionImages)&&p.questionImages.some(Boolean)))||!String(p.subjectId||"").trim()||!["A","B","C","D"].includes(String(p.answer||""))||!["A","B","C","D"].every(k=>String(opts[k]||"").trim())){failed.push({id,message:"প্রশ্ন, বিষয়, অপশন বা উত্তর অসম্পূর্ণ।"});continue;}
+   const matches=(Array.isArray(p.examHistory)?p.examHistory:[]).filter((h:any)=>{const e=h.exam||{};return exam&&String(e.title||e.name||h.examTitle||h.examName||h.examSlug||"").trim()===exam});
+   if(exam&&matches.length!==1){failed.push({id,message:"নির্বাচিত পরীক্ষার নির্দিষ্ট Exam History পাওয়া যায়নি।"});continue;}
+   const h=matches[0],e=h?.exam||{};
+   ready.push({id,...(h?{publishedExam:{name:exam,year:String(e.year||h.year||""),stage:String(e.stage||h.stage||""),set:String(e.set||e.set_code||h.set||h.setCode||""),categoryId:String(e.categoryId||h.institutionId||(/bcs|বিসিএস/i.test(exam)?"bcs":"other")),date:String(e.date||h.examDate||h.date||"")}}:{})});
+  }
+  if(!ready.length)return respond(req,{success:true,published:[],failed,shardCount:lookup.shardCount});
+  try{
+   const verified=await writePublishedStatusBatch(env,ready,actor.uid);
+   return respond(req,{success:true,published:verified.map(x=>({id:x?.id,status:x?.status,version:x?.version})),failed,shardCount:lookup.shardCount});
+  }catch(error){console.error("Bulk GitHub status write/readback failed",error);return respond(req,{success:false,message:"GitHub Batch Status Write বা Read-back যাচাই সম্পন্ন হয়নি। তালিকা রিফ্রেশ করে আবার চেষ্টা করুন।"},503);}
  }
  if(b.action==="publishDraft"){
   const id=String(b.id||"");
