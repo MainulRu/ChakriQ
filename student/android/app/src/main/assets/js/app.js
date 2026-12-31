@@ -132,6 +132,7 @@ function banglaReviewQuestionText(raw){
  return stem||value;
 }
 function renderBanglaCompletedReviewQuestionList(sourceRows,title,backFn){
+ home.classList.add("view-hidden");$("#banglaIndexView")?.classList.add("view-hidden");hideOtherViews();bank.classList.remove("view-hidden");setNav("bank");
  const keyMap={"ক":"A","খ":"B","গ":"C","ঘ":"D"};
  const labelMap={A:"ক",B:"খ",C:"গ",D:"ঘ"};
  const rows=sourceRows.slice().sort((a,b)=>Number(a.question_number||0)-Number(b.question_number||0)).map(raw=>{
