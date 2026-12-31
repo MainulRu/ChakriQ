@@ -10,7 +10,8 @@
   "notes": [
     "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.",
     "OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.",
-    "Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id."
+    "Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.",
+    "Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null."
   ],
   "questions": [
     {
@@ -126,7 +127,7 @@
       "answer_raw": "খ",
       "explanation_raw": "13 ৮137 169\n৭169 = 13",
       "question_text_raw": "169 is equal to-",
-      "source_page": null,
+      "source_page": 9,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "4. 169 is equal to-\nক) 11             খ) 13\nগ) 15           ঘ) 19\nউত্তর: খ\n\nব্যাখ্যা\n13 ৮137 169\n৭169 = 13\n\nঅনন্য একাডেমি « বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্যনয় 9\n\n===== PAGE 10 =====\n৩২তম বিশেষ বিসিএস",
       "id": "macr_0005",
@@ -135,7 +136,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -176,7 +178,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "১২০-কে উৎপাদকে ভাঙি:\n১২০ -২*২*২*৩৯%৫\n-৪৮%৫%৬\n\n.. সংখ্যা তিনটি ৪, ৫, ৬\nযোগফল = 8+ e+ =e",
       "question_text_raw": "পরপর তিনটি সংখ্যার গুণফল ১২০ হলে তাদের যোগফল কতঃ",
-      "source_page": null,
+      "source_page": 10,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৯. পরপর তিনটি সংখ্যার গুণফল ১২০ হলে তাদের যোগফল কতঃ\n\nক) ৯              খ) ১২\nগ) ১৪            ঘ) ১৫\nউত্তর: ঘ\nব্যাখ্যা\n\n১২০-কে উৎপাদকে ভাঙি:\n১২০ -২*২*২*৩৯%৫\n-৪৮%৫%৬\n\n.. সংখ্যা তিনটি ৪, ৫, ৬\nযোগফল = 8+ e+ =e\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 10\n\n===== PAGE 11 =====\n৩১তম বিসিএস",
       "id": "macr_0007",
@@ -185,7 +187,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -276,7 +279,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "১০ থেকে ৬০-এর মধ্যে একক স্থানে ৯ আছে এমন সংখ্যা: ১৯, ২৯, ৩৯,\n৪৯, ৫৯\n\n৩৯ _ ৩ * ১৩ > মৌলিক নয়\n৪৯ =9X 45 মৌলিক নয়\nমৌলিক সংখ্যা: ১৯, ২৯, ৫৯\n\n.. সমষ্টি = ১৯ + ২৯ + ৫৯ = ১০৭",
       "question_text_raw": "১০ থেকে ৬০ পর্যন্ত যে সকল মৌলিক সংখ্যার একই স্থানীয় অংক ৯ তাদের সমষ্টি কতঃ",
-      "source_page": null,
+      "source_page": 12,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "১৩. ১০ থেকে ৬০ পর্যন্ত যে সকল মৌলিক সংখ্যার একই স্থানীয়\nঅংক ৯ তাদের সমষ্টি কতঃ\n\nক) ১৪৬            খ) ৯৯\nগ) ১০৫           ঘ) ১০৭\nউত্তর: ঘ\nব্যাখ্যা\n\n১০ থেকে ৬০-এর মধ্যে একক স্থানে ৯ আছে এমন সংখ্যা: ১৯, ২৯, ৩৯,\n৪৯, ৫৯\n\n৩৯ _ ৩ * ১৩ > মৌলিক নয়\n৪৯ =9X 45 মৌলিক নয়\nমৌলিক সংখ্যা: ১৯, ২৯, ৫৯\n\n.. সমষ্টি = ১৯ + ২৯ + ৫৯ = ১০৭\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 12\n\n===== PAGE 13 =====\n২৯তম বিসিএস",
       "id": "macr_0011",
@@ -285,7 +288,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -326,7 +330,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "১২০-কে উৎপাদকে ভাঙি:\n১২০ -২*২*২৮*৩৯%৫\n25252 (te oe WU)\n\n.. সংখ্যা তিনটি ৪, ৫, ৬\nযোগফল = 8+ e+ =e",
       "question_text_raw": "পরপর তিনটি সংখ্যার গুণফল ১২০ হলে তাদের যোগফল হবে -",
-      "source_page": null,
+      "source_page": 13,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "১৫. পরপর তিনটি সংখ্যার গুণফল ১২০ হলে তাদের যোগফল হবে -\n\nক) ৯              খ) ১২\nগ) ১৪            ঘ) ১৫\nউত্তর: ঘ\nব্যাখ্যা\n\n১২০-কে উৎপাদকে ভাঙি:\n১২০ -২*২*২৮*৩৯%৫\n25252 (te oe WU)\n\n.. সংখ্যা তিনটি ৪, ৫, ৬\nযোগফল = 8+ e+ =e\n\nঅনন্য একাডেমি « বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 13\n\n===== PAGE 14 =====\n২৯তম বিসিএস",
       "id": "macr_0013",
@@ -335,7 +339,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -376,7 +381,7 @@
       "answer_raw": "গ",
       "explanation_raw": "৬০ থেকে ৮০-এর মধ্যে মৌলিক সংখ্যা: ৬১, ৬৭, ৭১, ৭৩, ৭৯\nবৃহত্তম -৭৯\nক্ষুদ্রতম = ৬১\n\n“. BSI -৭৯- ৬১ = ১৮",
       "question_text_raw": "৬০ থেকে ৮০ এর মধ্যবর্তী বৃহত্তম ও ক্ষুদ্রতম মৌলিক সংখ্যার অন্তর হবে-",
-      "source_page": null,
+      "source_page": 14,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "১৭. ৬০ থেকে ৮০ এর মধ্যবর্তী বৃহত্তম ও ক্ষুদ্রতম মৌলিক সংখ্যার\nঅন্তর হবে-\n\nক) ৮              খ) ১২\nগ) ১৮            ঘ) ১৪০\nউত্তর: গ\nব্যাখ্যা\n৬০ থেকে ৮০-এর মধ্যে মৌলিক সংখ্যা: ৬১, ৬৭, ৭১, ৭৩, ৭৯\nবৃহত্তম -৭৯\nক্ষুদ্রতম = ৬১\n\n“. BSI -৭৯- ৬১ = ১৮\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 14\n\n===== PAGE 15 =====\nSb. ৪৩ থেকে ৬০ এর মধ্যে মৌলিক সংখ্যার সংখ্যা-\n\nক) ৫        খ) ৩\nগ) ৭        ঘ) 8\nব্যাখ্যা\n\n৪৩ থেকে ৬০-এর মধ্যে মৌলিক সংখ্যা: ৪৩, ৪৭, ৫৩, ৫৯\n.. মৌলিক সংখ্যা ৪টি\n\n১৯. ঘদি 9 একটি মৌলিক সংখ্যা হয় তবে Vp -\nক) একটি স্বাভাবিক সংখ্যা\nখ) একটি পূর্ণ সংখ্যা\nগ) একটি মূলদ সংখ্যা\nঘ) একটি অমুলদ সংখ্যা\n\nব্যাখ্যা\n\nমৌলিক সংখ্য৷ কখনো পূর্ণবর্গ নয়।\n\nযে স্বাভাবিক সংখ্যা পূর্ণবর্গ নয়, তার বর্গমূল অমুলদ।\nযেমন: 425 1.41421..., ৭3 = 1.73205...\nAp একটি অমুলদ সংখ্যা।\n\n২৬তম বিসিএস",
       "id": "macr_0015",
@@ -385,7 +390,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -466,7 +472,7 @@
       "answer_raw": "গ",
       "explanation_raw": "ধরি, সংখ্যা দুটি x এবং x +\n্রশ্নমতে,\n\n(xt) sexe 184\n\nবা, x8 + &x +9 -x8= 84\nবা, x= 8u\n\n“X= QW\n\nALA] দুটি ২৩ এবং ২৪\n\nশটকাট: দুটি ক্রমিক সংখ্যার বর্গের অন্তর = সংখ্যা দুটির যোগফল।\nযোগফল ৪৭ হলে সংখ্যা দুটি ২৩ ও ২৪",
       "question_text_raw": "দুটি ক্রমিক পূর্ণসংখ্যা নির্ণয় করুন, যাদের বর্গের অন্তর ৪৭-",
-      "source_page": null,
+      "source_page": 16,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২১. দুটি ক্রমিক পূর্ণসংখ্যা নির্ণয় করুন, যাদের বর্গের অন্তর ৪৭-\nক) ২১ এবং ২২         খ) ২২ এবং ২৩\nগ) ২৩ এবং ২৪        ঘ) ২৪ এবং ২৫\nউত্তর: গ\nব্যাখ্যা\nধরি, সংখ্যা দুটি x এবং x +\n্রশ্নমতে,\n\n(xt) sexe 184\n\nবা, x8 + &x +9 -x8= 84\nবা, x= 8u\n\n“X= QW\n\nALA] দুটি ২৩ এবং ২৪\n\nশটকাট: দুটি ক্রমিক সংখ্যার বর্গের অন্তর = সংখ্যা দুটির যোগফল।\nযোগফল ৪৭ হলে সংখ্যা দুটি ২৩ ও ২৪\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 16\n\n===== PAGE 17 =====\n২৫তম বিসিএস",
       "id": "macr_0019",
@@ -475,7 +481,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -516,7 +523,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "২৩ ৩২-এর মধ্যে (২ বাদে) মৌলিক সংখ্যা:\n৩, ৫) ৭, ১১, ১৩, ১৭, ১৯, ২৩, ২৯, ৩১\n.. মোট ১০টি",
       "question_text_raw": "২ এবং ৩২ এর মধ্যে মৌলিক সংখ্যা কয়টিঃ",
-      "source_page": null,
+      "source_page": 17,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২৩. ২ এবং ৩২ এর মধ্যে মৌলিক সংখ্যা কয়টিঃ\n\nক) ১১টি            খ) ৯টি\nগ) ৮টি           ঘ) ১০টি\nউত্তর: ঘ\nব্যাখ্যা\n\n২৩ ৩২-এর মধ্যে (২ বাদে) মৌলিক সংখ্যা:\n৩, ৫) ৭, ১১, ১৩, ১৭, ১৯, ২৩, ২৯, ৩১\n.. মোট ১০টি\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 17\n\n===== PAGE 18 =====\n২৪তম (বাতিলকৃত) বিসিএস",
       "id": "macr_0021",
@@ -525,7 +532,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -666,7 +674,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "৪ দ্বারা বিভাজ্য সংখ্যাগুলো: ১২, ১৬, ২০, ...১ ৯৬\nসংখ্যা = (CAV পদ — প্রথম পদ) ৯৪+১\n-(৯৬-১২)৯৪+১\n\n-২১+১\n\n২২টি",
       "question_text_raw": "১২ও ৯৬ এর মধ্যে (এ দুটি সংখ্যাসহ) কয়টি Heel ৪ দ্বারা বিভাজ্যঃ",
-      "source_page": null,
+      "source_page": 21,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২৯. ১২ও ৯৬ এর মধ্যে (এ দুটি সংখ্যাসহ) কয়টি Heel ৪ দ্বারা\nবিভাজ্যঃ\n\nক) ২১             খ) ২৩\nগ) ২৪            ঘ) ২২\nউত্তর: ঘ\nব্যাখ্যা\n\n৪ দ্বারা বিভাজ্য সংখ্যাগুলো: ১২, ১৬, ২০, ...১ ৯৬\nসংখ্যা = (CAV পদ — প্রথম পদ) ৯৪+১\n-(৯৬-১২)৯৪+১\n\n-২১+১\n\n২২টি\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 21\n\n===== PAGE 22 =====\n১৬তম বিসিএস",
       "id": "macr_0027",
@@ -675,7 +683,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -716,7 +725,7 @@
       "answer_raw": "গ",
       "explanation_raw": "\\2 = 1.414 এবং V3 = 1.732\n\n1.5 সংখ্যাটি 1.414 ও 1.732-এর মাঝে আছে।\n\n1.5= 3, তাই এটি মুলদ।\n\n1.8 সীমার বাইরে; আর ক ও খ অপশনের সংখ্যা দুটি অমুলদ।",
       "question_text_raw": "নিচের কোন সংখ্যাটি 42 এবং 43 এর মধ্যবর্তী মূলদ সংখ্যাঃ",
-      "source_page": null,
+      "source_page": 22,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৩১. নিচের কোন সংখ্যাটি 42 এবং 43 এর মধ্যবর্তী মূলদ সংখ্যাঃ\nক) 42743.         খ) এ2খ3\n2                   2\nগ) 1.5           ঘ) 1.8\nউত্তর: গ\nব্যাখ্যা\n\n\\2 = 1.414 এবং V3 = 1.732\n\n1.5 সংখ্যাটি 1.414 ও 1.732-এর মাঝে আছে।\n\n1.5= 3, তাই এটি মুলদ।\n\n1.8 সীমার বাইরে; আর ক ও খ অপশনের সংখ্যা দুটি অমুলদ।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 22\n\n===== PAGE 23 =====\n৩২. নিচের কোন সংখ্যাটি মৌলিক?\n\nক) ৯১             খ) ১৪৩\nগ) 84                   ঘ) ৮৭\nব্যাখ্যা\n৮৭-৩ * ২৯\n৯১-_৭ * ১৩\n১৪৩ =S9X ১৩\n\nএগুলোর উৎপাদক আছে, তাই মৌলিক AT |\n৪৭-কে ২, ৩, ৫ কোনোটি দিয়েই ভাগ করা যায় AT |\n৪৭ মৌলিক সংখ্যা।\n\n৩৩. ১ হতে wo পর্যন্ত কয়টি মৌলিক সংখ্যা আছেঃ\n\nক) ১১টি                        খ) ৮টি\nগ) ১০টি                        ঘ) ৯টি\nব্যাখ্যা\n১ থেকে ৩০ পর্যন্ত মৌলিক সংখ্যা:\n২, ৩, ৫, ৭, ১১, ১৩, ১৭, ১৯, ২৩, ২৯\n.. মোট ১০টি\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ\n\n১০ম বিসিএস",
       "id": "macr_0029",
@@ -725,7 +734,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -935,7 +945,7 @@
       "answer_raw": "খ",
       "explanation_raw": "আমরা জানি,\n\nদুটি সংখ্যার গুণফল = ল.সা.গু. x গ.সা.গু.\nবা, 275 x অপর সংখ্যা = 7700 x 11\neur — 7700 x 11\nবা, অপর সংখ্যা        25\n\"* অপর সংখ্যা = 308\n\nশর্টকাট: দুটি সংখ্যার গুণফল = ল.সা.গু. x গ.সা.গু.; এই একটি সুত্রেই এ\nধরনের সব প্রশ্ন হয়",
       "question_text_raw": "দুইটি সংখ্যার গ.সা.গু. 11 এবং ল.সা.গু. 7700 | একটি সংখ্যা 275 হলে, অপর সংখ্যাটি -",
-      "source_page": null,
+      "source_page": 28,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৪০. দুইটি সংখ্যার গ.সা.গু. 11 এবং ল.সা.গু. 7700 | একটি সংখ্যা\n275 হলে, অপর সংখ্যাটি -\n\nক) 318             খ) 308\nগ) 283           ঘ) 279\nউত্তর: খ\nব্যাখ্যা\nআমরা জানি,\n\nদুটি সংখ্যার গুণফল = ল.সা.গু. x গ.সা.গু.\nবা, 275 x অপর সংখ্যা = 7700 x 11\neur — 7700 x 11\nবা, অপর সংখ্যা        25\n\"* অপর সংখ্যা = 308\n\nশর্টকাট: দুটি সংখ্যার গুণফল = ল.সা.গু. x গ.সা.গু.; এই একটি সুত্রেই এ\nধরনের সব প্রশ্ন হয়\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 28\n\n===== PAGE 29 =====\n৩০তম বিসিএস",
       "id": "macr_0038",
@@ -944,7 +954,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -985,7 +996,7 @@
       "answer_raw": "ক",
       "explanation_raw": "২০০২- ২৮* ৭৮ ১১৮১৩\n\nক) ১৩, 19, ৯১, ১৪৩ সবই বিজোড় সংখ্যা।\n৭৭৯৭ * ১১, ৯১৯ ৭ % ১৩, ১৪৩ = $x\nএদের ল.সা.গু, ৯৭ * ১১ x ১৩ = ১০০১\n\n-- ক গুচ্ছের ল.সা.গু. ২০০২ AF |\n\nবাকি তিন গুচ্ছে জোড় সংখ্যা (২-এর গুণিতক) আছে, তাই সেগুলোর\nল.সা.গু. ২০০২।",
       "question_text_raw": "২০০২ সংখ্যাটি কোন সংখ্যাগুচ্ছের ল.সা.গু. নয়?",
-      "source_page": null,
+      "source_page": 29,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৪২. ২০০২ সংখ্যাটি কোন সংখ্যাগুচ্ছের ল.সা.গু. নয়?\n\nক) ১৩, 94, ৯১, ১৪৩          খ) 9, ২৯, ২৬, ৯১\nগ) ২৬, 19, ১৪৩, ১৫৪         ঘ) ৬, 4, ১১, ১৩\nউত্তর:ক\nব্যাখ্যা\n\n২০০২- ২৮* ৭৮ ১১৮১৩\n\nক) ১৩, 19, ৯১, ১৪৩ সবই বিজোড় সংখ্যা।\n৭৭৯৭ * ১১, ৯১৯ ৭ % ১৩, ১৪৩ = $x\nএদের ল.সা.গু, ৯৭ * ১১ x ১৩ = ১০০১\n\n-- ক গুচ্ছের ল.সা.গু. ২০০২ AF |\n\nবাকি তিন গুচ্ছে জোড় সংখ্যা (২-এর গুণিতক) আছে, তাই সেগুলোর\nল.সা.গু. ২০০২।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 29\n\n===== PAGE 30 =====\n২১তম বিসিএস",
       "id": "macr_0040",
@@ -994,7 +1005,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1035,7 +1047,7 @@
       "answer_raw": "গ",
       "explanation_raw": "৩, ৫ ও ৬-এর ল.সা.গু. = 00\nপ্রতি ক্ষেত্রে ভাগশেষ ১ থাকবে।\n\n“. সংখ্যাটি = ৩০+১- ৩১",
       "question_text_raw": "কোন ক্ষুদ্রতম সংখ্যাকে ৩, & ও ৬ দ্বারা ভাগ করলে ভাগশেষ হবে ১2",
-      "source_page": null,
+      "source_page": 30,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৪৪. কোন ক্ষুদ্রতম সংখ্যাকে ৩, & ও ৬ দ্বারা ভাগ করলে ভাগশেষ হবে\n১2\nক) ৭১             খ) ৪১\nগ) ৩১            ঘ) ৩৯\nউত্তর: গ\nব্যাখ্যা\n৩, ৫ ও ৬-এর ল.সা.গু. = 00\nপ্রতি ক্ষেত্রে ভাগশেষ ১ থাকবে।\n\n“. সংখ্যাটি = ৩০+১- ৩১\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 30\n\n===== PAGE 31 =====\n১৭তম বিসিএস",
       "id": "macr_0042",
@@ -1044,7 +1056,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1085,7 +1098,7 @@
       "answer_raw": "খ",
       "explanation_raw": "২৪, ৩৬ ও ৪৮-এর ল.সা.গু. = ১৪৪\nনির্ণেয় সংখ্যার সাথে ৩ যোগ করলে ১৪৪ BAI\n.. সংখ্যাটি = ১৪৪ _ ৩ = ১৪১",
       "question_text_raw": "কোন লঘিষ্ঠ সংখ্যার সাথে ৩ যোগ করলে যোগফল ২৪, ৩৬ এবং ৪৮ দ্বারা বিভাজ্য হবেঃ",
-      "source_page": null,
+      "source_page": 31,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৪৬. কোন লঘিষ্ঠ সংখ্যার সাথে ৩ যোগ করলে যোগফল ২৪, ৩৬ এবং\n৪৮ দ্বারা বিভাজ্য হবেঃ\n\nক) ৮৯             খ) ১৪১\nগ) ২৪৮           ঘ) ১৭০\nউত্তর: খ\nব্যাখ্যা\n\n২৪, ৩৬ ও ৪৮-এর ল.সা.গু. = ১৪৪\nনির্ণেয় সংখ্যার সাথে ৩ যোগ করলে ১৪৪ BAI\n.. সংখ্যাটি = ১৪৪ _ ৩ = ১৪১\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 31\n\n===== PAGE 32 =====\n১২তম বিসিএস",
       "id": "macr_0044",
@@ -1094,7 +1107,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1228,7 +1242,7 @@
       "answer_raw": "খ",
       "explanation_raw": "নিয়ম: লব = (দশমিক বাদে পুরো সংখ্যা) _ (অনাবৃত্ত অংশ)\nহর = UTS অঙ্কের জন্য ৯ এবং অনাবৃত্ত অঙ্কের জন্য ০\n\n»_ 84-8\n0.89 =\n৯০\n৪৩\n৯০",
       "question_text_raw": "0,84 কে সাধারণ ভগ্নাংশে পরিণত করলে কত হবেঃ",
-      "source_page": null,
+      "source_page": 35,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৫২. 0,84 কে সাধারণ ভগ্নাংশে পরিণত করলে কত হবেঃ\nক) 82                    খ) ৪৩.\n৯০                         ৯০\na) 8:                    a) 8,\n৯৯                         ৯৯\nউত্তর: খ\nব্যাখ্যা\n\nনিয়ম: লব = (দশমিক বাদে পুরো সংখ্যা) _ (অনাবৃত্ত অংশ)\nহর = UTS অঙ্কের জন্য ৯ এবং অনাবৃত্ত অঙ্কের জন্য ০\n\n»_ 84-8\n0.89 =\n৯০\n৪৩\n৯০\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 35\n\n===== PAGE 36 =====\n৫৩. কোন ভগ্নাংশটি ক্ষুদ্রতম?\n\nভগ্মাংশগুলোকে দশমিকে প্রকাশ করি:\n\nক) &\nঙ\nat) ১১,\n১৪\nব্যাখ্যা\n£ =0.b09\nvw\n22 =0.5\n১৫\n= _০.৭৮৬\n১৪\n2° -০.৮১০\n২১\n\n    wee  ১১\n০০০\n\n2\nব্মে\n) 11\n2\n) নুন\nব্যাখ্যা\nভগ্রাংশগুলোকে দশমিকে প্রকাশ করি:\nরর\nনট =0.182\n3. 50.273\n11\nগর\n2 =0.154\nএ _\nA =0.267\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ\n\n১২\n১৫\n১৭\n\n২১\n\n৩২তম বিশেষ বিসিএস",
       "id": "macr_0050",
@@ -1237,7 +1251,8 @@
         "has_explanation": true,
         "detected_option_count": 2,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1318,7 +1333,7 @@
       "answer_raw": "খ",
       "explanation_raw": "১.১০০০\n0.0500\n0.009\n\nযোগ করে পাই, ১.১১১১",
       "question_text_raw": "Gv. ১.১, .0, ও .০০১১ এর সমষ্টি কতঃ",
-      "source_page": null,
+      "source_page": 37,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "Gv. ১.১, .0, ও .০০১১ এর সমষ্টি কতঃ\nক) ০.০১১১১          খ) ১.১১১১\nগ) ১১,১১০১         ঘ) ১.১০১১১\nউত্তর: খ\nব্যাখ্যা\n১.১০০০\n0.0500\n0.009\n\nযোগ করে পাই, ১.১১১১\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 37\n\n===== PAGE 38 =====\n২৯তম বিসিএস",
       "id": "macr_0054",
@@ -1327,7 +1342,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1367,7 +1383,7 @@
       "answer_raw": "খ",
       "explanation_raw": "৪টি ১ টাকার নোট = ৪ টাকা\n\n৮টি ২টাকার নোট = ১৬ টাকা\nএকত্রে = 8+ ১৬ - ২০ টাকা\n৮টি ৫ টাকার নোট = ৪০ টাকা\n\n.. নির্ণেয় অংশ = -২০- = >\n80   Q",
       "question_text_raw": "৪টি ১ টাকার নোট ও ৮টি ২ টাকার নোট একত্রে ৮টি ¢ টাকার নোটের কত অংশঃ এ a 2",
-      "source_page": null,
+      "source_page": 38,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৫৮. ৪টি ১ টাকার নোট ও ৮টি ২ টাকার নোট একত্রে ৮টি ¢ টাকার\nনোটের কত অংশঃ\n\nএ          a 2\nক) 5           ) নু\nগ) ১.           ঘ) _১_\n৮            ১৬\nউত্তর: খ\nব্যাখ্যা\n\n৪টি ১ টাকার নোট = ৪ টাকা\n\n৮টি ২টাকার নোট = ১৬ টাকা\nএকত্রে = 8+ ১৬ - ২০ টাকা\n৮টি ৫ টাকার নোট = ৪০ টাকা\n\n.. নির্ণেয় অংশ = -২০- = >\n80   Q\n\nঅনন্য একাডেমি « বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 38\n\n===== PAGE 39 =====\n২৪তম বিসিএস",
       "id": "macr_0056",
@@ -1376,7 +1392,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -1560,7 +1577,7 @@
       "answer_raw": "গ",
       "explanation_raw": "সরলের নিয়মে “এর'-এর কাজ আগে, তারপর ভাগ, তারপর গুণ।\nলব -15 ৯15 %15-1 *15-15\nহর _ 15 ₹ 15 এর 15515 + 2255 চা\n\n«মান 15৯ (75) -15* 15 =225",
       "question_text_raw": "উউ. (15 ৯15 % 15) / (15 +15 এর 15) সরল করলে তার মান হবে-",
-      "source_page": null,
+      "source_page": 44,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "উউ. (15 ৯15 % 15) / (15 +15 এর 15) সরল করলে তার মান\nহবে-\n\nক) 0              খ) 1\n1\nগ) 225           ঘ) +\nউত্তর: গ\nব্যাখ্যা\n\nসরলের নিয়মে “এর'-এর কাজ আগে, তারপর ভাগ, তারপর গুণ।\nলব -15 ৯15 %15-1 *15-15\nহর _ 15 ₹ 15 এর 15515 + 2255 চা\n\n«মান 15৯ (75) -15* 15 =225\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 44\n\n===== PAGE 45 =====\n১০ম বিসিএস\n\nva. (1.01 x .001) / (.2 x .02 x .002) এর মান কতঃ\na) 1                          0\n)  80                      *)    00\n\nগ) _1_                             ঘ\n)     8000                                              )\n\nco| 22",
       "id": "macr_0064",
@@ -1569,7 +1586,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -1708,7 +1726,7 @@
       "answer_raw": "খ",
       "explanation_raw": "",
       "question_text_raw": "৩৫০ টাক! দরে ৩ কেজি মিষ্টি কিনে ৪ টাকা হারে ভ্যাট দিলে মোট কত ভ্যাট দিতে হবেঃ",
-      "source_page": null,
+      "source_page": 49,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৭২. ৩৫০ টাক! দরে ৩ কেজি মিষ্টি কিনে ৪ টাকা হারে ভ্যাট দিলে\nমোট কত ভ্যাট দিতে হবেঃ\n\nক) ১৪ টাকা           খ) ৪২টাকা\nগ) ১২ টাকা         ঘ) ১০৫ টাকা\nউত্তর: খ\nব্যাখ্য।\n৩ কেজি মিষ্টির দাম = ৩৫০ x ৩ = ১০৫০ টাকা\n১০০ টাকায় ভ্যাট ৪ টাকা\n১ ১০৫০ টাকায় ভ্যাট = ৯ = gs Bra\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 49\n\n===== PAGE 50 =====\n৩৬তম, ২৩তম বিসিএস",
       "id": "macr_0070",
@@ -1717,7 +1735,8 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1855,7 +1874,7 @@
       "answer_raw": "ক",
       "explanation_raw": "Oo = 10%30 -\n10-44 30% = = =3\nধরি, নির্ণেয় সংখ্যা x\n\nতে,\nস-এর 10% = 3\n26\nঘা 5৪\n৮7৫30",
       "question_text_raw": "30% of 10 is 10% of which?",
-      "source_page": null,
+      "source_page": 54,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৭৯. 30% of 10 is 10% of which?\nক) 30                          খ) 60\nগ) 40                          ঘ) 600\nউত্তর: ক\nব্যাখ্যা\n\n       Oo = 10%30 -\n10-44 30% = = =3\nধরি, নির্ণেয় সংখ্যা x\n\nতে,\nস-এর 10% = 3\n26\nঘা 5৪\n৮7৫30\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 54\n\n===== PAGE 55 =====\nহণ্তম বিসিএস\n৮০. এক ব্যবসায়ী একটি পণ্যের মুল্য ২৫% বাড়ালো, অতঃপর বর্ধিত\nমূল্য থেকে ২৫০ কমালো ।সর্বশেষ মূল্য সর্বপ্রথম মুল্যের তুলনায়-\nক) ৪৫০ কমানো হয়েছে\nখ) ৬.২৫০% কমানো হয়েছে\nগ) ৬.২৫% বাড়ানো হয়েছে\nঘ) ৫% বাড়ানো হয়েছে",
       "id": "macr_0076",
@@ -1864,7 +1883,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1979,7 +1999,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "নির্ণেয় শতকরা = = + =) x 900%\n= (= x8) x 300%\n=~ x 00%\n\nQ\n\n=9¢0%",
       "question_text_raw": "= এর শতকরা কত — হবে?",
-      "source_page": null,
+      "source_page": 58,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৮৪.  = এর শতকরা কত — হবে?\nক) ১২০%                      খ) ১২৫%\nগ) ১৪০%                      ঘ) ১৫০%\nউত্তর: ঘ\nব্যাখ্যা\n\nনির্ণেয় শতকরা = = + =) x 900%\n= (= x8) x 300%\n=~ x 00%\n\nQ\n\n=9¢0%\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 58\n\n===== PAGE 59 =====\n৩৬তম, ২৩তম বিসিএস",
       "id": "macr_0081",
@@ -1988,7 +2008,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2354,7 +2375,7 @@
       "answer_raw": "খ",
       "explanation_raw": "মোট সুদ = ৫৫৮ _ ৪৫০ = ১০৮ টাকা\n৪৫০ টাকার ১ বছরের সুদ = -৪৫০৮-৬- ₹ ২৭ টাকা\n\n১০০.\n\n২৭ টাকা সুদ হয় ১ বছরে\n\n2 ১০৮ টাকা সুদ হয় 27 -৪ বছরে",
       "question_text_raw": "৪৫০ টাকা বার্ষিক ৬% সুদে কত বছরে সুদে- আসলে ৫৫৮ টাকা হবেঃ",
-      "source_page": null,
+      "source_page": 72,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "১৯. ৪৫০ টাকা বার্ষিক ৬% সুদে কত বছরে সুদে- আসলে ৫৫৮ টাকা\nহবেঃ\nক) ৩ বছরে           খ) ৪ বছরে\nগ) @ বছরে          ঘ) ৬ বছরে\nউত্তর: খ\nব্যাখ্যা\n\nমোট সুদ = ৫৫৮ _ ৪৫০ = ১০৮ টাকা\n৪৫০ টাকার ১ বছরের সুদ = -৪৫০৮-৬- ₹ ২৭ টাকা\n\n১০০.\n\n২৭ টাকা সুদ হয় ১ বছরে\n\n2 ১০৮ টাকা সুদ হয় 27 -৪ বছরে\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 72\n\n===== PAGE 73 =====\n৩৯তম বিশেষ বিসিএস",
       "id": "macr_0096",
@@ -2363,7 +2384,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3286,7 +3308,7 @@
       "answer_raw": "ক",
       "explanation_raw": "অনুপাতের রাশিগুলোর যোগফল = ১৭+ © + B= ২৪\n“মিশ্রণে ৪ আছে 5৭২ x\n-৯ কেজি\n\n৩\n২৪",
       "question_text_raw": "৭২ কেজি ওজনবিশিষ্ট একটি মিশ্রণ A-44 ১৭ ভাগ, ৪-এর ৩ ভাগ এবং ০-এর ৪ ভাগ দ্বারা গঠিত। মিশ্রণে ৪ কতটুকু আছেঃ",
-      "source_page": null,
+      "source_page": 106,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "১৩৭. ৭২ কেজি ওজনবিশিষ্ট একটি মিশ্রণ A-44 ১৭ ভাগ, ৪-এর ৩\nভাগ এবং ০-এর ৪ ভাগ দ্বারা গঠিত। মিশ্রণে ৪ কতটুকু আছেঃ\nক) ৯ কেজি          খ) ১২ কেজি\nগ) ১৭ কেজি        ঘ) ৫১ কেজি\nউত্তর: ক\nব্যাখ্যা\nঅনুপাতের রাশিগুলোর যোগফল = ১৭+ © + B= ২৪\n“মিশ্রণে ৪ আছে 5৭২ x\n-৯ কেজি\n\n৩\n২৪\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 106\n\n===== PAGE 107 =====\n২হতম বিসিএস\n১৩৮. ৬০ মিটারবিশিষ্ট একটি বাঁশকে ৩ : ৭ : ১০ অনুপাত ভাগ করলে\nটুকরাগুলোর সাইজ কতঃ\n\nক) ৮ মিটার; ২২ মিটার; ৩০ মিটার\n\nখ) ১০ মিটার; ২০ মিটার; ৩০ মিটার\n\nগ) ৯ মিটার; ২১ মিটার; ৩০ মিটার\n\nঘ) ১২ মিটার; ২০ মিটার; ২৮ মিটার",
       "id": "macr_0134",
@@ -3295,7 +3317,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3436,7 +3459,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "বালির পরিমাণ = ৬৪-এর 24% = ১৬ কেজি\n\nপাথরের পরিমাণ = ৬৪ - ১৬ = Bb কেজি\n\nধরি, x কেজি বালি মেশাতে হবে।\n\nতখন মোট মিশ্রণ = (৬৪ + x) কেজি; পাথর আগের মতোই ৪৮ কেজি\nপ্রশ্নমতে,\n\n(৬৪ + স)-এর 80% = ৪৮\n\nবা, (৬৪ +x) x + =8b\n\nal, 68+ x= ১২০\n\n2 X= OU কেজি",
       "question_text_raw": "৬৪ কিলোগ্রাম বালি ও পাথরের টুকরোর মিশ্রণে বালির পরিমাণ ২৫%। কত কিলোগ্রাম বালি মিশালে নতুন মিশ্রণে পাথর টুকরোর পরিমাণ 80% হবে?",
-      "source_page": null,
+      "source_page": 110,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "১৪৩. ৬৪ কিলোগ্রাম বালি ও পাথরের টুকরোর মিশ্রণে বালির পরিমাণ\n২৫%। কত কিলোগ্রাম বালি মিশালে নতুন মিশ্রণে পাথর\n\nটুকরোর পরিমাণ 80% হবে?\nক) ৯.৬            খ) ১১.০\nগ) ৪৮.০          ঘ) &৬.০\nউত্তর: ঘ\nব্যাখ্যা\n\nবালির পরিমাণ = ৬৪-এর 24% = ১৬ কেজি\n\nপাথরের পরিমাণ = ৬৪ - ১৬ = Bb কেজি\n\nধরি, x কেজি বালি মেশাতে হবে।\n\nতখন মোট মিশ্রণ = (৬৪ + x) কেজি; পাথর আগের মতোই ৪৮ কেজি\nপ্রশ্নমতে,\n\n(৬৪ + স)-এর 80% = ৪৮\n\nবা, (৬৪ +x) x + =8b\n\nal, 68+ x= ১২০\n\n2 X= OU কেজি\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 110\n\n===== PAGE 111 =====\n১২তম বিসিএস",
       "id": "macr_0140",
@@ -3445,7 +3468,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3486,7 +3510,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "ধরি, দুধ = ex লিটার এবং পানি = ox লিটার\n্রশ্নমতে,\nGx -&x=&\nবা, ox=\n“ka 2\n\n.. পানির পরিমাণ = ২ x R= ৪ লিটার",
       "question_text_raw": "একটি পাত্রে দুধ ও পানির অনুপাত ¢ : । ঘদি পানি অপেক্ষা",
-      "source_page": null,
+      "source_page": 111,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "১৪৫. একটি পাত্রে দুধ ও পানির অনুপাত ¢ : । ঘদি পানি অপেক্ষা\nক) ১৪ লিটার          খ) ৬ লিটার\nগ) ১০ লিটার         ঘ) ৪ লিটার\nউত্তর: ঘ\nব্যাখ্যা\nধরি, দুধ = ex লিটার এবং পানি = ox লিটার\n্রশ্নমতে,\nGx -&x=&\nবা, ox=\n“ka 2\n\n.. পানির পরিমাণ = ২ x R= ৪ লিটার\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 111\n\n===== PAGE 112 =====\n১০ম বিসিএস\n\n১৪৬. ৬০ লিটার কেরোসিনের ও পেক্ট্রোলের মিশ্রণের অনুপাত ৭ : © |\nএ মিশ্রণে কত লিটার পেট্রোল মিশালে অনুপাত ৩ : ৭ হবে ৪\nক) ৭০            খ) ৮০\nগ) ৯০            ঘ) ৯৮",
       "id": "macr_0142",
@@ -3495,7 +3519,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3584,7 +3609,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "100 জনের মোট নম্বর = 100 x 70 = 7000\n\n60 জন ছাত্রীর মোট নম্বর = 60 x 75 = 4500\nছাত্রের সংখ্যা = 100 - 60 = 40 জন\n\n40 জন ছাত্রের মোট নম্বর = 7000 — 4500 = 2500\n\n. ছাত্রদের গড় নম্বর = 2500 250 =62.5",
       "question_text_raw": "100 জন শিক্ষার্থীর পরিসংখ্যানে গড় নম্বর 70 | এদের মধ্যে 60",
-      "source_page": null,
+      "source_page": 114,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "১৪৯. 100 জন শিক্ষার্থীর পরিসংখ্যানে গড় নম্বর 70 | এদের মধ্যে 60\nক) 55.5            2) 60.5\nগ) 65.5           ঘ) 62.5\nউত্তর: ঘ\n\nব্যাখ্যা\n100 জনের মোট নম্বর = 100 x 70 = 7000\n\n60 জন ছাত্রীর মোট নম্বর = 60 x 75 = 4500\nছাত্রের সংখ্যা = 100 - 60 = 40 জন\n\n40 জন ছাত্রের মোট নম্বর = 7000 — 4500 = 2500\n\n. ছাত্রদের গড় নম্বর = 2500 250 =62.5\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য য় 114\n\n===== PAGE 115 =====\n৩৩তম বিসিএস",
       "id": "macr_0146",
@@ -3593,7 +3618,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3634,7 +3660,7 @@
       "answer_raw": "গ",
       "explanation_raw": "M সংখ্যক সংখ্যার যোগফল = mx\n17 সংখ্যক সংখ্যার যোগফল = ny\nমোট যোগফল = mx + ny\n\nমোট সংখ্যা =m +n\n\n. গড় = xt ny\n“os   m+n",
       "question_text_raw": "SES. 20 সংখ্যক সংখ্যার গড় X এবং 2 সংখ্যক সংখ্যার গড় y হলে সব সংখ্যার গড় কতঃ",
-      "source_page": null,
+      "source_page": 115,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "SES. 20 সংখ্যক সংখ্যার গড় X এবং 2 সংখ্যক সংখ্যার গড় y হলে\nসব সংখ্যার গড় কতঃ\nক) সা                              খ) Xt\nmn                                     mtn\nগ)    mxtny                          ঘ)    mxtny\nmtn                                     mn\nউত্তর: গ\nব্যাখ্যা\n\nM সংখ্যক সংখ্যার যোগফল = mx\n17 সংখ্যক সংখ্যার যোগফল = ny\nমোট যোগফল = mx + ny\n\nমোট সংখ্যা =m +n\n\n. গড় = xt ny\n“os   m+n\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 115\n\n===== PAGE 116 =====\n২৭তম বিসিএস",
       "id": "macr_0148",
@@ -3643,7 +3669,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -4300,7 +4327,7 @@
       "answer_raw": "ক",
       "explanation_raw": "করিম ১ ঘণ্টা আগে রওয়ানা হয়ে যায় = ৩ মাইল\nতখন দুজনের মাঝের দুরত্ব = ৪৫ — ৩ = ৪২ মাইল\nদুজন মুখোমুখি আসছে, তাই ১ ঘণ্টায় দুরত্ব কমে = ৩ + 8 = 9 মাইল\nদেখা হতে সময় লাগবে = - = & ঘণ্টা\n+. রহিম হাটবে = ৪ x ৬ = ২৪ মাইল",
       "question_text_raw": "ঢাকা থেকে টাঙ্গাইলের দুরত্ব ৪৫ মাইল। করিম ঘণ্টায় ৩ মাইল বেগে হাটে এবং রহিম ঘণ্টায় ৪ মাইল হাটে। করিম ঢাকা থেকে রওয়ানার এক ঘণ্টা পর রহিম টাঙ্গাইল থেকে ঢাকা রওয়ানা হয়েছে। রহিম কত মাইল হাটার পর করিমের সাথে দেখা হবেঃ",
-      "source_page": null,
+      "source_page": 138,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "১৮০. ঢাকা থেকে টাঙ্গাইলের দুরত্ব ৪৫ মাইল। করিম ঘণ্টায় ৩ মাইল\nবেগে হাটে এবং রহিম ঘণ্টায় ৪ মাইল হাটে। করিম ঢাকা থেকে\nরওয়ানার এক ঘণ্টা পর রহিম টাঙ্গাইল থেকে ঢাকা রওয়ানা\nহয়েছে। রহিম কত মাইল হাটার পর করিমের সাথে দেখা হবেঃ\n\nক) ২৪             খ) হত\nগ) ২২           ঘ) ১১৯\nউত্তর:ক\n\nব্যাখ্যা\nকরিম ১ ঘণ্টা আগে রওয়ানা হয়ে যায় = ৩ মাইল\nতখন দুজনের মাঝের দুরত্ব = ৪৫ — ৩ = ৪২ মাইল\nদুজন মুখোমুখি আসছে, তাই ১ ঘণ্টায় দুরত্ব কমে = ৩ + 8 = 9 মাইল\nদেখা হতে সময় লাগবে = - = & ঘণ্টা\n+. রহিম হাটবে = ৪ x ৬ = ২৪ মাইল\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 138\n\n===== PAGE 139 =====\n১৭তম বিসিএস",
       "id": "macr_0175",
@@ -4309,7 +4336,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4542,7 +4570,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "(x+5)2=x2+2xxx5+52\n=x2+10x+25\n\nপ্রশ্মমতে, x2 + 10x + 25=x2+bxt+c\nউভয় পক্ষের সহগ তুলনা করে পাই,\nb=10 এবং c=25",
       "question_text_raw": "(x +5)? =x2+ bx + c সমীকরণে b S ০ এর মান কত হলে সমীকরণটি অভেদ হবেঃ",
-      "source_page": null,
+      "source_page": 148,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "১৯০. (x +5)? =x2+ bx + c সমীকরণে b S ০ এর মান কত হলে\nসমীকরণটি অভেদ হবেঃ\nক) 3,10            খ) 10,15\nগ) 15, 25         ঘ) 10, 25\nউত্তর: ঘ\n\nব্যাখ্যা\n\n(x+5)2=x2+2xxx5+52\n=x2+10x+25\n\nপ্রশ্মমতে, x2 + 10x + 25=x2+bxt+c\nউভয় পক্ষের সহগ তুলনা করে পাই,\nb=10 এবং c=25\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 148\n\n===== PAGE 149 =====\n৪৫তম বিসিএস",
       "id": "macr_0185",
@@ -4551,7 +4579,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4667,7 +4696,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "ধরি, a= ০.৯ এবং b =0.8\nআমরা জানি, ৪৩ + bY = (৪.+0)(৪২ _ ab + 1১২)\n\na’ tbe\natb\n\n= (০.৯)২- 0. x 0.8 + (০9.৪)২\n\n=a*—ab+b*\n\n=0.b9- 0.90 + 0.90\n=0.¥5",
       "question_text_raw": "((০.৯)৩ + (0.8)°} / (০.৯ + 0.8) এর মান কতঃ",
-      "source_page": null,
+      "source_page": 152,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "১৯৫. ((০.৯)৩ + (0.8)°} / (০.৯ + 0.8) এর মান কতঃ\nক) ০.৩৬           খ) ০.৫১\nগ) ০.৮১          ঘ) ০.৬১\nউত্তর: ঘ\nব্যাখ্যা\n\nধরি, a= ০.৯ এবং b =0.8\nআমরা জানি, ৪৩ + bY = (৪.+0)(৪২ _ ab + 1১২)\n\na’ tbe\natb\n\n= (০.৯)২- 0. x 0.8 + (০9.৪)২\n\n=a*—ab+b*\n\n=0.b9- 0.90 + 0.90\n=0.¥5\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 152\n\n===== PAGE 153 =====\n৪০তম বিসিএস",
       "id": "macr_0190",
@@ -4676,7 +4705,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4957,7 +4987,7 @@
       "answer_raw": "গ",
       "explanation_raw": "আমরা জানি,\n\n2(x? + y2) = (x+y)? + (x —y)?\nবা, 2(x2 + y2) = 82 + 62\n\nবা, 2(x2 + y2) = 100\n\n2+ y2= 50",
       "question_text_raw": "x+y =8, x-y=6 হলে, x2 + y? এর মান -",
-      "source_page": null,
+      "source_page": 160,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২০৮. x+y =8, x-y=6 হলে, x2 + y? এর মান -\nক) 40            খ) 60\nগ) 50            ঘ) 80\nউত্তর: গ\nব্যাখ্যা\nআমরা জানি,\n\n2(x? + y2) = (x+y)? + (x —y)?\nবা, 2(x2 + y2) = 82 + 62\n\nবা, 2(x2 + y2) = 100\n\n2+ y2= 50\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 160\n\n===== PAGE 161 =====\n২৬তম বিসিএস",
       "id": "macr_0202",
@@ -4966,7 +4996,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -5056,7 +5087,7 @@
       "answer_raw": "গ",
       "explanation_raw": "আমরা জানি,\n\n(x—y)?= (x+y)? - 4xy\n=72-4x10\n\n= 49 - 40\n\n=)",
       "question_text_raw": "x+y =7 এবং xy = 10 হলে, (x — y)2- মান কতঃ",
-      "source_page": null,
+      "source_page": 162,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২১২. x+y =7 এবং xy = 10 হলে, (x — y)2- মান কতঃ\nক) 3              2) 6\nগ) 9            ঘ) 12\nউত্তর: গ\n\nব্যাখ্যা\n\nআমরা জানি,\n\n(x—y)?= (x+y)? - 4xy\n=72-4x10\n\n= 49 - 40\n\n=)\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 162\n\n===== PAGE 163 =====\n২হতম বিসিএস\n\n২১৩. x+y =12 এবং x- y = 2 হলে xy -এর মান BS?\n\nক) 35\nগ) 70\n\nব্যাখ্যা\n\nআমরা জানি,\n\n4xy = (+$)2- (x- y)?\nবা, 4xy = 122-22\n\nবা, 4xy = 144-4\n\nবা, 4xy = 140\n\n“ Xy=35\n\n২১৪.  = এর সঙ্গে কত যোগ করলে যোগফল AL. হবে?\n\nক)    2y2- x2\nxy\n\nগ)    x? + 22\nxy\n\nব্যাখ্যা\nধরি, ৪ যোগ করতে হবে।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ\n\nখ) 140\nঘ) 144",
       "id": "macr_0206",
@@ -5065,7 +5096,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -5153,7 +5185,7 @@
       "answer_raw": "গ",
       "explanation_raw": "সঃ (0\nজি]\n=x-[x-{1}]\n=x-[x+1]\n০28 ঠা!\n\n=-1",
       "question_text_raw": "x— [x - {x — (+1))]-এর মান Po?",
-      "source_page": null,
+      "source_page": 164,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২১৬. x— [x - {x — (+1))]-এর মান Po?\nক) x+1            খ)\nগ) -1            ঘ) x-1\nউত্তর: গ\nব্যাখ্যা\n\nসঃ (0\nজি]\n=x-[x-{1}]\n=x-[x+1]\n০28 ঠা!\n\n=-1\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 164\n\n===== PAGE 165 =====\n১৬তম বিসিএস",
       "id": "macr_0210",
@@ -5162,7 +5194,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -5203,7 +5236,7 @@
       "answer_raw": "ক",
       "explanation_raw": "A=) =e) Ge)\n=at+tbt+ct+d\n51770610072)\n=1-1+2-2\n\n=0",
       "question_text_raw": "sob. a=1,b=-1, c=2, d=-2 হলে, a- (-b) - (-c) - (-d) এর মান কতঃ",
-      "source_page": null,
+      "source_page": 165,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "sob. a=1,b=-1, c=2, d=-2 হলে, a- (-b) - (-c) -\n(-d) এর মান কতঃ\n\nক) 0                খ) 1\nগ) 2             ঘ) 3\nউত্তর: ক\n\nব্যাখ্যা\nA=) =e) Ge)\n=at+tbt+ct+d\n51770610072)\n=1-1+2-2\n\n=0\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 165\n\n===== PAGE 166 =====\n২১৯. Va{(a +b)? + (a -12)2) = কতঃ\nক) a+b?\n\nখ) a2-b?\n\nগ) 2 _ 917\n2    2\n\nঘ) (at+b)2+(a-b)2\n\nব্যাখ্যা\n\n2109 + b)? + (a—b)}\n\n= Yafa2 + 2810 + b?2 + a2- 2ab + b?}\n= 21292 + 2092\n\n= 12 x 2(a2 + b2)\n\n=a2+b2\n\n১৪তম বিসিএস",
       "id": "macr_0212",
@@ -5212,7 +5245,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -5298,7 +5332,7 @@
       "answer_raw": "গ",
       "explanation_raw": "আমরা জানি,\n\n4910 = (৪.+19)2- (a-b)2\nবা, 4ab = 52 - 32\n\nবা, 4ab = 25-9\n\nবা, 4ab =16\n\n৮৮200 54",
       "question_text_raw": "a+b=5 এবং a—-b=3 হলে ab এর মান কতঃ",
-      "source_page": null,
+      "source_page": 167,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "ব্যাখ্যা\na-{a-(at+1)}}\n=a-fa-a-1}\n০25\n\n=at+l\n\n১০ম বিসিএস\n২২২. a+b=5 এবং a—-b=3 হলে ab এর মান কতঃ\nক) 2              খ) 3\nগ) এ             ঘ) 5\nউত্তর: গ\n\nব্যাখ্যা\n\nআমরা জানি,\n\n4910 = (৪.+19)2- (a-b)2\nবা, 4ab = 52 - 32\n\nবা, 4ab = 25-9\n\nবা, 4ab =16\n\n৮৮200 54\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 167\n\n===== PAGE 168 =====\n১০ম বিসিএস\n\n২২৩. যদি (x - 5)(at+ x) =x2- 25 তবে a এর মান কতঃ\n\nক) -5              খ) 5\nগ) 25            ঘ) -25\n\nব্যাখ্যা\n\nআমরা জানি, স_ 25 = x2 - 52=(x-5)(x+ 5)\nপ্রশ্নমতে,\n\n(x — 5)(a+x) = (x- 5)(x +5)\nq,at+tx=x+5\n\n৮5৪55\n\n২২৪. atb+c=0 হলে ৪3+133+ 03 এর মান কতঃ\n\nক) abc             খ) 38120\nগ) 68190          ঘ) 98100\nব্যাখ্যা\nদেওয়৷ আছে, at+b+c=0\nq,at+b=-c\nউভয় পক্ষকে ঘন করে,\n\n(a + b)3 = (-c)8\n\nবা, a3 + b3 + 3ab(a + b) = -c3\n\nবা, a3 + b? + 3ab(-c) = -c3 [a + b =-c বসিয়ে]\nবা, a3 + b’ — 3abe = -c3\n\n“a3 + b3 + 03 = 38100",
       "id": "macr_0216",
@@ -5307,7 +5341,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -5441,7 +5476,7 @@
       "answer_raw": "গ",
       "explanation_raw": "(x — 3) একটি উৎপাদক হলে x = 3 বসালে রাশিটির মান 0 হবে।\n5x 33-2x32+3+k=0\n\nবা, 135-18+3+k=0\n\nবা, 120+k=0\n\n07120",
       "question_text_raw": "যদি 5x3 _ 2x2+x+k=0 এর একটি উৎপাদক (x _ 3) হয়, তাহলে k এর মান কত?",
-      "source_page": null,
+      "source_page": 171,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২২৮. যদি 5x3 _ 2x2+x+k=0 এর একটি উৎপাদক (x _ 3) হয়,\nতাহলে k এর মান কত?\nক) 50            খ) 60\nগ) -120          =) -60\nউত্তর: গ\nব্যাখ্যা\n\n(x — 3) একটি উৎপাদক হলে x = 3 বসালে রাশিটির মান 0 হবে।\n5x 33-2x32+3+k=0\n\nবা, 135-18+3+k=0\n\nবা, 120+k=0\n\n07120\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 171\n\n===== PAGE 172 =====\n৪৫তম বিসিএস",
       "id": "macr_0222",
@@ -5450,7 +5485,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -5491,7 +5527,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "68.2120০-এর সংখ্যা সহগ 6\n\n4a3b2c2-44 সংখ্যা সহগ 4\n\n6 ও 4-এর গ.সা.গু. = 2\n\n... সংখ্যা সহগের গ.সা.গু. 2, ঘা ক, খ, গ কোনো অপশনে নেই।\n(খ অপশনের 2820 হলো পুরো রাশি দুটির গ.সা.গু. 1)",
       "question_text_raw": "68290 এবং 4a3b2c2 এর সংখ্যা সহগের গ.সা.গু. নিচের কোনটিঃ",
-      "source_page": null,
+      "source_page": 172,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২৩০. 68290 এবং 4a3b2c2 এর সংখ্যা সহগের গ.সা.গু. নিচের\nকোনটিঃ\nক) ৪200                           খ) 28200\nগ) 2a2b2c2                       ঘ) কোনটিই নয়\nউত্তর: ঘ\n\nব্যাখ্যা\n68.2120০-এর সংখ্যা সহগ 6\n\n4a3b2c2-44 সংখ্যা সহগ 4\n\n6 ও 4-এর গ.সা.গু. = 2\n\n... সংখ্যা সহগের গ.সা.গু. 2, ঘা ক, খ, গ কোনো অপশনে নেই।\n(খ অপশনের 2820 হলো পুরো রাশি দুটির গ.সা.গু. 1)\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 172\n\n===== PAGE 173 =====\n৩২তম বিশেষ, ২৬তম, ১২তম বিসিএস",
       "id": "macr_0224",
@@ -5500,7 +5536,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -5540,7 +5577,7 @@
       "answer_raw": "গ",
       "explanation_raw": "2১২৭1\n\n=x? —(y?—2y+1)\n52৩০-87-40\n=(x+y-1)(x-ytl)\naf একটি উৎপাদক xt y-1",
       "question_text_raw": "x2—y2+ 2 -1 এর একটি উৎপাদক-",
-      "source_page": null,
+      "source_page": 173,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২৩২. x2—y2+ 2 -1 এর একটি উৎপাদক-\n\nক) xty+1         খ) x-y\nগ) xt+ty-1         0\nউত্তর: গ\nব্যাখ্যা\n2১২৭1\n\n=x? —(y?—2y+1)\n52৩০-87-40\n=(x+y-1)(x-ytl)\naf একটি উৎপাদক xt y-1\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 173\n\n===== PAGE 174 =====\n৩২তম বিশেষ বিসিএস",
       "id": "macr_0226",
@@ -5549,7 +5586,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -5590,7 +5628,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "প্রথম রাশি = 4x2 - 16 = 4(x2 - 4) = 4(x + 2)(x - 2)\nদ্বিতীয় রাশি = 6x2 + 24x + 24 = 6(x2 + 4x + 4) = 6(x + 2)2\n4 ও 6-44 গ.সা.গু.-2\n\nসাধারণ উৎপাদক = (x + 2)\n\n.. FANG. = 2(x + 2)",
       "question_text_raw": "২৩৪, (4x2 — 16) এবং 6x2 + 24x + 24 এর গসাণুড-",
-      "source_page": null,
+      "source_page": 174,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২৩৪, (4x2 — 16) এবং 6x2 + 24x + 24 এর গসাণুড-\nক) x+2             খ) x+4\nগ) x+5           ঘ) 2(x+2)\nউত্তর: ঘ\n\nব্যাখ্যা\n\nপ্রথম রাশি = 4x2 - 16 = 4(x2 - 4) = 4(x + 2)(x - 2)\nদ্বিতীয় রাশি = 6x2 + 24x + 24 = 6(x2 + 4x + 4) = 6(x + 2)2\n4 ও 6-44 গ.সা.গু.-2\n\nসাধারণ উৎপাদক = (x + 2)\n\n.. FANG. = 2(x + 2)\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 174\n\n===== PAGE 175 =====\n৩১তম বিসিএস",
       "id": "macr_0228",
@@ -5599,7 +5637,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -5639,7 +5678,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "f(x) =x3 + kx2-6x-9\nf(3) =33+kx32-6x3-9\n=27+9k-18-9\n\n=9k\n\nপ্রশ্নমতে, (3) =0\n\nবা, 9k=0\n\n“k=0",
       "question_text_raw": ") = x3 + kx? - 6x — 9; k-44 মান কত হলে £(3) = 0 হবে।",
-      "source_page": null,
+      "source_page": 175,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২৩৬.) = x3 + kx? - 6x — 9; k-44 মান কত হলে £(3) = 0\nহবে।\nক) 1             খ) -1\nগ) 2             ঘ) 0\nউত্তর: ঘ\nব্যাখ্যা\n\nf(x) =x3 + kx2-6x-9\nf(3) =33+kx32-6x3-9\n=27+9k-18-9\n\n=9k\n\nপ্রশ্নমতে, (3) =0\n\nবা, 9k=0\n\n“k=0\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 175\n\n===== PAGE 176 =====\n৩০তম বিসিএস",
       "id": "macr_0230",
@@ -5648,7 +5687,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -5688,7 +5728,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "x2-8x- 8y +16+ y2\n=x?+y?-8(xt+y)+16\n\nএর সাথে A2xy যোগ করলে,\n\nx2 + 2 + y2- 8(x+ y) +16\nSy) == 2 (ey) x4 a2\n= (y= 4)2\n\nযা একটি পূর্ণবর্গ।\n\n“০ 2xy যোগ করতে হবে।",
       "question_text_raw": "২৩৮, সু2_ 8x -— BY +16+ -এর সঙ্গে কত যোগ করলে যোগফল একটি পূর্ণবর্গ হবেঃ",
-      "source_page": null,
+      "source_page": 176,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২৩৮, সু2_ 8x -— BY +16+ -এর সঙ্গে কত যোগ করলে যোগফল\nএকটি পূর্ণবর্গ হবেঃ\nক) -2xy                             খ) 8xy\nগ) oxy                               ঘ) 2xy\nউত্তর: ঘ\n\nব্যাখ্যা\n\nx2-8x- 8y +16+ y2\n=x?+y?-8(xt+y)+16\n\nএর সাথে A2xy যোগ করলে,\n\nx2 + 2 + y2- 8(x+ y) +16\nSy) == 2 (ey) x4 a2\n= (y= 4)2\n\nযা একটি পূর্ণবর্গ।\n\n“০ 2xy যোগ করতে হবে।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 176\n\n===== PAGE 177 =====\n২৫তম বিসিএস",
       "id": "macr_0232",
@@ -5697,7 +5737,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -5738,7 +5779,7 @@
       "answer_raw": "ক",
       "explanation_raw": "চট 5৫-- 405\n\n= 2x2 +6x-5x-15\n= 2X(K 3) 15 (X13)\n= (xa-t 3) (2x15)",
       "question_text_raw": "2x2 + স _15-এর উৎপাদক কোনটি?",
-      "source_page": null,
+      "source_page": 177,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২৪০. 2x2 + স _15-এর উৎপাদক কোনটি?\nক) (x +3)(2x-5)      খ) (x-3)(2x-5)\nগ) (x-3)(2x+5)     ঘ) (x +3)(2x +5)\nউত্তর:ক\nব্যাখ্যা\nচট 5৫-- 405\n\n= 2x2 +6x-5x-15\n= 2X(K 3) 15 (X13)\n= (xa-t 3) (2x15)\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 177\n\n===== PAGE 178 =====\n১৬তম বিসিএস",
       "id": "macr_0234",
@@ -5747,7 +5788,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -5813,7 +5855,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "PRE=Fe= 1G\n\n= 2x2-6x+5x-15\n= 2X(K S13) cb 5 (X13)\n= (2x +5) (xi— 3)",
       "question_text_raw": "2x2—x- 15 এর উৎপাদক হবে-",
-      "source_page": null,
+      "source_page": 179,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২৪৩. 2x2—x- 15 এর উৎপাদক হবে-\nক) (x+6)(x-5)       খ) (x-5)(x- 6)\nগ) (x+3)(2x-5)     ঘ) (2x+5)(x- 3)\nউত্তর: ঘ\nব্যাখ্যা\nPRE=Fe= 1G\n\n= 2x2-6x+5x-15\n= 2X(K S13) cb 5 (X13)\n= (2x +5) (xi— 3)\n\nঅনন্য একাডেমি « বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 179\n\n===== PAGE 180 =====\n১২তম বিসিএস",
       "id": "macr_0237",
@@ -5822,7 +5864,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -5862,7 +5905,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "(x + 3)(x-3)=x2-9\n\nx2-9=(x2-6)-3\n\nঅর্থাৎ x2 — 9-C (x2 — 6) দিয়ে ভাগ করলে ভাগফল 1 এবং ভাগশেষ -3\n2. ভাগশেষ = -3",
       "question_text_raw": "(x + 3)(x — 3) কে 26 দিয়ে ভাগ করলে ভাগশেষ কত হবেঃ",
-      "source_page": null,
+      "source_page": 180,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২৪৫. (x + 3)(x — 3) কে 26 দিয়ে ভাগ করলে ভাগশেষ কত\nহবেঃ\nক) 76              খ) 3\nগ) 6            ঘ) -3\nউত্তর: ঘ\nব্যাখ্যা\n\n(x + 3)(x-3)=x2-9\n\nx2-9=(x2-6)-3\n\nঅর্থাৎ x2 — 9-C (x2 — 6) দিয়ে ভাগ করলে ভাগফল 1 এবং ভাগশেষ -3\n2. ভাগশেষ = -3\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 180\n\n===== PAGE 181 =====\nটপিক ২.৩ * ৩৭টি প্রশ্ন\n\nসমীকরণ ও সমীকরণভিত্তিক সমস্যা (সরল, দ্বিঘাত,\nসহসমীকরণ, বয়স)\n১০ম-২০তম       ২১তম-৩০তম      ৩১তম-৪০তম      ৪১তম-৫০তম\nহর হে        হে হে\n১হ্টি            aft             ১হটি            uf\n\n&০তম বিসিএস",
       "id": "macr_0239",
@@ -5871,7 +5914,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -6084,7 +6128,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "দেওয়া আছে, x-y=2\n4,y=x-2\nXY = 24-4 ঠ-এর মান বসিয়ে পাই,\nx(x - 2) =24\n\nবা, x2-2x-24=0\nবা, x2 - 6x + 4x -24=0\nal, (x — 6)(x + 4) =0\n“X= 6 অথবা x=-4\n1. স-এর ধনাত্মক মান 6",
       "question_text_raw": "X-y=2 এবং xy = 24 হলে, »-এর ধনাত্মক মানটি-",
-      "source_page": null,
+      "source_page": 188,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২৫৫. X-y=2 এবং xy = 24 হলে, »-এর ধনাত্মক মানটি-\nক) ও               খ) 4\nগ) 5            ঘ) 6\nউত্তর: ঘ\nব্যাখ্যা\nদেওয়া আছে, x-y=2\n4,y=x-2\nXY = 24-4 ঠ-এর মান বসিয়ে পাই,\nx(x - 2) =24\n\nবা, x2-2x-24=0\nবা, x2 - 6x + 4x -24=0\nal, (x — 6)(x + 4) =0\n“X= 6 অথবা x=-4\n1. স-এর ধনাত্মক মান 6\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 188\n\n===== PAGE 189 =====\n২৫৬. 34 _4_ 52 হলে, »-এর মান-\n\nx  x41\nক) 1\nগ) 3\n\nব্যাখ্যা\npe\nx  pap iL\n3071) + 4x\nবা,  x(x +1)\n\nবা, 7X +3 = 2x2 + 2x\nবা, 2x2-5x-3=0\n\n=2\n\nবা, 2x2-6x+x-3=0\n\nit (xg 3) (Dal) 10\n\ni\n\ndo = 9 ORR So\n\nঅপশনে আছে X = 3\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ\n\n৩৫তম বিসিএস",
       "id": "macr_0248",
@@ -6093,7 +6137,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -6299,7 +6344,7 @@
       "answer_raw": "গ",
       "explanation_raw": "৪০ সংখ্যাটি a থেকে ১১ কম।\n\nঅর্থাৎ ৪ থেকে ১১ বিয়োগ করলে ৪০ হয়।\n৪-১১-৪০\n\n৮5৪,58০ + ১১",
       "question_text_raw": "৪০ সংখ্যাটি a হতে ১১ কম। গাণিতিক আকারে প্রকাশ করলে কি হবে?",
-      "source_page": null,
+      "source_page": 195,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২৬৪. ৪০ সংখ্যাটি a হতে ১১ কম। গাণিতিক আকারে প্রকাশ করলে\nকি হবে?\nক) ৪+১১৯৪০       খ) ৪+8০ ২৯১১\nগ) a=80+9       ঘ) a=80+\nউত্তর: গ\n\nব্যাখ্যা\n৪০ সংখ্যাটি a থেকে ১১ কম।\n\nঅর্থাৎ ৪ থেকে ১১ বিয়োগ করলে ৪০ হয়।\n৪-১১-৪০\n\n৮5৪,58০ + ১১\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 195\n\n===== PAGE 196 =====\n২৮তম বিসিএস",
       "id": "macr_0257",
@@ -6308,7 +6353,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -6495,7 +6541,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "x+5y=16\nবা, ওঠ + Sy = 16 [x = 3y বসিয়ে]\nবা, 8y =16\n4৮752",
       "question_text_raw": "যদি x + Sy = 16 এবং x = ওঠ হয়, তাহলে y = BS?",
-      "source_page": null,
+      "source_page": 202,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২৭২. যদি x + Sy = 16 এবং x = ওঠ হয়, তাহলে y = BS?\nক) -24            2) -2\nগ) 8            ঘ) 2\nউত্তর: ঘ\nব্যাখ্যা\nx+5y=16\nবা, ওঠ + Sy = 16 [x = 3y বসিয়ে]\nবা, 8y =16\n4৮752\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 202\n\n===== PAGE 203 =====\n১৮তম বিসিএস",
       "id": "macr_0265",
@@ -6504,7 +6550,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -6570,7 +6617,7 @@
       "answer_raw": "খ",
       "explanation_raw": "তাহলে বড় টুকরোর দৈর্ঘ্য = ox\nসংযুক্ত টুকরোর দৈর্ধ্য = x + Ox = Bx\n.” সংযুক্ত টুকরোটি ছোট টুকরোর ৪ গুণ",
       "question_text_raw": "একটি কাঠের টুকরোর দৈর্ঘ্য আরেকটি টুকরোর দৈর্ঘ্যের ৩ গুণ | টুকরো দুটো সংযুক্ত করা হলে সংযুক্ত টুকরোটির দৈর্ঘ্য ছোট টুকরোর চেয়ে কতগুণ বড় হবেঃ",
-      "source_page": null,
+      "source_page": 204,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "ব্যাখ্যা\n\nধরি, সংখ্যাটি x\nLACS,\n\nox + 8x = 80\nবা, ¢x = ৯০\n“X=ob\n\nover বিসিএস\n\n২৭৫. একটি কাঠের টুকরোর দৈর্ঘ্য আরেকটি টুকরোর দৈর্ঘ্যের ৩ গুণ\n| টুকরো দুটো সংযুক্ত করা হলে সংযুক্ত টুকরোটির দৈর্ঘ্য ছোট\n\nটুকরোর চেয়ে কতগুণ বড় হবেঃ\nক) wey            খ) ৪ গুণ\nগ) €& গুণ          ঘ) ৮গুণ\nউত্তর: খ\nব্যাখ্যা\n\nতাহলে বড় টুকরোর দৈর্ঘ্য = ox\nসংযুক্ত টুকরোর দৈর্ধ্য = x + Ox = Bx\n.” সংযুক্ত টুকরোটি ছোট টুকরোর ৪ গুণ\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 204\n\n===== PAGE 205 =====\n১৭তম বিসিএস",
       "id": "macr_0268",
@@ -6579,7 +6626,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -6620,7 +6668,7 @@
       "answer_raw": "ক",
       "explanation_raw": "(2+x)+3=3(x+2)\nq,x+5=3x+6\n<p> OX — 6 S90\n\nবা, -2x=1\n\n০০৯৩২\n2",
       "question_text_raw": "(2+ X) +3 =3(x + 2) হলে x এর মান কতঃ",
-      "source_page": null,
+      "source_page": 205,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২৭৭. (2+ X) +3 =3(x + 2) হলে x এর মান কতঃ\nক) _এ         খ) 2\n) 2        ) 2\nগ) এ.        ঘ) 2\n) 3         ) 3\nউত্তর: ক\nব্যাখ্যা\n\n(2+x)+3=3(x+2)\nq,x+5=3x+6\n<p> OX — 6 S90\n\nবা, -2x=1\n\n০০৯৩২\n2\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 205\n\n===== PAGE 206 =====\n১৪তম বিসিএস",
       "id": "macr_0270",
@@ -6629,7 +6677,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -6816,7 +6865,7 @@
       "answer_raw": "ক",
       "explanation_raw": "|3x- 4] এ2\n\nal,-2<3x-4<2\nবা, -2+4 এ 3 এ 2+ 4ু [প্রতি পক্ষে 4 যোগ করো]\nবা, 2 এ 3স্ এ 6\n\n2 = <x <2 [প্রতি পক্ষকে 3 দ্বারা ভাগ করে]",
       "question_text_raw": "২৮৫, [3x - 4| এ 2 এর সমাধান-",
-      "source_page": null,
+      "source_page": 212,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২৮৫, [3x - 4| এ 2 এর সমাধান-\n\nক) 2<x<2      ) ই তত\n3          3\nগ) 2  <      ঘ) 2\n) 3 <xS2      ) 3 এসব\nউত্তর:ক\nব্যাখ্যা\n|3x- 4] এ2\n\nal,-2<3x-4<2\nবা, -2+4 এ 3 এ 2+ 4ু [প্রতি পক্ষে 4 যোগ করো]\nবা, 2 এ 3স্ এ 6\n\n2 = <x <2 [প্রতি পক্ষকে 3 দ্বারা ভাগ করে]\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 212\n\n===== PAGE 213 =====\n৪৭তম বিসিএস",
       "id": "macr_0278",
@@ -6825,7 +6874,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -6864,7 +6914,7 @@
       "answer_raw": "গ",
       "explanation_raw": "2৫০ Pk ASH)\n\nবাঃ x?-3x-4x+12<0\n\nহা 627 8)068-%)) 40)\n\nগুণফল খণাত্মক বা শূন্য হবে, ঘদি এর মান 3 ও 4-এর মাঝে থাকে\nঅথবা 3 বা 4-এর সমান হয়।\n\n“3<Sxs4\n\n.. সমাধান সেট [3, 4]\n\nশর্টকাট: (x — a)(x — b) এ 0 হলে সমাধান ৪. এ x এ b; সমান চিহ্ন\nথাকলে বন্ধ বন্ধনী [] হয়",
       "question_text_raw": "x2- 7x +12 এ 0 এর সমাধান সেট-",
-      "source_page": null,
+      "source_page": 213,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২৮৭. x2- 7x +12 এ 0 এর সমাধান সেট-\nক) (3                      খ) (3,4)\nগ) [3, 4]                        ঘ) [4, ©)\nউত্তর: গ\nব্যাখ্যা\n\n2৫০ Pk ASH)\n\nবাঃ x?-3x-4x+12<0\n\nহা 627 8)068-%)) 40)\n\nগুণফল খণাত্মক বা শূন্য হবে, ঘদি এর মান 3 ও 4-এর মাঝে থাকে\nঅথবা 3 বা 4-এর সমান হয়।\n\n“3<Sxs4\n\n.. সমাধান সেট [3, 4]\n\nশর্টকাট: (x — a)(x — b) এ 0 হলে সমাধান ৪. এ x এ b; সমান চিহ্ন\nথাকলে বন্ধ বন্ধনী [] হয়\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 213\n\n===== PAGE 214 =====\n8৪তম বিসিএস",
       "id": "macr_0280",
@@ -6873,7 +6923,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -6914,7 +6965,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "চিল ১৪-5৯৩)\n\nবা, x2- 5x +6 < 0 [-1 দ্বারা গুণ করলে অসমতার চিহ্ন উল্টে যায়]\nSJ SD = BeOS O\n\nal, (x - 2)(x- 3) <0\n\nগুণফল খণাত্মক হবে, যদি স-এর মান 2 ও 3-এর মাঝে থাকে।\n\n০১১",
       "question_text_raw": "5x -x2- 6 ৯0 হলে, নিচের কোনটি সঠিকঃ",
-      "source_page": null,
+      "source_page": 214,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২৮৯. 5x -x2- 6 ৯0 হলে, নিচের কোনটি সঠিকঃ\nক) x>3,x<2       খ) 2৯2৯3\nগ) x<2         ঘ) 2<x<3\nউত্তর: ঘ\nব্যাখ্যা\nচিল ১৪-5৯৩)\n\nবা, x2- 5x +6 < 0 [-1 দ্বারা গুণ করলে অসমতার চিহ্ন উল্টে যায়]\nSJ SD = BeOS O\n\nal, (x - 2)(x- 3) <0\n\nগুণফল খণাত্মক হবে, যদি স-এর মান 2 ও 3-এর মাঝে থাকে।\n\n০১১\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 214\n\n===== PAGE 215 =====\n৪৩তম বিসিএস",
       "id": "macr_0282",
@@ -6923,7 +6974,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -6989,7 +7041,7 @@
       "answer_raw": "খ",
       "explanation_raw": "১৫০০6 ৯১2১৫ এ\nও She = Phe —al 5৯\nqi,x>1\n\nস-এর মান 1-এর চেয়ে বড়; 1 নিজে TGS নয়, তাই খোলা বন্ধনী।\n©. সমাধান সেট (1, ©)",
       "question_text_raw": "3x-2>2x- 1 এর সমাধান সেট কোনটি?",
-      "source_page": null,
+      "source_page": 217,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২৯৩. 3x-2>2x- 1 এর সমাধান সেট কোনটি?\nক) [1,০০)          খ) (1০০০)\nগ) [5,2         ঘ) FL)\nউত্তর: খ\nব্যাখ্যা\n১৫০০6 ৯১2১৫ এ\nও She = Phe —al 5৯\nqi,x>1\n\nস-এর মান 1-এর চেয়ে বড়; 1 নিজে TGS নয়, তাই খোলা বন্ধনী।\n©. সমাধান সেট (1, ©)\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 217\n\n===== PAGE 218 =====\n৩৯তম বিশেষ বিসিএস",
       "id": "macr_0285",
@@ -6998,7 +7050,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -7039,7 +7092,7 @@
       "answer_raw": "গ",
       "explanation_raw": "|] -2x| <1\n\nlh =i 6 il = DBR < il\nবা, -2 এ -2x < 0 [প্রতি পক্ষ থেকে 1 বিয়োগ করে]\nal, 1>x > 0 [-2 দ্বারা ভাগ করলে অসমতার চিহ্ন উল্টে যায়]\n\n2775৩",
       "question_text_raw": "|] - 2x] < 1 এর সমাধান-",
-      "source_page": null,
+      "source_page": 218,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২৯৫. |] - 2x] < 1 এর সমাধান-\nক) -2<x<1        খ) -1<x<0\nগ) O<x<l1         ঘ) -l<x<l\nউত্তর: গ\nব্যাখ্যা\n|] -2x| <1\n\nlh =i 6 il = DBR < il\nবা, -2 এ -2x < 0 [প্রতি পক্ষ থেকে 1 বিয়োগ করে]\nal, 1>x > 0 [-2 দ্বারা ভাগ করলে অসমতার চিহ্ন উল্টে যায়]\n\n2775৩\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 218\n\n===== PAGE 219 =====\n৩৮তম বিসিএস",
       "id": "macr_0287",
@@ -7048,7 +7101,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -7089,7 +7143,7 @@
       "answer_raw": "ক",
       "explanation_raw": "5g উর <0)\n\nIb 262 = oie = Ebi) S (0)\n\nআচ <= Dye = 8) 0)\n\nগুণফল খণাত্মক হবে, ঘদি স-এর মান 2 ও 3-এর মাঝে থাকে।\n\nDae <x ea",
       "question_text_raw": "২৯৭, x2 - 5x + 6 < 0 হলে-",
-      "source_page": null,
+      "source_page": 219,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২৯৭, x2 - 5x + 6 < 0 হলে-\nক) 2<x<3        খ) -3<xK<-2\nগ) x<2         ঘ) x<3\nউত্তর: ক\nব্যাখ্যা\n\n5g উর <0)\n\nIb 262 = oie = Ebi) S (0)\n\nআচ <= Dye = 8) 0)\n\nগুণফল খণাত্মক হবে, ঘদি স-এর মান 2 ও 3-এর মাঝে থাকে।\n\nDae <x ea\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 219\n\n===== PAGE 220 =====\n৩৫তম বিসিএস",
       "id": "macr_0289",
@@ -7098,7 +7152,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -7138,7 +7193,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "দেওয়া আছে, x ৯% এবং Zz AUNT (z € 0)\n\nঅসমতার উভয় পক্ষকে খণাত্মক সংখ্যা দ্বারা গুণ করলে চিহ্ন উল্টে যায়।\nx>y\n\nবা, XZ < yz [উভয় পক্ষকে z Ale গুণ করে]\n\nউদাহরণ: x = 3, y= 2, ৪ --1 হলে xz = -3 এবং yz =-2; -3 < -2\n\n72202",
       "question_text_raw": "স৯% এবং € «0 হলে নিচের কোনটি সঠিক?",
-      "source_page": null,
+      "source_page": 220,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "২৯৯. স৯% এবং € «0 হলে নিচের কোনটি সঠিক?\nক) xz>yz        খ) ৮৯০\nZ  Z\nNi 2.1% 4        ঘ) xz<yz\nx sy\nউত্তর: ঘ\nব্যাখ্যা\n\nদেওয়া আছে, x ৯% এবং Zz AUNT (z € 0)\n\nঅসমতার উভয় পক্ষকে খণাত্মক সংখ্যা দ্বারা গুণ করলে চিহ্ন উল্টে যায়।\nx>y\n\nবা, XZ < yz [উভয় পক্ষকে z Ale গুণ করে]\n\nউদাহরণ: x = 3, y= 2, ৪ --1 হলে xz = -3 এবং yz =-2; -3 < -2\n\n72202\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 220\n\n===== PAGE 221 =====\nটপিক ২.৫ * ২৪টি প্রশ্ন\n\nসুচক ও SAN\n\n১০ম-২০তম         ২১তম-৩০তম       ৩১তম-৪8০তম       ৪১তম-৫০তম\n=                                    হজ                                      রে ভে\noft                    sft                     ১৪টি                   ef\n৪৬তম বিসিএস",
       "id": "macr_0291",
@@ -7147,7 +7202,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -7212,7 +7268,7 @@
       "answer_raw": "গ",
       "explanation_raw": "কেও) = 2\nqi, x4=2\nউভয় পক্ষকে বর্গ করে পাই,\n(x%)2 = 22\n\nবা, x%=4",
       "question_text_raw": "যদি 4/(x3) = 2 হয়, তাহলে সে =?",
-      "source_page": null,
+      "source_page": 222,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৩০২. যদি 4/(x3) = 2 হয়, তাহলে সে =?\nক) 8              খ) 16\nগ) 4                    ঘ) 64\nউত্তর: গ\n\nব্যাখ্যা\nকেও) = 2\nqi, x4=2\nউভয় পক্ষকে বর্গ করে পাই,\n(x%)2 = 22\n\nবা, x%=4\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 222\n\n===== PAGE 223 =====\n৪৩তম বিসিএস",
       "id": "macr_0294",
@@ -7221,7 +7277,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -7281,7 +7338,7 @@
       "answer_raw": "গ",
       "explanation_raw": "XyX = সু x x#=x”\n\nভান পক্ষ = (সখ), (x%)* = x82\nতে,\n\nXxX = x3x2\n\nবা, xVx = = [ভিত্তি সমান হলে সুচক সমান]\nবা, x= 4 [উভয় পক্ষকে x BA ভাগ করে]\n\n92\n০5৪\n4",
       "question_text_raw": "KK = (Xx)* হলে, সু এর মান কতঃ 3 4",
-      "source_page": null,
+      "source_page": 224,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৩০৫. KK = (Xx)* হলে, সু এর মান কতঃ\n3           4\nক) 2         খু) =\n) 2          ) 5\nগ) 2        ঘ) 2\n) mn        ) নর\nউত্তর: গ\nব্যাখ্যা\n\nXyX = সু x x#=x”\n\nভান পক্ষ = (সখ), (x%)* = x82\nতে,\n\nXxX = x3x2\n\nবা, xVx = = [ভিত্তি সমান হলে সুচক সমান]\nবা, x= 4 [উভয় পক্ষকে x BA ভাগ করে]\n\n92\n০5৪\n4\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 224\n\n===== PAGE 225 =====\n৩৯তম বিশেষ বিসিএস",
       "id": "macr_0297",
@@ -7290,7 +7347,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -7609,7 +7667,7 @@
       "answer_raw": "গ",
       "explanation_raw": "(3x 15)4\n= (15)!\n=(15%)4\n=152\n=225",
       "question_text_raw": "৩১৯, (3.5)4- এর মান কতঃ",
-      "source_page": null,
+      "source_page": 232,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৩১৯, (3.5)4- এর মান কতঃ\nক) 30             খ) 60\nগ) 225                ঘ) 15\n\nউত্তর: গ\n\nব্যাখ্যা\n\n(3x 15)4\n= (15)!\n=(15%)4\n=152\n=225\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 232\n\n===== PAGE 233 =====\n২৬তম বিসিএস",
       "id": "macr_0311",
@@ -7618,7 +7676,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -7707,7 +7766,7 @@
       "answer_raw": "গ",
       "explanation_raw": "[২-৩(২-৩)খ১\n\n২৩০১,\n\n-[২-৩৯(-১)]৯[কারণ (-১)৯--৯-৯]\n-[২+৩]-১\n\n-৫-১\n\nae\n¢",
       "question_text_raw": "[২_ ৩(২- ৩). এর মান BS?",
-      "source_page": null,
+      "source_page": 234,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৩২৩. [২_ ৩(২- ৩). এর মান BS?\nক) ৫              খ) -¢\nগ) =           ঘ) -\nউত্তর: গ\n\nব্যাখ্যা\n\n[২-৩(২-৩)খ১\n\n২৩০১,\n\n-[২-৩৯(-১)]৯[কারণ (-১)৯--৯-৯]\n-[২+৩]-১\n\n-৫-১\n\nae\n¢\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 234\n\n===== PAGE 235 =====\nটপিক ২.৬ * ২১টি প্রশ্ন\n\nলগারিদম\n\n১০ম-২০তম               ২১তম-৩০তম            ৩১তম-৪০তম            ৪১তম-৫০তম\na                                         a                                         as                 [লনা\nsft                       oft                       oft                       ১১টি\n\n&০তম, ৪৭তম বিসিএস",
       "id": "macr_0315",
@@ -7716,7 +7775,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -7781,7 +7841,7 @@
       "answer_raw": "F",
       "explanation_raw": "19810 = -3\nবা, x = 1073 [লগারিদমের সংজ্ঞা থেকো]\n\nযার!\naya  1000\n“X=0.001",
       "question_text_raw": "যদি logy) xX =—3 হয়, তবে x এর মান কতঃ",
-      "source_page": null,
+      "source_page": 236,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৩২৬. যদি logy) xX =—3 হয়, তবে x এর মান কতঃ\n\nক) 0.1                             খ) 0.01\nগ) 0.001                          =) 0.0001\nউত্তর: F\n\nব্যাখ্যা\n19810 = -3\nবা, x = 1073 [লগারিদমের সংজ্ঞা থেকো]\n\nযার!\naya  1000\n“X=0.001\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 236\n\n===== PAGE 237 =====\n&০তম, ৪৭তম বিসিএস",
       "id": "macr_0318",
@@ -7790,7 +7850,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -7830,7 +7891,7 @@
       "answer_raw": "ক",
       "explanation_raw": "তল 8 এবং 4৪ = 8%\n\nlog_V8 x=  2\n\nবা, x = (৪):% [লগারিদমের সংজ্ঞা থেকে]\nবা, x =(8%)'%\n\na,x=8%\n\nবা, x = (23)%\n\nবা, x =25\n\n“X= 32",
       "question_text_raw": "log_ V8 x = 3% হলে x Aa মান কতঃ",
-      "source_page": null,
+      "source_page": 237,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৩২৮- log_ V8 x = 3% হলে x Aa মান কতঃ\nক) 32                                 2) 8\nগ) ও                                   ঘ) ৭৪\nউত্তর: ক\nব্যাখ্যা\n\nতল 8 এবং 4৪ = 8%\n\nlog_V8 x=  2\n\nবা, x = (৪):% [লগারিদমের সংজ্ঞা থেকে]\nবা, x =(8%)'%\n\na,x=8%\n\nবা, x = (23)%\n\nবা, x =25\n\n“X= 32\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 237\n\n===== PAGE 238 =====\n৪৫তম বিসিএস",
       "id": "macr_0320",
@@ -7839,7 +7900,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -7879,7 +7941,7 @@
       "answer_raw": "ক",
       "explanation_raw": "2198105 +1981036 _1098109\n1981052 +1981036 — logio9\n= 1023025 + 10g1036 -198109\n= logiot 2৯১৯০)\n\n_19810100\n\n= log 910?\n\n2",
       "question_text_raw": "2 19810 5 + login 36 — login 9 =?",
-      "source_page": null,
+      "source_page": 238,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "990.2 19810 5 + login 36 — login 9 =?\nক) 2                           খ) 100\nগ) 37                         ঘ) 4.6\nউত্তর: ক\n\nব্যাখ্যা\n\n2198105 +1981036 _1098109\n1981052 +1981036 — logio9\n= 1023025 + 10g1036 -198109\n= logiot 2৯১৯০)\n\n_19810100\n\n= log 910?\n\n2\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 238\n\n===== PAGE 239 =====\n8৪তম বিসিএস",
       "id": "macr_0322",
@@ -7888,7 +7950,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -7929,7 +7992,7 @@
       "answer_raw": "গ",
       "explanation_raw": "সূচক অংশ: 19823 + 19555 = logs(3 x 5) _19£215\n. 24(logs3 + 19525) = 2198215\n= 15 [সৃত্র: ৪1০৪ = M]",
       "question_text_raw": "৩৩২, 2(19823 + 19525) এর মান Po?",
-      "source_page": null,
+      "source_page": 239,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৩৩২, 2(19823 + 19525) এর মান Po?\nক) 8                         খ) 2\nগ) 15                        ঘ) 10\nউত্তর: গ\nব্যাখ্যা\n\nসূচক অংশ: 19823 + 19555 = logs(3 x 5) _19£215\n. 24(logs3 + 19525) = 2198215\n= 15 [সৃত্র: ৪1০৪ = M]\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 239\n\n===== PAGE 240 =====\n৪২তম বিশেষ বিসিএস",
       "id": "macr_0324",
@@ -7938,7 +8001,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -8116,7 +8180,7 @@
       "answer_raw": "গ",
       "explanation_raw": "log.( =)\n\n= logax? + logay? — logaz\n=3 log,x + 2 logay 1958\n০3711727273\n=3+4-3\n\n=4",
       "question_text_raw": "log.x = 1, logay = 2 এবং 1085 = 3 হলে, loga( =) এর মান কতঃ",
-      "source_page": null,
+      "source_page": 243,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৩৪০. log.x = 1, logay = 2 এবং 1085 = 3 হলে, loga( =)\n\nএর মান কতঃ\nক) 1              খ) 2\nগ) 4             ঘ) 5\n\nউত্তর: গ\n\nব্যাখ্যা\n\nlog.( =)\n\n= logax? + logay? — logaz\n=3 log,x + 2 logay 1958\n০3711727273\n=3+4-3\n\n=4\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 243\n\n===== PAGE 244 =====\n৩৪১. 19828 = কতঃ\n\nক) 4\nগ) 2\n\nব্যাখ্যা\n\n19528\n\n= log,23\n\n=3 x 19522\n\n= 3 [কারণ 19852 = 1]\n\n৩৪২.  1০৪35) এর মান-\n\n1০82035)\n-1০82(75)\n19822 5\n=-5 x 19822\n\nIl\n|\nuo\n\n৩২তম বিশেষ বিসিএস",
       "id": "macr_0332",
@@ -8125,7 +8189,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -8209,7 +8274,7 @@
       "answer_raw": "গ",
       "explanation_raw": "৩২_২৯২% ২৮ ২৮ ২২৫\n.. ২ভিত্তিক লগারিদম -109৪৩২ -1082২৫ = ¢",
       "question_text_raw": "৩২ এর ২ ভিত্তিক লগারিদম কতঃ",
-      "source_page": null,
+      "source_page": 245,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৩৪৪. ৩২ এর ২ ভিত্তিক লগারিদম কতঃ\nক) ৩              খ) ৪\nগ) ¢            ঘ) ৬\nউত্তর: গ\n\nব্যাখ্যা\n৩২_২৯২% ২৮ ২৮ ২২৫\n.. ২ভিত্তিক লগারিদম -109৪৩২ -1082২৫ = ¢\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 245\n\n===== PAGE 246 =====\nটপিক ২.৭ * ৩৮টি প্রশ্ন\nধারা ও অনুক্রম (সমান্তর, গুণোত্তর, সংখ্যা-ধারা)\n\n১০ম-২০তম      ২১তম-৩০তম     ৩১তম-৪০তম     ৪১তম-৫০তম\nmay        as                 [লনা\naig          ৯টি          ১১টি          ১৩টি\n৫০তম বিসিএস",
       "id": "macr_0336",
@@ -8218,7 +8283,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -8599,7 +8665,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "ধরি, প্রথম পদ ৪\n\nসমান্তর ধারার nn পদের যোগফল = টা x (প্রথম পদ + শেষ পদ)\nপ্রথম 5টি পদের যোগফল - Sx (a + 18)\n\nপ্রশ্নমতে,\n\n2 x (a+18)=75\n\nবা, ৪+18 530\n\n7a=12",
       "question_text_raw": "একটি সমান্তর অনুক্রমে 5ম পদটি 18 এবং প্রথম 5টি পদের যোগফল 75 হলে প্রথম পদটি কতঃ",
-      "source_page": null,
+      "source_page": 256,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৩৬০. একটি সমান্তর অনুক্রমে 5ম পদটি 18 এবং প্রথম 5টি পদের\nযোগফল 75 হলে প্রথম পদটি কতঃ\nক) 2              খ) 10\nগ) 4            ঘ) 12\nউত্তর: ঘ\nব্যাখ্যা\nধরি, প্রথম পদ ৪\n\nসমান্তর ধারার nn পদের যোগফল = টা x (প্রথম পদ + শেষ পদ)\nপ্রথম 5টি পদের যোগফল - Sx (a + 18)\n\nপ্রশ্নমতে,\n\n2 x (a+18)=75\n\nবা, ৪+18 530\n\n7a=12\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 256\n\n===== PAGE 257 =====\n৩৮তম, ১৮তম বিসিএস",
       "id": "macr_0352",
@@ -8608,7 +8674,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -8649,7 +8716,7 @@
       "answer_raw": "খ",
       "explanation_raw": "সমান্তর অনুক্রমে প্রতি পদে সাধারণ অন্তর যোগ হয়।\n\n6-OF পদ থেকে 15-তম পদ পর্যন্ত যেতে সাধারণ অন্তর যোগ হবে 15 - 6\n-9বার।\n\n.-15-তম পদ = 6-তম পদ + Od\n=52+9%x10\n=142",
       "question_text_raw": "একটি সমান্তর অনুক্রমে সাধারণ অন্তর 10 এবং 6-তম পদটি 52 হলে 15-তম পদটি -",
-      "source_page": null,
+      "source_page": 257,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৩৬২. একটি সমান্তর অনুক্রমে সাধারণ অন্তর 10 এবং 6-তম পদটি 52\nহলে 15-তম পদটি -\nক) 140            খ) 142\nগ) 148           ঘ) 150\nউত্তর: খ\nব্যাখ্যা\n\nসমান্তর অনুক্রমে প্রতি পদে সাধারণ অন্তর যোগ হয়।\n\n6-OF পদ থেকে 15-তম পদ পর্যন্ত যেতে সাধারণ অন্তর যোগ হবে 15 - 6\n-9বার।\n\n.-15-তম পদ = 6-তম পদ + Od\n=52+9%x10\n=142\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 257\n\n===== PAGE 258 =====\n৩৭তম বিসিএস",
       "id": "macr_0354",
@@ -8658,7 +8725,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -8946,7 +9014,7 @@
       "answer_raw": "খ",
       "explanation_raw": "৯ _৩২ OW = WS, ৮১ =H, ১৪৪ = ১২২\nঅর্থাৎ ৩, ৬, ৯, ১২-এর বর্গ; সংখ্যাগুলো ৩ করে বাড়ছে।\n.. পরবর্তী সংখ্যা = SES = ২২৫",
       "question_text_raw": "৯, ৩৬, bd, ১৪৪, ... এর পরবর্তী সংখ্যা কতঃ",
-      "source_page": null,
+      "source_page": 264,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৩৭৪. ৯, ৩৬, bd, ১৪৪, ... এর পরবর্তী সংখ্যা কতঃ\nক) ১৬৯            খ) ২২৫\nগ) ২৫৬           ঘ) ২৭২\nউত্তর: খ\nব্যাখ্যা\n\n৯ _৩২ OW = WS, ৮১ =H, ১৪৪ = ১২২\nঅর্থাৎ ৩, ৬, ৯, ১২-এর বর্গ; সংখ্যাগুলো ৩ করে বাড়ছে।\n.. পরবর্তী সংখ্যা = SES = ২২৫\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 264\n\n===== PAGE 265 =====\n২৪তম (বাতিলকৃত) বিসিএস",
       "id": "macr_0366",
@@ -8955,7 +9023,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -9046,7 +9115,7 @@
       "answer_raw": "গ",
       "explanation_raw": "১ থেকে ? পর্যন্ত স্বাভাবিক সংখ্যার যোগফল = ৮৯)\nএখানে n = ১০০\n\n99  9\nযোগফল = 20° 5208\n\n=@O0 * ১০১\n\n= ৫9৫০9",
       "question_text_raw": "> হতে ১০০ পর্যন্ত সংখ্যা সমূহের যোগফল কতঃ",
-      "source_page": null,
+      "source_page": 266,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৩৭৮. > হতে ১০০ পর্যন্ত সংখ্যা সমূহের যোগফল কতঃ\n\nক) ৪৯৯৯                  খ) ৫৫০১\n\nগ) ৫০৫০                  ঘ) ৫০০১\nউত্তর: গ\n\nব্যাখ্যা\n১ থেকে ? পর্যন্ত স্বাভাবিক সংখ্যার যোগফল = ৮৯)\nএখানে n = ১০০\n\n99  9\nযোগফল = 20° 5208\n\n=@O0 * ১০১\n\n= ৫9৫০9\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 266\n\n===== PAGE 267 =====\n১৭তম বিসিএস",
       "id": "macr_0370",
@@ -9055,7 +9124,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -9096,7 +9166,7 @@
       "answer_raw": "খ",
       "explanation_raw": "১ থেকে n পর্যন্ত স্বাভাবিক   সংখ্যার যোগফল = ১.\n\nএখানে n = ৯৯\n\n৯৯ X ১০০\n8\n\nযোগফল =\n= 88 x GO\n= ৪৯৫০",
       "question_text_raw": "> থেকে ৯৯ পর্যন্ত সংখ্যার যোগফল-",
-      "source_page": null,
+      "source_page": 267,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৩৮০. > থেকে ৯৯ পর্যন্ত সংখ্যার যোগফল-\nক) ৪৮৫০           খ) ৪৯৫০\nগ) ৫৭৫০          ঘ) ৫৯৫০\nউত্তর: খ\nব্যাখ্যা\n\n১ থেকে n পর্যন্ত স্বাভাবিক   সংখ্যার যোগফল = ১.\n\nএখানে n = ৯৯\n\n৯৯ X ১০০\n8\n\nযোগফল =\n= 88 x GO\n= ৪৯৫০\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 267\n\n===== PAGE 268 =====\n১২তম বিসিএস",
       "id": "macr_0372",
@@ -9105,7 +9175,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -9146,7 +9217,7 @@
       "answer_raw": "গ",
       "explanation_raw": "পরপর সংখ্যাগুলোর ব্যবধান:\n৩৩- ১৯5১৪\n৫১-_ ৩৩ -১৮\n০৩-_৫১- ২২\nব্যবধান প্রতিবার ৪ করে বাড়ছে; পরের ব্যবধান ২৬\n.- পরবর্তী সংখ্যা = ৭৩ + ২৬ 5৯৯",
       "question_text_raw": "১৯, OW, ES, ৭৩, ---। পরবর্তী সংখ্যাটি কত?",
-      "source_page": null,
+      "source_page": 268,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৩৮২. ১৯, OW, ES, ৭৩, ---। পরবর্তী সংখ্যাটি কত?\nক) ৮৫                         খ) ১২১\nগ) ৯৯                         ঘ) ৯৮\nউত্তর: গ\nব্যাখ্যা\nপরপর সংখ্যাগুলোর ব্যবধান:\n৩৩- ১৯5১৪\n৫১-_ ৩৩ -১৮\n০৩-_৫১- ২২\nব্যবধান প্রতিবার ৪ করে বাড়ছে; পরের ব্যবধান ২৬\n.- পরবর্তী সংখ্যা = ৭৩ + ২৬ 5৯৯\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 268\n\n===== PAGE 269 =====\nটপিক ২.৮ * ৭টি প্রশ্ন\n\nফাংশন, জটিল সংখ্যা ও দ্বিপদী বিস্তৃতি\n\n১০ম-২০তম         ৩১তম-৪8০তম        ৪১তম-৫&০তম\nদে                =                Es\noft                 oft                 ef\n৫০তম বিসিএস",
       "id": "macr_0374",
@@ -9155,7 +9226,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -9262,7 +9334,7 @@
       "answer_raw": "গ",
       "explanation_raw": "২85৭৪ x \\-1 5221\n\n\\-2 =2 x ৭1 21\n\n৮১৭8 X y-2 = 2j21 * ৭21\n\n=o X 2x2\n\n=4x (-1)\n\n=-4\n\n(সরাসরি \\(-8 x -2) = 16 = 4 করা ভুল; খণাত্মক সংখ্যার বর্গমূলে\nআগে? বের করতে হয়।)",
       "question_text_raw": "\\-8 x ৭2 = Fo?",
-      "source_page": null,
+      "source_page": 271,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৩৮৭. \\-8 x ৭2 = Fo?\nক) 4                       খ) 4i\nগ) -4                      ঘ) -4i\nউত্তর: গ\n\nব্যাখ্যা\n\n২85৭৪ x \\-1 5221\n\n\\-2 =2 x ৭1 21\n\n৮১৭8 X y-2 = 2j21 * ৭21\n\n=o X 2x2\n\n=4x (-1)\n\n=-4\n\n(সরাসরি \\(-8 x -2) = 16 = 4 করা ভুল; খণাত্মক সংখ্যার বর্গমূলে\nআগে? বের করতে হয়।)\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 271\n\n===== PAGE 272 =====\n৩১তম বিসিএস",
       "id": "macr_0379",
@@ -9271,7 +9343,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -9412,7 +9485,7 @@
       "answer_raw": "খ",
       "explanation_raw": "এখানে পঞ্চভুজের অন্তঃকোণগুলোর সমষ্টি জানতে চাওয়া হয়েছে।\n9 = (2n — 4) সমকোণ                    S = অন্তঃকোণগুলোর সমষ্টি\n-(২% ৫ — 8) সমকোণ         1) বাহুসংখ্যা = ¢\n_৬ সমকোণ\n\nঅর্থাৎ ৬ x 80° = ৫৪০০",
       "question_text_raw": "একটি পঞ্চভুজের সমষ্টি -",
-      "source_page": null,
+      "source_page": 276,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৩৯৩. একটি পঞ্চভুজের সমষ্টি -\nক) ৪ সমকোণ             খ) ৬ সমকোণ\nগ) ৮ সমকোণ                   ঘ) ১০ সমকোণ\nউত্তর: খ\nব্যাখ্যা\nএখানে পঞ্চভুজের অন্তঃকোণগুলোর সমষ্টি জানতে চাওয়া হয়েছে।\n9 = (2n — 4) সমকোণ                    S = অন্তঃকোণগুলোর সমষ্টি\n-(২% ৫ — 8) সমকোণ         1) বাহুসংখ্যা = ¢\n_৬ সমকোণ\n\nঅর্থাৎ ৬ x 80° = ৫৪০০\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 276\n\n===== PAGE 277 =====\n৩২তম বিশেষ, ২১তম বিসিএস",
       "id": "macr_0385",
@@ -9421,7 +9494,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -9512,7 +9586,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "চাকাটি ৬০ সেকেন্ডে ঘোরে ৯০ বার\n৯০. _ ৩.\n১2155 ৬1 wo হ\n\nচাকা ১ বার ঘুরলে ৩৬০০ ঘোরে\n\n= ¢80°",
       "question_text_raw": "একটি গাড়ির চাকা প্রতি মিনিটে ৯০ বার ঘুরে। এক সেকেন্ডে চাকাটি কত ডিগ্রি ঘুরেঃ",
-      "source_page": null,
+      "source_page": 278,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৩৯৭. একটি গাড়ির চাকা প্রতি মিনিটে ৯০ বার ঘুরে। এক সেকেন্ডে\nচাকাটি কত ডিগ্রি ঘুরেঃ\n\nক) ১৮০০            খ) ২৭০০\nগ) ৩৬০০          ঘ) ৫৪০০\nউত্তর: ঘ\nব্যাখ্যা\nচাকাটি ৬০ সেকেন্ডে ঘোরে ৯০ বার\n৯০. _ ৩.\n১2155 ৬1 wo হ\n\nচাকা ১ বার ঘুরলে ৩৬০০ ঘোরে\n\n= ¢80°\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 278\n\n===== PAGE 279 =====\n১৭তম বিসিএস",
       "id": "macr_0389",
@@ -9521,7 +9595,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -9586,7 +9661,7 @@
       "answer_raw": "গ",
       "explanation_raw": "যে চতুর্ভূজের চারটি বাহু সমান কিন্তু কোনো কোণ সমকোণ নয়, তাকে\nTAN বলে।\n\nচারটি বাহু সমান এবং প্রতিটি কোণ সমকোণ হলে সেটি বগক্ষেত্র।",
       "question_text_raw": "চারটি সমান বাহু দ্বারা সীমাবদ্ধ একটি ক্ষেত্র যার একটি কোণও সমকোণ নয়, এরূপ চিত্রকে বলা হয়-",
-      "source_page": null,
+      "source_page": 280,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৪০০. চারটি সমান বাহু দ্বারা সীমাবদ্ধ একটি ক্ষেত্র যার একটি কোণও\nসমকোণ নয়, এরূপ চিত্রকে বলা হয়-\n\nক) বর্গক্ষেত্র            খ) চতুর্ভুজ\nগ) রম্বস            ঘ) সামান্তরিক\n\nউত্তর: গ\n\nব্যাখ্যা\n\nযে চতুর্ভূজের চারটি বাহু সমান কিন্তু কোনো কোণ সমকোণ নয়, তাকে\nTAN বলে।\n\nচারটি বাহু সমান এবং প্রতিটি কোণ সমকোণ হলে সেটি বগক্ষেত্র।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 280\n\n===== PAGE 281 =====\n১২তম বিসিএস",
       "id": "macr_0392",
@@ -9595,7 +9670,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -9934,7 +10010,7 @@
       "answer_raw": "গ",
       "explanation_raw": "280,\n\nZC = 180° - (40° + 70°)\n\n=70°\n\n2200,\n\nদুটি কোণ সমান হলে তাদের বিপরীত বাহু দুটিও সমান হয়।\n.” ব্রিভুজটি সমদ্বিবাহু",
       "question_text_raw": "AABC এ ZA = 40°, ZB = 70° হলে, AABC কি ধরনের ত্রিভুজ?",
-      "source_page": null,
+      "source_page": 293,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৪১৪. AABC এ ZA = 40°, ZB = 70° হলে, AABC কি ধরনের\nত্রিভুজ?\nক) সমকোণী                     খ) স্থুলকোণী\nগ) সমদ্বিবাহু                     ঘ) WIR\nউত্তর: গ\n\nব্যাখ্যা\n\n280,\n\nZC = 180° - (40° + 70°)\n\n=70°\n\n2200,\n\nদুটি কোণ সমান হলে তাদের বিপরীত বাহু দুটিও সমান হয়।\n.” ব্রিভুজটি সমদ্বিবাহু\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 293\n\n===== PAGE 294 =====\n৩৪তম বিসিএস",
       "id": "macr_0406",
@@ -9943,7 +10019,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -10034,7 +10111,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "ত্রিভুজের প্রতিটি শীর্ষে, অন্তঃস্থ কোণ + বহিঃস্থ কোণ = ১৮০০\n... তিনটি শীর্ষে মোট = ৩ x ১৮০০ = ৫৪০০\nত্রিভুজের তিনটি অন্তঃস্থ কোণের সমষ্টি = ১৮০০\n\n“তিনটি বহিঃস্থ কোণের সমষ্টি = ৫৪০০-_ ১৮০০\n\n= ৩৬০০",
       "question_text_raw": "কোনো ত্রিভুজের তিনটি বাহুকে বর্ধিত করলে উৎপন্ন বহিঃস্থকোণ তিনটির সমষ্টি কতঃ",
-      "source_page": null,
+      "source_page": 296,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৪১৮. কোনো ত্রিভুজের তিনটি বাহুকে বর্ধিত করলে উৎপন্ন বহিঃস্থকোণ\nতিনটির সমষ্টি কতঃ\nক) ১৮০০            খ) ১৫০০\nগ) ২৭০০          ঘ) ৩৬০৭\nউত্তর: ঘ\n\nব্যাখ্যা\n\nত্রিভুজের প্রতিটি শীর্ষে, অন্তঃস্থ কোণ + বহিঃস্থ কোণ = ১৮০০\n... তিনটি শীর্ষে মোট = ৩ x ১৮০০ = ৫৪০০\nত্রিভুজের তিনটি অন্তঃস্থ কোণের সমষ্টি = ১৮০০\n\n“তিনটি বহিঃস্থ কোণের সমষ্টি = ৫৪০০-_ ১৮০০\n\n= ৩৬০০\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 296\n\n===== PAGE 297 =====\n৩০তম বিসিএস",
       "id": "macr_0410",
@@ -10043,7 +10120,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -10083,7 +10161,7 @@
       "answer_raw": "খ",
       "explanation_raw": "সমকোণী LASTS, অতিভুজ২- লম্ব২+ ভূমি২\n\nখ অপশনে: ৩২+৪২-৯+১৬ _ ২৫ _ ER\n\n৩ :৪ :€ অনুপাতে সমকোণী ত্রিভুজ আঁকা সম্ভব।\nঅন্য অপশনে: ৪২+ ৫২- ৪১7 ৬২ ৩২+ ৪২৭ AG x ৬২\n১২: ৮: ৪ অনুপাতে ব্রিভুজই হয় না, কারণ b+ ৪ _ ১২",
       "question_text_raw": "কোন ত্রিভুজের বাহুগুলোর অনুপাত নিচের কোনটি হলে একটি সমকোণী ত্রিভুজ অহন সম্ভব হবেঃ",
-      "source_page": null,
+      "source_page": 297,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৪২০. কোন ত্রিভুজের বাহুগুলোর অনুপাত নিচের কোনটি হলে একটি\nসমকোণী ত্রিভুজ অহন সম্ভব হবেঃ\nক) ৬:৫:৪        a) ৩:৪:৫\nগ) ১২:৮:৪        ঘ) ৬:৪:৩\nউত্তর: খ\n\nব্যাখ্যা\nসমকোণী LASTS, অতিভুজ২- লম্ব২+ ভূমি২\n\nখ অপশনে: ৩২+৪২-৯+১৬ _ ২৫ _ ER\n\n৩ :৪ :€ অনুপাতে সমকোণী ত্রিভুজ আঁকা সম্ভব।\nঅন্য অপশনে: ৪২+ ৫২- ৪১7 ৬২ ৩২+ ৪২৭ AG x ৬২\n১২: ৮: ৪ অনুপাতে ব্রিভুজই হয় না, কারণ b+ ৪ _ ১২\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 297\n\n===== PAGE 298 =====\n১৮তম বিসিএস",
       "id": "macr_0412",
@@ -10092,7 +10170,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -10407,7 +10486,7 @@
       "answer_raw": "ক",
       "explanation_raw": "কেন্দ্র থেকে জ্যা-এর উপর অঙ্কিত লম্ব জ্যা-কে সমদ্বিখগ্ডিত করে।\nধরি, জ্যা-এর অর্ধেক = x সেমি\n\nপিথাগোরাসের উপপাদ্য অনুযায়ী,\n\nএ+ ৫২_ ১৩২\n\nবা, X8= ১৬৯ - ২৫\n\nবা, x8 = ১৪৪\n\nশুন ১২\n\n. জ্যা-এর দৈর্ঘ্য = ২* SR = ২৪ সেমি",
       "question_text_raw": "১৩ সেমি ব্যাসার্ধের বৃত্তের কেন্দ্র হতে ৫ সেমি দুরত্বে অবস্থিত জ্যা-এর দৈর্ঘ্য-",
-      "source_page": null,
+      "source_page": 309,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "800. ১৩ সেমি ব্যাসার্ধের বৃত্তের কেন্দ্র হতে ৫ সেমি দুরত্বে অবস্থিত\nজ্যা-এর দৈর্ঘ্য-\nক) ২৪ সেমি          খ) ১৮ সেমি\nগ) ১৬ সেমি         ঘ) ১২ সেমি\nউত্তর: ক\n\nব্যাখ্যা\n\nকেন্দ্র থেকে জ্যা-এর উপর অঙ্কিত লম্ব জ্যা-কে সমদ্বিখগ্ডিত করে।\nধরি, জ্যা-এর অর্ধেক = x সেমি\n\nপিথাগোরাসের উপপাদ্য অনুযায়ী,\n\nএ+ ৫২_ ১৩২\n\nবা, X8= ১৬৯ - ২৫\n\nবা, x8 = ১৪৪\n\nশুন ১২\n\n. জ্যা-এর দৈর্ঘ্য = ২* SR = ২৪ সেমি\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 309\n\n===== PAGE 310 =====\n২৬তম, ১৬তম বিসিএস",
       "id": "macr_0425",
@@ -10416,7 +10495,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -10582,7 +10662,7 @@
       "answer_raw": "খ",
       "explanation_raw": "চৌবাচ্চার আয়তন = দৈর্ঘ্য x প্রস্থ x উচ্চতা\n২৩ * ৪ * ¢ ঘনমিটার\n_৬০ ঘনমিটার\n\nআমরা জানি, ১ ঘনমিটার = ১০০০ লিটার\n©. ৬০ ঘনমিটার = Go x ১০০০ লিটার\n_৬০০০০ লিটার",
       "question_text_raw": "একটি চৌবাচ্চার দৈর্ঘ্য, প্রস্থ ও উচ্চতা যথাক্রমে ৩ মিটার, ৪ মিটার ও @ মিটার হলে, এতে কত লিটার বিশুদ্ধ পানি ধরবে?",
-      "source_page": null,
+      "source_page": 315,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৪৪০. একটি চৌবাচ্চার দৈর্ঘ্য, প্রস্থ ও উচ্চতা যথাক্রমে ৩ মিটার, ৪\nমিটার ও @ মিটার হলে, এতে কত লিটার বিশুদ্ধ পানি ধরবে?\n\nক) ৬০০০০০         খ) ৬০০০০\nগ) ৬০০০          ঘ) ৬০০\nউত্তর: খ\nব্যাখ্যা\nচৌবাচ্চার আয়তন = দৈর্ঘ্য x প্রস্থ x উচ্চতা\n২৩ * ৪ * ¢ ঘনমিটার\n_৬০ ঘনমিটার\n\nআমরা জানি, ১ ঘনমিটার = ১০০০ লিটার\n©. ৬০ ঘনমিটার = Go x ১০০০ লিটার\n_৬০০০০ লিটার\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 315\n\n===== PAGE 316 =====\n৪৭তম বিসিএস",
       "id": "macr_0432",
@@ -10591,7 +10671,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -10656,7 +10737,7 @@
       "answer_raw": "খ",
       "explanation_raw": "তলের ক্ষেত্রফল,                               A = সমগ্র তলের ক্ষেত্রফল\nA=2nr(r +h)                  15 ব্যাসার্ধ 5 ২ সে.মি.\nহিরা           11 _ উচ্চতা - ৬ সে.মি.\n=8nxt\n= oan বর্গ সে.মি.\n\nসমগ্র তল = বন্রতল (২717) + দুই প্রান্তের দুটি বৃত্ত (arr’)",
       "question_text_raw": "একটি সিলিন্ডারের বৃত্তীয় তলের ব্যাসার্ধ ২ সে.মি. এবং উচ্চতা ৬ সে.মি. হলে, Bala তলগুলির মোট ক্ষেত্রফল কতঃ",
-      "source_page": null,
+      "source_page": 317,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৪৪৩. একটি সিলিন্ডারের বৃত্তীয় তলের ব্যাসার্ধ ২ সে.মি. এবং উচ্চতা ৬\nসে.মি. হলে, Bala তলগুলির মোট ক্ষেত্রফল কতঃ\n\nক) ১৬া বর্গ সে.মি.                খ) তথা বর্গ সে.মি.\nগ) ৩৬া বর্গ সে.মি.               ঘ) ৪৮া বর্গ সে.মি.\nউত্তর: খ\n\nব্যাখ্যা\nতলের ক্ষেত্রফল,                               A = সমগ্র তলের ক্ষেত্রফল\nA=2nr(r +h)                  15 ব্যাসার্ধ 5 ২ সে.মি.\nহিরা           11 _ উচ্চতা - ৬ সে.মি.\n=8nxt\n= oan বর্গ সে.মি.\n\nসমগ্র তল = বন্রতল (২717) + দুই প্রান্তের দুটি বৃত্ত (arr’)\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 317\n\n===== PAGE 318 =====\n৪৬তম বিসিএস",
       "id": "macr_0435",
@@ -10665,7 +10746,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -11227,7 +11309,7 @@
       "answer_raw": "খ",
       "explanation_raw": "এখানে, 202 + 212 400 + 441 841\nএবং 292 = 841\nএ, 202+ 212 = 292\nঅর্থাৎ ব্রিভুজটি সমকোণী; এর AX ও ভূমি 20m ও 21m\n“. ক্ষেত্রফল = >  x ভুমি x Fe\n= > x 21x20\n\n= 210 m?",
       "question_text_raw": "একটি ত্রিভুজাকৃতি মাঠের বাহুগুলোর দৈর্ঘ্য যথাক্রমে 20m, 21m এবং 29m হলে এর ক্ষেত্রফল কত?",
-      "source_page": null,
+      "source_page": 339,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৪৬৬. একটি ত্রিভুজাকৃতি মাঠের বাহুগুলোর দৈর্ঘ্য যথাক্রমে 20m,\n21m এবং 29m হলে এর ক্ষেত্রফল কত?\nক) 200 m?               খ) 210 m2\nগ) 290 m2                     ঘ) 300 m2\nউত্তর: খ\nব্যাখ্যা\nএখানে, 202 + 212 400 + 441 841\nএবং 292 = 841\nএ, 202+ 212 = 292\nঅর্থাৎ ব্রিভুজটি সমকোণী; এর AX ও ভূমি 20m ও 21m\n“. ক্ষেত্রফল = >  x ভুমি x Fe\n= > x 21x20\n\n= 210 m?\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 339\n\n===== PAGE 340 =====\n৩০তম বিসিএস",
       "id": "macr_0458",
@@ -11236,7 +11318,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -11848,7 +11931,7 @@
       "answer_raw": "ক",
       "explanation_raw": "(0, 0) এবং (3, 3) বিন্দুগামী রেখার ঢাল,\nm= 3-0 =1\nমুলবিন্দুগামী সরলরেখার সমীকরণ y = mx\n2. নির্ণেয় সমীকরণ: y = x\n\nযাচাই: (3, 3) বিন্দুতে y = x সিদ্ধ হয়।",
       "question_text_raw": "(0,0) এবং (3,3) বিন্দুগামী সরলরেখার সমীকরণ কোনটিঃ",
-      "source_page": null,
+      "source_page": 363,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৪৯১. (0,0) এবং (3,3) বিন্দুগামী সরলরেখার সমীকরণ কোনটিঃ\nক) y=x            খ) y=3x\nগ) y=xt+3         ঘ) y=3x+3\nউত্তর: ক\nব্যাখ্যা\n(0, 0) এবং (3, 3) বিন্দুগামী রেখার ঢাল,\nm= 3-0 =1\nমুলবিন্দুগামী সরলরেখার সমীকরণ y = mx\n2. নির্ণেয় সমীকরণ: y = x\n\nযাচাই: (3, 3) বিন্দুতে y = x সিদ্ধ হয়।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 363\n\n===== PAGE 364 =====\n৪৫তম বিসিএস",
       "id": "macr_0483",
@@ -11857,7 +11940,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -12093,7 +12177,7 @@
       "answer_raw": "গ",
       "explanation_raw": "আমরা জানি, 99024 _ tan2A = 1\nবা, (secA + tanA)(secA _ tanA) =1\nবা, x (secA _ tanA)=1\n\n“. secA — tanA = =\n\nশর্টকাট: secA + tanA ও secA _ tanA পরস্পরের বিপরীত (গুণফল\n1); একটি = হলে অন্যটি =",
       "question_text_raw": "secA + tanA = 2 হলে secA _ tanA =?",
-      "source_page": null,
+      "source_page": 371,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৩০১. secA + tanA = 2 হলে secA _ tanA =?\nক) এ                              a) 2\n)   2                                 )   5\nগ) 2                              ঘ) 5.\n)   5                                 )    2\nউত্তর: গ\nব্যাখ্যা\n\nআমরা জানি, 99024 _ tan2A = 1\nবা, (secA + tanA)(secA _ tanA) =1\nবা, x (secA _ tanA)=1\n\n“. secA — tanA = =\n\nশর্টকাট: secA + tanA ও secA _ tanA পরস্পরের বিপরীত (গুণফল\n1); একটি = হলে অন্যটি =\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 371\n\n===== PAGE 372 =====\n৩০তম বিসিএস",
       "id": "macr_0493",
@@ -12102,7 +12186,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -12216,7 +12301,7 @@
       "answer_raw": "ক",
       "explanation_raw": "N -1 বলতে বোঝায় ব-এর সেই উপাদানগুলো, যেগুলো M-4 নেই।\nN= {1, 2}\nM = {a, b, 1, 2}\n\n[ব-এর দুটি উপাদান 1 ও 2, দুটিই M-4 আছে।\n.. বি _ঘ_[) (ফীকা সেট)",
       "question_text_raw": "যদি? = {a, b, 1, 2} এবং N= {1, 2] হয়, তবে তি -1খ এর মান কতঃ",
-      "source_page": null,
+      "source_page": 376,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৫০৬. যদি? = {a, b, 1, 2} এবং N= {1, 2] হয়, তবে তি -1খ এর\n\nমান কতঃ\n\nক)                          খ) ta, b}\n\nগ) {0}                         ঘ) {-a, -b}\n\nউত্তর:ক\n\nব্যাখ্যা\nN -1 বলতে বোঝায় ব-এর সেই উপাদানগুলো, যেগুলো M-4 নেই।\nN= {1, 2}\nM = {a, b, 1, 2}\n\n[ব-এর দুটি উপাদান 1 ও 2, দুটিই M-4 আছে।\n.. বি _ঘ_[) (ফীকা সেট)\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 376\n\n===== PAGE 377 =====\n৪৮তম বিশেষ (স্বাস্থ্য) বিসিএস",
       "id": "macr_0498",
@@ -12225,7 +12310,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -12265,7 +12351,7 @@
       "answer_raw": "ক",
       "explanation_raw": "980\n\nটির 77275রা0-716771\n\n= {1, 2, 3, 4,5, 8, 9, 10)\n\nPn Q'={1, 2, 5117 {1, 2, 3, 4, 5, 8, 9, 10}\n=i, 2s\n\nep",
       "question_text_raw": "যদি U = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, P= 11, 2, 5} এবং Q={6, 7} হয় তবে 217 0' এর মান কত?",
-      "source_page": null,
+      "source_page": 377,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৫০৮. যদি U = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, P= 11, 2, 5} এবং\nQ={6, 7} হয় তবে 217 0' এর মান কত?\n\nক) 5              খ) Q\nগ) Q'            x) P’\nউত্তর: ক\nব্যাখ্যা\n980\n\nটির 77275রা0-716771\n\n= {1, 2, 3, 4,5, 8, 9, 10)\n\nPn Q'={1, 2, 5117 {1, 2, 3, 4, 5, 8, 9, 10}\n=i, 2s\n\nep\n\nঅনন্য একাডেমি « বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 377\n\n===== PAGE 378 =====\n৪৭তম বিসিএস",
       "id": "macr_0500",
@@ -12274,7 +12360,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -12314,7 +12401,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "5ও 7 উভয় দ্বারা বিভাজ্য সংখ্যা মানে 35 (ল.সা.গু.) দ্বারা বিভাজ্য সংখ্যা |\n150-এর চেয়ে ছোট 35-এর গুণিতক: 35, 70, 105, 140\n\n4৯ = {35, 70, 105, 140}\n\nA সেটের উপাদান সংখ্যা, n = 4\n\n. ৮()-এর সদস্য সংখ্যা = 24 = 16\n\nশটকাট: কোনো৷ সেটের উপাদান সংখ্যা n হলে তার শক্তি সেট 2()-এর\nউপাদান সংখ্যা 2\"",
       "question_text_raw": "যদি A={x:x হলো 5, 7 দ্বারা বিভাজ্য এবং x € 150) হয় তবে P(A) এর সদস্য সংখ্যা কতঃ",
-      "source_page": null,
+      "source_page": 378,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৫১০. যদি A={x:x হলো 5, 7 দ্বারা বিভাজ্য এবং x € 150) হয়\nতবে P(A) এর সদস্য সংখ্যা কতঃ\nক) 8              খ) 12\nst) 14           ঘ) 16\nউত্তর: ঘ\n\nব্যাখ্যা\n\n5ও 7 উভয় দ্বারা বিভাজ্য সংখ্যা মানে 35 (ল.সা.গু.) দ্বারা বিভাজ্য সংখ্যা |\n150-এর চেয়ে ছোট 35-এর গুণিতক: 35, 70, 105, 140\n\n4৯ = {35, 70, 105, 140}\n\nA সেটের উপাদান সংখ্যা, n = 4\n\n. ৮()-এর সদস্য সংখ্যা = 24 = 16\n\nশটকাট: কোনো৷ সেটের উপাদান সংখ্যা n হলে তার শক্তি সেট 2()-এর\nউপাদান সংখ্যা 2\"\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 378\n\n===== PAGE 379 =====\n৪৫তম বিসিএস",
       "id": "macr_0502",
@@ -12323,7 +12410,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -12364,7 +12452,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "A={xEN|2<x<8}={3, 4, 5, 6, 7, 8}\n\nB= {x EN | সবিজোড় এবং x এ 9} = {1, 3, 5, 7, 9}\nAN 0 _ দুই সেটের সাধারণ উপাদান\n\n= {3, 5, 7}",
       "question_text_raw": "৫১২, A={xEN|2<x<8}, B={xeEN | সবিজোড় এবং যু এ 9] হলে, AN 3 _ কতঃ",
-      "source_page": null,
+      "source_page": 379,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৫১২, A={xEN|2<x<8}, B={xeEN | সবিজোড় এবং যু এ\n9] হলে, AN 3 _ কতঃ\nক) {3, 5, 8}        খ) {4,5, 7}\nগ) {3, 4, 5}        ঘ) {3, 5,7}\nউত্তর: ঘ\n\nব্যাখ্যা\n\nA={xEN|2<x<8}={3, 4, 5, 6, 7, 8}\n\nB= {x EN | সবিজোড় এবং x এ 9} = {1, 3, 5, 7, 9}\nAN 0 _ দুই সেটের সাধারণ উপাদান\n\n= {3, 5, 7}\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 379\n\n===== PAGE 380 =====\n৪০তম বিসিএস",
       "id": "macr_0504",
@@ -12373,7 +12461,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -12463,7 +12552,7 @@
       "answer_raw": "ক",
       "explanation_raw": "5 পর্যন্ত মৌলিক সংখ্যা: 2, 3, 5\n5, ANSI,\n\nA সেটের উপাদান সংখ্যা, n =3\n. P(A)-44 সদস্য সংখ্যা = 23 = 8\n\nশটকাট: কোনো৷ সেটের উপাদান সংখ্যা n হলে তার শক্তি সেট P(A)-aat\nউপাদান সংখ্যা 2\"",
       "question_text_raw": "A={x:x মৌলিক সংখ্যা এবং x এ 5} হলে P(A) এর সদস্য সংখ্যা কতঃ",
-      "source_page": null,
+      "source_page": 382,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৫১৭. A={x:x মৌলিক সংখ্যা এবং x এ 5} হলে P(A) এর সদস্য\nসংখ্যা কতঃ\nক) 8              খ) ও\nগ) 6            ঘ) 3\nউত্তর: ক\nব্যাখ্যা\n5 পর্যন্ত মৌলিক সংখ্যা: 2, 3, 5\n5, ANSI,\n\nA সেটের উপাদান সংখ্যা, n =3\n. P(A)-44 সদস্য সংখ্যা = 23 = 8\n\nশটকাট: কোনো৷ সেটের উপাদান সংখ্যা n হলে তার শক্তি সেট P(A)-aat\nউপাদান সংখ্যা 2\"\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 382\n\n===== PAGE 383 =====\n৩৫তম বিসিএস",
       "id": "macr_0508",
@@ -12472,7 +12561,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -12512,7 +12602,7 @@
       "answer_raw": "ক",
       "explanation_raw": "B=, অর্থাৎ ৪ সেটে কোনো উপাদান নেই।\nAUB=A ও ৪-এর সব উপাদান নিয়ে গঠিত সেট\n_11, 2, 31 ০%\n\nনিট",
       "question_text_raw": "৩১৯, A={1, 2, 3}, B= হলে AU B= কতঃ",
-      "source_page": null,
+      "source_page": 383,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৩১৯, A={1, 2, 3}, B= হলে AU B= কতঃ\nক) {1, 2, 3}          খ) {1, 2, %)\nগ) {2, 3, O}         x) o\nউত্তর:ক\nব্যাখ্যা\n\nB=, অর্থাৎ ৪ সেটে কোনো উপাদান নেই।\nAUB=A ও ৪-এর সব উপাদান নিয়ে গঠিত সেট\n_11, 2, 31 ০%\n\nনিট\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 383\n\n===== PAGE 384 =====\n৩৩তম বিসিএস",
       "id": "macr_0510",
@@ -12521,7 +12611,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -12562,7 +12653,7 @@
       "answer_raw": "খ",
       "explanation_raw": "অপশনগুলো যাচাই করি:\n\nK=2 হলে সু = 4, যা ৪-এর চেয়ে বড় নয়\n\nস্- 3 হলে x2=9 ৯8 এবং সও 27 430৮\n\nX= 4 হলে x3 = 64, ঘা! 30-এর চেয়ে ছোট নয়\n\nK=5 হলে x3 = 125, যা 30-এর চেয়ে ছোট নয়\n\n৮৮০3",
       "question_text_raw": "সেট A = {x EN: x2 ৯8, x3 < 30) হলে x এর মান কোনটিঃ",
-      "source_page": null,
+      "source_page": 384,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৫২১. সেট A = {x EN: x2 ৯8, x3 < 30) হলে x এর মান কোনটিঃ\nক) 2           খ) 3\nগ) 4           ঘ) 5\nউত্তর: খ\n\nব্যাখ্যা\n\nঅপশনগুলো যাচাই করি:\n\nK=2 হলে সু = 4, যা ৪-এর চেয়ে বড় নয়\n\nস্- 3 হলে x2=9 ৯8 এবং সও 27 430৮\n\nX= 4 হলে x3 = 64, ঘা! 30-এর চেয়ে ছোট নয়\n\nK=5 হলে x3 = 125, যা 30-এর চেয়ে ছোট নয়\n\n৮৮০3\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ     বিক্রয়ের জন্য নয় 384\n\n===== PAGE 385 =====\n২৩তম বিসিএস",
       "id": "macr_0512",
@@ -12571,7 +12662,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -12637,7 +12729,7 @@
       "answer_raw": "গ",
       "explanation_raw": "কিছুই খেলে না ৫ জন\n\n“ অন্তত একটি খেলা খেলে = WO - ৫ -২৫ জন\n\nধরি, উভয়টিই খেলে x জন\n\nআমরা জানি,\n\nঅন্তত একটি খেলে = ফুটবল খেলে + ক্রিকেট খেলে _ Goals খেলে\n\nal, ২৫-১৮+১৪_ জু\nবা, -৩২-২৫\n৭ জন",
       "question_text_raw": "একটি ক্লাসে ৩০ জন ছাত্র আছে তাদের মধ্যে ১৮ জন ফুটবল খেলে এবং ১৪ জন ক্রিকেট খেলে এবং ৫ জন কিছুই খেলে AT | কত জন উভয়টিই খেলেঃ",
-      "source_page": null,
+      "source_page": 386,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৫২৪. একটি ক্লাসে ৩০ জন ছাত্র আছে তাদের মধ্যে ১৮ জন ফুটবল\nখেলে এবং ১৪ জন ক্রিকেট খেলে এবং ৫ জন কিছুই খেলে AT |\n\nকত জন উভয়টিই খেলেঃ\nক) ৩              খ) ৫\nগ) 4            ঘ) ৯\nউত্তর: গ\nব্যাখ্যা\n\nকিছুই খেলে না ৫ জন\n\n“ অন্তত একটি খেলা খেলে = WO - ৫ -২৫ জন\n\nধরি, উভয়টিই খেলে x জন\n\nআমরা জানি,\n\nঅন্তত একটি খেলে = ফুটবল খেলে + ক্রিকেট খেলে _ Goals খেলে\n\nal, ২৫-১৮+১৪_ জু\nবা, -৩২-২৫\n৭ জন\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 386\n\n===== PAGE 387 =====\nটপিক ৪.২ - ১৪টি প্রশ্ন\n\nবিন্যাস ও সমাবেশ\n২১তম-৩০তম         ৩১তম-৪০তম        ৪১তম-৫০তম\nBa                   I\nof                   aft                  ৬টি\n&০তম বিসিএস",
       "id": "macr_0515",
@@ -12646,7 +12738,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -12857,7 +12950,7 @@
       "answer_raw": "গ",
       "explanation_raw": "মোট সদস্য 4+6-10 জন\n\n1 জন নির্দিষ্ট পুরুষ সর্বদা থাকবেন; তাকে আগেই কমিটিতে রাখি।\nতাহলে বাকি 10- 1 = 9 জন থেকে বাছাই করতে হবে 4 - 1 -3 জন।\nবাছাইয়ের উপায় = 9C,\n\n29086132371\n3x2x1\n\n= 84",
       "question_text_raw": "COO. 4 জন মহিলা ও 6 জন পুরুষের মধ্য থেকে 4 সদস্যবিশিষ্ট একটি উপ-কমিটি গঠন করতে হবে যাতে 1 জন নির্দিষ্ট পুরুষ সর্বদাই উপস্থিত থাকেন। কত প্রকারে এ কমিটি গঠন করা যেতে পারেঃ",
-      "source_page": null,
+      "source_page": 392,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "COO. 4 জন মহিলা ও 6 জন পুরুষের মধ্য থেকে 4 সদস্যবিশিষ্ট একটি\nউপ-কমিটি গঠন করতে হবে যাতে 1 জন নির্দিষ্ট পুরুষ সর্বদাই\nউপস্থিত থাকেন। কত প্রকারে এ কমিটি গঠন করা যেতে পারেঃ\nক) 210            খ) 304\nগ) 84           ঘ) 120\n\nউত্তর: গ\n\nব্যাখ্যা\n\nমোট সদস্য 4+6-10 জন\n\n1 জন নির্দিষ্ট পুরুষ সর্বদা থাকবেন; তাকে আগেই কমিটিতে রাখি।\nতাহলে বাকি 10- 1 = 9 জন থেকে বাছাই করতে হবে 4 - 1 -3 জন।\nবাছাইয়ের উপায় = 9C,\n\n29086132371\n3x2x1\n\n= 84\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 392\n\n===== PAGE 393 =====\n৩৭তম বিসিএস",
       "id": "macr_0524",
@@ -12866,7 +12959,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -12907,7 +13001,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "2টি পুস্তক সর্বদা অন্তর্ভূক্ত থাকবে; এ দুটিকে আগেই নিয়ে রাখি।\n\nতাহলে বাকি 12 - 2 = 10টি পুস্তক থেকে বাছাই করতে হবে 5 -2 = Bid\nবাছাইয়ের উপায় = 10C,\n\n2109 ৯৮৪\n5222\n\n=120",
       "question_text_raw": "12টি পুস্তক থেকে 5টি কত প্রকারে বাছাই করা যায় যেখানে 2টি পুস্তক সর্বদাই অন্তভুক্ত থাকবেঃ",
-      "source_page": null,
+      "source_page": 393,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৫৩৫. 12টি পুস্তক থেকে 5টি কত প্রকারে বাছাই করা যায় যেখানে 2টি\nপুস্তক সর্বদাই অন্তভুক্ত থাকবেঃ\nক) 252             খ) 792\nগ) 224           ঘ) 120\nউত্তর: ঘ\n\nব্যাখ্যা\n2টি পুস্তক সর্বদা অন্তর্ভূক্ত থাকবে; এ দুটিকে আগেই নিয়ে রাখি।\n\nতাহলে বাকি 12 - 2 = 10টি পুস্তক থেকে বাছাই করতে হবে 5 -2 = Bid\nবাছাইয়ের উপায় = 10C,\n\n2109 ৯৮৪\n5222\n\n=120\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 393\n\n===== PAGE 394 =====\n৩৫তম বিসিএস",
       "id": "macr_0526",
@@ -12916,7 +13010,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -12957,7 +13052,7 @@
       "answer_raw": "ক",
       "explanation_raw": "CALCUTTA শব্দে মোট বর্ণ ৪টি; C আছে 2টি, A আছে 2টি, T UTR\n2টি।\n\nQxx2 278\nAMERICA শব্দে মোট বর্ণ 7টি; A আছে 2টি।\n\nবিন্যাস সংখ্যা = 1 = 5040 52520\n\n2!      22\nর্‌          — 5040 _\n2. নির্ণেয় গুণ   টা",
       "question_text_raw": "CALCUTTA শব্দটির বর্ণগুলোকে একত্রে নিয়ে বিন্যাস সংখ্যা AMERICA শব্দটির বর্ণগুলো৷ একত্রে নিয়ে বিন্যাস সংখ্যার কত গুণঃ",
-      "source_page": null,
+      "source_page": 394,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৫৩৭. CALCUTTA শব্দটির বর্ণগুলোকে একত্রে নিয়ে বিন্যাস সংখ্যা\nAMERICA শব্দটির বর্ণগুলো৷ একত্রে নিয়ে বিন্যাস সংখ্যার\n\nকত গুণঃ\nক) 2              খ) 3\nগ) 4             ঘ) 5\nউত্তর: ক\nব্যাখ্যা\n\nCALCUTTA শব্দে মোট বর্ণ ৪টি; C আছে 2টি, A আছে 2টি, T UTR\n2টি।\n\nQxx2 278\nAMERICA শব্দে মোট বর্ণ 7টি; A আছে 2টি।\n\nবিন্যাস সংখ্যা = 1 = 5040 52520\n\n2!      22\nর্‌          — 5040 _\n2. নির্ণেয় গুণ   টা\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 394\n\n===== PAGE 395 =====\n২৩তম বিসিএস",
       "id": "macr_0528",
@@ -12966,7 +13061,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -13076,7 +13172,7 @@
       "answer_raw": "খ",
       "explanation_raw": "মোট বল -5+10+20- 35টি\nসাদা নয় এমন বল =5 + 20 -₹25টি\n\n.. সাদা না হওয়ার সম্ভাবনা = =\n\nই\n7",
       "question_text_raw": "একটি থলিতে 5টি নীল, 10টি সাদা, 20টি কালো বল আছে। দৈব চয়নের মাধ্যমে একটি বল তুললে সেটি সাদা না হওয়ার সম্ভাবনা কত? 3 5",
-      "source_page": null,
+      "source_page": 398,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৫৪২. একটি থলিতে 5টি নীল, 10টি সাদা, 20টি কালো বল আছে। দৈব\nচয়নের মাধ্যমে একটি বল তুললে সেটি সাদা না হওয়ার সম্ভাবনা\n\nকত?\n\n3           5\nক) 22         খা) 2\n) 10          ) 7\nগ) ও.        q)\n) 5         ) 10\n\nউত্তর: খ\nব্যাখ্যা\n\nমোট বল -5+10+20- 35টি\nসাদা নয় এমন বল =5 + 20 -₹25টি\n\n.. সাদা না হওয়ার সম্ভাবনা = =\n\nই\n7\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 398\n\n===== PAGE 399 =====\nsewn বিসিএস\n৫৪৩. 29 থেকে 38 পর্যন্ত সংখ্যা হতে যে কোনো একটিকে ইচ্ছামত\n\nবেছে নিলে সেটি মৌলিক হওয়ার সম্ভাবনা কতঃ\n\nক) এ         a এ.\n) 2          ) 3\nগ) 3        gq) 4\n) 10         ) 10",
       "id": "macr_0533",
@@ -13085,7 +13181,8 @@
         "has_explanation": true,
         "detected_option_count": 2,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -13337,7 +13434,7 @@
       "answer_raw": "গ",
       "explanation_raw": "দুজন বিপরীত দিকে 4 মিটার করে যায়; তাদের দুরত্ব 4 + 4 _ ৪ মিটার\nএরপর দুজনই বামে ঘোরে | বিপরীতমুখী দুজনের A’ পরস্পর উল্টো\nআড়াআড়ি দূরত্ব = 3 + 3 =6 মিটার\n\nদুজনের সরাসরি দুরত্ব একটি সমকোণী ত্রিভুজের অতিভুজ:\n\n= \\(8? + 62)\n\n= 100\n\n= 10 মিটার",
       "question_text_raw": "Two men, starting at the same point, walk in opposite directions for 4 meters, turn left and walk another 3 meters. What is the distance between them?",
-      "source_page": null,
+      "source_page": 406,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৫৫৩. Two men, starting at the same point, walk in\nopposite directions for 4 meters, turn left and\nwalk another 3 meters. What is the distance\n\nbetween them?\n\nক) 7 meters             খ) 14 meters\n\nগ) 10 meters       ঘ) 6 meters\n\nউত্তর: গ\n\nব্যাখ্যা\n\nদুজন বিপরীত দিকে 4 মিটার করে যায়; তাদের দুরত্ব 4 + 4 _ ৪ মিটার\nএরপর দুজনই বামে ঘোরে | বিপরীতমুখী দুজনের A’ পরস্পর উল্টো\nআড়াআড়ি দূরত্ব = 3 + 3 =6 মিটার\n\nদুজনের সরাসরি দুরত্ব একটি সমকোণী ত্রিভুজের অতিভুজ:\n\n= \\(8? + 62)\n\n= 100\n\n= 10 মিটার\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 406\n\n===== PAGE 407 =====\n২৮তম বিসিএস",
       "id": "macr_0544",
@@ -13346,7 +13443,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -13387,7 +13485,7 @@
       "answer_raw": "খ",
       "explanation_raw": "‘All but 9 died’ অর্থ 9টি ছাড়া বাকি সব মারা গেছে।\n. জীবিত আছে 9টি\n\n(মার গেছে 17 _- 9 = ৪টি)",
       "question_text_raw": "A farmer had 17 hens. All but 9 died. How many live hens were left?",
-      "source_page": null,
+      "source_page": 407,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৫৫৫. A farmer had 17 hens. All but 9 died. How\n\nmany live hens were left?\n\nক) 0              খ) 9\nগ) 8            ঘ) 16\nউত্তর: খ\nব্যাখ্যা\n‘All but 9 died’ অর্থ 9টি ছাড়া বাকি সব মারা গেছে।\n. জীবিত আছে 9টি\n\n(মার গেছে 17 _- 9 = ৪টি)\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 407\n\n===== PAGE 408 =====\n৫৫৬. ১ মিটার কত ইঞ্চির সমান?\n\nক) ৩৯.৪৭\nগ) ৩৯.৩৭\n\nব্যাখ্যা\n১ ইঞ্চি = ২.৫৪ সেন্টিমিটার\n১ মিটার = ১০০ সেন্টিমিটার\n= 209 sf\n\n2.68\n= 08.109 ইঞ্চি\n\n৫৫৭. কে গণিতবিদ নন?\n\nক) ওমর খৈয়াম\nগ) ইবনে খলদুন\n\nব্যাখ্যা\n\n২৫তম বিসিএস",
       "id": "macr_0546",
@@ -13396,7 +13494,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -13483,7 +13582,7 @@
       "answer_raw": "ক",
       "explanation_raw": "৬টার সময় ঘণ্টা বাজে ৬ বার; ৬টি ধ্বনির মাঝে ফাক থাকে ৬ - 9 = afd\nCAD ফাকে সময় লাগে ৫ সেকেন্ড\n\n.. ১টি ফাঁকে সময় লাগে ১ সেকেন্ড\n\n১২টার সময় ঘণ্টা বাজে ১২ বার; ফাক থাকে ১২- ১ = ১১টি\n\n.. সময় লাগবে ১১ * 9 = 99 সেকেন্ড",
       "question_text_raw": "একটি ঘড়িতে ৬টার ঘণ্টা ধবনি ঠিক ৬টায় শুরু করে বাজতে € সেকেন্ড সময় লাগে, এ ঘড়িতে ১২ টার ঘণ্টাধ্বনি বাজতে কত সেকেন্ড সময় লাগবে? ঘণ্টাধ্বনি সমান সময় ব্যবধানে বাজে |",
-      "source_page": null,
+      "source_page": 409,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৫৫৯. একটি ঘড়িতে ৬টার ঘণ্টা ধবনি ঠিক ৬টায় শুরু করে বাজতে €\nসেকেন্ড সময় লাগে, এ ঘড়িতে ১২ টার ঘণ্টাধ্বনি বাজতে কত\nসেকেন্ড সময় লাগবে? ঘণ্টাধ্বনি সমান সময় ব্যবধানে বাজে |\nক) ১১ সেকেন্ড         খ) ১০ সেকেন্ড\nগ) ১২ সেকেন্ড          ঘ) ১০ সেকেন্ড\n\nউত্তর: ক\n\nব্যাখ্যা\n\n৬টার সময় ঘণ্টা বাজে ৬ বার; ৬টি ধ্বনির মাঝে ফাক থাকে ৬ - 9 = afd\nCAD ফাকে সময় লাগে ৫ সেকেন্ড\n\n.. ১টি ফাঁকে সময় লাগে ১ সেকেন্ড\n\n১২টার সময় ঘণ্টা বাজে ১২ বার; ফাক থাকে ১২- ১ = ১১টি\n\n.. সময় লাগবে ১১ * 9 = 99 সেকেন্ড\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 409\n\n===== PAGE 410 =====\n১৪তম বিসিএস",
       "id": "macr_0550",
@@ -13492,7 +13591,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -13533,7 +13633,7 @@
       "answer_raw": "গ",
       "explanation_raw": "১০০০ মিলিগ্রাম _ ১ গ্রাম\n\n২০৫৭৩.৪ মিলিগ্রাম = — গ্রাম = 80.0908 গ্রাম\n\n১০০০ গ্রাম = ১ কিলোগ্রাম\n\n২০.৫৭৩৪ গ্রাম = 20-6898 কিলোগ্রাম\n59০99\n\n= ০9.০২০৫৭৩৪ কিলোগ্রাম",
       "question_text_raw": "২০৫৭৩.৪ মিলিগ্রামে কত কিলোগ্রাম?",
-      "source_page": null,
+      "source_page": 410,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৫৬১. ২০৫৭৩.৪ মিলিগ্রামে কত কিলোগ্রাম?\nক) ২০৫৭৩৪         খ) ০.২০৫৭৩৪\nগ) ০,০২০৫৭৩৪       ঘ) ২০.৫৭৩৪০\nউত্তর: গ\nব্যাখ্যা\n\n১০০০ মিলিগ্রাম _ ১ গ্রাম\n\n২০৫৭৩.৪ মিলিগ্রাম = — গ্রাম = 80.0908 গ্রাম\n\n১০০০ গ্রাম = ১ কিলোগ্রাম\n\n২০.৫৭৩৪ গ্রাম = 20-6898 কিলোগ্রাম\n59০99\n\n= ০9.০২০৫৭৩৪ কিলোগ্রাম\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 410\n\n===== PAGE 411 =====\n১১তম বিসিএস",
       "id": "macr_0552",
@@ -13542,7 +13642,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
