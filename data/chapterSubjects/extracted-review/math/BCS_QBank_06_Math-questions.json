@@ -7,12 +7,7 @@
   "status": "review_required",
   "expected_question_count": 647,
   "extracted_question_count": 554,
-  "notes": [
-    "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.",
-    "OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.",
-    "Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.",
-    "Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null."
-  ],
+  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.,Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null. Math record 318: answer normalized to গ from its own OCR explanation (x=0.001); retained manual-review flag because printed answer glyph is OCR-corrupted.",
   "questions": [
     {
       "question_number": 1,
@@ -7913,7 +7908,7 @@
         "খ": "0.01",
         "গ": "0.001 =) 0.0001"
       },
-      "answer_raw": "F",
+      "answer_raw": "গ",
       "explanation_raw": "19810 = -3\nবা, x = 1073 [লগারিদমের সংজ্ঞা থেকো]\n\nযার!\naya  1000\n“X=0.001",
       "question_text_raw": "যদি logy) xX =—3 হয়, তবে x এর মান কতঃ",
       "source_page": 236,
@@ -7926,7 +7921,8 @@
         "detected_option_count": 3,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "review_note": "PSM3/PSM4 OCR-এ উত্তর অক্ষর F এসেছে; একই ব্যাখ্যায় x=0.001 পাওয়া যায়, যা গ বিকল্পের সঙ্গে মেলে। উৎস PDF-এ দৃশ্যমানভাবে পুনরায় যাচাই বাকি।"
       }
     },
     {
@@ -13829,7 +13825,7 @@
     "records_missing_page": 0,
     "records_missing_question_text": 9,
     "records_missing_exam_history": 39,
-    "records_with_invalid_answer": 2,
+    "records_with_invalid_answer": 1,
     "records_without_four_detected_options": 127,
     "records_missing_explanation": 65,
     "status": "review_required"
