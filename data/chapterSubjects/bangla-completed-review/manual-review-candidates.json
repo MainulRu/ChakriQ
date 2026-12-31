@@ -80,6 +80,17 @@
         "answerExact": true,
         "pdfAnswer": "A",
         "canonicalAnswer": "A"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": true,
+          "sameAnswerLetter": true
+        },
+        "evidence": "Answer and exam number agree, but one or more options differ and must be checked.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -151,6 +162,17 @@
         "answerExact": false,
         "pdfAnswer": "D",
         "canonicalAnswer": "B"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": true,
+          "sameAnswerLetter": false
+        },
+        "evidence": "Source and canonical answer letters differ or source answer is missing.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -222,6 +244,17 @@
         "answerExact": true,
         "pdfAnswer": "D",
         "canonicalAnswer": "D"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": true,
+          "sameAnswerLetter": true
+        },
+        "evidence": "Answer and exam number agree, but one or more options differ and must be checked.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -293,6 +326,17 @@
         "answerExact": true,
         "pdfAnswer": "B",
         "canonicalAnswer": "B"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": true,
+          "sameAnswerLetter": true
+        },
+        "evidence": "Answer and exam number agree, but one or more options differ and must be checked.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -364,6 +408,17 @@
         "answerExact": true,
         "pdfAnswer": "C",
         "canonicalAnswer": "C"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": true,
+          "sameAnswerLetter": true
+        },
+        "evidence": "Answer and exam number agree, but one or more options differ and must be checked.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -435,6 +490,17 @@
         "answerExact": true,
         "pdfAnswer": "B",
         "canonicalAnswer": "B"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": true,
+          "sameAnswerLetter": true
+        },
+        "evidence": "Answer and exam number agree, but one or more options differ and must be checked.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -506,6 +572,17 @@
         "answerExact": true,
         "pdfAnswer": "C",
         "canonicalAnswer": "C"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": true,
+          "sameAnswerLetter": true
+        },
+        "evidence": "Answer and exam number agree, but one or more options differ and must be checked.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -577,6 +654,17 @@
         "answerExact": true,
         "pdfAnswer": "C",
         "canonicalAnswer": "C"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": true,
+          "sameAnswerLetter": true
+        },
+        "evidence": "Answer and exam number agree, but one or more options differ and must be checked.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -648,6 +736,17 @@
         "answerExact": false,
         "pdfAnswer": "A",
         "canonicalAnswer": "D"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": true,
+          "sameAnswerLetter": false
+        },
+        "evidence": "Source and canonical answer letters differ or source answer is missing.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -719,6 +818,17 @@
         "answerExact": true,
         "pdfAnswer": "A",
         "canonicalAnswer": "A"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": true,
+          "sameAnswerLetter": true
+        },
+        "evidence": "Answer and exam number agree, but one or more options differ and must be checked.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -790,6 +900,17 @@
         "answerExact": true,
         "pdfAnswer": "D",
         "canonicalAnswer": "D"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": true,
+          "sameAnswerLetter": true
+        },
+        "evidence": "Answer and exam number agree, but one or more options differ and must be checked.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -861,6 +982,17 @@
         "answerExact": true,
         "pdfAnswer": "C",
         "canonicalAnswer": "C"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": true,
+          "sameAnswerLetter": true
+        },
+        "evidence": "Answer and exam number agree, but one or more options differ and must be checked.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -932,6 +1064,17 @@
         "answerExact": true,
         "pdfAnswer": "D",
         "canonicalAnswer": "D"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": true,
+          "sameAnswerLetter": true
+        },
+        "evidence": "Answer and exam number agree, but one or more options differ and must be checked.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -1003,6 +1146,17 @@
         "answerExact": true,
         "pdfAnswer": "A",
         "canonicalAnswer": "A"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": true,
+          "sameAnswerLetter": true
+        },
+        "evidence": "Answer and exam number agree, but one or more options differ and must be checked.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -1074,6 +1228,17 @@
         "answerExact": true,
         "pdfAnswer": "B",
         "canonicalAnswer": "B"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": true,
+          "sameAnswerLetter": true
+        },
+        "evidence": "Answer and exam number agree, but one or more options differ and must be checked.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -1145,6 +1310,17 @@
         "answerExact": true,
         "pdfAnswer": "A",
         "canonicalAnswer": "A"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": true,
+          "sameAnswerLetter": true
+        },
+        "evidence": "Answer and exam number agree, but one or more options differ and must be checked.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -1216,6 +1392,17 @@
         "answerExact": true,
         "pdfAnswer": "A",
         "canonicalAnswer": "A"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": true,
+          "sameAnswerLetter": true
+        },
+        "evidence": "Answer and exam number agree, but one or more options differ and must be checked.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -1287,6 +1474,17 @@
         "answerExact": false,
         "pdfAnswer": "A",
         "canonicalAnswer": "D"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": true,
+          "sameAnswerLetter": false
+        },
+        "evidence": "Source and canonical answer letters differ or source answer is missing.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -1358,6 +1556,17 @@
         "answerExact": true,
         "pdfAnswer": "A",
         "canonicalAnswer": "A"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": true,
+          "sameAnswerLetter": true
+        },
+        "evidence": "Answer and exam number agree, but one or more options differ and must be checked.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -1429,6 +1638,17 @@
         "answerExact": false,
         "pdfAnswer": "D",
         "canonicalAnswer": "C"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": false,
+          "sameAnswerLetter": false
+        },
+        "evidence": "Source and canonical answer letters differ or source answer is missing.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -1500,6 +1720,17 @@
         "answerExact": false,
         "pdfAnswer": null,
         "canonicalAnswer": "B"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": true,
+          "sameAnswerLetter": false
+        },
+        "evidence": "Source and canonical answer letters differ or source answer is missing.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -1571,6 +1802,17 @@
         "answerExact": false,
         "pdfAnswer": null,
         "canonicalAnswer": "C"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": true,
+          "sameAnswerLetter": false
+        },
+        "evidence": "Source and canonical answer letters differ or source answer is missing.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -1642,6 +1884,17 @@
         "answerExact": true,
         "pdfAnswer": "B",
         "canonicalAnswer": "B"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": true,
+          "sameAnswerLetter": true
+        },
+        "evidence": "Answer and exam number agree, but one or more options differ and must be checked.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -1713,6 +1966,17 @@
         "answerExact": false,
         "pdfAnswer": "D",
         "canonicalAnswer": "B"
+      },
+      "reviewAssessment": {
+        "recommendation": "manual_comparison_required",
+        "confidence": "not_auto_resolved",
+        "candidateIdentitySignals": {
+          "sameExamNumber": true,
+          "sameAnswerLetter": false
+        },
+        "evidence": "Source and canonical answer letters differ or source answer is missing.",
+        "reviewStatus": "pending_human",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records."
       }
     },
     {
@@ -1824,7 +2088,15 @@
             "sourceQuestionNumber": 18
           }
         }
-      ]
+      ],
+      "reviewAssessment": {
+        "recommendation": "use_candidate_matching_source_exam",
+        "confidence": "high_exam_identity",
+        "recommendedCandidateId": "q_36d04ec51f4ffd026fb2536c351e08b9fa53e5cfaa2f2847edaea7f8ceff105d",
+        "evidence": "Source exam number 29 uniquely matches candidate exam 29th BCS.",
+        "reviewStatus": "pending_human",
+        "guardrail": "Recommendation only; do not add to catalog until a human confirms the options and topic."
+      }
     },
     {
       "reviewId": "ambiguous-548",
@@ -1935,7 +2207,15 @@
             "sourceQuestionNumber": 11
           }
         }
-      ]
+      ],
+      "reviewAssessment": {
+        "recommendation": "use_candidate_matching_source_exam",
+        "confidence": "high_exam_identity",
+        "recommendedCandidateId": "q_f880d47faf13b646a51c7fc500d4cfb06c9a1c2ec62b52e75c35e45863fbba22",
+        "evidence": "Source exam number 24 uniquely matches candidate exam 24th BCS.",
+        "reviewStatus": "pending_human",
+        "guardrail": "Recommendation only; do not add to catalog until a human confirms the options and topic."
+      }
     },
     {
       "reviewId": "ambiguous-554",
@@ -2046,7 +2326,15 @@
             "sourceQuestionNumber": 11
           }
         }
-      ]
+      ],
+      "reviewAssessment": {
+        "recommendation": "use_candidate_matching_source_exam",
+        "confidence": "high_exam_identity",
+        "recommendedCandidateId": "q_6690a991efe6ca9184181bf148aee86355788cfa44eb945ddadbce0837127d4f",
+        "evidence": "Source exam number 22 uniquely matches candidate exam 22nd BCS.",
+        "reviewStatus": "pending_human",
+        "guardrail": "Recommendation only; do not add to catalog until a human confirms the options and topic."
+      }
     },
     {
       "reviewId": "ambiguous-561",
@@ -2157,7 +2445,24 @@
             "sourceQuestionNumber": 18
           }
         }
-      ]
+      ],
+      "reviewAssessment": {
+        "recommendation": "use_candidate_matching_source_exam",
+        "confidence": "high_exam_identity",
+        "recommendedCandidateId": "q_76616ec971baa1eee4c39548ee63c1defe48ba789a3e88ffbf7079c5e1422757",
+        "evidence": "Source exam number 16 uniquely matches candidate exam 16th BCS.",
+        "reviewStatus": "pending_human",
+        "guardrail": "Recommendation only; do not add to catalog until a human confirms the options and topic."
+      }
     }
-  ]
+  ],
+  "analysisUpdate": {
+    "updatedAt": "2026-12-31",
+    "method": "Compare source exam ordinal with candidate exam history; retain all cases as pending human review.",
+    "outcome": {
+      "total": 28,
+      "uniquelySuggestedAmbiguousCandidates": 4,
+      "stillPendingHuman": 28
+    }
+  }
 }
