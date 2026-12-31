@@ -243,6 +243,32 @@ export function mapUniversalQuestionForStudent(id:string,payload:any){
 }
 
 /** Keep every recorded exam appearance of a published canonical MCQ. */
+/** Expand each explicitly published exam appearance into its own exam-bank row.
+ * Keep the complete appearance list on every copy so question history remains intact.
+ * Common Questions is built separately from the unexpanded canonical rows.
+ */
+export function expandPublishedExamOccurrences(rows:any[]){
+ const expanded:any[]=[];
+ for(const row of rows){
+  const appearances=Array.isArray(row?.publishedExamAppearances)&&row.publishedExamAppearances.length
+   ?row.publishedExamAppearances
+   :(row?.publishedExam?[row.publishedExam]:[]);
+  for(const appearance of appearances){
+   if(!appearance||typeof appearance!=="object"||!String(appearance.name||"").trim())continue;
+   expanded.push({
+    ...row,
+    publishedExam:{...appearance},
+    exam:{...appearance},
+    examAppearances:(Array.isArray(row.examAppearances)?row.examAppearances:[]).map((item:any)=>({...item})),
+    publishedExamAppearances:(Array.isArray(row.publishedExamAppearances)?row.publishedExamAppearances:appearances).map((item:any)=>({...item})),
+    examCategory:String(appearance.categoryId||row.examCategory||"other"),
+    questionNumber:String(appearance.questionNumber||row.questionNumber||"")
+   });
+  }
+ }
+ return expanded;
+}
+
 /** Collapse published duplicate records that differ only by question punctuation, while preserving their exam appearances. */
 export function mergePublishedDuplicateExamHistory(rows:any[],_payloadById:Map<string,any>){
  const normalizeText=(value:any)=>String(value??"").normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
@@ -474,7 +500,7 @@ async function githubUniversalIndex(){
   if(!mapped.subjectId||!mapped.chapter||(!mapped.question&&!mapped.questionImages?.length)||!["A","B","C","D"].every(key=>mapped.options?.[key]))continue;
   byId.set(id,payload);rows.push(mapped);
  }
- const studentRows=mergePublishedDuplicateExamHistory(rows,byId);
+ const studentRows=expandPublishedExamOccurrences(rows);
  const commonRows=groupCommonPublishedQuestions(rows,byId);
  const index={dataset,statusUpdatedAt,deletionUpdatedAt,catalogFingerprint,rows:studentRows,commonRows,byId};
  cachedBcsUniversalIndex=index;
