@@ -135,69 +135,15 @@ function banglaReviewQuestionText(raw){
 }
 function renderBanglaCompletedReviewQuestionList(sourceRows,title,backFn){
  home.classList.add("view-hidden");$("#banglaIndexView")?.classList.add("view-hidden");hideOtherViews();bank.classList.remove("view-hidden");setNav("bank");
- const keyMap={"ক":"A","খ":"B","গ":"C","ঘ":"D"};
- const labelMap={A:"ক",B:"খ",C:"গ",D:"ঘ"};
- const rows=sourceRows.slice().sort((a,b)=>Number(a.question_number||0)-Number(b.question_number||0)).map(raw=>{
-  const options={};Object.entries(raw.options_detected||{}).forEach(([key,value])=>{if(keyMap[key])options[keyMap[key]]=String(value??"")});
-  const rawAnswer=String(raw.answer_raw??"").trim();
-  const examText=String(raw.exam_history_raw||"").trim();
-  const exams=examText.split(/\\s*[;|]\\s*/).map(x=>x.trim()).filter(Boolean);
-  return {id:"bangla-review-"+String(raw.question_number),number:Number(raw.question_number||0),question:banglaReviewQuestionText(raw.question_and_options_raw),options,answerKey:keyMap[rawAnswer]||"",answerRaw:rawAnswer,explanation:String(raw.explanation_raw||""),exam:examText,exams,chapter:String(raw.chapter_context||""),topic:String(raw.topic_context||""),sourcePage:raw.source_page};
+ const keys={"ক":"A","খ":"B","গ":"C","ঘ":"D"};
+ const items=sourceRows.slice().sort((a,b)=>Number(a.question_number||0)-Number(b.question_number||0)).map(raw=>{
+  const options={};Object.entries(raw.options_detected||{}).forEach(([k,v])=>{if(keys[k])options[keys[k]]=String(v??"")});
+  const exam=String(raw.exam_history_raw||"").trim();
+  return {id:"bangla-review-"+String(raw.question_number),number:Number(raw.question_number||0),subjectId:"bangla",question:banglaReviewQuestionText(raw.question_and_options_raw),options,answerKey:keys[String(raw.answer_raw||"").trim()]||"",answerRaw:String(raw.answer_raw||""),explanation:String(raw.explanation_raw||""),exam:{name:exam},examHistory:exam?[{name:exam}]:[],chapter:raw.chapter_context,topic:raw.topic_context};
  });
- const cards=rows.map(q=>{
-  const count=q.exams.length;
-  const shown=q.exams.slice(0,3);
-  const extra=Math.max(0,count-shown.length);
-  const answerText=q.answerKey?"সঠিক উত্তর: "+labelMap[q.answerKey]+" — "+String(q.options[q.answerKey]||""):"উৎসে প্রদত্ত উত্তর: "+(q.answerRaw||"উত্তর উল্লেখ নেই");
-  const optionHtml=Object.entries(q.options).map(([key,value])=>'<button class="answer-option" type="button" data-review-answer="'+key+'"><span class="option-key">'+labelMap[key]+'</span>'+formatMathHTML(value)+'</button>').join("");
-  const historyHtml='<section class="cq-exam-history"><h4>📋 যে পরীক্ষায় এসেছে:</h4>'+(shown.length?shown.map(exam=>'<div class="cq-exam-history-item">'+escapeChapterCatalogText(exam)+'</div>').join(""):'<div class="cq-exam-history-empty">পরীক্ষার তথ্য যোগ করা হয়নি</div>')+(extra?'<button class="cq-more-exams" type="button" data-review-more-exams="'+q.id+'">+ আরও '+formatOnlyOne(extra)+' টি পরীক্ষা</button>':'')+'</section>';
-  return '<article class="mcq-card cq-bank-mcq" data-review-qid="'+q.id+'"><div class="cq-mcq-top"><span class="cq-question-number">'+formatBengaliNumber(q.number)+'.</span><span class="cq-appearance-count">📌 '+formatOnlyOne(count)+' টি পরীক্ষায়</span></div><h3 class="cq-question-title">'+formatMathHTML(q.question)+'</h3><div class="cq-question-content"><div class="answer-list">'+optionHtml+'</div><button class="cq-answer-hint" type="button" data-review-answer-hint="'+q.id+'" hidden>👁️ উত্তর দেখতে চাপুন</button><div class="answer-feedback review-answer-panel"></div>'+historyHtml+'</div></article>';
- }).join("");
- bank.innerHTML='<div class="crumbs"><button id="backBanglaReviewIndex">বাংলা সূচিপত্র</button> / '+escapeChapterCatalogText(title)+'</div>'+head(escapeChapterCatalogText(title),formatBengaliNumber(rows.length)+"টি স্বতন্ত্র বাংলা প্রশ্ন")+'<label class="cq-answer-privacy"><input type="checkbox" id="cqReviewHideAnswers"><span>🙈 উত্তর লুকিয়ে পড়ুন</span><small>নিজে ভেবে উত্তর দিন, পরে মিলিয়ে নিন</small></label><div class="cq-question-stack">'+cards+'</div>';
- $("#backBanglaReviewIndex").onclick=backFn;window.scrollTo(0,0);
- let hideAnswers=false;
- bank.querySelectorAll(".cq-bank-mcq").forEach(card=>{
-  const q=rows.find(item=>item.id===card.dataset.reviewQid),panel=card.querySelector(".review-answer-panel");
-  const reveal=()=>{
-   if(!panel)return;
-   panel.className="answer-feedback show";
-   panel.innerHTML='<b>'+escapeChapterCatalogText(q.answerKey?("সঠিক উত্তর: "+labelMap[q.answerKey]+" — "+String(q.options[q.answerKey]||"")):("উৎসে প্রদত্ত উত্তর: "+(q.answerRaw||"উত্তর উল্লেখ নেই")))+'</b><div class="explanation"><b>ব্যাখ্যা:</b> '+formatMathHTML(q.explanation||"এই প্রশ্নের ব্যাখ্যা উৎসে দেওয়া হয়নি।")+'</div>';
-   if(q.answerKey)card.querySelector('[data-review-answer="'+q.answerKey+'"]')?.classList.add("correct");
-  };
-  const hide=()=>{if(panel){panel.className="answer-feedback";panel.textContent=""}card.querySelectorAll("[data-review-answer]").forEach(x=>x.classList.remove("correct","wrong","selected"))};
-  if(!hideAnswers)reveal();
-  card.querySelectorAll("[data-review-answer]").forEach(button=>button.addEventListener("click",()=>{
-   card.querySelectorAll("[data-review-answer]").forEach(x=>x.classList.remove("correct","wrong","selected"));
-   const selected=button.dataset.reviewAnswer;
-   if(hideAnswers){
-    button.classList.add("selected");
-    if(panel){panel.className="answer-feedback show";panel.textContent="আপনার উত্তর নির্বাচন করা হয়েছে। উত্তর দেখতে উপরের “উত্তর লুকিয়ে পড়ুন” বন্ধ করুন।"}
-   }else if(q.answerKey){
-    button.classList.add(selected===q.answerKey?"correct":"wrong");
-    if(selected!==q.answerKey)card.querySelector('[data-review-answer="'+q.answerKey+'"]')?.classList.add("correct");
-    reveal();
-   }else{
-    button.classList.add("selected");reveal();
-   }
-  }));
-  const more=card.querySelector("[data-review-more-exams]");
-  more?.addEventListener("click",()=>{
-   const history=more.closest(".cq-exam-history");
-   q.exams.slice(3).forEach(exam=>{const item=document.createElement("div");item.className="cq-exam-history-item";item.textContent=exam;history.insertBefore(item,more)});
-   more.remove();
-  });
- });
- $("#cqReviewHideAnswers")?.addEventListener("change",event=>{
-  hideAnswers=event.target.checked;
-  bank.querySelectorAll(".cq-bank-mcq").forEach(card=>{
-   const q=rows.find(item=>item.id===card.dataset.reviewQid);
-   card.querySelectorAll("[data-review-answer]").forEach(x=>x.classList.remove("correct","wrong","selected"));
-   const panel=card.querySelector(".review-answer-panel");
-   if(hideAnswers){if(panel){panel.className="answer-feedback";panel.textContent=""}const hint=card.querySelector("[data-review-answer-hint]");if(hint)hint.hidden=false}
-   else{const hint=card.querySelector("[data-review-answer-hint]");if(hint)hint.hidden=true;if(panel){panel.className="answer-feedback show";panel.innerHTML='<b>'+escapeChapterCatalogText(q.answerKey?("সঠিক উত্তর: "+labelMap[q.answerKey]+" — "+String(q.options[q.answerKey]||"")):("উৎসে প্রদত্ত উত্তর: "+(q.answerRaw||"উত্তর উল্লেখ নেই")))+'</b><div class="explanation"><b>ব্যাখ্যা:</b> '+formatMathHTML(q.explanation||"এই প্রশ্নের ব্যাখ্যা উৎসে দেওয়া হয়নি।")+'</div>'}if(q.answerKey)card.querySelector('[data-review-answer="'+q.answerKey+'"]')?.classList.add("correct")}
-  });
- });
+ renderBankQuestionList(items,title,backFn,false,{type:"independent-bangla"});
 }
+
 function showEnglishIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#englishIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0);}
 function chapterActionButtons(item,subjectId){
  const attrs=' data-chapter-action-id="'+escapeChapterCatalogText(item.id)+'" data-chapter-action-title="'+escapeChapterCatalogText(item.title)+'" data-chapter-action-desc="'+escapeChapterCatalogText(item.desc||"")+'" data-chapter-subject-id="'+escapeChapterCatalogText(subjectId)+'"';
@@ -400,14 +346,15 @@ function renderInstitutionExams(group){
  $("#backBankDashboard").onclick=renderSubjects;
  bank.querySelectorAll("[data-inst-exam]").forEach(b=>{const g=exams[Number(b.dataset.instExam)];b.onclick=()=>renderBankQuestionList(g.questions,g.exam.name||title,()=>renderInstitutionExams(group))});
 }
-function renderBankQuestionList(items,title,backFn=renderSubjects,showQuestionNumbers=false){
- const list=sortQuestionsByAppearance(items.slice().sort((a,b)=>String(b.exam?.date||b.exam?.year||"").localeCompare(String(a.exam?.date||a.exam?.year||""))));
+function renderBankQuestionList(items,title,backFn=renderSubjects,showQuestionNumbers=false,sourceAdapter=null){
+ const independent=!!sourceAdapter;
+ const list=independent?items:(sortQuestionsByAppearance(items.slice().sort((a,b)=>String(b.exam?.date||b.exam?.year||"").localeCompare(String(a.exam?.date||a.exam?.year||"")))));
  const optionLabels={A:"ক",B:"খ",C:"গ",D:"ঘ"};
  const readKey="chakriq-read-questions";
  let readSet=new Set();try{readSet=new Set(JSON.parse(localStorage.getItem(readKey)||"[]"))}catch(_){}
  const subjectsInList=[...new Set(list.map(q=>q.subjectId))];
  const tabs='<div class="cq-question-filters"><nav class="cq-question-subjects"><button class="active" data-qsubject="all">সব</button>'+subjectsInList.map(id=>'<button data-qsubject="'+escapeHTML(id)+'">'+escapeHTML(subjectLabels[id]||list.find(q=>q.subjectId===id)?.subjectName||id)+'</button>').join("")+'</nav><nav class="cq-read-tabs"><button class="active" data-read-filter="all">All</button><button data-read-filter="read">Read</button><button data-read-filter="unread">Unread</button></nav></div>';
- const cards=list.map((q,i)=>{const appearances=questionHistoryAppearances(q);const count=appearances.length;const shown=appearances.slice(0,3);const extra=Math.max(0,count-shown.length);return '<article class="mcq-card cq-bank-mcq" data-qid="'+escapeHTML(q.id)+'" data-subject="'+escapeHTML(q.subjectId)+'" data-read="'+(readSet.has(q.id)?"read":"unread")+'"><div class="cq-mcq-top"><span class="cq-question-number">'+formatBengaliNumber(i+1)+'.</span><span class="cq-appearance-count">📌 '+formatOnlyOne(count)+' টি পরীক্ষায়</span><button class="cq-mcq-bookmark" type="button" data-bookmark-q="'+escapeHTML(q.id)+'">☆ দাগান</button></div><h3 class="cq-question-title">'+formatMathHTML(q.question)+'</h3><div class="cq-question-content"><div class="answer-list">'+Object.entries(q.options).map(([k,v])=>'<button class="answer-option" type="button" data-answer="'+k+'"><span class="option-key">'+optionLabels[k]+'</span>'+formatMathHTML(v)+'</button>').join("")+'</div><button class="cq-answer-hint" type="button" data-answer-hint="'+escapeHTML(q.id)+'" hidden>👁️ উত্তর দেখতে চাপুন</button><div class="answer-feedback" data-feedback-for="'+escapeHTML(q.id)+'"></div><section class="cq-exam-history"><h4>📋 যে পরীক্ষায় এসেছে:</h4>'+(shown.length?shown.map((e,ei)=>'<div class="cq-exam-history-item">'+escapeHTML([displayExamName(e),displayExamYear(e),e.stage,showQuestionNumbers&&e.questionNumber?"প্রশ্ন "+e.questionNumber:""].filter(Boolean).join(' - ').replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]))+'</div>').join(""):'<div class="cq-exam-history-empty">পরীক্ষার তথ্য যোগ করা হয়নি</div>')+(extra?'<button class="cq-more-exams" type="button" data-more-exams="'+escapeHTML(q.id)+'">+ আরও '+formatOnlyOne(extra)+' টি পরীক্ষা</button>':'')+'</section></div></article>'}).join("");
+ const cards=list.map((q,i)=>{const appearances=questionHistoryAppearances(q);const count=appearances.length;const shown=appearances.slice(0,3);const extra=Math.max(0,count-shown.length);return '<article class="mcq-card cq-bank-mcq" data-qid="'+escapeHTML(q.id)+'" data-subject="'+escapeHTML(q.subjectId)+'" data-read="'+(readSet.has(q.id)?"read":"unread")+'"><div class="cq-mcq-top"><span class="cq-question-number">'+formatBengaliNumber(independent?q.number:i+1)+'.</span><span class="cq-appearance-count">📌 '+formatOnlyOne(count)+' টি পরীক্ষায়</span><button class="cq-mcq-bookmark" type="button" data-bookmark-q="'+escapeHTML(q.id)+'">☆ দাগান</button></div><h3 class="cq-question-title">'+formatMathHTML(q.question)+'</h3><div class="cq-question-content"><div class="answer-list">'+Object.entries(q.options).map(([k,v])=>'<button class="answer-option" type="button" data-answer="'+k+'"><span class="option-key">'+optionLabels[k]+'</span>'+formatMathHTML(v)+'</button>').join("")+'</div><button class="cq-answer-hint" type="button" data-answer-hint="'+escapeHTML(q.id)+'" hidden>👁️ উত্তর দেখতে চাপুন</button><div class="answer-feedback" data-feedback-for="'+escapeHTML(q.id)+'"></div><section class="cq-exam-history"><h4>📋 যে পরীক্ষায় এসেছে:</h4>'+(shown.length?shown.map((e,ei)=>'<div class="cq-exam-history-item">'+escapeHTML([displayExamName(e),displayExamYear(e),e.stage,showQuestionNumbers&&e.questionNumber?"প্রশ্ন "+e.questionNumber:""].filter(Boolean).join(' - ').replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]))+'</div>').join(""):'<div class="cq-exam-history-empty">পরীক্ষার তথ্য যোগ করা হয়নি</div>')+(extra?'<button class="cq-more-exams" type="button" data-more-exams="'+escapeHTML(q.id)+'">+ আরও '+formatOnlyOne(extra)+' টি পরীক্ষা</button>':'')+'</section></div></article>'}).join("");
  bank.innerHTML='<div class="crumbs"><button id="backBankDashboard">প্রশ্ন ব্যাংক</button> / '+escapeHTML(title)+'</div>'+head(escapeHTML(title),formatBengaliNumber(list.length)+"টি প্রকাশিত MCQ · সব অপশন খোলা আছে") + tabs + '<label class="cq-answer-privacy"><input type="checkbox" id="cqHideAnswers"><span>🙈 উত্তর লুকিয়ে পড়ুন</span><small>নিজে ভেবে উত্তর দিন, পরে মিলিয়ে নিন</small></label>' +(list.length?'<div class="cq-question-stack">'+cards+'</div>':'<div class="empty-bank">এই বিভাগে প্রশ্ন নেই।</div>');
   window.scrollTo(0,0);
  $("#backBankDashboard").onclick=backFn;
@@ -417,10 +364,11 @@ function renderBankQuestionList(items,title,backFn=renderSubjects,showQuestionNu
   if((hideAnswers&&!forceReveal)||card.__answerKeyLoading)return;
   const q=list.find(x=>x.id===card.dataset.qid),feedback=card.querySelector(".answer-feedback");
   if(!q||!feedback)return;
-  if(!cqUser){feedback.className="answer-feedback show bad";feedback.textContent="সঠিক উত্তর দেখতে আগে লগইন করুন।";return}
+  if(!independent&&!cqUser){feedback.className="answer-feedback show bad";feedback.textContent="সঠিক উত্তর দেখতে আগে লগইন করুন।";return}
   card.__answerKeyLoading=true;
   try{
-   const correct=card.__correctOption||await loadQuestionAnswerKey(q.id);card.__correctOption=correct;
+   const correct=card.__correctOption||(independent?q.answerKey:await loadQuestionAnswerKey(q.id));card.__correctOption=correct;
+   if(independent&&!correct){feedback.className="answer-feedback show";feedback.innerHTML="উৎসে প্রদত্ত উত্তর: "+escapeHTML(q.answerRaw||"উত্তর উল্লেখ নেই");return;}
    if((hideAnswers&&!forceReveal)||!card.isConnected)return;
    card.querySelectorAll("[data-answer]").forEach(x=>x.classList.remove("correct","wrong"));
    card.querySelector('[data-answer="'+correct+'"]')?.classList.add("correct");
@@ -433,7 +381,7 @@ function renderBankQuestionList(items,title,backFn=renderSubjects,showQuestionNu
  };
  privacyToggle?.addEventListener("change",()=>{hideAnswers=privacyToggle.checked;bank.querySelectorAll(".cq-bank-mcq").forEach(card=>{const hint=card.querySelector("[data-answer-hint]");if(hint)hint.hidden=!hideAnswers;if(hideAnswers)card.__hideAnswer?.();else if(card.__revealAnswer)card.__revealAnswer();else card.__revealDirectAnswer?.(card)})});
  // Unchecked mode: load answers immediately for signed-in students only.
- if(cqUser)bank.querySelectorAll(".cq-bank-mcq").forEach(card=>{card.__revealDirectAnswer=revealDirectAnswer;revealDirectAnswer(card)});
+ if(independent||cqUser)bank.querySelectorAll(".cq-bank-mcq").forEach(card=>{card.__revealDirectAnswer=revealDirectAnswer;revealDirectAnswer(card)});
  const subjectNav=bank.querySelector(".cq-question-subjects");
  if(subjectNav){
   const rail=document.createElement("div");
@@ -462,13 +410,13 @@ function renderBankQuestionList(items,title,backFn=renderSubjects,showQuestionNu
  const applyFilters=()=>{const subject=bank.querySelector("[data-qsubject].active")?.dataset.qsubject||"all",read=bank.querySelector("[data-read-filter].active")?.dataset.readFilter||"all";bank.querySelectorAll(".cq-bank-mcq").forEach(card=>{card.hidden=(subject!=="all"&&card.dataset.subject!==subject)||(read!=="all"&&card.dataset.read!==read)})};
  bank.querySelectorAll("[data-qsubject]").forEach(b=>b.onclick=()=>{bank.querySelectorAll("[data-qsubject]").forEach(x=>x.classList.toggle("active",x===b));applyFilters()});
  bank.querySelectorAll("[data-read-filter]").forEach(b=>b.onclick=()=>{bank.querySelectorAll("[data-read-filter]").forEach(x=>x.classList.toggle("active",x===b));applyFilters()});
- bank.querySelectorAll("[data-bookmark-q]").forEach(b=>{const q=list.find(x=>x.id===b.dataset.bookmarkQ);if(q){refreshBookmarkButton(q.id,b);b.onclick=()=>toggleBookmark(q,b)}});
+ bank.querySelectorAll("[data-bookmark-q]").forEach(b=>{const q=list.find(x=>x.id===b.dataset.bookmarkQ);if(q&&!independent){refreshBookmarkButton(q.id,b);b.onclick=()=>toggleBookmark(q,b)}else if(independent){b.disabled=true;b.hidden=true}});
  bank.querySelectorAll("[data-answer-hint]").forEach(b=>b.onclick=()=>{const card=b.closest(".cq-bank-mcq");if(card)revealDirectAnswer(card,true)});
  bank.querySelectorAll("[data-more-exams]").forEach(b=>b.onclick=()=>{const q=list.find(x=>x.id===b.dataset.moreExams);if(!q)return;const history=b.closest(".cq-exam-history");history.querySelectorAll(".cq-exam-history-item").forEach(x=>x.remove());history.insertAdjacentHTML("beforeend",questionHistoryAppearances(q).slice(3).map(e=>'<div class="cq-exam-history-item">'+escapeHTML([displayExamName(e),displayExamYear(e),e.stage].filter(Boolean).join(" - ").replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]))+'</div>').join(""));b.remove()});
  bank.querySelectorAll(".cq-bank-mcq [data-answer]").forEach(b=>b.onclick=async()=>{
   const card=b.closest(".cq-bank-mcq"),q=list.find(x=>x.id===card?.dataset.qid),feedback=card?.querySelector(".answer-feedback");
   if(!q||!feedback)return;
-  if(!cqUser){feedback.className="answer-feedback show bad";feedback.textContent="উত্তর যাচাই ও ইতিহাস সংরক্ষণ করতে আগে লগইন করুন।";openAuth();return}
+  if(!independent&&!cqUser){feedback.className="answer-feedback show bad";feedback.textContent="উত্তর যাচাই ও ইতিহাস সংরক্ষণ করতে আগে লগইন করুন।";openAuth();return}
   card.querySelectorAll("[data-answer]").forEach(x=>x.disabled=true);feedback.className="answer-feedback show";feedback.textContent="উত্তর যাচাই হচ্ছে…";
   const revealResult=()=>{
    const right=!!card.__answerRight,correct=card.__correctOption||"";
@@ -479,6 +427,7 @@ function renderBankQuestionList(items,title,backFn=renderSubjects,showQuestionNu
   };
   card.__hideAnswer=()=>{b.classList.remove("correct","wrong");card.querySelectorAll("[data-answer]").forEach(x=>x.classList.remove("correct","wrong"));feedback.className="answer-feedback show";feedback.textContent="আপনার উত্তর নির্বাচন করা হয়েছে। উপরের “উত্তর লুকিয়ে পড়ুন” বন্ধ করলে সঠিক উত্তর ও ব্যাখ্যা দেখা যাবে।"};
   try{
+   if(independent){card.__correctOption=q.answerKey;card.__answerRight=q.answerKey===b.dataset.answer;if(!q.answerKey){feedback.className="answer-feedback show";feedback.textContent="উৎসে প্রদত্ত উত্তর: "+(q.answerRaw||"উত্তর উল্লেখ নেই");return}revealResult();card.dataset.read="read";readSet.add(q.id);try{localStorage.setItem(readKey,JSON.stringify([...readSet]))}catch(_){}return;}
    const attemptId=newPracticeAttemptId(),attemptUid=cqUser.uid;let locallySaved=false;try{await savePendingPracticeAttempt(attemptUid,{attemptId,questionId:q.id,selectedOption:b.dataset.answer,subjectId:q.subjectId||"",chapter:q.chapter||"",createdAt:new Date().toISOString()});locallySaved=true}catch(storageError){console.warn("Local practice save unavailable:",storageError)}const idToken=await cqUser.getIdToken(),r=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/questions/check-answer",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+idToken},body:JSON.stringify({questionId:q.id,selectedOption:b.dataset.answer,attemptId})}),data=await r.json().catch(()=>({}));
    if(!r.ok||!data.success)throw Error(data.message||"উত্তর যাচাই করা যায়নি।");
    if(locallySaved)await removePendingPracticeAttempt(attemptUid,attemptId);card.__answerRight=!!data.isCorrect;card.__correctOption=data.correctOption||"";if(card.__correctOption)cqAnswerKeyCache.set(q.id,card.__correctOption);
