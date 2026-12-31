@@ -2207,7 +2207,7 @@
     },
     {
       "reviewId": "ambiguous-537",
-      "reviewStatus": "pending_human",
+      "reviewStatus": "human_confirmed",
       "reason": "multiple_canonical_candidates_for_same_question_text",
       "source": {
         "questionNumber": 537,
@@ -2320,8 +2320,16 @@
         "confidence": "high_exam_identity",
         "recommendedCandidateId": "q_36d04ec51f4ffd026fb2536c351e08b9fa53e5cfaa2f2847edaea7f8ceff105d",
         "evidence": "Source exam number 29 uniquely matches candidate exam 29th BCS.",
-        "reviewStatus": "pending_human",
-        "guardrail": "Recommendation only; do not add to catalog until a human confirms the options and topic."
+        "reviewStatus": "human_confirmed",
+        "guardrail": "Recommendation only; do not add to catalog until a human confirms the options and topic.",
+        "humanReviewHistory": [],
+        "humanReview": {
+          "decision": "confirmed",
+          "candidateId": "q_36d04ec51f4ffd026fb2536c351e08b9fa53e5cfaa2f2847edaea7f8ceff105d",
+          "note": "",
+          "reviewedBy": "mainul.ru.ac.bd@gmail.com",
+          "reviewedAt": "2026-12-31T14:59:56.263Z"
+        }
       }
     },
     {
@@ -2691,5 +2699,5 @@
       "stillPendingHuman": 28
     }
   },
-  "updatedAt": "2026-12-31T14:59:50.782Z"
+  "updatedAt": "2026-12-31T14:59:56.263Z"
 }
