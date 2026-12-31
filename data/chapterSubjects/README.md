@@ -39,3 +39,17 @@ For subjects whose chapter/topic source data has not yet been verified, keep `ca
 - The remaining six homepage subjects have source PDFs in `pdf-input/`, but their chapter/topic structures have not yet been extracted and independently verified. Keep their `catalogStatus` as `chapter-data-pending` until that work is complete.
 - Do not change the existing homepage taxonomy or populate guessed topic mappings merely to mark the work complete.
 
+## Verified Bangla canonical question mapping (2026-12-31)
+
+A conservative exact-match pass was run against the 1,021 extracted PDF question blocks and the 1,003 Bangla records in `data/bcs_db/dataset/universal_admin_questions.json`.
+
+- 79 records passed all three checks: exact normalized question text, all four option texts, and identical answer letter.
+- 24 records had an exact question-text candidate but an option and/or answer conflict; they were excluded.
+- 4 records had multiple canonical candidates; they were excluded.
+- 914 source questions had no exact normalized question-text candidate.
+- No canonical question record was edited. The 79 verified IDs are stored in this catalog's `questionMapping.questionIds` on the matching existing catalog nodes, and the row-by-row evidence is in `bangla-completed-review/canonical-topic-mapping.json`.
+- The PDF's 44 topic headings are not identical to the existing homepage taxonomy. The 79 accepted records were attached only to the closest existing node where the relationship was direct: 19 to `bn-chapter-2-1`, 52 to `bn-chapter-2-3`, and 8 to `bn-topic-1-2-1`. No other topic was force-mapped.
+- These are partial source mappings, not a claim that all 1,021 questions are imported or that the homepage topic taxonomy has been fully covered.
+
+The remaining English, general knowledge, mathematics, science, computer, mental ability, and other subject PDF contents still require page-level TOC extraction and validation. The PDFs are present in `pdf-input/`, but their chapter/topic outlines have not yet been independently verified; their catalog status must remain pending until that review is completed.
+
