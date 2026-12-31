@@ -397,42 +397,56 @@
     {
       "question_number": 16,
       "exam_history_raw": "২৬তম বিসিএস",
-      "question_and_options_raw": "",
-      "options_detected": {},
+      "question_and_options_raw": "১৮. ৪৩ থেকে ৬০ এর মধ্যে মৌলিক সংখ্যার সংখ্যা-\nক) ৫\nখ) ৩\nগ) ৭\nঘ) ৪",
+      "options_detected": {
+        "ক": "৫",
+        "খ": "৩",
+        "গ": "৭",
+        "ঘ": "৪"
+      },
       "answer_raw": "ঘ",
-      "explanation_raw": "",
-      "question_text_raw": "",
+      "explanation_raw": "৪৩ থেকে ৬০-এর মধ্যে মৌলিক সংখ্যা: ৪৩, ৪৭, ৫৩, ৫৯। মোট ৪টি।",
+      "question_text_raw": "৪৩ থেকে ৬০ এর মধ্যে মৌলিক সংখ্যার সংখ্যা-",
       "source_page": 15,
       "source_pdf": "BCS_QBank_06_Math.pdf",
-      "source_text_before_cleanup": "উত্তর: ঘ\n\n২৬তম বিসিএস",
+      "source_text_before_cleanup": "উত্তর: ঘ\n\n২৬তম বিসিএস\n[Recovery OCR PSM3 page 15]\n১৮. ৪৩ থেকে ৬০ এর মধ্যে মৌলিক সংখ্যার সংখ্যা-\nক) ৫\nখ) ৩\nগ) ৭\nঘ) ৪\nউত্তর: ঘ\nব্যাখ্যা: ৪৩ থেকে ৬০-এর মধ্যে মৌলিক সংখ্যা: ৪৩, ৪৭, ৫৩, ৫৯। মোট ৪টি।",
       "id": "macr_0016",
       "validation": {
         "has_answer": true,
-        "has_explanation": false,
-        "detected_option_count": 0,
+        "has_explanation": true,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": false,
+        "correction_note": "Reconstructed from PSM3 page 15; reordered OCR columns and normalized notation. Direct PDF visual verification pending."
+      },
+      "source_question_number": "১৮"
     },
     {
       "question_number": 17,
       "exam_history_raw": "২৬তম বিসিএস",
-      "question_and_options_raw": "",
-      "options_detected": {},
+      "question_and_options_raw": "১৯. যদি p একটি মৌলিক সংখ্যা হয় তবে √p—\nক) একটি স্বাভাবিক সংখ্যা\nখ) একটি পূর্ণ সংখ্যা\nগ) একটি মূলদ সংখ্যা\nঘ) একটি অমূলদ সংখ্যা",
+      "options_detected": {
+        "ক": "একটি স্বাভাবিক সংখ্যা",
+        "খ": "একটি পূর্ণ সংখ্যা",
+        "গ": "একটি মূলদ সংখ্যা",
+        "ঘ": "একটি অমূলদ সংখ্যা"
+      },
       "answer_raw": "ঘ",
-      "explanation_raw": "",
-      "question_text_raw": "",
-      "source_page": null,
+      "explanation_raw": "মৌলিক সংখ্যা কখনো পূর্ণবর্গ নয়। যে স্বাভাবিক সংখ্যা পূর্ণবর্গ নয়, তার বর্গমূল অমূলদ।",
+      "question_text_raw": "যদি p একটি মৌলিক সংখ্যা হয় তবে √p—",
+      "source_page": 15,
       "source_pdf": "BCS_QBank_06_Math.pdf",
-      "source_text_before_cleanup": "উত্তর: ঘ\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ   বিক্রয়ের জন্য নয় 15\n\n===== PAGE 16 =====\n২৬তম বিসিএস",
+      "source_text_before_cleanup": "উত্তর: ঘ\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ   বিক্রয়ের জন্য নয় 15\n\n===== PAGE 16 =====\n২৬তম বিসিএস\n[Recovery OCR PSM3 page 15]\n১৯. যদি p একটি মৌলিক সংখ্যা হয় তবে √p—\nক) একটি স্বাভাবিক সংখ্যা\nখ) একটি পূর্ণ সংখ্যা\nগ) একটি মূলদ সংখ্যা\nঘ) একটি অমূলদ সংখ্যা\nউত্তর: ঘ\nব্যাখ্যা: মৌলিক সংখ্যা কখনো পূর্ণবর্গ নয়। যে স্বাভাবিক সংখ্যা পূর্ণবর্গ নয়, তার বর্গমূল অমূলদ।",
       "id": "macr_0017",
       "validation": {
         "has_answer": true,
-        "has_explanation": false,
-        "detected_option_count": 0,
+        "has_explanation": true,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": false,
+        "correction_note": "Reconstructed from PSM3 page 15; reordered OCR columns and normalized notation. Direct PDF visual verification pending."
+      },
+      "source_question_number": "১৯"
     },
     {
       "question_number": 18,
@@ -13706,12 +13720,12 @@
     "extracted_records": 554,
     "pdf_cover_question_count": 563,
     "difference_from_cover": -9,
-    "records_missing_page": 55,
-    "records_missing_question_text": 23,
+    "records_missing_page": 54,
+    "records_missing_question_text": 21,
     "records_missing_exam_history": 39,
     "records_with_invalid_answer": 2,
-    "records_without_four_detected_options": 129,
-    "records_missing_explanation": 67,
+    "records_without_four_detected_options": 127,
+    "records_missing_explanation": 65,
     "status": "review_required"
   },
   "pdf_cover_count_note": "Count agrees in two OCR versions; direct visual PDF verification is still required."
