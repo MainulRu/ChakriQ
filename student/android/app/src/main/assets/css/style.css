@@ -613,3 +613,16 @@ html[data-theme="dark"] .cq-review-accordion-body{background:#1d1729}
 html[data-theme="dark"] .cq-review-accordion-chapter,html[data-theme="dark"] .cq-review-accordion-topic{background:#261d37;border-color:#493761;color:#f1eaff}
 html[data-theme="dark"] .cq-review-accordion-topic .cq-review-accordion-copy b{color:#f1eaff}
 @media(max-width:580px){.cq-review-accordion-subject-head{padding:13px}.cq-review-accordion-body{padding:0 9px 10px}.cq-review-accordion-topics{padding-left:39px}.cq-review-accordion-topic{padding:8px}}
+
+
+/* Bangla completed-review MCQ cards: match the Question Bank card layout. */
+.cq-mcq-top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.cq-mcq-top .cq-question-number{flex:0 0 auto;font-size:20px;font-weight:800;color:var(--accent,#168bd8)}
+.cq-appearance-count{display:inline-flex;align-items:center;padding:6px 10px;border-radius:24px;background:#e8f7f1;color:#07875b;font-size:12px;font-weight:700}
+.cq-mcq-bookmark{margin-left:auto;border:2px solid #e6a000;background:#fffaf0;color:#986000;border-radius:24px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700;white-space:nowrap}
+.cq-mcq-bookmark.active{background:#fff0cc;border-color:#d28b00}
+.cq-question-title{display:block;margin:0 0 18px;font-size:19px;line-height:1.55;font-weight:750;color:var(--navy)}
+.cq-question-content{padding-top:8px}
+.cq-independent-mcq .answer-option .option-key{width:32px!important;height:32px!important;min-width:32px!important;flex:0 0 32px!important;border:1.5px solid #c8d3e2!important;border-radius:50%!important;background:#fff!important;color:#334a68!important;display:inline-grid!important;place-items:center!important;font-size:14px!important;font-weight:750!important;line-height:1!important}
+html[data-theme="dark"] .cq-independent-mcq .answer-option .option-key{background:#1b162b!important;border-color:#51436f!important;color:#eeeaff!important}
+@media(max-width:700px){.cq-question-title{font-size:19px}.cq-appearance-count{font-size:12px;padding:6px 10px}.cq-mcq-bookmark{padding:6px 10px;font-size:13px}}
