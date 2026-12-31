@@ -7,11 +7,7 @@
   "status": "review_required",
   "expected_question_count": 532,
   "extracted_question_count": 523,
-  "notes": [
-    "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.",
-    "OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.",
-    "Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id."
-  ],
+  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id. Further science OCR cross-check: restored 8 exam-history labels from explicit PSM3/PSM4 page headings (records 27,61,124,125,297,346,511,512); normalized trailing OCR commas in 4 answer labels. Ambiguous headers and unresolved OCR fields remain flagged for manual PDF review.",
   "questions": [
     {
       "question_number": 1,
@@ -664,7 +660,7 @@
     },
     {
       "question_number": 27,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "১০ম বিসিএস\n২৭. পৃথিবীর ঘূর্ণনের ফলে আমর ছিটকিয়ে পড়ি না-\nক) মহাকর্ষ বলের জন্য\nখ) মাধ্যাকর্ষণ বলের জন্য\nগ) আমরা স্থির থাকার জন্য\nঘ) পৃথিবীর সঙ্গে আমাদের আবর্তনের জন্য",
       "options_detected": {
         "ক": "মহাকর্ষ বলের জন্য",
@@ -684,7 +680,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "review_notes": "PSM3 ও PSM4 OCR page 19-এ ২৭ নম্বর প্রশ্নের আগে ১০ম বিসিএস স্পষ্ট।"
       }
     },
     {
@@ -1515,7 +1512,7 @@
     },
     {
       "question_number": 61,
-      "exam_history_raw": "",
+      "exam_history_raw": "১১তম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\nরংধনু তৈরির সময় বাতাসে ভেসে থাকা পানির কণাগুলো প্রিজমের কাজ\nBA সূর্যের সাদা আলো! পানির কণায় ঢুকে প্রতিসরণ ও বিচ্ছুরণের ফলে\nসাত রঙে ভাগ হয়ে VT |\n\n১০ম বিসিএস\n৬২. যে তিনটি মুখ্য বর্ণের সমন্বয়ে অন্যান্য বর্ণ সৃষ্টি করা যায় সেগুলো\nহলো-\nক) লাল, হলুদ, নীল\nখ) লাল, কমলা, বেগুনী\nগ) হলুদ, সবুজ, নীল\nঘ) লাল, নীল, সবুজ",
       "options_detected": {
         "ক": "লাল, হলুদ, নীল",
@@ -1535,7 +1532,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "review_notes": "PSM3 ও PSM4 OCR page 36-এ ৬১ নম্বর প্রশ্নের আগে ১১তম বিসিএস স্পষ্ট।"
       }
     },
     {
@@ -3086,7 +3084,7 @@
     },
     {
       "question_number": 124,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\n\nসাধারণ ভ্রাইসেলে (WE কোষ) ABA কৌটাটি খণাত্মক তড়িদ্্ার এবং\nমাঝখানের কার্বন দণ্ডটি ধনাত্মক তড়িদ্ার হিসেবে কাজ করে | মাঝে\nআামোনিয়াম ক্লোরাইডের পেস্ট এবং ম্যাঙ্গানিজ ডাই-অক্সাইড ও কার্বন\n\nগুঁড়া থাকে | এর তড়িচ্চালক বল প্রায় ১.৫ ভোল্ট |\n১০ম বিসিএস\n১২৫. দুরের বিদ্যুৎ উৎপাদন কেন্দ্র হতে বিদ্যুৎ নিয়ে আসতে হলে\nহাইভোল্টেজ ব্যবহার করার কারণ-\n\nক) এতে বিদ্যুতের অপচয় কম হয়\nখ) এতে কমে গিয়েও প্রয়োজনীয় ভোল্টেজ বজায় থাকে\nগ) অধিক বিদ্যুৎ প্রবাহ পাওয়৷ যায়\nঘ) প্রয়োজনমতো ভোল্টেজ কমিয়ে ব্যবহার করা যায়",
       "options_detected": {
         "ক": "এতে বিদ্যুতের অপচয় কম হয়",
@@ -3106,12 +3104,13 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "review_notes": "PSM3 ও PSM4 OCR page 68-এ ১২৪ নম্বর প্রশ্নের আগে ১০ম বিসিএস স্পষ্ট।"
       }
     },
     {
       "question_number": 125,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "১০ম বিসিএস\n১২৬. বৈদ্যুতিক মটর এমন একটি যন্ত্রকৌশল, যা-\nক) তাপ শক্তিকে যান্ত্রিক শক্তিকে রূপান্তরিত করে\nখ) তাপ শক্তিকে তড়িৎ শক্তিতে রূপান্তরিত করে\nগ) Sia শক্তিকে তড়িৎ শক্তিতে রূপান্তরিত করে\nঘ) তড়িৎ শক্তিকে যান্ত্রিক শক্তিতে রূপান্তরিত করে",
       "options_detected": {
         "ক": "তাপ শক্তিকে যান্ত্রিক শক্তিকে রূপান্তরিত করে",
@@ -3131,7 +3130,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "review_notes": "PSM3 ও PSM4 OCR page 69-এ ১২৬ নম্বর প্রশ্নের আগে ১০ম বিসিএস স্পষ্ট।"
       }
     },
     {
@@ -5374,7 +5374,7 @@
         "গ": "সোডিয়াম",
         "ঘ": "পটাসিয়াম"
       },
-      "answer_raw": "গ,",
+      "answer_raw": "গ",
       "explanation_raw": "পানির ঘনত্ব ১ গ্রাম/ঘন সেমি। সোডিয়ামের ঘনত্ব প্রায় ০.৯৭ এবং\nপটাসিয়ামের ঘনত্ব প্রায় ০.৮৬ গ্রাম/ঘন সেমি; দুটিই পানির চেয়ে হালকা।\nম্যাগনেসিয়াম (9.98) ও ক্যালসিয়াম (১.৫৫) পানির চেয়ে Sat | তাই গ ও\nঘ দুটি অপশনই সঠিক।",
       "question_text_raw": "কোন ধাতু পানি অপেক্ষা হালকাঃ",
       "source_page": 114,
@@ -7414,7 +7414,7 @@
     },
     {
       "question_number": 297,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "১০ম বিসিএস\n২৯৯. জলজ উদ্ভিদ সহজে ভাসতে পারে, কারণ-\nক) এরা অনেক ছোট হয়\nখ) এদের কাণ্ডে অনেক বায়ু কুঠুরী থাকে\nগ) এরা পানিতে জন্মে\nঘ) এদের পাতা অনেক কম থাকে",
       "options_detected": {
         "ক": "এরা অনেক ছোট হয়",
@@ -7434,7 +7434,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "review_notes": "PSM3 ও PSM4 OCR page 155-এ ২৯৯ নম্বর প্রশ্নের আগে ১০ম বিসিএস স্পষ্ট।"
       }
     },
     {
@@ -7699,7 +7700,7 @@
         "গ": "ইলিশ",
         "ঘ": "হাঙ্গর"
       },
-      "answer_raw": "ক,",
+      "answer_raw": "ক",
       "explanation_raw": "শুশুক ও তিমি দুটিই পানিতে বাস করা স্তন্যপায়ী ATA | এদের ফুলকা নেই;\nফুসফুসের সাহায্যে শ্বাস নেয়, তাই শ্বাস নিতে পানির ওপরে উঠে আসে।\nঅর্থাৎ ক ও খ দুটি অপশনই সঠিক। ইলিশ ও হাঙর ফুলকা দিয়ে পানিতে\nদ্রবীভূত অক্সিজেন নেয়।",
       "question_text_raw": "কোন জলজ জীবটি বাতাসে নিশ্বাস নেয়ঃ",
       "source_page": 160,
@@ -8250,7 +8251,7 @@
         "গ": "লিভার হতে",
         "ঘ": "পিটুইটারী গ্লান্ড হতে"
       },
-      "answer_raw": "ক,",
+      "answer_raw": "ক",
       "explanation_raw": "ইনসুলিন নিঃসৃত হয় অগ্র্যাশয়ের আইলেটস অব ল্যাঙ্গারহ্যান্সের বিটা কোষ\nCATH | অগ্ন্যাশয়ের ইংরেজি নামই প্যানক্রিয়াস; তাই ক ও খ দুটি অপশন\n\nএকই অঙ্গ বোঝায় এবং দুটিই সঠিক। ইনসুলিন রক্তে গ্রুকোজের পরিমাণ\n\nনিয়ন্ত্রণ করে।",
       "question_text_raw": "ইনসুলিন নিঃসৃত হয় কোথা থেকেঃ",
       "source_page": 170,
@@ -8325,7 +8326,7 @@
         "গ": "লিভার হতে",
         "ঘ": "পিটুইটারী গ্ল্যান্ড হতে"
       },
-      "answer_raw": "ক,",
+      "answer_raw": "ক",
       "explanation_raw": "ইনসুলিন নিঃসৃত হয় অগ্র্যাশয়ের আইলেটস অব ল্যাঙ্গারহ্যান্সের বিটা কোষ\nথেকে। অগ্ন্যাশয়ের ইংরেজি নামই প্যানক্রিয়াস; তাই ক ও খ দুটি অপশন\n\nএকই অঙ্গ বোঝায় এবং দুটিই সঠিক। ইনসুলিন রক্তে গ্লুকোজের পরিমাণ\n\nনিয়ন্ত্রণ করে।",
       "question_text_raw": "ইনসুলিন নিঃসৃত হয় কোথা থেকেঃ",
       "source_page": 171,
@@ -8642,7 +8643,7 @@
     },
     {
       "question_number": 346,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "১০ম বিসিএস\n৩৪৮. আমাদের দেহকোধ রক্ত হতে গ্রহণ করে-\nক) অক্সিজেন ও গ্লুকোজ\nখ) অক্সিজেন ও রক্তের আমিষ\nগ) ইউরিয়া ও গ্লুকোজ\nঘ) এমাইনো এসিড ও কার্বন ডাইঅক্সাইড",
       "options_detected": {
         "ক": "অক্সিজেন ও গ্লুকোজ",
@@ -8662,7 +8663,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "review_notes": "PSM3 ও PSM4 OCR page 178-এ ৩৪৮ নম্বর প্রশ্নের আগে ১০ম বিসিএস স্পষ্ট।"
       }
     },
     {
@@ -12767,7 +12769,7 @@
     },
     {
       "question_number": 511,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "১০ম বিসিএস\n৫১৩. নবায়নযোগ্য শক্তি উৎসের একটি উদাহরণ হলো-\nক) পারমাণবিক জ্বালানি\nখ) গীট কয়লা\nগ) ফুয়েল সেল\nঘ) সূর্য",
       "options_detected": {
         "ক": "পারমাণবিক জ্বালানি",
@@ -12787,12 +12789,13 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "review_notes": "PSM3 ও PSM4 OCR page 261-এ ৫১৩ নম্বর প্রশ্নের আগে ১০ম বিসিএস স্পষ্ট।"
       }
     },
     {
       "question_number": 512,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\nTel নবায়নযোগ্য শক্তির উৎস; সৌরশক্তি অফুরন্ত। পারমাণবিক জ্বালানি\n(ইউরেনিয়াম) ও পিট কয়লার মজুত সীমিত, আর ফুয়েল সেল শক্তির উৎস\nনয়, শক্তি রূপান্তরের TH |\n\n১০ম বিসিএস\n৫১৪. নিচের কোনটি জীবাশ্ম জ্বালানি নয়ঃ\nক) পেট্রোলিয়াম         খ) কয়লা\nগ) প্রাকৃতিক গ্যাস       ঘ) বায়োগ্যাস",
       "options_detected": {
         "ক": "পেট্রোলিয়াম",
@@ -12812,7 +12815,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "review_notes": "PSM3 ও PSM4 OCR page 261-এ ৫১৪ নম্বর প্রশ্নের আগে ১০ম বিসিএস স্পষ্ট।"
       }
     },
     {
