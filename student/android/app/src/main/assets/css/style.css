@@ -225,6 +225,23 @@ html[data-theme="dark"] .answer-option.selected{background:#2b2144;border-color:
 
 
 /* Home chapter index — isolated styles, existing dashboard/navigation untouched */
+
+/* Chapter Practice topic actions */
+.chapter-topic-action-wrap{padding:10px 11px 12px;background:#fbfaff;border-top:1px solid #eee8f6}
+.chapter-topic-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chapter-topic-action{min-height:42px;padding:9px 10px;border:1px solid #e4dcf1;border-radius:11px;background:#fff;color:#51416f;font:inherit;font-size:12px;font-weight:700;text-align:center;cursor:pointer}
+.chapter-topic-action:active{transform:scale(.98)}
+.chapter-action-result:empty{display:none}
+.chapter-action-result{margin-top:9px}
+.chapter-action-reading,.chapter-action-empty,.chapter-action-loading{padding:11px 12px;border:1px solid #e8e1f1;border-radius:11px;background:#fff;color:#514b60;font-size:13px;line-height:1.65}
+.chapter-action-reading b{display:block;margin-bottom:5px;color:#33294b}
+.chapter-action-reading p{margin:0}
+.chapter-action-empty{text-align:center;color:#766d83}
+html[data-theme="dark"] .chapter-topic-action-wrap{background:#111e2c;border-color:#293b50}
+html[data-theme="dark"] .chapter-topic-action{background:#172638;border-color:#34485f;color:#dce8f8}
+html[data-theme="dark"] .chapter-action-reading,html[data-theme="dark"] .chapter-action-empty,html[data-theme="dark"] .chapter-action-loading{background:#172638;border-color:#34485f;color:#c6d4e5}
+html[data-theme="dark"] .chapter-action-reading b{color:#e5efff}
+@media(max-width:360px){.chapter-topic-actions{grid-template-columns:1fr}}
 .home-chapter-section{margin-top:28px}
 .home-chapter-groups{display:grid;gap:14px}
 .home-chapter-subject{overflow:hidden;border:1px solid #e7e0f4;border-radius:19px;background:#fff;box-shadow:0 7px 22px #30205b0b}
