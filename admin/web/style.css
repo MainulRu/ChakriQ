@@ -1173,3 +1173,36 @@ body.cq-filter-picker-open{overflow:hidden}
     padding: 2px 0 3px !important;
   }
 }
+
+/* Bangla source-to-canonical mapping review: additive styles, existing admin layout unchanged. */
+.bangla-review-notice{margin:14px 0 18px;padding:13px 15px;border:1px solid #bfdbfe;border-radius:12px;background:#eff6ff;color:#1e3a8a;font-size:13px;line-height:1.65}
+.bangla-review-toolbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(180px,1fr);gap:12px;margin:14px 0}
+.bangla-review-toolbar label,.bangla-review-note{display:grid;gap:6px;font-size:13px;font-weight:700;color:#334155}
+.bangla-review-card{margin:16px 0;padding:17px;border:1px solid #dce5f1;border-radius:14px;background:#fff;min-width:0;overflow-wrap:anywhere}
+.bangla-review-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.bangla-review-card-head h3{margin:7px 0 3px;font-size:17px}
+.bangla-review-card-head p,.bangla-review-source p{margin:4px 0;color:#64748b;font-size:13px;line-height:1.6}
+.bangla-review-status{flex:0 0 auto;border-radius:18px;background:#fef3c7;color:#92400e;padding:5px 10px;font-size:11px;font-weight:700}
+.bangla-review-source{padding:13px;border-radius:11px;background:#f8fafc;margin:10px 0 14px}
+.bangla-review-source>strong,.bangla-candidate-list>strong{font-size:14px;color:#172033}
+.bangla-candidate-list{display:grid;gap:12px}
+.bangla-candidate{display:block;padding:13px;border:1px solid #dce5f1;border-radius:11px;min-width:0}
+.bangla-candidate-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.bangla-candidate-head input{width:auto}
+.bangla-candidate-head span{margin-left:auto;color:#64748b;font-size:12px}
+.bangla-candidate-question{margin:10px 0;font-weight:700}
+.bangla-candidate-meta{display:flex;gap:12px;flex-wrap:wrap;color:#475569;font-size:12px}
+.bangla-candidate-meta code{overflow-wrap:anywhere}
+.bangla-review-options-head{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;color:#64748b;font-size:11px;font-weight:700}
+.bangla-review-option{display:grid;grid-template-columns:24px minmax(0,1fr) 20px minmax(0,1fr);align-items:center;gap:7px;padding:7px 0;border-top:1px solid #edf1f6;font-size:12px}
+.bangla-review-option.different{background:#fff7ed}
+.bangla-review-option.same{background:#f0fdf4}
+.bangla-review-option b{color:#1d4ed8}
+.bangla-review-arrow{text-align:center;color:#94a3b8}
+.bangla-review-evidence{padding:9px 11px;border-left:3px solid #94a3b8;background:#f8fafc;font-size:12px;line-height:1.6}
+.bangla-review-note{margin:12px 0}
+.bangla-review-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bangla-review-actions button{font-size:12px}
+.bangla-review-footnote{margin:10px 0 0;color:#64748b;font-size:11px}
+.bangla-candidate details,.bangla-review-source details{margin-top:10px;font-size:12px}
+@media(max-width:640px){.bangla-review-toolbar{grid-template-columns:minmax(0,1fr)}.bangla-review-card{padding:12px}.bangla-review-card-head{flex-direction:column}.bangla-review-status{align-self:flex-start}.bangla-review-option{grid-template-columns:20px minmax(0,1fr) 14px minmax(0,1fr);gap:4px;font-size:11px}.bangla-review-actions{display:grid;grid-template-columns:1fr}.bangla-review-actions button{width:100%}.bangla-candidate-head span{margin-left:0}}
