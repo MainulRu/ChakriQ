@@ -361,8 +361,18 @@ export function groupCommonPublishedQuestions(rows:any[],payloadById:Map<string,
 
 export function filterPublishedExamAppearances(mapped:any,publishedExams:any,sourceMetadata:any={}){
  const appearances=Array.isArray(mapped.examAppearances)?mapped.examAppearances:[];
- const selectedList=(Array.isArray(publishedExams)?publishedExams:[publishedExams]).filter((item:any)=>item&&typeof item==="object"&&String(item.name||"").trim());
  const normalize=(value:any)=>String(value??"").normalize("NFKC").trim().replace(/\s+/g," ").replace(/(\d+)(?:st|nd|rd|th)\b/gi,"$1th").toLocaleLowerCase();
+ // One MCQ must list a given exam identity only once, even if duplicate published records carry different question numbers or sets.
+ const identityFields=["name","year","stage","categoryId"];
+ const selectedList:any[]=[];
+ const selectedKeys=new Set<string>();
+ for(const item of (Array.isArray(publishedExams)?publishedExams:[publishedExams])){
+  if(!item||typeof item!=="object"||!String(item.name||"").trim())continue;
+  const key=identityFields.map(field=>normalize(item[field])).join("|");
+  if(selectedKeys.has(key))continue;
+  selectedKeys.add(key);
+  selectedList.push(item);
+ }
  const fields=["name","year","stage","set","categoryId"];
  const matches=(appearance:any,expected:any)=>!!expected&&fields.every(field=>{
   const wanted=normalize(expected[field]);
