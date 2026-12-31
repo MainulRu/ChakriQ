@@ -1,0 +1,562 @@
+{
+  "source": "BCS_QBank_02_Bangla.pdf",
+  "status": "catalog_mapping_pending",
+  "toc_claims": {
+    "chapters": 8,
+    "topics": 44,
+    "questions": 1021
+  },
+  "chapters": [
+    {
+      "chapter_number": 1,
+      "title": "প্রাচীন ও মধ্যযুগের সাহিত্য",
+      "topic_count": 3,
+      "question_count": 108,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "chapter_number": 2,
+      "title": "আধুনিক যুগ: প্রধান সাহিত্যিক (২.১–২.১০)",
+      "topic_count": 10,
+      "question_count": 167,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "chapter_number": 3,
+      "title": "আধুনিক যুগ: অন্যান্য সাহিত্যিক (৩.১–৩.৪)",
+      "topic_count": 4,
+      "question_count": 155,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "chapter_number": 4,
+      "title": "সাহিত্য বিবিধ (৪.১–৪.৪)",
+      "topic_count": 4,
+      "question_count": 134,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "chapter_number": 5,
+      "title": "ধ্বনি, বর্ণ ও বানান (৫.১–৫.৪)",
+      "topic_count": 4,
+      "question_count": 96,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "chapter_number": 6,
+      "title": "শব্দ ও শব্দভাণ্ডার (৬.১–৬.৭)",
+      "topic_count": 7,
+      "question_count": 154,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "chapter_number": 7,
+      "title": "শব্দগঠন ও পদ (৭.১–৭.৬)",
+      "topic_count": 6,
+      "question_count": 121,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "chapter_number": 8,
+      "title": "বাক্য ও ভাষা (৮.১–৮.৬)",
+      "topic_count": 6,
+      "question_count": 86,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    }
+  ],
+  "topics": [
+    {
+      "topic_number": "1.1",
+      "chapter_number": 1,
+      "title": "প্রাচীন যুগ (চর্যাপদ)",
+      "question_count": 25,
+      "question_start": 1,
+      "question_end": 25,
+      "source_page": 7,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "1.2",
+      "chapter_number": 1,
+      "title": "মধ্যযুগ (শ্রীকৃষ্ণকীর্তন, পদাবলি, মঙ্গলকাব্য, অনুবাদ ও রোমান্টিক কাব্য, আরাকান রাজসভা)",
+      "question_count": 59,
+      "question_start": 26,
+      "question_end": 84,
+      "source_page": 19,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "1.3",
+      "chapter_number": 1,
+      "title": "লোকসাহিত্য, পুঁথি, গীতিকা, কবিগান ও বাউল",
+      "question_count": 24,
+      "question_start": 85,
+      "question_end": 108,
+      "source_page": 47,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "2.1",
+      "chapter_number": 2,
+      "title": "গদ্যের উদ্ভব ও বিকাশ (ফোর্ট উইলিয়াম কলেজ, রামমোহন, বিদ্যাসাগর, প্যারীচাঁদ)",
+      "question_count": 23,
+      "question_start": 109,
+      "question_end": 131,
+      "source_page": 61,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "2.2",
+      "chapter_number": 2,
+      "title": "মাইকেল মধুসূদন দত্ত",
+      "question_count": 12,
+      "question_start": 132,
+      "question_end": 143,
+      "source_page": 74,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "2.3",
+      "chapter_number": 2,
+      "title": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+      "question_count": 17,
+      "question_start": 144,
+      "question_end": 160,
+      "source_page": 82,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "2.4",
+      "chapter_number": 2,
+      "title": "মীর মশাররফ হোসেন",
+      "question_count": 11,
+      "question_start": 161,
+      "question_end": 171,
+      "source_page": 91,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "2.5",
+      "chapter_number": 2,
+      "title": "রবীন্দ্রনাথ ঠাকুর",
+      "question_count": 41,
+      "question_start": 172,
+      "question_end": 212,
+      "source_page": 99,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "2.6",
+      "chapter_number": 2,
+      "title": "কাজী নজরুল ইসলাম",
+      "question_count": 36,
+      "question_start": 213,
+      "question_end": 248,
+      "source_page": 118,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "2.7",
+      "chapter_number": 2,
+      "title": "শরৎচন্দ্র চট্টোপাধ্যায়",
+      "question_count": 5,
+      "question_start": 249,
+      "question_end": 253,
+      "source_page": 136,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "2.8",
+      "chapter_number": 2,
+      "title": "রোকেয়া সাখাওয়াত হোসেন",
+      "question_count": 3,
+      "question_start": 254,
+      "question_end": 256,
+      "source_page": 138,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "2.9",
+      "chapter_number": 2,
+      "title": "জীবনানন্দ দাশ",
+      "question_count": 8,
+      "question_start": 257,
+      "question_end": 264,
+      "source_page": 140,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "2.10",
+      "chapter_number": 2,
+      "title": "জসীমউদ্দীন",
+      "question_count": 11,
+      "question_start": 265,
+      "question_end": 275,
+      "source_page": 145,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "3.1",
+      "chapter_number": 3,
+      "title": "উনিশ শতকের অন্যান্য সাহিত্যিক (ঈশ্বর গুপ্ত, দীনবন্ধু, কায়কোবাদ প্রমুখ)",
+      "question_count": 21,
+      "question_start": 276,
+      "question_end": 296,
+      "source_page": 152,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "3.2",
+      "chapter_number": 3,
+      "title": "বিশ শতকের অন্যান্য সাহিত্যিক (প্রমথ চৌধুরী, বিভূতিভূষণ, মানিক, মুজতবা আলী প্রমুখ)",
+      "question_count": 42,
+      "question_start": 297,
+      "question_end": 338,
+      "source_page": 163,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "3.3",
+      "chapter_number": 3,
+      "title": "বাংলাদেশের সাহিত্য (১৯৪৭-পরবর্তী)",
+      "question_count": 63,
+      "question_start": 339,
+      "question_end": 401,
+      "source_page": 183,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "3.4",
+      "chapter_number": 3,
+      "title": "ভাষা আন্দোলন ও মুক্তিযুদ্ধভিত্তিক সাহিত্য",
+      "question_count": 29,
+      "question_start": 402,
+      "question_end": 430,
+      "source_page": 215,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "4.1",
+      "chapter_number": 4,
+      "title": "পত্রিকা ও সম্পাদক",
+      "question_count": 37,
+      "question_start": 431,
+      "question_end": 467,
+      "source_page": 231,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "4.2",
+      "chapter_number": 4,
+      "title": "ছদ্মনাম ও উপাধি",
+      "question_count": 15,
+      "question_start": 468,
+      "question_end": 482,
+      "source_page": 248,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "4.3",
+      "chapter_number": 4,
+      "title": "পঙক্তি ও উদ্ধৃতি",
+      "question_count": 32,
+      "question_start": 483,
+      "question_end": 514,
+      "source_page": 255,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "4.4",
+      "chapter_number": 4,
+      "title": "বিবিধ (সাহিত্যের ইতিহাস গ্রন্থ, সাহিত্যের রূপ, প্রতিষ্ঠান, পুরস্কার)",
+      "question_count": 50,
+      "question_start": 515,
+      "question_end": 564,
+      "source_page": 271,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "5.1",
+      "chapter_number": 5,
+      "title": "ধ্বনি ও বর্ণ (উচ্চারণ, ধ্বনি পরিবর্তন, যুক্তবর্ণ, অক্ষর)",
+      "question_count": 39,
+      "question_start": 565,
+      "question_end": 603,
+      "source_page": 296,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "5.2",
+      "chapter_number": 5,
+      "title": "সন্ধি",
+      "question_count": 18,
+      "question_start": 604,
+      "question_end": 621,
+      "source_page": 315,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "5.3",
+      "chapter_number": 5,
+      "title": "ণত্ব ও ষত্ব বিধান",
+      "question_count": 4,
+      "question_start": 622,
+      "question_end": 625,
+      "source_page": 323,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "5.4",
+      "chapter_number": 5,
+      "title": "বানান",
+      "question_count": 35,
+      "question_start": 626,
+      "question_end": 660,
+      "source_page": 325,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "6.1",
+      "chapter_number": 6,
+      "title": "শব্দের শ্রেণিবিভাগ (উৎস, গঠন ও অর্থ অনুসারে)",
+      "question_count": 33,
+      "question_start": 661,
+      "question_end": 693,
+      "source_page": 340,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "6.2",
+      "chapter_number": 6,
+      "title": "পারিভাষিক শব্দ",
+      "question_count": 16,
+      "question_start": 694,
+      "question_end": 709,
+      "source_page": 356,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "6.3",
+      "chapter_number": 6,
+      "title": "সমার্থক শব্দ",
+      "question_count": 19,
+      "question_start": 710,
+      "question_end": 728,
+      "source_page": 362,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "6.4",
+      "chapter_number": 6,
+      "title": "বিপরীত শব্দ",
+      "question_count": 15,
+      "question_start": 729,
+      "question_end": 743,
+      "source_page": 369,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "6.5",
+      "chapter_number": 6,
+      "title": "শব্দার্থ",
+      "question_count": 24,
+      "question_start": 744,
+      "question_end": 767,
+      "source_page": 374,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "6.6",
+      "chapter_number": 6,
+      "title": "এক কথায় প্রকাশ (বাক্য সংকোচন)",
+      "question_count": 16,
+      "question_start": 768,
+      "question_end": 783,
+      "source_page": 383,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "6.7",
+      "chapter_number": 6,
+      "title": "বাগধারা ও প্রবাদ-প্রবচন",
+      "question_count": 31,
+      "question_start": 784,
+      "question_end": 814,
+      "source_page": 389,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "7.1",
+      "chapter_number": 7,
+      "title": "সমাস",
+      "question_count": 28,
+      "question_start": 815,
+      "question_end": 842,
+      "source_page": 402,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "7.2",
+      "chapter_number": 7,
+      "title": "প্রকৃতি ও প্রত্যয়",
+      "question_count": 19,
+      "question_start": 843,
+      "question_end": 861,
+      "source_page": 415,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "7.3",
+      "chapter_number": 7,
+      "title": "উপসর্গ",
+      "question_count": 19,
+      "question_start": 862,
+      "question_end": 880,
+      "source_page": 423,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "7.4",
+      "chapter_number": 7,
+      "title": "কারক ও বিভক্তি",
+      "question_count": 12,
+      "question_start": 881,
+      "question_end": 892,
+      "source_page": 432,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "7.5",
+      "chapter_number": 7,
+      "title": "পদ প্রকরণ (বিশেষ্য, বিশেষণ, সর্বনাম, অব্যয়, ক্রিয়া, ধাতু, কাল)",
+      "question_count": 32,
+      "question_start": 893,
+      "question_end": 924,
+      "source_page": 438,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "7.6",
+      "chapter_number": 7,
+      "title": "লিঙ্গ, বচন, পুরুষ ও দ্বিরুক্তি শব্দ",
+      "question_count": 11,
+      "question_start": 925,
+      "question_end": 935,
+      "source_page": 454,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "8.1",
+      "chapter_number": 8,
+      "title": "বাক্য প্রকরণ (গঠন, প্রকার, রূপান্তর, বাচ্য, উক্তি)",
+      "question_count": 24,
+      "question_start": 936,
+      "question_end": 959,
+      "source_page": 460,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "8.2",
+      "chapter_number": 8,
+      "title": "বাক্য শুদ্ধি ও প্রয়োগ-অপপ্রয়োগ",
+      "question_count": 21,
+      "question_start": 960,
+      "question_end": 980,
+      "source_page": 472,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "8.3",
+      "chapter_number": 8,
+      "title": "বিরাম চিহ্ন",
+      "question_count": 2,
+      "question_start": 981,
+      "question_end": 982,
+      "source_page": 481,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "8.4",
+      "chapter_number": 8,
+      "title": "ভাষা, ব্যাকরণ ও অভিধান (ভাষার ইতিহাস, সাধু-চলিত, উপভাষা, লিপি)",
+      "question_count": 29,
+      "question_start": 983,
+      "question_end": 1011,
+      "source_page": 482,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "8.5",
+      "chapter_number": 8,
+      "title": "ছন্দ ও অলংকার",
+      "question_count": 9,
+      "question_start": 1012,
+      "question_end": 1020,
+      "source_page": 496,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    },
+    {
+      "topic_number": "8.6",
+      "chapter_number": 8,
+      "title": "অনুবাদ",
+      "question_count": 1,
+      "question_start": 1021,
+      "question_end": 1021,
+      "source_page": 499,
+      "catalog_id": null,
+      "mapping_status": "pending_catalog_mapping"
+    }
+  ],
+  "note": "অধ্যায়/টপিক নম্বর ও শিরোনাম PDF সূচি থেকে নেওয়া; Catalog ID অনুমান করে বসানো হয়নি।"
+}
