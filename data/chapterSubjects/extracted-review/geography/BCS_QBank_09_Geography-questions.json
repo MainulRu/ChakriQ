@@ -1389,7 +1389,7 @@
     {
       "question_number": 56,
       "exam_history_raw": "৫০তম, ৩৭তম বিসিএস",
-      "question_and_options_raw": "ক) মেঘনা            খ) যমুনা\nগ) পদ্মা            ঘ) কর্ণফুলী",
+      "question_and_options_raw": "৫৬. বাংলাদেশের দীর্ঘতম নদী কোনটি?",
       "options_detected": {
         "ক": "মেঘনা",
         "খ": "যমুনা",
@@ -1398,18 +1398,20 @@
       },
       "answer_raw": "গ",
       "explanation_raw": "জাতীয় নদী রক্ষা কমিশনের ২০২৩ সালের তালিকায় দেশের দীর্ঘতম নদী\nAl (৩৪১ কিলোমিটার)। তবে পরীক্ষার সময়ের অনেক বইয়ে মেঘনা,\n\nলেখা ছিল এবং কোনে কোনো গাইড বইয়ে এ প্রশ্নের উত্তর এখনো মেঘনা\nধরা হয়।\n\nসুত্র: জাতীয় নদী রক্ষা কমিশন, বাংলাদেশের নদ-নদী: সংজ্ঞা ও সংখ্যা (২০২৩)\n\nটপিক ২.৩ * ১৬টি প্রশ্ন\n\nজলবায়ু, বন, কৃষি, খনিজ ও অন্যান্য সম্পদ\n\n৩১তম-৪০তম        ৪১তম-৫০তম\nহর\n৯টি                  aft",
-      "question_text_raw": "",
+      "question_text_raw": "বাংলাদেশের দীর্ঘতম নদী কোনটি?",
       "source_page": 32,
       "source_pdf": "BCS_QBank_09_Geography.pdf",
-      "source_text_before_cleanup": "ক) মেঘনা            খ) যমুনা\nগ) পদ্মা            ঘ) কর্ণফুলী\nউত্তর: গ\nব্যাখ্যা\n\nজাতীয় নদী রক্ষা কমিশনের ২০২৩ সালের তালিকায় দেশের দীর্ঘতম নদী\nAl (৩৪১ কিলোমিটার)। তবে পরীক্ষার সময়ের অনেক বইয়ে মেঘনা,\n\nলেখা ছিল এবং কোনে কোনো গাইড বইয়ে এ প্রশ্নের উত্তর এখনো মেঘনা\nধরা হয়।\n\nসুত্র: জাতীয় নদী রক্ষা কমিশন, বাংলাদেশের নদ-নদী: সংজ্ঞা ও সংখ্যা (২০২৩)\n\nটপিক ২.৩ * ১৬টি প্রশ্ন\n\nজলবায়ু, বন, কৃষি, খনিজ ও অন্যান্য সম্পদ\n\n৩১তম-৪০তম        ৪১তম-৫০তম\nহর\n৯টি                  aft\n৪৭তম বিসিএস",
+      "source_text_before_cleanup": "ক) মেঘনা            খ) যমুনা\nগ) পদ্মা            ঘ) কর্ণফুলী\nউত্তর: গ\nব্যাখ্যা\n\nজাতীয় নদী রক্ষা কমিশনের ২০২৩ সালের তালিকায় দেশের দীর্ঘতম নদী\nAl (৩৪১ কিলোমিটার)। তবে পরীক্ষার সময়ের অনেক বইয়ে মেঘনা,\n\nলেখা ছিল এবং কোনে কোনো গাইড বইয়ে এ প্রশ্নের উত্তর এখনো মেঘনা\nধরা হয়।\n\nসুত্র: জাতীয় নদী রক্ষা কমিশন, বাংলাদেশের নদ-নদী: সংজ্ঞা ও সংখ্যা (২০২৩)\n\nটপিক ২.৩ * ১৬টি প্রশ্ন\n\nজলবায়ু, বন, কৃষি, খনিজ ও অন্যান্য সম্পদ\n\n৩১তম-৪০তম        ৪১তম-৫০তম\nহর\n৯টি                  aft\n৪৭তম বিসিএস\n[Recovery: PSM4 OCR page 32; PSM3 omitted question line]\n৫৬. বাংলাদেশের দীর্ঘতম নদী কোনটি?",
       "id": "gecr_0056",
       "validation": {
         "has_answer": true,
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": false,
+        "correction_note": "Question line recovered from PSM4 only; source answer retained, factual claim and visual PDF require separate verification."
+      },
+      "source_question_number": "৫৬"
     },
     {
       "question_number": 57,
@@ -2868,7 +2870,7 @@
     "pdf_cover_question_count": 115,
     "difference_from_cover": -1,
     "records_missing_page": 57,
-    "records_missing_question_text": 4,
+    "records_missing_question_text": 3,
     "records_missing_exam_history": 5,
     "records_with_invalid_answer": 0,
     "records_without_four_detected_options": 5,
