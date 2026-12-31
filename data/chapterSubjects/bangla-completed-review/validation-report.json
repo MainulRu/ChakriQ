@@ -28,13 +28,13 @@
   "records_with_explanation": 1021,
   "records_with_four_detected_options": 1021,
   "manual_review_records": 345,
-  "ocr_manual_review_records": 335,
+  "ocr_manual_review_records": 338,
   "validation_status": "complete_number_coverage_but_manual_review_required",
   "limitations": [
     "OCR spelling/diacritic errors may remain, especially in long explanations and English terms.",
     "All PDF-derived OCR records are marked for manual review.",
     "No Catalog IDs were assigned.",
-    "No Firebase/D1 import or GitHub repository update was performed.",
+    "No production/main-branch update or Firebase/D1 import was performed.",
     "Mechanical cleanup only: OCR spellings, question correctness, options and explanations have not been fully checked against rendered PDF pages.",
     "Six non-standard answer values were retained unchanged and flagged for manual review."
   ],
@@ -70,5 +70,7 @@
       }
     ],
     "source_text_before_cleanup_preserved": true
-  }
+  },
+  "ocr_review_records_by_validation_reason": 335,
+  "review_count_reconciliation_note": "আগের merge audit-এ PDF OCR review 338 বলা হয়েছে; বর্তমান per-record validation.review_reason-এ 'PDF থেকে OCR' স্পষ্টভাবে আছে 335টি। বাকি 3টির review provenance পুনরায় মিলিয়ে দেখা বাকি।"
 }
