@@ -1,0 +1,31 @@
+{
+  "source_pdf": "data/chapterSubjects/pdf-input/BCS_QBank_05_Science.pdf",
+  "page_count": 268,
+  "native_text_characters": 373108,
+  "ocr_characters": 222387,
+  "question_markers_detected": 532,
+  "structured_parse_source": "psm4",
+  "complete_four_option_questions": 493,
+  "questions_with_answer_key": 504,
+  "subject_detection": "question_level_keyword_classifier_with_manual_review",
+  "subject_distribution": [],
+  "questions_with_subject": 242,
+  "outputs": [
+    "data/chapterSubjects/extracted-review/science/BCS_QBank_05_Science.txt",
+    "data/chapterSubjects/extracted-review/science/BCS_QBank_05_Science-ocr.txt",
+    "data/chapterSubjects/extracted-review/science/BCS_QBank_05_Science-ocr-psm3.txt",
+    "data/chapterSubjects/extracted-review/science/BCS_QBank_05_Science-ocr-psm4.txt",
+    "data/chapterSubjects/extracted-review/science/BCS_QBank_05_Science-questions.json",
+    "data/chapterSubjects/extracted-review/science/BCS_QBank_05_Science-questions.csv",
+    "data/chapterSubjects/extracted-review/science/BCS_QBank_05_Science-validation-report.json",
+    "data/chapterSubjects/extracted-review/science/BCS_QBank_05_Science-manual-review.md"
+  ],
+  "manual_review_items": 306,
+  "validation": {
+    "all_questions_have_four_options": false,
+    "all_questions_have_answer": false,
+    "all_subjects_classified": false
+  },
+  "manual_review_file": "data/chapterSubjects/extracted-review/science/BCS_QBank_05_Science-manual-review.md",
+  "warning": "OCR and parsed question data are drafts. Verify question text, options, answer and explanation against the source PDF before publishing."
+}

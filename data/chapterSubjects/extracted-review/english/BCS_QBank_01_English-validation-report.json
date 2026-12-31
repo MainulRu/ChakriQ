@@ -1,0 +1,31 @@
+{
+  "source_pdf": "data/chapterSubjects/pdf-input/BCS_QBank_01_English.pdf",
+  "page_count": 478,
+  "native_text_characters": 617984,
+  "ocr_characters": 389340,
+  "question_markers_detected": 891,
+  "structured_parse_source": "psm3",
+  "complete_four_option_questions": 322,
+  "questions_with_answer_key": 700,
+  "subject_detection": "question_level_keyword_classifier_with_manual_review",
+  "subject_distribution": [],
+  "questions_with_subject": 227,
+  "outputs": [
+    "data/chapterSubjects/extracted-review/english/BCS_QBank_01_English.txt",
+    "data/chapterSubjects/extracted-review/english/BCS_QBank_01_English-ocr.txt",
+    "data/chapterSubjects/extracted-review/english/BCS_QBank_01_English-ocr-psm3.txt",
+    "data/chapterSubjects/extracted-review/english/BCS_QBank_01_English-ocr-psm4.txt",
+    "data/chapterSubjects/extracted-review/english/BCS_QBank_01_English-questions.json",
+    "data/chapterSubjects/extracted-review/english/BCS_QBank_01_English-questions.csv",
+    "data/chapterSubjects/extracted-review/english/BCS_QBank_01_English-validation-report.json",
+    "data/chapterSubjects/extracted-review/english/BCS_QBank_01_English-manual-review.md"
+  ],
+  "manual_review_items": 780,
+  "validation": {
+    "all_questions_have_four_options": false,
+    "all_questions_have_answer": false,
+    "all_subjects_classified": false
+  },
+  "manual_review_file": "data/chapterSubjects/extracted-review/english/BCS_QBank_01_English-manual-review.md",
+  "warning": "OCR and parsed question data are drafts. Verify question text, options, answer and explanation against the source PDF before publishing."
+}
