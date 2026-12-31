@@ -154,7 +154,7 @@ function renderBanglaCompletedReviewQuestionList(sourceRows,title,backFn){
   card.querySelectorAll("[data-review-answer]").forEach(button=>button.addEventListener("click",()=>{
    card.querySelectorAll("[data-review-answer]").forEach(x=>x.classList.remove("correct","wrong"));
    const selected=button.dataset.reviewAnswer;
-   if(q.answerKey){button.classList.add(selected===q.answerKey?"correct":"wrong");if(selected!==q.answerKey)card.querySelector('[data-review-answer="'+q.answerKey+'"]')?.classList.add("correct")}
+   if(!hideAnswers&&q.answerKey){button.classList.add(selected===q.answerKey?"correct":"wrong");if(selected!==q.answerKey)card.querySelector('[data-review-answer="'+q.answerKey+'"]')?.classList.add("correct")}
    const panel=card.querySelector(".review-answer-panel");
    if(panel){panel.hidden=hideAnswers;if(!hideAnswers)panel.classList.add("show")}
   }));
