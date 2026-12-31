@@ -7605,7 +7605,7 @@
       "answer_raw": "গ",
       "explanation_raw": "",
       "question_text_raw": "",
-      "source_page": null,
+      "source_page": 230,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "উত্তর: গ\n\nবিক্রয়ের জন্য নয় 230\n\n===== PAGE 231 =====\n৩৩তম বিসিএস",
       "id": "macr_0307",
@@ -7614,7 +7614,8 @@
         "has_explanation": false,
         "detected_option_count": 0,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
