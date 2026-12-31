@@ -18894,5 +18894,22 @@
         "source_page_verified": true
       }
     }
-  ]
+  ],
+  "pdf_cover_question_count": 757,
+  "pdf_cover_count_verified_by": [
+    "PSM3 OCR",
+    "PSM4 OCR"
+  ],
+  "validation_summary": {
+    "extracted_records": 742,
+    "pdf_cover_question_count": 757,
+    "difference_from_cover": -15,
+    "records_missing_page": 26,
+    "records_missing_question_text": 0,
+    "records_missing_exam_history": 50,
+    "records_with_invalid_answer": 4,
+    "records_without_four_detected_options": 19,
+    "records_missing_explanation": 17,
+    "status": "review_required"
+  }
 }
