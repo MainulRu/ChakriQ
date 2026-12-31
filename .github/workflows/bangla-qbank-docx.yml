@@ -1,0 +1,28 @@
+name: Bangla QBank DOCX Review
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: docx-output
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-docx
+      - name: Check extraction script and input
+        run: |
+          python -m py_compile scripts/extract_bangla_qbank_docx.py
+          test -d data/input-docx/input || { echo 'Missing DOCX input directory'; exit 1; }
+      - run: python scripts/extract_bangla_qbank_docx.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bangla-qbank-docx-review-${{ github.run_number }}
+          path: data/input-docx/output/
+          if-no-files-found: error
