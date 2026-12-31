@@ -3,7 +3,7 @@ name: Bangla QBank PDF Extraction (Text Layer First, OCR Fallback) # quality-che
 on:
   push:
     branches:
-      - feature/bangla-qbank-pdf-automation
+      - main
     paths:
       - "data/chapterSubjects/pdf-input/BCS_QBank_02_Bangla.pdf"
       - "scripts/bangla_qbank_pdf_ocr.py"
@@ -27,10 +27,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - name: Checkout automation branch
+      - name: Checkout selected branch
         uses: actions/checkout@v4
         with:
-          ref: feature/bangla-qbank-pdf-automation
+          ref: ${{ github.ref }}
       - name: Install Bengali OCR engine (fallback only)
         run: |
           sudo apt-get update
