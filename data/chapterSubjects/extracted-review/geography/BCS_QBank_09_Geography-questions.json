@@ -166,7 +166,7 @@
     {
       "question_number": 7,
       "exam_history_raw": "৪১তম বিসিএস",
-      "question_and_options_raw": "ক) রূপান্তরিত শিলা        খ) আগ্নেয় শিলা\nগ) পাললিক শিলা        ঘ) মিশ্র শিলা",
+      "question_and_options_raw": "মার্বেল কোন ধরনের শিলাঃ\nক) রূপান্তরিত শিলা        খ) আগ্নেয় শিলা\nগ) পাললিক শিলা        ঘ) মিশ্র শিলা",
       "options_detected": {
         "ক": "রূপান্তরিত শিলা",
         "খ": "আগ্নেয় শিলা",
@@ -175,7 +175,7 @@
       },
       "answer_raw": "ক",
       "explanation_raw": "চুনাপাথর (পাললিক শিলা) প্রচণ্ড তাপ ও চাপে বদলে মার্বেল হয়, তাই\nমার্বেল রূপান্তরিত শিলা | একইভাবে গ্রানাইট থেকে নিস, কাদাপাথর থেকে\nCHD এবং কয়লা থেকে গ্রাফাইট হয়।\n\nসুত্র: ভূগোল ও পরিবেশ, নবম-দশম শ্রেণি (এনসিটিবি)",
-      "question_text_raw": "",
+      "question_text_raw": "মার্বেল কোন ধরনের শিলাঃ",
       "source_page": 9,
       "source_pdf": "BCS_QBank_09_Geography.pdf",
       "source_text_before_cleanup": "ক) রূপান্তরিত শিলা        খ) আগ্নেয় শিলা\nগ) পাললিক শিলা        ঘ) মিশ্র শিলা\nউত্তর:ক\nব্যাখ্যা\n\nচুনাপাথর (পাললিক শিলা) প্রচণ্ড তাপ ও চাপে বদলে মার্বেল হয়, তাই\nমার্বেল রূপান্তরিত শিলা | একইভাবে গ্রানাইট থেকে নিস, কাদাপাথর থেকে\nCHD এবং কয়লা থেকে গ্রাফাইট হয়।\n\nসুত্র: ভূগোল ও পরিবেশ, নবম-দশম শ্রেণি (এনসিটিবি)\n\n৪০তম বিসিএস",
@@ -185,8 +185,10 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": false,
+        "correction_note": "Question text recovered from PSM4 OCR only; PSM3 omitted the question line. Existing answer and options unchanged. Pending visual PDF verification."
+      },
+      "source_question_number": "৭"
     },
     {
       "question_number": 8,
@@ -2870,7 +2872,7 @@
     "pdf_cover_question_count": 115,
     "difference_from_cover": -1,
     "records_missing_page": 57,
-    "records_missing_question_text": 3,
+    "records_missing_question_text": 2,
     "records_missing_exam_history": 5,
     "records_with_invalid_answer": 0,
     "records_without_four_detected_options": 5,
