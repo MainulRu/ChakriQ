@@ -524,7 +524,8 @@ function renderBanglaReviewChapters(){
   summary.addEventListener("click",open);
   summary.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open(e)}});
  });
- status.textContent=data.questions.length.toLocaleString("bn-BD")+"টি প্রশ্ন · "+groups.size.toLocaleString("bn-BD")+"টি অধ্যায় · ৪৪টি টপিক";
+ const topicCount=[...groups.values()].reduce((count,topics)=>count+topics.size,0);
+ if(status)status.textContent=data.questions.length.toLocaleString("bn-BD")+"টি প্রশ্ন · "+groups.size.toLocaleString("bn-BD")+"টি অধ্যায় · "+topicCount.toLocaleString("bn-BD")+"টি টপিক";
 }
 function openBanglaReviewTopic(chapter,topic){
  const reader=$("#banglaReviewReaderView"),indexView=$("#banglaIndexView");if(!reader||!banglaCompletedReviewData)return;
