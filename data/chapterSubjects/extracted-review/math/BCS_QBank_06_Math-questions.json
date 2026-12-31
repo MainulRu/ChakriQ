@@ -7,7 +7,7 @@
   "status": "review_required",
   "expected_question_count": 647,
   "extracted_question_count": 554,
-  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.,Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null. Math record 318: answer normalized to গ from its own OCR explanation (x=0.001); retained manual-review flag because printed answer glyph is OCR-corrupted. Recovered 10 missing math exam-history labels from explicit OCR page headings; ambiguous headings remain for manual review. Recovered 11 additional missing exam-history labels from explicit PSM3/PSM4 OCR headings; ambiguous headings remain flagged.",
+  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.,Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null. Math record 318: answer normalized to গ from its own OCR explanation (x=0.001); retained manual-review flag because printed answer glyph is OCR-corrupted. Recovered 10 missing math exam-history labels from explicit OCR page headings; ambiguous headings remain for manual review. Recovered 11 additional missing exam-history labels from explicit PSM3/PSM4 OCR headings; ambiguous headings remain flagged. Further math OCR cross-check: restored 3 exam-history labels where PSM3/PSM4 page headings identify them unambiguously (records 114, 207, 218); normalized trailing OCR comma in record 489 answer label. Remaining ambiguous/missing histories and incomplete OCR fields remain flagged for manual PDF review.",
   "questions": [
     {
       "question_number": 1,
@@ -2851,7 +2851,7 @@
     },
     {
       "question_number": 114,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৭তম বিসিএস",
       "question_and_options_raw": "২থ্তম বিসিএস\n\n১১৭. ৪ টাকায় ৫টি করে কিনে ৫ টাকায় ৪টি করে বিক্রয় করলে\n\nশতকরা কত লাভ হবেঃ\n\nক) ৪৫%            2) ৪৮.৫০%\nগ) ৫২.৭৫০%         ঘ) &৬.২৫০৫\n\n= &৬.২৫ টাকা\n. লাভ &৬.২৫০%\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ",
       "options_detected": {
         "ক": "৪৫% 2) ৪৮.৫০%",
@@ -2870,7 +2870,8 @@
         "has_explanation": false,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "review_notes": "PSM4 OCR page 89-এ ১১৭ নম্বর প্রশ্নের আগে ২৭তম বিসিএস স্পষ্টভাবে আছে; PSM3-এ একই প্রশ্নের অবস্থান মেলে।"
       }
     },
     {
@@ -5172,7 +5173,7 @@
     },
     {
       "question_number": 207,
-      "exam_history_raw": "",
+      "exam_history_raw": "২২তম বিসিএস",
       "question_and_options_raw": "২হতম বিসিএস\n\n২১৩. x+y =12 এবং x- y = 2 হলে xy -এর মান BS?\n\nক) 35\nগ) 70\n\nব্যাখ্যা\n\nআমরা জানি,\n\n4xy = (+$)2- (x- y)?\nবা, 4xy = 122-22\n\nবা, 4xy = 144-4\n\nবা, 4xy = 140\n\n“ Xy=35\n\n২১৪.  = এর সঙ্গে কত যোগ করলে যোগফল AL. হবে?\n\nক)    2y2- x2\nxy\n\nগ)    x? + 22\nxy\n\nব্যাখ্যা\nধরি, ৪ যোগ করতে হবে।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ\n\nখ) 140\nঘ) 144",
       "options_detected": {
         "ক": "35",
@@ -5192,7 +5193,8 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "review_notes": "PSM4 OCR page 163-এ ২১৩ নম্বর প্রশ্নের আগে ২২তম বিসিএস স্পষ্ট; PSM3-এ একই প্রশ্ন ও ব্যাখ্যা মেলে।"
       }
     },
     {
@@ -5454,7 +5456,7 @@
     },
     {
       "question_number": 218,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "১০ম বিসিএস",
       "options_detected": {},
       "answer_raw": "খ",
@@ -5470,7 +5472,8 @@
         "detected_option_count": 0,
         "needs_manual_review": true,
         "psm3_psm4_match": false,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "review_notes": "PSM3 ও PSM4 OCR page 168-এ ২২৩-২২৪ নম্বর প্রশ্নের আগে ১০ম বিসিএস স্পষ্ট।"
       }
     },
     {
@@ -12217,7 +12220,7 @@
         "গ": "সমকোণী",
         "ঘ": "সমদ্বিবাহু"
       },
-      "answer_raw": "গ,",
+      "answer_raw": "গ",
       "explanation_raw": "xt+y-1=0 রেখার ঢাল --1\nX-y+1=0 রেখার ঢাল\nঢালদ্বয়ের গুণফল = -1, তাই এই দুই রেখা পরস্পর লম্ব।\nতিন রেখার ছেদবিন্দু: (0, 1), (4, -3) এবং (-4, -3)\n(0, 1) থেকে (4, -3)-এর দুরত্ব = (4? + 42) = 42\n(0, 1) থেকে (-4, -3)-এর দুরত্ব = (42 + 42) = 4/2\n2. দুটি বাহু সমান এবং তাদের মধ্যবর্তী কোণ 90°\n\nঅর্থাৎ ব্রিভুজটি সমকোণী সমদ্বিবাহু; গ ও ঘ দুটিই সঠিক।\n\n(0, 1)\n\n(-4, -3)                         (4, -3)",
       "question_text_raw": "৪৯৭ X+y-1=0,x-yt+1=0 এবং y+3=0 সরল রেখা তিনটি দ্বারা গঠিত ত্রিভুজটি-",
       "source_page": 368,
