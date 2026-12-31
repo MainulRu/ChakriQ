@@ -179,11 +179,13 @@
                   "q_3a15ac6eae26c6681854878d21a1b2018d2c6657afc3059f7ed1f919354a55bc",
                   "q_40910ba2180095a2716c388df1c3c454c0f87dd8eab9fae26792e53e74218676",
                   "q_cf8140656251b385e3cd04c4459574adaabfe7a730fbc8780d5cc1281c396c18",
-                  "q_d4e0ae5b1345fae604f7c5c4959824f2cbc21397a7b50b5c136bd613f848a6e5"
+                  "q_d4e0ae5b1345fae604f7c5c4959824f2cbc21397a7b50b5c136bd613f848a6e5",
+                  "q_8d85c6f7d00a61ec54b55b983cff8a783dbec0ef862034834bf0b897d737a335"
                 ],
-                "verifiedMatchCount": 8,
+                "verifiedMatchCount": 9,
                 "source": "BCS_QBank_02_Bangla.pdf",
-                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "humanConfirmedMatchCount": 1
               }
             },
             {
@@ -431,12 +433,22 @@
               "q_edbf0f37c02363599e98c83ba2dcf32e3a3a78e4766a9190942181332ee70e12",
               "q_fc6b69fdc10ec6265ac0f3058c3c779fa45e66e782667650f99a17cc80cda7dd",
               "q_998c184a6372f4f92c89b09994d7ae748eb9cdd0eb4a4806c1d565b87ec34d91",
-              "q_42b10225eed768f464d85e2f59844928b77ed6738d5e5bda61f771124dd2fd67"
+              "q_42b10225eed768f464d85e2f59844928b77ed6738d5e5bda61f771124dd2fd67",
+              "q_82b27ab0f7145506b5d170ff0a98fe897a25d6f6d665f9681d30283da4d01a38",
+              "q_3750f64a4924a03539cdaee5e2697a4b9ac9513d2832c48a3b90327348d93b0e",
+              "q_dd9b4baeb7951c73cda59de8b121f0334e32c4da55236e121bf4cd09e11214e1",
+              "q_0a75287ea157a446909dc68ccc6c0af677fc6c5324971337b173c14944afc065",
+              "q_49286edf26fb18f2dba29f1ae2d6598053c9bc23edb5068157a8c792db353916",
+              "q_511ea7967fac4aa8e7613716b7273ac9c8c3328de2e7df2ed749c96f44ff9ca9",
+              "q_e28705f4eb285fba8434101c1f29670e172594808a1059ef40b4713a6fab4386",
+              "q_5256a9ac4b03662091e9aa25d1d2c0efdbd3f18422c07bee3ce5c4ec186b1d16",
+              "q_38f8064a3d38245ac50d1f9868aee8feb704a846337aee2a73703fe639684b00",
+              "q_8464a901350df6bccfc580674893fb9868d3b7638660d6491c2bcf13f841e7f9"
             ],
-            "verifiedMatchCount": 21,
+            "verifiedMatchCount": 31,
             "source": "BCS_QBank_02_Bangla.pdf",
             "matchRule": "Exact normalized question text + all four option texts + answer letter, or explicit human confirmation in the Bangla Topic Mapping Review queue.",
-            "humanConfirmedMatchCount": 2
+            "humanConfirmedMatchCount": 12
           }
         },
         {
@@ -572,11 +584,26 @@
               "q_f475511e76d8168245f56008a37ee31eb32d88076828e020064604455e5fe1eb",
               "q_f7134b4c9aa6b7acb61d5027d56884defa191e9aeb6b09c856ceaa7b892e5ddd",
               "q_fe68caad2794fd4810cf2e699fac710e860cc66c45f75d28497f1c4aa8aecbdb",
-              "q_ff7af35f38228e4861cca65074cf1c456315c0416651d7a95e8967b413aeb50b"
+              "q_ff7af35f38228e4861cca65074cf1c456315c0416651d7a95e8967b413aeb50b",
+              "q_b9b796815ca4113005211f22a9a8f855a170a0d76f08f2ac4d7fcbf2d10ea69d",
+              "q_1fe6f914f90c8c8722a922be1606ac7200110853ea408ab9a87f3c66cf853bf9",
+              "q_7a93b343bf9ce05b56f35e0e49b951ec1843c9a7d8b3d8b7c3a475a0aa2d81cc",
+              "q_dcce33c7e593c1220236237897c073798e80a19d933852554ce911283e1fd8e3",
+              "q_091ad2231f51d34d199969c2f12ac5ebb835da5e70896ff4a45a534f81b82add",
+              "q_62de74e0aecf93c7d72c1759a6b79180d4269bd35e3527e91d49fc6e718d583f",
+              "q_0fbaaf325659efabbbe0ad32cbbfd6594d916fea7d6dac12df4f1ce6ef85af08",
+              "q_6ae0fb91b4a78183892f696df82209147ab9dcae2ae0a0db4552a7d579ad09f5",
+              "q_50a8de309d02ab6fe3f233ef9e117714a55c6d74d8556083f56f38b08ffe1cab",
+              "q_18c6cad57cc8108819ad82d8951debd22844103cbc3fce733726e7c20f8e42f8",
+              "q_36d04ec51f4ffd026fb2536c351e08b9fa53e5cfaa2f2847edaea7f8ceff105d",
+              "q_f880d47faf13b646a51c7fc500d4cfb06c9a1c2ec62b52e75c35e45863fbba22",
+              "q_6690a991efe6ca9184181bf148aee86355788cfa44eb945ddadbce0837127d4f",
+              "q_76616ec971baa1eee4c39548ee63c1defe48ba789a3e88ffbf7079c5e1422757"
             ],
-            "verifiedMatchCount": 52,
+            "verifiedMatchCount": 66,
             "source": "BCS_QBank_02_Bangla.pdf",
-            "matchRule": "Exact normalized question text + all four option texts + answer letter"
+            "matchRule": "Exact normalized question text + all four option texts + answer letter",
+            "humanConfirmedMatchCount": 14
           }
         }
       ]
@@ -858,5 +885,6 @@
         }
       ]
     }
-  ]
+  ],
+  "updatedAt": "2026-12-31T15:28:57.127Z"
 }
