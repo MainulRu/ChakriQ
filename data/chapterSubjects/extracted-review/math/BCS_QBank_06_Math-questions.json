@@ -3261,23 +3261,29 @@
     {
       "question_number": 131,
       "exam_history_raw": "৩০তম বিসিএস",
-      "question_and_options_raw": "৩, ৯ ও ৪ এর চতুর্থ সমানুপাতিক কতঃ",
-      "options_detected": {},
+      "question_and_options_raw": "৩, ৯ ও ৪ এর চতুর্থ সমানুপাতিক কতঃ\nক) ৪\nখ) ১৪\nগ) ১৬\nঘ) ১২",
+      "options_detected": {
+        "ক": "৪",
+        "খ": "১৪",
+        "গ": "১৬",
+        "ঘ": "১২"
+      },
       "answer_raw": "ঘ",
       "explanation_raw": "",
       "question_text_raw": "৩, ৯ ও ৪ এর চতুর্থ সমানুপাতিক কতঃ",
       "source_page": 104,
       "source_pdf": "BCS_QBank_06_Math.pdf",
-      "source_text_before_cleanup": "উত্তর: ঘ\n\nবিক্রয়ের জন্য নয় 104\n\n===== PAGE 105 =====\n২৬তম বিসিএস",
+      "source_text_before_cleanup": "১৩৪. ৩, ৯ ও ৪ এর চতুর্থ সমানুপাতিক কতঃ\nক) ৪            খ) ১৪\nগ) ১৬           ঘ) ১২\nউত্তর: ঘ",
       "id": "macr_0131",
       "validation": {
         "has_answer": true,
         "has_explanation": false,
-        "detected_option_count": 0,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "correction_note": "Recovered from matching PSM3/PSM4 OCR; mathematical notation normalized where supported by OCR/explanation. Existing options and answer unchanged. Visual PDF verification pending.",
-        "source_page_verified": true
+        "correction_note": "Question stem and all four options recovered by matching PSM3 and PSM4 OCR on source page 104; existing answer ঘ retained. Visual PDF verification pending.",
+        "source_page_verified": true,
+        "source_page_verified_from_ocr_footer": true
       },
       "source_question_number": "১৩৪",
       "ocr_recovery_source_page": 104
