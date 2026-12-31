@@ -3,18 +3,14 @@ name: Extract exam paper text
 on:
   workflow_dispatch:
     inputs:
-      pdf_path:
-        description: "Optional: process one PDF path (leave blank to process PDFs missing outputs)"
-        required: false
-        type: string
       force:
-        description: "Re-run extraction even when outputs already exist"
+        description: "Re-run all eight subject PDFs even when outputs already exist"
         required: false
-        default: false
+        default: true
         type: boolean
   push:
     paths:
-      - "data/source-papers/**/*.pdf"
+      - "data/chapterSubjects/pdf-input/*.pdf"
       - "scripts/extract-exam-pdf.py"
       - ".github/workflows/extract-exam-pdfs.yml"
 
@@ -22,133 +18,124 @@ permissions:
   contents: write
 
 concurrency:
-  group: chakriq-main-branch-writes
+  group: chakriq-subject-pdf-extraction
   cancel-in-progress: false
 
 jobs:
-  extract:
+  extract-subject-pdfs:
     runs-on: ubuntu-latest
+    timeout-minutes: 360
     steps:
       - name: Checkout main
         uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install PDF and Bengali OCR tools
+
+      - name: Install PDF and Bengali-English OCR tools
         run: |
           sudo apt-get update
           sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-ben tesseract-ocr-eng
 
-      - name: Select PDFs to process
+      - name: Select subject PDFs in sequential order
         id: select
         shell: bash
         env:
           EVENT_NAME: ${{ github.event_name }}
           BEFORE_SHA: ${{ github.event.before }}
           AFTER_SHA: ${{ github.sha }}
-          INPUT_PDF: ${{ inputs.pdf_path }}
         run: |
           set -euo pipefail
+          mkdir -p data/chapterSubjects/extracted-review
           if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
-            if [[ -n "$INPUT_PDF" ]]; then
-              if [[ "$INPUT_PDF" != data/source-papers/*.pdf ]]; then
-                echo "PDF must be inside data/source-papers/"
-                exit 1
-              fi
-              echo "$INPUT_PDF" > changed-pdfs.txt
-            else
-              # The script skips PDFs whose complete output set already exists.
-              : > changed-pdfs.txt
-            fi
+            cat > subject-pdfs.txt <<'EOF'
+          data/chapterSubjects/pdf-input/BCS_QBank_01_English.pdf
+          data/chapterSubjects/pdf-input/BCS_QBank_04_International.pdf
+          data/chapterSubjects/pdf-input/BCS_QBank_05_Science.pdf
+          data/chapterSubjects/pdf-input/BCS_QBank_06_Math.pdf
+          data/chapterSubjects/pdf-input/BCS_QBank_07_Mental.pdf
+          data/chapterSubjects/pdf-input/BCS_QBank_08_Computer.pdf
+          data/chapterSubjects/pdf-input/BCS_QBank_09_Geography.pdf
+          data/chapterSubjects/pdf-input/BCS_QBank_10_Ethics.pdf
+          EOF
           else
-            git diff --name-only "$BEFORE_SHA" "$AFTER_SHA" -- 'data/source-papers/**/*.pdf' \
+            git diff --name-only "$BEFORE_SHA" "$AFTER_SHA" -- 'data/chapterSubjects/pdf-input/*.pdf' \
               | while IFS= read -r file; do
                   [[ -f "$file" ]] && printf '%s\n' "$file"
-                done > changed-pdfs.txt
-          fi
-          echo "Selected PDF paths:"
-          cat changed-pdfs.txt
-          if [[ ! -s changed-pdfs.txt && "$EVENT_NAME" != "workflow_dispatch" ]]; then
-            echo "No added or modified PDF files; nothing to do."
-          fi
-
-      - name: Run reusable extraction engine
-        shell: bash
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          INPUT_FORCE: ${{ inputs.force }}
-          INPUT_PDF: ${{ inputs.pdf_path }}
-        run: |
-          set -euo pipefail
-          force_args=()
-          # Reprocess changed uploads and explicitly selected PDFs.
-          if [[ "$EVENT_NAME" != "workflow_dispatch" || -n "$INPUT_PDF" || "$INPUT_FORCE" == "true" ]]; then
-            force_args+=(--force)
-          fi
-          if [[ -s changed-pdfs.txt ]]; then
-            mapfile -t pdfs < changed-pdfs.txt
-            python scripts/extract-exam-pdf.py "${pdfs[@]}" "${force_args[@]}"
-          elif [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
-            python scripts/extract-exam-pdf.py "${force_args[@]}"
-          else
-            # A workflow/script-only update should process PDFs that still lack outputs.
-            if [[ "$EVENT_NAME" == "push" ]]; then
-              python scripts/extract-exam-pdf.py "${force_args[@]}"
-            else
-              echo "No new PDFs to process."
+                done > subject-pdfs.txt
+            if [[ ! -s subject-pdfs.txt ]]; then
+              cat > subject-pdfs.txt <<'EOF'
+          data/chapterSubjects/pdf-input/BCS_QBank_01_English.pdf
+          data/chapterSubjects/pdf-input/BCS_QBank_04_International.pdf
+          data/chapterSubjects/pdf-input/BCS_QBank_05_Science.pdf
+          data/chapterSubjects/pdf-input/BCS_QBank_06_Math.pdf
+          data/chapterSubjects/pdf-input/BCS_QBank_07_Mental.pdf
+          data/chapterSubjects/pdf-input/BCS_QBank_08_Computer.pdf
+          data/chapterSubjects/pdf-input/BCS_QBank_09_Geography.pdf
+          data/chapterSubjects/pdf-input/BCS_QBank_10_Ethics.pdf
+          EOF
             fi
           fi
+          echo "PDF processing order:"
+          cat subject-pdfs.txt
+          if [[ ! -s subject-pdfs.txt ]]; then
+            echo "No subject PDFs selected."
+          fi
 
-      - name: Write latest CSV manifest
+      - name: Extract each subject PDF sequentially
         shell: bash
+        env:
+          INPUT_FORCE: ${{ inputs.force }}
         run: |
           set -euo pipefail
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          csv_files = [p for p in Path("data/question-csv").rglob("*.csv") if p.is_file()]
-          if not csv_files:
-              raise SystemExit("No generated question CSV files found.")
-          import subprocess
-          def last_changed(path):
-              return int(subprocess.check_output(["git", "log", "-1", "--format=%ct", "--", str(path)], text=True).strip() or "0")
-          latest = max(csv_files, key=lambda p: (last_changed(p), str(p)))
-          manifest = {
-              "path": latest.as_posix(),
-              "updated_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
-          }
-          Path("data/question-csv/latest.json").write_text(
-              json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-              encoding="utf-8",
-          )
-          print(f"Latest CSV manifest: {manifest['path']}")
-          PY
+          if [[ ! -s subject-pdfs.txt ]]; then
+            echo "No PDFs to process."
+            exit 0
+          fi
+          force_args=()
+          if [[ "${{ github.event_name }}" == "push" || "$INPUT_FORCE" == "true" ]]; then
+            force_args+=(--force)
+          fi
+          while IFS= read -r pdf; do
+            [[ -n "$pdf" ]] || continue
+            if [[ ! -f "$pdf" ]]; then
+              echo "::error::Missing subject PDF: $pdf"
+              exit 1
+            fi
+            echo "========== START: $pdf =========="
+            python scripts/extract-exam-pdf.py \
+              --root data/chapterSubjects/pdf-input \
+              --output-root data/chapterSubjects/extracted-review \
+              "${pdf}" "${force_args[@]}"
+            echo "========== COMPLETE: $pdf =========="
+          done < subject-pdfs.txt
 
-      - name: Commit extracted outputs
+      - name: Commit subject-wise review outputs
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/source-papers data/question-csv
+          git add data/chapterSubjects/extracted-review
           if git diff --cached --quiet; then
-            echo "No extracted output changes."
+            echo "No subject extraction output changes."
             exit 0
           fi
-          git commit -m "Extract text and Bengali OCR from exam PDFs"
+          git commit -m "Add subject-wise PDF extraction review files"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git rebase origin/main
             if git push origin HEAD:main; then
-              echo "Extraction outputs pushed successfully."
+              echo "Subject extraction outputs pushed successfully."
               exit 0
             fi
             echo "Push attempt $attempt failed; retrying safely."
             sleep $((attempt * 3))
           done
-          echo "Could not push extraction outputs after 5 safe attempts."
+          echo "Could not push subject extraction outputs after 5 safe attempts."
           exit 1

@@ -1,0 +1,92 @@
+name: Bangla QBank PDF Extraction (Text Layer First, OCR Fallback) # quality-check-fix
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "data/chapterSubjects/pdf-input/BCS_QBank_02_Bangla.pdf"
+      - "scripts/bangla_qbank_pdf_ocr.py"
+      - ".github/workflows/bangla-qbank-pdf-ocr.yml"
+  workflow_dispatch:
+    inputs:
+      pdf_path:
+        description: "PDF path inside the repository"
+        required: true
+        default: "data/chapterSubjects/pdf-input/BCS_QBank_02_Bangla.pdf"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bangla-qbank-pdf-extraction-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Install Bengali OCR engine (fallback only)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-ben tesseract-ocr-eng
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Python packages
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pymupdf pillow pytesseract
+      - name: Select PDF and extract (no shell expression interpolation)
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          default_pdf = "data/chapterSubjects/pdf-input/BCS_QBank_02_Bangla.pdf"
+          event_name = os.environ.get("GITHUB_EVENT_NAME", "push")
+          pdf_path = default_pdf
+
+          if event_name == "workflow_dispatch":
+              event_file = Path(os.environ["GITHUB_EVENT_PATH"])
+              event = json.loads(event_file.read_text(encoding="utf-8"))
+              requested = (event.get("inputs") or {}).get("pdf_path") or default_pdf
+              candidate = Path(requested)
+              if candidate.is_absolute() or ".." in candidate.parts:
+                  raise SystemExit("Invalid PDF path: use a repository-relative path without '..'.")
+              pdf_path = candidate.as_posix()
+
+          pdf = Path(pdf_path)
+          if not pdf.is_file():
+              raise SystemExit(f"PDF not found: {pdf_path}")
+
+          output_dir = Path("data/chapterSubjects/extracted")
+          output_dir.mkdir(parents=True, exist_ok=True)
+          print(f"Selected PDF: {pdf_path}")
+          print(f"Output directory: {output_dir}")
+          subprocess.run(
+              [sys.executable, "scripts/bangla_qbank_pdf_ocr.py",
+               "--pdf", pdf_path, "--out", str(output_dir)],
+              check=True,
+          )
+          PY
+      - name: Upload review files (no repository commit)
+        uses: actions/upload-artifact@v4
+        with:
+          name: bangla-qbank-pdf-review-${{ github.run_number }}
+          path: |
+            data/chapterSubjects/extracted/
+            data/chapterSubjects/mapped/
+            data/chapterSubjects/validated/
+            data/chapterSubjects/output/
+          if-no-files-found: error
+          retention-days: 14
