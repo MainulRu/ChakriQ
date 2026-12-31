@@ -11,6 +11,7 @@
 <button class="side-link" data-page="questions"><span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg></span> <span>প্রশ্নব্যাংক</span></button>
 <button class="side-link" data-page="review-publish"><span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="10"/></svg></span> <span>পর্যালোচনা & প্রকাশ</span></button>
 
+<button class="side-link" data-page="bangla-topic-review"><span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/><circle cx="18" cy="17" r="3"/><path d="m20.2 19.2 1.3 1.3"/></svg></span> <span>বাংলা টপিক ম্যাপিং যাচাই</span></button>
 <button class="side-link" data-page="universal-review"><span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 10-9 10L3 12 12 2Z"/><path d="m12 7 5 5-5 5-5-5 5-5Z"/></svg></span> <span>Universal DB Dashboard</span></button>
 <button class="side-link" data-page="exams"><span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4m8-4v4M3 9h18M8 13h3m-3 4h8"/></svg></span> <span>পরীক্ষা ও মডেল টেস্ট</span></button>
 <button class="side-link" data-page="subjects"><span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 10-9 10L3 12 12 2Z"/><path d="m12 7 5 5-5 5-5-5 5-5Z"/></svg></span> <span>বিষয় ও অধ্যায়</span></button>
@@ -168,6 +169,23 @@
 <p id="universalSyncStatus" class="msg" role="status">GitHub JSON, Firebase, D1 ও Durable Object sync status লোড হয়নি।</p><p id="universalReviewGitHubSyncStatus" class="msg" role="status">Review Queue GitHub Sync status লোড হয়নি।</p><div id="universalSyncDetails" aria-live="polite"></div>
 <div id="universalReviewList">তথ্য লোড হচ্ছে…</div><button type="button" class="secondary" id="loadMoreUniversalReview" hidden>আরও প্রশ্ন দেখুন</button>
 </section>
+
+<section id="page-bangla-topic-review" class="page-view panel" hidden>
+ <div class="heading"><div><small>BANGLA TOPIC MAPPING REVIEW</small><h1>বাংলা টপিক ম্যাপিং যাচাই</h1><p>PDF-এর প্রশ্নের সঙ্গে Canonical MCQ প্রার্থী মিলিয়ে মানবীয় সিদ্ধান্ত সংরক্ষণ করুন।</p></div><button type="button" class="secondary" id="refreshBanglaTopicReview">রিফ্রেশ</button></div>
+ <div class="dashboard-stats" aria-label="বাংলা ম্যাপিং রিভিউ সারসংক্ষেপ">
+  <article class="dashboard-stat stat-blue"><span>মোট রিভিউ</span><b id="banglaReviewTotal">—</b><small>Manual review queue</small></article>
+  <article class="dashboard-stat stat-amber"><span>অপেক্ষমাণ</span><b id="banglaReviewPending">—</b><small>মানবীয় সিদ্ধান্ত বাকি</small></article>
+  <article class="dashboard-stat stat-green"><span>প্রার্থী নিশ্চিত</span><b id="banglaReviewConfirmed">—</b><small>Candidate verified</small></article>
+  <article class="dashboard-stat stat-rose"><span>আরও যাচাই / বাতিল</span><b id="banglaReviewOther">—</b><small>অতিরিক্ত পরীক্ষা প্রয়োজন</small></article>
+ </div>
+ <div class="bangla-review-notice"><strong>গুরুত্বপূর্ণ:</strong> এখানে সিদ্ধান্ত সংরক্ষণ করলে শুধু রিভিউ ফাইলের মানবীয় যাচাই অবস্থা বদলাবে। মূল MCQ, উত্তর, Canonical Mapping ও Catalog অপরিবর্তিত থাকবে। নিশ্চিত Candidate-গুলো পরবর্তী ধাপে আলাদাভাবে Topic Mapping-এ যুক্ত করতে হবে।</div>
+ <div class="bangla-review-toolbar">
+  <label>খুঁজুন<input id="banglaReviewSearch" type="search" placeholder="প্রশ্ন, পরীক্ষা, টপিক বা ID"></label>
+  <label>রিভিউ অবস্থা<select id="banglaReviewStatusFilter"><option value="all">সব অবস্থা</option><option value="pending_human">অপেক্ষমাণ</option><option value="human_confirmed">প্রার্থী নিশ্চিত</option><option value="human_rejected">প্রার্থী বাতিল</option><option value="needs_more_review">আরও যাচাই দরকার</option></select></label>
+ </div>
+ <p id="banglaTopicReviewStatus" class="msg" role="status">GitHub থেকে রিভিউ তালিকা লোড হচ্ছে…</p>
+ <div id="banglaTopicReviewList"></div>
+</section>
 <section id="questionStudio" class="page-view" hidden>
 <div class="heading" id="questionStudioHeader"><div><small>QUESTION ব্যবস্থাপনা</small><h1>প্রশ্ন ব্যবস্থাপনা</h1><p>প্রশ্ন সংগ্রহ, যাচাই ও প্রকাশ—এক জায়গায়।</p></div><div class="counts"><b id="draftCount">০</b><span>খসড়া / পর্যালোচনা</span></div></div>
 <div class="heading" id="reviewOnlyHeader" hidden><div><small>REVIEW & PUBLISH</small><h1>পর্যালোচনা & প্রকাশ</h1><p>খসড়া প্রশ্ন যাচাই ও প্রকাশ করুন।</p></div></div>
@@ -256,4 +274,4 @@
  </section>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script><script>window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]'],['$$','$$']],processEscapes:true},options:{enableMenu:false,skipHtmlTags:['script','noscript','style','textarea','pre','code']},startup:{typeset:false}};</script><script id="adminMathJax" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" defer></script><script src="./app.js?v=published-exam-history-20261230-1"></script><script src="./smart-import.js?v=subject-classifier-20261225-1"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script><script>window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]'],['$$','$$']],processEscapes:true},options:{enableMenu:false,skipHtmlTags:['script','noscript','style','textarea','pre','code']},startup:{typeset:false}};</script><script id="adminMathJax" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" defer></script><script src="./app.js?v=bangla-topic-review-admin-20261231-1"></script><script src="./smart-import.js?v=subject-classifier-20261225-1"></script></body></html>
