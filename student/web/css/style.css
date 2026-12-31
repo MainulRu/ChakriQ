@@ -692,19 +692,3 @@ body.cq-review-fullscreen-open{overflow:hidden!important}
 
 
 
-/* Bangla completed-review index uses the standard Question Bank card language. */
-.cq-review-chapter-group{margin:14px 0 20px}
-.cq-review-chapter-heading{display:flex;align-items:center;gap:11px;margin:0 0 10px;padding:0 2px}
-.cq-review-chapter-heading>div{display:grid;gap:3px;min-width:0}
-.cq-review-chapter-heading b{font-size:15px;color:var(--navy);font-weight:800}
-.cq-review-chapter-heading small{font-size:11px;color:var(--muted)}
-.cq-review-topic-grid{margin-top:0}
-.cq-review-topic-grid .chapter-tile{min-width:0}
-.cq-review-topic-grid .chapter-meta{min-width:0}
-.cq-review-topic-grid .chapter-meta b{font-size:13px;line-height:1.5}
-.cq-bangla-review-reader .view-head{margin-bottom:16px}
-.cq-bangla-review-reader .cq-question-stack{margin-top:14px}
-.cq-independent-mcq .cq-question-title{white-space:pre-wrap}
-.cq-independent-mcq .answer-feedback[hidden]{display:none!important}
-html[data-theme="dark"] .cq-review-chapter-heading b{color:#e5efff}
-@media(max-width:700px){.cq-review-topic-grid{grid-template-columns:1fr}.cq-review-topic-grid .chapter-tile{padding:13px}.cq-review-chapter-heading b{font-size:14px}}
