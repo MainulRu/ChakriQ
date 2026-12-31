@@ -14,7 +14,9 @@
     "acceptedFullMatches": 79,
     "questionOrOptionOrAnswerConflicts": 24,
     "noExactQuestionTextMatch": 914,
-    "duplicateCanonicalIds": 0
+    "duplicateCanonicalIds": 0,
+    "humanConfirmedMappings": 2,
+    "catalogMappedQuestions": 2
   },
   "existingCatalogMapping": {
     "bn-chapter-2-1": {
@@ -910,7 +912,10 @@
       "optionsExact": false,
       "answerExact": true,
       "pdfAnswer": "A",
-      "canonicalAnswer": "A"
+      "canonicalAnswer": "A",
+      "humanReviewDecision": "confirmed",
+      "humanReviewCandidateId": "q_998c184a6372f4f92c89b09994d7ae748eb9cdd0eb4a4806c1d565b87ec34d91",
+      "targetCatalogId": "bn-chapter-2-1"
     },
     {
       "sourceQuestionNumber": 2,
@@ -919,7 +924,10 @@
       "optionsExact": true,
       "answerExact": false,
       "pdfAnswer": "D",
-      "canonicalAnswer": "B"
+      "canonicalAnswer": "B",
+      "humanReviewDecision": "confirmed",
+      "humanReviewCandidateId": "q_42b10225eed768f464d85e2f59844928b77ed6738d5e5bda61f771124dd2fd67",
+      "targetCatalogId": "bn-chapter-2-1"
     },
     {
       "sourceQuestionNumber": 4,
@@ -2069,5 +2077,27 @@
     1019,
     1020,
     1021
+  ],
+  "humanConfirmedMatches": [
+    {
+      "sourceQuestionNumber": 1,
+      "pdfTopicNumber": "1.1",
+      "topicContext": "1.1 · প্রাচীন যুগ (চর্যাপদ)",
+      "sourcePage": 7,
+      "canonicalQuestionId": "q_998c184a6372f4f92c89b09994d7ae748eb9cdd0eb4a4806c1d565b87ec34d91",
+      "targetCatalogId": "bn-chapter-2-1",
+      "reviewId": "conflict-1",
+      "humanReviewedAt": "2026-12-31T14:45:23.169Z"
+    },
+    {
+      "sourceQuestionNumber": 2,
+      "pdfTopicNumber": "1.1",
+      "topicContext": "1.1 · প্রাচীন যুগ (চর্যাপদ)",
+      "sourcePage": 8,
+      "canonicalQuestionId": "q_42b10225eed768f464d85e2f59844928b77ed6738d5e5bda61f771124dd2fd67",
+      "targetCatalogId": "bn-chapter-2-1",
+      "reviewId": "conflict-2",
+      "humanReviewedAt": "2026-12-31T14:39:57.695Z"
+    }
   ]
 }
