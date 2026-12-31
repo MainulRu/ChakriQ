@@ -3248,11 +3248,11 @@
     {
       "question_number": 131,
       "exam_history_raw": "৩০তম বিসিএস",
-      "question_and_options_raw": "",
+      "question_and_options_raw": "৩, ৯ ও ৪ এর চতুর্থ সমানুপাতিক কতঃ",
       "options_detected": {},
       "answer_raw": "ঘ",
       "explanation_raw": "",
-      "question_text_raw": "",
+      "question_text_raw": "৩, ৯ ও ৪ এর চতুর্থ সমানুপাতিক কতঃ",
       "source_page": null,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "উত্তর: ঘ\n\nবিক্রয়ের জন্য নয় 104\n\n===== PAGE 105 =====\n২৬তম বিসিএস",
@@ -3262,8 +3262,11 @@
         "has_explanation": false,
         "detected_option_count": 0,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
-      }
+        "psm3_psm4_match": true,
+        "correction_note": "Recovered from matching PSM3/PSM4 OCR; mathematical notation normalized where supported by OCR/explanation. Existing options and answer unchanged. Visual PDF verification pending."
+      },
+      "source_question_number": "১৩৪",
+      "ocr_recovery_source_page": 104
     },
     {
       "question_number": 132,
@@ -4757,11 +4760,11 @@
     {
       "question_number": 192,
       "exam_history_raw": "৩৮তম বিসিএস",
-      "question_and_options_raw": "",
+      "question_and_options_raw": "x+y=12 এবং x−y=2 হলে xy-এর মান কত?",
       "options_detected": {},
       "answer_raw": "খ",
       "explanation_raw": "",
-      "question_text_raw": "",
+      "question_text_raw": "x+y=12 এবং x−y=2 হলে xy-এর মান কত?",
       "source_page": 154,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "উত্তর: খ\n\nবিক্রয়ের জন্য য় 154\n\n===== PAGE 155 =====\n৩৭তম বিসিএস",
@@ -4771,8 +4774,11 @@
         "has_explanation": false,
         "detected_option_count": 0,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": false,
+        "correction_note": "Recovered from matching PSM3/PSM4 OCR; mathematical notation normalized where supported by OCR/explanation. Existing options and answer unchanged. Visual PDF verification pending."
+      },
+      "source_question_number": "১৯৭",
+      "ocr_recovery_source_page": 154
     },
     {
       "question_number": 193,
@@ -8100,11 +8106,11 @@
     {
       "question_number": 328,
       "exam_history_raw": "৩৮তম বিসিএস",
-      "question_and_options_raw": "",
+      "question_and_options_raw": "কোন শর্তে logₐ 1 = 0?",
       "options_detected": {},
       "answer_raw": "গ",
       "explanation_raw": "",
-      "question_text_raw": "",
+      "question_text_raw": "কোন শর্তে logₐ 1 = 0?",
       "source_page": null,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "উত্তর: গ\n\nবিক্রয়ের জন্য য় 241\n\n===== PAGE 242 =====\n৩৭তম বিসিএস",
@@ -8114,8 +8120,11 @@
         "has_explanation": false,
         "detected_option_count": 0,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": false,
+        "correction_note": "Recovered from matching PSM3/PSM4 OCR; mathematical notation normalized where supported by OCR/explanation. Existing options and answer unchanged. Visual PDF verification pending."
+      },
+      "source_question_number": "৩৩৫",
+      "ocr_recovery_source_page": 241
     },
     {
       "question_number": 329,
@@ -8216,13 +8225,13 @@
     {
       "question_number": 333,
       "exam_history_raw": "৩২তম বিশেষ বিসিএস",
-      "question_and_options_raw": "খ) 3\nঘ)",
+      "question_and_options_raw": "log₂ 8 = কতঃ\nখ) 3\nঘ)",
       "options_detected": {
         "খ": "3"
       },
       "answer_raw": "খ",
       "explanation_raw": "",
-      "question_text_raw": "",
+      "question_text_raw": "log₂ 8 = কতঃ",
       "source_page": 244,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "খ) 3\nঘ)\nউত্তর: খ\n৩১তম বিসিএস",
@@ -8232,8 +8241,11 @@
         "has_explanation": false,
         "detected_option_count": 1,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": false,
+        "correction_note": "Recovered from matching PSM3/PSM4 OCR; mathematical notation normalized where supported by OCR/explanation. Existing options and answer unchanged. Visual PDF verification pending."
+      },
+      "source_question_number": "৩৪১",
+      "ocr_recovery_source_page": 244
     },
     {
       "question_number": 334,
@@ -13521,14 +13533,14 @@
     {
       "question_number": 547,
       "exam_history_raw": "২৫তম বিসিএস",
-      "question_and_options_raw": "খ) ৩৭-৩৯\nঘ) ৩৭.৪৯",
+      "question_and_options_raw": "১ মিটার কত ইঞ্চির সমানঃ\nখ) ৩৭-৩৯\nঘ) ৩৭.৪৯",
       "options_detected": {
         "খ": "৩৭-৩৯",
         "ঘ": "৩৭.৪৯"
       },
       "answer_raw": "গ",
       "explanation_raw": "",
-      "question_text_raw": "",
+      "question_text_raw": "১ মিটার কত ইঞ্চির সমানঃ",
       "source_page": 408,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "খ) ৩৭-৩৯\nঘ) ৩৭.৪৯\n\nউত্তর: গ\n\n২৪তম (বাতিলকৃত) বিসিএস",
@@ -13538,20 +13550,23 @@
         "has_explanation": false,
         "detected_option_count": 2,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": false,
+        "correction_note": "Recovered from matching PSM3/PSM4 OCR; mathematical notation normalized where supported by OCR/explanation. Existing options and answer unchanged. Visual PDF verification pending."
+      },
+      "source_question_number": "৫৫৬",
+      "ocr_recovery_source_page": 408
     },
     {
       "question_number": 548,
       "exam_history_raw": "২৪তম (বাতিলকৃত) বিসিএস",
-      "question_and_options_raw": "খ) আল-খারিজমী\nঘ) উলুগ বেগ",
+      "question_and_options_raw": "কে গণিতবিদ ননঃ\nখ) আল-খারিজমী\nঘ) উলুগ বেগ",
       "options_detected": {
         "খ": "আল-খারিজমী",
         "ঘ": "উলুগ বেগ"
       },
       "answer_raw": "গ",
       "explanation_raw": "",
-      "question_text_raw": "",
+      "question_text_raw": "কে গণিতবিদ ননঃ",
       "source_page": null,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "খ) আল-খারিজমী\nঘ) উলুগ বেগ\nউত্তর: গ\n\nমুকাদ্দিমা' |\n\nওমর খৈয়াম (বীজগণিত), আল-খারিজমী (বীজগণিতের জনক) এবং উলুগ\nবেগ (গণিত ও জ্যোতির্বিদ্যা) গণিতবিদ হিসেবে পরিচিত।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ\n\nবিক্রয়ের জন্য নয় 408\n\n===== PAGE 409 =====\n১৫তম বিসিএস",
@@ -13561,8 +13576,11 @@
         "has_explanation": false,
         "detected_option_count": 2,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": false,
+        "correction_note": "Recovered from matching PSM3/PSM4 OCR; mathematical notation normalized where supported by OCR/explanation. Existing options and answer unchanged. Visual PDF verification pending."
+      },
+      "source_question_number": "৫৫৭",
+      "ocr_recovery_source_page": 408
     },
     {
       "question_number": 549,
@@ -13727,7 +13745,7 @@
     "pdf_cover_question_count": 563,
     "difference_from_cover": -9,
     "records_missing_page": 54,
-    "records_missing_question_text": 19,
+    "records_missing_question_text": 13,
     "records_missing_exam_history": 39,
     "records_with_invalid_answer": 2,
     "records_without_four_detected_options": 127,
