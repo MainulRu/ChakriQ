@@ -18152,7 +18152,7 @@
     {
       "question_number": 731,
       "exam_history_raw": "",
-      "question_and_options_raw": "ক) Telescopes and data bases complement each\nother for the astronomer\n\nখ) Telescopes and data bases are both becoming\nrelevant for the astronomer\n\nগ) Telescopes and data bases have nothing in\ncommon for the astronomer\n\nঘ) Telescopes and data bases can be confusing to\n\nthe astronomer",
+      "question_and_options_raw": "Which is correct?\nক) Telescopes and data bases complement each\nother for the astronomer\n\nখ) Telescopes and data bases are both becoming\nrelevant for the astronomer\n\nগ) Telescopes and data bases have nothing in\ncommon for the astronomer\n\nঘ) Telescopes and data bases can be confusing to\n\nthe astronomer",
       "options_detected": {
         "ক": "Telescopes and data bases complement each other for the astronomer",
         "খ": "Telescopes and data bases are both becoming relevant for the astronomer",
@@ -18161,7 +18161,7 @@
       },
       "answer_raw": "ক",
       "explanation_raw": "অনুচ্ছেদে বলা হয়েছে, টেলিস্কোপ ও ডেটাবেস আলাদা জিনিস হলেও দুটিই\nজ্যোতির্বিদকে মহাবিশ্ব অনুসন্ধানে সাহায্য করে (\"both allow\nastronomers to explore the universe\"); টেলিস্কোপ তথ্য তৈরি\nকরে, ডেটাবেস তা সংরক্ষণ ও বিতরণ করে। অর্থাৎ একটি অন্যটির\nপরিপূরক (complement) |",
-      "question_text_raw": "",
+      "question_text_raw": "Which is correct?",
       "source_page": 353,
       "source_pdf": "BCS_QBank_01_English.pdf",
       "source_text_before_cleanup": "ক) Telescopes and data bases complement each\nother for the astronomer\n\nখ) Telescopes and data bases are both becoming\nrelevant for the astronomer\n\nগ) Telescopes and data bases have nothing in\ncommon for the astronomer\n\nঘ) Telescopes and data bases can be confusing to\n\nthe astronomer\n\nউত্তর: ক\n\nব্যাখ্যা\n\nঅনুচ্ছেদে বলা হয়েছে, টেলিস্কোপ ও ডেটাবেস আলাদা জিনিস হলেও দুটিই\nজ্যোতির্বিদকে মহাবিশ্ব অনুসন্ধানে সাহায্য করে (\"both allow\nastronomers to explore the universe\"); টেলিস্কোপ তথ্য তৈরি\nকরে, ডেটাবেস তা সংরক্ষণ ও বিতরণ করে। অর্থাৎ একটি অন্যটির\nপরিপূরক (complement) |\n\n২২তম বিসিএস",
@@ -18171,8 +18171,11 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": false,
+        "correction_note": "PSM3 and PSM4 both contain the prompt on preceding OCR page 352, followed by matching answer options on page 353. Page boundary and visual PDF verification pending."
+      },
+      "source_question_number": "98",
+      "ocr_recovery_source_page": 352
     },
     {
       "question_number": 732,
@@ -24085,7 +24088,7 @@
     "pdf_cover_question_count": 988,
     "difference_from_cover": -20,
     "records_missing_page": 18,
-    "records_missing_question_text": 1,
+    "records_missing_question_text": 0,
     "records_missing_exam_history": 21,
     "records_with_invalid_answer": 10,
     "records_without_four_detected_options": 479,
