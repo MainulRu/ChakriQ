@@ -53,7 +53,7 @@ async function renderChapterSubjects(){
   const target=bank.querySelector('[data-subject-id="'+id+'"]');if(target)target.click();
  });
 }
-function showBanglaIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#banglaIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0);bindChapterPracticeTopicCards();loadBanglaCompletedReview()}
+function showBanglaIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#banglaIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0);banglaReviewStep=1;bindChapterPracticeTopicCards();loadBanglaCompletedReview()}
 function showEnglishIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#englishIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0);bindChapterPracticeTopicCards()}
 function renderHomeChapters(){
  const host=$("#homeChapters"),englishHost=$("#homeEnglishChapters");if(!host||!englishHost)return;
@@ -478,7 +478,7 @@ async function bindChapterPracticeTopicCards(){
 
 // Independent Bangla completed-review dataset. Keep this source separate from the Universal Question Bank.
 let banglaCompletedReviewData=null;
-let banglaReviewHideAnswers=false;
+let banglaReviewHideAnswers=false;\nlet banglaReviewStep=1,banglaReviewSection='grammar',banglaReviewChapter='';
 async function loadBanglaCompletedReview(){
  const section=$("#banglaCompletedReviewSection");if(!section)return;
  const status=$("#banglaReviewStatus"),host=$("#banglaReviewChapters");
@@ -511,28 +511,47 @@ function renderBanglaReviewChapters(){
   {id:"grammar",title:"বাংলা ব্যাকরণ",count:"৫২৯",icon:"✎",test:/^[5-8]\\s*·/},
   {id:"literature",title:"বাংলা সাহিত্য",count:"২,০১৫",icon:"▤",test:/^[1-4]\\s*·/}
  ];
- let html="";
- sections.forEach(section=>{
+ const topicCount=[...groups.values()].reduce((count,topics)=>count+topics.size,0);
+ const questionCount=data.questions.length;
+ const setStatus=step=>{if(status)status.textContent="ধাপ "+bn(step)+" / ৩  ·  "+questionCount.toLocaleString("bn-BD")+"টি স্বাধীন প্রশ্ন · "+groups.size.toLocaleString("bn-BD")+"টি অধ্যায় · "+topicCount.toLocaleString("bn-BD")+"টি টপিক";};
+ const backButton=(step,label)=>'<button type="button" class="cq-review-step-back" data-review-back="'+step+'">‹ '+label+'</button>';
+ if(!banglaReviewStep)banglaReviewStep=1;
+ if(banglaReviewStep===1){
+  host.innerHTML='<div class="cq-review-step-indicator"><b>ধাপ ১</b><span>বিভাগ নির্বাচন করুন</span></div><div class="cq-review-step-grid">'+sections.map(section=>{
+   const chapterCount=[...groups.keys()].filter(ch=>section.test.test(ch)).length;
+   return '<button type="button" class="cq-review-step-card" data-review-section="'+section.id+'"><span class="cq-review-step-icon">'+section.icon+'</span><span class="cq-review-step-copy"><b>'+section.title+'</b><small>'+chapterCount.toLocaleString("bn-BD")+'টি অধ্যায়</small></span><strong>'+section.count+'</strong><i>›</i></button>';
+  }).join("")+'</div>';
+  setStatus(1);
+ }else if(banglaReviewStep===2){
+  const section=sections.find(x=>x.id===banglaReviewSection)||sections[0];
   const chapters=[...groups.entries()].filter(([chapter])=>section.test.test(chapter));
-  const chapterHTML=chapters.map(([chapter,topics])=>{
+  host.innerHTML=backButton(1,"বিভাগে ফিরে যান")+'<div class="cq-review-step-indicator"><b>ধাপ ২</b><span>'+section.title+' — অধ্যায় নির্বাচন করুন</span></div><div class="cq-review-step-list">'+chapters.map(([chapter,topics])=>{
    const chapterNo=(chapter.match(/^\\s*\\d+/)||[])[0]||"";
    const total=[...topics.values()].reduce((n,items)=>n+items.length,0);
-   const topicHTML=[...topics.entries()].map(([topic,questions])=>{
-    const number=(topic.match(/^\\s*\\d+(?:\\.\\d+)*/)||[])[0]||"";
-    return '<details class="home-subtopic-card cq-review-topic-card"><summary role="button" tabindex="0" data-review-topic="'+escapeHTML(topic)+'" data-review-chapter="'+escapeHTML(chapter)+'"><span class="home-chapter-symbol">'+bn(number)+'</span><span class="home-subtopic-copy"><b>'+escapeHTML(clean(topic))+'</b><small>'+questions.length.toLocaleString("bn-BD")+'টি প্রশ্ন</small></span><span class="home-chapter-chevron">›</span></summary></details>';
-   }).join("");
-   return '<details class="home-chapter-item cq-review-subchapter"><summary class="home-chapter-copy"><span class="home-chapter-symbol">'+bn(chapterNo)+'</span><span class="home-chapter-copy"><b>'+escapeHTML(clean(chapter))+'</b><small>'+topics.size.toLocaleString("bn-BD")+'টি টপিক · '+total.toLocaleString("bn-BD")+'টি প্রশ্ন</small></span><span class="home-chapter-chevron">⌄</span></summary><div class="home-subtopic-topics">'+topicHTML+'</div></details>';
-  }).join("");
-  html+='<section class="home-chapter-subject parbei-subject cq-review-chapter cq-review-section"><details><summary class="home-chapter-subject-head"><span class="home-chapter-subject-icon">'+section.icon+'</span><span class="home-chapter-subject-title"><b>'+section.title+'</b><small>'+section.count+'টি প্রশ্ন</small></span><span class="home-chapter-chevron">⌄</span></summary><div class="home-chapter-subject-body">'+chapterHTML+'</div></details></section>';
- });
- host.innerHTML=html;
- host.querySelectorAll("[data-review-topic]").forEach(summary=>{
-  const open=e=>{e.preventDefault();openBanglaReviewTopic(summary.dataset.reviewChapter,summary.dataset.reviewTopic)};
-  summary.addEventListener("click",open);
-  summary.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open(e)}});
- });
- const topicCount=[...groups.values()].reduce((count,topics)=>count+topics.size,0);
- if(status)status.textContent=data.questions.length.toLocaleString("bn-BD")+"টি স্বাধীন প্রশ্ন · "+groups.size.toLocaleString("bn-BD")+"টি অধ্যায় · "+topicCount.toLocaleString("bn-BD")+"টি টপিক";
+   return '<button type="button" class="cq-review-step-row" data-review-chapter="'+escapeHTML(chapter)+'"><span class="cq-review-step-number">'+bn(chapterNo)+'</span><span class="cq-review-step-copy"><b>'+escapeHTML(clean(chapter))+'</b><small>'+topics.size.toLocaleString("bn-BD")+'টি টপিক · '+total.toLocaleString("bn-BD")+'টি প্রশ্ন</small></span><i>›</i></button>';
+  }).join("")+'</div>';
+  setStatus(2);
+ }else{
+  const section=sections.find(x=>x.id===banglaReviewSection)||sections[0];
+  const topics=groups.get(banglaReviewChapter)||new Map();
+  host.innerHTML=backButton(2,"অধ্যায় তালিকায় ফিরে যান")+'<div class="cq-review-step-indicator"><b>ধাপ ৩</b><span>'+escapeHTML(clean(banglaReviewChapter))+' — টপিক নির্বাচন করুন</span></div><div class="cq-review-step-list">'+[...topics.entries()].map(([topic,questions])=>{
+   const number=(topic.match(/^\\s*\\d+(?:\\.\\d+)*/)||[])[0]||"";
+   return '<button type="button" class="cq-review-step-row cq-review-topic-row" data-review-topic="'+escapeHTML(topic)+'"><span class="cq-review-step-number">'+bn(number)+'</span><span class="cq-review-step-copy"><b>'+escapeHTML(clean(topic))+'</b><small>'+questions.length.toLocaleString("bn-BD")+'টি MCQ</small></span><i>›</i></button>';
+  }).join("")+'</div>';
+  setStatus(3);
+ }
+ host.querySelectorAll("[data-review-section]").forEach(button=>button.addEventListener("click",()=>{
+  banglaReviewSection=button.dataset.reviewSection;banglaReviewStep=2;renderBanglaReviewChapters();
+ }));
+ host.querySelectorAll("[data-review-chapter]").forEach(button=>button.addEventListener("click",()=>{
+  banglaReviewChapter=button.dataset.reviewChapter;banglaReviewStep=3;renderBanglaReviewChapters();
+ }));
+ host.querySelectorAll("[data-review-back]").forEach(button=>button.addEventListener("click",()=>{
+  banglaReviewStep=Number(button.dataset.reviewBack)||1;renderBanglaReviewChapters();
+ }));
+ host.querySelectorAll("[data-review-topic]").forEach(button=>button.addEventListener("click",()=>{
+  openBanglaReviewTopic(banglaReviewChapter,button.dataset.reviewTopic);
+ }));
 }
 function openBanglaReviewTopic(chapter,topic){
  const reader=$("#banglaReviewReaderView"),indexView=$("#banglaIndexView");if(!reader||!banglaCompletedReviewData)return;
