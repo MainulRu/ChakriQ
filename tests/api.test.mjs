@@ -352,9 +352,9 @@ test("Legacy published MCQs without exam metadata retain a single unambiguous ap
   assert.equal(row.questionNumber, "33");
 });
 
-test("Latest exam cards group a canonical MCQ under every exam appearance", () => {
+test("Latest exam cards use the exam-specific Published occurrence supplied by the API", () => {
   const web = readFileSync(new URL("../student/web/js/app.js", import.meta.url), "utf8");
-  assert.match(web, /const examCards=appearances\.length\?appearances:\(publishedExam\?\[publishedExam\]:\[\]\);/);
+  assert.match(web, /const examCards=publishedExam\?\[publishedExam\]:\[\];/);
   assert.match(web, /examCards\.forEach\(e=>/);
 });
 
