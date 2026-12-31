@@ -68,6 +68,18 @@ jobs:
               | while IFS= read -r file; do
                   [[ -f "$file" ]] && printf '%s\n' "$file"
                 done > subject-pdfs.txt
+            if [[ ! -s subject-pdfs.txt ]]; then
+              cat > subject-pdfs.txt <<'EOF'
+          data/chapterSubjects/pdf-input/BCS_QBank_01_English.pdf
+          data/chapterSubjects/pdf-input/BCS_QBank_04_International.pdf
+          data/chapterSubjects/pdf-input/BCS_QBank_05_Science.pdf
+          data/chapterSubjects/pdf-input/BCS_QBank_06_Math.pdf
+          data/chapterSubjects/pdf-input/BCS_QBank_07_Mental.pdf
+          data/chapterSubjects/pdf-input/BCS_QBank_08_Computer.pdf
+          data/chapterSubjects/pdf-input/BCS_QBank_09_Geography.pdf
+          data/chapterSubjects/pdf-input/BCS_QBank_10_Ethics.pdf
+          EOF
+            fi
           fi
           echo "PDF processing order:"
           cat subject-pdfs.txt
