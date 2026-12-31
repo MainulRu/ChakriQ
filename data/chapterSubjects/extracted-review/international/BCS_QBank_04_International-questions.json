@@ -430,7 +430,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -679,8 +679,8 @@
         "has_answer": true,
         "has_explanation": true,
         "detected_option_count": 4,
-        "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "needs_manual_review": true,
+        "psm3_psm4_match": false
       }
     },
     {
@@ -704,8 +704,8 @@
         "has_answer": true,
         "has_explanation": true,
         "detected_option_count": 4,
-        "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "needs_manual_review": true,
+        "psm3_psm4_match": false
       }
     },
     {
@@ -830,7 +830,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -2651,7 +2651,7 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -2676,7 +2676,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -3026,7 +3026,7 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -3201,7 +3201,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -3601,7 +3601,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -3701,7 +3701,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -4125,7 +4125,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -4175,7 +4175,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -4200,7 +4200,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -4499,7 +4499,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -4599,7 +4599,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -4649,7 +4649,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -4672,7 +4672,7 @@
         "has_explanation": true,
         "detected_option_count": 2,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -4870,7 +4870,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -5593,7 +5593,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -5868,7 +5868,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -6567,7 +6567,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -6591,8 +6591,8 @@
         "has_answer": true,
         "has_explanation": true,
         "detected_option_count": 4,
-        "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "needs_manual_review": true,
+        "psm3_psm4_match": false
       }
     },
     {
@@ -6692,7 +6692,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -6841,8 +6841,8 @@
         "has_answer": true,
         "has_explanation": true,
         "detected_option_count": 4,
-        "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "needs_manual_review": true,
+        "psm3_psm4_match": false
       }
     },
     {
@@ -6917,7 +6917,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -7217,7 +7217,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -7417,7 +7417,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -7542,7 +7542,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": false
       }
     },
     {
@@ -7692,7 +7692,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -7892,7 +7892,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -8142,7 +8142,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -8392,7 +8392,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -8492,7 +8492,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -8667,7 +8667,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -9042,7 +9042,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -9141,7 +9141,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -9241,7 +9241,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -9841,7 +9841,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -10041,7 +10041,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -10316,7 +10316,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -10440,8 +10440,8 @@
         "has_answer": true,
         "has_explanation": true,
         "detected_option_count": 4,
-        "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "needs_manual_review": true,
+        "psm3_psm4_match": false
       }
     },
     {
@@ -10541,7 +10541,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -11114,7 +11114,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -11514,7 +11514,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -11714,7 +11714,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -13114,7 +13114,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -13139,7 +13139,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -13689,7 +13689,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -14489,7 +14489,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -14964,7 +14964,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -15139,7 +15139,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -15463,7 +15463,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -15488,7 +15488,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -15713,7 +15713,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -16410,7 +16410,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -16584,8 +16584,8 @@
         "has_answer": true,
         "has_explanation": true,
         "detected_option_count": 4,
-        "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "needs_manual_review": true,
+        "psm3_psm4_match": false
       }
     },
     {
@@ -16835,7 +16835,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -17060,7 +17060,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -17209,8 +17209,8 @@
         "has_answer": true,
         "has_explanation": true,
         "detected_option_count": 4,
-        "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "needs_manual_review": true,
+        "psm3_psm4_match": false
       }
     },
     {
@@ -17235,7 +17235,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -17260,7 +17260,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -17358,8 +17358,8 @@
         "has_answer": true,
         "has_explanation": true,
         "detected_option_count": 4,
-        "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "needs_manual_review": true,
+        "psm3_psm4_match": false
       }
     },
     {
@@ -17559,7 +17559,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -17634,7 +17634,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
@@ -17733,8 +17733,8 @@
         "has_answer": true,
         "has_explanation": true,
         "detected_option_count": 4,
-        "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "needs_manual_review": true,
+        "psm3_psm4_match": false
       }
     },
     {
@@ -17959,7 +17959,7 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true
       }
     },
     {
