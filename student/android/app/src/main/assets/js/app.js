@@ -415,10 +415,10 @@ function renderBanglaReviewChapters(){
   topics.get(topic).push(q);
  });
  const bn=value=>String(value).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);
- const clean=value=>String(value).replace(/^\\s*\\d+(?:\\.\\d+)*\\s*[·.)-]\\s*/,"").trim();
+ const clean=value=>String(value).replace(/^\s*\d+(?:\.\d+)*\s*[·.)-]\s*/,"").trim();
  const sections=[
-  {id:"grammar",title:"বাংলা ব্যাকরণ",count:"৫২৯",icon:"✎",test:/^[5-8]\\s*·/},
-  {id:"literature",title:"বাংলা সাহিত্য",count:"২,০১৫",icon:"▤",test:/^[1-4]\\s*·/}
+  {id:"grammar",title:"বাংলা ব্যাকরণ",count:"৫২৯",icon:"✎",test:/^[5-8]\s*·/},
+  {id:"literature",title:"বাংলা সাহিত্য",count:"২,০১৫",icon:"▤",test:/^[1-4]\s*·/}
  ];
  const topicCount=[...groups.values()].reduce((count,topics)=>count+topics.size,0);
  const questionCount=data.questions.length;
@@ -427,19 +427,18 @@ function renderBanglaReviewChapters(){
   const chapters=[...groups.entries()].filter(([chapter])=>section.test.test(chapter));
   const chapterTotal=chapters.reduce((n,[,topics])=>n+[...topics.values()].reduce((m,items)=>m+items.length,0),0);
   return '<section class="cq-review-accordion-section"><details class="cq-review-accordion-subject" '+(sectionIndex===0?'open':'')+'><summary class="cq-review-accordion-subject-head"><span class="cq-review-accordion-icon">'+section.icon+'</span><span class="cq-review-accordion-copy"><b>'+section.title+'</b><small>'+chapters.length.toLocaleString("bn-BD")+'টি অধ্যায় · '+chapterTotal.toLocaleString("bn-BD")+'টি MCQ</small></span><strong>'+section.count+'</strong><span class="cq-review-accordion-chevron">⌄</span></summary><div class="cq-review-accordion-body">'+chapters.map(([chapter,topics],chapterIndex)=>{
-   const chapterNo=(chapter.match(/^\\s*\\d+/)||[])[0]||"";
+   const chapterNo=(chapter.match(/^\s*\d+/)||[])[0]||"";
    const total=[...topics.values()].reduce((n,items)=>n+items.length,0);
-   return '<details class="cq-review-accordion-chapter" '+(chapterIndex===0?'open':'')+'><summary><span class="cq-review-accordion-number">'+bn(chapterNo)+'</span><span class="cq-review-accordion-copy"><b>'+escapeHTML(clean(chapter))+'</b><small>'+topics.size.toLocaleString("bn-BD")+'টি টপিক · '+total.toLocaleString("bn-BD")+'টি MCQ</small></span><span class="cq-review-accordion-chevron">›</span></summary><div class="cq-review-accordion-topics">'+[...topics.entries()].map(([topic,questions])=>{
-    const number=(topic.match(/^\\s*\\d+(?:\\.\\d+)*/)||[])[0]||"";
+   return '<details class="cq-review-accordion-chapter" data-review-chapter="'+escapeHTML(chapter)+'" '+(chapterIndex===0?'open':'')+'><summary><span class="cq-review-accordion-number">'+bn(chapterNo)+'</span><span class="cq-review-accordion-copy"><b>'+escapeHTML(clean(chapter))+'</b><small>'+topics.size.toLocaleString("bn-BD")+'টি টপিক · '+total.toLocaleString("bn-BD")+'টি MCQ</small></span><span class="cq-review-accordion-chevron">›</span></summary><div class="cq-review-accordion-topics">'+[...topics.entries()].map(([topic,questions])=>{
+    const number=(topic.match(/^\s*\d+(?:\.\d+)*/)||[])[0]||"";
     return '<button type="button" class="cq-review-accordion-topic" data-review-topic="'+escapeHTML(topic)+'"><span class="cq-review-accordion-number">'+bn(number)+'</span><span class="cq-review-accordion-copy"><b>'+escapeHTML(clean(topic))+'</b><small>'+questions.length.toLocaleString("bn-BD")+'টি MCQ</small></span><span class="cq-review-accordion-chevron">›</span></button>';
    }).join("")+'</div></details>';
   }).join("")+'</div></details></section>';
  }).join("");
  host.querySelectorAll("[data-review-topic]").forEach(button=>button.addEventListener("click",()=>{
   const topic=button.dataset.reviewTopic;
-  const chapter=button.closest(".cq-review-accordion-chapter")?.querySelector(":scope > summary .cq-review-accordion-copy b")?.textContent||"";
-  const match=[...groups.keys()].find(name=>clean(name)===chapter);
-  if(match)openBanglaReviewTopic(match,topic);
+  const chapter=button.closest("[data-review-chapter]")?.dataset.reviewChapter;
+  if(chapter)openBanglaReviewTopic(chapter,topic);
  }));
 }
 
