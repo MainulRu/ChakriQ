@@ -469,7 +469,7 @@ function openBanglaReviewTopic(chapter,topic){
   const explanation=String(q.explanation_raw||"");
   const feedback='<div class="answer-feedback '+(banglaReviewHideAnswers?'':'show')+'" data-independent-feedback '+(banglaReviewHideAnswers?'hidden':'')+'>'+answerText+(explanation?'<div class="explanation"><b>ব্যাখ্যা:</b> '+formatMathHTML(explanation)+'</div>':'')+'</div>';
   const exam=String(q.exam_history_raw||"বিগত প্রশ্ন");
-  html+='<article class="mcq-card cq-bank-mcq cq-independent-mcq" data-independent-qid="'+escapeHTML(id)+'"><div class="cq-mcq-top"><span class="cq-question-number">'+formatBengaliNumber(index+1)+'.</span><span class="cq-appearance-count">📌 ১টি পরীক্ষায়</span><button class="cq-mcq-bookmark'+(isSaved?' active':'')+'" type="button" data-independent-bookmark="'+index+'" aria-pressed="'+(isSaved?'true':'false')+'">'+(isSaved?'★ দাগান করা':'☆ দাগান')+'</button></div><h3 class="cq-question-title">'+formatMathHTML(question)+'</h3><div class="cq-question-content"><div class="answer-list">'+["ক","খ","গ","ঘ"].filter(key=>opts[key]!==undefined).map(key=>'<button class="answer-option" type="button" data-independent-option="'+key+'"><span class="option-key">'+key+'</span>'+formatMathHTML(String(opts[key]))+'</button>').join("")+'</div>'+feedback+'<section class="cq-exam-history"><h4>📋 যে পরীক্ষায় এসেছে:</h4><div class="cq-exam-history-item">'+escapeHTML(exam)+'</div></section></div></article>';
+  html+='<article class="mcq-card cq-bank-mcq cq-independent-mcq" data-independent-qid="'+escapeHTML(id)+'" data-question-index="'+index+'"><div class="cq-mcq-top"><span class="cq-question-number">'+formatBengaliNumber(index+1)+'.</span><span class="cq-appearance-count">📌 ১টি পরীক্ষায়</span><button class="cq-mcq-bookmark'+(isSaved?' active':'')+'" type="button" data-independent-bookmark="'+index+'" aria-pressed="'+(isSaved?'true':'false')+'">'+(isSaved?'★ দাগান করা':'☆ দাগান')+'</button></div><h3 class="cq-question-title">'+formatMathHTML(question)+'</h3><div class="cq-question-content"><div class="answer-list">'+["ক","খ","গ","ঘ"].filter(key=>opts[key]!==undefined).map(key=>'<button class="answer-option" type="button" data-independent-option="'+key+'"><span class="option-key">'+key+'</span>'+formatMathHTML(String(opts[key]))+'</button>').join("")+'</div>'+feedback+'<section class="cq-exam-history"><h4>📋 যে পরীক্ষায় এসেছে:</h4><div class="cq-exam-history-item">'+escapeHTML(exam)+'</div></section></div></article>';
  });
  html+='</div>';
  reader.innerHTML=html;
@@ -489,10 +489,33 @@ function openBanglaReviewTopic(chapter,topic){
  }));
  reader.querySelectorAll("[data-independent-option]").forEach(button=>button.addEventListener("click",()=>{
   const card=button.closest(".cq-independent-mcq");
-  card?.querySelectorAll(".answer-option").forEach(option=>option.classList.remove("selected"));
+  if(!card||card.dataset.answerChecked==="true")return;
+  const q=items[Number(card.dataset.questionIndex)];
+  const feedback=card.querySelector("[data-independent-feedback]");
+  if(!q||!feedback)return;
+  const selected=String(button.dataset.independentOption||"").trim();
+  const rawAnswer=String(q.answer_raw||"").trim();
+  const validAnswer=["ক","খ","গ","ঘ"].includes(rawAnswer);
+  card.querySelectorAll("[data-independent-option]").forEach(option=>option.classList.remove("selected","correct","wrong"));
   button.classList.add("selected");
-  const feedback=card?.querySelector("[data-independent-feedback]");
-  if(feedback){feedback.hidden=false;feedback.classList.add("show")}
+  feedback.hidden=false;
+  feedback.classList.add("show");
+  if(validAnswer){
+   const isCorrect=selected===rawAnswer;
+   const correctButton=card.querySelector('[data-independent-option="'+rawAnswer+'"]');
+   if(correctButton)correctButton.classList.add("correct");
+   if(!isCorrect)button.classList.add("wrong");
+   feedback.classList.toggle("good",isCorrect);
+   feedback.classList.toggle("bad",!isCorrect);
+   const correctText=String((q.options_detected||{})[rawAnswer]||"");
+   const explanation=String(q.explanation_raw||"");
+   feedback.innerHTML=(isCorrect?"<b>সঠিক উত্তর!</b>":"<b>ভুল উত্তর। সঠিক উত্তর: "+rawAnswer+" — "+escapeHTML(correctText)+"</b>")+(explanation?'<div class="explanation"><b>ব্যাখ্যা:</b> '+formatMathHTML(explanation)+'</div>':'');
+   card.dataset.answerChecked="true";
+   card.querySelectorAll("[data-independent-option]").forEach(option=>option.disabled=true);
+  }else{
+   feedback.classList.remove("good","bad");
+   feedback.innerHTML='<b>এই প্রশ্নের উত্তর-তথ্য পর্যালোচনাধীন।</b> অপশনটিকে সঠিক বা ভুল হিসেবে চিহ্নিত করা হয়নি.'+(q.explanation_raw?'<div class="explanation"><b>ব্যাখ্যা:</b> '+formatMathHTML(String(q.explanation_raw))+'</div>':'');
+  }
  }));
 }
 function chapterFrame(chapter,description,content,backFn=renderSubjects){bank.innerHTML='<div class="crumbs"><button id="crumbBank">প্রশ্ন ব্যাংক</button> / <button id="crumbSubject">'+escapeHTML(activeSubject.name)+'</button> / '+escapeHTML(chapter)+'</div>'+head(escapeHTML(chapter),description,true,"chapter-view-head")+content;bank.querySelector(".chapter-view-head .back-btn")?.addEventListener("click",renderSubjects);$("#crumbBank").onclick=renderSubjects;$("#crumbSubject").onclick=()=>openSubject(activeSubject.id)}
