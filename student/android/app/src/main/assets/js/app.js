@@ -11,7 +11,7 @@ const bengaliOne=new Intl.NumberFormat("bn-BD").format(1);function formatOnlyOne
 const $=s=>document.querySelector(s),home=$("#homeView"),bank=$("#bankView"),toast=$("#toast");let activeSubject=null,toastTimer;
 function notify(t){toast.textContent=t;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2200)}
 $("#todayDate").textContent=new Intl.DateTimeFormat("bn-BD",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
-function hideOtherViews(){["historyView","jobsView","previousView","testsView","noticesView"].forEach(id=>$("#"+id)?.classList.add("view-hidden"))}
+function hideOtherViews(){["banglaReviewReaderView","historyView","jobsView","previousView","testsView","noticesView"].forEach(id=>$("#"+id)?.classList.add("view-hidden"))}
 function showHome(){home.classList.remove("view-hidden");bank.classList.add("view-hidden");hideOtherViews();setNav("home");window.scrollTo(0,0)}
 function showBank(){publishedQuestionsCache=null;home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();renderSubjects();setNav("bank");window.scrollTo(0,0)}
 function showHistory(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#historyView").classList.remove("view-hidden");setNav("history");loadPracticeHistory();window.scrollTo(0,0)}
