@@ -254,7 +254,7 @@ def assign_subjects(questions: list[dict], raw_text: str) -> tuple[list[dict], l
         question["subject_review_required"] = subject == "বিষয় শনাক্ত হয়নি" or confidence < 0.7
     return questions, distribution, "question_level_keyword_classifier_with_manual_review"
 
-def process_pdf(pdf: Path, force: bool = False) -> None:
+def process_pdf(pdf: Path, force: bool = False, *, root: Path = ROOT, output_root: Path | None = None) -> None:
     if not pdf.is_file() or pdf.suffix.lower() != ".pdf":
         raise SystemExit(f"Not a PDF file: {pdf}")
     native_out = pdf.with_suffix(".txt")
@@ -263,9 +263,23 @@ def process_pdf(pdf: Path, force: bool = False) -> None:
     psm4_out = pdf.with_name(pdf.stem + "-ocr-psm4.txt")
     draft_out = pdf.with_name(pdf.stem + "-questions-draft.json")
     report_out = pdf.with_name(pdf.stem + "-extraction-report.json")
-    relative_pdf = pdf.relative_to(ROOT)
-    csv_out = Path("data/question-csv") / relative_pdf.parent / (pdf.stem + "-questions-draft.csv")
-    outputs = [native_out, ocr_out, psm3_out, psm4_out, draft_out, csv_out, report_out]
+    relative_pdf = pdf.relative_to(root)
+    manual_out = pdf.with_name(pdf.stem + "-manual-review.md")
+    if output_root is not None:
+        subject_slug = re.sub(r"^BCS_QBank_\d+_", "", pdf.stem, flags=re.I).lower().replace(" ", "-")
+        subject_dir = output_root / subject_slug
+        subject_dir.mkdir(parents=True, exist_ok=True)
+        native_out = subject_dir / (pdf.stem + ".txt")
+        ocr_out = subject_dir / (pdf.stem + "-ocr.txt")
+        psm3_out = subject_dir / (pdf.stem + "-ocr-psm3.txt")
+        psm4_out = subject_dir / (pdf.stem + "-ocr-psm4.txt")
+        draft_out = subject_dir / (pdf.stem + "-questions.json")
+        csv_out = subject_dir / (pdf.stem + "-questions.csv")
+        report_out = subject_dir / (pdf.stem + "-validation-report.json")
+        manual_out = subject_dir / (pdf.stem + "-manual-review.md")
+    else:
+        csv_out = Path("data/question-csv") / relative_pdf.parent / (pdf.stem + "-questions-draft.csv")
+    outputs = [native_out, ocr_out, psm3_out, psm4_out, draft_out, csv_out, report_out, manual_out]
     if not force and all(p.exists() and p.stat().st_size for p in outputs):
         try:
             with csv_out.open("r", encoding="utf-8-sig", newline="") as existing_file:
@@ -348,6 +362,19 @@ def process_pdf(pdf: Path, force: bool = False) -> None:
                 "source_pdf": str(pdf).replace("\\", "/"),
                 "subject": question.get("subject", "বিষয় শনাক্ত হয়নি"),
             })
+    manual_lines = [f"# Manual review: {pdf.name}", "", f"Source PDF: `{pdf.as_posix()}`", "", "সব প্রশ্ন Draft; প্রকাশের আগে মূল PDF-এর সঙ্গে মিলিয়ে যাচাই করুন।", ""]
+    for index, question in enumerate(questions, 1):
+        issues = []
+        if not question.get("question", "").strip(): issues.append("প্রশ্নের লেখা অসম্পূর্ণ")
+        if not all(question.get(f"option_{key}", "").strip() for key in "abcd"): issues.append("চারটি অপশন সম্পূর্ণ নয়")
+        if not question.get("correct_option"): issues.append("উত্তর শনাক্ত হয়নি")
+        if question.get("subject_review_required"): issues.append("বিষয় যাচাই প্রয়োজন")
+        if issues:
+            manual_lines += [f"## {index}. প্রশ্ন নং {question.get('question_number', '')}", "", "সমস্যা: " + "; ".join(issues), "", question.get("question", ""), "", f"ক) {question.get('option_a','')}", f"খ) {question.get('option_b','')}", f"গ) {question.get('option_c','')}", f"ঘ) {question.get('option_d','')}", "", "মূল OCR ব্লক:", "```", question.get("raw_block", ""), "```", ""]
+    if len(manual_lines) == 6:
+        manual_lines += ["স্বয়ংক্রিয় যাচাইয়ে আলাদা করে চিহ্নিত সমস্যা পাওয়া যায়নি। তবুও মূল PDF-এর সঙ্গে নমুনা যাচাই করুন।", ""]
+    manual_out.parent.mkdir(parents=True, exist_ok=True)
+    manual_out.write_text("\n".join(manual_lines), encoding="utf-8")
     report = {
         "source_pdf": str(pdf).replace("\\", "/"),
         "page_count": len(images),
@@ -361,7 +388,10 @@ def process_pdf(pdf: Path, force: bool = False) -> None:
         "subject_distribution": [{"subject": name, "question_count": count} for name, count in subject_distribution],
         "questions_with_subject": sum(bool(q.get("subject")) and q["subject"] != "বিষয় শনাক্ত হয়নি" for q in questions),
         "outputs": [str(p).replace("\\", "/") for p in outputs],
-        "warning": "OCR and parsed question data are drafts. Verify question text, options, answer and explanation before publishing.",
+        "manual_review_items": sum(1 for q in questions if not all(q.get(f"option_{k}") for k in "abcd") or not q.get("correct_option") or q.get("subject_review_required")),
+        "validation": {"all_questions_have_four_options": all(all(q.get(f"option_{k}") for k in "abcd") for q in questions), "all_questions_have_answer": all(bool(q.get("correct_option")) for q in questions), "all_subjects_classified": all(q.get("subject") != "বিষয় শনাক্ত হয়নি" and not q.get("subject_review_required") for q in questions)},
+        "manual_review_file": str(manual_out).replace("\\", "/"),
+        "warning": "OCR and parsed question data are drafts. Verify question text, options, answer and explanation against the source PDF before publishing.",
     }
     report_out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False))
@@ -370,17 +400,21 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("pdfs", nargs="*", help="PDF paths; when omitted, process PDFs missing one or more outputs.")
     parser.add_argument("--force", action="store_true", help="Reprocess selected PDFs even if outputs exist.")
+    parser.add_argument("--root", default=str(ROOT), help="Root directory containing input PDFs.")
+    parser.add_argument("--output-root", default="", help="Optional root directory for per-subject review outputs.")
     args = parser.parse_args()
+    input_root = Path(args.root)
+    output_root = Path(args.output_root) if args.output_root else None
     if args.pdfs:
         pdfs = [Path(p) for p in args.pdfs]
     else:
-        pdfs = sorted(ROOT.rglob("*.pdf"))
+        pdfs = sorted(input_root.rglob("*.pdf"))
     if not pdfs:
         raise SystemExit("No PDF files found.")
     failures = []
     for pdf in pdfs:
         try:
-            process_pdf(pdf, force=args.force)
+            process_pdf(pdf, force=args.force, root=input_root, output_root=output_root)
         except Exception as exc:
             failures.append((pdf, str(exc)))
             print("[PDF FAILED] " + str(pdf) + ": " + str(exc), file=sys.stderr, flush=True)
