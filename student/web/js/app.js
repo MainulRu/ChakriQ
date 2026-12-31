@@ -6,7 +6,7 @@ const subjects=[
 {id:"science",name:"সাধারণ বিজ্ঞান",sub:"পদার্থ, রসায়ন ও জীববিজ্ঞান",icon:"⚛",chapters:["পদার্থবিজ্ঞান","রসায়ন","জীববিজ্ঞান"]},
 {id:"ict",name:"কম্পিউটার",sub:"ICT ও প্রযুক্তি",icon:"⌘",chapters:["কম্পিউটার বেসিক","তথ্য ও যোগাযোগ প্রযুক্তি"]}
 ];
-let publishedQuestionsCache=null;
+let publishedQuestionsCache=null,publishedQuestionsCacheAt=null;
 let resolveCqAuthReady;
 const cqAuthReady=new Promise(resolve=>{resolveCqAuthReady=resolve});
 const bengaliOne=new Intl.NumberFormat("bn-BD").format(1);function formatBengaliNumber(value){return String(value).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)])}
@@ -450,7 +450,12 @@ async function loadGithubFallbackQuestions(subjectIdFilter="",chapterFilter="",t
 async function loadPublishedQuestions(subjectIdFilter="",chapterFilter="",topicIdFilter="",subtopicIdFilter="",allowBcsGithubFallback=false,commonOnly=false,allowPublicCommon=false){
  const cacheKey=[subjectIdFilter,chapterFilter,topicIdFilter,subtopicIdFilter,commonOnly?"common":"canonical"].join("|");
  if(!publishedQuestionsCache)publishedQuestionsCache=new Map();
- if(publishedQuestionsCache.has(cacheKey))return publishedQuestionsCache.get(cacheKey);
+ if(!publishedQuestionsCacheAt)publishedQuestionsCacheAt=new Map();
+ if(publishedQuestionsCache.has(cacheKey)){
+  const cachedAt=publishedQuestionsCacheAt.get(cacheKey)||0;
+  if(Date.now()-cachedAt<30000)return publishedQuestionsCache.get(cacheKey);
+  publishedQuestionsCache.delete(cacheKey);publishedQuestionsCacheAt.delete(cacheKey);
+ }
  await cqAuthReady;
  if(!cqUser&&!(commonOnly&&allowPublicCommon))throw Error("প্রকাশিত প্রশ্ন দেখতে আগে লগইন করুন।");
  const headers={"Content-Type":"application/json"};
@@ -459,7 +464,8 @@ async function loadPublishedQuestions(subjectIdFilter="",chapterFilter="",topicI
  const data=await response.json().catch(()=>({}));
  if(!response.ok||!data.success||!Array.isArray(data.rows))throw Error(data.message||"GitHub থেকে প্রকাশিত প্রশ্ন লোড করা যায়নি।");
  const result=[...new Map(data.rows.filter(q=>q&&q.id).map(q=>[q.id,q])).values()];
- publishedQuestionsCache.set(cacheKey,result);
+ if(result.length){publishedQuestionsCache.set(cacheKey,result);publishedQuestionsCacheAt.set(cacheKey,Date.now())}
+ else{publishedQuestionsCache.delete(cacheKey);publishedQuestionsCacheAt.delete(cacheKey)}
  return result;
 }
 
