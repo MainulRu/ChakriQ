@@ -60,3 +60,7 @@ The remaining English, general knowledge, mathematics, science, computer, mental
 - Each record includes the extracted source question and its canonical candidate record(s), including options, answer, explanation, and available exam history.
 - All 28 items remain `pending_human`. This file is a review aid only; it does not alter question records or authorize adding any candidate to `catalog.json`.
 - After manual verification, update the canonical mapping evidence first, then update only the matching catalog node's `questionMapping.questionIds`.
+
+### Candidate recommendations update (2026-12-31)
+
+The manual review queue now includes a `reviewAssessment` for every item. Four ambiguous items have a suggested canonical candidate based on a unique matching BCS exam number (29th, 24th, 22nd, and 16th BCS). These are suggestions only: all 28 items remain `pending_human`, and `canonical-topic-mapping.json` and `catalog.json` are unchanged. For conflict items, the assessment highlights whether exam number and answer letter agree while still requiring option-level human verification.
