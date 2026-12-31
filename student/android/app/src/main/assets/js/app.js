@@ -451,8 +451,14 @@ function openBanglaReviewTopic(chapter,topic){
  const cleanLabel=value=>String(value||"").replace(/^\s*\d+(?:\.\d+)*\s*[·.)-]\s*/,"").trim();
  let html='<div class="crumbs"><button type="button" id="backBanglaReviewIndex">‹ বাংলা সম্পূর্ণ প্রশ্ন বিভাগ</button></div>'+head(escapeHTML(topic),formatBengaliNumber(count)+"টি MCQ · স্বাধীন প্রশ্ন সংগ্রহ",false)+'<label class="cq-answer-privacy"><input type="checkbox" id="banglaReviewHideToggle" '+(banglaReviewHideAnswers?'checked':'')+'><span>🙈 উত্তর লুকিয়ে পড়ুন</span><small>নিজে ভেবে উত্তর দিন, পরে মিলিয়ে নিন</small></label><div class="cq-question-stack">';
  items.forEach((q,index)=>{
-  const raw=String(q.question_and_options_raw||"").split(/\r?\n/)[0].trim();
-  const question=raw.replace(/^\s*[0-9০-৯]+\s*[.)।-]?\s*/,"").replace(/^\s*\[[^\]]+\]\s*/,"").trim();
+  const rawLines=String(q.question_and_options_raw||"").split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
+  let question="";
+  for(const line of rawLines){
+   const candidate=line.replace(/^\s*[0-9০-৯]+\s*[.)।-]?\s*/,"").replace(/^\s*\[[^\]]+\]\s*/,"").trim();
+   if(!candidate||/^[কখগঘ]\s*[).]/.test(candidate))continue;
+   question=candidate.split(/\s*\|\s*ক\s*[).]/,1)[0].trim();
+   if(question)break;
+  }
   const opts=q.options_detected||{},answer=String(q.answer_raw||"উল্লেখ নেই").trim();
   const answerText=opts[answer]?"<b>সঠিক উত্তর:</b> "+escapeHTML(answer)+" — "+formatMathHTML(String(opts[answer])):"<b>সঠিক উত্তর:</b> "+escapeHTML(answer);
   const explanation=String(q.explanation_raw||"");
