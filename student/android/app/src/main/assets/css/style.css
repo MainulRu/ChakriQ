@@ -548,3 +548,31 @@ html[data-theme="dark"] .cq-bangla-review-section .cq-review-topic-card .home-ch
 html[data-theme="dark"] .cq-bangla-review-section .cq-review-subchapter{background:#1d3028;border-color:#365344}
 html[data-theme="dark"] .cq-bangla-review-section .cq-review-subchapter>summary .home-chapter-copy b,html[data-theme="dark"] .cq-bangla-review-section .cq-review-topic-card .home-subtopic-copy b{color:#e4f4eb}
 html[data-theme="dark"] .cq-bangla-review-section .cq-review-subchapter>summary .home-chapter-copy small,html[data-theme="dark"] .cq-bangla-review-section .cq-review-topic-card .home-subtopic-copy small{color:#a0b8ab}
+
+/* Three-step independent Bangla review navigation; retain the lavender chapter-index visual language. */
+.cq-bangla-review-section .cq-bangla-review-chapters{display:grid;gap:12px}
+.cq-bangla-review-section .cq-review-step-indicator{display:flex;align-items:center;gap:10px;margin:2px 0 12px;color:var(--text-primary,#30264b);font-size:14px}
+.cq-bangla-review-section .cq-review-step-indicator>b{display:inline-flex;align-items:center;justify-content:center;min-width:54px;padding:6px 10px;border-radius:999px;background:#eee6ff;color:#6d3fc5;font-size:12px}
+.cq-bangla-review-section .cq-review-step-grid,.cq-bangla-review-section .cq-review-step-list{display:grid;gap:10px}
+.cq-bangla-review-section .cq-review-step-card,.cq-bangla-review-section .cq-review-step-row{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 14px;border:1px solid #e5dcf8;border-radius:15px;background:#fbf9ff;color:#33264f;text-align:left;cursor:pointer}
+.cq-bangla-review-section .cq-review-step-card{min-height:82px;background:#f2eafe;border-color:#dfd0fa}
+.cq-bangla-review-section .cq-review-step-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:#e4d5fb;color:#6d3fc5;font-size:20px}
+.cq-bangla-review-section .cq-review-step-copy{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
+.cq-bangla-review-section .cq-review-step-copy b{font-size:14px;font-weight:800;color:#39285c}
+.cq-bangla-review-section .cq-review-step-copy small{font-size:11px;color:#85779f}
+.cq-bangla-review-section .cq-review-step-card>strong{font-size:15px;color:#6d3fc5;white-space:nowrap}
+.cq-bangla-review-section .cq-review-step-card>i,.cq-bangla-review-section .cq-review-step-row>i{font-style:normal;font-size:22px;color:#8b6acb}
+.cq-bangla-review-section .cq-review-step-number{display:grid;place-items:center;min-width:38px;height:38px;padding:0 6px;border-radius:11px;background:#eee6ff;color:#7044bf;font-size:12px;font-weight:800}
+.cq-bangla-review-section .cq-review-step-row .cq-review-step-copy b{font-size:13px}
+.cq-bangla-review-section .cq-review-topic-row{min-height:58px;background:#fff}
+.cq-bangla-review-section .cq-review-step-back{display:inline-flex;align-items:center;min-height:34px;margin:0 0 12px;padding:5px 11px;border:1px solid #e1d6f5;border-radius:10px;background:#faf7ff;color:#6c4aa8;font-size:12px;font-weight:700;cursor:pointer}
+.cq-bangla-review-section .cq-review-step-card:active,.cq-bangla-review-section .cq-review-step-row:active{transform:scale(.99);background:#eee5fc}
+html[data-theme="dark"] .cq-bangla-review-section .cq-review-step-indicator{color:#eee7ff}
+html[data-theme="dark"] .cq-bangla-review-section .cq-review-step-indicator>b,html[data-theme="dark"] .cq-bangla-review-section .cq-review-step-number{background:#392b56;color:#d8c4ff}
+html[data-theme="dark"] .cq-bangla-review-section .cq-review-step-card,html[data-theme="dark"] .cq-bangla-review-section .cq-review-step-row{background:#211a30;border-color:#493761;color:#f1eaff}
+html[data-theme="dark"] .cq-bangla-review-section .cq-review-step-icon{background:#392b56;color:#d8c4ff}
+html[data-theme="dark"] .cq-bangla-review-section .cq-review-step-copy b{color:#f1eaff}
+html[data-theme="dark"] .cq-bangla-review-section .cq-review-step-copy small{color:#b9a9d2}
+html[data-theme="dark"] .cq-bangla-review-section .cq-review-step-card>strong,html[data-theme="dark"] .cq-bangla-review-section .cq-review-step-card>i,html[data-theme="dark"] .cq-bangla-review-section .cq-review-step-row>i{color:#c7a9ff}
+html[data-theme="dark"] .cq-bangla-review-section .cq-review-step-back{background:#261d37;border-color:#493761;color:#d8c4ff}
+@media(max-width:580px){.cq-bangla-review-section .cq-review-step-card,.cq-bangla-review-section .cq-review-step-row{padding:10px 11px}.cq-bangla-review-section .cq-review-step-card{min-height:74px}}
