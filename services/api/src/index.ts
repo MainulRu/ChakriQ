@@ -2334,6 +2334,12 @@ async function banglaTopicReviewRequest(req:Request,env:Env){
     const detail=(await catalogPut.text()).slice(0,240);
     return respond(req,{success:false,message:"Topic Catalog GitHub-এ সংরক্ষণ করা যায়নি ("+catalogPut.status+")। "+detail},catalogPut.status===409||catalogPut.status===422?409:503);
    }
+   const catalogReadback=await readJsonFile("data/chapterSubjects/catalog.json");
+   for(const [target,questionIds] of additions){
+    const savedNode=findNode(catalogReadback.value.groups.flatMap((group:any)=>Array.isArray(group.chapters)?group.chapters:[]),target);
+    const savedIds=new Set((savedNode?.questionMapping?.questionIds||[]).map((id:any)=>String(id)));
+    if(!savedNode||!questionIds.every((id:string)=>savedIds.has(id)))return respond(req,{success:false,message:"GitHub Catalog Mapping Read-back যাচাই হয়নি। Publish আবার চেষ্টা করুন।",catalogUpdated:true},503);
+   }
    try{
     await writePublishedStatusBatch(env,ids.map((id:string)=>({id})),actor.uid);
    }catch(error){
