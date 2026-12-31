@@ -54,70 +54,44 @@ async function renderHomeSubjects(){
   renderHomeSubjectCards(summary);
  }catch(error){if(requestId!==homeSubjectRequestId)return;console.error("Home subjects load failed:",error);if(!cached||!cached.length)host.innerHTML='<div class="empty-bank">বিষয় লোড করা যায়নি। আবার চেষ্টা করুন।</div>'}
 }
+const CHAPTER_PRACTICE_CATALOG_URL="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/chapterSubjects/catalog.json";
+let chapterPracticeCatalogDataPromise=null;
+async function loadChapterPracticeCatalogData(){
+ if(!chapterPracticeCatalogDataPromise){
+  chapterPracticeCatalogDataPromise=fetch(CHAPTER_PRACTICE_CATALOG_URL,{cache:"no-cache"}).then(async response=>{
+   if(!response.ok)throw Error("GitHub Chapter Practice Catalog পাওয়া যায়নি।");
+   const data=await response.json();
+   if(!data||data.sourceOfTruth!=="github"||!Array.isArray(data.subjects)||!Array.isArray(data.groups))throw Error("GitHub Chapter Practice Catalog-এর কাঠামো সঠিক নয়।");
+   return data;
+  }).catch(error=>{chapterPracticeCatalogDataPromise=null;throw error});
+ }
+ return chapterPracticeCatalogDataPromise;
+}
 async function renderChapterSubjects(){
  const host=$("#chapterSubjects");if(!host)return;
- const items=[["bn","১. বাংলা","৮০২টি প্রশ্ন"],["en","২. English","১১৫৪৫টি প্রশ্ন"],["gk","৩. সাধারণ জ্ঞান","১৪৯৫টি প্রশ্ন"],["math","৪. গণিত","৮৪৩৬টি প্রশ্ন"],["science","৫. বিজ্ঞান","৮০৯টি প্রশ্ন"],["ict","৬. কম্পিউটার","৬৬৩টি প্রশ্ন"],["mental","৭. মানসিক দক্ষতা","১৬৮টি প্রশ্ন"],["other","অন্যান্য","৮৯১টি প্রশ্ন"]];
- host.innerHTML=items.map((x,i)=>'<button type="button" class="subject-picker-card tone-'+i+'" data-chapter-subject="'+x[0]+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></button>').join("");
- host.querySelectorAll("[data-chapter-subject]").forEach(b=>b.onclick=async()=>{
-  const id=b.dataset.chapterSubject;if(id==="bn"){showBanglaIndex();return}if(id==="en"){showEnglishIndex();return}
-  home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();setNav("bank");await renderSubjects();
-  const target=bank.querySelector('[data-subject-id="'+id+'"]');if(target)target.click();
- });
+ try{
+  const catalog=await loadChapterPracticeCatalogData();
+  const items=catalog.subjects.slice().sort((a,b)=>a.sortOrder-b.sortOrder);
+  host.innerHTML=items.map((x,i)=>'<button type="button" class="subject-picker-card tone-'+i+'" data-chapter-subject="'+escapeHTML(x.id)+'"><b>'+escapeHTML(x.title)+'</b><small>'+escapeHTML(x.questionCountLabel)+'</small></button>').join("");
+  host.querySelectorAll("[data-chapter-subject]").forEach(b=>b.onclick=async()=>{
+   const id=b.dataset.chapterSubject;
+   if(id==="bn"){showBanglaIndex();return}if(id==="en"){showEnglishIndex();return}
+   home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();setNav("bank");await renderSubjects();
+   const target=bank.querySelector('[data-subject-id="'+id+'"]');if(target)target.click();
+  });
+ }catch(error){console.error("GitHub Chapter Practice Catalog load failed:",error);host.innerHTML='<div class="empty-bank">অধ্যায়ভিত্তিক সূচিপত্র GitHub থেকে লোড করা যায়নি। আবার চেষ্টা করুন।</div>'}
 }
-function showBanglaIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#banglaIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0);bindChapterPracticeTopicCards()}
+function showBanglaIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#banglaIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0)}
 function showEnglishIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#englishIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0);bindChapterPracticeTopicCards()}
-function renderHomeChapters(){
+async function renderHomeChapters(){
  const host=$("#homeChapters"),englishHost=$("#homeEnglishChapters");if(!host||!englishHost)return;
- const subjects=[
-  {title:"বাংলা ব্যাকরণ",count:"৬টি সাব টপিক · ৫২৯টি প্রশ্ন",chapters:[
-   {no:"১.১",title:"ভাষা ও ব্যাকরণের ধারণা",desc:"৪টি টপিক",topics:[["১.১.১","ভাষার উৎপত্তি",""],["১.১.২","সাধু-চলিত রীতি",""],["১.১.৩","উপভাষা",""],["১.১.৪","ব্যাকরণের ভাগ",""]]},
-   {no:"১.২",title:"ধ্বনিতত্ত্ব",desc:"২টি টপিক",topics:[["১.২.১","ধ্বনি ও বর্ণ","ভেতরে আছে: স্বর-বর্ণ, উচ্চারণের স্থান, মূলধ্বনি, ধ্বনি পরিবর্তন"],["১.২.২","সন্ধি","ভেতরে আছে: স্বরসন্ধি, ব্যঞ্জনসন্ধি, বিসর্গসন্ধি"]]},
-   {no:"১.৩",title:"শব্দতত্ত্ব — শব্দ ও পদ",desc:"৪টি টপিক",topics:[["১.৩.১","শব্দ","ভেতরে আছে: উৎস, গঠন, অর্থ ও ব্যবহার"],["১.৩.২","প্রকৃতি-প্রত্যয় ও উপসর্গ","ভেতরে আছে: প্রকৃতি, প্রত্যয়, উপসর্গ"],["১.৩.৩","সমাস","ভেতরে আছে: দ্বন্দ্ব, কর্মধারয়, তৎপুরুষ, বহুব্রীহি"],["১.৩.৪","পদ, কারক ও ক্রিয়া","ভেতরে আছে: বিশেষ্য, সর্বনাম, বিশেষণ, ক্রিয়া ও কারক-বিভক্তি"]]},
-   {no:"১.৪",title:"বাক্যতত্ত্ব",desc:"ভেতরে আছে: বাক্যের গঠন, শ্রেণিবিভাগ ও শুদ্ধ বাক্য"},
-   {no:"১.৫",title:"শব্দের অর্থ ও প্রয়োগ",desc:"৪টি টপিক",topics:[["১.৫.১","সমার্থক ও বিপরীত শব্দ","ভেতরে আছে: সমার্থক শব্দ, বিপরীতার্থক শব্দ"],["১.৫.২","বাগধারা ও প্রবাদ","ভেতরে আছে: বাগধারা, প্রবাদ-প্রবচন"],["১.৫.৩","এক কথায় প্রকাশ","ভেতরে আছে: বাক্যাংশের এক কথায় প্রকাশ"],["১.৫.৪","প্রয়োগ ও অপপ্রয়োগ","ভেতরে আছে: শুদ্ধ ও অশুদ্ধ শব্দের ব্যবহার"]]},
-   {no:"১.৬",title:"বানান ও উচ্চারণ",desc:"ভেতরে আছে: শুদ্ধ বানান, উচ্চারণ ও বিরামচিহ্ন"}
-  ]},
-  {title:"বাংলা সাহিত্য",count:"৬টি সাব টপিক · ২০১৫টি প্রশ্ন",chapters:[
-   {no:"২.১",title:"প্রাচীন ও মধ্যযুগ",desc:"ভেতরে আছে: চর্যাপদ, শ্রীকৃষ্ণকীর্তন, মঙ্গলকাব্য, বৈষ্ণব পদাবলি, আরাকান রাজসভা, লোকসাহিত্য · পরীক্ষায় আসা ৪২১টি + আসতে পারে ১৯টি · সঠিক ০/৪৪০"},
-   {no:"২.২",title:"আধুনিক যুগ",desc:"৪টি টপিক",topics:[
-    ["২.২.১","উনিশ শতক","ভেতরে আছে: ফোর্ট উইলিয়াম কলেজ, বিদ্যাসাগর, মধুসূদন, বঙ্কিম, মীর মশাররফ · পরীক্ষায় আসা ৩৮১টি + আসতে পারে ২০টি · সঠিক ০/৪০১"],
-    ["২.২.২","রবীন্দ্রনাথ ঠাকুর","ভেতরে আছে: রবীন্দ্রনাথের কাব্য, উপন্যাস, নাটক, গল্প ও জীবন · পরীক্ষায় আসা ২৫১টি + আসতে পারে ২২টি · সঠিক ০/২৭৩"],
-    ["২.২.৩","কাজী নজরুল ইসলাম","ভেতরে আছে: নজরুলের কাব্য, উপন্যাস, প্রবন্ধ ও জীবন · পরীক্ষায় আসা ১৬৮টি + আসতে পারে ২০টি · সঠিক ০/১৮৮"],
-    ["২.২.৪","বিশ শতক ও বাংলাদেশের সাহিত্য","ভেতরে আছে: শরৎচন্দ্র, জীবনানন্দ, অসীমউদ্দীন থেকে ভাষা আন্দোলন ও মুক্তিযুদ্ধের সাহিত্য · পরীক্ষায় আসা ৮৭৩টি + আসতে পারে ২১টি · সঠিক ০/৮৯৪"]
-   ]},
-   {no:"২.৩",title:"পত্রপত্রিকা, ছদ্মনাম ও ছন্দ-অলংকার",desc:"ভেতরে আছে: সাহিত্য পত্রিকা ও সম্পাদক, ছদ্মনাম, ছন্দ, অলংকার · পরীক্ষায় আসা ২২১টি + আসতে পারে ১৭টি · সঠিক ০/২৩৮"}
-  ]},
-  {title:"English Grammar",count:"৬টি সাব টপিক · ৮৩০৬টি প্রশ্ন",chapters:[
-   {no:"১.১",title:"Parts of Speech",desc:"৬টি টপিক",topics:[
-    ["১.১.১","Parts of Speech ও শব্দের রূপ","ভেতরে আছে: noun-pronoun-adjective-adverb চর্চা, noun/verb/adjective form, gerund, participle · পরীক্ষায় আসা ৩০৬টি + আসতে পারে ৫টি · সঠিক ০/৩১১"],
-    ["১.১.২","Article","ভেতরে আছে: a, an, the — কোথায় কোনটি · পরীক্ষায় আসা ৪৮টি + আসতে পারে ০টি · সঠিক ০/৪৮"],
-    ["১.১.৩","Preposition","ভেতরে আছে: সঠিক preposition, appropriate preposition, since-for, between-among · পরীক্ষায় আসা ৬৮৮টি + আসতে পারে ২২টি · সঠিক ০/৭১০"]
-   ]},
-   {no:"১.২",title:"Verb ও Tense",desc:"ভেতরে আছে: right form of verb, tense, conditional, agreement · পরীক্ষায় আসা ১১৯৮টি + আসতে পারে ২২টি · সঠিক ০/১২২০"},
-   {no:"১.৩",title:"Number ও Gender",desc:"ভেতরে আছে: singular-plural, masculine-feminine-common gender · পরীক্ষায় আসা ২৬০টি + আসতে পারে ১৪টি · সঠিক ০/২৭৪"},
-   {no:"১.৪",title:"Sentence, Voice ও Narration",desc:"৩টি টপিক",topics:[
-    ["১.৪.১","Sentence ও Transformation","ভেতরে আছে: simple-complex-compound, degree, tag question, sentence-এর প্রকার · পরীক্ষায় আসা ৩৬৩টি + আসতে পারে ২৮টি · সঠিক ০/৩৯১"],
-    ["১.৪.২","Voice","ভেতরে আছে: active থেকে passive, passive থেকে active · পরীক্ষায় আসা ২৯৬টি + আসতে পারে ১৩টি · সঠিক ০/৩০৯"],
-    ["১.৪.৩","Narration","ভেতরে আছে: direct থেকে indirect, indirect থেকে direct · পরীক্ষায় আসা ১৭৮টি + আসতে পারে ২১টি · সঠিক ০/১৯৯"]
-   ]},
-   {no:"১.৫",title:"শুদ্ধ বাক্য ও ভুল নির্ণয়",desc:"ভেতরে আছে: correct sentence, error detection, সাধারণ ভুল · পরীক্ষায় আসা ২০৬টি + আসতে পারে ১৬টি · সঠিক ০/২২২"}
-  ]},
-  {title:"Vocabulary",count:"৩টি সাব টপিক · ২৫৬৮টি প্রশ্ন",chapters:[
-   {no:"২.১",title:"শব্দ ও অর্থ",desc:"২টি টপিক",topics:[
-    ["২.১.১","Synonym, Antonym ও শব্দার্থ","ভেতরে আছে: সমার্থক, বিপরীত, শব্দের অর্থ, প্রাসঙ্গিক সঠিক শব্দ · পরীক্ষায় আসা ১০৯৬টি + আসতে পারে ৪৮টি · সঠিক ০/১১৪৪"],
-    ["২.১.২","বানান, One-word ও Analogy","ভেতরে আছে: শুদ্ধ বানান, এক কথায় প্রকাশ, analogy, odd word · পরীক্ষায় আসা ৩২৬টি + আসতে পারে ১৫টি · সঠিক ০/৩৪১"]
-   ]},
-   {no:"২.২",title:"Idioms & Phrases",desc:"ভেতরে আছে: idiom, phrase, প্রবাদ-প্রবচন, বাগধারা · পরীক্ষায় আসা ৭১৬টি + আসতে পারে ৮০টি · সঠিক ০/৭৯৬"},
-   {no:"২.৩",title:"Translation",desc:"ভেতরে আছে: বাংলা থেকে ইংরেজি, ইংরেজি থেকে বাংলা · পরীক্ষায় আসা ৮৪টি + আসতে পারে ১৬টি · সঠিক ০/১০০"}
-  ]},
-  {title:"English Literature",count:"১টি সাব টপিক · ৪৫৭টি প্রশ্ন",chapters:[
-   {no:"৩.১",title:"লেখক ও সাহিত্যকর্ম",desc:"ভেতরে আছে: লেখক ও কবি, রচনা, যুগ, সাহিত্যকর্মের রূপ · পরীক্ষায় আসা ৪৫৭টি + আসতে পারে ১৭টি · সঠিক ০/৪৭৪"}
-  ]}
- ];
- const topicHTML=(t)=>'<details class="home-subtopic-card"><summary><span class="home-chapter-symbol">'+t[0]+'</span><span class="home-subtopic-copy"><b>'+t[1]+'</b><small>'+t[2]+'</small></span><span class="home-chapter-chevron">›</span></summary></details>';
- const renderGroups=(groups)=>groups.map((subject,si)=>'<section class="home-chapter-subject parbei-subject"><details '+(si<=1?'open':'')+'><summary class="home-chapter-subject-head"><span class="home-chapter-subject-icon">▤</span><span class="home-chapter-subject-title"><b>'+subject.title+'</b><small>'+subject.count+'</small></span><span class="home-chapter-chevron">⌄</span></summary><div class="home-chapter-subject-body">'+subject.chapters.map(ch=>'<details class="home-chapter-item" '+(["১.১","২.২"].includes(ch.no)?'open':'')+'><summary><span class="home-chapter-symbol">'+ch.no+'</span><span class="home-chapter-copy"><b>'+ch.title+'</b><small>'+ch.desc+'</small></span><span class="home-chapter-chevron">›</span></summary>'+(ch.topics?'<div class="home-subtopic-topics">'+ch.topics.map(topicHTML).join("")+'</div>':'')+'</details>').join("")+'</div></details></section>').join("");
- host.innerHTML=renderGroups(subjects.slice(0,2));
- englishHost.innerHTML=renderGroups(subjects.slice(2));
+ try{
+  const catalog=await loadChapterPracticeCatalogData();
+  const renderGroups=groups=>groups.map((subject,si)=>'<section class="home-chapter-subject parbei-subject"><details '+(si<=1?'open':'')+'><summary class="home-chapter-subject-head"><span class="home-chapter-subject-icon">▤</span><span class="home-chapter-subject-title"><b>'+escapeHTML(subject.title)+'</b><small>'+escapeHTML(subject.count)+'</small></span><span class="home-chapter-chevron">⌄</span></summary><div class="home-chapter-subject-body">'+subject.chapters.map(ch=>'<details class="home-chapter-item" '+(["১.১","২.২"].includes(ch.no)?'open':'')+'><summary><span class="home-chapter-symbol">'+escapeHTML(ch.no)+'</span><span class="home-chapter-copy"><b>'+escapeHTML(ch.title)+'</b><small>'+escapeHTML(ch.desc)+'</small></span><span class="home-chapter-chevron">›</span></summary>'+(ch.topics&&ch.topics.length?'<div class="home-subtopic-topics">'+ch.topics.map(t=>'<details class="home-subtopic-card"><summary><span class="home-chapter-symbol">'+escapeHTML(t.no)+'</span><span class="home-subtopic-copy"><b>'+escapeHTML(t.title)+'</b><small>'+escapeHTML(t.desc)+'</small></span><span class="home-chapter-chevron">›</span></summary></details>').join("")+'</div>':'')+'</details>').join("")+'</div></details></section>').join("");
+  const groups=catalog.groups.slice().sort((a,b)=>a.sortOrder-b.sortOrder);
+  host.innerHTML=renderGroups(groups.filter(g=>g.subjectId==="bn"));
+  englishHost.innerHTML=renderGroups(groups.filter(g=>g.subjectId==="en"));
+ }catch(error){console.error("GitHub Chapter Practice Catalog load failed:",error);host.innerHTML='<div class="empty-bank">অধ্যায়ভিত্তিক সূচিপত্র GitHub থেকে লোড করা যায়নি।</div>';englishHost.innerHTML=""}
 }
 function head(title,desc,back=true,extraClass=""){return '<div class="view-head '+extraClass+'">'+(back?'<button class="back-btn" id="goBack" type="button" aria-label="ফিরে যান">‹</button>':'')+'<div><h1>'+title+'</h1><p>'+desc+'</p></div></div>'}
 const institutionLabels={bcs_preliminary:"বিসিএস প্রিলিমিনারি",bcs_written:"বিসিএস লিখিত",bcs:"বিসিএস",primary:"প্রাইমারি",ntrca:"শিক্ষক নিবন্ধন",bank:"ব্যাংক",ministry:"মন্ত্রণালয় ও অধিদপ্তর",railway:"বাংলাদেশ রেলওয়ে",police:"বাংলাদেশ পুলিশ",armed_forces:"সশস্ত্র বাহিনী",health:"স্বাস্থ্য অধিদপ্তর",dpe:"প্রাথমিক শিক্ষা অধিদপ্তর",food:"খাদ্য অধিদপ্তর",lged:"স্থানীয় সরকার প্রকৌশল অধিদপ্তর",acc:"দুর্নীতি দমন কমিশন",election:"নির্বাচন কমিশন",agriculture:"কৃষি সম্প্রসারণ অধিদপ্তর",social_services:"সমাজসেবা অধিদপ্তর",postal:"ডাক অধিদপ্তর",education:"শিক্ষা অধিদপ্তর"};
@@ -438,52 +412,6 @@ async function loadPublishedQuestions(subjectIdFilter="",chapterFilter="",topicI
  const result=[...new Map(data.rows.filter(q=>q&&q.id).map(q=>[q.id,q])).values()];
  publishedQuestionsCache.set(cacheKey,result);
  return result;
-}
-
-let chapterPracticeCatalogCache=null,chapterPracticeCatalogRequest=null;
-async function getChapterPracticeCatalog(){
- if(chapterPracticeCatalogCache)return chapterPracticeCatalogCache;
- if(chapterPracticeCatalogRequest)return chapterPracticeCatalogRequest;
- if(!cqUser)return [];
- chapterPracticeCatalogRequest=(async()=>{
-  const token=await cqUser.getIdToken(),r=await fetch(CHAKRIQ_AUTH_API_BASE_URL+"/chapter-practice/catalog",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({action:"list"})}),d=await r.json().catch(()=>({}));
-  if(!r.ok||!d.success)throw Error(d.message||"Chapter Practice সূচিপত্র লোড হয়নি।");
-  chapterPracticeCatalogCache=Array.isArray(d.nodes)?d.nodes:[];
-  return chapterPracticeCatalogCache;
- })();
- try{return await chapterPracticeCatalogRequest}catch(e){chapterPracticeCatalogRequest=null;throw e}
-}
-async function openChapterPracticeTopic(topic,chapter){
- if(!cqUser){notify("টপিকের প্রশ্ন অনুশীলন করতে আগে লগইন করুন।");openAuth();return}
- activeSubject=subjects.find(s=>s.id===topic.subjectId)||{id:topic.subjectId,name:topic.subjectId,chapters:[]};
- home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();setNav("bank");
- bank.innerHTML=head(escapeHTML(topic.title),"টপিকভিত্তিক প্রকাশিত MCQ লোড হচ্ছে…",true)+'<div class="empty-bank">প্রশ্ন লোড হচ্ছে…</div>';
- try{
-  const items=sortQuestionsByAppearance(await loadPublishedQuestions(topic.subjectId,chapter.title,topic.id));
-  if(!items.length){bank.innerHTML=head(escapeHTML(topic.title),"এই টপিকে এখনো প্রশ্ন প্রকাশিত হয়নি।",true)+'<div class="empty-bank">প্রশ্ন যোগ ও প্রকাশ হলে এখানে অনুশীলন করা যাবে।</div>';bank.querySelector(".view-head .back-btn")?.addEventListener("click",()=>openSubject(topic.subjectId));return}
-  renderQuestion(chapter.title,items,0);
- }catch(e){bank.innerHTML=head(escapeHTML(topic.title),"প্রশ্ন লোড করা যায়নি",true)+'<div class="empty-bank">'+escapeHTML(e.message)+'</div>';bank.querySelector(".view-head .back-btn")?.addEventListener("click",()=>openSubject(topic.subjectId))}
-}
-async function bindChapterPracticeTopicCards(){
- if(!cqUser)return;
- try{
-  const nodes=await getChapterPracticeCatalog();
-  for(const config of [{host:"#homeChapters",subjectId:"bn"},{host:"#homeEnglishChapters",subjectId:"en"}]){
-   const host=$(config.host);if(!host)continue;
-   host.querySelectorAll("details.home-subtopic-card").forEach(card=>{
-    const title=card.querySelector(".home-subtopic-copy b")?.textContent?.trim()||"";
-    const chapterCard=card.closest(".home-chapter-item"),chapterTitle=chapterCard?.querySelector(".home-chapter-copy b")?.textContent?.trim()||"";
-    let candidates=nodes.filter(n=>n.type==="topic"&&n.subjectId===config.subjectId&&n.title===title&&n.status!=="draft");
-    if(chapterTitle)candidates=candidates.filter(n=>nodes.some(p=>p.id===n.parentId&&p.type==="chapter"&&p.title===chapterTitle));
-    if(candidates.length!==1)return;
-    const topic=candidates[0],chapter=nodes.find(n=>n.id===topic.parentId&&n.type==="chapter");
-    if(!chapter)return;
-    const summary=card.querySelector("summary");if(!summary||summary.dataset.chapterPracticeBound==="1")return;
-    summary.dataset.chapterPracticeBound="1";
-    summary.addEventListener("click",e=>{e.preventDefault();openChapterPracticeTopic(topic,chapter)});
-   });
-  }
- }catch(e){console.warn("Chapter Practice catalog binding unavailable:",e.message)}
 }
 
 function chapterFrame(chapter,description,content,backFn=renderSubjects){bank.innerHTML='<div class="crumbs"><button id="crumbBank">প্রশ্ন ব্যাংক</button> / <button id="crumbSubject">'+escapeHTML(activeSubject.name)+'</button> / '+escapeHTML(chapter)+'</div>'+head(escapeHTML(chapter),description,true,"chapter-view-head")+content;bank.querySelector(".chapter-view-head .back-btn")?.addEventListener("click",renderSubjects);$("#crumbBank").onclick=renderSubjects;$("#crumbSubject").onclick=()=>openSubject(activeSubject.id)}
