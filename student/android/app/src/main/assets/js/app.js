@@ -415,53 +415,34 @@ function renderBanglaReviewChapters(){
   topics.get(topic).push(q);
  });
  const bn=value=>String(value).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);
- const clean=value=>String(value).replace(/^\s*\d+(?:\.\d+)*\s*[·.)-]\s*/,"").trim();
+ const clean=value=>String(value).replace(/^\\s*\\d+(?:\\.\\d+)*\\s*[·.)-]\\s*/,"").trim();
  const sections=[
-  {id:"grammar",title:"বাংলা ব্যাকরণ",count:"৫২৯",icon:"✎",test:/^[5-8]\s*·/},
-  {id:"literature",title:"বাংলা সাহিত্য",count:"২,০১৫",icon:"▤",test:/^[1-4]\s*·/}
+  {id:"grammar",title:"বাংলা ব্যাকরণ",count:"৫২৯",icon:"✎",test:/^[5-8]\\s*·/},
+  {id:"literature",title:"বাংলা সাহিত্য",count:"২,০১৫",icon:"▤",test:/^[1-4]\\s*·/}
  ];
  const topicCount=[...groups.values()].reduce((count,topics)=>count+topics.size,0);
  const questionCount=data.questions.length;
- const setStatus=step=>{if(status)status.textContent="ধাপ "+bn(step)+" / ৩  ·  "+questionCount.toLocaleString("bn-BD")+"টি স্বাধীন প্রশ্ন · "+groups.size.toLocaleString("bn-BD")+"টি অধ্যায় · "+topicCount.toLocaleString("bn-BD")+"টি টপিক";};
- const backButton=(step,label)=>'<button type="button" class="cq-review-step-back" data-review-back="'+step+'">‹ '+label+'</button>';
- if(!banglaReviewStep)banglaReviewStep=1;
- if(banglaReviewStep===1){
-  host.innerHTML='<div class="cq-review-step-indicator"><b>ধাপ ১</b><span>বিভাগ নির্বাচন করুন</span></div><div class="cq-review-step-grid">'+sections.map(section=>{
-   const chapterCount=[...groups.keys()].filter(ch=>section.test.test(ch)).length;
-   return '<button type="button" class="cq-review-step-card" data-review-section="'+section.id+'"><span class="cq-review-step-icon">'+section.icon+'</span><span class="cq-review-step-copy"><b>'+section.title+'</b><small>'+chapterCount.toLocaleString("bn-BD")+'টি অধ্যায়</small></span><strong>'+section.count+'</strong><i>›</i></button>';
-  }).join("")+'</div>';
-  setStatus(1);
- }else if(banglaReviewStep===2){
-  const section=sections.find(x=>x.id===banglaReviewSection)||sections[0];
+ if(status)status.textContent=questionCount.toLocaleString("bn-BD")+"টি স্বাধীন প্রশ্ন · "+groups.size.toLocaleString("bn-BD")+"টি অধ্যায় · "+topicCount.toLocaleString("bn-BD")+"টি টপিক";
+ host.innerHTML=sections.map((section,sectionIndex)=>{
   const chapters=[...groups.entries()].filter(([chapter])=>section.test.test(chapter));
-  host.innerHTML=backButton(1,"বিভাগে ফিরে যান")+'<div class="cq-review-step-indicator"><b>ধাপ ২</b><span>'+section.title+' — অধ্যায় নির্বাচন করুন</span></div><div class="cq-review-step-list">'+chapters.map(([chapter,topics])=>{
-   const chapterNo=(chapter.match(/^\s*\d+/)||[])[0]||"";
+  const chapterTotal=chapters.reduce((n,[,topics])=>n+[...topics.values()].reduce((m,items)=>m+items.length,0),0);
+  return '<section class="cq-review-accordion-section"><details class="cq-review-accordion-subject" '+(sectionIndex===0?'open':'')+'><summary class="cq-review-accordion-subject-head"><span class="cq-review-accordion-icon">'+section.icon+'</span><span class="cq-review-accordion-copy"><b>'+section.title+'</b><small>'+chapters.length.toLocaleString("bn-BD")+'টি অধ্যায় · '+chapterTotal.toLocaleString("bn-BD")+'টি MCQ</small></span><strong>'+section.count+'</strong><span class="cq-review-accordion-chevron">⌄</span></summary><div class="cq-review-accordion-body">'+chapters.map(([chapter,topics],chapterIndex)=>{
+   const chapterNo=(chapter.match(/^\\s*\\d+/)||[])[0]||"";
    const total=[...topics.values()].reduce((n,items)=>n+items.length,0);
-   return '<button type="button" class="cq-review-step-row" data-review-chapter="'+escapeHTML(chapter)+'"><span class="cq-review-step-number">'+bn(chapterNo)+'</span><span class="cq-review-step-copy"><b>'+escapeHTML(clean(chapter))+'</b><small>'+topics.size.toLocaleString("bn-BD")+'টি টপিক · '+total.toLocaleString("bn-BD")+'টি প্রশ্ন</small></span><i>›</i></button>';
-  }).join("")+'</div>';
-  setStatus(2);
- }else{
-  const section=sections.find(x=>x.id===banglaReviewSection)||sections[0];
-  const topics=groups.get(banglaReviewChapter)||new Map();
-  host.innerHTML=backButton(2,"অধ্যায় তালিকায় ফিরে যান")+'<div class="cq-review-step-indicator"><b>ধাপ ৩</b><span>'+escapeHTML(clean(banglaReviewChapter))+' — টপিক নির্বাচন করুন</span></div><div class="cq-review-step-list">'+[...topics.entries()].map(([topic,questions])=>{
-   const number=(topic.match(/^\s*\d+(?:\.\d+)*/)||[])[0]||"";
-   return '<button type="button" class="cq-review-step-row cq-review-topic-row" data-review-topic="'+escapeHTML(topic)+'"><span class="cq-review-step-number">'+bn(number)+'</span><span class="cq-review-step-copy"><b>'+escapeHTML(clean(topic))+'</b><small>'+questions.length.toLocaleString("bn-BD")+'টি MCQ</small></span><i>›</i></button>';
-  }).join("")+'</div>';
-  setStatus(3);
- }
- host.querySelectorAll("[data-review-section]").forEach(button=>button.addEventListener("click",()=>{
-  banglaReviewSection=button.dataset.reviewSection;banglaReviewStep=2;renderBanglaReviewChapters();
- }));
- host.querySelectorAll("[data-review-chapter]").forEach(button=>button.addEventListener("click",()=>{
-  banglaReviewChapter=button.dataset.reviewChapter;banglaReviewStep=3;renderBanglaReviewChapters();
- }));
- host.querySelectorAll("[data-review-back]").forEach(button=>button.addEventListener("click",()=>{
-  banglaReviewStep=Number(button.dataset.reviewBack)||1;renderBanglaReviewChapters();
- }));
+   return '<details class="cq-review-accordion-chapter" '+(chapterIndex===0?'open':'')+'><summary><span class="cq-review-accordion-number">'+bn(chapterNo)+'</span><span class="cq-review-accordion-copy"><b>'+escapeHTML(clean(chapter))+'</b><small>'+topics.size.toLocaleString("bn-BD")+'টি টপিক · '+total.toLocaleString("bn-BD")+'টি MCQ</small></span><span class="cq-review-accordion-chevron">›</span></summary><div class="cq-review-accordion-topics">'+[...topics.entries()].map(([topic,questions])=>{
+    const number=(topic.match(/^\\s*\\d+(?:\\.\\d+)*/)||[])[0]||"";
+    return '<button type="button" class="cq-review-accordion-topic" data-review-topic="'+escapeHTML(topic)+'"><span class="cq-review-accordion-number">'+bn(number)+'</span><span class="cq-review-accordion-copy"><b>'+escapeHTML(clean(topic))+'</b><small>'+questions.length.toLocaleString("bn-BD")+'টি MCQ</small></span><span class="cq-review-accordion-chevron">›</span></button>';
+   }).join("")+'</div></details>';
+  }).join("")+'</div></details></section>';
+ }).join("");
  host.querySelectorAll("[data-review-topic]").forEach(button=>button.addEventListener("click",()=>{
-  openBanglaReviewTopic(banglaReviewChapter,button.dataset.reviewTopic);
+  const topic=button.dataset.reviewTopic;
+  const chapter=button.closest(".cq-review-accordion-chapter")?.querySelector(":scope > summary .cq-review-accordion-copy b")?.textContent||"";
+  const match=[...groups.keys()].find(name=>clean(name)===chapter);
+  if(match)openBanglaReviewTopic(match,topic);
  }));
 }
+
 function openBanglaReviewTopic(chapter,topic){
  const reader=$("#banglaReviewReaderView"),indexView=$("#banglaIndexView");if(!reader||!banglaCompletedReviewData)return;
  const items=banglaCompletedReviewData.questions.filter(q=>q.chapter_context===chapter&&q.topic_context===topic).sort((a,b)=>(Number(a.question_number)||0)-(Number(b.question_number)||0));
