@@ -19,7 +19,7 @@ import pytesseract
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PDF = ROOT / "data/chapterSubjects/pdf-input/BCS_QBank_02_Bangla.pdf"
 BASELINE_JSON = ROOT / "data/chapterSubjects/BCS_QBank_02_Bangla_Full.json"
-OUT = ROOT / "data/input-pdf/output"
+OUT = ROOT / "data/chapterSubjects/extracted"
 
 BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 QUESTION_NO_RE = re.compile(r"^\s*([০-৯0-9]{1,4})\s*[.)।:]\s*(.*)$")
@@ -42,6 +42,11 @@ def text_quality(value, page_number=1):
     private_use = sum(1 for ch in value if unicodedata.category(ch) == "Co")
     unassigned = sum(1 for ch in value if unicodedata.category(ch) == "Cn")
     replacement = value.count("\ufffd")
+    # Detect broken ToUnicode maps that insert Latin glyphs into Bengali words.
+    suspicious_glyphs = len(re.findall(r"[<>ǟǏŪ²]", value))
+    mixed_script_joins = len(re.findall(
+        r"[\u0980-\u09FF][A-Za-z<>ǟǏŪ²]|[A-Za-z<>ǟǏŪ²][\u0980-\u09FF]", value
+    ))
     controls = sum(
         1 for ch in value
         if unicodedata.category(ch) == "Cc" and ch not in "\n\r\t"
@@ -54,13 +59,16 @@ def text_quality(value, page_number=1):
         r"(?m)^\s*[০-৯0-9]{1,4}\s*[.)।:]\s*\S", value
     ))
     option_marks = len(OPTION_MARK_RE.findall(value))
+    glyph_map_corruption = (
+        suspicious_glyphs >= 8
+        or mixed_script_joins >= max(5, int(bengali * 0.012))
+    )
     corruption = private_use + unassigned + replacement + controls + mojibake_markers
-    # On question pages, a plausible embedded text layer should expose at least
-    # one question/option cue. Pages may legitimately be diagrams or continuations.
+    # Continuation and contents pages may not contain question/option markers.
     structural_ok = page_number < 7 or numbered > 0 or option_marks >= 2
     usable = (
         len(value) >= 100 and bengali >= 35 and ratio >= 0.12
-        and len(words) >= 5 and corruption == 0 and structural_ok
+        and len(words) >= 5 and corruption == 0 and not glyph_map_corruption
     )
     score = (
         bengali * 2 + len(words) * 8 + numbered * 35 + option_marks * 12
@@ -74,6 +82,9 @@ def text_quality(value, page_number=1):
         "option_markers": option_marks, "private_use_characters": private_use,
         "replacement_characters": replacement, "mojibake_markers": mojibake_markers,
         "corruption_indicators": corruption, "structural_check_passed": structural_ok,
+        "suspicious_glyphs": suspicious_glyphs,
+        "mixed_script_joins": mixed_script_joins,
+        "glyph_map_corruption_detected": glyph_map_corruption,
     }
 
 
@@ -102,10 +113,13 @@ def extract_text_layer_candidates(page):
 def run_ocr(page):
     pix = page.get_pixmap(matrix=fitz.Matrix(300 / 72, 300 / 72), alpha=False)
     image = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
-    # PSM 6 is suitable for dense question pages; try PSM 4 too and keep the
-    # candidate with stronger Bengali words and question/option structure.
+    # Try multiple page segmentation modes and score Bengali text integrity.
+    from PIL import ImageOps, ImageEnhance
+    image = ImageOps.grayscale(image)
+    image = ImageOps.autocontrast(image)
+    image = ImageEnhance.Contrast(image).enhance(1.35)
     evaluated = []
-    for psm in (6, 4):
+    for psm in (3, 4, 6, 11):
         value = pytesseract.image_to_string(
             image, lang="ben+eng", config=f"--oem 1 --psm {psm}"
         ).replace("\x0c", "").strip()
@@ -153,7 +167,11 @@ def main():
                     help="Diagnostic only: bypass embedded text and OCR every page.")
     args = ap.parse_args()
     pdf_path, out_dir = Path(args.pdf), Path(args.out)
-    out_dir.mkdir(parents=True, exist_ok=True)
+    mapped_dir = ROOT / "data/chapterSubjects/mapped"
+    validated_dir = ROOT / "data/chapterSubjects/validated"
+    output_dir = ROOT / "data/chapterSubjects/output"
+    for folder in (out_dir, mapped_dir, validated_dir, output_dir):
+        folder.mkdir(parents=True, exist_ok=True)
     if not pdf_path.exists():
         print(f"ERROR: PDF not found: {pdf_path}", file=sys.stderr)
         return 2
@@ -255,7 +273,8 @@ def main():
         "visible_characters", "bengali_characters", "bengali_words", "bengali_ratio",
         "numbered_question_markers", "option_markers", "private_use_characters",
         "replacement_characters", "mojibake_markers", "corruption_indicators",
-        "usable", "structural_check_passed", "quality_score", "needs_review", "text"
+        "usable", "structural_check_passed", "suspicious_glyphs", "mixed_script_joins",
+        "glyph_map_corruption_detected", "quality_score", "needs_review", "text"
     ]
     with (out_dir / "BCS_QBank_02_Bangla_Extraction_Pages.csv").open(
         "w", encoding="utf-8-sig", newline=""
@@ -264,7 +283,7 @@ def main():
         writer.writeheader()
         writer.writerows(pages)
 
-    (out_dir / "BCS_QBank_02_Bangla_Extracted_Candidates.json").write_text(
+    (mapped_dir / "BCS_QBank_02_Bangla_Extracted_Candidates.json").write_text(
         json.dumps(candidates, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     candidate_fields = [
@@ -273,7 +292,7 @@ def main():
         "explanation", "extraction_status", "review_reasons",
         "matches_existing_question_text", "raw_block"
     ]
-    with (out_dir / "BCS_QBank_02_Bangla_Extracted_Candidates.csv").open(
+    with (mapped_dir / "BCS_QBank_02_Bangla_Extracted_Candidates.csv").open(
         "w", encoding="utf-8-sig", newline=""
     ) as handle:
         writer = csv.DictWriter(handle, fieldnames=candidate_fields)
@@ -284,11 +303,14 @@ def main():
             writer.writerow({key: row.get(key, "") for key in candidate_fields})
 
     report = {
-        "pipeline_version": "text-layer-quality-gated-ocr-v2",
+        "pipeline_version": "hybrid-glyph-map-aware-ocr-v3",
         "source_pdf": pdf_path.name, "output_directory": str(out_dir),
         "total_pdf_pages": len(pages),
         "text_layer_pages": sum(p["extraction_method"] == "text_layer" for p in pages),
         "ocr_fallback_pages": sum(p["extraction_method"] == "ocr_fallback" for p in pages),
+        "pages_with_detected_glyph_map_corruption": sum(
+            p.get("glyph_map_corruption_detected", False) for p in pages
+        ),
         "pages_needing_manual_text_review": sum(p["needs_review"] for p in pages),
         "question_candidates_detected": len(candidates),
         "candidate_complete_shape_but_unverified": sum(
@@ -304,13 +326,28 @@ def main():
         "force_ocr_diagnostic": args.force_ocr,
         "canonical_json_or_csv_modified": False,
         "important": (
-            "Text layer is accepted only when Bangla word integrity and question/option "
-            "structure checks pass. Otherwise OCR fallback is run. All extracted content "
-            "still requires page-by-page human verification before import."
+            "Text-layer pages with suspicious mixed-script glyph mapping are sent to OCR. "
+            "OCR tries PSM 3, 4, 6 and 11 after grayscale/autocontrast preprocessing. "
+            "This is review-only output: extracted text and candidates must be checked "
+            "against source pages before import. The parser is conservative and does not "
+            "guarantee completeness."
         ),
     }
-    (out_dir / "BCS_QBank_02_Bangla_Validation_Report.json").write_text(
+    (validated_dir / "validation-report.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    # Review-only handoff files. No Catalog IDs are guessed and no live DB is touched.
+    (output_dir / "questions.json").write_text(
+        json.dumps(candidates, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    (output_dir / "chapter-topic-mapping.json").write_text(
+        json.dumps({
+            "status": "pending_catalog_mapping",
+            "source_pdf": pdf_path.name,
+            "chapters": [],
+            "topics": [],
+            "note": "Populate only after OCR text is verified and matched to real ChakriQ Catalog IDs."
+        }, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0
