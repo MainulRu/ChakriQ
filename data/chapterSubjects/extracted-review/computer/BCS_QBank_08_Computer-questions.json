@@ -1,6 +1,6 @@
 {
   "source": [
-    "data/chapterSubjects/pdf-input/08_Computer.pdf",
+    "data/chapterSubjects/pdf-input/BCS_QBank_08_Computer.pdf",
     "data/chapterSubjects/extracted-review/computer/BCS_QBank_08_Computer-ocr-psm3.txt",
     "data/chapterSubjects/extracted-review/computer/BCS_QBank_08_Computer-ocr-psm4.txt"
   ],
@@ -4989,7 +4989,7 @@
     }
   ],
   "pdf_cover_question_count": null,
-  "pdf_cover_count_verified_by": true,
+  "pdf_cover_count_verified_by": [],
   "validation_summary": {
     "extracted_records": 197,
     "pdf_cover_question_count": null,
@@ -5001,5 +5001,6 @@
     "records_without_four_detected_options": 39,
     "records_missing_explanation": 4,
     "status": "review_required"
-  }
+  },
+  "pdf_cover_count_note": "Cover count unreadable in both OCR versions; not inferred."
 }
