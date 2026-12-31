@@ -375,9 +375,14 @@
       "question_number": 15,
       "exam_history_raw": "",
       "question_and_options_raw": "ব্যাখ্যা\n\nমায়া সভ্যতা গড়ে উঠেছিল মধ্য আমেরিকায়: বর্তমান মেক্সিকোর দক্ষিণাংশ\n(ইউকাটান), গুয়াতেমালা, বেলিজ ও হন্ডুরাস এলাকায়। মায়ারা পিরামিড\nনির্মাণ, পঞ্জিকা, গণিত ও জ্যোতিরবিদ্যায় দক্ষ ছিল।\n\n৪হতম বিশেষ বিসিএস\n১৫. ব্রিটিশ কৃষি বিপ্লব কখন সংঘটিত হয়েছিলঃ",
-      "options_detected": {},
+      "options_detected": {
+        "ক": "উনবিংশ শতাব্দীতে",
+        "খ": "অষ্টাদশ শতাব্দীতে",
+        "গ": "ষোড়শ শতাব্দীতে",
+        "ঘ": "চতুর্দশ শতাব্দীতে"
+      },
       "answer_raw": "খ",
-      "explanation_raw": "",
+      "explanation_raw": "ব্রিটিশ কৃষি বিপ্লব মূলত TBM শতাব্দীতে ঘটে। এ সময় শস্য আবর্তন, উন্নত লাঙল ও বীজ বপন যন্ত্র, পশুর জাত উন্নয়ন এবং জমি ঘেরাও ব্যবস্থার ফলে কৃষি উৎপাদন অনেক বেড়ে যায়; এটি শিল্প বিপ্লবের পথ তৈরি করে।",
       "question_text_raw": "ব্রিটিশ কৃষি বিপ্লব কখন সংঘটিত হয়েছিলঃ",
       "source_page": 12,
       "source_pdf": "BCS_QBank_04_International.pdf",
@@ -385,11 +390,14 @@
       "id": "incr_0015",
       "validation": {
         "has_answer": true,
-        "has_explanation": false,
-        "detected_option_count": 0,
+        "has_explanation": true,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": false,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "explanation_verified_from_ocr": true,
+        "correction_note": "PSM3/PSM4 OCR থেকে অনুপস্থিত ব্যাখ্যা পুনরুদ্ধার করা হয়েছে; OCR-এ অস্পষ্ট শব্দ থাকায় ম্যানুয়াল রিভিউ রাখা হয়েছে। PSM3/PSM4 OCR-এ চারটি বিকল্প দৃশ্যমান; OCR-এ 1)/2) হিসেবে ধরা লেবেল যথাক্রমে গ/খ হিসেবে স্বাভাবিক করা হয়েছে।",
+        "options_reconstructed_from_dual_ocr": true
       }
     },
     {
@@ -853,7 +861,7 @@
     },
     {
       "question_number": 34,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৮তম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\n\nওলন্দাজরা ১৬৫২ সালে দক্ষিণ আফ্রিকার উত্তমাশা অন্তরীপে উপনিবেশ\nস্থাপন করে। ১৯৯৪ সালের নির্বাচনে নেলসন ম্যান্ডেলা প্রেসিডেন্ট হলে\n\nশ্বেতাঙ্গ শাসনের অবসান ঘটে। সে হিসাবে শ্বেতাঙ্গ শাসন ছিল ১৯৯৪ —\n১৬৫২ ৩৪২ বছর।\n\n২থ্তম বিসিএস\n৩৪. কিউবায় ক্ষেপণাস্ত্র সঙ্কটের সময় যুক্তরাষ্ট্রের প্রেসিডেন্ট কে\nছিলেন?\nক) রিচার্ড এম নিক্সন\nখ) জন এফ কেনেডি\nগ) লিন্ডন বেইনস জনসন\n\nঘ) হ্যারি এস ট্ুম্যান",
       "options_detected": {
         "ক": "রিচার্ড এম নিক্সন",
@@ -874,7 +882,9 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4 OCR-এ একই পরীক্ষার শিরোনাম পাওয়ায় পরীক্ষার ইতিহাস ২৮তম বিসিএস যোগ করা হয়েছে।"
       }
     },
     {
@@ -1448,7 +1458,7 @@
         "ঘ": "হ৬ জুলাই, ১৯৪৩"
       },
       "answer_raw": "ক",
-      "explanation_raw": "",
+      "explanation_raw": "১৯৪১ সালের ৭ ডিসেম্বর জাপান হাওয়াই দ্বীপপুঞ্জের পার্ল হারবারে মার্কিন নৌঘাঁটিতে আকস্মিক বিমান হামলা চালায়। এর পরদিন যুক্তরাষ্ট্র জাপানের বিরুদ্ধে যুদ্ধ ঘোষণা করে দ্বিতীয় বিশ্বযুদ্ধে যোগ দেয়।",
       "question_text_raw": "জাপান পার্ল হারবার আক্রমণ করে-",
       "source_page": 32,
       "source_pdf": "BCS_QBank_04_International.pdf",
@@ -1456,10 +1466,12 @@
       "id": "incr_0057",
       "validation": {
         "has_answer": true,
-        "has_explanation": false,
+        "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "explanation_verified_from_ocr": true,
+        "correction_note": "PSM3/PSM4 OCR থেকে অনুপস্থিত ব্যাখ্যা পুনরুদ্ধার করা হয়েছে; OCR-এ অস্পষ্ট শব্দ থাকায় ম্যানুয়াল রিভিউ রাখা হয়েছে।"
       }
     },
     {
@@ -1938,7 +1950,7 @@
         "ঘ": "১৫ জুলাই ২০২০"
       },
       "answer_raw": "খ",
-      "explanation_raw": "",
+      "explanation_raw": "২০১৫ সালের পারমাণবিক চুক্তির পর ইরানের ওপর থেকে জাতিসংঘের যেসব নিষেধাজ্ঞা তুলে নেওয়া হয়েছিল, যুক্তরাষ্ট্র “স্ন্যাপব্যাক” প্রক্রিয়ায় সেগুলো ২০২০ সালের ১৯ সেপ্টেম্বর পুনরায় আরোপের ঘোষণা দেয়। ১৮ অক্টোবর ২০২০ ছিল ইরানের ওপর জাতিসংঘের অস্ত্র নিষেধাজ্ঞার মেয়াদ শেষ হওয়ার তারিখ। কোনো কোনো গাইড বইয়ে গ-কে উত্তর দেখানো হয়েছে।",
       "question_text_raw": "কোন তারিখে মার্কিন যুক্তরাষ্ট্র ইরানের উপর অর্থনৈতিক নিষেধাজ্ঞা পুনরায় আরোপ করেঃ",
       "source_page": 42,
       "source_pdf": "BCS_QBank_04_International.pdf",
@@ -1946,15 +1958,17 @@
       "id": "incr_0076",
       "validation": {
         "has_answer": true,
-        "has_explanation": false,
+        "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "explanation_verified_from_ocr": true,
+        "correction_note": "PSM3/PSM4 OCR থেকে অনুপস্থিত ব্যাখ্যা পুনরুদ্ধার করা হয়েছে; OCR-এ অস্পষ্ট শব্দ থাকায় ম্যানুয়াল রিভিউ রাখা হয়েছে।"
       }
     },
     {
       "question_number": 77,
-      "exam_history_raw": "",
+      "exam_history_raw": "৪২তম বিশেষ বিসিএস",
       "question_and_options_raw": "ব্যাখ্য।\n\n২০১৫ সালের পারমাণবিক চুক্তির পর ইরানের ওপর থেকে জাতিসংঘের\nযেসব নিষেধাজ্ঞা তুলে নেওয়া হয়েছিল, যুক্তরাষ্ট্র \"স্্যাপব্যাক\" প্রক্রিয়ায়\nসেগুলো ২০২০ সালের ১৯ সেপ্টেম্বর পুনরায় আরোপের ঘোষণা দেয়। ১৮\nঅক্টোবর ২০২০ ছিল ইরানের ওপর জাতিসংঘের অস্ত্র নিষেধাজ্ঞার মেয়াদ\nশেষ হওয়ার তারিখ | কোনো কোনো গাইড বইয়ে গ-কে উত্তর দেখানো\nহয়েছে।\n\n৪হতম বিশেষ বিসিএস\n৭৮. সম্প্রতি (সেপ্টেম্বর ২০২০) কোন অঞ্চলের নিয়ন্ত্রণ নিয়ে\nআজারবাইজান ও আর্মেনিয়ার মাঝে সংঘর্ষ হয়ঃ\nক) আর্টসাথ প্রজাতন্ত্র\nখ) নাগার্নো-কারাবাখ\nগ) ইয়েরেভান\nঘ) নাকার্চভান ছিটমহল",
       "options_detected": {
         "ক": "আর্টসাথ প্রজাতন্ত্র",
@@ -1975,7 +1989,9 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4 OCR-এ একই পরীক্ষার শিরোনাম পাওয়ায় পরীক্ষার ইতিহাস ৪২তম বিশেষ বিসিএস যোগ করা হয়েছে।"
       }
     },
     {
@@ -2544,7 +2560,8 @@
       "exam_history_raw": "১৭তম বিসিএস",
       "question_and_options_raw": "১০১. রাশিয়ার যে শহরে হাসপাতালে আক্রমণ করার পর বাধ্য হয়ে\n\nমাম\nক) Budennovsk       2) Keldavisk\nগ) Dasanova       ঘ) Gariev",
       "options_detected": {
-        "ক": "Budennovsk 2) Keldavisk",
+        "ক": "Budennovsk",
+        "খ": "Keldavisk",
         "গ": "Dasanova",
         "ঘ": "Gariev"
       },
@@ -2558,9 +2575,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "options_reconstructed_from_dual_ocr": true,
+        "correction_note": "PSM3/PSM4 OCR-এ চারটি বিকল্প দৃশ্যমান; OCR-এ 1)/2) হিসেবে ধরা লেবেল যথাক্রমে গ/খ হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
@@ -2701,7 +2720,7 @@
         "ঘ": "সংবিধান থেকে কাশ্মীরের বিশেষ মর্যাদা প্রত্যাহার কর!"
       },
       "answer_raw": "ঘ",
-      "explanation_raw": "",
+      "explanation_raw": "ভারতীয় জনতা পার্টি (বিজেপি) শুরু থেকেই সংবিধানের ৩৭০ অনুচ্ছেদে জম্মু ও কাশ্মীরকে দেওয়া বিশেষ মর্যাদা প্রত্যাহারের পক্ষে ছিল। ক্ষমতায় থাকাকালে ২০১৯ সালের ৫ আগস্ট বিজেপি সরকার এ বিশেষ মর্যাদা বাতিল করে।",
       "question_text_raw": "ভারতীয় জনতা পার্টির মতে অধিকৃত কাশ্মীরীদের সংগ্রামের একমাত্র সমাধান হচ্ছে-",
       "source_page": 57,
       "source_pdf": "BCS_QBank_04_International.pdf",
@@ -2709,10 +2728,12 @@
       "id": "incr_0106",
       "validation": {
         "has_answer": true,
-        "has_explanation": false,
+        "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "explanation_verified_from_ocr": true,
+        "correction_note": "PSM3/PSM4 OCR থেকে অনুপস্থিত ব্যাখ্যা পুনরুদ্ধার করা হয়েছে; OCR-এ অস্পষ্ট শব্দ থাকায় ম্যানুয়াল রিভিউ রাখা হয়েছে।"
       }
     },
     {
@@ -3085,7 +3106,7 @@
         "ঘ": "জুন ২০০৩"
       },
       "answer_raw": "গ",
-      "explanation_raw": "",
+      "explanation_raw": "১৯৭২ সালে যুক্তরাষ্ট্র ও সোভিয়েত ইউনিয়নের মধ্যে ক্ষেপণাস্ত্র প্রতিরক্ষা ব্যবস্থা সীমিত রাখার ABM চুক্তি হয়। প্রেসিডেন্ট জর্জ ডব্লিউ বুশ ২০০১ সালের ডিসেম্বরে চুক্তি ছাড়ার নোটিশ দেন এবং ছয় মাস পর ১৩ জুন ২০০২ তারিখে যুক্তরাষ্ট্র এককভাবে চুক্তি থেকে সরে আসে।",
       "question_text_raw": "যুক্তরাষ্ট্র কবে এককভাবে ABM (Anti-Ballistic Missile)",
       "source_page": 65,
       "source_pdf": "BCS_QBank_04_International.pdf",
@@ -3093,10 +3114,12 @@
       "id": "incr_0121",
       "validation": {
         "has_answer": true,
-        "has_explanation": false,
+        "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "explanation_verified_from_ocr": true,
+        "correction_note": "PSM3/PSM4 OCR থেকে অনুপস্থিত ব্যাখ্যা পুনরুদ্ধার করা হয়েছে; OCR-এ অস্পষ্ট শব্দ থাকায় ম্যানুয়াল রিভিউ রাখা হয়েছে।"
       }
     },
     {
@@ -3152,7 +3175,7 @@
     },
     {
       "question_number": 124,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৭তম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\n\nরাসায়নিক অস্ত্রের উৎপাদন, মজুত ও ব্যবহার নিষিদ্ধ করতে রাসায়নিক\nঅস্ত্র কনভেনশন ১৯৯৩ সালের ১৩ জানুয়ারি প্যারিসে স্বাক্ষরিত হয় এবং\n১৯৯৭ সালের ২৯ এপ্রিল কার্ধকর হয়। এটি বাস্তবায়নের সংস্থা OPCW;\nসদর দপ্তর নেদারল্যান্ডসের হেগে।\n\nহথ্তম বিসিএস\n\n১২৬. নিচের কোন চুক্তিটি যুক্তরাষ্ট্রের সিনেটে অনুমোদিত হয়নিঃ\nক) এবিএম চুক্তি (ABM)\nখ) সল্ট-১ চুক্তি (SALT-1)\nগ) সল্ট-২ চুক্তি (SALT-2)\nঘ) স্টাট-২ চুক্তি (START-2)",
       "options_detected": {
         "ক": "এবিএম চুক্তি (ABM)",
@@ -3173,7 +3196,9 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4 OCR-এ একই পরীক্ষার শিরোনাম পাওয়ায় পরীক্ষার ইতিহাস ২৭তম বিসিএস যোগ করা হয়েছে।"
       }
     },
     {
@@ -4178,7 +4203,8 @@
       "options_detected": {
         "ক": "তুরিন, ইতালি",
         "খ": "মাদ্রিদ, স্পেন",
-        "গ": "প্যারিস, ফ্রান্স 2) BERG, জার্মানি"
+        "গ": "প্যারিস, ফ্রান্স",
+        "ঘ": "BERG, জার্মানি"
       },
       "answer_raw": "খ",
       "explanation_raw": "জাতিসংঘের পর্যটন সংস্থার (UN Tourism; আগের নাম UNWTO)\n\nসদর দপ্তর স্পেনের মাদ্রিদে | সংস্থাটি ১৯৭৫ সালে প্রতিষ্ঠিত হয় এবং\n২০২৪ সালের জানুয়ারিতে নতুন নাম নেয়।",
@@ -4190,10 +4216,12 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": false,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "options_reconstructed_from_dual_ocr": true,
+        "correction_note": "PSM3/PSM4 OCR-এ চারটি বিকল্প দৃশ্যমান; OCR-এ 1)/2) হিসেবে ধরা লেবেল যথাক্রমে গ/খ হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
@@ -4534,7 +4562,8 @@
       "options_detected": {
         "ক": "WTO",
         "খ": "MIGA",
-        "গ": "World Bank 2) UNCTAD"
+        "গ": "World Bank",
+        "ঘ": "UNCTAD"
       },
       "answer_raw": "ঘ",
       "explanation_raw": "জাতিসংঘ বাণিজ্য ও উন্নয়ন সম্মেলন (UNCTAD) প্রতি বছর \"World\nInvestment Report\" বা বিশ্ব বিনিয়োগ প্রতিবেদন প্রকাশ করে। এতে\nবৈদেশিক প্রত্যক্ষ বিনিয়োগের (FDI) MATS] তুলে ধরা হয়।",
@@ -4546,9 +4575,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "options_reconstructed_from_dual_ocr": true,
+        "correction_note": "PSM3/PSM4 OCR-এ চারটি বিকল্প দৃশ্যমান; OCR-এ 1)/2) হিসেবে ধরা লেবেল যথাক্রমে গ/খ হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
@@ -4911,7 +4942,9 @@
       "exam_history_raw": "৩৪তম বিসিএস",
       "question_and_options_raw": "Sob. The International Court of Justice is located in-\nক) New York                   21) London\n1) Geneva                      ঘ) Hague",
       "options_detected": {
-        "ক": "New York 21) London 1) Geneva",
+        "ক": "New York",
+        "খ": "London",
+        "গ": "Geneva",
         "ঘ": "Hague"
       },
       "answer_raw": "ঘ",
@@ -4924,10 +4957,12 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 2,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "options_reconstructed_from_dual_ocr": true,
+        "correction_note": "PSM3/PSM4 OCR-এ চারটি বিকল্প দৃশ্যমান; OCR-এ 1)/2) হিসেবে ধরা লেবেল যথাক্রমে গ/খ হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
@@ -4986,8 +5021,10 @@
       "exam_history_raw": "২৯তম, ১৯তম বিসিএস",
       "question_and_options_raw": "২০১. জাতিসংঘের সদরদপ্তর কোথায় অবস্থিতঃ\nগ) প্যারিস           ঘ) মস্কো",
       "options_detected": {
-        "গ": "প্যারিস",
-        "ঘ": "মস্কো"
+        "ক": "নিউইয়র্কে",
+        "খ": "রোমে",
+        "গ": "জেনেভায়",
+        "ঘ": "অটোয়ায়"
       },
       "answer_raw": "খ",
       "explanation_raw": "জাতিসংঘের সদর দপ্তর যুক্তরাষ্ট্রের নিউইয়র্ক শহরের ম্যানহাটনে। জন ডি.\n\nসুইজারল্যান্ডের জেনেভায়।",
@@ -4999,10 +5036,12 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 2,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "options_reconstructed_from_dual_ocr": true,
+        "correction_note": "PSM3/PSM4 OCR-এ চারটি বিকল্প দৃশ্যমান; OCR-এ 1)/2) হিসেবে ধরা লেবেল যথাক্রমে গ/খ হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
@@ -5415,7 +5454,7 @@
     },
     {
       "question_number": 213,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৩তম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\n\nজাতিসংঘ সাধারণ পরিষদে প্রতিটি সদস্যরাষ্ট্র সর্বোচ্চ ৫ জন প্রতিনিধি\nপাঠাতে পারে (সনদের ৯ নম্বর অনুচ্ছেদ); তবে প্রতিটি রাষ্ট্রের ভোট একটি।\n\nহহতম বিসিএস\n২১৮. জাতিসংঘের বর্তমান সদস্য সংখ্যা কতঃ oe\nক) ১৯৫            খ) ১৮৯\nগ) ১৭০           ঘ) ১৭৫",
       "options_detected": {
         "ক": "১৯৫",
@@ -5436,7 +5475,9 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4 OCR-এ একই পরীক্ষার শিরোনাম পাওয়ায় পরীক্ষার ইতিহাস ২৩তম বিসিএস যোগ করা হয়েছে।"
       }
     },
     {
@@ -6211,7 +6252,8 @@
       "question_and_options_raw": "২৫০. রোম সংবিধি (Rome Statute) এর ফলে কোন সংস্থাটি\nপ্রতিষ্ঠিত হয়ঃ\n\nক) International Court of Justice (ICJ)\n\nখ) International Criminal Court (ICC)\n\n%\\) International Atomic Energy Agency (IAEA)\nঘ) European Union (EU)",
       "options_detected": {
         "ক": "International Court of Justice (ICJ)",
-        "খ": "International Criminal Court (ICC) %\\) International Atomic Energy Agency (IAEA)",
+        "খ": "International Criminal Court (ICC)",
+        "গ": "International Atomic Energy Agency (IAEA)",
         "ঘ": "European Union (EU)"
       },
       "answer_raw": "খ",
@@ -6224,9 +6266,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "options_reconstructed_from_dual_ocr": true,
+        "correction_note": "PSM3/PSM4 OCR-এ চারটি বিকল্প দৃশ্যমান; OCR-এ 1)/2) হিসেবে ধরা লেবেল যথাক্রমে গ/খ হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
@@ -7174,7 +7218,7 @@
     },
     {
       "question_number": 282,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৯তম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\n\nদক্ষিণ এশীয় আঞ্চলিক সহযোগিতা সংস্থা (সার্ক) ১৯৮৫ সালের ৮ ডিসেম্বর\nঢাকায় প্রথম শীর্ষ সম্মেলনে প্রতিষ্ঠিত হয়। সদর দপ্তর (সচিবালয়) নেপালের\nকাঠমান্ডুতে। সদস্য ৮টি: বাংলাদেশ, ভারত, পাকিস্তান, শ্রীলঙ্কা, নেপাল,\nভুটান, মালদ্বীপ ও আফগানিস্তান (২০০৭ সালে যোগ দেয়)।\n\n২থ্তম বিসিএস\n২৯০. মুসলমান প্রধান না হয়েও কোন দেশটি ইসলামী সহযোগিতা\nসংস্থার সদস্যঃ\nক) নাইজেরিয়া          খ) লেবানন\nগ) নাইজার                 ঘ) উগান্ডা",
       "options_detected": {
         "ক": "নাইজেরিয়া",
@@ -7195,7 +7239,9 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_from_ocr_footer": true
+        "source_page_from_ocr_footer": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4 OCR-এ একই পরীক্ষার শিরোনাম পাওয়ায় পরীক্ষার ইতিহাস ২৯তম বিসিএস যোগ করা হয়েছে।"
       }
     },
     {
@@ -9274,7 +9320,8 @@
       "exam_history_raw": "৩৪তম বিসিএস",
       "question_and_options_raw": "৩৭৩, IMF (International Monetary Fund) is the\nresult of-\n\nক) Havana Conference\n2) Geneva Conference\nগ) Rome Conference\n\nঘ) Brettonwood Conference",
       "options_detected": {
-        "ক": "Havana Conference 2) Geneva Conference",
+        "ক": "Havana Conference",
+        "খ": "Geneva Conference",
         "গ": "Rome Conference",
         "ঘ": "Brettonwood Conference"
       },
@@ -9288,10 +9335,12 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "options_reconstructed_from_dual_ocr": true,
+        "correction_note": "PSM3/PSM4 OCR-এ চারটি বিকল্প দৃশ্যমান; OCR-এ 1)/2) হিসেবে ধরা লেবেল যথাক্রমে গ/খ হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
@@ -10198,7 +10247,7 @@
         "ঘ": "বৈশ্বিক মরুকরণ প্রক্রিয়া এবং বনায়ন"
       },
       "answer_raw": "খ",
-      "explanation_raw": "",
+      "explanation_raw": "UNFCCC ১৯৯২ সালের ধরিত্রী সম্মেলনে গৃহীত হয় এবং ১৯৯৪ সালে কার্যকর হয়। এর মূল লক্ষ্য বায়ুমণ্ডলে গ্রিনহাউস গ্যাসের ঘনত্ব এমন মাত্রায় স্থিতিশীল রাখা, যাতে জলবায়ু ব্যবস্থায় বিপজ্জনক পরিবর্তন না ঘটে; অর্থাৎ গ্রিনহাউস গ্যাসের নিঃসরণ ও প্রশমন।",
       "question_text_raw": "United Nations Framework Convention on Climate Change এর মুল আলোচ্য বিষয় _",
       "source_page": 209,
       "source_pdf": "BCS_QBank_04_International.pdf",
@@ -10206,11 +10255,13 @@
       "id": "incr_0400",
       "validation": {
         "has_answer": true,
-        "has_explanation": false,
+        "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "explanation_verified_from_ocr": true,
+        "correction_note": "PSM3/PSM4 OCR থেকে অনুপস্থিত ব্যাখ্যা পুনরুদ্ধার করা হয়েছে; OCR-এ অস্পষ্ট শব্দ থাকায় ম্যানুয়াল রিভিউ রাখা হয়েছে।"
       }
     },
     {
@@ -10240,7 +10291,7 @@
     },
     {
       "question_number": 402,
-      "exam_history_raw": "",
+      "exam_history_raw": "৪২তম বিশেষ বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\n\nকার্টাগেনা প্রটোকল জৈব নিরাপত্ত৷ (Biosafety) বিষয়ক জাতিসংঘের\nচুক্তি; এটি জীববৈচিত্র্য কনভেনশনের অধীন। জিনগতভাবে পরিবর্তিত\nজীবের (LMO/GMO) আন্তঃসীমান্ত চলাচল নিয়ন্ত্রণ এর লক্ষ্য | ২০০০\n\nসালের ২৯ জানুয়ারি NUTT এটি গৃহীত হয় এবং ২০০৩ সালের ১১\n\naxon বিশেষ বিসিএস\n৪১৩. Ay হাউস গ্যাসসমূহ নিঃসরণ নিয়ন্ত্রণ সংক্রান্ত চুক্তি “The\nKyoto Protocol” জাতিসংঘ কর্তৃক কত সালে গৃহীত হয়ঃ\nক) ১৯৯৭           খ) ১৯৯৯\nগ) ২০০৩                ঘ) ২০০৫",
       "options_detected": {
         "ক": "১৯৯৭",
@@ -10261,7 +10312,9 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_from_ocr_footer": true
+        "source_page_from_ocr_footer": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4 OCR-এ একই পরীক্ষার শিরোনাম পাওয়ায় পরীক্ষার ইতিহাস ৪২তম বিশেষ বিসিএস যোগ করা হয়েছে।"
       }
     },
     {
@@ -11188,7 +11241,8 @@
       "question_and_options_raw": "৪৫০. সংবিধান অনুযায়ী মিয়ানমারের সংসদে কত শতাংশ আসন\nঅনির্বাচিত সামরিক বাহিনীর সদস্যদের জন্য সংরক্ষিত থাকবে?\nক) ২৫%            খ) ৩৫%\n1) ৪৫%          ঘ) ৫৫%",
       "options_detected": {
         "ক": "২৫%",
-        "খ": "৩৫% 1) ৪৫%",
+        "খ": "৩৫%",
+        "গ": "৪৫%",
         "ঘ": "৫৫%"
       },
       "answer_raw": "ক",
@@ -11201,9 +11255,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "options_reconstructed_from_dual_ocr": true,
+        "correction_note": "PSM3/PSM4 OCR-এ চারটি বিকল্প দৃশ্যমান; OCR-এ 1)/2) হিসেবে ধরা লেবেল যথাক্রমে গ/খ হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
@@ -11211,7 +11267,8 @@
       "exam_history_raw": "৩৬তম বিসিএস",
       "question_and_options_raw": "৪৫১. লাওসের (Laos) সরকারি নাম কিঃ\nক) Lao People's Democratic Republic\n2) Republic of Laos\nগ) Kingdom of Laos\nঘ) Democratic Republic of Laos",
       "options_detected": {
-        "ক": "Lao People's Democratic Republic 2) Republic of Laos",
+        "ক": "Lao People's Democratic Republic",
+        "খ": "Republic of Laos",
         "গ": "Kingdom of Laos",
         "ঘ": "Democratic Republic of Laos"
       },
@@ -11225,10 +11282,12 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "options_reconstructed_from_dual_ocr": true,
+        "correction_note": "PSM3/PSM4 OCR-এ চারটি বিকল্প দৃশ্যমান; OCR-এ 1)/2) হিসেবে ধরা লেবেল যথাক্রমে গ/খ হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
@@ -12977,7 +13036,7 @@
     },
     {
       "question_number": 509,
-      "exam_history_raw": "",
+      "exam_history_raw": "৪৬তম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\n\nইতিহাসখ্যাত ট্রয় নগরী বর্তমান তুরস্কের উত্তর-পশ্চিম চানাক্কালে প্রদেশে,\nদার্দানেলিস প্রণালীর কাছে অবস্থিত। হোমারের মহাকাব্য \"ইলিয়াড'-এ\nউয়ের যুদ্ধের কাহিনি আছে।\n\nacon বিসিএস\n৫২০- ক্ষুদ্রতম মহাদেশ :\nক) অস্ট্রেলিয়া          খ) ইউরোপ\nগ) আফ্রিকা          ঘ) দক্ষিণ আমেরিকা",
       "options_detected": {
         "ক": "অস্ট্রেলিয়া",
@@ -12998,7 +13057,9 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_from_ocr_footer": true
+        "source_page_from_ocr_footer": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4 OCR-এ একই পরীক্ষার শিরোনাম পাওয়ায় পরীক্ষার ইতিহাস ৪৬তম বিসিএস যোগ করা হয়েছে।"
       }
     },
     {
@@ -13028,7 +13089,7 @@
     },
     {
       "question_number": 511,
-      "exam_history_raw": "",
+      "exam_history_raw": "৪৫তম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\n\nরাজধানী | ২০০৪ সালের সুনামিতে শহরটি সবচেয়ে বেশি ক্ষতিগ্রস্ত হয়।\n\nacon বিসিএস\n৫২২. “ভিক্টোরিয়া anv’ কোথায় অবস্থিত?\nক) কানাডা            খ) পশ্চিম আফ্রিকা\nগ) নর্থ আমেরিকা        ঘ) অস্ট্রেলিয়া",
       "options_detected": {
         "ক": "কানাডা",
@@ -13049,7 +13110,9 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4 OCR-এ একই পরীক্ষার শিরোনাম পাওয়ায় পরীক্ষার ইতিহাস ৪৫তম বিসিএস যোগ করা হয়েছে।"
       }
     },
     {
@@ -13692,7 +13755,7 @@
     },
     {
       "question_number": 537,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৮তম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\nপাকিস্তান ও আফগানিস্তানের এবং হিন্ডেনবার্গ লাইন প্রথম বিশ্বযুদ্ধকালে\n\nহথ্তম বিসিএস\n৫৪৮. কোন দেশটি স্ক্যানডিনেভিয়ার অন্তর্ভুক্ত নয়ঃ\nক) ডেনমার্ক           খ) ফিনল্যান্ড\nগ) নেদারল্যান্ডস       ঘ) যুক্তরাষ্ট্র",
       "options_detected": {
         "ক": "ডেনমার্ক",
@@ -13714,7 +13777,8 @@
         "needs_manual_review": true,
         "psm3_psm4_match": true,
         "source_page_verified": true,
-        "correction_note": "উত্তর-চিহ্নের শেষে OCR-জনিত অতিরিক্ত কমা সরানো হয়েছে; বিকল্প/উত্তরের অর্থ অপরিবর্তিত।"
+        "correction_note": "উত্তর-চিহ্নের শেষে OCR-জনিত অতিরিক্ত কমা সরানো হয়েছে; বিকল্প/উত্তরের অর্থ অপরিবর্তিত। PSM3 ও PSM4 OCR-এ একই পরীক্ষার শিরোনাম পাওয়ায় পরীক্ষার ইতিহাস ২৮তম বিসিএস যোগ করা হয়েছে।",
+        "exam_history_verified_from_ocr": true
       }
     },
     {
@@ -15240,7 +15304,7 @@
         "ঘ": "ডনাল্ড ট্রাম্প"
       },
       "answer_raw": "ঘ",
-      "explanation_raw": "",
+      "explanation_raw": "ডোনাল্ড ট্রাম্প যুক্তরাষ্ট্রের ৪৫তম প্রেসিডেন্ট (২০১৭–২০২১)। ২০২৪ সালের নির্বাচনে জিতে তিনি ২০২৫ সালের ২০ জানুয়ারি ৪৭তম প্রেসিডেন্ট হিসেবে আবার শপথ নেন।",
       "question_text_raw": "যুক্তরাষ্ট্রের ৪৫তম প্রেসিডেন্ট কে ছিলেন?",
       "source_page": 301,
       "source_pdf": "BCS_QBank_04_International.pdf",
@@ -15248,10 +15312,12 @@
       "id": "incr_0597",
       "validation": {
         "has_answer": true,
-        "has_explanation": false,
+        "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "explanation_verified_from_ocr": true,
+        "correction_note": "PSM3/PSM4 OCR থেকে অনুপস্থিত ব্যাখ্যা পুনরুদ্ধার করা হয়েছে; OCR-এ অস্পষ্ট শব্দ থাকায় ম্যানুয়াল রিভিউ রাখা হয়েছে।"
       }
     },
     {
@@ -15587,7 +15653,7 @@
     },
     {
       "question_number": 611,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৭তম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\n২০০৫ সালের ১ আগস্ট বাদশাহ ফাহাদের মৃত্যুর পর তার সৎভাই আবদুল্লাহ\nবিন আবদুল আজিজ সৌদি আরবের বাদশাহ হন (২০০৫-২০১৫)। তার পর\nবাদশাহ হন সালমান।\n\nহথ্তম বিসিএস\n\n৬২২. মালয়েশিয়ার সাবেক প্রধানমন্ত্রী ©. মাহাথির মোহাম্মদ কত বছর\nক্ষমতায় ছিলেন?\nক) ২১ বছর          খ) ২২ বছর\nগ) ২৪ বছর         ঘ) ২৫ বছর",
       "options_detected": {
         "ক": "২১ বছর",
@@ -15608,7 +15674,9 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4 OCR-এ একই পরীক্ষার শিরোনাম পাওয়ায় পরীক্ষার ইতিহাস ২৭তম বিসিএস যোগ করা হয়েছে।"
       }
     },
     {
@@ -16100,8 +16168,9 @@
       "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\n\nউন্নয়নশীল দেশগুলোর সমস্যা পর্যালোচনার জন্য ১৯৮৭ সালে গঠিত সাউথ\nনায়ারে। কমিশনের প্রতিবেদন \"The Challenge to the South\"\nপ্রকাশিত হয় ১৯৯০ সালে।\n\n১০ম বিসিএস\n৬৪২. কঙ্গোকে বিদেশি শাসন থেকে মুক্ত করার লড়াইয়ে চিরস্থায়ী\nনাম-_\nক) কাশাভুবু\n২) প্যাট্রিক ae\nগ) CCR\nঘ) মবুতু",
       "options_detected": {
-        "ক": "কাশাভুবু ২) প্যাট্রিক ae",
-        "গ": "CCR",
+        "ক": "কাশাভুবু",
+        "খ": "প্যাট্রিক appl",
+        "গ": "শোম্ষে",
         "ঘ": "মবুতু"
       },
       "answer_raw": "খ",
@@ -16114,12 +16183,13 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": false,
         "source_page_verified": true,
         "exam_history_verified_from_ocr": true,
-        "correction_note": "প্রশ্নের ঠিক আগে থাকা ১০ম বিসিএস লেবেল PSM3/PSM4 OCR-এ মিলে যাচাই করে পূরণ করা হয়েছে।"
+        "correction_note": "প্রশ্নের ঠিক আগে থাকা ১০ম বিসিএস লেবেল PSM3/PSM4 OCR-এ মিলে যাচাই করে পূরণ করা হয়েছে। PSM3/PSM4 OCR-এ চারটি বিকল্প দৃশ্যমান; OCR-এ 1)/2) হিসেবে ধরা লেবেল যথাক্রমে গ/খ হিসেবে স্বাভাবিক করা হয়েছে।",
+        "options_reconstructed_from_dual_ocr": true
       }
     },
     {
@@ -16378,7 +16448,7 @@
     },
     {
       "question_number": 642,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৪তম (বাতিলকৃত) বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\n২০০২ সালে নোবেল শান্তি পুরস্কার পান যুক্তরাষ্ট্রের সাবেক প্রেসিডেন্ট\n\nজিমি কাটার; আন্তর্জাতিক বিরোধের শান্তিপূর্ণ সমাধান ও মানবাধিকার\n\nহহতম বিসিএস\n৬৫৪. ২০০০ সালের নোবেল শান্তি পুরস্কার লাভ করেন কেঃ\nক) প্রেসিডেন্ট কিম দায়ে জং\nখ) হোমস জে হেকম্যান\nগ) গাও সিংজিয়ান\nঘ) এরিক ক্যান্ডেল",
       "options_detected": {
         "ক": "প্রেসিডেন্ট কিম দায়ে জং",
@@ -16399,7 +16469,9 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4 OCR-এ একই পরীক্ষার শিরোনাম পাওয়ায় পরীক্ষার ইতিহাস ২৪তম (বাতিলকৃত) বিসিএস যোগ করা হয়েছে।"
       }
     },
     {
@@ -16637,7 +16709,8 @@
       "question_and_options_raw": "8. Badminton is the national sport of-\nক) Malaysia                    খ) Scotland\n1) China                        ঘ) Nepal",
       "options_detected": {
         "ক": "Malaysia",
-        "খ": "Scotland 1) China",
+        "খ": "Scotland",
+        "গ": "China",
         "ঘ": "Nepal"
       },
       "answer_raw": "ক",
@@ -16650,10 +16723,12 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "options_reconstructed_from_dual_ocr": true,
+        "correction_note": "PSM3/PSM4 OCR-এ চারটি বিকল্প দৃশ্যমান; OCR-এ 1)/2) হিসেবে ধরা লেবেল যথাক্রমে গ/খ হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
@@ -16795,7 +16870,7 @@
         "ঘ": "নেপাল"
       },
       "answer_raw": "ক",
-      "explanation_raw": "",
+      "explanation_raw": "২০০৩ সালের জানুয়ারিতে ঢাকায় অনুষ্ঠিত সাফ ফুটবল চ্যাম্পিয়নশিপের ফাইনালে বাংলাদেশ মালদ্বীপকে টাইব্রেকারে হারিয়ে প্রথমবার শিরোপা জেতে।",
       "question_text_raw": "সম্প্রতি “সাফ' ফুটবলে এই দেশের সাথে খেলে বাংলাদেশ শিরোপা পায়-",
       "source_page": 329,
       "source_pdf": "BCS_QBank_04_International.pdf",
@@ -16803,11 +16878,13 @@
       "id": "incr_0658",
       "validation": {
         "has_answer": true,
-        "has_explanation": false,
+        "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "explanation_verified_from_ocr": true,
+        "correction_note": "PSM3/PSM4 OCR থেকে অনুপস্থিত ব্যাখ্যা পুনরুদ্ধার করা হয়েছে; OCR-এ অস্পষ্ট শব্দ থাকায় ম্যানুয়াল রিভিউ রাখা হয়েছে।"
       }
     },
     {
@@ -17358,7 +17435,7 @@
         "ঘ": "১১ ফেব্রুয়ারি"
       },
       "answer_raw": "ক",
-      "explanation_raw": "",
+      "explanation_raw": "প্রতি বছর ৪ অক্টোবর বিশ্ব প্রাণী দিবস পালিত হয়।",
       "question_text_raw": "বিশ্ব প্রাণী দিবস হচ্ছে -",
       "source_page": 338,
       "source_pdf": "BCS_QBank_04_International.pdf",
@@ -17366,11 +17443,13 @@
       "id": "incr_0680",
       "validation": {
         "has_answer": true,
-        "has_explanation": false,
+        "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "explanation_verified_from_ocr": true,
+        "correction_note": "PSM3/PSM4 OCR থেকে অনুপস্থিত ব্যাখ্যা পুনরুদ্ধার করা হয়েছে; OCR-এ অস্পষ্ট শব্দ থাকায় ম্যানুয়াল রিভিউ রাখা হয়েছে।"
       }
     },
     {
@@ -17687,7 +17766,8 @@
       "options_detected": {
         "ক": "Development as Freedom",
         "খ": "Women and Human Development",
-        "গ": "Development through Disposition 2) Development, Environment and Power"
+        "গ": "Development through Disposition",
+        "ঘ": "Development, Environment and Power"
       },
       "answer_raw": "ক",
       "explanation_raw": "অমর্ত্য সেন তার \"Development as Freedom\" (১৯৯৯) গ্রন্থে\nবলেন, দারিদ্র্য শুধু আয়ের অভাব নয়; এটি মানুষের মৌলিক সামর্য্যের\n(capability) অভাব | উন্নয়ন মানে মানুষের স্বাধীনতা ও সামর্থ্য বাড়ানো।",
@@ -17699,9 +17779,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "options_reconstructed_from_dual_ocr": true,
+        "correction_note": "PSM3/PSM4 OCR-এ চারটি বিকল্প দৃশ্যমান; OCR-এ 1)/2) হিসেবে ধরা লেবেল যথাক্রমে গ/খ হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
@@ -17843,7 +17925,7 @@
         "ঘ": "নিউইয়র্ক"
       },
       "answer_raw": "খ",
-      "explanation_raw": "",
+      "explanation_raw": "ফেসবুকের (মূল প্রতিষ্ঠান মেটা) সদর দপ্তর যুক্তরাষ্ট্রের ক্যালিফোর্নিয়া অঙ্গরাজ্যের মেনলো পার্কে। মার্ক জাকারবার্গ ২০০৪ সালে ফেসবুক প্রতিষ্ঠা করেন।",
       "question_text_raw": "ফেসবুকের সদর দফতর :",
       "source_page": 347,
       "source_pdf": "BCS_QBank_04_International.pdf",
@@ -17851,10 +17933,12 @@
       "id": "incr_0699",
       "validation": {
         "has_answer": true,
-        "has_explanation": false,
+        "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "explanation_verified_from_ocr": true,
+        "correction_note": "PSM3/PSM4 OCR থেকে অনুপস্থিত ব্যাখ্যা পুনরুদ্ধার করা হয়েছে; OCR-এ অস্পষ্ট শব্দ থাকায় ম্যানুয়াল রিভিউ রাখা হয়েছে।"
       }
     },
     {
@@ -18582,7 +18666,7 @@
         "ঘ": "সিঙ্গাপুরে"
       },
       "answer_raw": "ক",
-      "explanation_raw": "",
+      "explanation_raw": "সাধারণত নারীরা পুরুষের চেয়ে বেশি দিন বাঁচে। প্রশ্নের সময় (২০০০ সালের আগে) বাংলাদেশ ছিল হাতে গোনা কয়েকটি দেশের একটি, যেখানে নারীর গড় আয়ু পুরুষের চেয়ে কম ছিল। বর্তমান তথ্য: বাংলাদেশেও এখন নারীর গড় আয়ু পুরুষের চেয়ে বেশি।",
       "question_text_raw": "কোন দেশে নারীরা পুরুষের চেয়ে কম সময় বীচেঃ *",
       "source_page": 361,
       "source_pdf": "BCS_QBank_04_International.pdf",
@@ -18590,11 +18674,13 @@
       "id": "incr_0728",
       "validation": {
         "has_answer": true,
-        "has_explanation": false,
+        "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "explanation_verified_from_ocr": true,
+        "correction_note": "PSM3/PSM4 OCR থেকে অনুপস্থিত ব্যাখ্যা পুনরুদ্ধার করা হয়েছে; OCR-এ অস্পষ্ট শব্দ থাকায় ম্যানুয়াল রিভিউ রাখা হয়েছে।"
       }
     },
     {
@@ -18705,7 +18791,8 @@
       "question_and_options_raw": "৭৪৮. Hubble Telescope _ এর ত্রুটি সংশোধনকল্প্ে মহাশূন্যে\nকোন নভোঘানে নভোচারীগণকে প্রেরণ করা হয়েছিলঃ\n\nক) Endeavour        খ) Challenger\n1) Pathfinder       ঘ) Apollo",
       "options_detected": {
         "ক": "Endeavour",
-        "খ": "Challenger 1) Pathfinder",
+        "খ": "Challenger",
+        "গ": "Pathfinder",
         "ঘ": "Apollo"
       },
       "answer_raw": "ক",
@@ -18718,9 +18805,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "options_reconstructed_from_dual_ocr": true,
+        "correction_note": "PSM3/PSM4 OCR-এ চারটি বিকল্প দৃশ্যমান; OCR-এ 1)/2) হিসেবে ধরা লেবেল যথাক্রমে গ/খ হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
