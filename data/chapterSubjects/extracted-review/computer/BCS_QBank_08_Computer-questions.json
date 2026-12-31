@@ -3987,22 +3987,29 @@
     {
       "question_number": 158,
       "exam_history_raw": "৫০তম বিসিএস",
-      "question_and_options_raw": "",
-      "options_detected": {},
+      "question_and_options_raw": "১৬৩. কম্পিউটার সায়েন্সে Trojan Horse একটি—\nক) ছবি এডিট করার সফটওয়্যার\nখ) অপারেটিং সিস্টেম\nগ) প্রোগ্রামিং ল্যাঙ্গুয়েজ\nঘ) ম্যালওয়্যার",
+      "options_detected": {
+        "ক": "ছবি এডিট করার সফটওয়্যার",
+        "খ": "অপারেটিং সিস্টেম",
+        "গ": "প্রোগ্রামিং ল্যাঙ্গুয়েজ",
+        "ঘ": "ম্যালওয়্যার"
+      },
       "answer_raw": "ঘ",
       "explanation_raw": "",
-      "question_text_raw": "",
+      "question_text_raw": "কম্পিউটার সায়েন্সে Trojan Horse একটি—",
       "source_page": 80,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
-      "source_text_before_cleanup": "উত্তর: ঘ\n\nট্রোজান হর্স এমন ম্যালওয়্যার, ঘ৷ দরকারি বা নিরীহ সফটওয়্যারের\nছদ্মবেশে কম্পিউটারে ঢোকে | ভাইরাস ব৷ ওয়ার্মের মতো এটি নিজে নিজে\n\nছড়ায় না।\n\n৪৬তম বিসিএস",
+      "source_text_before_cleanup": "উত্তর: ঘ\n\nট্রোজান হর্স এমন ম্যালওয়্যার, ঘ৷ দরকারি বা নিরীহ সফটওয়্যারের\nছদ্মবেশে কম্পিউটারে ঢোকে | ভাইরাস ব৷ ওয়ার্মের মতো এটি নিজে নিজে\n\nছড়ায় না।\n\n৪৬তম বিসিএস\n[Recovery: OCR PSM3 and PSM4, page 80]\n১৬৩. কম্পিউটার সায়েন্সে Trojan Horse একটি—\nক) ছবি এডিট করার সফটওয়্যার\nখ) অপারেটিং সিস্টেম\nগ) প্রোগ্রামিং ল্যাঙ্গুয়েজ\nঘ) ম্যালওয়্যার",
       "id": "cocr_0158",
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 0,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": true,
+        "correction_note": "Dual OCR agrees on question, answer and exam; source numbering differs from JSON index. Visual PDF verification pending."
+      },
+      "source_question_number": "১৬৩"
     },
     {
       "question_number": 159,
@@ -4995,10 +5002,10 @@
     "pdf_cover_question_count": null,
     "difference_from_cover": null,
     "records_missing_page": 5,
-    "records_missing_question_text": 2,
+    "records_missing_question_text": 1,
     "records_missing_exam_history": 3,
     "records_with_invalid_answer": 2,
-    "records_without_four_detected_options": 39,
+    "records_without_four_detected_options": 38,
     "records_missing_explanation": 4,
     "status": "review_required"
   },
