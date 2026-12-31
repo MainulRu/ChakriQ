@@ -806,7 +806,7 @@
       "answer_raw": "গ",
       "explanation_raw": "প্রতিটি সংখ্যাকে ৫ দিয়ে গুণ করে উল্টো ক্রমে পাশাপাশি লেখা হয়েছে: ৯\nX ৭৯ (৭৮৫)(৯৮৫) = ৩৫ ৪৫ | তাই ৬ * b> (৮%৫)(৬৯৫) = 80\n৩০।",
       "question_text_raw": "যদি, ৯৮ ৭-৩৫৪৫ এবং ৪ * ৩ = ১৫২০ হয় তবে, ৬ * b =?",
-      "source_page": null,
+      "source_page": 18,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৩২. যদি, ৯৮ ৭-৩৫৪৫ এবং ৪ * ৩ = ১৫২০ হয় তবে, ৬ * b =?\nক) ৩০৪০                  খ) ৫9৪০\nগ) ৪০৩০                  ঘ) ৬০৫০\nউত্তর: গ\nব্যাখ্যা\n\nপ্রতিটি সংখ্যাকে ৫ দিয়ে গুণ করে উল্টো ক্রমে পাশাপাশি লেখা হয়েছে: ৯\nX ৭৯ (৭৮৫)(৯৮৫) = ৩৫ ৪৫ | তাই ৬ * b> (৮%৫)(৬৯৫) = 80\n৩০।\n\n৩৯তম বিশেষ বিসিএস",
       "id": "mecr_0032",
@@ -815,7 +815,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -5303,7 +5304,7 @@
     "extracted_records": 210,
     "pdf_cover_question_count": 217,
     "difference_from_cover": -7,
-    "records_missing_page": 1,
+    "records_missing_page": 0,
     "records_missing_question_text": 0,
     "records_missing_exam_history": 12,
     "records_with_invalid_answer": 1,
