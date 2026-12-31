@@ -698,3 +698,32 @@ body.cq-review-fullscreen-open{overflow:hidden!important}
 .cq-bangla-review-section .cq-review-topic-card .home-chapter-chevron{flex:0 0 auto}
 .cq-bangla-review-section .cq-review-topic-card:active{filter:brightness(.97)}
 html[data-theme="dark"] .cq-bangla-review-section .cq-review-topic-card{background:transparent}
+
+
+/* Bangla completed-review home index: match the supplied mint-green reference. */
+.cq-bangla-review-section .cq-bangla-review-chapters{display:grid;gap:14px}
+.cq-bangla-review-section .cq-review-chapter{position:relative;overflow:hidden;border:1px solid #dceee7;border-left:5px solid #168b65;border-radius:16px;background:#fff;box-shadow:none}
+.cq-bangla-review-section .cq-review-chapter>details>.home-chapter-subject-head{min-height:78px;padding:14px 16px;background:#e4f6ef;color:#174b3b}
+.cq-bangla-review-section .cq-review-chapter .home-chapter-subject-icon{width:40px;height:40px;flex-basis:40px;border-radius:12px;background:#d4f0e5;color:#16845e;font-size:19px}
+.cq-bangla-review-section .cq-review-chapter .home-chapter-subject-title b{font-size:15px;font-weight:800}
+.cq-bangla-review-section .cq-review-chapter .home-chapter-subject-title small{color:#66877a;font-size:11px}
+.cq-bangla-review-section .cq-review-chapter .home-chapter-chevron{color:#187b5b;font-size:18px}
+.cq-bangla-review-section .cq-review-chapter .home-chapter-subject-body{padding:10px 13px 13px 17px;background:#fff}
+.cq-bangla-review-section .cq-review-topic-card{display:block;margin:0 0 8px;border:1px solid #e3e9e6;border-radius:13px;background:#fff;overflow:hidden}
+.cq-bangla-review-section .cq-review-topic-card:last-child{margin-bottom:0}
+.cq-bangla-review-section .cq-review-topic-card>summary{display:flex;align-items:center;gap:11px;min-height:62px;padding:10px 12px;list-style:none;cursor:pointer}
+.cq-bangla-review-section .cq-review-topic-card>summary::-webkit-details-marker{display:none}
+.cq-bangla-review-section .cq-review-topic-card .home-chapter-symbol{width:36px;height:36px;flex:0 0 36px;border-radius:10px;background:#e5f6ef;color:#18835f;font-size:12px;font-weight:800}
+.cq-bangla-review-section .cq-review-topic-card .home-chapter-copy b{color:#253b33;font-size:13px;font-weight:800}
+.cq-bangla-review-section .cq-review-topic-card .home-chapter-copy small{color:#81958c;font-size:10px}
+.cq-bangla-review-section .cq-review-topic-card .home-chapter-chevron{margin-left:auto;color:#218563;font-size:17px}
+.cq-bangla-review-section .cq-review-topic-card:active{background:#f4fbf7}
+html[data-theme="dark"] .cq-bangla-review-section .cq-review-chapter{background:#192a24;border-color:#315a49;border-left-color:#269b70}
+html[data-theme="dark"] .cq-bangla-review-section .cq-review-chapter>details>.home-chapter-subject-head{background:#203c30;color:#e2f5eb}
+html[data-theme="dark"] .cq-bangla-review-section .cq-review-chapter .home-chapter-subject-icon,html[data-theme="dark"] .cq-bangla-review-section .cq-review-topic-card .home-chapter-symbol{background:#294b3b;color:#a9e4c8}
+html[data-theme="dark"] .cq-bangla-review-section .cq-review-chapter .home-chapter-subject-title small,html[data-theme="dark"] .cq-bangla-review-section .cq-review-chapter .home-chapter-chevron,html[data-theme="dark"] .cq-bangla-review-section .cq-review-topic-card .home-chapter-chevron{color:#9bd7b9}
+html[data-theme="dark"] .cq-bangla-review-section .cq-review-chapter .home-chapter-subject-body{background:#192a24}
+html[data-theme="dark"] .cq-bangla-review-section .cq-review-topic-card{background:#1d3028;border-color:#365344}
+html[data-theme="dark"] .cq-bangla-review-section .cq-review-topic-card .home-chapter-copy b{color:#e4f4eb}
+html[data-theme="dark"] .cq-bangla-review-section .cq-review-topic-card .home-chapter-copy small{color:#a0b8ab}
+@media(max-width:580px){.cq-bangla-review-section .cq-review-chapter>details>.home-chapter-subject-head{padding:12px}.cq-bangla-review-section .cq-review-chapter .home-chapter-subject-body{padding:9px 9px 10px 12px}.cq-bangla-review-section .cq-review-topic-card>summary{min-height:58px;padding:9px}}
