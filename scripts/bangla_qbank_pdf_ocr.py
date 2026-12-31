@@ -167,7 +167,11 @@ def main():
                     help="Diagnostic only: bypass embedded text and OCR every page.")
     args = ap.parse_args()
     pdf_path, out_dir = Path(args.pdf), Path(args.out)
-    out_dir.mkdir(parents=True, exist_ok=True)
+    mapped_dir = ROOT / "data/chapterSubjects/mapped"
+    validated_dir = ROOT / "data/chapterSubjects/validated"
+    output_dir = ROOT / "data/chapterSubjects/output"
+    for folder in (out_dir, mapped_dir, validated_dir, output_dir):
+        folder.mkdir(parents=True, exist_ok=True)
     if not pdf_path.exists():
         print(f"ERROR: PDF not found: {pdf_path}", file=sys.stderr)
         return 2
@@ -278,7 +282,7 @@ def main():
         writer.writeheader()
         writer.writerows(pages)
 
-    (out_dir / "BCS_QBank_02_Bangla_Extracted_Candidates.json").write_text(
+    (mapped_dir / "BCS_QBank_02_Bangla_Extracted_Candidates.json").write_text(
         json.dumps(candidates, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     candidate_fields = [
@@ -287,7 +291,7 @@ def main():
         "explanation", "extraction_status", "review_reasons",
         "matches_existing_question_text", "raw_block"
     ]
-    with (out_dir / "BCS_QBank_02_Bangla_Extracted_Candidates.csv").open(
+    with (mapped_dir / "BCS_QBank_02_Bangla_Extracted_Candidates.csv").open(
         "w", encoding="utf-8-sig", newline=""
     ) as handle:
         writer = csv.DictWriter(handle, fieldnames=candidate_fields)
@@ -328,8 +332,21 @@ def main():
             "guarantee completeness."
         ),
     }
-    (out_dir / "BCS_QBank_02_Bangla_Validation_Report.json").write_text(
+    (validated_dir / "validation-report.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    # Review-only handoff files. No Catalog IDs are guessed and no live DB is touched.
+    (output_dir / "questions.json").write_text(
+        json.dumps(candidates, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    (output_dir / "chapter-topic-mapping.json").write_text(
+        json.dumps({
+            "status": "pending_catalog_mapping",
+            "source_pdf": pdf_path.name,
+            "chapters": [],
+            "topics": [],
+            "note": "Populate only after OCR text is verified and matched to real ChakriQ Catalog IDs."
+        }, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0
