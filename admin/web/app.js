@@ -1582,12 +1582,12 @@ function banglaReviewOptionRows(sourceOptions,candidateOptions){
 function renderBanglaTopicReviewCard(item){
  const source=item.source||{},candidates=[item.candidate,...(item.candidates||[])].filter(Boolean),assessment=item.reviewAssessment||{},human=assessment.humanReview||{};
  const sourceExam=(source.questionAndOptions||"").match(/\[([^\]]+)\]/)?.[1]||"পরীক্ষার নাম নেই";
- const sourceAnswer=source.answer||"উল্লেখ নেই",status=item.reviewStatus||"pending_human";
- const recommended=assessment.recommendedCandidateId||human.candidateId||candidates[0]?.id||"";
+ const sourceAnswer=source.answer||"উল্লেখ নেই",status=item.reviewStatus||"pending_human",reviewed=!!human.reviewedAt;
+ const recommended=human.candidateId||assessment.recommendedCandidateId||candidates[0]?.id||"";
  const candidateHtml=candidates.map((c,i)=>{
   const exam=c.examHistory?.[0]?.examName||c.sourceMetadata?.sourceExamTitle||"পরীক্ষার তথ্য নেই";
   const answer={A:"ক",B:"খ",C:"গ",D:"ঘ"}[c.answer]||c.answer||"—";
-  return '<label class="bangla-candidate"><div class="bangla-candidate-head"><input type="radio" name="candidate-'+esc(item.reviewId)+'" value="'+esc(c.id)+'" '+(c.id===recommended?"checked":"")+'><strong>Candidate '+(i+1)+'</strong><span>'+esc(exam)+'</span></div><div class="bangla-candidate-question">'+esc(c.question||"")+'</div><div class="bangla-candidate-meta"><span>উত্তর: <b>'+esc(answer)+'</b></span><span>ID: <code>'+esc(c.id||"")+'</code></span></div><div class="bangla-review-options-head"><span>PDF অপশন</span><span>Canonical অপশন</span></div>'+banglaReviewOptionRows(source.options,c.options)+'<details><summary>Canonical ব্যাখ্যা দেখুন</summary><p>'+esc(c.explanation||"ব্যাখ্যা নেই")+'</p></details></label>';
+  return '<label class="bangla-candidate"><div class="bangla-candidate-head"><input type="radio" name="candidate-'+esc(item.reviewId)+'" value="'+esc(c.id)+'" '+(c.id===recommended?"checked":"")+(reviewed?' disabled':'')+'><strong>Candidate '+(i+1)+'</strong><span>'+esc(exam)+'</span></div><div class="bangla-candidate-question">'+esc(c.question||"")+'</div><div class="bangla-candidate-meta"><span>উত্তর: <b>'+esc(answer)+'</b></span><span>ID: <code>'+esc(c.id||"")+'</code></span></div><div class="bangla-review-options-head"><span>PDF অপশন</span><span>Canonical অপশন</span></div>'+banglaReviewOptionRows(source.options,c.options)+'<details><summary>Canonical ব্যাখ্যা দেখুন</summary><p>'+esc(c.explanation||"ব্যাখ্যা নেই")+'</p></details></label>';
  }).join("");
  const humanNote=human.note||"";
  return '<article class="bangla-review-card" data-bangla-review-card="'+esc(item.reviewId)+'">'+
@@ -1595,8 +1595,9 @@ function renderBanglaTopicReviewCard(item){
  '<div class="bangla-review-source"><strong>PDF-এর মূল প্রশ্ন</strong><p>'+esc(source.questionAndOptions||"")+'</p><p><b>উত্তর:</b> '+esc(sourceAnswer)+' <span>·</span> <b>অধ্যায়:</b> '+esc(source.chapter||"—")+'</p><details><summary>PDF ব্যাখ্যা</summary><p>'+esc(source.explanation||"ব্যাখ্যা নেই")+'</p></details></div>'+
  '<div class="bangla-candidate-list"><strong>Canonical Candidate তুলনা</strong>'+candidateHtml+'</div>'+
  '<p class="bangla-review-evidence"><b>স্বয়ংক্রিয় প্রাথমিক পর্যবেক্ষণ:</b> '+esc(assessment.evidence||"মানবীয় তুলনা প্রয়োজন")+'</p>'+
- '<label class="bangla-review-note">যাচাই নোট<textarea rows="2" data-bangla-note placeholder="কেন এই Candidate সঠিক/ভুল, সংক্ষেপে লিখুন">'+esc(humanNote)+'</textarea></label>'+
- '<div class="bangla-review-actions"><button type="button" class="primary" data-bangla-decision="confirmed">নির্বাচিত Candidate নিশ্চিত</button><button type="button" class="secondary" data-bangla-decision="rejected">Candidate বাতিল</button><button type="button" class="secondary" data-bangla-decision="needs_more_review">আরও যাচাই দরকার</button></div>'+
+ '<label class="bangla-review-note">যাচাই নোট<textarea rows="2" data-bangla-note placeholder="কেন এই Candidate সঠিক/ভুল, সংক্ষেপে লিখুন"'+(reviewed?' disabled':'')+'>'+esc(humanNote)+'</textarea></label>'+
+ (reviewed?'<button type="button" class="secondary" data-bangla-edit>সিদ্ধান্ত সম্পাদনা</button>':'')+
+ '<div class="bangla-review-actions"'+(reviewed?' hidden':'')+'><button type="button" class="primary" data-bangla-decision="confirmed">নির্বাচিত Candidate নিশ্চিত</button><button type="button" class="secondary" data-bangla-decision="rejected">Candidate বাতিল</button><button type="button" class="secondary" data-bangla-decision="needs_more_review">আরও যাচাই দরকার</button></div>'+
  '<p class="bangla-review-footnote">'+(human.reviewedAt?"শেষ সিদ্ধান্ত: "+esc(new Date(human.reviewedAt).toLocaleString("bn-BD"))+" · "+esc(human.reviewedBy||""):"এখনো মানবীয় সিদ্ধান্ত হয়নি")+'</p></article>';
 }
 function renderBanglaTopicReviewList(){
@@ -1606,6 +1607,13 @@ function renderBanglaTopicReviewList(){
   return (filter==="all"||status===filter)&&(!query||hay.includes(query));
  });
  list.innerHTML=rows.map(renderBanglaTopicReviewCard).join("")||'<div class="empty">এই ফিল্টারে কোনো রিভিউ আইটেম পাওয়া যায়নি।</div>';
+ list.querySelectorAll("[data-bangla-edit]").forEach(button=>button.addEventListener("click",()=>{
+  const card=button.closest("[data-bangla-review-card]");if(!card)return;
+  card.querySelectorAll('input[type="radio"],[data-bangla-note]').forEach(control=>control.disabled=false);
+  const actions=card.querySelector(".bangla-review-actions");if(actions)actions.hidden=false;
+  button.hidden=true;
+  const note=card.querySelector("[data-bangla-note]");if(note)note.focus();
+ }));
  list.querySelectorAll("[data-bangla-decision]").forEach(button=>button.addEventListener("click",async()=>{
   const card=button.closest("[data-bangla-review-card]"),reviewId=card?.dataset.banglaReviewCard,decision=button.dataset.banglaDecision;
   if(!card||!reviewId)return;
