@@ -1,0 +1,2163 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-31",
+  "sourceMapping": "data/chapterSubjects/bangla-completed-review/canonical-topic-mapping.json",
+  "canonicalDataset": "data/bcs_db/dataset/universal_admin_questions.json",
+  "sourceQuestionFile": "data/chapterSubjects/bangla-completed-review/questions.json",
+  "policy": "This is a manual-review queue only. Do not add any candidate to catalog.json until a human confirms the canonical question and topic relationship. No question or answer record is modified.",
+  "summary": {
+    "conflictingCandidates": 24,
+    "ambiguousSourceQuestions": 4,
+    "totalReviewItems": 28
+  },
+  "records": [
+    {
+      "reviewId": "conflict-1",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 1,
+        "topic": "1.1 · প্রাচীন যুগ (চর্যাপদ)",
+        "chapter": "1 · প্রাচীন ও মধ্যযুগের সাহিত্য",
+        "page": 7,
+        "questionAndOptions": "১. [৫০তম বিসিএস] ‘কাআ তরুবর পঞ্চ বি ডাল’ — পদটির রচয়িতা কে?\nক) লুইপা | খ) ভু সুকু পা | গ) শবরপা | ঘ) কাহ্নপা",
+        "options": {
+          "ক": "লুইপা",
+          "খ": "ভু সুকু পা",
+          "গ": "শবরপা",
+          "ঘ": "কাহ্নপা"
+        },
+        "answer": "ক",
+        "explanation": "\"কাআ তরুবর পঞ্চ বি ডাল / চঞ্চল চীএ পইঠা কাল\" চর্যাপদের প্রথম পদ; রচয়িতা লুইপা। অর্থ: দেহ গাছের মতো, তার পাঁচটি ডাল; চঞ্চল চিত্তে কাল প্রবেশ করে। সূত্র: বাংলা ভাষা ও সাহিত্য জিজ্ঞাসা (ড. সৌমিত্র শেখর); বাংলাপিডিয়া।",
+        "needsManualReview": false
+      },
+      "candidate": {
+        "id": "q_998c184a6372f4f92c89b09994d7ae748eb9cdd0eb4a4806c1d565b87ec34d91",
+        "status": "draft",
+        "question": "‘কাআ তরুবর পঞ্চ বি ডাল’ -পদটির রচয়িতা কে?",
+        "options": {
+          "A": "লুইপা",
+          "B": "ভুসুরুপা",
+          "C": "শবরপা",
+          "D": "কাহুপা"
+        },
+        "answer": "A",
+        "explanation": "চর্যাপদের প্রথম পদের রচয়িতা লুইপা। ১ম পদটি হলো- কাআ তরুবর পঞ্চ বি ডাল। চঞ্চল চীএ পইঠো কাল দিঢ় করিঅ মহাসুহ পরিমাণ। লুই ভণই গুরু পুচ্ছিঅ জাণ অর্থ: শ্রেষ্ঠ তরু এই শরীর, পাঁচটি তার ডাল। চঞ্চল চিত্তে কাল প্রবেশ করে। চিত্তকে দৃঢ় করে মহাসুখ পরিমাণ কর। লুই বলেন, গুরুকে শুধিয়ে জেনে নাও।",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "50th BCS",
+            "examSlug": "50th_bcs",
+            "questionNumber": 173,
+            "examDate": "2026-01-30",
+            "year": 2026,
+            "setCode": "ধরলা",
+            "totalMarks": 200,
+            "exam": {
+              "slug": "50th_bcs",
+              "title": "50th BCS",
+              "date": "2026-01-30",
+              "total_marks": 200,
+              "set_code": "ধরলা",
+              "total_questions": 200,
+              "actual_questions": 200
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "50th_bcs",
+          "sourceExamTitle": "50th BCS",
+          "sourceExamDate": "2026-01-30",
+          "sourceQuestionNumber": 173
+        }
+      },
+      "comparison": {
+        "optionsExact": false,
+        "answerExact": true,
+        "pdfAnswer": "A",
+        "canonicalAnswer": "A"
+      }
+    },
+    {
+      "reviewId": "conflict-2",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 2,
+        "topic": "1.1 · প্রাচীন যুগ (চর্যাপদ)",
+        "chapter": "1 · প্রাচীন ও মধ্যযুগের সাহিত্য",
+        "page": 8,
+        "questionAndOptions": "২. [৪৯তম বিশেষ (শিক্ষা) বিসিএস] চর্যাপদের খণ্ডিত পদগুলো তিব্বতি থেকে প্রাচীন বাংলায় রূপান্তর করেন—\nক) সুনীতিকু মার চট্টোপাধ্যায় | খ) হরপ্রসাদ শাস্ত্রী | গ) রাজেন্দ্রলাল মিত্র | ঘ) সুকু মার সেন",
+        "options": {
+          "ক": "সুনীতিকু মার চট্টোপাধ্যায়",
+          "খ": "হরপ্রসাদ শাস্ত্রী",
+          "গ": "রাজেন্দ্রলাল মিত্র",
+          "ঘ": "সুকু মার সেন"
+        },
+        "answer": "ঘ",
+        "explanation": "চর্যাপদের পুঁথিতে সাড়ে ছেচল্লিশটি পদ পাওয়া যায়; কয়েকটি পদ খণ্ডিত বা অনুপস্থিত। প্রবোধচন্দ্র বাগচী চর্যাপদের তিব্বতি অনুবাদ আবিষ্কার করেন (১৯৩৮) এবং সে অনুবাদ থেকে খণ্ডিত পদগুলো প্রাচীন বাংলায় রূপান্তর করেন ড. সুকু মার সেন। সূত্র: বাংলা ভাষা ও সাহিত্য জিজ্ঞাসা; বাংলা সাহিত্যের ইতিহাস (মাহবুবুল আলম)।",
+        "needsManualReview": false
+      },
+      "candidate": {
+        "id": "q_42b10225eed768f464d85e2f59844928b77ed6738d5e5bda61f771124dd2fd67",
+        "status": "draft",
+        "question": "চর্যাপদের খণ্ডিত পদগুলো তিব্বতি থেকে প্রাচীন বাংলায় রূপান্তর করেন-",
+        "options": {
+          "A": "সুনীতিকুমার চট্টোপাধ্যায়",
+          "B": "হরপ্রসাদ শাস্ত্রী",
+          "C": "রাজেন্দ্রলাল মিত্র",
+          "D": "সুকুমার সেন"
+        },
+        "answer": "B",
+        "explanation": "চর্যাপদের যে পদগুলো মূল পুঁথিতে খণ্ডিত বা অসম্পূর্ণ ছিল, সেগুলো তিব্বতি অনুবাদ থেকে প্রাচীন বাংলায় রূপান্তর বা পুনর্গঠন করেন সুনীতিকুমার চট্টোপাধ্যায়। হরপ্রসাদ শাস্ত্রী ১৯০৭ সালে নেপালের রাজদরবারের গ্রন্থাগার থেকে চর্যাপদের পুঁথি আবিষ্কার করেন এবং ১৯১৬ সালে 'হাজার বছরের পুরাণ বাঙ্গালা ভাষায় বৌদ্ধ গান ও দোঁহা' নামে তা প্রকাশ করেন। তবে, পুঁথির বেশ কিছু পদ (যেমন: ২৩ নং পদের শেষাংশ, ২৪, ২৫, ৪৮ নং পদ ইত্যাদি) ছিল খণ্ডিত বা মূল পুঁথিতে পাওয়া যায়নি। এই খণ্ডিত পদগুলো পূরণ করতে এবং পুঁথির মূল অর্থোদ্ধারে সহায়তা করতে ডক্টর সুনীতিকুমার চট্টোপাধ্যায় এবং ডক্টর প্রবোধচন্দ্র বাগচী তিব্বতি ভাষায় চর্যাপদের যে অনুবাদ পাওয়া গিয়েছিল, সেগুলোর সাহায্য নেন। বিশেষত, তিব্বতি অনুবাদ থেকে বাংলা পদগুলোর পাঠ পুনর্গঠনের কাজটি গুরুত্বপূর্ণভাবে সম্পন্ন করেন ডক্টর সুনীতিকুমার চট্টোপাধ্যায়।",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "49th BCS",
+            "examSlug": "49th_bcs",
+            "questionNumber": 88,
+            "examDate": "2025-10-10",
+            "year": 2025,
+            "setCode": "3",
+            "totalMarks": 100,
+            "exam": {
+              "slug": "49th_bcs",
+              "title": "49th BCS",
+              "date": "2025-10-10",
+              "total_marks": 100,
+              "set_code": "3",
+              "total_questions": 100,
+              "actual_questions": 100
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "49th_bcs",
+          "sourceExamTitle": "49th BCS",
+          "sourceExamDate": "2025-10-10",
+          "sourceQuestionNumber": 88
+        }
+      },
+      "comparison": {
+        "optionsExact": true,
+        "answerExact": false,
+        "pdfAnswer": "D",
+        "canonicalAnswer": "B"
+      }
+    },
+    {
+      "reviewId": "conflict-4",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 4,
+        "topic": "1.1 · প্রাচীন যুগ (চর্যাপদ)",
+        "chapter": "1 · প্রাচীন ও মধ্যযুগের সাহিত্য",
+        "page": 9,
+        "questionAndOptions": "৪. [৪৬তম বিসিএস] চর্যাপদের কবিরা ছিলেন—\nক) মহাযানী বৌদ্ধ | খ) বজ্রযানী বৌদ্ধ | গ) বাউল | ঘ) সহজযানী বৌদ্ধ",
+        "options": {
+          "ক": "মহাযানী বৌদ্ধ",
+          "খ": "বজ্রযানী বৌদ্ধ",
+          "গ": "বাউল",
+          "ঘ": "সহজযানী বৌদ্ধ"
+        },
+        "answer": "ঘ",
+        "explanation": "চর্যাপদের রচয়িতারা বৌদ্ধ সহজয়া (সহজযানী) সাধক; পদগুলোতে বৌদ্ধ সহজযান ধর্মমতের সাধনতত্ত্ব রূপকের আড়ালে বলা হয়েছে। সূত্র: বাংলাপিডিয়া।",
+        "needsManualReview": false
+      },
+      "candidate": {
+        "id": "q_82b27ab0f7145506b5d170ff0a98fe897a25d6f6d665f9681d30283da4d01a38",
+        "status": "draft",
+        "question": "চর্যাপদের কবিরা ছিলেন-",
+        "options": {
+          "A": "মহাঘানী বৌদ্ধ",
+          "B": "বজ্রঘানী বৌদ্ধ",
+          "C": "বাউল",
+          "D": "সহজঘানী বৌদ্ধ"
+        },
+        "answer": "D",
+        "explanation": "চর্যাপদ বাংলা সাহিত্যের প্রাচীনতম নিদর্শন। এর বিষয়বস্তু হলো বৌদ্ধ ধর্মমতের সাধন ভজনের তত্ত্বপ্রকাশ। এর কবিরা ছিলেন সহজঘানী বৌদ্ধ।",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "46th BCS",
+            "examSlug": "46th_bcs",
+            "questionNumber": 91,
+            "examDate": "2024-04-26",
+            "year": 2024,
+            "setCode": "কপোতাক্ষ",
+            "totalMarks": 200,
+            "exam": {
+              "slug": "46th_bcs",
+              "title": "46th BCS",
+              "date": "2024-04-26",
+              "total_marks": 200,
+              "set_code": "কপোতাক্ষ",
+              "total_questions": 200,
+              "actual_questions": 200
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "46th_bcs",
+          "sourceExamTitle": "46th BCS",
+          "sourceExamDate": "2024-04-26",
+          "sourceQuestionNumber": 91
+        }
+      },
+      "comparison": {
+        "optionsExact": false,
+        "answerExact": true,
+        "pdfAnswer": "D",
+        "canonicalAnswer": "D"
+      }
+    },
+    {
+      "reviewId": "conflict-6",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 6,
+        "topic": "1.1 · প্রাচীন যুগ (চর্যাপদ)",
+        "chapter": "1 · প্রাচীন ও মধ্যযুগের সাহিত্য",
+        "page": 10,
+        "questionAndOptions": "৬. [৪৫তম বিসিএস] ‘গীতি গোবিন্দ’ কাব্যের রচয়িতা জয়দেব কার সভাকবি ছিলেন?\nক) শশাঙ্ক দেবের | খ) লক্ষ্মণ সেনের | গ) যশোবর্মণের | ঘ) হর্ষবর্ধনের",
+        "options": {
+          "ক": "শশাঙ্ক দেবের",
+          "খ": "লক্ষ্মণ সেনের",
+          "গ": "যশোবর্মণের",
+          "ঘ": "হর্ষবর্ধনের"
+        },
+        "answer": "খ",
+        "explanation": "জয়দেব সেন বংশের রাজা লক্ষ্মণ সেনের সভাকবি ছিলেন। তাঁর \"গীত গোবিন্দ\" সংস্কৃ ত ভাষায় রচিত রাধাকৃ ষ্ণের প্রেমলীলা বিষয়ক কাব্য। সূত্র: লাল নীল দীপাবলি (হুমায়ুন আজাদ); বাংলাপিডিয়া।",
+        "needsManualReview": false
+      },
+      "candidate": {
+        "id": "q_3750f64a4924a03539cdaee5e2697a4b9ac9513d2832c48a3b90327348d93b0e",
+        "status": "draft",
+        "question": "‘গীতগোবিন্দ’ কাব্যের রচয়িতা জয়দেব কার সভাকবি ছিলেন?",
+        "options": {
+          "A": "শশাঙ্কদেবের",
+          "B": "লক্ষ্মণ সেনের",
+          "C": "যশোবর্মনের",
+          "D": "হর্ষবর্ধনের"
+        },
+        "answer": "B",
+        "explanation": "জয়দেব বৈষ্ণব পদাবলির আদি কবি এবং লক্ষ্মণ সেনের সভাকবি ছিলেন। জয়দেব বাঙালি কবি ছিলেন কিন্তু পদ রচনা করেছিলেন সংস্কৃত ভাষায়। এই জন্য তাকে পদাবলির সংস্কৃত ভাষার আদি কবি বলা হয়। তাঁর বিখ্যাত বৈষ্ণব পদাবলির কাব্য- ‘গীতগোবিন্দম্’। এটি বৈষ্ণব ধারার/ বৈষ্ণব পদাবলির প্রথম কাব্য।",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "45th BCS",
+            "examSlug": "45th_bcs",
+            "questionNumber": 52,
+            "examDate": "2023-05-19",
+            "year": 2023,
+            "setCode": "মনপুরা",
+            "totalMarks": 200,
+            "exam": {
+              "slug": "45th_bcs",
+              "title": "45th BCS",
+              "date": "2023-05-19",
+              "total_marks": 200,
+              "set_code": "মনপুরা",
+              "total_questions": 200,
+              "actual_questions": 200
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "45th_bcs",
+          "sourceExamTitle": "45th BCS",
+          "sourceExamDate": "2023-05-19",
+          "sourceQuestionNumber": 52
+        }
+      },
+      "comparison": {
+        "optionsExact": false,
+        "answerExact": true,
+        "pdfAnswer": "B",
+        "canonicalAnswer": "B"
+      }
+    },
+    {
+      "reviewId": "conflict-9",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 9,
+        "topic": "1.1 · প্রাচীন যুগ (চর্যাপদ)",
+        "chapter": "1 · প্রাচীন ও মধ্যযুগের সাহিত্য",
+        "page": 11,
+        "questionAndOptions": "৯. [৪২তম বিশেষ বিসিএস] কোন সাহিত্যকর্মে সান্ধ্যভাষার প্রয়োগ আছে?\nক) পদাবলী | খ) গীতি গোবিন্দ | গ) চযাপদ | ঘ) চৈতন্যজীবনী",
+        "options": {
+          "ক": "পদাবলী",
+          "খ": "গীতি গোবিন্দ",
+          "গ": "চযাপদ",
+          "ঘ": "চৈতন্যজীবনী"
+        },
+        "answer": "গ",
+        "explanation": "চর্যাপদের ভাষা কোথাও স্পষ্ট, কোথাও অস্পষ্ট; তাই হরপ্রসাদ শাস্ত্রী একে \"সিন্ধ্যাভাষা\" বা \"আলো-আঁধার ভাষা\" বলেছেন।",
+        "needsManualReview": false
+      },
+      "candidate": {
+        "id": "q_dd9b4baeb7951c73cda59de8b121f0334e32c4da55236e121bf4cd09e11214e1",
+        "status": "draft",
+        "question": "কোন সাহিত্যকর্মে সান্ধ্যভাষার প্রয়োগ আছে?",
+        "options": {
+          "A": "পদাবলী",
+          "B": "গীতগোবিন্দ",
+          "C": "চর্যাপদ",
+          "D": "চৈতন্যজীবনী"
+        },
+        "answer": "C",
+        "explanation": "বাংলা সাহিত্যের প্রাচীন কবিতা চর্যার পদগুলো সন্ধ্যা বা সান্ধ্য ভাষায় রচিত। যে ভাষা সুনির্দিষ্ট রূপ পায়নি, যে ভাষার অর্থও একাধিক অর্থাৎ আলো-আঁধারের মতো, সে ভাষাকে পণ্ডিতগণ সন্ধ্যা বা সান্ধ্য ভাষা বলেছেন।",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "42nd BCS",
+            "examSlug": "42nd_bcs",
+            "questionNumber": 91,
+            "examDate": "2021-02-26",
+            "year": 2021,
+            "setCode": "সুরমা",
+            "totalMarks": 100,
+            "exam": {
+              "slug": "42nd_bcs",
+              "title": "42nd BCS",
+              "date": "2021-02-26",
+              "total_marks": 100,
+              "set_code": "সুরমা",
+              "total_questions": 100,
+              "actual_questions": 100
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "42nd_bcs",
+          "sourceExamTitle": "42nd BCS",
+          "sourceExamDate": "2021-02-26",
+          "sourceQuestionNumber": 91
+        }
+      },
+      "comparison": {
+        "optionsExact": false,
+        "answerExact": true,
+        "pdfAnswer": "C",
+        "canonicalAnswer": "C"
+      }
+    },
+    {
+      "reviewId": "conflict-21",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 21,
+        "topic": "1.1 · প্রাচীন যুগ (চর্যাপদ)",
+        "chapter": "1 · প্রাচীন ও মধ্যযুগের সাহিত্য",
+        "page": 17,
+        "questionAndOptions": "২১. [৩০তম বিসিএস] বাংলা ভাষার আদি নিদর্শন চর্যাপদ আবিষ্কৃ ত হয় কত সালে?\nক) ২০০৭ সালে | খ) ১৯০৭ সালে | গ) ১৯১৬ সালে | ঘ) ১৯০৯ সালে",
+        "options": {
+          "ক": "২০০৭ সালে",
+          "খ": "১৯০৭ সালে",
+          "গ": "১৯১৬ সালে",
+          "ঘ": "১৯০৯ সালে"
+        },
+        "answer": "খ",
+        "explanation": "হরপ্রসাদ শাস্ত্রী ১৯০৭ সালে নেপালের রাজদরবারের গ্রন্থাগার থেকে এটি আবিষ্কার করেন। সূত্র: বাংলা ভাষা ও সাহিত্য জিজ্ঞাসা।",
+        "needsManualReview": false
+      },
+      "candidate": {
+        "id": "q_0a75287ea157a446909dc68ccc6c0af677fc6c5324971337b173c14944afc065",
+        "status": "draft",
+        "question": "বাংলা ভাষার আদি নিদর্শন চর্যাপদ আবিষ্কৃত হয় কত সালে?",
+        "options": {
+          "A": "২০০৭ সালে",
+          "B": "১৯০৭ সালে",
+          "C": "১৯০৯ সালে",
+          "D": "১৯১৬ সালে"
+        },
+        "answer": "B",
+        "explanation": "বাংলা ভাষার প্রাচীন যুগের একমাত্র নির্ভরযোগ্য নিদর্শন চর্যাপদ মহামহোপাধ্যায় হরপ্রসাদ শাস্ত্রী কর্তৃক ১৯০৭ সালে নেপালের রাজগ্রন্থাগার থেকে আবিষ্কৃত হয়। বৌদ্ধ সহজিয়াগণের রচিত চর্যাপদ ১৯১৬ সালে কলকাতার বঙ্গীয় সাহিত্য পরিষদ থেকে আধুনিক লিপিতে প্রকাশিত হয়। এর সম্পাদনা করেন হরপ্রসাদ শাস্ত্রী। চর্যার প্রাপ্ত পুঁথিতে ৫১টি গান ছিল; যার সাড়ে ৪৬টি পাওয়া গেছে।",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "30th BCS",
+            "examSlug": "30th_bcs",
+            "questionNumber": 1,
+            "examDate": "2010-07-30",
+            "year": 2010,
+            "setCode": "সুরমা",
+            "totalMarks": 100,
+            "exam": {
+              "slug": "30th_bcs",
+              "title": "30th BCS",
+              "date": "2010-07-30",
+              "total_marks": 100,
+              "set_code": "সুরমা",
+              "total_questions": 100,
+              "actual_questions": 100
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "30th_bcs",
+          "sourceExamTitle": "30th BCS",
+          "sourceExamDate": "2010-07-30",
+          "sourceQuestionNumber": 1
+        }
+      },
+      "comparison": {
+        "optionsExact": false,
+        "answerExact": true,
+        "pdfAnswer": "B",
+        "canonicalAnswer": "B"
+      }
+    },
+    {
+      "reviewId": "conflict-23",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 23,
+        "topic": "1.1 · প্রাচীন যুগ (চর্যাপদ)",
+        "chapter": "1 · প্রাচীন ও মধ্যযুগের সাহিত্য",
+        "page": 17,
+        "questionAndOptions": "২৩. [২৯তম বিসিএস] বাংলা সাহিত্যের আদি কবি কে?\nক) কাহ্নপা | খ) চণ্ডীদাস | গ) লুইপা | ঘ) ভু সুকু পা",
+        "options": {
+          "ক": "কাহ্নপা",
+          "খ": "চণ্ডীদাস",
+          "গ": "লুইপা",
+          "ঘ": "ভু সুকু পা"
+        },
+        "answer": "গ",
+        "explanation": "চর্যাপদের প্রথম পদটি লুইপার রচিত বলে তাঁকে বাংলা সাহিত্যের আদি কবি ধরা হয়। ড. মুহম্মদ শহীদুল্লাহর মতে প্রাচীনতম চর্যাকার শবরপা।",
+        "needsManualReview": false
+      },
+      "candidate": {
+        "id": "q_49286edf26fb18f2dba29f1ae2d6598053c9bc23edb5068157a8c792db353916",
+        "status": "draft",
+        "question": "বাংলা সাহিত্যের আদি কবি কে?",
+        "options": {
+          "A": "কাহ্নপা",
+          "B": "চেণ্ডনপা",
+          "C": "লুইপা",
+          "D": "ভূসুকুপা"
+        },
+        "answer": "C",
+        "explanation": "বাংলা সাহিত্যের প্রাচীন যুগের একমাত্র নির্ভরযোগ্য নিদর্শন চর্যাপদ। চর্যাপদে ২৩, মতান্তরে ২৪ জন কবি ছিলেন। চর্যাপদের পদসংখ্যা হলো ৫১টি। ড. হরপ্রসাদ শাস্ত্রী ১নং পদের পদকর্তা হিসেবে লুইপার নাম পান। তাই, তার মতে বাংলা সাহিত্যের আদি কবি লুইপা। কিন্তু ড. মুহম্মদ শহীদুল্লাহর মতে বাংলা সাহিত্যের আদি কবি হলো শবরপা।",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "29th BCS",
+            "examSlug": "29th_bcs",
+            "questionNumber": 2,
+            "examDate": "2009-08-14",
+            "year": 2009,
+            "setCode": "সুরমা",
+            "totalMarks": 100,
+            "exam": {
+              "slug": "29th_bcs",
+              "title": "29th BCS",
+              "date": "2009-08-14",
+              "total_marks": 100,
+              "set_code": "সুরমা",
+              "total_questions": 100,
+              "actual_questions": 100
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "29th_bcs",
+          "sourceExamTitle": "29th BCS",
+          "sourceExamDate": "2009-08-14",
+          "sourceQuestionNumber": 2
+        }
+      },
+      "comparison": {
+        "optionsExact": false,
+        "answerExact": true,
+        "pdfAnswer": "C",
+        "canonicalAnswer": "C"
+      }
+    },
+    {
+      "reviewId": "conflict-24",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 24,
+        "topic": "1.1 · প্রাচীন যুগ (চর্যাপদ)",
+        "chapter": "1 · প্রাচীন ও মধ্যযুগের সাহিত্য",
+        "page": 18,
+        "questionAndOptions": "২৪. [২৮তম বিসিএস] চর্যাপদ আবিষ্কৃ ত হয় কোথা থেকে?\nক) আরাকান রাজগ্রন্থাগার থেকে | খ) বাঁকু ড়ার এক গৃহস্থের গোয়াল ঘর থেকে | গ) নেপালের রাজগ্রন্থশালা থেকে | ঘ)\nসুদূর চীন দেশ থেকে",
+        "options": {
+          "ক": "আরাকান রাজগ্রন্থাগার থেকে",
+          "খ": "বাঁকু ড়ার এক গৃহস্থের গোয়াল ঘর থেকে",
+          "গ": "নেপালের রাজগ্রন্থশালা থেকে",
+          "ঘ": "সুদূর চীন দেশ থেকে"
+        },
+        "answer": "গ",
+        "explanation": "হরপ্রসাদ শাস্ত্রী ১৯০৭ সালে নেপালের রাজদরবারের গ্রন্থাগার থেকে এটি আবিষ্কার করেন। সূত্র: বাংলা ভাষা ও সাহিত্য জিজ্ঞাসা।",
+        "needsManualReview": false
+      },
+      "candidate": {
+        "id": "q_511ea7967fac4aa8e7613716b7273ac9c8c3328de2e7df2ed749c96f44ff9ca9",
+        "status": "draft",
+        "question": "চর্যাপদ আবিষ্কৃত হয় কোথা থেকে?",
+        "options": {
+          "A": "বাঁকুড়ার এক গৃহস্থের গোয়াল ঘর থেকে",
+          "B": "আরাকান রাজগ্রন্থাগার থেকে",
+          "C": "নেপালের রাজগ্রন্থশালা থেকে",
+          "D": "সুদূর চীন দেশ থেকে"
+        },
+        "answer": "C",
+        "explanation": "বাংলা সাহিত্যের প্রাচীন যুগের একমাত্র নিদর্শন ‘চর্যাপদ’। ‘চর্যাপদ’ হলো গানের সংকলন, যা রচনা করেন বৌদ্ধ সহজিয়াগণ। মহামহোপাধ্যায় হরপ্রসাদ শাস্ত্রী নেপালের রাজগ্রন্হশালা তথা নেপালের রয়েল লাইব্রেরি থেকে ১৯০৭ খ্রিষ্টাব্দে ‘চর্যাপদ’ আবিষ্কার করেন। অপরদিকে ১৯০৯ সালে বাঁকুড়ার এক গৃহস্থের গোয়াল ঘর থেকে ‘শ্রীকৃষ্ণকীর্তন’ কাব্য আবিষ্কার করেন বসন্তরঞ্জন রায় বিদ্বদ্বল্লভ।",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "28th BCS",
+            "examSlug": "28th_bcs",
+            "questionNumber": 1,
+            "examDate": "2008-11-28",
+            "year": 2008,
+            "setCode": "সুরমা",
+            "totalMarks": 100,
+            "exam": {
+              "slug": "28th_bcs",
+              "title": "28th BCS",
+              "date": "2008-11-28",
+              "total_marks": 100,
+              "set_code": "সুরমা",
+              "total_questions": 100,
+              "actual_questions": 100
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "28th_bcs",
+          "sourceExamTitle": "28th BCS",
+          "sourceExamDate": "2008-11-28",
+          "sourceQuestionNumber": 1
+        }
+      },
+      "comparison": {
+        "optionsExact": false,
+        "answerExact": true,
+        "pdfAnswer": "C",
+        "canonicalAnswer": "C"
+      }
+    },
+    {
+      "reviewId": "conflict-31",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 31,
+        "topic": "1.2 · মধ্যযুগ (শ্রীকৃষ্ণকীর্তন, পদাবলি, মঙ্গলকাব্য, অনুবাদ ও রোমান্টিক কাব্য, আরাকান রাজসভা)",
+        "chapter": "1 · প্রাচীন ও মধ্যযুগের সাহিত্য",
+        "page": 21,
+        "questionAndOptions": "৩১. [৪৭তম বিসিএস] কোন কাব্যে আলাওল ব্যক্তিগত জীবনের কথা লিখেছেন?\nক) পদ্মাবতী | খ) হপ্তপয়কর | গ) সিকান্দরনামা | ঘ) তোহফা",
+        "options": {
+          "ক": "পদ্মাবতী",
+          "খ": "হপ্তপয়কর",
+          "গ": "সিকান্দরনামা",
+          "ঘ": "তোহফা"
+        },
+        "answer": "ক",
+        "explanation": "আলাওল সপ্তদশ শতাব্দীর কবি ও আরাকান রাজসভার শ্রেষ্ঠ কবি। \"পদ্মাবতী\" কাব্যের আত্মপরিচয় অংশে তিনি নিজের জীবনের কথা লিখেছেন।",
+        "needsManualReview": false
+      },
+      "candidate": {
+        "id": "q_e28705f4eb285fba8434101c1f29670e172594808a1059ef40b4713a6fab4386",
+        "status": "draft",
+        "question": "কোন কাব্যে আলাওল ব্যক্তিগত জীবনের কথা লিখেছেন?",
+        "options": {
+          "A": "পদ্মাবতী",
+          "B": "হপ্তপয়কর",
+          "C": "সিকান্দরনামা",
+          "D": "তোহ্‌ফা"
+        },
+        "answer": "D",
+        "explanation": "আলাওল তাঁর 'তোহ্ফা' কাব্যের শেষাংশে নিজের ব্যক্তিগত জীবনের কথা, বংশ পরিচয় এবং সমসাময়িক নানা প্রতিকূল পরিস্থিতি (যুদ্ধবন্দি হওয়া, আরাকান রাজসভায় আশ্রয় লাভের অভিজ্ঞতা) বিস্তারিতভাবে বর্ণনা করেছেন। যদিও 'পদ্মাবতী'-সহ অন্যান্য কাব্যেও নিজের জীবনের কিছু ইঙ্গিত দিয়েছেন, তবে মূলত 'তোহ্ফা' কাব্যেই তাঁর ব্যক্তিগত জীবনের বিস্তারিত বিবরণ স্থান পেয়েছে। (সূত্র: sattacademy ৪৭তম বিসিএস উত্তরমালা)",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "47th BCS",
+            "examSlug": "47th_bcs",
+            "questionNumber": 27,
+            "examDate": "2025-09-19",
+            "year": 2025,
+            "setCode": "রক্তকমল",
+            "totalMarks": 200,
+            "exam": {
+              "slug": "47th_bcs",
+              "title": "47th BCS",
+              "date": "2025-09-19",
+              "total_marks": 200,
+              "set_code": "রক্তকমল",
+              "total_questions": 200,
+              "actual_questions": 200
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "47th_bcs",
+          "sourceExamTitle": "47th BCS",
+          "sourceExamDate": "2025-09-19",
+          "sourceQuestionNumber": 27
+        }
+      },
+      "comparison": {
+        "optionsExact": true,
+        "answerExact": false,
+        "pdfAnswer": "A",
+        "canonicalAnswer": "D"
+      }
+    },
+    {
+      "reviewId": "conflict-32",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 32,
+        "topic": "1.2 · মধ্যযুগ (শ্রীকৃষ্ণকীর্তন, পদাবলি, মঙ্গলকাব্য, অনুবাদ ও রোমান্টিক কাব্য, আরাকান রাজসভা)",
+        "chapter": "1 · প্রাচীন ও মধ্যযুগের সাহিত্য",
+        "page": 22,
+        "questionAndOptions": "৩২. [৪৬তম বিসিএস] ‘শূন্যপুরাণ’র রচয়িতা—\nক) রামাই পণ্ডিত | খ) হলায়ুধ মিশ্র | গ) কাহ্নপা | ঘ) কু ক্কু রীপা",
+        "options": {
+          "ক": "রামাই পণ্ডিত",
+          "খ": "হলায়ুধ মিশ্র",
+          "গ": "কাহ্নপা",
+          "ঘ": "কু ক্কু রীপা"
+        },
+        "answer": "ক",
+        "explanation": "\"শূন্যপুরাণ\" রামাই পণ্ডিত রচিত ধর্মপূজার শাস্ত্রগ্রন্থ; এর \"নিরঞ্জনের রুষ্মা\" অংশে মুসলমানদের রাজত্বের প্রবেশের বর্ণনা আছে।",
+        "needsManualReview": false
+      },
+      "candidate": {
+        "id": "q_5256a9ac4b03662091e9aa25d1d2c0efdbd3f18422c07bee3ce5c4ec186b1d16",
+        "status": "draft",
+        "question": "‘শূন্যপূরাণের’ রচয়িতা-",
+        "options": {
+          "A": "রামাই পন্ডিত",
+          "B": "হলায়ূধ মিশ্র",
+          "C": "কাহ্নপা",
+          "D": "কুক্কুরীপা"
+        },
+        "answer": "A",
+        "explanation": "ন্যপুরাণ বাংলা সাহিত্যের অন্ধকার যুগের সাহিত্য কর্ম। এর রচয়িতা রামাই পন্ডিত। এটি সদ্য পদ্য মিশ্রিত চম্পুকাব্য।",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "46th BCS",
+            "examSlug": "46th_bcs",
+            "questionNumber": 92,
+            "examDate": "2024-04-26",
+            "year": 2024,
+            "setCode": "কপোতাক্ষ",
+            "totalMarks": 200,
+            "exam": {
+              "slug": "46th_bcs",
+              "title": "46th BCS",
+              "date": "2024-04-26",
+              "total_marks": 200,
+              "set_code": "কপোতাক্ষ",
+              "total_questions": 200,
+              "actual_questions": 200
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "46th_bcs",
+          "sourceExamTitle": "46th BCS",
+          "sourceExamDate": "2024-04-26",
+          "sourceQuestionNumber": 92
+        }
+      },
+      "comparison": {
+        "optionsExact": false,
+        "answerExact": true,
+        "pdfAnswer": "A",
+        "canonicalAnswer": "A"
+      }
+    },
+    {
+      "reviewId": "conflict-33",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 33,
+        "topic": "1.2 · মধ্যযুগ (শ্রীকৃষ্ণকীর্তন, পদাবলি, মঙ্গলকাব্য, অনুবাদ ও রোমান্টিক কাব্য, আরাকান রাজসভা)",
+        "chapter": "1 · প্রাচীন ও মধ্যযুগের সাহিত্য",
+        "page": 22,
+        "questionAndOptions": "৩৩. [৪৬তম বিসিএস] বাংলা সাহিত্যের ইতিহাসে কাঁকিল্যা গ্রাম কেন উল্লেখযোগ্য?\nক) শ্রী চৈতন্য দেবের জন্মস্থান | খ) বড়ু চণ্ডীদাসের জন্মস্থান | গ) চর্যাপদের প্রাপ্তিস্থান | ঘ) শ্রীকৃ ষ্ণকীর্ত ন কাব্যের প্রাপ্তিস্থান",
+        "options": {
+          "ক": "শ্রী চৈতন্য দেবের জন্মস্থান",
+          "খ": "বড়ু চণ্ডীদাসের জন্মস্থান",
+          "গ": "চর্যাপদের প্রাপ্তিস্থান",
+          "ঘ": "শ্রীকৃ ষ্ণকীর্ত ন কাব্যের প্রাপ্তিস্থান"
+        },
+        "answer": "ঘ",
+        "explanation": "বসন্তরঞ্জন রায় বিদ্বদ্বল্লভ ১৯০৯ সালে বাঁকু ড়া জেলার কাঁকিল্যা গ্রামের দেবেন্দ্রনাথ মুখোপাধ্যায়ের গোয়ালঘর থেকে শ্রীকৃ ষ্ণকীর্ত নের পুঁথি উদ্ধার করেন।",
+        "needsManualReview": false
+      },
+      "candidate": {
+        "id": "q_38f8064a3d38245ac50d1f9868aee8feb704a846337aee2a73703fe639684b00",
+        "status": "draft",
+        "question": "বাংলা সাহিত্যের ইতিহাসে কাঁকিল্যা গ্রাম কেন উল্লেখযোগ্য?",
+        "options": {
+          "A": "শ্রীচৈতন্যদেবের জন্মস্থান",
+          "B": "বড়ু চণ্ডীদাসের জন্মস্থান",
+          "C": "চর্যাপদের প্রাপ্তিস্থান",
+          "D": "শ্রীকৃষ্ণকীর্ত্তন কাব্যের প্রাপ্তিস্থান"
+        },
+        "answer": "D",
+        "explanation": "শ্রীকৃষ্ণকীর্তন বাংলা সাহিত্যের মধ্য যুগের ১ম নিদর্শন এবং সর্বজন স্বীকৃত ও খাঁটি বাংলা ভাষায় রচিত প্রথম একক কাব্যগ্রন্হ। ১৯০৯ সালে বসন্তরঞ্জন রায় বিদ্বদ্বল্লভ পশ্চিমবঙ্গের বাঁকুড়া জেলার কাঁকিল্যা গ্রামের এক গৃহস্থ বাড়ির গোয়াল ঘর হতে এই গ্রন্হটি উদ্ধার করেন।",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "46th BCS",
+            "examSlug": "46th_bcs",
+            "questionNumber": 93,
+            "examDate": "2024-04-26",
+            "year": 2024,
+            "setCode": "কপোতাক্ষ",
+            "totalMarks": 200,
+            "exam": {
+              "slug": "46th_bcs",
+              "title": "46th BCS",
+              "date": "2024-04-26",
+              "total_marks": 200,
+              "set_code": "কপোতাক্ষ",
+              "total_questions": 200,
+              "actual_questions": 200
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "46th_bcs",
+          "sourceExamTitle": "46th BCS",
+          "sourceExamDate": "2024-04-26",
+          "sourceQuestionNumber": 93
+        }
+      },
+      "comparison": {
+        "optionsExact": false,
+        "answerExact": true,
+        "pdfAnswer": "D",
+        "canonicalAnswer": "D"
+      }
+    },
+    {
+      "reviewId": "conflict-39",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 39,
+        "topic": "1.2 · মধ্যযুগ (শ্রীকৃষ্ণকীর্তন, পদাবলি, মঙ্গলকাব্য, অনুবাদ ও রোমান্টিক কাব্য, আরাকান রাজসভা)",
+        "chapter": "1 · প্রাচীন ও মধ্যযুগের সাহিত্য",
+        "page": 25,
+        "questionAndOptions": "৩৯. [৪৪তম বিসিএস] ইসলাম ও সুফিমতের প্রভাবে ভারতবর্ষে ঘটেছিল—\nক) বর্ণবাদের পুনরুত্থান | খ) রাষ্ট্র বিপ্লব | গ) চিন্তা বিপ্লব | ঘ) অভিবাসন বিপ্লব",
+        "options": {
+          "ক": "বর্ণবাদের পুনরুত্থান",
+          "খ": "রাষ্ট্র বিপ্লব",
+          "গ": "চিন্তা বিপ্লব",
+          "ঘ": "অভিবাসন বিপ্লব"
+        },
+        "answer": "গ",
+        "explanation": "ইসলাম ও সুফিমতের সাম্য ও মানবতার বাণী ভারতবর্ষে চিন্তা বিপ্লব ঘটায়; এরই প্রভাবে ভক্তি আন্দোলন ও বাংলায় চৈতন্য দেবের বৈষ্ণব মতের বিকাশ ঘটে। BCS প্রশ্নব্যাংক — বাংলা (পৃষ্ঠা ০২৬–০৫০)",
+        "needsManualReview": false
+      },
+      "candidate": {
+        "id": "q_8464a901350df6bccfc580674893fb9868d3b7638660d6491c2bcf13f841e7f9",
+        "status": "draft",
+        "question": "ইসলাম ও সুফিমতের প্রভাবে ভারতবর্ষে ঘটেছিল-",
+        "options": {
+          "A": "বর্ণবাদদের পুনরুত্থান",
+          "B": "রাষ্ট্রবিপ্লব",
+          "C": "চিন্তাবিপ্লব",
+          "D": "অভিবাসন বিপ্লব"
+        },
+        "answer": "C",
+        "explanation": "এগার শতাব্দীতে ভারতীয় উপমহাদেশে ইসলামের আবির্ভাবের ফলে এ উপমহাদেশে মানুষের মধ্যে চিন্তাশক্তির ব্যাপক পরিবর্তন ঘটে। বিশেষ করে সুফি-মাশায়েখগণের ইসলাম প্রচারের ফলে নিম্নবর্গের হিন্দুসহ অন্যান্য ধর্মের মানুষের মধ্যে চিন্তশক্তির বিপ্লব ঘটে।",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "44th BCS",
+            "examSlug": "44th_bcs",
+            "questionNumber": 34,
+            "examDate": "2022-05-27",
+            "year": 2022,
+            "setCode": "হেমন্ত",
+            "totalMarks": 200,
+            "exam": {
+              "slug": "44th_bcs",
+              "title": "44th BCS",
+              "date": "2022-05-27",
+              "total_marks": 200,
+              "set_code": "হেমন্ত",
+              "total_questions": 200,
+              "actual_questions": 200
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "44th_bcs",
+          "sourceExamTitle": "44th BCS",
+          "sourceExamDate": "2022-05-27",
+          "sourceQuestionNumber": 34
+        }
+      },
+      "comparison": {
+        "optionsExact": false,
+        "answerExact": true,
+        "pdfAnswer": "C",
+        "canonicalAnswer": "C"
+      }
+    },
+    {
+      "reviewId": "conflict-435",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 435,
+        "topic": "4.1 · পত্রিকা ও সম্পাদক",
+        "chapter": "4 · সাহিত্য বিবিধ (৪.১–৪.৪)",
+        "page": 233,
+        "questionAndOptions": "৪৩৫. নিম্নের কোন পত্রিকাটির প্রকাশনা উপলক্ষ্যে রবীন্দ্রনাথ ঠাকু র আশীর্বাণী পাঠিয়েছিলেন?\n[৪৪তম বিসিএস]\n   ●   ক) সবুজপত্র\n   ●   খ) শনিবারের চিঠি\n   ●   গ) কল্লোল\n   ●   ঘ) ধূমকেতু",
+        "options": {
+          "ক": "সবুজপত্র",
+          "খ": "শনিবারের চিঠি",
+          "গ": "কল্লোল",
+          "ঘ": "ধূমকেতু ● উত্তর: ঘ ● ব্যাখ্যা: নজরুল সম্পাদিত অর্ধসাপ্তাহিক \"ধূমকেতু \" (১৯২২) প্রকাশ উপলক্ষে রবীন্দ্রনাথ আশীর্বাণী পাঠান: \"আয় চলে আয় রে ধূমকেতু , আঁধারে বাঁধ অগ্নিসেতু ...\" সূত্র: বাংলা ভাষা ও সাহিত্য জিজ্ঞাসা (ড. সৌমিত্র শেখর); বাংলাপিডিয়া"
+        },
+        "answer": "ঘ",
+        "explanation": "নজরুল সম্পাদিত অর্ধসাপ্তাহিক \"ধূমকেতু \" (১৯২২) প্রকাশ উপলক্ষে রবীন্দ্রনাথ আশীর্বাণী পাঠান: \"আয় চলে আয় রে ধূমকেতু , আঁধারে বাঁধ অগ্নিসেতু ...\" সূত্র: বাংলা ভাষা ও সাহিত্য জিজ্ঞাসা (ড. সৌমিত্র শেখর); বাংলাপিডিয়া",
+        "needsManualReview": false
+      },
+      "candidate": {
+        "id": "q_b9b796815ca4113005211f22a9a8f855a170a0d76f08f2ac4d7fcbf2d10ea69d",
+        "status": "draft",
+        "question": "নিম্নের কোন পত্রিকাটির প্রকাশনা উপলক্ষ্যে রবীন্দ্রনাথ ঠাকুর আশীর্বাণী পাঠিয়েছিলেন?",
+        "options": {
+          "A": "সবুজপত্র",
+          "B": "শনিবারের চিঠি",
+          "C": "কল্লোল",
+          "D": "ধূমকেতু"
+        },
+        "answer": "D",
+        "explanation": "ধূমকেতু কাজী নজরুল ইসলাম সম্পাদিত একটি অর্ধ-সাপ্তাহিক পত্রিকা, যা ১৩২৯ বঙ্গাব্দের ২৬ শ্রাবণ (১৯২২ সালের ১১ আগস্ট) প্রথম প্রকাশিত হয়। পত্রিকাটি শুরুতে ফুলস্কেপ কাগজের চার পৃষ্ঠায় মুদ্রিত হতো এবং পরে আট পৃষ্ঠায় মুদ্রিত হতো। পত্রিকাটির সর্বশেষ সংস্করণ ১৯২৩ সালের মার্চ মাসে প্রকাশিত হয়েছিল। এর প্রথম সংখ্যায় নজরুলের কবিতা ‘ধূমকেতু’ প্রকাশিত হয়। এই পত্রিকাকে আশীর্বাদ করে রবীন্দ্রনাথ ঠাকুর লিখেছিলেন, “কাজী নজরুল ইসলাম কল্যাণীয়েষু, আয় চলে আয়রে ধূমকেতু। আঁধারে বাঁধ অগ্নিসেতু, দুর্দিনের এই দুর্গশিরে উড়িয়ে দে তোর বিজয় কেতন।” পত্রিকার প্রথম পাতার শীর্ষে এই বাণী লিখা থাকতো।",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "44th BCS",
+            "examSlug": "44th_bcs",
+            "questionNumber": 157,
+            "examDate": "2022-05-27",
+            "year": 2022,
+            "setCode": "হেমন্ত",
+            "totalMarks": 200,
+            "exam": {
+              "slug": "44th_bcs",
+              "title": "44th BCS",
+              "date": "2022-05-27",
+              "total_marks": 200,
+              "set_code": "হেমন্ত",
+              "total_questions": 200,
+              "actual_questions": 200
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "44th_bcs",
+          "sourceExamTitle": "44th BCS",
+          "sourceExamDate": "2022-05-27",
+          "sourceQuestionNumber": 157
+        }
+      },
+      "comparison": {
+        "optionsExact": false,
+        "answerExact": true,
+        "pdfAnswer": "D",
+        "canonicalAnswer": "D"
+      }
+    },
+    {
+      "reviewId": "conflict-447",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 447,
+        "topic": "4.1 · পত্রিকা ও সম্পাদক",
+        "chapter": "4 · সাহিত্য বিবিধ (৪.১–৪.৪)",
+        "page": 239,
+        "questionAndOptions": "৪৪৭. বাংলা সাহিত্যের অন্যতম বিশিষ্ট পত্রিকা 'কল্লোল' কত সালে প্রথম প্রকাশিত হয়?\n[৩৩তম বিসিএস]\n   ●   ক) ১৯২৩ সালে\n   ●   খ) ১৯২৪ সালে\n   ●   গ) ১৯২৫ সালে\n   ●   ঘ) ১৯২৭ সালে",
+        "options": {
+          "ক": "১৯২৩ সালে",
+          "খ": "১৯২৪ সালে",
+          "গ": "১৯২৫ সালে",
+          "ঘ": "১৯২৭ সালে ● উত্তর: ক ● ব্যাখ্যা: \"কল্লোল\" (১৯২৩) আধুনিক বাংলা সাহিত্য আন্দোলনের পত্রিকা; প্রথম সম্পাদক দীনেশরঞ্জন দাশ। এ পত্রিকাকে ঘিরে রবীন্দ্র-প্রভাবমুক্ত \"কল্লোল যুগ\"-এর লেখকগোষ্ঠী গড়ে ওঠে: বুদ্ধদেব বসু, অচিন্ত্যকু মার সেনগুপ্ত, প্রেমেন্দ্র মিত্র।"
+        },
+        "answer": "ক",
+        "explanation": "\"কল্লোল\" (১৯২৩) আধুনিক বাংলা সাহিত্য আন্দোলনের পত্রিকা; প্রথম সম্পাদক দীনেশরঞ্জন দাশ। এ পত্রিকাকে ঘিরে রবীন্দ্র-প্রভাবমুক্ত \"কল্লোল যুগ\"-এর লেখকগোষ্ঠী গড়ে ওঠে: বুদ্ধদেব বসু, অচিন্ত্যকু মার সেনগুপ্ত, প্রেমেন্দ্র মিত্র।",
+        "needsManualReview": false
+      },
+      "candidate": {
+        "id": "q_1fe6f914f90c8c8722a922be1606ac7200110853ea408ab9a87f3c66cf853bf9",
+        "status": "draft",
+        "question": "বাংলা সাহিত্যের অন্যতম বিশিষ্ট পত্রিকা ‘কল্লোল’ কত সালে প্রথম প্রকাশিত হয়?",
+        "options": {
+          "A": "১৯২৩ সালে",
+          "B": "১৯২৪ সালে",
+          "C": "১৯২৫ সালে",
+          "D": "১৯২৭ সালে"
+        },
+        "answer": "A",
+        "explanation": "বাংলা সাহিত্যের অন্যতম বিশিষ্ট পত্রিকা ‘কল্লোল’ ১৯২৩ সালে প্রথম প্রকাশিত হয়। ‘কল্লোল’ পত্রিকার সম্পাদক ছিলেন দীনেশরঞ্জন দাশ। পত্রিকাটি সাত বছর (১৯২৩-১৯৩০) চলমান থাকার পর বন্ধ হয়ে যায়।",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "33rd BCS",
+            "examSlug": "33rd_bcs",
+            "questionNumber": 14,
+            "examDate": "2012-06-01",
+            "year": 2012,
+            "setCode": "সুরমা",
+            "totalMarks": 100,
+            "exam": {
+              "slug": "33rd_bcs",
+              "title": "33rd BCS",
+              "date": "2012-06-01",
+              "total_marks": 100,
+              "set_code": "সুরমা",
+              "total_questions": 100,
+              "actual_questions": 100
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "33rd_bcs",
+          "sourceExamTitle": "33rd BCS",
+          "sourceExamDate": "2012-06-01",
+          "sourceQuestionNumber": 14
+        }
+      },
+      "comparison": {
+        "optionsExact": false,
+        "answerExact": true,
+        "pdfAnswer": "A",
+        "canonicalAnswer": "A"
+      }
+    },
+    {
+      "reviewId": "conflict-473",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 473,
+        "topic": "4.2 · ছদ্মনাম ও উপাধি",
+        "chapter": "4 · সাহিত্য বিবিধ (৪.১–৪.৪)",
+        "page": 251,
+        "questionAndOptions": "৪৭৩. [৩৪তম বিসিএস] ‘ভানুসিংহ ঠাকু র’ কার ছদ্মনাম?\nক) দীনবন্ধু মিত্র | খ) রবীন্দ্রনাথ ঠাকু র | গ) প্রমথ চৌধুরী | ঘ) জীবনানন্দ দাশ",
+        "options": {
+          "ক": "দীনবন্ধু মিত্র",
+          "খ": "রবীন্দ্রনাথ ঠাকু র",
+          "গ": "প্রমথ চৌধুরী",
+          "ঘ": "জীবনানন্দ দাশ"
+        },
+        "answer": "খ",
+        "explanation": "\"ভানুসিংহ ঠাকু র\" রবীন্দ্রনাথ ঠাকু রের ছদ্মনাম; এ নামে তিনি \"ভানুসিংহ ঠাকু রের পদাবলী\" লেখেন।",
+        "needsManualReview": false
+      },
+      "candidate": {
+        "id": "q_7a93b343bf9ce05b56f35e0e49b951ec1843c9a7d8b3d8b7c3a475a0aa2d81cc",
+        "status": "draft",
+        "question": "‘ভানুসিংহ ঠাকুর’ কার ছদ্মনাম?",
+        "options": {
+          "A": "দীনবন্ধু মিত্র",
+          "B": "রবীন্দ্রনাথ ঠাকুর",
+          "C": "প্রমথ চৌধুরী",
+          "D": "জীবনানন্দ দাস"
+        },
+        "answer": "B",
+        "explanation": "রবীন্দ্রনাথ ঠাকুরের ছদ্মনাম ‘ভানুসিংহ ঠাকুর’। রবীন্দ্রনাথ ঠাকুর এ ছদ্মনামে ‘ভানুসিংহ ঠাকুরের পদাবলী’ রচনা করেন। প্রমথ চৌধুরীর ছদ্মনাম ‘বীরবল’। জীবনানন্দ দাসের ছদ্মনাম রূপসী বাংলার কবি।",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "34th BCS",
+            "examSlug": "34th_bcs",
+            "questionNumber": 14,
+            "examDate": "2013-05-24",
+            "year": 2013,
+            "setCode": "সুরমা",
+            "totalMarks": 100,
+            "exam": {
+              "slug": "34th_bcs",
+              "title": "34th BCS",
+              "date": "2013-05-24",
+              "total_marks": 100,
+              "set_code": "সুরমা",
+              "total_questions": 100,
+              "actual_questions": 100
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "34th_bcs",
+          "sourceExamTitle": "34th BCS",
+          "sourceExamDate": "2013-05-24",
+          "sourceQuestionNumber": 14
+        }
+      },
+      "comparison": {
+        "optionsExact": false,
+        "answerExact": true,
+        "pdfAnswer": "B",
+        "canonicalAnswer": "B"
+      }
+    },
+    {
+      "reviewId": "conflict-482",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 482,
+        "topic": "4.2 · ছদ্মনাম ও উপাধি",
+        "chapter": "4 · সাহিত্য বিবিধ (৪.১–৪.৪)",
+        "page": 255,
+        "questionAndOptions": "৪৮২. [১১তম বিসিএস] বাংলা গীতিকবিতায় ভোরের পাখি কে?\nক) বিহারীলাল চক্রবর্তী | খ) প্যারীচাঁদ মিত্র | গ) ঈশ্বরচন্দ্র বিদ্যাসাগর | ঘ) শরৎচন্দ্র চট্টোপাধ্যায়",
+        "options": {
+          "ক": "বিহারীলাল চক্রবর্তী",
+          "খ": "প্যারীচাঁদ মিত্র",
+          "গ": "ঈশ্বরচন্দ্র বিদ্যাসাগর",
+          "ঘ": "শরৎচন্দ্র চট্টোপাধ্যায়"
+        },
+        "answer": "ক",
+        "explanation": "বিহারীলাল চক্রবর্তী আধুনিক বাংলা গীতিকবিতার প্রবর্ত ক; রবীন্দ্রনাথ তাঁকে \"ভোরের পাখি\" বলেছেন। কাব্য: সারদামঙ্গল, সাধের আসন, বঙ্গসুন্দরী। টপিক ৪.৩ · পঙ্ক্তি ও উদ্ধৃ তি (প্রশ্ন ৪৮৩–৫১৪)",
+        "needsManualReview": false
+      },
+      "candidate": {
+        "id": "q_dcce33c7e593c1220236237897c073798e80a19d933852554ce911283e1fd8e3",
+        "status": "draft",
+        "question": "বাংলা গীতি কবিতায় ভোরের পাখি কে?",
+        "options": {
+          "A": "বিহারীলাল চক্রবর্তী",
+          "B": "প্যারীচাঁদ মিত্র",
+          "C": "ঈশ্বরচন্দ্র বিদ্যাসাগর",
+          "D": "শরৎচন্দ্র চট্রোপাধ্যায়"
+        },
+        "answer": "A",
+        "explanation": "বিহারীলাল চক্রবর্তী বাংলা গীতিকবিতার জনক। বাংলা সাহিত্যের আধুনিক যুগের প্রথম দিকে সফল গীতিকবিতা রচনার জন্য বিশ্বকবি রবীন্দ্রনাথ ঠাকুর বিহারীলাল চক্রবর্তীকে ‘ভোরের পাখি’ উপাধি দেন। তার প্রকাশিত কাব্যগ্রন্হ হলো- স্বপ্নদর্শন, সঙ্গীত শতক (১৮৬২), বঙ্গসুন্দরী (১৮৭০), নিসর্গ সন্দর্শন (১৮৭০), বন্ধুবিয়োগ (১৮৭০), প্রেম প্রবাহিনী ও সারদামঙ্গল।",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "11st BCS",
+            "examSlug": "11st_bcs",
+            "questionNumber": 7,
+            "examDate": "1991-10-17",
+            "year": 1991,
+            "setCode": "পদ্মা",
+            "totalMarks": 100,
+            "exam": {
+              "slug": "11st_bcs",
+              "title": "11st BCS",
+              "date": "1991-10-17",
+              "total_marks": 100,
+              "set_code": "পদ্মা",
+              "total_questions": 100,
+              "actual_questions": 100
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "11st_bcs",
+          "sourceExamTitle": "11st BCS",
+          "sourceExamDate": "1991-10-17",
+          "sourceQuestionNumber": 7
+        }
+      },
+      "comparison": {
+        "optionsExact": false,
+        "answerExact": true,
+        "pdfAnswer": "A",
+        "canonicalAnswer": "A"
+      }
+    },
+    {
+      "reviewId": "conflict-493",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 493,
+        "topic": "4.3 · পঙক্তি ও উদ্ধৃতি",
+        "chapter": "4 · সাহিত্য বিবিধ (৪.১–৪.৪)",
+        "page": 260,
+        "questionAndOptions": "৪৯৩. [৩৭তম বিসিএস] ‘ধর্ম সাধারণ লোকের সংস্কৃ তি, আর সংস্কৃ তি শিক্ষিত মার্জিত লোকের ধর্ম।’ — কে বলেছেন?\nক) মোতাহের হোসেন চৌধুরী | খ) রামেন্দ্রসুন্দর ত্রিবেদী | গ) প্রমথ চৌধুরী | ঘ) কাজী আবদুল ওদুদ",
+        "options": {
+          "ক": "মোতাহের হোসেন চৌধুরী",
+          "খ": "রামেন্দ্রসুন্দর ত্রিবেদী",
+          "গ": "প্রমথ চৌধুরী",
+          "ঘ": "কাজী আবদুল ওদুদ"
+        },
+        "answer": "ক",
+        "explanation": "উক্তিটি মোতাহের হোসেন চৌধুরীর \"সংস্কৃ তি কথা\" প্রবন্ধের প্রথম বাক্য।",
+        "needsManualReview": false
+      },
+      "candidate": {
+        "id": "q_091ad2231f51d34d199969c2f12ac5ebb835da5e70896ff4a45a534f81b82add",
+        "status": "draft",
+        "question": "‘ধর্ম সাধারণ লোকের সংস্কৃতি, আর সংস্কৃতি শিক্ষিত মার্জিত লোকের ধর্ম।’ – কে বলেছেন?",
+        "options": {
+          "A": "মোতাহের হোসেন চৌধুরী",
+          "B": "রামেন্দ্রসুন্দর ত্রিবেদী",
+          "C": "প্রথম চৌধুরী",
+          "D": "কাজী আব্দুল ওদুদ"
+        },
+        "answer": "A",
+        "explanation": "ঢাকার মুসলিম সাহিত্য সমাজের ‘বুদ্ধির মুক্তি আন্দোলনের’ সাথে ঘনিষ্ঠভাবে জড়িত ছিলেন শিক্ষাবিদ ও লেখক মোতাহের হোসেন চৌধুরী। ‘সংস্কৃতি- কথা’, ‘সুখ’ ও ‘সভ্যতা’ তার বিখ্যাত তিনটি গ্রন্থ। গ্রন্থ তিনটি তাঁর মৃত্যুর পর প্রকাশিত হয়। ‘সভ্যতা’ গ্রন্থটি ক্লাইভ বেলের ‘The Civilization’ গ্রন্থের অনুবাদ এবং ‘সুখ’ বার্ট্রান্ড রাসেলের ‘The Conquest of Happiness’ গ্রন্থের অনুবাদ।",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "37th BCS",
+            "examSlug": "37th_bcs",
+            "questionNumber": 25,
+            "examDate": "2016-09-30",
+            "year": 2016,
+            "setCode": "চিত্রা",
+            "totalMarks": 200,
+            "exam": {
+              "slug": "37th_bcs",
+              "title": "37th BCS",
+              "date": "2016-09-30",
+              "total_marks": 200,
+              "set_code": "চিত্রা",
+              "total_questions": 200,
+              "actual_questions": 200
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "37th_bcs",
+          "sourceExamTitle": "37th BCS",
+          "sourceExamDate": "2016-09-30",
+          "sourceQuestionNumber": 25
+        }
+      },
+      "comparison": {
+        "optionsExact": false,
+        "answerExact": true,
+        "pdfAnswer": "A",
+        "canonicalAnswer": "A"
+      }
+    },
+    {
+      "reviewId": "conflict-506",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 506,
+        "topic": "4.3 · পঙক্তি ও উদ্ধৃতি",
+        "chapter": "4 · সাহিত্য বিবিধ (৪.১–৪.৪)",
+        "page": 267,
+        "questionAndOptions": "৫০৬. [১৫তম বিসিএস] ‘সুন্দর হে, দাও দাও সুন্দর জীবন। হউক দূর অকল্যাণ সকল অশোভন।’ — চরণ দুটি কার লেখা?\nক) কাজী নজরুল ইসলাম | খ) রবীন্দ্রনাথ ঠাকু র | গ) গোলাম মোস্তফা | ঘ) শেখ ফজলল করিম",
+        "options": {
+          "ক": "কাজী নজরুল ইসলাম",
+          "খ": "রবীন্দ্রনাথ ঠাকু র",
+          "গ": "গোলাম মোস্তফা",
+          "ঘ": "শেখ ফজলল করিম"
+        },
+        "answer": "ক",
+        "explanation": "চরণ দুটি কাজী নজরুল ইসলামের গানের (নজরুলগীতি); সুন্দর ও কল্যাণময় জীবনের প্রার্থনা।",
+        "needsManualReview": false
+      },
+      "candidate": {
+        "id": "q_62de74e0aecf93c7d72c1759a6b79180d4269bd35e3527e91d49fc6e718d583f",
+        "status": "draft",
+        "question": "‘সুন্দর হে, দাও দাও সুন্দর জীবন। হউক দূর অকল্যাণ সকল অশোভন।’ - চরণ দুটি কার লেখা?",
+        "options": {
+          "A": "কাজী নজরুল ইসলাম",
+          "B": "রবীন্দ্রনাথ ঠাকুর",
+          "C": "গোলাম মোস্তফা",
+          "D": "শেখ ফজলল করিম"
+        },
+        "answer": "D",
+        "explanation": "হিন্দু-মুসলমানের সম্প্রীতিতে বিশ্বাসী লেখক হিসেবে পরিচিত শেখ ফজলল করিমের (১৮৮২-১৯৩৬) ‘পরিত্রাণ কাব্য’ কবিতার চরণ এটি।",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "15th BCS",
+            "examSlug": "15th_bcs",
+            "questionNumber": 1,
+            "examDate": "1993-01-01",
+            "year": 1993,
+            "setCode": "শাপলা",
+            "totalMarks": 100,
+            "exam": {
+              "slug": "15th_bcs",
+              "title": "15th BCS",
+              "date": "1993-01-01",
+              "total_marks": 100,
+              "set_code": "শাপলা",
+              "total_questions": 100,
+              "actual_questions": 100
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "15th_bcs",
+          "sourceExamTitle": "15th BCS",
+          "sourceExamDate": "1993-01-01",
+          "sourceQuestionNumber": 1
+        }
+      },
+      "comparison": {
+        "optionsExact": true,
+        "answerExact": false,
+        "pdfAnswer": "A",
+        "canonicalAnswer": "D"
+      }
+    },
+    {
+      "reviewId": "conflict-517",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 517,
+        "topic": "4.4 · বিবিধ (সাহিত্যের ইতিহাস গ্রন্থ, সাহিত্যের রূপ, প্রতিষ্ঠান, পুরস্কার)",
+        "chapter": "4 · সাহিত্য বিবিধ (৪.১–৪.৪)",
+        "page": 272,
+        "questionAndOptions": "৫১৭. [৪৭তম বিসিএস] সাহিত্যের রূপ ও রীতির বিচারে কোন গ্রন্থটি ব্যতিক্রম?\nক) বাংলার কাব্য | খ) দিবারাত্রির কাব্য | গ) শেষের কবিতা | ঘ) নদী ও নারী",
+        "options": {
+          "ক": "বাংলার কাব্য",
+          "খ": "দিবারাত্রির কাব্য",
+          "গ": "শেষের কবিতা",
+          "ঘ": "নদী ও নারী"
+        },
+        "answer": "ক",
+        "explanation": "\"বাংলার কাব্য\" হুমায়ুন কবিরের সাহিত্য-সমালোচনামূলক প্রবন্ধগ্রন্থ। দিবারাত্রির কাব্য (মানিক বন্দ্যোপাধ্যায়),",
+        "needsManualReview": false
+      },
+      "candidate": {
+        "id": "q_0fbaaf325659efabbbe0ad32cbbfd6594d916fea7d6dac12df4f1ce6ef85af08",
+        "status": "draft",
+        "question": "সাহিত্যের রূপ ও রীতির বিচারে কোন গ্রন্থটি ব্যতিক্রম?",
+        "options": {
+          "A": "বাংলা কাব্য",
+          "B": "দিবারাত্রির কাব্য",
+          "C": "শেষের কবিতা",
+          "D": "নদী ও নারী"
+        },
+        "answer": "A",
+        "explanation": "সাহিত্যের রূপ বলতে বুঝায় নাটক, উপন্যাস, কবিতা, গল্প ইত্যাদি। রীতি বলতে বুঝায় ছন্দ, অলংকার প্রভৃতি। বাংলা কাব্যগ্রন্হে সাহিত্যের রূপ ও রীতির ব্যাখ্যা আছে।",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "47th BCS",
+            "examSlug": "47th_bcs",
+            "questionNumber": 18,
+            "examDate": "2025-09-19",
+            "year": 2025,
+            "setCode": "রক্তকমল",
+            "totalMarks": 200,
+            "exam": {
+              "slug": "47th_bcs",
+              "title": "47th BCS",
+              "date": "2025-09-19",
+              "total_marks": 200,
+              "set_code": "রক্তকমল",
+              "total_questions": 200,
+              "actual_questions": 200
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "47th_bcs",
+          "sourceExamTitle": "47th BCS",
+          "sourceExamDate": "2025-09-19",
+          "sourceQuestionNumber": 18
+        }
+      },
+      "comparison": {
+        "optionsExact": false,
+        "answerExact": true,
+        "pdfAnswer": "A",
+        "canonicalAnswer": "A"
+      }
+    },
+    {
+      "reviewId": "conflict-521",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 521,
+        "topic": "4.4 · বিবিধ (সাহিত্যের ইতিহাস গ্রন্থ, সাহিত্যের রূপ, প্রতিষ্ঠান, পুরস্কার)",
+        "chapter": "4 · সাহিত্য বিবিধ (৪.১–৪.৪)",
+        "page": 274,
+        "questionAndOptions": "৫২১. [৪৪তম, ৩৬তম বিসিএস] কোনটি উপন্যাস নয়?\nক) দিবারাত্রির কাব্য | খ) শেষের কবিতা | গ) পল্লী-সমাজ | ঘ) কবিতার কথা",
+        "options": {
+          "ক": "দিবারাত্রির কাব্য",
+          "খ": "শেষের কবিতা",
+          "গ": "পল্লী-সমাজ",
+          "ঘ": "কবিতার কথা"
+        },
+        "answer": "ঘ",
+        "explanation": "\"কবিতার কথা\" জীবনানন্দ দাশের প্রবন্ধগ্রন্থ; নামে \"কথা\" থাকলেও উপন্যাস নয়। এর বিখ্যাত বাক্য: \"সকলেই কবি নয়, কেউ কেউ কবি।\" সূত্র: বাংলা ভাষা ও সাহিত্য জিজ্ঞাসা (ড. সৌমিত্র শেখর); বাংলাপিডিয়া।",
+        "needsManualReview": false
+      },
+      "candidate": {
+        "id": "q_5c1eac3da698bbda35bfe00206e87f84a526ae8f6f0e437a8c06f2ca02deb29d",
+        "status": "draft",
+        "question": "কোনটি উপন্যাস নয়?",
+        "options": {
+          "A": "দিবারাত্রির কাব্য",
+          "B": "হাঁসুলী বাঁকের উপকথা",
+          "C": "কবিতার কথা",
+          "D": "পথের পাঁচালী"
+        },
+        "answer": "C",
+        "explanation": "কল্লোল যুগের অন্যতম প্রধান কবি ও সাহিত্যিক জীবনানন্দ দাশ রচিত ‘কবিতার কথা’ একটি প্রবন্ধ গ্রন্হ। এই গ্রন্থটি শুরু হয়েছে একটি বিখ্যাত উক্তি দিয়ে- “সকলেই কবি নয়। কেউ কেউ কবি।” ‘দিবারাত্রির কাব্য’, ‘হাঁসুলী বাঁকের উপকথা’ ও ‘পথের পাঁচালী’ যথাক্রমে বাংলা উপন্যাসের তিন বন্দ্যোপাধ্যায়-মানিক বন্দ্যোপাধ্যায়, তারাশঙ্কর বন্দ্যোপাধ্যায় ও বিভূতিভূষণ বন্দ্যোপাধ্যায় রচিত উপন্যাস।",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "36th BCS",
+            "examSlug": "36th_bcs",
+            "questionNumber": 20,
+            "examDate": "2016-01-08",
+            "year": 2016,
+            "setCode": "দোলনচাঁপা",
+            "totalMarks": 200,
+            "exam": {
+              "slug": "36th_bcs",
+              "title": "36th BCS",
+              "date": "2016-01-08",
+              "total_marks": 200,
+              "set_code": "দোলনচাঁপা",
+              "total_questions": 200,
+              "actual_questions": 200
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "36th_bcs",
+          "sourceExamTitle": "36th BCS",
+          "sourceExamDate": "2016-01-08",
+          "sourceQuestionNumber": 20
+        }
+      },
+      "comparison": {
+        "optionsExact": false,
+        "answerExact": false,
+        "pdfAnswer": "D",
+        "canonicalAnswer": "C"
+      }
+    },
+    {
+      "reviewId": "conflict-526",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 526,
+        "topic": "4.4 · বিবিধ (সাহিত্যের ইতিহাস গ্রন্থ, সাহিত্যের রূপ, প্রতিষ্ঠান, পুরস্কার)",
+        "chapter": "4 · সাহিত্য বিবিধ (৪.১–৪.৪)",
+        "page": 277,
+        "questionAndOptions": "৫২৬. [৩৯তম বিশেষ বিসিএস] স্বাধীনতা পদকপ্রাপ্ত ব্যক্তিত্ব হলেন—\nক) যতীন সরকার | খ) সৈয়দ আলী আহসান | গ) সৈয়দ শামসুল হক | ঘ) শামসুর রাহমান",
+        "options": {
+          "ক": "যতীন সরকার",
+          "খ": "সৈয়দ আলী আহসান",
+          "গ": "সৈয়দ শামসুল হক",
+          "ঘ": "শামসুর রাহমান"
+        },
+        "answer": "প্রশ্নটি সমস্যাযুক্ত",
+        "explanation": "★ অপশনের চারজনই স্বাধীনতা পুরস্কার পেয়েছেন: সৈয়দ আলী আহসান (১৯৮৭), শামসুর রাহমান (১৯৯১), সৈয়দ শামসুল হক (২০০০) ও যতীন সরকার (২০১০)। তাই নির্দিষ্ট একটি উত্তর বেছে নেওয়া যায় না।",
+        "needsManualReview": true
+      },
+      "candidate": {
+        "id": "q_6ae0fb91b4a78183892f696df82209147ab9dcae2ae0a0db4552a7d579ad09f5",
+        "status": "draft",
+        "question": "স্বাধীনতা পদক প্রাপ্ত ব্যক্তিত্ব হলেন-",
+        "options": {
+          "A": "সতীন সরকার",
+          "B": "সৈয়দ আলী আহসান",
+          "C": "সৈয়দ শামসুল হক",
+          "D": "শামসুর রাহমান"
+        },
+        "answer": "B",
+        "explanation": "যতীন সরকার (২০১০), সৈয়দ শামসুল হক (২০০০), শামসুর রাহমান (১৯৯১) ও সৈয়দ আলী আহসান (১৯৮৭) — চারজনই স্বাধীনতা পদক প্রাপ্ত। ফলে একাধিক সঠিক উত্তর; বিড়ালিয় নোট: 'অপশনে সঠিক উত্তর নেই'। প্রশ্নটি ত্রুটিপূর্ণ, ফাঁকা রাখা হয়েছে।",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "39th BCS",
+            "examSlug": "39th_bcs",
+            "questionNumber": 99,
+            "examDate": "2018-08-03",
+            "year": 2018,
+            "setCode": "সুরমা",
+            "totalMarks": 100,
+            "exam": {
+              "slug": "39th_bcs",
+              "title": "39th BCS",
+              "date": "2018-08-03",
+              "total_marks": 100,
+              "set_code": "সুরমা",
+              "total_questions": 100,
+              "actual_questions": 100
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "39th_bcs",
+          "sourceExamTitle": "39th BCS",
+          "sourceExamDate": "2018-08-03",
+          "sourceQuestionNumber": 99
+        }
+      },
+      "comparison": {
+        "optionsExact": false,
+        "answerExact": false,
+        "pdfAnswer": null,
+        "canonicalAnswer": "B"
+      }
+    },
+    {
+      "reviewId": "conflict-536",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 536,
+        "topic": "4.4 · বিবিধ (সাহিত্যের ইতিহাস গ্রন্থ, সাহিত্যের রূপ, প্রতিষ্ঠান, পুরস্কার)",
+        "chapter": "4 · সাহিত্য বিবিধ (৪.১–৪.৪)",
+        "page": 281,
+        "questionAndOptions": "৫৩৬. [৩০তম বিসিএস] ‘পাহাড়তলী’ গ্রামে জন্মগ্রহণ করেন—\nক) মুকু ন্দরাম চক্রবর্তী | খ) সৈয়দ শামসুল হক | গ) শামসুর রাহমান | ঘ) সেলিম আল দীন",
+        "options": {
+          "ক": "মুকু ন্দরাম চক্রবর্তী",
+          "খ": "সৈয়দ শামসুল হক",
+          "গ": "শামসুর রাহমান",
+          "ঘ": "সেলিম আল দীন"
+        },
+        "answer": "প্রশ্নটি সমস্যাযুক্ত",
+        "explanation": "★ অপশনের কেউই \"পাহাড়তলী\" নামের গ্রামে জন্মাননি। শামসুর রাহমানের পৈতৃ ক বাড়ি নরসিংদীর রায়পুরার পাড়াতলী গ্রামে, তবে তাঁর জন্ম ঢাকার মাহুতটু লীতে। মুকু ন্দরাম চক্রবর্তী র জন্ম বর্ধমানের দামুন্যা গ্রামে।",
+        "needsManualReview": true
+      },
+      "candidate": {
+        "id": "q_50a8de309d02ab6fe3f233ef9e117714a55c6d74d8556083f56f38b08ffe1cab",
+        "status": "draft",
+        "question": "‘পাহাড়তলী’ গ্রামে জন্মগ্রহণ করেন-",
+        "options": {
+          "A": "মুকুন্দরাম চক্রবর্তী",
+          "B": "সৈয়দ শামসুল হক",
+          "C": "শামসুর রাহমান",
+          "D": "সেলিম আলদীন"
+        },
+        "answer": "C",
+        "explanation": "কবিকঙ্কণ মুকুন্দরাম চক্রবর্তীর জন্ম বর্ধমান জেলার দামুন্যা গ্রামে আনুমানিক ১৫৪০ সালে। সৈয়দ শামসুল হক ১৯৩৬ সালের ২৭ ডিসেম্বর কুড়িগ্রামে জন্মগ্রহণ করেন। শামসুর রাহমানের জন্ম ১৯২৯ সালের ২৪ অক্টোবর মাতুলালয় পুরনো ঢাকার মাহুতটুলিতে। তার পৈতৃক নিবাস নরসিংদী জেলার রায়পুরার পাড়াতলী গ্রামে। নাট্যকার সেলিম আলদীন জন্মগ্রহণ করেন ১৮ নভেম্বর, ১৯৪৮ সালে ফেনী জেলার সেনেরখীল গ্রামে। [LLM] বিতর্কিত: কঠোরভাবে চারজনের কেউই ‘পাহাড়তলী’তে জন্মগ্রহণ করেননি—শামসুর রাহমানের জন্ম ঢাকার মাহুতটুলিতে, পৈতৃক নিবাস নরসিংদীর পাড়াতলী (নামের মিল থেকেই বিভ্রান্তি)। biddabari ৩০তম: ‘অপশনে সঠিক উত্তর নেই’, তবে সর্বাধিক গ্রহণযোগ্য উত্তর অপশন ‘গ’ (শামসুর রাহমান); kgc-এর সংকলনে ৪র্থ অপশন ‘উপরের কোনটি সঠিক নয়’ দেখানো হয়েছে। পরীক্ষাকালীন প্রচলিত উত্তর অনুসারে C বসানো হয়েছে।",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "30th BCS",
+            "examSlug": "30th_bcs",
+            "questionNumber": 19,
+            "examDate": "2010-07-30",
+            "year": 2010,
+            "setCode": "সুরমা",
+            "totalMarks": 100,
+            "exam": {
+              "slug": "30th_bcs",
+              "title": "30th BCS",
+              "date": "2010-07-30",
+              "total_marks": 100,
+              "set_code": "সুরমা",
+              "total_questions": 100,
+              "actual_questions": 100
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "30th_bcs",
+          "sourceExamTitle": "30th BCS",
+          "sourceExamDate": "2010-07-30",
+          "sourceQuestionNumber": 19
+        }
+      },
+      "comparison": {
+        "optionsExact": true,
+        "answerExact": false,
+        "pdfAnswer": null,
+        "canonicalAnswer": "C"
+      }
+    },
+    {
+      "reviewId": "conflict-540",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 540,
+        "topic": "4.4 · বিবিধ (সাহিত্যের ইতিহাস গ্রন্থ, সাহিত্যের রূপ, প্রতিষ্ঠান, পুরস্কার)",
+        "chapter": "4 · সাহিত্য বিবিধ (৪.১–৪.৪)",
+        "page": 283,
+        "questionAndOptions": "৫৪০. [২৭তম বিসিএস] বাংলা সাহিত্যের প্রথম ইতিহাস গ্রন্থ কোনটি?\nক) বাঙ্গালা সাহিত্যের ইতিহাস | খ) বঙ্গভাষা ও সাহিত্য | গ) বাংলা সাহিত্যের রূপরেখা | ঘ) বাংলা সাহিত্যের কথা",
+        "options": {
+          "ক": "বাঙ্গালা সাহিত্যের ইতিহাস",
+          "খ": "বঙ্গভাষা ও সাহিত্য",
+          "গ": "বাংলা সাহিত্যের রূপরেখা",
+          "ঘ": "বাংলা সাহিত্যের কথা"
+        },
+        "answer": "খ",
+        "explanation": "বাংলা সাহিত্যের ইতিহাস নিয়ে প্রথম পূর্ণাঙ্গ গ্রন্থ দীনেশচন্দ্র সেনের \"বঙ্গভাষা ও সাহিত্য\" (১৮৯৬)। তাঁর অন্য গ্রন্থ: বঙ্গসাহিত্য পরিচয়, বৃহৎ বঙ্গ।",
+        "needsManualReview": false
+      },
+      "candidate": {
+        "id": "q_18c6cad57cc8108819ad82d8951debd22844103cbc3fce733726e7c20f8e42f8",
+        "status": "draft",
+        "question": "বাংলা সাহিত্যের প্রথম ইতিহাস গ্রন্থ কোনটি?",
+        "options": {
+          "A": "বাঙ্গালা সাহিত্যের ইতিহাস",
+          "B": "বঙ্গভাষা ও সাহিত্য",
+          "C": "বাংলা সাহিত্যের কথা",
+          "D": "বাংলা সাহিত্যের রূপরেখা"
+        },
+        "answer": "B",
+        "explanation": "",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "27th BCS",
+            "examSlug": "27th_bcs",
+            "questionNumber": 10,
+            "examDate": "2005-11-18",
+            "year": 2005,
+            "setCode": "সুরমা",
+            "totalMarks": 100,
+            "exam": {
+              "slug": "27th_bcs",
+              "title": "27th BCS",
+              "date": "2005-11-18",
+              "total_marks": 100,
+              "set_code": "সুরমা",
+              "total_questions": 100,
+              "actual_questions": 100
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "27th_bcs",
+          "sourceExamTitle": "27th BCS",
+          "sourceExamDate": "2005-11-18",
+          "sourceQuestionNumber": 10
+        }
+      },
+      "comparison": {
+        "optionsExact": false,
+        "answerExact": true,
+        "pdfAnswer": "B",
+        "canonicalAnswer": "B"
+      }
+    },
+    {
+      "reviewId": "conflict-567",
+      "reviewStatus": "pending_human",
+      "reason": "question_text_match_but_options_or_answer_conflict",
+      "source": {
+        "questionNumber": 567,
+        "topic": "5.1 · ধ্বনি ও বর্ণ (উচ্চারণ, ধ্বনি পরিবর্তন, যুক্তবর্ণ, অক্ষর)",
+        "chapter": "5 · ধ্বনি, বর্ণ ও বানান (৫.১–৫.৪)",
+        "page": 297,
+        "questionAndOptions": "৫৬৭. [৪৯তম বিশেষ (শিক্ষা) বিসিএস] ধ্বনি ও বর্ণের পার্থক্য কোথায়?\nক) লেখার ধরনে | খ) উচ্চারণের বিশিষ্টতায় | গ) সংখ্যাগত পরিমাণে | ঘ) ইন্দ্রিয়গ্রাহ্যে",
+        "options": {
+          "ক": "লেখার ধরনে",
+          "খ": "উচ্চারণের বিশিষ্টতায়",
+          "গ": "সংখ্যাগত পরিমাণে",
+          "ঘ": "ইন্দ্রিয়গ্রাহ্যে"
+        },
+        "answer": "ঘ",
+        "explanation": "ধ্বনি উচ্চারণ করা হয় ও কানে শোনা যায় (শ্রুতিগ্রাহ্য); বর্ণ ধ্বনির লিখিত প্রতীক, যা চোখে দেখা যায় (দৃষ্টিগ্রাহ্য)।",
+        "needsManualReview": false
+      },
+      "candidate": {
+        "id": "q_8d85c6f7d00a61ec54b55b983cff8a783dbec0ef862034834bf0b897d737a335",
+        "status": "draft",
+        "question": "ধ্বনি ও বর্ণের পার্থক্য কোথায়?",
+        "options": {
+          "A": "লেখার ধরনে",
+          "B": "উচ্চারণের বিশিষ্টতায়",
+          "C": "সংখ্যাগত পরিমানে",
+          "D": "ইন্দ্রিয় গ্রাহ্যে"
+        },
+        "answer": "B",
+        "explanation": "ধ্বনি ও বর্ণের পার্থক্য: ‘ধ্বনি’ (Sound) এবং ‘বর্ণ’ (Letter/Phonogram) এর মধ্যে প্রধান পার্থক্যটি তাদের রূপ বা অস্তিত্বের ধরনের ওপর নির্ভর করে, যা ইন্দ্রিয়ের মাধ্যমে বোঝা যায়।",
+        "examHistory": [
+          {
+            "institutionId": null,
+            "institutionName": null,
+            "examName": "49th BCS",
+            "examSlug": "49th_bcs",
+            "questionNumber": 87,
+            "examDate": "2025-10-10",
+            "year": 2025,
+            "setCode": "3",
+            "totalMarks": 100,
+            "exam": {
+              "slug": "49th_bcs",
+              "title": "49th BCS",
+              "date": "2025-10-10",
+              "total_marks": 100,
+              "set_code": "3",
+              "total_questions": 100,
+              "actual_questions": 100
+            }
+          }
+        ],
+        "sourceMetadata": {
+          "sourceSubjectId": 1,
+          "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+          "sourceSubjectEn": "Bangla Language & Literature",
+          "sourceExamSlug": "49th_bcs",
+          "sourceExamTitle": "49th BCS",
+          "sourceExamDate": "2025-10-10",
+          "sourceQuestionNumber": 87
+        }
+      },
+      "comparison": {
+        "optionsExact": false,
+        "answerExact": false,
+        "pdfAnswer": "D",
+        "canonicalAnswer": "B"
+      }
+    },
+    {
+      "reviewId": "ambiguous-537",
+      "reviewStatus": "pending_human",
+      "reason": "multiple_canonical_candidates_for_same_question_text",
+      "source": {
+        "questionNumber": 537,
+        "topic": "4.4 · বিবিধ (সাহিত্যের ইতিহাস গ্রন্থ, সাহিত্যের রূপ, প্রতিষ্ঠান, পুরস্কার)",
+        "chapter": "4 · সাহিত্য বিবিধ (৪.১–৪.৪)",
+        "page": 281,
+        "questionAndOptions": "৫৩৭. [২৯তম বিসিএস] বাংলা একাডেমি কোন বছর প্রতিষ্ঠিত হয়?\nক) ১৯৫৫ খ্রি. | খ) ১৩৫৫ বঙ্গাব্দে | গ) ১৯৫২ খ্রি. | ঘ) ১৩৫২ বঙ্গাব্দে",
+        "options": {
+          "ক": "১৯৫৫ খ্রি.",
+          "খ": "১৩৫৫ বঙ্গাব্দে",
+          "গ": "১৯৫২ খ্রি.",
+          "ঘ": "১৩৫২ বঙ্গাব্দে"
+        },
+        "answer": "ক",
+        "explanation": "বাংলা একাডেমি ১৯৫৫ সালের ৩ ডিসেম্বর ঢাকার বর্ধমান হাউসে প্রতিষ্ঠিত হয়; ভাষা আন্দোলনের ফসল হিসেবে। প্রথম পরিচালক ড. মুহম্মদ এনামুল হক।",
+        "needsManualReview": false
+      },
+      "candidates": [
+        {
+          "id": "q_76616ec971baa1eee4c39548ee63c1defe48ba789a3e88ffbf7079c5e1422757",
+          "status": "draft",
+          "question": "বাংলা একাডেমি কোন বছর প্রতিষ্ঠিত হয়?",
+          "options": {
+            "A": "১৯৫৫ খ্রিষ্টাব্দে",
+            "B": "১৩৫৫ বঙ্গাব্দে",
+            "C": "১৯৫২ খ্রিষ্টাব্দে",
+            "D": "১৩৫২ বঙ্গাব্দে"
+          },
+          "answer": "A",
+          "explanation": "বাংলা ভাষা সংক্রান্ত সর্ববৃহৎ গবেষণা প্রতিষ্ঠান বাংলা একাডেমি ১৯৫৫ সালের ৩ ডিসেম্বর (১৩৬২ বঙ্গাব্দের ১৭ অগ্রহায়ণ) ঢাকার বর্ধমান হাউজে প্রতিষ্ঠিত হয়।",
+          "examHistory": [
+            {
+              "institutionId": null,
+              "institutionName": null,
+              "examName": "16th BCS",
+              "examSlug": "16th_bcs",
+              "questionNumber": 96,
+              "examDate": "1994-01-01",
+              "year": 1994,
+              "setCode": "শাপলা",
+              "totalMarks": 100,
+              "exam": {
+                "slug": "16th_bcs",
+                "title": "16th BCS",
+                "date": "1994-01-01",
+                "total_marks": 100,
+                "set_code": "শাপলা",
+                "total_questions": 100,
+                "actual_questions": 100
+              }
+            }
+          ],
+          "sourceMetadata": {
+            "sourceSubjectId": 1,
+            "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+            "sourceSubjectEn": "Bangla Language & Literature",
+            "sourceExamSlug": "16th_bcs",
+            "sourceExamTitle": "16th BCS",
+            "sourceExamDate": "1994-01-01",
+            "sourceQuestionNumber": 96
+          }
+        },
+        {
+          "id": "q_36d04ec51f4ffd026fb2536c351e08b9fa53e5cfaa2f2847edaea7f8ceff105d",
+          "status": "draft",
+          "question": "বাংলা একাডেমি কোন বছর প্রতিষ্ঠিত হয়?",
+          "options": {
+            "A": "১৯৫৫ খ্রি.",
+            "B": "১৩৫৫ বঙ্গাব্দ",
+            "C": "১৯৫২ খ্রি.",
+            "D": "১৩৫২ বঙ্গাব্দ"
+          },
+          "answer": "A",
+          "explanation": "বাংলা ভাষা ও সাহিত্যের চর্চা, গবেষণা, প্রচার ও প্রসারের লক্ষ্যে বাংলাদেশের জাতীয় প্রতিষ্ঠান বাংলা একাডেমি ৩ ডিসেম্বর, ১৯৫৫ সালে প্রতিষ্ঠিত হয় তৎকালীন পূর্ববাংলার মুখ্যমন্ত্রীর সরকারি বাসভবন বর্ধমান হাউসে। বাংলা একাডেমির প্রথম পরিচালক ড. মুহম্মদ এনামুল হক এবং প্রথম মহাপরিচালক ড. মাযহারুল ইসলাম। ১৯৬০ সাল থেকে কবিতা, শিক্ষা ও গবেষণার জন্য বাংলা একাডেমী পুরস্কার প্রদান করা হয়।",
+          "examHistory": [
+            {
+              "institutionId": null,
+              "institutionName": null,
+              "examName": "29th BCS",
+              "examSlug": "29th_bcs",
+              "questionNumber": 18,
+              "examDate": "2009-08-14",
+              "year": 2009,
+              "setCode": "সুরমা",
+              "totalMarks": 100,
+              "exam": {
+                "slug": "29th_bcs",
+                "title": "29th BCS",
+                "date": "2009-08-14",
+                "total_marks": 100,
+                "set_code": "সুরমা",
+                "total_questions": 100,
+                "actual_questions": 100
+              }
+            }
+          ],
+          "sourceMetadata": {
+            "sourceSubjectId": 1,
+            "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+            "sourceSubjectEn": "Bangla Language & Literature",
+            "sourceExamSlug": "29th_bcs",
+            "sourceExamTitle": "29th BCS",
+            "sourceExamDate": "2009-08-14",
+            "sourceQuestionNumber": 18
+          }
+        }
+      ]
+    },
+    {
+      "reviewId": "ambiguous-548",
+      "reviewStatus": "pending_human",
+      "reason": "multiple_canonical_candidates_for_same_question_text",
+      "source": {
+        "questionNumber": 548,
+        "topic": "4.4 · বিবিধ (সাহিত্যের ইতিহাস গ্রন্থ, সাহিত্যের রূপ, প্রতিষ্ঠান, পুরস্কার)",
+        "chapter": "4 · সাহিত্য বিবিধ (৪.১–৪.৪)",
+        "page": 287,
+        "questionAndOptions": "৫৪৮. [২৪তম বিসিএস] কোনটা ঠিক?\nক) সাজন বাদিয়ার ঘাট (উপন্যাস) | খ) কাঁদো নদী কাঁদো (কাব্য) | গ) বহিপীর (নাটক) | ঘ) মহাশ্মশান (নাটক)",
+        "options": {
+          "ক": "সাজন বাদিয়ার ঘাট (উপন্যাস)",
+          "খ": "কাঁদো নদী কাঁদো (কাব্য)",
+          "গ": "বহিপীর (নাটক)",
+          "ঘ": "মহাশ্মশান (নাটক)"
+        },
+        "answer": "গ",
+        "explanation": "\"বহিপীর\" সৈয়দ ওয়ালীউল্লাহর নাটক।",
+        "needsManualReview": false
+      },
+      "candidates": [
+        {
+          "id": "q_6690a991efe6ca9184181bf148aee86355788cfa44eb945ddadbce0837127d4f",
+          "status": "draft",
+          "question": "কোনটি ঠিক?",
+          "options": {
+            "A": "গোরা (নাট্যগ্রন্থ)",
+            "B": "বিদ্রোহী (কাব্যগ্রন্থ)",
+            "C": "পথের দাবী (উপন্যাস)",
+            "D": "একাত্তরের দিনগুলি (উপন্যাস)"
+          },
+          "answer": "C",
+          "explanation": "‘পথের দাবী’ ১৯২৬ সালে প্রকাশিত কথাসাহিত্যিক শরৎচন্দ্র চট্টোপাধ্যায়ের রাজনৈতিক পটভূমিতে রচিত উপন্যাস। ‘গোরা’ ১৯১০ সালে প্রকাশিত কবিগুরু রবীন্দ্রনাথ ঠাকুরের ১৯০৫ সালের বঙ্গভঙ্গের প্রেক্ষাপটে রচিত উপন্যাস। 'বিদ্রোহী' ১৯২১ সালে সাপ্তাহিক ‘বিজলী’র ২২ পৌষ (১৩২৮) সংখ্যায় প্রকাশিত কাজী নজরুল ইসলামের একটি কবিতা, যার রচনা তাকে ‘বিদ্রোহী’ খ্যাতি এনে দেয়। ‘একাত্তরের দিনগুলো’ শহীদ জননী জাহানারা ইমামের (১৯২৯-১৯৯৪ খ্রি.) ১৯৮৬ সালে প্রকাশিত মুক্তিযুদ্ধের ওপর স্মৃতিচারণমূলক গ্রন্থ।",
+          "examHistory": [
+            {
+              "institutionId": null,
+              "institutionName": null,
+              "examName": "22nd BCS",
+              "examSlug": "22nd_bcs",
+              "questionNumber": 55,
+              "examDate": "2001-02-02",
+              "year": 2001,
+              "setCode": "চামেলী",
+              "totalMarks": 100,
+              "exam": {
+                "slug": "22nd_bcs",
+                "title": "22nd BCS",
+                "date": "2001-02-02",
+                "total_marks": 100,
+                "set_code": "চামেলী",
+                "total_questions": 100,
+                "actual_questions": 100
+              }
+            }
+          ],
+          "sourceMetadata": {
+            "sourceSubjectId": 1,
+            "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+            "sourceSubjectEn": "Bangla Language & Literature",
+            "sourceExamSlug": "22nd_bcs",
+            "sourceExamTitle": "22nd BCS",
+            "sourceExamDate": "2001-02-02",
+            "sourceQuestionNumber": 55
+          }
+        },
+        {
+          "id": "q_f880d47faf13b646a51c7fc500d4cfb06c9a1c2ec62b52e75c35e45863fbba22",
+          "status": "draft",
+          "question": "কোনটা ঠিক?",
+          "options": {
+            "A": "সোজন বাদিয়ার ঘাট (উপন্যাস)",
+            "B": "কাঁদো নদী কাঁদো (কাব্য)",
+            "C": "বহিপীর (নাটক)",
+            "D": "মহাশ্মশান (নাটক)"
+          },
+          "answer": "C",
+          "explanation": "",
+          "examHistory": [
+            {
+              "institutionId": null,
+              "institutionName": null,
+              "examName": "24th BCS",
+              "examSlug": "24th_bcs",
+              "questionNumber": 11,
+              "examDate": "2003-08-08",
+              "year": 2003,
+              "setCode": "পদ্ম",
+              "totalMarks": 100,
+              "exam": {
+                "slug": "24th_bcs",
+                "title": "24th BCS",
+                "date": "2003-08-08",
+                "total_marks": 100,
+                "set_code": "পদ্ম",
+                "total_questions": 100,
+                "actual_questions": 100
+              }
+            }
+          ],
+          "sourceMetadata": {
+            "sourceSubjectId": 1,
+            "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+            "sourceSubjectEn": "Bangla Language & Literature",
+            "sourceExamSlug": "24th_bcs",
+            "sourceExamTitle": "24th BCS",
+            "sourceExamDate": "2003-08-08",
+            "sourceQuestionNumber": 11
+          }
+        }
+      ]
+    },
+    {
+      "reviewId": "ambiguous-554",
+      "reviewStatus": "pending_human",
+      "reason": "multiple_canonical_candidates_for_same_question_text",
+      "source": {
+        "questionNumber": 554,
+        "topic": "4.4 · বিবিধ (সাহিত্যের ইতিহাস গ্রন্থ, সাহিত্যের রূপ, প্রতিষ্ঠান, পুরস্কার)",
+        "chapter": "4 · সাহিত্য বিবিধ (৪.১–৪.৪)",
+        "page": 290,
+        "questionAndOptions": "৫৫৪. [২২তম বিসিএস] কোনটি ঠিক?\nক) গোরা (নাট্যগ্রন্থ) | খ) বিদ্রোহী (কাব্যগ্রন্থ) | গ) পথের দাবী (উপন্যাস) | ঘ) একাত্তরের দিনগুলি (উপন্যাস)",
+        "options": {
+          "ক": "গোরা (নাট্যগ্রন্থ)",
+          "খ": "বিদ্রোহী (কাব্যগ্রন্থ)",
+          "গ": "পথের দাবী (উপন্যাস)",
+          "ঘ": "একাত্তরের দিনগুলি (উপন্যাস)"
+        },
+        "answer": "গ",
+        "explanation": "\"পথের দাবী\" শরৎচন্দ্র চট্টোপাধ্যায়ের রাজনৈতিক উপন্যাস (১৯২৬)।",
+        "needsManualReview": false
+      },
+      "candidates": [
+        {
+          "id": "q_6690a991efe6ca9184181bf148aee86355788cfa44eb945ddadbce0837127d4f",
+          "status": "draft",
+          "question": "কোনটি ঠিক?",
+          "options": {
+            "A": "গোরা (নাট্যগ্রন্থ)",
+            "B": "বিদ্রোহী (কাব্যগ্রন্থ)",
+            "C": "পথের দাবী (উপন্যাস)",
+            "D": "একাত্তরের দিনগুলি (উপন্যাস)"
+          },
+          "answer": "C",
+          "explanation": "‘পথের দাবী’ ১৯২৬ সালে প্রকাশিত কথাসাহিত্যিক শরৎচন্দ্র চট্টোপাধ্যায়ের রাজনৈতিক পটভূমিতে রচিত উপন্যাস। ‘গোরা’ ১৯১০ সালে প্রকাশিত কবিগুরু রবীন্দ্রনাথ ঠাকুরের ১৯০৫ সালের বঙ্গভঙ্গের প্রেক্ষাপটে রচিত উপন্যাস। 'বিদ্রোহী' ১৯২১ সালে সাপ্তাহিক ‘বিজলী’র ২২ পৌষ (১৩২৮) সংখ্যায় প্রকাশিত কাজী নজরুল ইসলামের একটি কবিতা, যার রচনা তাকে ‘বিদ্রোহী’ খ্যাতি এনে দেয়। ‘একাত্তরের দিনগুলো’ শহীদ জননী জাহানারা ইমামের (১৯২৯-১৯৯৪ খ্রি.) ১৯৮৬ সালে প্রকাশিত মুক্তিযুদ্ধের ওপর স্মৃতিচারণমূলক গ্রন্থ।",
+          "examHistory": [
+            {
+              "institutionId": null,
+              "institutionName": null,
+              "examName": "22nd BCS",
+              "examSlug": "22nd_bcs",
+              "questionNumber": 55,
+              "examDate": "2001-02-02",
+              "year": 2001,
+              "setCode": "চামেলী",
+              "totalMarks": 100,
+              "exam": {
+                "slug": "22nd_bcs",
+                "title": "22nd BCS",
+                "date": "2001-02-02",
+                "total_marks": 100,
+                "set_code": "চামেলী",
+                "total_questions": 100,
+                "actual_questions": 100
+              }
+            }
+          ],
+          "sourceMetadata": {
+            "sourceSubjectId": 1,
+            "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+            "sourceSubjectEn": "Bangla Language & Literature",
+            "sourceExamSlug": "22nd_bcs",
+            "sourceExamTitle": "22nd BCS",
+            "sourceExamDate": "2001-02-02",
+            "sourceQuestionNumber": 55
+          }
+        },
+        {
+          "id": "q_f880d47faf13b646a51c7fc500d4cfb06c9a1c2ec62b52e75c35e45863fbba22",
+          "status": "draft",
+          "question": "কোনটা ঠিক?",
+          "options": {
+            "A": "সোজন বাদিয়ার ঘাট (উপন্যাস)",
+            "B": "কাঁদো নদী কাঁদো (কাব্য)",
+            "C": "বহিপীর (নাটক)",
+            "D": "মহাশ্মশান (নাটক)"
+          },
+          "answer": "C",
+          "explanation": "",
+          "examHistory": [
+            {
+              "institutionId": null,
+              "institutionName": null,
+              "examName": "24th BCS",
+              "examSlug": "24th_bcs",
+              "questionNumber": 11,
+              "examDate": "2003-08-08",
+              "year": 2003,
+              "setCode": "পদ্ম",
+              "totalMarks": 100,
+              "exam": {
+                "slug": "24th_bcs",
+                "title": "24th BCS",
+                "date": "2003-08-08",
+                "total_marks": 100,
+                "set_code": "পদ্ম",
+                "total_questions": 100,
+                "actual_questions": 100
+              }
+            }
+          ],
+          "sourceMetadata": {
+            "sourceSubjectId": 1,
+            "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+            "sourceSubjectEn": "Bangla Language & Literature",
+            "sourceExamSlug": "24th_bcs",
+            "sourceExamTitle": "24th BCS",
+            "sourceExamDate": "2003-08-08",
+            "sourceQuestionNumber": 11
+          }
+        }
+      ]
+    },
+    {
+      "reviewId": "ambiguous-561",
+      "reviewStatus": "pending_human",
+      "reason": "multiple_canonical_candidates_for_same_question_text",
+      "source": {
+        "questionNumber": 561,
+        "topic": "4.4 · বিবিধ (সাহিত্যের ইতিহাস গ্রন্থ, সাহিত্যের রূপ, প্রতিষ্ঠান, পুরস্কার)",
+        "chapter": "4 · সাহিত্য বিবিধ (৪.১–৪.৪)",
+        "page": 292,
+        "questionAndOptions": "৫৬১. [১৬তম বিসিএস] বাংলা একাডেমি কোন বছর প্রতিষ্ঠিত হয়?\nক) ১৯৫৫ খ্রিস্টাব্দে | খ) ১৩৫৫ বঙ্গাব্দে | গ) ১৯৫২ খ্রিস্টাব্দে | ঘ) ১৩৫২ বঙ্গাব্দে",
+        "options": {
+          "ক": "১৯৫৫ খ্রিস্টাব্দে",
+          "খ": "১৩৫৫ বঙ্গাব্দে",
+          "গ": "১৯৫২ খ্রিস্টাব্দে",
+          "ঘ": "১৩৫২ বঙ্গাব্দে"
+        },
+        "answer": "ক",
+        "explanation": "বাংলা একাডেমি ১৯৫৫ সালের ৩ ডিসেম্বর ঢাকার বর্ধমান হাউসে প্রতিষ্ঠিত হয়।",
+        "needsManualReview": false
+      },
+      "candidates": [
+        {
+          "id": "q_76616ec971baa1eee4c39548ee63c1defe48ba789a3e88ffbf7079c5e1422757",
+          "status": "draft",
+          "question": "বাংলা একাডেমি কোন বছর প্রতিষ্ঠিত হয়?",
+          "options": {
+            "A": "১৯৫৫ খ্রিষ্টাব্দে",
+            "B": "১৩৫৫ বঙ্গাব্দে",
+            "C": "১৯৫২ খ্রিষ্টাব্দে",
+            "D": "১৩৫২ বঙ্গাব্দে"
+          },
+          "answer": "A",
+          "explanation": "বাংলা ভাষা সংক্রান্ত সর্ববৃহৎ গবেষণা প্রতিষ্ঠান বাংলা একাডেমি ১৯৫৫ সালের ৩ ডিসেম্বর (১৩৬২ বঙ্গাব্দের ১৭ অগ্রহায়ণ) ঢাকার বর্ধমান হাউজে প্রতিষ্ঠিত হয়।",
+          "examHistory": [
+            {
+              "institutionId": null,
+              "institutionName": null,
+              "examName": "16th BCS",
+              "examSlug": "16th_bcs",
+              "questionNumber": 96,
+              "examDate": "1994-01-01",
+              "year": 1994,
+              "setCode": "শাপলা",
+              "totalMarks": 100,
+              "exam": {
+                "slug": "16th_bcs",
+                "title": "16th BCS",
+                "date": "1994-01-01",
+                "total_marks": 100,
+                "set_code": "শাপলা",
+                "total_questions": 100,
+                "actual_questions": 100
+              }
+            }
+          ],
+          "sourceMetadata": {
+            "sourceSubjectId": 1,
+            "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+            "sourceSubjectEn": "Bangla Language & Literature",
+            "sourceExamSlug": "16th_bcs",
+            "sourceExamTitle": "16th BCS",
+            "sourceExamDate": "1994-01-01",
+            "sourceQuestionNumber": 96
+          }
+        },
+        {
+          "id": "q_36d04ec51f4ffd026fb2536c351e08b9fa53e5cfaa2f2847edaea7f8ceff105d",
+          "status": "draft",
+          "question": "বাংলা একাডেমি কোন বছর প্রতিষ্ঠিত হয়?",
+          "options": {
+            "A": "১৯৫৫ খ্রি.",
+            "B": "১৩৫৫ বঙ্গাব্দ",
+            "C": "১৯৫২ খ্রি.",
+            "D": "১৩৫২ বঙ্গাব্দ"
+          },
+          "answer": "A",
+          "explanation": "বাংলা ভাষা ও সাহিত্যের চর্চা, গবেষণা, প্রচার ও প্রসারের লক্ষ্যে বাংলাদেশের জাতীয় প্রতিষ্ঠান বাংলা একাডেমি ৩ ডিসেম্বর, ১৯৫৫ সালে প্রতিষ্ঠিত হয় তৎকালীন পূর্ববাংলার মুখ্যমন্ত্রীর সরকারি বাসভবন বর্ধমান হাউসে। বাংলা একাডেমির প্রথম পরিচালক ড. মুহম্মদ এনামুল হক এবং প্রথম মহাপরিচালক ড. মাযহারুল ইসলাম। ১৯৬০ সাল থেকে কবিতা, শিক্ষা ও গবেষণার জন্য বাংলা একাডেমী পুরস্কার প্রদান করা হয়।",
+          "examHistory": [
+            {
+              "institutionId": null,
+              "institutionName": null,
+              "examName": "29th BCS",
+              "examSlug": "29th_bcs",
+              "questionNumber": 18,
+              "examDate": "2009-08-14",
+              "year": 2009,
+              "setCode": "সুরমা",
+              "totalMarks": 100,
+              "exam": {
+                "slug": "29th_bcs",
+                "title": "29th BCS",
+                "date": "2009-08-14",
+                "total_marks": 100,
+                "set_code": "সুরমা",
+                "total_questions": 100,
+                "actual_questions": 100
+              }
+            }
+          ],
+          "sourceMetadata": {
+            "sourceSubjectId": 1,
+            "sourceSubjectBn": "বাংলা ভাষা ও সাহিত্য",
+            "sourceSubjectEn": "Bangla Language & Literature",
+            "sourceExamSlug": "29th_bcs",
+            "sourceExamTitle": "29th BCS",
+            "sourceExamDate": "2009-08-14",
+            "sourceQuestionNumber": 18
+          }
+        }
+      ]
+    }
+  ]
+}
