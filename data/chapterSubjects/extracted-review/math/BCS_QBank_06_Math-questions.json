@@ -8133,14 +8133,14 @@
     {
       "question_number": 327,
       "exam_history_raw": "৪০তম বিসিএস",
-      "question_and_options_raw": "খ) a#0,a>1\nঘ) a#l,a<0",
+      "question_and_options_raw": "কোন শর্তে logₐ 1 = 0?\nখ) a ≠ 0, a > 1\nঘ) a ≠ 1, a < 0",
       "options_detected": {
         "খ": "a#0,a>1",
         "ঘ": "a#l,a<0"
       },
       "answer_raw": "ক",
       "explanation_raw": "",
-      "question_text_raw": "",
+      "question_text_raw": "কোন শর্তে logₐ 1 = 0?",
       "source_page": 241,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "খ) a#0,a>1\nঘ) a#l,a<0\nউত্তর:ক\n\nলগারিদমের ভিত্তি a সব সময় ধনাত্মক হতে হয় এবং 1 হতে পারে না।\n(a= 1 হলে 1-এর যেকোনো ঘাতই 1, তখন লগারিদমের নির্দিষ্ট মান থাকে\n\nনা।)\n. শর্ত: ৪৯০, ৪. 1.\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ\n\n৩৮তম বিসিএস",
@@ -8150,7 +8150,9 @@
         "has_explanation": false,
         "detected_option_count": 2,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": true,
+        "correction_note": "Question stem recovered from PSM3 and PSM4 OCR on source page 241; mathematical notation corroborated by the explanation. Only two options are legible in OCR; remaining options not reconstructed. Existing answer ক retained. Visual PDF verification pending.",
+        "source_page_verified": true
       }
     },
     {
