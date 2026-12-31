@@ -1,0 +1,31 @@
+{
+  "source_pdf": "data/chapterSubjects/pdf-input/BCS_QBank_02_Bangla.pdf",
+  "page_count": 500,
+  "native_text_characters": 703405,
+  "ocr_characters": 415490,
+  "question_markers_detected": 1008,
+  "structured_parse_source": "ocr",
+  "complete_four_option_questions": 953,
+  "questions_with_answer_key": 957,
+  "subject_detection": "question_level_keyword_classifier_with_manual_review",
+  "subject_distribution": [],
+  "questions_with_subject": 427,
+  "outputs": [
+    "data/chapterSubjects/extracted-review/bangla/BCS_QBank_02_Bangla.txt",
+    "data/chapterSubjects/extracted-review/bangla/BCS_QBank_02_Bangla-ocr.txt",
+    "data/chapterSubjects/extracted-review/bangla/BCS_QBank_02_Bangla-ocr-psm3.txt",
+    "data/chapterSubjects/extracted-review/bangla/BCS_QBank_02_Bangla-ocr-psm4.txt",
+    "data/chapterSubjects/extracted-review/bangla/BCS_QBank_02_Bangla-questions.json",
+    "data/chapterSubjects/extracted-review/bangla/BCS_QBank_02_Bangla-questions.csv",
+    "data/chapterSubjects/extracted-review/bangla/BCS_QBank_02_Bangla-validation-report.json",
+    "data/chapterSubjects/extracted-review/bangla/BCS_QBank_02_Bangla-manual-review.md"
+  ],
+  "manual_review_items": 609,
+  "validation": {
+    "all_questions_have_four_options": false,
+    "all_questions_have_answer": false,
+    "all_subjects_classified": false
+  },
+  "manual_review_file": "data/chapterSubjects/extracted-review/bangla/BCS_QBank_02_Bangla-manual-review.md",
+  "warning": "OCR and parsed question data are drafts. Verify question text, options, answer and explanation against the source PDF before publishing."
+}
