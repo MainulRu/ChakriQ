@@ -1272,11 +1272,11 @@
     {
       "question_number": 51,
       "exam_history_raw": "৩২তম বিশেষ বিসিএস",
-      "question_and_options_raw": "",
+      "question_and_options_raw": "কোন ভগ্নাংশটি ক্ষুদ্রতম?",
       "options_detected": {},
       "answer_raw": "গ",
       "explanation_raw": "",
-      "question_text_raw": "",
+      "question_text_raw": "কোন ভগ্নাংশটি ক্ষুদ্রতম?",
       "source_page": 36,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "উত্তর: গ\n\n৩১তম বিসিএস",
@@ -1286,17 +1286,20 @@
         "has_explanation": false,
         "detected_option_count": 0,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": false,
+        "correction_note": "PSM3 and PSM4 both contain the question; fraction options remain unverified."
+      },
+      "source_question_number": "৫৩",
+      "ocr_recovery_source_page": 36
     },
     {
       "question_number": 52,
       "exam_history_raw": "৩১তম বিসিএস",
-      "question_and_options_raw": "",
+      "question_and_options_raw": "কোনটি সবচেয়ে ছোট?",
       "options_detected": {},
       "answer_raw": "গ",
       "explanation_raw": "",
-      "question_text_raw": "",
+      "question_text_raw": "কোনটি সবচেয়ে ছোট?",
       "source_page": null,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "উত্তর: গ\n\nবিক্রয়ের জন্য নয় 36\n\n===== PAGE 37 =====\n৩০তম বিসিএস",
@@ -1306,8 +1309,11 @@
         "has_explanation": false,
         "detected_option_count": 0,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": false,
+        "correction_note": "PSM4 reads corrupted final word CRIB; normalized as ছোট using the smallest decimal explanation and matching PSM3/PSM4 options. Fraction values remain unverified."
+      },
+      "source_question_number": "৫৪",
+      "ocr_recovery_source_page": 36
     },
     {
       "question_number": 53,
@@ -13721,7 +13727,7 @@
     "pdf_cover_question_count": 563,
     "difference_from_cover": -9,
     "records_missing_page": 54,
-    "records_missing_question_text": 21,
+    "records_missing_question_text": 19,
     "records_missing_exam_history": 39,
     "records_with_invalid_answer": 2,
     "records_without_four_detected_options": 127,
