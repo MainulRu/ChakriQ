@@ -540,22 +540,28 @@ function openBanglaReviewTopic(chapter,topic){
  const reader=$("#banglaReviewReaderView"),indexView=$("#banglaIndexView");if(!reader||!banglaCompletedReviewData)return;
  const items=banglaCompletedReviewData.questions.filter(q=>q.chapter_context===chapter&&q.topic_context===topic).sort((a,b)=>(Number(a.question_number)||0)-(Number(b.question_number)||0));
  const count=items.length;
- const cleanLabel=value=>String(value||"").replace(/^\s*\d+(?:\.\d+)*\s*[·.)-]\s*/,"").trim();
+ const cleanLabel=value=>String(value||"").replace(/^\\s*\\d+(?:\\.\\d+)*\\s*[·.)-]\\s*/,"").trim();
+ const bookmarkStoreKey="chakriq-bangla-review-bookmarks";
+ let savedBookmarks=[];
+ try{const stored=JSON.parse(localStorage.getItem(bookmarkStoreKey)||"[]");if(Array.isArray(stored))savedBookmarks=stored.map(String)}catch(_){}
+ const bookmarkSet=new Set(savedBookmarks);
+ const bookmarkId=q=>"bangla-review::"+String(q.chapter_context||"")+"::"+String(q.topic_context||"")+"::"+String(q.question_number||"");
  let html='<div class="crumbs"><button type="button" id="backBanglaReviewIndex">‹ বাংলা সম্পূর্ণ প্রশ্ন বিভাগ</button></div>'+head(escapeHTML(topic),formatBengaliNumber(count)+"টি MCQ · স্বাধীন প্রশ্ন সংগ্রহ",false)+'<label class="cq-answer-privacy"><input type="checkbox" id="banglaReviewHideToggle" '+(banglaReviewHideAnswers?'checked':'')+'><span>🙈 উত্তর লুকিয়ে পড়ুন</span><small>নিজে ভেবে উত্তর দিন, পরে মিলিয়ে নিন</small></label><div class="cq-question-stack">';
  items.forEach((q,index)=>{
-  const rawLines=String(q.question_and_options_raw||"").split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
+  const rawLines=String(q.question_and_options_raw||"").split(/\\r?\\n/).map(line=>line.trim()).filter(Boolean);
   let question="";
   for(const line of rawLines){
-   const candidate=line.replace(/^\s*[0-9০-৯]+\s*[.)।-]?\s*/,"").replace(/^\s*\[[^\]]+\]\s*/,"").trim();
-   if(!candidate||/^[কখগঘ]\s*[).]/.test(candidate))continue;
-   question=candidate.split(/\s*\|\s*ক\s*[).]/,1)[0].trim();
+   const candidate=line.replace(/^\\s*[0-9০-৯]+\\s*[.)।-]?\\s*/,"").replace(/^\\s*\\[[^\\]]+\\]\\s*/,"").trim();
+   if(!candidate||/^[কখগঘ]\\s*[).]/.test(candidate))continue;
+   question=candidate.split(/\\s*\\|\\s*ক\\s*[).]/,1)[0].trim();
    if(question)break;
   }
-  const opts=q.options_detected||{},answer=String(q.answer_raw||"উল্লেখ নেই").trim();
+  const opts=q.options_detected||{},answer=String(q.answer_raw||"উল্লেখ নেই").trim(),id=bookmarkId(q),isSaved=bookmarkSet.has(id);
   const answerText=opts[answer]?"<b>সঠিক উত্তর:</b> "+escapeHTML(answer)+" — "+formatMathHTML(String(opts[answer])):"<b>সঠিক উত্তর:</b> "+escapeHTML(answer);
   const explanation=String(q.explanation_raw||"");
   const feedback='<div class="answer-feedback '+(banglaReviewHideAnswers?'':'show')+'" data-independent-feedback '+(banglaReviewHideAnswers?'hidden':'')+'>'+answerText+(explanation?'<div class="explanation"><b>ব্যাখ্যা:</b> '+formatMathHTML(explanation)+'</div>':'')+'</div>';
-  html+='<article class="mcq-card cq-independent-mcq"><div class="question-meta"><span class="meta-chip">বাংলা সম্পূর্ণ প্রশ্ন</span><span class="meta-chip">প্রশ্ন '+formatBengaliNumber(index+1)+'</span><span class="meta-chip">'+escapeHTML(cleanLabel(chapter))+'</span><span class="meta-chip">'+escapeHTML(q.exam_history_raw||"বিগত প্রশ্ন")+'</span></div><h2 class="question-text">'+formatMathHTML(question)+'</h2><div class="answer-list">'+["ক","খ","গ","ঘ"].filter(key=>opts[key]!==undefined).map(key=>'<button class="answer-option" type="button" data-independent-option="'+key+'"><span class="option-key">'+key+'</span>'+formatMathHTML(String(opts[key]))+'</button>').join("")+'</div>'+feedback+'</article>';
+  const exam=String(q.exam_history_raw||"বিগত প্রশ্ন");
+  html+='<article class="mcq-card cq-bank-mcq cq-independent-mcq" data-independent-qid="'+escapeHTML(id)+'"><div class="cq-mcq-top"><span class="cq-question-number">'+formatBengaliNumber(index+1)+'.</span><span class="cq-appearance-count">📌 ১টি পরীক্ষায়</span><button class="cq-mcq-bookmark'+(isSaved?' active':'')+'" type="button" data-independent-bookmark="'+index+'" aria-pressed="'+(isSaved?'true':'false')+'">'+(isSaved?'★ দাগান করা':'☆ দাগান')+'</button></div><h3 class="cq-question-title">'+formatMathHTML(question)+'</h3><div class="cq-question-content"><div class="answer-list">'+["ক","খ","গ","ঘ"].filter(key=>opts[key]!==undefined).map(key=>'<button class="answer-option" type="button" data-independent-option="'+key+'"><span class="option-key">'+key+'</span>'+formatMathHTML(String(opts[key]))+'</button>').join("")+'</div>'+feedback+'<section class="cq-exam-history"><h4>📋 যে পরীক্ষায় এসেছে:</h4><div class="cq-exam-history-item">'+escapeHTML(exam)+'</div></section></div></article>';
  });
  html+='</div>';
  reader.innerHTML=html;
@@ -564,6 +570,15 @@ function openBanglaReviewTopic(chapter,topic){
  const toggle=$("#banglaReviewHideToggle");
  const updateVisibility=()=>reader.querySelectorAll("[data-independent-feedback]").forEach(el=>{el.hidden=!!toggle?.checked;el.classList.toggle("show",!toggle?.checked)});
  toggle?.addEventListener("change",()=>{banglaReviewHideAnswers=toggle.checked;updateVisibility()});
+ reader.querySelectorAll("[data-independent-bookmark]").forEach(button=>button.addEventListener("click",()=>{
+  const q=items[Number(button.dataset.independentBookmark)];if(!q)return;
+  const id=bookmarkId(q),saved=button.getAttribute("aria-pressed")==="true";
+  if(saved)bookmarkSet.delete(id);else bookmarkSet.add(id);
+  try{localStorage.setItem(bookmarkStoreKey,JSON.stringify([...bookmarkSet]))}catch(_){}
+  button.setAttribute("aria-pressed",saved?"false":"true");
+  button.classList.toggle("active",!saved);
+  button.textContent=saved?"☆ দাগান":"★ দাগান করা";
+ }));
  reader.querySelectorAll("[data-independent-option]").forEach(button=>button.addEventListener("click",()=>{
   const card=button.closest(".cq-independent-mcq");
   card?.querySelectorAll(".answer-option").forEach(option=>option.classList.remove("selected"));
