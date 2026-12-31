@@ -44,7 +44,9 @@ const SUPER_ADMIN_ACTIONS = new Set([
   "retryStatusMirror",
   "retryGitHubSync",
   "retryFirebaseSync",
-  "retryReviewGitHubSync"
+  "retryReviewGitHubSync",
+  "listBanglaTopicCandidates",
+  "decideBanglaTopicCandidate"
 ]);
 
 export function canPerformUniversalReviewAction(
