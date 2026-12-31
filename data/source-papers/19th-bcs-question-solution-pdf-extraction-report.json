@@ -38,7 +38,15 @@
     "data/source-papers/19th-bcs-question-solution-pdf-ocr-psm4.txt",
     "data/source-papers/19th-bcs-question-solution-pdf-questions-draft.json",
     "data/question-csv/19th-bcs-question-solution-pdf-questions-draft.csv",
-    "data/source-papers/19th-bcs-question-solution-pdf-extraction-report.json"
+    "data/source-papers/19th-bcs-question-solution-pdf-extraction-report.json",
+    "data/source-papers/19th-bcs-question-solution-pdf-manual-review.md"
   ],
-  "warning": "OCR and parsed question data are drafts. Verify question text, options, answer and explanation before publishing."
+  "manual_review_items": 21,
+  "validation": {
+    "all_questions_have_four_options": true,
+    "all_questions_have_answer": true,
+    "all_subjects_classified": false
+  },
+  "manual_review_file": "data/source-papers/19th-bcs-question-solution-pdf-manual-review.md",
+  "warning": "OCR and parsed question data are drafts. Verify question text, options, answer and explanation against the source PDF before publishing."
 }
