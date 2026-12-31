@@ -3749,7 +3749,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "পিতা ও মাতার মোট বয়স = ৪৫ x ২- ৯০ বছর\n\nপিতা, মাতা ও পুত্রের মোট বয়স = ৩৬ x ৩ -১০৮ বছর\n.. পুত্রের বয়স ১০৮ _ ৯০ = ১৮ বছর",
       "question_text_raw": "পিতা ও মাতার বয়সের গড় ৪৫ বছর | আবার পিতা, মাতা ও এক পুত্রের বয়সের গড় ৩৬ বছর। পুত্রের বয়স-",
-      "source_page": null,
+      "source_page": 116,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "১৫৩. পিতা ও মাতার বয়সের গড় ৪৫ বছর | আবার পিতা, মাতা ও এক\nপুত্রের বয়সের গড় ৩৬ বছর। পুত্রের বয়স-\nক) ৯ বছর            খ) ১৪ বছর\n\nগ) ১৫ বছর           ঘ) ১৮ বছর\nউত্তর: ঘ\n\nব্যাখ্যা\nপিতা ও মাতার মোট বয়স = ৪৫ x ২- ৯০ বছর\n\nপিতা, মাতা ও পুত্রের মোট বয়স = ৩৬ x ৩ -১০৮ বছর\n.. পুত্রের বয়স ১০৮ _ ৯০ = ১৮ বছর\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 16\n\n===== PAGE 117 =====\n২৩তম বিসিএস",
       "id": "macr_0150",
@@ -3758,7 +3758,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -8699,7 +8700,7 @@
       "answer_raw": "খ",
       "explanation_raw": "অনুক্রমের n-SH পদ = cos(\nচতুর্থ পদের জন্য n = 4 বসাই:\n০০৪(-া-) = cos on\n\n=1",
       "question_text_raw": "০০9(-) অনুক্রমটির চতুর্থ পদ কোনটি? বা",
-      "source_page": null,
+      "source_page": 255,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৩৩৮. ০০9(-) অনুক্রমটির চতুর্থ পদ কোনটি?\nবা             খ) 1\nগ) 1        ঘ) 0\n) 7         )\nউত্তর: খ\nব্যাখ্যা\n\nঅনুক্রমের n-SH পদ = cos(\nচতুর্থ পদের জন্য n = 4 বসাই:\n০০৪(-া-) = cos on\n\n=1\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ      ——\n\n===== PAGE 256 =====\n৩৯তম বিশেষ বিসিএস",
       "id": "macr_0350",
@@ -8708,7 +8709,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
