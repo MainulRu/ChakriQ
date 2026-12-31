@@ -145,30 +145,34 @@ function renderBanglaCompletedReviewQuestionList(sourceRows,title,backFn){
  const cards=rows.map(q=>{
   const optionHtml=Object.entries(q.options).map(([key,value])=>'<button type="button" class="answer-option" data-review-answer="'+key+'"><span class="option-key">'+labelMap[key]+'</span>'+formatMathHTML(value)+'</button>').join("");
   const answerText=q.answerKey?"সঠিক উত্তর: "+labelMap[q.answerKey]+" — "+String(q.options[q.answerKey]||""):"উৎসে প্রদত্ত উত্তর: "+(q.answerRaw||"উত্তর উল্লেখ নেই");
-  return '<article class="mcq-card cq-bank-mcq" data-review-qid="'+q.id+'"><div class="cq-mcq-top"><span class="cq-question-number">'+formatBengaliNumber(q.number)+'.</span><span class="cq-appearance-count">'+escapeChapterCatalogText(q.exam||"বাংলা প্রশ্ন")+'</span><span class="cq-question-number">পৃষ্ঠা '+formatBengaliNumber(q.sourcePage||"—")+'</span></div><h3 class="cq-question-title">'+formatMathHTML(q.question)+'</h3><div class="cq-question-content"><div class="answer-list">'+optionHtml+'</div><div class="answer-feedback review-answer-panel" hidden><b>'+escapeChapterCatalogText(answerText)+'</b><div class="explanation"><b>ব্যাখ্যা:</b> '+formatMathHTML(q.explanation||"এই প্রশ্নের ব্যাখ্যা উৎসে দেওয়া হয়নি।")+'</div></div></div></article>';
+  return '<article class="mcq-card cq-bank-mcq" data-review-qid="'+q.id+'"><div class="cq-mcq-top"><span class="cq-question-number">'+formatBengaliNumber(q.number)+'.</span><span class="cq-appearance-count">'+escapeChapterCatalogText(q.exam||"বাংলা প্রশ্ন")+'</span><span class="cq-appearance-count">পৃষ্ঠা '+formatBengaliNumber(q.sourcePage||"—")+'</span></div><h3 class="cq-question-title">'+formatMathHTML(q.question)+'</h3><div class="cq-question-content"><div class="answer-list">'+optionHtml+'</div><div class="answer-feedback show review-answer-panel"><b>'+escapeChapterCatalogText(answerText)+'</b><div class="explanation"><b>ব্যাখ্যা:</b> '+formatMathHTML(q.explanation||"এই প্রশ্নের ব্যাখ্যা উৎসে দেওয়া হয়নি।")+'</div></div></div></article>';
  }).join("");
- bank.innerHTML='<div class="crumbs"><button id="backBanglaReviewIndex">বাংলা সূচিপত্র</button> / '+escapeChapterCatalogText(title)+'</div>'+head(escapeChapterCatalogText(title),formatBengaliNumber(rows.length)+"টি স্বতন্ত্র বাংলা প্রশ্ন")+'<label class="cq-answer-privacy"><input type="checkbox" id="cqReviewHideAnswers"><span>🙈 উত্তর লুকিয়ে পড়ুন</span><small>বন্ধ থাকলে উত্তর ও ব্যাখ্যা দেখা যাবে</small></label><div class="cq-question-stack">'+cards+'</div>';
+ bank.innerHTML='<div class="crumbs"><button id="backBanglaReviewIndex">বাংলা সূচিপত্র</button> / '+escapeChapterCatalogText(title)+'</div>'+head(escapeChapterCatalogText(title),formatBengaliNumber(rows.length)+"টি স্বতন্ত্র বাংলা প্রশ্ন")+'<label class="cq-answer-privacy"><input type="checkbox" id="cqReviewHideAnswers"><span>🙈 উত্তর লুকিয়ে পড়ুন</span><small>নিজে ভেবে উত্তর দিন, পরে মিলিয়ে নিন</small></label><div class="cq-question-stack">'+cards+'</div>';
  $("#backBanglaReviewIndex").onclick=backFn;window.scrollTo(0,0);
  let hideAnswers=false;
- const showPanel=card=>{const panel=card.querySelector(".review-answer-panel");if(panel)panel.hidden=hideAnswers};
  bank.querySelectorAll(".cq-bank-mcq").forEach(card=>{
-  const q=rows.find(item=>item.id===card.dataset.reviewQid);
-  showPanel(card);
+  const q=rows.find(item=>item.id===card.dataset.reviewQid),panel=card.querySelector(".review-answer-panel");
   card.querySelectorAll("[data-review-answer]").forEach(button=>button.addEventListener("click",()=>{
-   card.querySelectorAll("[data-review-answer]").forEach(x=>x.classList.remove("correct","wrong"));
+   card.querySelectorAll("[data-review-answer]").forEach(x=>x.classList.remove("selected","correct","wrong"));
    const selected=button.dataset.reviewAnswer;
-   if(!hideAnswers&&q.answerKey){button.classList.add(selected===q.answerKey?"correct":"wrong");if(selected!==q.answerKey)card.querySelector('[data-review-answer="'+q.answerKey+'"]')?.classList.add("correct")}
-   const panel=card.querySelector(".review-answer-panel");
-   if(panel){panel.hidden=hideAnswers;if(!hideAnswers)panel.classList.add("show")}
+   button.classList.add("selected");
+   if(!hideAnswers&&q.answerKey){
+    button.classList.remove("selected");
+    button.classList.add(selected===q.answerKey?"correct":"wrong");
+    if(selected!==q.answerKey)card.querySelector('[data-review-answer="'+q.answerKey+'"]')?.classList.add("correct");
+   }
+   if(panel){panel.hidden=hideAnswers;panel.classList.toggle("show",!hideAnswers)}
   }));
  });
  $("#cqReviewHideAnswers")?.addEventListener("change",event=>{
   hideAnswers=event.target.checked;
-  bank.querySelectorAll(".review-answer-panel").forEach(panel=>{panel.hidden=hideAnswers;if(!hideAnswers)panel.classList.add("show");else panel.classList.remove("show")});
+  bank.querySelectorAll(".cq-bank-mcq").forEach(card=>{
+   const panel=card.querySelector(".review-answer-panel");
+   card.querySelectorAll("[data-review-answer]").forEach(x=>x.classList.remove("selected","correct","wrong"));
+   if(panel){panel.hidden=hideAnswers;panel.classList.toggle("show",!hideAnswers)}
+  });
  });
-}
-
-function showEnglishIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#englishIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0);}
+}function showEnglishIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#englishIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0);}
 function chapterActionButtons(item,subjectId){
  const attrs=' data-chapter-action-id="'+escapeChapterCatalogText(item.id)+'" data-chapter-action-title="'+escapeChapterCatalogText(item.title)+'" data-chapter-action-desc="'+escapeChapterCatalogText(item.desc||"")+'" data-chapter-subject-id="'+escapeChapterCatalogText(subjectId)+'"';
  return '<div class="chapter-topic-action-wrap"><div class="chapter-topic-actions">'+
