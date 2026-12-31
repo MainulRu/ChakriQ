@@ -151,7 +151,7 @@
       "answer_raw": "খ",
       "explanation_raw": "পানি জমে বরফ হলে আয়তনে বেড়ে যায়, তাই বরফের ঘনত্ব (প্রায় ০.৯২\nগ্রাম/ঘন সেমি) পানির ঘনত্বের (১ গ্রাম/ঘন সেমি) চেয়ে PA | কম ঘনত্বের\nWS বেশি ঘনত্বের তরলে ভাসে | অর্থাৎ বরফের তুলনায় পানির ঘনত্ব বেশি\nবলেই বরফ পানিতে SICH |",
       "question_text_raw": "বরফ পানিতে ভাসে কারণ বরফের তুলনায় পানির-",
-      "source_page": null,
+      "source_page": 8,
       "source_pdf": "BCS_QBank_05_Science.pdf",
       "source_text_before_cleanup": "৬. বরফ পানিতে ভাসে কারণ বরফের তুলনায় পানির-\nক) ঘনত্ব কম            খ) ঘনত্ব বেশি\nগ) তাপমাত্রা বেশি        ঘ) দ্রবণীয়তা বেশি\nউত্তর: খ\nব্যাখ্যা\n\nপানি জমে বরফ হলে আয়তনে বেড়ে যায়, তাই বরফের ঘনত্ব (প্রায় ০.৯২\nগ্রাম/ঘন সেমি) পানির ঘনত্বের (১ গ্রাম/ঘন সেমি) চেয়ে PA | কম ঘনত্বের\nWS বেশি ঘনত্বের তরলে ভাসে | অর্থাৎ বরফের তুলনায় পানির ঘনত্ব বেশি\nবলেই বরফ পানিতে SICH |\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় ৪\n\n===== PAGE 9 =====\n২৮তম বিসিএস",
       "id": "sccr_0006",
@@ -160,7 +160,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -4346,7 +4347,7 @@
       "answer_raw": "গ",
       "explanation_raw": "ভারী পানির সংকেত DO | সাধারণ পানিতে (720) হাইড্রোজেনের\nজায়গায় তার আইসোটোপ ডিউটেরিয়াম (D) থাকলে তাকে ভারী পানি\nবলে। ডিউটেরিয়ামের নিউক্লিয়াসে একটি প্রোটন ও একটি নিউট্রন থাকে।",
       "question_text_raw": "ভারী পানির রাসায়নিক সংকেত-",
-      "source_page": null,
+      "source_page": 95,
       "source_pdf": "BCS_QBank_05_Science.pdf",
       "source_text_before_cleanup": "১৭৬. ভারী পানির রাসায়নিক সংকেত-\nক) 2205           খ) 20\nগ) 70209           ঘ) 0202\nউত্তর: গ\nব্যাখ্যা\n\nভারী পানির সংকেত DO | সাধারণ পানিতে (720) হাইড্রোজেনের\nজায়গায় তার আইসোটোপ ডিউটেরিয়াম (D) থাকলে তাকে ভারী পানি\nবলে। ডিউটেরিয়ামের নিউক্লিয়াসে একটি প্রোটন ও একটি নিউট্রন থাকে।\n\n৩৩তম বিসিএস",
       "id": "sccr_0174",
@@ -4355,7 +4356,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -4921,7 +4923,7 @@
       "answer_raw": "গ",
       "explanation_raw": "সোডিয়াম এসিটেটের সংকেত CH,COONa | এটি এসিটিক এসিডের\n(073009077) সোডিয়াম লবণ; এসিডের কাবক্সিল গ্রুপের হাইড্রোজেনের\nজায়গায় সোডিয়াম বসে | (0773000)50৪8 হলো ক্যালসিয়াম এসিটেট।",
       "question_text_raw": "সোডিয়াম এসিটেটের সংকেত-",
-      "source_page": null,
+      "source_page": 106,
       "source_pdf": "BCS_QBank_05_Science.pdf",
       "source_text_before_cleanup": "১৯৯. সোডিয়াম এসিটেটের সংকেত-\nক) CH,COONa       খ) (CH3COO)2Ca\nগ) CH3;COONa       ঘ) CHCOONa\nউত্তর: গ\n\nব্যাখ্যা\n\nসোডিয়াম এসিটেটের সংকেত CH,COONa | এটি এসিটিক এসিডের\n(073009077) সোডিয়াম লবণ; এসিডের কাবক্সিল গ্রুপের হাইড্রোজেনের\nজায়গায় সোডিয়াম বসে | (0773000)50৪8 হলো ক্যালসিয়াম এসিটেট।\n\n৩৭তম বিসিএস",
       "id": "sccr_0197",
@@ -4930,7 +4932,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -5221,7 +5224,7 @@
       "answer_raw": "গ",
       "explanation_raw": "স্টেইনলেস স্টিল লোহার একটি সংকর; এতে লোহার সাথে ক্রোমিয়াম,\nনিকেল ও সামান্য কার্বন থাকে । ক্রোমিয়াম ইস্পাতের ওপর অক্সাইডের\nএকটি পাতলা আবরণ তৈরি করে, ফলে এতে মরিচা ধরে না।",
       "question_text_raw": "স্টেইনলেস স্টিলের অন্যতম উপাদান-",
-      "source_page": null,
+      "source_page": 112,
       "source_pdf": "BCS_QBank_05_Science.pdf",
       "source_text_before_cleanup": "২১১. স্টেইনলেস স্টিলের অন্যতম উপাদান-\nক) তামা              খ) দস্তা\nগ) ক্রোমিয়াম        ঘ) এলুমিনিয়াম\nউত্তর: গ\n\nব্যাখ্যা\n\nস্টেইনলেস স্টিল লোহার একটি সংকর; এতে লোহার সাথে ক্রোমিয়াম,\nনিকেল ও সামান্য কার্বন থাকে । ক্রোমিয়াম ইস্পাতের ওপর অক্সাইডের\nএকটি পাতলা আবরণ তৈরি করে, ফলে এতে মরিচা ধরে না।\n\n৩৩তম বিসিএস",
       "id": "sccr_0209",
@@ -5230,7 +5233,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -5296,7 +5300,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "পিতল হলো! তামা ও দস্তার (জিংক) সংকর তামা ও টিনের সংকরকে ব্রোঞ্জ\n\n(কাসা) বলে।",
       "question_text_raw": "পিতলের উপাদান হলো-",
-      "source_page": null,
+      "source_page": 113,
       "source_pdf": "BCS_QBank_05_Science.pdf",
       "source_text_before_cleanup": "২১৪. পিতলের উপাদান হলো-\nক) তামা ও টিন          খ) তামা ও নিকেল\nগ) তামা ও সিসা        ঘ) তামা ও দস্তা\nউত্তর: ঘ\n\nব্যাখ্যা\nপিতল হলো! তামা ও দস্তার (জিংক) সংকর তামা ও টিনের সংকরকে ব্রোঞ্জ\n\n(কাসা) বলে।\n\n৩২তম বিশেষ বিসিএস",
       "id": "sccr_0212",
@@ -5305,7 +5309,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -5371,7 +5376,7 @@
       "answer_raw": "গ,",
       "explanation_raw": "পানির ঘনত্ব ১ গ্রাম/ঘন সেমি। সোডিয়ামের ঘনত্ব প্রায় ০.৯৭ এবং\nপটাসিয়ামের ঘনত্ব প্রায় ০.৮৬ গ্রাম/ঘন সেমি; দুটিই পানির চেয়ে হালকা।\nম্যাগনেসিয়াম (9.98) ও ক্যালসিয়াম (১.৫৫) পানির চেয়ে Sat | তাই গ ও\nঘ দুটি অপশনই সঠিক।",
       "question_text_raw": "কোন ধাতু পানি অপেক্ষা হালকাঃ",
-      "source_page": null,
+      "source_page": 114,
       "source_pdf": "BCS_QBank_05_Science.pdf",
       "source_text_before_cleanup": "২১৭. কোন ধাতু পানি অপেক্ষা হালকাঃ\nক) ম্যাগনেসিয়াম         খ) ক্যালসিয়াম\nগ) সোডিয়াম         ঘ) পটাসিয়াম\nউত্তর: গ, ঘ\nব্যাখ্যা\n\nপানির ঘনত্ব ১ গ্রাম/ঘন সেমি। সোডিয়ামের ঘনত্ব প্রায় ০.৯৭ এবং\nপটাসিয়ামের ঘনত্ব প্রায় ০.৮৬ গ্রাম/ঘন সেমি; দুটিই পানির চেয়ে হালকা।\nম্যাগনেসিয়াম (9.98) ও ক্যালসিয়াম (১.৫৫) পানির চেয়ে Sat | তাই গ ও\nঘ দুটি অপশনই সঠিক।\n\n২৯তম বিসিএস",
       "id": "sccr_0215",
@@ -5380,7 +5385,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -5891,7 +5897,7 @@
       "answer_raw": "খ",
       "explanation_raw": "বেকিং পাউডারের মুল উপাদান সোডিয়াম বাইকার্বোনেট বা খাবার CATT\n(NaHCOs) | তাপে এটি ভেঙে কার্বন ভাই-অক্সাইভ গ্যাস তৈরি করে, ঘা\nকেক বা রুটিকে ফুলিয়ে তোলে।",
       "question_text_raw": "নিম্নের কোনটি বেকিং পাউডারের মুল উপাদানের সংকেতঃ",
-      "source_page": null,
+      "source_page": 124,
       "source_pdf": "BCS_QBank_05_Science.pdf",
       "source_text_before_cleanup": "২৩৮. নিম্নের কোনটি বেকিং পাউডারের মুল উপাদানের সংকেতঃ\nক) 08003                        খ) NaHCO;\nগ) NH,HCO3                   ঘ) (NH,4)2CO3\nউত্তর: খ\nব্যাখ্যা\n\nবেকিং পাউডারের মুল উপাদান সোডিয়াম বাইকার্বোনেট বা খাবার CATT\n(NaHCOs) | তাপে এটি ভেঙে কার্বন ভাই-অক্সাইভ গ্যাস তৈরি করে, ঘা\nকেক বা রুটিকে ফুলিয়ে তোলে।\n\n৩৪তম বিসিএস",
       "id": "sccr_0236",
@@ -5900,7 +5906,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -6766,7 +6773,7 @@
       "answer_raw": "গ",
       "explanation_raw": "ক্রোমোজোমে থাকা জিন (ডিএনএর অংশ) জীবের বংশগতির বৈশিষ্ট্য এক\nপ্রজন্ম থেকে পরের প্রজন্মে বহন BCA | তাই ক্রোমোজোমকে বংশগতির\nধারক ও বাহক বলা হয়। ক্রোমোজোম নিউক্লিয়াসের ভেতরে ATS |",
       "question_text_raw": "জীবের বংশগতির বৈশিষ্ট্য বহন করে-",
-      "source_page": null,
+      "source_page": 142,
       "source_pdf": "BCS_QBank_05_Science.pdf",
       "source_text_before_cleanup": "২৭৩. জীবের বংশগতির বৈশিষ্ট্য বহন করে-\n\nক) নিউক্লিয়াস           খ) নিউক্লিওলাস\nগ) ক্রোমোজোম       ঘ) নিউক্লিওপ্লাজম\nউত্তর: গ\n\nব্যাখ্যা\n\nক্রোমোজোমে থাকা জিন (ডিএনএর অংশ) জীবের বংশগতির বৈশিষ্ট্য এক\nপ্রজন্ম থেকে পরের প্রজন্মে বহন BCA | তাই ক্রোমোজোমকে বংশগতির\nধারক ও বাহক বলা হয়। ক্রোমোজোম নিউক্লিয়াসের ভেতরে ATS |\n\n১৯তম বিসিএস",
       "id": "sccr_0271",
@@ -6775,7 +6782,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -7140,7 +7148,7 @@
       "answer_raw": "খ",
       "explanation_raw": "সালফারের অভাবে উত্ভিদের বৃদ্ধি কমে যায়, কচি পাতা হলদে হয় এবং\nফসলের পরিপক্কতা বিলম্বিত হয়। সালফার প্রোটিন ও ক্লোরোফিল গঠনে",
       "question_text_raw": "Lob. কিসের অভাবে ফসলের পরিপন্কতা বিলঘ্িত হয়ঃ",
-      "source_page": null,
+      "source_page": 149,
       "source_pdf": "BCS_QBank_05_Science.pdf",
       "source_text_before_cleanup": "Lob. কিসের অভাবে ফসলের পরিপন্কতা বিলঘ্িত হয়ঃ\nক) দস্তা              খ) সালফার\nগ) নাইট্রোজেন        ঘ) পটাশিয়াম\nউত্তর: খ\nব্যাখ্যা\n\nসালফারের অভাবে উত্ভিদের বৃদ্ধি কমে যায়, কচি পাতা হলদে হয় এবং\nফসলের পরিপক্কতা বিলম্বিত হয়। সালফার প্রোটিন ও ক্লোরোফিল গঠনে\n\n৩০তম বিসিএস",
       "id": "sccr_0286",
@@ -7149,7 +7157,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -7540,7 +7549,7 @@
       "answer_raw": "খ",
       "explanation_raw": "সুন্দরবনে দুই প্রজাতির হরিণ দেখা যায়: চিত্র হরিণ ও মায় হরিণ। এদের\nমধ্যে চিত্রা হরিণের সংখ্যাই বেশি।",
       "question_text_raw": "বাংলাদেশের সুন্দরবনে কতো প্রজাতির হরিণ দেখা যায়ঃ",
-      "source_page": null,
+      "source_page": 157,
       "source_pdf": "BCS_QBank_05_Science.pdf",
       "source_text_before_cleanup": "৩০৪. বাংলাদেশের সুন্দরবনে কতো প্রজাতির হরিণ দেখা যায়ঃ\nক) ১              খ) ২\nগ) ৩            ঘ) 8\nউত্তর: খ\nব্যাখ্যা\n\nসুন্দরবনে দুই প্রজাতির হরিণ দেখা যায়: চিত্র হরিণ ও মায় হরিণ। এদের\nমধ্যে চিত্রা হরিণের সংখ্যাই বেশি।\n\n৩৪তম, ১৬তম বিসিএস",
       "id": "sccr_0302",
@@ -7549,7 +7558,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -7917,7 +7927,7 @@
       "answer_raw": "খ",
       "explanation_raw": "হৃৎপিণ্ডের সংকোচনকে সিস্টোল এবং প্রসারণকে ডায়াস্টোল বলে।\nএকবার সিস্টোল ও একবার ডায়াস্টোল মিলে একটি হৃৎস্পন্দন <I\nকার্ডিয়াক চক্র হয়।",
       "question_text_raw": "হৃদযন্ত্রের সংকোচন হওয়াকে বলা হয়-",
-      "source_page": null,
+      "source_page": 164,
       "source_pdf": "BCS_QBank_05_Science.pdf",
       "source_text_before_cleanup": "৩১৯. হৃদযন্ত্রের সংকোচন হওয়াকে বলা হয়-\nক) ডায়াস্টল            খ) সিস্টল\nগ) ডায়াসিস্টল         ঘ) উপরের কোনটিই নয়\nউত্তর: খ\nব্যাখ্যা\n\nহৃৎপিণ্ডের সংকোচনকে সিস্টোল এবং প্রসারণকে ডায়াস্টোল বলে।\nএকবার সিস্টোল ও একবার ডায়াস্টোল মিলে একটি হৃৎস্পন্দন <I\nকার্ডিয়াক চক্র হয়।\n\n৪১তম বিসিএস",
       "id": "sccr_0317",
@@ -7926,7 +7936,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -8042,7 +8053,7 @@
       "answer_raw": "ক",
       "explanation_raw": "মস্তিষ্ক আায়ুতন্ত্রের প্রধান অঙ্গ। মস্তিষ্ক ও সুযুন্নাকাণ্ড নিয়ে কেন্দ্রীয় স্রায়ুতন্ত্\nগঠিত। এটি দেহের সব কাজ নিয়ন্ত্রণ ও সমন্বয় করে।",
       "question_text_raw": "মস্তিষ্ক কোন তন্ত্রের অঙ্গ?",
-      "source_page": null,
+      "source_page": 166,
       "source_pdf": "BCS_QBank_05_Science.pdf",
       "source_text_before_cleanup": "৩২৪. মস্তিষ্ক কোন তন্ত্রের অঙ্গ?\nক) Apc          খ) রেচনতন্ত্রের\nগ) পরিপাকতন্ত্রের       ঘ) শ্বাসতন্ত্রের\nউত্তর: ক\n\nব্যাখ্যা\nমস্তিষ্ক আায়ুতন্ত্রের প্রধান অঙ্গ। মস্তিষ্ক ও সুযুন্নাকাণ্ড নিয়ে কেন্দ্রীয় স্রায়ুতন্ত্\nগঠিত। এটি দেহের সব কাজ নিয়ন্ত্রণ ও সমন্বয় করে।\n\n৩৬তম বিসিএস",
       "id": "sccr_0322",
@@ -8051,7 +8062,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -8763,7 +8775,7 @@
       "answer_raw": "ক",
       "explanation_raw": "এনজাইম, আ্যান্টিবডি এবং অধিকাংশ হরমোন (যেমন ইনসুলিন) মূলত\nপ্রোটিন দিয়ে গঠিত। প্রোটিন তৈরি হয় আযামিনো এসিড দিয়ে।",
       "question_text_raw": "এনজাইম, আ্যান্টিবডি এবং হরমোন এর মৌলিক উপাদান-",
-      "source_page": null,
+      "source_page": 180,
       "source_pdf": "BCS_QBank_05_Science.pdf",
       "source_text_before_cleanup": "৩৫৩. এনজাইম, আ্যান্টিবডি এবং হরমোন এর মৌলিক উপাদান-\nক) প্রোটিন                         খ) ক্যালসিয়াম\nগ) ভিটামিন                        ঘ) লবণ\nউত্তর:ক\n\nব্যাখ্যা\nএনজাইম, আ্যান্টিবডি এবং অধিকাংশ হরমোন (যেমন ইনসুলিন) মূলত\nপ্রোটিন দিয়ে গঠিত। প্রোটিন তৈরি হয় আযামিনো এসিড দিয়ে।\n\n8৪তম বিসিএস",
       "id": "sccr_0351",
@@ -8772,7 +8784,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -8986,7 +8999,7 @@
       "answer_raw": "গ",
       "explanation_raw": "প্রতি ১০০ গ্রাম মসুর ভালে প্রায় ২৫ গ্রাম প্রোটিন থাকে, আর গরুর মাংসে\nথাকে প্রায় ২০-২২ ANT | ভাত ও ময়দা মূলত শর্করাজাতীয় খাদ্য। তাই\nঅপশনগুলোর মধ্যে মসুর ডালে প্রোটিন সবচেয়ে বেশি।",
       "question_text_raw": "কোন খাদ্যে প্রোটিন বেশিঃ",
-      "source_page": null,
+      "source_page": 184,
       "source_pdf": "BCS_QBank_05_Science.pdf",
       "source_text_before_cleanup": "৩৬২. কোন খাদ্যে প্রোটিন বেশিঃ\nক) ভাত              খ) গরুর মাংস\nগ) মসুর ডাল          ঘ) ময়দা\nউত্তর: গ\nব্যাখ্যা\n\nপ্রতি ১০০ গ্রাম মসুর ভালে প্রায় ২৫ গ্রাম প্রোটিন থাকে, আর গরুর মাংসে\nথাকে প্রায় ২০-২২ ANT | ভাত ও ময়দা মূলত শর্করাজাতীয় খাদ্য। তাই\nঅপশনগুলোর মধ্যে মসুর ডালে প্রোটিন সবচেয়ে বেশি।\n\n৩৪তম, ২৯তম, ২৮তম বিসিএস",
       "id": "sccr_0360",
@@ -8995,7 +9008,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -9510,7 +9524,7 @@
       "answer_raw": "খ",
       "explanation_raw": "",
       "question_text_raw": "CRT কোন রোগটি DNA ভাইরাসঘটিতঃ",
-      "source_page": null,
+      "source_page": 195,
       "source_pdf": "BCS_QBank_05_Science.pdf",
       "source_text_before_cleanup": "৩৮৩. CRT কোন রোগটি DNA ভাইরাসঘটিতঃ\nক) ডেঙ্গুজ্বর           খ) স্মলপক্স\nগ) কোভিড-১৯        ঘ) পোলিও\nউত্তর: খ\n\nব্যাখ্য।\nWHA বা গুটিবসন্তের ভাইরাস (ভ্যারিওলা) একটি ডিএনএ ভাইরাস।\nডেঙ্গু, কোভিড-১৯ ও পোলিওর ভাইরাস আরএনএ SAH | ১৯৮০ সালে\n\nবিশ্ব থেকে গুটিবসন্ত নির্মল ঘোষণা করা হয়।\n৩৮তম বিসিএস",
       "id": "sccr_0381",
@@ -9519,7 +9533,8 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -10410,7 +10425,7 @@
       "answer_raw": "ক",
       "explanation_raw": "আলোকবর্ষ দূরত্বের একক | আলো এক বছরে যে দুরত্ব অতিক্রম করে, তা-\nই এক আলোকবর্ষ; এর মান প্রায় ৯.৪৬ x ১০১২ কিলোমিটার | নক্ষত্র ও\n\nগ্যালাক্সির দুরত্ব মাপতে এটি ব্যবহৃত হয়।",
       "question_text_raw": "আলোকবর্ষ ব্যবহার করে কী পরিমাপ করা হয়ঃ",
-      "source_page": null,
+      "source_page": 214,
       "source_pdf": "BCS_QBank_05_Science.pdf",
       "source_text_before_cleanup": "৪১৯. আলোকবর্ষ ব্যবহার করে কী পরিমাপ করা হয়ঃ\nক) দুরত্ব              খ) সময়\nগ) ভর            ঘ) ওজন\nউত্তর:ক\n\nব্যাখ্যা\nআলোকবর্ষ দূরত্বের একক | আলো এক বছরে যে দুরত্ব অতিক্রম করে, তা-\nই এক আলোকবর্ষ; এর মান প্রায় ৯.৪৬ x ১০১২ কিলোমিটার | নক্ষত্র ও\n\nগ্যালাক্সির দুরত্ব মাপতে এটি ব্যবহৃত হয়।\n৩৫তম বিসিএস",
       "id": "sccr_0417",
@@ -10419,7 +10434,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -10535,7 +10551,7 @@
       "answer_raw": "খ",
       "explanation_raw": "সোভিয়েত ইউনিয়নের নভোচারী ইউরি গ্যাগারিন ১৯৬১ সালের ১২ এপ্রিল\nভস্টক-১ নভোযানে চড়ে মহাশুন্যে যান এবং পৃথিবীকে একবার প্রদক্ষিণ\nকরেন। তিনিই মহাশূন্যে যাওয়া প্রথম মানুষ |",
       "question_text_raw": "ইউরি গ্যাগারিন মহাশুন্যে যান_",
-      "source_page": null,
+      "source_page": 216,
       "source_pdf": "BCS_QBank_05_Science.pdf",
       "source_text_before_cleanup": "৪২৪. ইউরি গ্যাগারিন মহাশুন্যে যান_\nক) ১৯৫৬ সালে        খ) ১৯৬১ সালে\nগ) ১৯৬৪ সালে       ঘ) ১৯৬৯ সালে\nউত্তর: খ\n\nব্যাখ্যা\nসোভিয়েত ইউনিয়নের নভোচারী ইউরি গ্যাগারিন ১৯৬১ সালের ১২ এপ্রিল\nভস্টক-১ নভোযানে চড়ে মহাশুন্যে যান এবং পৃথিবীকে একবার প্রদক্ষিণ\nকরেন। তিনিই মহাশূন্যে যাওয়া প্রথম মানুষ |\n\n৩৩তম বিসিএস",
       "id": "sccr_0422",
@@ -10544,7 +10560,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -12333,7 +12350,7 @@
       "answer_raw": "ক",
       "explanation_raw": "কয়লা, পেট্রোল ও প্রাকৃতিক গ্যাস জীবাশ্ম জ্বালানি; এগুলো নবায়নযোগ্য\nনয়। তাই অপশনগুলোর মধ্যে পরমাণু শক্তিকে উত্তর ধরা BI | তবে প্রকৃত\nঅর্থে পরমাণু শক্তিও নবায়নযোগ্য নয়, কারণ এর জ্বালানি ইউরেনিয়ামের\nমজুত সীমিত; একে সাধারণত বিকল্প বা পরিচ্ছন্ন জ্বালানি বলা হয়।",
       "question_text_raw": "নবায়নযোগ্য জ্বালানি কোনটি;",
-      "source_page": null,
+      "source_page": 253,
       "source_pdf": "BCS_QBank_05_Science.pdf",
       "source_text_before_cleanup": "৪৯৬. নবায়নযোগ্য জ্বালানি কোনটি;\nক) পরমাণু শক্তি         খ) কয়লা\nগ) পেট্রোল         ঘ) প্রাকৃতিক গ্যাস\nউত্তর:ক\n\nব্যাখ্যা\n\nকয়লা, পেট্রোল ও প্রাকৃতিক গ্যাস জীবাশ্ম জ্বালানি; এগুলো নবায়নযোগ্য\nনয়। তাই অপশনগুলোর মধ্যে পরমাণু শক্তিকে উত্তর ধরা BI | তবে প্রকৃত\nঅর্থে পরমাণু শক্তিও নবায়নযোগ্য নয়, কারণ এর জ্বালানি ইউরেনিয়ামের\nমজুত সীমিত; একে সাধারণত বিকল্প বা পরিচ্ছন্ন জ্বালানি বলা হয়।\n\n৩৮তম, ৩৩তম বিসিএস",
       "id": "sccr_0494",
@@ -12342,7 +12359,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -12408,7 +12426,7 @@
       "answer_raw": "ক",
       "explanation_raw": "ফরাসি শিক্ষক লুই ব্রেইল ১৮২৪ সালে দৃষ্টিপ্রতিবন্ধীদের জন্য লিখন ও পঠন\nপদ্ধতি উদ্ভাবন করেন। এ পদ্ধতিতে কাগজে উচু Fal ছয়টি বিন্দুর বিভিন্ন\nবিন্যাস আঙুল দিয়ে ACT পড়া হয়।",
       "question_text_raw": "অন্ধদের জন্য লিখনরীতির উদ্ভাবন করেন -",
-      "source_page": null,
+      "source_page": 254,
       "source_pdf": "BCS_QBank_05_Science.pdf",
       "source_text_before_cleanup": "৪৯৯. অন্ধদের জন্য লিখনরীতির উদ্ভাবন করেন -\nক) ব্রেইল            খ) কপার্নিকাস\nগ) ডেভিটবোর        ঘ) টমাস আলভা এডিসন\nউত্তর: ক\n\nব্যাখ্যা\nফরাসি শিক্ষক লুই ব্রেইল ১৮২৪ সালে দৃষ্টিপ্রতিবন্ধীদের জন্য লিখন ও পঠন\nপদ্ধতি উদ্ভাবন করেন। এ পদ্ধতিতে কাগজে উচু Fal ছয়টি বিন্দুর বিভিন্ন\nবিন্যাস আঙুল দিয়ে ACT পড়া হয়।\n\n২৭তম বিসিএস",
       "id": "sccr_0497",
@@ -12417,7 +12435,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -13080,7 +13099,7 @@
     "extracted_records": 523,
     "pdf_cover_question_count": 525,
     "difference_from_cover": -2,
-    "records_missing_page": 20,
+    "records_missing_page": 1,
     "records_missing_question_text": 2,
     "records_missing_exam_history": 23,
     "records_with_invalid_answer": 4,
