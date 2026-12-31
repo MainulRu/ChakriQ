@@ -117,7 +117,7 @@ test("Published exam history removes duplicate occurrences of the same exam", ()
   filterPublishedExamAppearances(row, [
     { name: "12th BCS", year: "1991", stage: "প্রিলিমিনারি", categoryId: "bcs", questionNumber: "1" },
     { name: "12th BCS", year: "1991", stage: "প্রিলিমিনারি", categoryId: "bcs", questionNumber: "15" },
-    { name: "10th BCS", year: "1989", stage: "প্রিলিমinary", categoryId: "bcs", questionNumber: "7" }
+    { name: "10th BCS", year: "1989", stage: "প্রিলিমিনারি", categoryId: "bcs", questionNumber: "7" }
   ]);
   assert.equal(row.publishedExamAppearances.length, 2);
   assert.equal(row.examAppearances.length, 2);
