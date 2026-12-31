@@ -2590,22 +2590,29 @@
     {
       "question_number": 103,
       "exam_history_raw": "৩৫তম বিসিএস",
-      "question_and_options_raw": "",
-      "options_detected": {},
+      "question_and_options_raw": "১০৮. ১২ এর কত শতাংশ ১৮ হবে?\nক) ১১০\nখ) ১৫০\nগ) ১২৫\nঘ) ১৬০",
+      "options_detected": {
+        "ক": "১১০",
+        "খ": "১৫০",
+        "গ": "১২৫",
+        "ঘ": "১৬০"
+      },
       "answer_raw": "খ",
-      "explanation_raw": "",
-      "question_text_raw": "",
+      "explanation_raw": "(১৮ ÷ ১২) × ১০০ = ১৫০%।",
+      "question_text_raw": "১২ এর কত শতাংশ ১৮ হবে?",
       "source_page": 51,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
-      "source_text_before_cleanup": "উত্তর: খ\n\n৩৪তম বিসিএস",
+      "source_text_before_cleanup": "উত্তর: খ\n\n৩৪তম বিসিএস\n[Recovery OCR PSM3 page 51]\n১০৮. ১২ এর কত শতাংশ ১৮ হবে?\nক) ১১০\nখ) ১৫০\nগ) ১২৫\nঘ) ১৬০\nউত্তর: খ\nব্যাখ্যা: (১৮ ÷ ১২) × ১০০ = ১৫০%।",
       "id": "mecr_0103",
       "validation": {
         "has_answer": true,
-        "has_explanation": false,
-        "detected_option_count": 0,
+        "has_explanation": true,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": false,
+        "correction_note": "Reconstructed from PSM3 page 51; reordered OCR columns and normalized notation. Direct PDF visual verification pending."
+      },
+      "source_question_number": "১০৮"
     },
     {
       "question_number": 104,
@@ -5281,11 +5288,11 @@
     "pdf_cover_question_count": 217,
     "difference_from_cover": -7,
     "records_missing_page": 17,
-    "records_missing_question_text": 1,
+    "records_missing_question_text": 0,
     "records_missing_exam_history": 12,
     "records_with_invalid_answer": 1,
-    "records_without_four_detected_options": 45,
-    "records_missing_explanation": 6,
+    "records_without_four_detected_options": 44,
+    "records_missing_explanation": 5,
     "status": "review_required"
   },
   "pdf_cover_count_note": "Count agrees in two OCR versions; direct visual PDF verification is still required."
