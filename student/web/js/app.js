@@ -517,7 +517,7 @@ function openBanglaReviewTopic(chapter,topic){
  let html='<button type="button" class="cq-review-back" id="banglaReviewBack">‹ অধ্যায় ও টপিকে ফিরে যান</button><h3>'+escapeHTML(topic)+'</h3><label class="cq-review-privacy"><input type="checkbox" id="banglaReviewHideToggle" '+(banglaReviewHideAnswers?'checked':'')+'> উত্তর লুকান</label>';
  items.forEach((q,index)=>{
   const raw=String(q.question_and_options_raw||"").split(/\r?\n/)[0].trim();
-  const question=raw.replace(/^\s*\d+\s*[.)।-]?\s*/,"");
+  const question=raw.replace(/^\s*[0-9০-৯]+\s*[.)।-]?\s*/,"");
   const opts=q.options_detected||{};
   html+='<article class="cq-review-question"><h4>'+String(index+1).toLocaleString("bn-BD")+'. '+escapeHTML(question)+'</h4><div class="cq-review-options">';
   ["ক","খ","গ","ঘ"].forEach(key=>{if(opts[key]!==undefined)html+='<p><b>'+key+') </b>'+escapeHTML(String(opts[key]))+'</p>'});
