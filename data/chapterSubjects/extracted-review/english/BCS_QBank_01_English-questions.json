@@ -1,6 +1,6 @@
 {
   "source": [
-    "data/chapterSubjects/pdf-input/01_English.pdf",
+    "data/chapterSubjects/pdf-input/BCS_QBank_01_English.pdf",
     "data/chapterSubjects/extracted-review/english/BCS_QBank_01_English-ocr-psm3.txt",
     "data/chapterSubjects/extracted-review/english/BCS_QBank_01_English-ocr-psm4.txt"
   ],
@@ -24076,7 +24076,10 @@
     }
   ],
   "pdf_cover_question_count": 988,
-  "pdf_cover_count_verified_by": true,
+  "pdf_cover_count_verified_by": [
+    "PSM3 OCR",
+    "PSM4 OCR"
+  ],
   "validation_summary": {
     "extracted_records": 968,
     "pdf_cover_question_count": 988,
@@ -24088,5 +24091,6 @@
     "records_without_four_detected_options": 479,
     "records_missing_explanation": 4,
     "status": "review_required"
-  }
+  },
+  "pdf_cover_count_note": "Count agrees in two OCR versions; direct visual PDF verification is still required."
 }
