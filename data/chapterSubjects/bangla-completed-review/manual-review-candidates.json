@@ -2588,7 +2588,7 @@
     },
     {
       "reviewId": "ambiguous-561",
-      "reviewStatus": "pending_human",
+      "reviewStatus": "human_confirmed",
       "reason": "multiple_canonical_candidates_for_same_question_text",
       "source": {
         "questionNumber": 561,
@@ -2701,8 +2701,16 @@
         "confidence": "high_exam_identity",
         "recommendedCandidateId": "q_76616ec971baa1eee4c39548ee63c1defe48ba789a3e88ffbf7079c5e1422757",
         "evidence": "Source exam number 16 uniquely matches candidate exam 16th BCS.",
-        "reviewStatus": "pending_human",
-        "guardrail": "Recommendation only; do not add to catalog until a human confirms the options and topic."
+        "reviewStatus": "human_confirmed",
+        "guardrail": "Recommendation only; do not add to catalog until a human confirms the options and topic.",
+        "humanReviewHistory": [],
+        "humanReview": {
+          "decision": "confirmed",
+          "candidateId": "q_76616ec971baa1eee4c39548ee63c1defe48ba789a3e88ffbf7079c5e1422757",
+          "note": "",
+          "reviewedBy": "mainul.ru.ac.bd@gmail.com",
+          "reviewedAt": "2026-12-31T15:00:09.553Z"
+        }
       }
     }
   ],
@@ -2715,5 +2723,5 @@
       "stillPendingHuman": 28
     }
   },
-  "updatedAt": "2026-12-31T15:00:05.328Z"
+  "updatedAt": "2026-12-31T15:00:09.553Z"
 }
