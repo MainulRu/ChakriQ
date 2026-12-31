@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import worker, { bearerToken, classifyProgressRecoveryWriteFailure, sameProgressRecoverySnapshot, canApplyProgressRecoveryConflict, mapUniversalQuestionForStudent, filterPublishedExamAppearances, mergePublishedDuplicateExamHistory, groupCommonPublishedQuestions, rateLimitBuckets, isFirestoreAvailabilityError } from "../services/api/src/index.ts";
+import worker, { bearerToken, classifyProgressRecoveryWriteFailure, sameProgressRecoverySnapshot, canApplyProgressRecoveryConflict, mapUniversalQuestionForStudent, filterPublishedExamAppearances, mergePublishedDuplicateExamHistory, expandPublishedExamOccurrences, groupCommonPublishedQuestions, rateLimitBuckets, isFirestoreAvailabilityError } from "../services/api/src/index.ts";
 
 test("question-list reads use a dedicated rate limit instead of the shared 60-request bucket", () => {
   assert.deepEqual(rateLimitBuckets("questionlist"), [{ s: "questionlist", n: 180 }]);
@@ -120,6 +120,47 @@ test("Published canonical MCQs can be explicitly published in multiple exams", (
     { name: "31st BCS", year: "2011", stage: "প্রিলিমিনারি", set: "সুরমা", categoryId: "bcs" }
   ]);
   assert.deepEqual(row.examAppearances.map(item => item.name), ["12th BCS", "31st BCS"]);
+});
+
+test("Published exam-bank rows preserve every exam occurrence while retaining full question history", () => {
+  const rows = [
+    {
+      id: "q_shared",
+      subjectId: "bn",
+      question: "ক্রিয়া পদের মূল অংশকে বলা হয়?",
+      options: { A: "বিভক্তি", B: "ধাতু", C: "প্রত্যয়", D: "কৃৎ" },
+      answer: undefined,
+      examAppearances: [
+        { name: "12th BCS", year: "1991", categoryId: "bcs", questionNumber: "15" },
+        { name: "10th BCS", year: "1989", categoryId: "bcs", questionNumber: "15" }
+      ],
+      publishedExamAppearances: [
+        { name: "10th BCS", year: "1989", categoryId: "bcs", questionNumber: "15" },
+        { name: "12th BCS", year: "1991", categoryId: "bcs", questionNumber: "15" }
+      ],
+      publishedExam: { name: "10th BCS", year: "1989", categoryId: "bcs", questionNumber: "15" }
+    }
+  ];
+  const result = expandPublishedExamOccurrences(rows);
+  assert.equal(result.length, 2);
+  assert.deepEqual(result.map(item => item.publishedExam.name), ["10th BCS", "12th BCS"]);
+  assert.deepEqual(result[0].examAppearances.map(item => item.name), ["12th BCS", "10th BCS"]);
+  assert.deepEqual(result[1].examAppearances.map(item => item.name), ["12th BCS", "10th BCS"]);
+  assert.equal(result[0].questionNumber, "15");
+  assert.equal(result[1].questionNumber, "15");
+  assert.deepEqual(result[0].options, rows[0].options);
+  assert.deepEqual(result[1].options, rows[0].options);
+});
+
+test("Separate published duplicate MCQ records remain present in their own exam banks", () => {
+  const rows = [
+    { id: "q10", subjectId: "bn", question: "ক্রিয়া পদের মূল অংশকে বলা হয়-", options: { A: "বিভক্তি", B: "ধাতু", C: "প্রত্যয়", D: "কৃৎ" }, examAppearances: [{ name: "10th BCS" }], publishedExamAppearances: [{ name: "10th BCS", questionNumber: "7" }] },
+    { id: "q12", subjectId: "bn", question: "ক্রিয়া পদের মূল অংশকে বলা হয়?", options: { A: "বিভক্তি", B: "ধাতু", C: "প্রত্যয়", D: "কৃৎ" }, examAppearances: [{ name: "12th BCS" }], publishedExamAppearances: [{ name: "12th BCS", questionNumber: "1" }] }
+  ];
+  const result = expandPublishedExamOccurrences(rows);
+  assert.equal(result.length, 2);
+  assert.deepEqual(result.map(item => item.publishedExam.name), ["10th BCS", "12th BCS"]);
+  assert.deepEqual(result.map(item => item.questionNumber), ["7", "1"]);
 });
 
 test("Shared instructions with different choices remain separate MCQs", () => {
