@@ -94,10 +94,20 @@
         "humanReview": {
           "decision": "confirmed",
           "candidateId": "q_998c184a6372f4f92c89b09994d7ae748eb9cdd0eb4a4806c1d565b87ec34d91",
-          "note": "",
+          "note": "ক",
           "reviewedBy": "mainul.ru.ac.bd@gmail.com",
-          "reviewedAt": "2026-12-31T14:39:35.213Z"
-        }
+          "reviewedAt": "2026-12-31T14:44:57.662Z"
+        },
+        "humanReviewHistory": [
+          {
+            "decision": "confirmed",
+            "candidateId": "q_998c184a6372f4f92c89b09994d7ae748eb9cdd0eb4a4806c1d565b87ec34d91",
+            "note": "",
+            "reviewedBy": "mainul.ru.ac.bd@gmail.com",
+            "reviewedAt": "2026-12-31T14:39:35.213Z",
+            "supersededAt": "2026-12-31T14:44:57.662Z"
+          }
+        ]
       }
     },
     {
@@ -2479,5 +2489,5 @@
       "stillPendingHuman": 28
     }
   },
-  "updatedAt": "2026-12-31T14:39:57.695Z"
+  "updatedAt": "2026-12-31T14:44:57.662Z"
 }
