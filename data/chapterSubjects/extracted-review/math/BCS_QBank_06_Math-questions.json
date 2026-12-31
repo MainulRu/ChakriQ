@@ -7,7 +7,7 @@
   "status": "review_required",
   "expected_question_count": 647,
   "extracted_question_count": 554,
-  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.,Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null. Math record 318: answer normalized to গ from its own OCR explanation (x=0.001); retained manual-review flag because printed answer glyph is OCR-corrupted.",
+  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.,Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null. Math record 318: answer normalized to গ from its own OCR explanation (x=0.001); retained manual-review flag because printed answer glyph is OCR-corrupted. Recovered 10 missing math exam-history labels from explicit OCR page headings; ambiguous headings remain for manual review.",
   "questions": [
     {
       "question_number": 1,
@@ -751,7 +751,7 @@
     },
     {
       "question_number": 30,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "৩২. নিচের কোন সংখ্যাটি মৌলিক?\n\nক) ৯১             খ) ১৪৩\nগ) 84                   ঘ) ৮৭\nব্যাখ্যা\n৮৭-৩ * ২৯\n৯১-_৭ * ১৩\n১৪৩ =S9X ১৩\n\nএগুলোর উৎপাদক আছে, তাই মৌলিক AT |\n৪৭-কে ২, ৩, ৫ কোনোটি দিয়েই ভাগ করা যায় AT |\n৪৭ মৌলিক সংখ্যা।\n\n৩৩. ১ হতে wo পর্যন্ত কয়টি মৌলিক সংখ্যা আছেঃ\n\nক) ১১টি                        খ) ৮টি\nগ) ১০টি                        ঘ) ৯টি\nব্যাখ্যা\n১ থেকে ৩০ পর্যন্ত মৌলিক সংখ্যা:\n২, ৩, ৫, ৭, ১১, ১৩, ১৭, ১৯, ২৩, ২৯\n.. মোট ১০টি\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ\n\n১০ম বিসিএস",
       "options_detected": {
         "ক": "৯১",
@@ -771,12 +771,14 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "history_recovered_from_ocr": true,
+        "history_review_note": "PSM3/PSM4 OCR page 23: exam heading ১০ম বিসিএস appears with questions 32–33."
       }
     },
     {
       "question_number": 31,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "১০ম বিসিএস",
       "options_detected": {},
       "answer_raw": "গ",
@@ -792,7 +794,9 @@
         "detected_option_count": 0,
         "needs_manual_review": true,
         "psm3_psm4_match": false,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "history_recovered_from_ocr": true,
+        "history_review_note": "PSM3/PSM4 OCR page 23: exam heading ১০ম বিসিএস appears with questions 32–33."
       }
     },
     {
@@ -1151,7 +1155,7 @@
     },
     {
       "question_number": 46,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\nছাত্রসংখ্যা ৮, ১০ ও ১২ দ্বারা বিভাজ্য এবং একটি পূর্ণবর্গ সংখ্যা।\n৮, ১০ ও ১২-এর ল.সা.গু. = ১২০\n১২০-২*২*২৮* ৩৮৫\nএখানে ২ ৩ ও ৫ জোড়া ছাড়া আছে।\nপূর্ণবর্গ করতে ১২০-কে ২ * ৩ * ৫& -৩০ দিয়ে গুণ করতে হবে।\n“. ছাত্রসংখ্যা = ১২০ x ৩০ = ৩৬০০\n১০ম বিসিএস\nBb. দুটি সংখ্যার গুণফল ১৫৩৬ | সংখ্যা দুটোর ল.সা.গু ৯৬ হলে\nFHL. PO?\nক) ১৬                     খ) ২৪\nগ) ৩২                     ঘ) ১২",
       "options_detected": {
         "ক": "১৬",
@@ -1172,7 +1176,9 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": false,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "history_recovered_from_ocr": true,
+        "history_review_note": "PSM3 OCR page 32: explicit ১০ম বিসিএস heading for the next question block."
       }
     },
     {
@@ -1616,7 +1622,7 @@
     },
     {
       "question_number": 65,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "১০ম বিসিএস\n\nva. (1.01 x .001) / (.2 x .02 x .002) এর মান কতঃ\na) 1                          0\n)  80                      *)    00\n\nগ) _1_                             ঘ\n)     8000                                              )\n\nco| 22",
       "options_detected": {
         "গ": "_1_",
@@ -1634,7 +1640,9 @@
         "has_explanation": true,
         "detected_option_count": 2,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "history_recovered_from_ocr": true,
+        "history_review_note": "PSM3 OCR page 45: explicit ১০ম বিসিএস heading."
       }
     },
     {
@@ -2614,7 +2622,7 @@
     },
     {
       "question_number": 105,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "১০ম বিসিএস\n১০৮. সরল সুদের হার শতকরা কত টাকা হলে যে কোনো মূলধন ৮\nবছরে সুদে - আসলে তিনগুণ হবেঃ\n\nক) ১২.৫০ টাকা        খ) ২০ টাকা\nগ) ২৫ টাকা         ঘ) ১৫টাকা",
       "options_detected": {
         "ক": "১২.৫০ টাকা",
@@ -2634,7 +2642,9 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "history_recovered_from_ocr": true,
+        "history_review_note": "PSM3 OCR page 80: explicit ১০ম বিসিএস heading."
       }
     },
     {
@@ -2689,7 +2699,7 @@
     },
     {
       "question_number": 108,
-      "exam_history_raw": "",
+      "exam_history_raw": "৪৮তম বিশেষ বিসিএস",
       "question_and_options_raw": "৪হতম বিশেষ বিসিএস\n১১১. টাকার ৩টি এবং টাকায় ৫টি দরে সমান সংখ্যক আমলকি ক্রয়\nকরে এক ব্যক্তি টাকায় ৪টি করে আমলকি বিক্রয় করলেন। এ\nব্যক্তির শতকরা কত লাভ ব৷ ক্ষতি হলো তা নির্ণয় করুন।\nক) ৪.২৫% লাভ        খ) ৫.২৫% ক্ষতি\nগ) ৬.২৫০% ক্ষতি       ঘ) ৭.২৫০% ভাল",
       "options_detected": {
         "ক": "৪.২৫% লাভ",
@@ -2709,7 +2719,9 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "history_recovered_from_ocr": true,
+        "history_review_note": "PSM3 OCR page 83: explicit ৪৮তম বিশেষ বিসিএস heading."
       }
     },
     {
@@ -3012,7 +3024,7 @@
     },
     {
       "question_number": 121,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "১০ম বিসিএস\n১২৪. কোনো একটি জিনিস নির্মাতা 20% লাভে ও খুচরা বিক্রেতা\n২০% লাভে বিক্রয় করে। দি এ জিনিসের নির্মাণ খরচ ১০০\n\nক) ১৪০ টাকা          খ) ১২০ টাকা\nগ) ১৪৪ টাকা        ঘ) ১২৪ টাকা",
       "options_detected": {
         "ক": "১৪০ টাকা",
@@ -3032,7 +3044,9 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "history_recovered_from_ocr": true,
+        "history_review_note": "PSM3 OCR page 96: explicit ১০ম বিসিএস heading."
       }
     },
     {
@@ -3564,7 +3578,7 @@
     },
     {
       "question_number": 143,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "১০ম বিসিএস\n\n১৪৬. ৬০ লিটার কেরোসিনের ও পেক্ট্রোলের মিশ্রণের অনুপাত ৭ : © |\nএ মিশ্রণে কত লিটার পেট্রোল মিশালে অনুপাত ৩ : ৭ হবে ৪\nক) ৭০            খ) ৮০\nগ) ৯০            ঘ) ৯৮",
       "options_detected": {
         "ক": "৭০",
@@ -3584,7 +3598,9 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "history_recovered_from_ocr": true,
+        "history_review_note": "PSM3 OCR page 112: explicit ১০ম বিসিএস heading."
       }
     },
     {
@@ -4186,7 +4202,7 @@
     },
     {
       "question_number": 168,
-      "exam_history_raw": "",
+      "exam_history_raw": "৪৮তম বিশেষ বিসিএস",
       "question_and_options_raw": "টপিক ১.১০ * ১৩টি প্রশ্ন\n\nসময়, দুরত্ব ও গতিবেগ (ট্রেন, নৌকা -শআ্রোত)\n১০ম-২০তম       ২১তম-৩০তম      ৪১তম-৫০তম\nরর      ভা\naf            aig            of\n৪হতম বিশেষ বিসিএস\n\n১৭৩. ৩০ কি.মি. পথ পাড়ি দিতে জয়নুলের রনির থেকে ২ ঘণ্টা সময়\nবেশি লেগেছে। জয়নুল যদি তার গতি দ্বিগুণ করত তাহলে রনির\nথেকে ১ ঘণ্টা সময় কম লাগত। জয়নুলের গতি কত ছিলঃ\n\nক) ৪ কি.মি./ঘণ্টা           খ) & কি.মি./ঘণ্টা\nগ) ৬ কি.মি./ঘণ্টা          ঘ) ৭.৫ কি.মি./ঘণ্টা",
       "options_detected": {
         "ক": "৪ কি.মি./ঘণ্টা",
@@ -4206,7 +4222,9 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "history_recovered_from_ocr": true,
+        "history_review_note": "PSM3 OCR page 133: explicit ৪৮তম বিশেষ বিসিএস heading."
       }
     },
     {
@@ -4951,7 +4969,7 @@
     },
     {
       "question_number": 199,
-      "exam_history_raw": "",
+      "exam_history_raw": "৩২তম বিশেষ বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\n\nআমরা জানি,\n\njo eRe  _ এ\nচা (x 8+ 3(x =)\n=734+3x7\n\n= 343 +21\n\n= 364\n\n২০৪. যদি ৪৫+ = 51 হয় তবে ৪ 3 এর মান কতঃ\n\nক) +9\nগ) 45\n\nSs\n\n+7\n+3\n\n=",
       "options_detected": {
         "ক": "+9",
@@ -4970,7 +4988,9 @@
         "detected_option_count": 2,
         "needs_manual_review": true,
         "psm3_psm4_match": false,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "history_recovered_from_ocr": true,
+        "history_review_note": "PSM3 OCR page 158: explicit ৩২তম বিশেষ বিসিএস heading."
       }
     },
     {
@@ -13824,7 +13844,7 @@
     "difference_from_cover": -9,
     "records_missing_page": 0,
     "records_missing_question_text": 9,
-    "records_missing_exam_history": 39,
+    "records_missing_exam_history": 29,
     "records_with_invalid_answer": 1,
     "records_without_four_detected_options": 127,
     "records_missing_explanation": 65,
