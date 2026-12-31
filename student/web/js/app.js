@@ -540,7 +540,7 @@ function openBanglaReviewTopic(chapter,topic){
  const reader=$("#banglaReviewReaderView"),indexView=$("#banglaIndexView");if(!reader||!banglaCompletedReviewData)return;
  const items=banglaCompletedReviewData.questions.filter(q=>q.chapter_context===chapter&&q.topic_context===topic).sort((a,b)=>(Number(a.question_number)||0)-(Number(b.question_number)||0));
  const count=items.length;
- const cleanLabel=value=>String(value||"").replace(/^\\s*\\d+(?:\\.\\d+)*\\s*[·.)-]\\s*/,"").trim();
+ const cleanLabel=value=>String(value||"").replace(/^\s*\d+(?:\.\d+)*\s*[·.)-]\s*/,"").trim();
  const bookmarkStoreKey="chakriq-bangla-review-bookmarks";
  let savedBookmarks=[];
  try{const stored=JSON.parse(localStorage.getItem(bookmarkStoreKey)||"[]");if(Array.isArray(stored))savedBookmarks=stored.map(String)}catch(_){}
@@ -548,12 +548,12 @@ function openBanglaReviewTopic(chapter,topic){
  const bookmarkId=q=>"bangla-review::"+String(q.chapter_context||"")+"::"+String(q.topic_context||"")+"::"+String(q.question_number||"");
  let html='<div class="crumbs"><button type="button" id="backBanglaReviewIndex">‹ বাংলা সম্পূর্ণ প্রশ্ন বিভাগ</button></div>'+head(escapeHTML(topic),formatBengaliNumber(count)+"টি MCQ · স্বাধীন প্রশ্ন সংগ্রহ",false)+'<label class="cq-answer-privacy"><input type="checkbox" id="banglaReviewHideToggle" '+(banglaReviewHideAnswers?'checked':'')+'><span>🙈 উত্তর লুকিয়ে পড়ুন</span><small>নিজে ভেবে উত্তর দিন, পরে মিলিয়ে নিন</small></label><div class="cq-question-stack">';
  items.forEach((q,index)=>{
-  const rawLines=String(q.question_and_options_raw||"").split(/\\r?\\n/).map(line=>line.trim()).filter(Boolean);
+  const rawLines=String(q.question_and_options_raw||"").split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
   let question="";
   for(const line of rawLines){
-   const candidate=line.replace(/^\\s*[0-9০-৯]+\\s*[.)।-]?\\s*/,"").replace(/^\\s*\\[[^\\]]+\\]\\s*/,"").trim();
-   if(!candidate||/^[কখগঘ]\\s*[).]/.test(candidate))continue;
-   question=candidate.split(/\\s*\\|\\s*ক\\s*[).]/,1)[0].trim();
+   const candidate=line.replace(/^\s*[0-9০-৯]+\s*[.)।-]?\s*/,"").replace(/^\s*\[[^\]]+\]\s*/,"").trim();
+   if(!candidate||/^[কখগঘ]\s*[).]/.test(candidate))continue;
+   question=candidate.split(/\s*\|\s*ক\s*[).]/,1)[0].trim();
    if(question)break;
   }
   const opts=q.options_detected||{},answer=String(q.answer_raw||"উল্লেখ নেই").trim(),id=bookmarkId(q),isSaved=bookmarkSet.has(id);
