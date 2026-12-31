@@ -1,6 +1,6 @@
 {
   "source": [
-    "data/chapterSubjects/pdf-input/05_Science.pdf",
+    "data/chapterSubjects/pdf-input/BCS_QBank_05_Science.pdf",
     "data/chapterSubjects/extracted-review/science/BCS_QBank_05_Science-ocr-psm3.txt",
     "data/chapterSubjects/extracted-review/science/BCS_QBank_05_Science-ocr-psm4.txt"
   ],
@@ -13086,5 +13086,6 @@
     "records_without_four_detected_options": 11,
     "records_missing_explanation": 5,
     "status": "review_required"
-  }
+  },
+  "pdf_cover_count_note": "Count agrees in two OCR versions; direct visual PDF verification is still required."
 }
