@@ -3508,7 +3508,7 @@
       "answer_raw": "গ",
       "explanation_raw": "admit of = (অজুহাত, ব্যাখ্যা, সন্দেহের) অবকাশ থাকা । Your\nconduct admits of no excuse = তোমার আচরণের কোনো\nঅজুহাত চলে AT |",
       "question_text_raw": "Your conduct admits ____ no excuse.",
-      "source_page": null,
+      "source_page": 71,
       "source_pdf": "BCS_QBank_01_English.pdf",
       "source_text_before_cleanup": "588. Your conduct admits ____ no excuse.\nক) to                              খ) for\nগ) of                              ঘ) at\nউত্তর: গ\nব্যাখ্যা\n\nadmit of = (অজুহাত, ব্যাখ্যা, সন্দেহের) অবকাশ থাকা । Your\nconduct admits of no excuse = তোমার আচরণের কোনো\nঅজুহাত চলে AT |\n\n২৯তম বিসিএস",
       "id": "encr_0141",
@@ -3517,7 +3517,10 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true,
+        "source_page_verified_from_ocr_footer": true,
+        "correction_note": "Source page 71 confirmed from the printed footer on matching PSM3/PSM4 OCR page. Question content unchanged."
       }
     },
     {
@@ -4636,7 +4639,7 @@
       "answer_raw": "খ",
       "explanation_raw": "a/an নির্ভর করে উচ্চারণের ওপর, বানানের ওপর নয় | চয-এর F\n\nউচ্চারিত হয় \"এফ\" (স্বরধবনি দিয়ে শুরু), তাই an: an FBI analyst,\nan MA, an MP, an hour |",
       "question_text_raw": "১৮৭, Select the right determiner: ‘She works as ____ FBI analyst.’",
-      "source_page": null,
+      "source_page": 89,
       "source_pdf": "BCS_QBank_01_English.pdf",
       "source_text_before_cleanup": "১৮৭, Select the right determiner: ‘She works as ____\nFBI analyst.’\nক) a\nখ) an\nগ) the\nঘ) none of the above\nউত্তর: খ\nব্যাখ্যা\na/an নির্ভর করে উচ্চারণের ওপর, বানানের ওপর নয় | চয-এর F\n\nউচ্চারিত হয় \"এফ\" (স্বরধবনি দিয়ে শুরু), তাই an: an FBI analyst,\nan MA, an MP, an hour |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 89\n\n===== PAGE 90 =====\n৪২তম বিশেষ বিসিএস",
       "id": "encr_0186",
@@ -4645,7 +4648,10 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true,
+        "source_page_verified_from_ocr_footer": true,
+        "correction_note": "Source page 89 confirmed from the printed footer on matching PSM3/PSM4 OCR page. Question content unchanged."
       }
     },
     {
@@ -5258,7 +5264,7 @@
       "answer_raw": "খ",
       "explanation_raw": "অতীতের দুটি কাজের মধ্যে যেটি আগে ঘটে সেটি past perfect (had\n+ past participle) এবং যেটি পরে ঘটে সেটি past simple হয়।\nbefore-44 আগের clause ও ৪:0০1-এর পরের clause past\nperfect |",
       "question_text_raw": "She told me his name after he -----x",
-      "source_page": null,
+      "source_page": 102,
       "source_pdf": "BCS_QBank_01_English.pdf",
       "source_text_before_cleanup": "258. She told me his name after he -----x\nক) left                            খ) had left\n) has left                     ঘ) has been leaving\nউত্তর: খ\nব্যাখ্যা\n\nঅতীতের দুটি কাজের মধ্যে যেটি আগে ঘটে সেটি past perfect (had\n+ past participle) এবং যেটি পরে ঘটে সেটি past simple হয়।\nbefore-44 আগের clause ও ৪:0০1-এর পরের clause past\nperfect |\n\n২৪তম বিসিএস",
       "id": "encr_0211",
@@ -5267,7 +5273,10 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true,
+        "source_page_verified_from_ocr_footer": true,
+        "correction_note": "Source page 102 confirmed from the printed footer on matching PSM3/PSM4 OCR page. Question content unchanged."
       }
     },
     {
@@ -5903,7 +5912,7 @@
       "answer_raw": "গ",
       "explanation_raw": "second conditional (বর্তমানের অবাস্তব কল্পনা): if + past\n\nsimple, would + base form | এ ক্ষেত্রে be verb সব subject-\nএর সাথে were হয়: If 1 were you, I would...",
       "question_text_raw": "২৩৮ Complete the sentence: If I were you, I ---- take the money:",
-      "source_page": null,
+      "source_page": 114,
       "source_pdf": "BCS_QBank_01_English.pdf",
       "source_text_before_cleanup": "২৩৮ Complete the sentence: If I were you, I ----\ntake the money:\nক) shall                          2) will\nগ) would                        ঘ) may\nউত্তর: গ\nব্যাখ্যা\nsecond conditional (বর্তমানের অবাস্তব কল্পনা): if + past\n\nsimple, would + base form | এ ক্ষেত্রে be verb সব subject-\nএর সাথে were হয়: If 1 were you, I would...\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 114\n\n===== PAGE 116 =====\n৩৯তম বিশেষ বিসিএস",
       "id": "encr_0237",
@@ -5912,7 +5921,10 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true,
+        "source_page_verified_from_ocr_footer": true,
+        "correction_note": "Source page 114 confirmed from the printed footer on matching PSM3/PSM4 OCR page. Question content unchanged."
       }
     },
     {
@@ -11022,7 +11034,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "geriatrics = বার্ধক্য চিকিৎসাবিদ্যা; বয়স্ক মানুষের (নারী-পুরুষ উভয়ের)\nরোগ ও Uy নিয়ে কাজ করে। শিশুদের চিকিৎসা = paediatrics |",
       "question_text_raw": "‘Geriatrics’ is the branch of medicine concerned with the diseases and care of-",
-      "source_page": null,
+      "source_page": 219,
       "source_pdf": "BCS_QBank_01_English.pdf",
       "source_text_before_cleanup": "885. ‘Geriatrics’ is the branch of medicine\nconcerned with the diseases and care of-\nক) newly-weds                খ) old women\n\nগ) newborn babies      x) old people\nউত্তর: ঘ\n\nব্যাখ্যা\ngeriatrics = বার্ধক্য চিকিৎসাবিদ্যা; বয়স্ক মানুষের (নারী-পুরুষ উভয়ের)\nরোগ ও Uy নিয়ে কাজ করে। শিশুদের চিকিৎসা = paediatrics |\n\n৩৯তম বিশেষ বিসিএস",
       "id": "encr_0442",
@@ -11031,7 +11043,10 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true,
+        "source_page_verified_from_ocr_footer": true,
+        "correction_note": "Source page 219 confirmed from the printed footer on matching PSM3/PSM4 OCR page. Question content unchanged."
       }
     },
     {
@@ -11170,7 +11185,7 @@
       "answer_raw": "ক",
       "explanation_raw": "omnivorous = সর্বভুক (উত্তিদ ও প্রাণী দুই-ই খায়); omni = সব।\nherbivorous = তৃণভোজী; carnivorous = মাংসাশী;\nfrugivorous = ফলভোজী।",
       "question_text_raw": "The word ‘omnivorous’ means :",
-      "source_page": null,
+      "source_page": 221,
       "source_pdf": "BCS_QBank_01_English.pdf",
       "source_text_before_cleanup": "৪৫৫. The word ‘omnivorous’ means :\nক) eating all types of food\n2) eating only fruits\nগ) eating only meat\nঘ) eating grass and plants only\n\nউত্তর: ক\n\nব্যাখ্যা\n\nomnivorous = সর্বভুক (উত্তিদ ও প্রাণী দুই-ই খায়); omni = সব।\nherbivorous = তৃণভোজী; carnivorous = মাংসাশী;\nfrugivorous = ফলভোজী।\n\nঅনন্য একাডেমি « বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 221\n\n===== PAGE 224 =====\n৩৬তম বিসিএস",
       "id": "encr_0448",
@@ -11179,7 +11194,10 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true,
+        "source_page_verified_from_ocr_footer": true,
+        "correction_note": "Source page 221 confirmed from the printed footer on matching PSM3/PSM4 OCR page. Question content unchanged."
       }
     },
     {
@@ -13439,7 +13457,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "plurality-4 একটি অর্থ একই সময়ে একাধিক পদে অধিষ্ঠিত থাকা\n(বিশেষত গির্জার পদ)। অন্য অর্থ: TVW; অধিকাংশ ভোট।",
       "question_text_raw": "The word ‘plurality’ means-",
-      "source_page": null,
+      "source_page": 265,
       "source_pdf": "BCS_QBank_01_English.pdf",
       "source_text_before_cleanup": "৫৫০. The word ‘plurality’ means-\nক) The letter ‘S’\nখ) Men and women\nগ) Chaos and confusion\n\nঘ) The holding of more than one office at a time\n\nউত্তর: ঘ\n\nব্যাখ্যা\nplurality-4 একটি অর্থ একই সময়ে একাধিক পদে অধিষ্ঠিত থাকা\n(বিশেষত গির্জার পদ)। অন্য অর্থ: TVW; অধিকাংশ ভোট।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 265\n\n===== PAGE 268 =====\n১৫তম বিসিএস",
       "id": "encr_0540",
@@ -13448,7 +13466,10 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true,
+        "source_page_verified_from_ocr_footer": true,
+        "correction_note": "Source page 265 confirmed from the printed footer on matching PSM3/PSM4 OCR page. Question content unchanged."
       }
     },
     {
@@ -13878,7 +13899,7 @@
       "answer_raw": "ক",
       "explanation_raw": "choir = গির্জার AAT | cast = নাটক বা চলচ্চিত্রের অভিনেতা-\nঅভিনেত্রীর দল; claque = ভাড়াটে হাততালিদাতার দল; clump =\nগাছের ঝোপ।",
       "question_text_raw": "«vb. Anumber of singers in a church is called--",
-      "source_page": null,
+      "source_page": 273,
       "source_pdf": "BCS_QBank_01_English.pdf",
       "source_text_before_cleanup": "«vb. Anumber of singers in a church is called--\n\nক) Choir           খ) Cast\nগ) Claque         x) Clump\n\nউত্তর: ক\n\nব্যাখ্যা\n\nchoir = গির্জার AAT | cast = নাটক বা চলচ্চিত্রের অভিনেতা-\nঅভিনেত্রীর দল; claque = ভাড়াটে হাততালিদাতার দল; clump =\nগাছের ঝোপ।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 273\n\n===== PAGE 276 =====\n৪৩তম, ৩৮তম, ১৪তম বিসিএস",
       "id": "encr_0558",
@@ -13887,7 +13908,10 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true,
+        "source_page_verified_from_ocr_footer": true,
+        "correction_note": "Source page 273 confirmed from the printed footer on matching PSM3/PSM4 OCR page. Question content unchanged."
       }
     },
     {
@@ -18061,7 +18085,7 @@
       "answer_raw": "খ",
       "explanation_raw": "out and out = পুরোদস্তর, সম্পূর্ণভাবে (thoroughly) |",
       "question_text_raw": "'Out and out' means-",
-      "source_page": null,
+      "source_page": 331,
       "source_pdf": "BCS_QBank_01_English.pdf",
       "source_text_before_cleanup": "৭৪২. 'Out and out' means-\nক) Not at all                    খ) Thoroughly\nগ) To be last                  ঘ) Man of outside\nউত্তর: খ\n\nব্যাখ্যা\nout and out = পুরোদস্তর, সম্পূর্ণভাবে (thoroughly) |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 346\n\n===== PAGE 349 =====\nটপিক ৩.৯ * ৩টি প্রশ্ন\nTranslation\n\n৩৩তম বিসিএস",
       "id": "encr_0727",
@@ -18070,7 +18094,10 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true,
+        "source_page_verified_from_ocr_footer": true,
+        "correction_note": "Source page 331 confirmed from the printed footer on matching PSM3/PSM4 OCR page. Question content unchanged."
       }
     },
     {
@@ -22845,7 +22872,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "\"Ulysses\" (১৯২২) জেমস জয়েসের উপন্যাস; stream of\nconsciousness রীতিতে লেখা, ভাবলিনের একটি দিনের (১৬ জুন\n\n১৯০৪) কাহিনি | একই নামে টেনিসনের কবিতা আছে।",
       "question_text_raw": "‘Ulysses’ is a novel written by-",
-      "source_page": null,
+      "source_page": 453,
       "source_pdf": "BCS_QBank_01_English.pdf",
       "source_text_before_cleanup": "৯৩৯. ‘Ulysses’ is a novel written by-\nক) Joseph Conrad             খ) Thomas Hardy\n\\) Charles Dickens          ঘ) James Joyce\nউত্তর: ঘ\nব্যাখ্যা\n\n\"Ulysses\" (১৯২২) জেমস জয়েসের উপন্যাস; stream of\nconsciousness রীতিতে লেখা, ভাবলিনের একটি দিনের (১৬ জুন\n\n১৯০৪) কাহিনি | একই নামে টেনিসনের কবিতা আছে।\n\n৩৮তম বিসিএস",
       "id": "encr_0919",
@@ -22854,7 +22881,10 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true,
+        "source_page_verified_from_ocr_footer": true,
+        "correction_note": "Source page 453 confirmed from the printed footer on matching PSM3/PSM4 OCR page. Question content unchanged."
       }
     },
     {
@@ -22945,7 +22975,7 @@
       "answer_raw": "ক",
       "explanation_raw": "\"A Passage to India\" (১৯২৪) ই এম ফরস্টারের উপন্যাস; ব্রিটিশ\nশাসিত ভারতে শাসক ও শাসিতের সম্পর্ক, বর্ণবিদ্বেষ এবং প্রাচ্য-পাশ্চাত্যের\nব্যবধান এর বিষয়। চরিত্র: Dr. Aziz, Mrs. Moore, Adela\nQuested, Cyril Fielding |",
       "question_text_raw": "“A Passage to India” is written by:",
-      "source_page": null,
+      "source_page": 449,
       "source_pdf": "BCS_QBank_01_English.pdf",
       "source_text_before_cleanup": "58. “A Passage to India” is written by:\n\nক) E.M. Forster       খ) Rudyard Kipling\nগ) Galls Worthy      ঘ) A.H. Auden\n\nউত্তর: ক\n\nব্যাখ্যা\n\n\"A Passage to India\" (১৯২৪) ই এম ফরস্টারের উপন্যাস; ব্রিটিশ\nশাসিত ভারতে শাসক ও শাসিতের সম্পর্ক, বর্ণবিদ্বেষ এবং প্রাচ্য-পাশ্চাত্যের\nব্যবধান এর বিষয়। চরিত্র: Dr. Aziz, Mrs. Moore, Adela\nQuested, Cyril Fielding |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 454\n\n===== PAGE 457 =====\n৩৬তম বিসিএস",
       "id": "encr_0923",
@@ -22954,7 +22984,10 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true,
+        "source_page_verified_from_ocr_footer": true,
+        "correction_note": "Source page 449 confirmed from the printed footer on matching PSM3/PSM4 OCR page. Question content unchanged."
       }
     },
     {
