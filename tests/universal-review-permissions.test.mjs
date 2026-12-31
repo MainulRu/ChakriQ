@@ -18,7 +18,7 @@ test("super admin can perform all supported review and sync actions", () => {
     "list", "listDrafts", "updateDraft", "decide", "verifyDraft",
     "verifyPublished", "setStatus", "publishDraft", "publishDraftBulk", "deleteDraft", "deletePublishedBulk",
     "backfillStatusStore", "statusStoreDiagnostics", "retryStatusMirror", "retryGitHubSync",
-    "retryFirebaseSync", "listBanglaTopicCandidates", "decideBanglaTopicCandidate"
+    "retryFirebaseSync", "listBanglaTopicCandidates", "decideBanglaTopicCandidate", "publishConfirmedBanglaTopicCandidates"
   ]) assert.equal(canPerformUniversalReviewAction(actor, action), true);
 });
 
@@ -30,7 +30,7 @@ test("admin gets explicit content-management permissions but not system sync con
   ]) assert.equal(canPerformUniversalReviewAction(actor, action), true);
   for (const action of [
     "backfillStatusStore", "retryStatusMirror", "retryGitHubSync",
-    "retryFirebaseSync", "listBanglaTopicCandidates", "decideBanglaTopicCandidate", "unknown"
+    "retryFirebaseSync", "listBanglaTopicCandidates", "decideBanglaTopicCandidate", "publishConfirmedBanglaTopicCandidates", "unknown"
   ]) assert.equal(canPerformUniversalReviewAction(actor, action), false);
 });
 
