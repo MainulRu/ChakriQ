@@ -30,3 +30,12 @@ For subjects whose chapter/topic source data has not yet been verified, keep `ca
 2. Preserve existing IDs after they are used by question mappings.
 3. Keep the Web and Android renderers data-driven and visually unchanged.
 4. Do not reintroduce the `/chapter-practice/catalog` API or D1 table for this section.
+
+## Current verification boundary (2026-12-31)
+
+- The Bangla source PDF has a separate completed-review extraction of 1,021 questions and a separate 8-chapter / 44-topic PDF mapping. Those records do not themselves contain canonical ChakriQ question IDs.
+- The canonical BCS dataset provides a 10-subject taxonomy, not chapter/topic assignments. The current 5,314 records in `data/bcs_db/dataset/universal_admin_questions.json` are draft records and have empty `chapterId`, `chapterIds`, `topicName`, and `topicIds` fields.
+- Therefore, do not copy PDF sequence numbers, question numbers, or temporary extraction row IDs into `questionMapping.questionIds`. First match each extracted question to a canonical record using question text, options, answer, and exam history; send ambiguous or conflicting matches to manual review.
+- The remaining six homepage subjects have source PDFs in `pdf-input/`, but their chapter/topic structures have not yet been extracted and independently verified. Keep their `catalogStatus` as `chapter-data-pending` until that work is complete.
+- Do not change the existing homepage taxonomy or populate guessed topic mappings merely to mark the work complete.
+
