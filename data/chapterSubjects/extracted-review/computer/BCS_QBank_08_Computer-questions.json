@@ -7,12 +7,7 @@
   "status": "review_required",
   "expected_question_count": 225,
   "extracted_question_count": 197,
-  "notes": [
-    "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.",
-    "OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.",
-    "Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.",
-    "Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null."
-  ],
+  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.,Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null. Further computer OCR cross-check: corrected two answer-key glyphs where both OCR option lists and the explanation unambiguously identify option গ (records 83 and 121). Remaining missing histories and incomplete source records remain for manual PDF review.",
   "questions": [
     {
       "question_number": 1,
@@ -2096,7 +2091,7 @@
         "গ": "Android",
         "ঘ": "Symbian"
       },
-      "answer_raw": "F",
+      "answer_raw": "গ",
       "explanation_raw": "আযান্দ্রয়েডের সোর্স কোড সবার জন্য উন্মুক্ত (Android Open Source\nProject) | iOS ও উইন্ডোজ ফোন মালিকানাধীন |",
       "question_text_raw": "নিচের কোন স্মাটফোন অপারেটিং সিস্টেমটি ওপেন সোর্স প্লাটফর্ম?",
       "source_page": 44,
@@ -2108,7 +2103,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "review_notes": "PSM3 ও PSM4 OCR page 44-এ Android বিকল্পটি গ; ব্যাখ্যাতেও Android Open Source Project বলা হয়েছে। OCR answer glyph F হওয়ায় বিকল্প ও ব্যাখ্যা মিলিয়ে গ করা হয়েছে।"
       }
     },
     {
@@ -3062,7 +3058,7 @@
         "গ": "DNS Server",
         "ঘ": "Gateway"
       },
-      "answer_raw": "F",
+      "answer_raw": "গ",
       "explanation_raw": "DNS (Domain Name System) ডোমেইন নাম (যেমন\ngoogle.com) থেকে তার IP HB বের করে দেয়; একে ইন্টারনেটের\nফোনবুক বলা যায়।",
       "question_text_raw": "ইন্টারনেট যোগাযোগ ব্যবস্থায় Hostname কে IP Address এ অনুবাদ করে-",
       "source_page": 64,
@@ -3074,7 +3070,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "review_notes": "PSM3 ও PSM4 OCR page 64-এ DNS Server বিকল্পটি গ; ব্যাখ্যাতেও Hostname থেকে IP Address রূপান্তরের জন্য DNS বলা হয়েছে। OCR answer glyph F হওয়ায় বিকল্প ও ব্যাখ্যা মিলিয়ে গ করা হয়েছে।"
       }
     },
     {
