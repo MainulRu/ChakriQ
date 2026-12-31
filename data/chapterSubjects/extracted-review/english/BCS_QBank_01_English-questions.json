@@ -7,12 +7,7 @@
   "status": "review_required",
   "expected_question_count": 891,
   "extracted_question_count": 968,
-  "notes": [
-    "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.",
-    "OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.",
-    "Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.",
-    "Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null."
-  ],
+  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.,Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null. English OCR audit follow-up: corrected six OCR-corrupted answer markers by cross-checking both PSM OCR option sets and explanations; normalized four multiple-answer labels where the explanation explicitly confirms both correct options. Unclear exam-history labels and incomplete OCR option sets remain unresolved rather than guessed.",
   "questions": [
     {
       "question_number": 1,
@@ -674,7 +669,7 @@
         "গ": "Master",
         "ঘ": "Mastery"
       },
-      "answer_raw": "F",
+      "answer_raw": "গ",
       "explanation_raw": "master noun (প্রভু, ওস্তাদ) ছাড়াও verb হিসেবে ব্যবহৃত হয়: to\nmaster a language = কোনো ভাষা আয়ত্ত করা | Mister,\nMistress ও Mastery শুধু noun |",
       "question_text_raw": "Which of the following words can be used as a verb?",
       "source_page": 20,
@@ -687,7 +682,8 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "review_notes": "PSM3/PSM4 OCR-এর অপশন ও ব্যাখ্যার সঙ্গে মিলিয়ে উত্তর গ সংশোধন/স্বাভাবিকীকরণ করা হয়েছে; আগের OCR answer marker 'F' নির্ভরযোগ্য ছিল না।"
       }
     },
     {
@@ -1469,7 +1465,7 @@
         "খ": "Common 1) Collective",
         "ঘ": "Material"
       },
-      "answer_raw": "F",
+      "answer_raw": "গ",
       "explanation_raw": "প্রচলিত ব্যাকরণ বইয়ে cattle (গবাদিপশু)-কে collective noun ধরা\nহয়, কারণ এটি এক জাতীয় প্রাণীর সমষ্টি বোঝায়। cattle দেখতে\nsingular হলেও সব সময় plural verb নেয়: The cattle are\ngrazing.",
       "question_text_raw": "ব্যাখ্যা শুভেচ্ছা বা সালাম অর্থে compliments সব সময় plural: Give my compliments to him. singular compliment-44 অর্থ \"প্রশংসাসূচক কথা\"। ১০ম বিসিএস v0. What kind of noun is ‘Cattle’?",
       "source_page": 34,
@@ -1482,7 +1478,8 @@
         "detected_option_count": 3,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "review_notes": "PSM3/PSM4 OCR-এর অপশন ও ব্যাখ্যার সঙ্গে মিলিয়ে উত্তর গ সংশোধন/স্বাভাবিকীকরণ করা হয়েছে; আগের OCR answer marker 'F' নির্ভরযোগ্য ছিল না।"
       }
     },
     {
@@ -7702,7 +7699,7 @@
         "গ": "Mr. Ali lives",
         "ঘ": "Lives Mr. Ali"
       },
-      "answer_raw": "F",
+      "answer_raw": "গ",
       "explanation_raw": "indirect question-4 (Can you tell me...) wh-word-44\nপরে বাক্যের গঠন assertive হয়: subject + verb, do/does বসে\nনা: where Mr. Ali lives |",
       "question_text_raw": "৩১৩,0৪০ you tell me where____? -Which of the following is the best clause in the above sentence?",
       "source_page": 159,
@@ -7715,7 +7712,8 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "review_notes": "PSM3/PSM4 OCR-এর অপশন ও ব্যাখ্যার সঙ্গে মিলিয়ে উত্তর গ সংশোধন/স্বাভাবিকীকরণ করা হয়েছে; আগের OCR answer marker 'F' নির্ভরযোগ্য ছিল না।"
       }
     },
     {
@@ -12624,7 +12622,7 @@
         "খ": "willing to believe anything or anyone 1) simple",
         "ঘ": "easily deceived"
       },
-      "answer_raw": "খ,",
+      "answer_raw": "খ, ঘ",
       "explanation_raw": "gullible = সহজে বিশ্বাস করে এবং সে কারণে সহজে ঠকে A |\nঅক্সফোর্ড অভিধানে অর্থ: \"too willing to believe or accept\nwhat other people tell you and therefore easily\ntricked\" | তাই খ ও ঘ দুটিই শব্দটির অর্থ প্রকাশ করে।",
       "question_text_raw": "Choose the correct meaning of the following word: 'Gullible'",
       "source_page": 249,
@@ -12636,7 +12634,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "review_notes": "PSM3/PSM4 OCR-এর অপশন ও ব্যাখ্যার সঙ্গে মিলিয়ে উত্তর খ, ঘ সংশোধন/স্বাভাবিকীকরণ করা হয়েছে; আগের OCR answer marker 'খ,' নির্ভরযোগ্য ছিল না।"
       }
     },
     {
@@ -12648,7 +12647,7 @@
         "খ": "that can be done 1) capable",
         "ঘ": "that will work"
       },
-      "answer_raw": "খ,",
+      "answer_raw": "খ, ঘ",
       "explanation_raw": "viable _ বাস্তবায়নযোগ্য, কার্ধকর হবে AIT | অক্সফোর্ড অভিধানে অর্থ:\n\n\"that can be done; that will be successful\" | তাই খ ও ঘ\nদুটিই শব্দটির অর্থ প্রকাশ করে।",
       "question_text_raw": "Choose the correct meaning of the following word: 'Viable'",
       "source_page": 249,
@@ -12661,7 +12660,8 @@
         "detected_option_count": 3,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "review_notes": "PSM3/PSM4 OCR-এর অপশন ও ব্যাখ্যার সঙ্গে মিলিয়ে উত্তর খ, ঘ সংশোধন/স্বাভাবিকীকরণ করা হয়েছে; আগের OCR answer marker 'খ,' নির্ভরযোগ্য ছিল না।"
       }
     },
     {
@@ -12674,7 +12674,7 @@
         "গ": "convenient to handle or use",
         "ঘ": "necessary"
       },
-      "answer_raw": "খ,",
+      "answer_raw": "খ, গ",
       "explanation_raw": "handy = সহজে ব্যবহার করা যায় এমন; কাজে লাগে এমন; হাতের\n\ncg | অভিধানে অর্থ: \"easy to use; useful; convenient to\nhandle\" | তাই খ ও গ দুটিই শব্দটির অর্থ প্রকাশ করে।",
       "question_text_raw": "«>. Choose the correct meaning of the following word: 'Handy'",
       "source_page": 250,
@@ -12686,7 +12686,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "review_notes": "PSM3/PSM4 OCR-এর অপশন ও ব্যাখ্যার সঙ্গে মিলিয়ে উত্তর খ, গ সংশোধন/স্বাভাবিকীকরণ করা হয়েছে; আগের OCR answer marker 'খ,' নির্ভরযোগ্য ছিল না।"
       }
     },
     {
@@ -14897,7 +14898,7 @@
         "গ": "Humorous",
         "ঘ": "Humorious"
       },
-      "answer_raw": "F",
+      "answer_raw": "গ",
       "explanation_raw": "humour (ব্রিটিশ) / humor (আমেরিকান) থেকে adjective করতে\nuam যায়: humorous | একইভাবে glamour > glamorous,\n\nvigour > vigorous |",
       "question_text_raw": "vov. The correct spelling is-",
       "source_page": 291,
@@ -14910,7 +14911,8 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "review_notes": "PSM3/PSM4 OCR-এর অপশন ও ব্যাখ্যার সঙ্গে মিলিয়ে উত্তর গ সংশোধন/স্বাভাবিকীকরণ করা হয়েছে; আগের OCR answer marker 'F' নির্ভরযোগ্য ছিল না।"
       }
     },
     {
@@ -15825,7 +15827,7 @@
         "খ": "Wasting গি) Wastage",
         "ঘ": "Wasteful"
       },
-      "answer_raw": "F",
+      "answer_raw": "গ",
       "explanation_raw": "waste থেকে গঠিত noun wastage (অপচয়, অপচয়ের পরিমাণ);\n\nwasteful adjective | waste শব্দটি নিজেও noun হয়, তবে গঠিত\nরূপ হিসেবে প্রচলিত উত্তর wastage |",
       "question_text_raw": "What is the noun of the word ‘Waste’?",
       "source_page": 308,
@@ -15838,7 +15840,8 @@
         "detected_option_count": 3,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "review_notes": "PSM3/PSM4 OCR-এর অপশন ও ব্যাখ্যার সঙ্গে মিলিয়ে উত্তর গ সংশোধন/স্বাভাবিকীকরণ করা হয়েছে; আগের OCR answer marker 'F' নির্ভরযোগ্য ছিল না।"
       }
     },
     {
@@ -22268,7 +22271,7 @@
         "ক": "Helen Keller",
         "খ": "Matthew arnold *\\) Shakespeare x) Robert Browning"
       },
-      "answer_raw": "খ,",
+      "answer_raw": "খ, ঘ",
       "explanation_raw": "ভিন্টোরিয়ান যুগের (১৮৩২-১৯০১) প্রধান কবি: আলফ্রেড টেনিসন, রবার্ট\nব্রাউনিং ও ম্যাথিউ GS | অপশনের ম্যাথিউ আর্নল্ড ও রবার্ট ব্রাউনিং",
       "question_text_raw": "Who is the poet of the ‘Victorian Age’?",
       "source_page": 442,
@@ -22281,7 +22284,8 @@
         "detected_option_count": 2,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "review_notes": "PSM3/PSM4 OCR-এর অপশন ও ব্যাখ্যার সঙ্গে মিলিয়ে উত্তর খ, ঘ সংশোধন/স্বাভাবিকীকরণ করা হয়েছে; আগের OCR answer marker 'খ,' নির্ভরযোগ্য ছিল না।"
       }
     },
     {
@@ -23739,7 +23743,7 @@
         "গ": "One Hundred Years of Solitude",
         "ঘ": "Pride and Prejudice"
       },
-      "answer_raw": "F",
+      "answer_raw": "গ",
       "explanation_raw": "\"One Hundred Years of Solitude\" কলম্বিয়ার লেখক গ্যাব্রিয়েল\n\nগার্সিয়া মার্কেজের উপন্যাস (স্প্যানিশ ভাষায় লেখা)। অন্য তিনটি ইংরেজ\nলেখকদের: ফরস্ঠর, লরেন্স ও জেন BOLT |",
       "question_text_raw": "৯৭৩, Which of the following novels is not written by an English writer?",
       "source_page": 470,
@@ -23752,7 +23756,8 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "review_notes": "PSM3/PSM4 OCR-এর অপশন ও ব্যাখ্যার সঙ্গে মিলিয়ে উত্তর গ সংশোধন/স্বাভাবিকীকরণ করা হয়েছে; আগের OCR answer marker 'F' নির্ভরযোগ্য ছিল না।"
       }
     },
     {
