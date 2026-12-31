@@ -7575,7 +7575,7 @@
         "needs_manual_review": false,
         "psm3_psm4_match": true
       },
-      "common_question_id": "common_0001"
+      "common_question_id": "sc_common_0001"
     },
     {
       "question_number": 304,
@@ -7776,7 +7776,7 @@
         "needs_manual_review": true,
         "psm3_psm4_match": true
       },
-      "common_question_id": "common_0001"
+      "common_question_id": "sc_common_0001"
     },
     {
       "question_number": 312,
