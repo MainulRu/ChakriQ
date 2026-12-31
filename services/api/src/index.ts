@@ -2232,7 +2232,10 @@ async function banglaTopicReviewRequest(req:Request,env:Env){
     return respond(req,{success:false,message:"নির্বাচিত Candidate এই রিভিউ আইটেমের নয়।"},400);
    const now=new Date().toISOString(),status=decision==="confirmed"?"human_confirmed":decision==="rejected"?"human_rejected":"needs_more_review";
    record.reviewStatus=status;
-   record.reviewAssessment={...(record.reviewAssessment||{}),reviewStatus:status,humanReview:{decision,candidateId:decision==="confirmed"?candidateId:null,note,reviewedBy:actor.email||actor.uid,reviewedAt:now}};
+   const previousHumanReview=record.reviewAssessment?.humanReview;
+   const humanReviewHistory=Array.isArray(record.reviewAssessment?.humanReviewHistory)?record.reviewAssessment.humanReviewHistory:[];
+   if(previousHumanReview?.reviewedAt)humanReviewHistory.push({...previousHumanReview, supersededAt:now});
+   record.reviewAssessment={...(record.reviewAssessment||{}),reviewStatus:status,humanReviewHistory,humanReview:{decision,candidateId:decision==="confirmed"?candidateId:null,note,reviewedBy:actor.email||actor.uid,reviewedAt:now}};
    snapshot.updatedAt=now;
    const content=JSON.stringify(snapshot,null,2)+"\n",bytes=new TextEncoder().encode(content);let binary="";for(const byte of bytes)binary+=String.fromCharCode(byte);
    const put=await fetch(api+"/repos/"+repo+"/contents/"+path,{method:"PUT",headers,body:JSON.stringify({message:"Record human decision for Bangla topic mapping candidate",content:btoa(binary),sha:file.sha,branch:"main"})});
