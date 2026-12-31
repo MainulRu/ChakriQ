@@ -10,7 +10,8 @@
   "notes": [
     "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.",
     "OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.",
-    "Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id."
+    "Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.",
+    "Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null."
   ],
   "questions": [
     {
@@ -51,7 +52,7 @@
       "answer_raw": "গ",
       "explanation_raw": "PC = Personal Computer; একজন ব্যবহারকারীর ব্যক্তিগত কাজে",
       "question_text_raw": ".. The term PC means-",
-      "source_page": null,
+      "source_page": 6,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "২... The term PC means-\nক) Private Computer\nখ) Prime Computer\nগ) Personal Computer\nঘ) Professional Computer\nউত্তর: গ\nব্যাখ্যা\nPC = Personal Computer; একজন ব্যবহারকারীর ব্যক্তিগত কাজে\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 6\n\n===== PAGE 7 =====\n২৮তম বিসিএস",
       "id": "cocr_0002",
@@ -60,7 +61,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -101,7 +103,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "ল্যাপটপ কোলের ওপর (lap) রেখে ব্যবহার করা যায় এমন ছোট,\n\nবহনযোগ্য কম্পিউটার।",
       "question_text_raw": "ল্যাপটপ\" কিঃ",
-      "source_page": null,
+      "source_page": 7,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৪. ল্যাপটপ\" কিঃ\nক) ছোট কুকুর\nখ) পর্বতারোহণ সামগ্রী\n\nগ) বাদ্যযন্ত্র\nঘ) ছোট কম্পিউটার\n\nউত্তর: ঘ\n\nব্যাখ্যা\nল্যাপটপ কোলের ওপর (lap) রেখে ব্যবহার করা যায় এমন ছোট,\n\nবহনযোগ্য কম্পিউটার।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 7\n\n===== PAGE 8 =====\n২৩তম বিসিএস",
       "id": "cocr_0004",
@@ -110,7 +112,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -146,7 +149,7 @@
       "answer_raw": "গ",
       "explanation_raw": "আধুনিক কম্পিউটারের জনক চার্লস ব্যাবেজ, কিন্তু তিনি অপশনে নেই।\nহাওয়ার্ড আইকেন ১৯৪৪ সালে প্রথম স্বয়ংক্রিয় ইলেকট্রো-মেকানিক্যাল\nকম্পিউটার 'মার্ক-১, তৈরি করেন, তাই অপশনগুলোর মধ্যে তিনিই Cea |\nপ্যাসকেল যান্ত্রিক ক্যালকুলেটর এবং অটরেড স্লাইড রুল তৈরি করেন।",
       "question_text_raw": "কম্পিউটার কে আবিষ্কার করেনঃ",
-      "source_page": null,
+      "source_page": 8,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৬. কম্পিউটার কে আবিষ্কার করেনঃ\nক) উইলিয়াম অটরেড       খ) ব্লেইসি প্যাসকেল\nগ) হাওয়ার্ড এইকিন       ঘ) আযাবাকাস\nউত্তর: গ\nব্যাখ্যা\n\nআধুনিক কম্পিউটারের জনক চার্লস ব্যাবেজ, কিন্তু তিনি অপশনে নেই।\nহাওয়ার্ড আইকেন ১৯৪৪ সালে প্রথম স্বয়ংক্রিয় ইলেকট্রো-মেকানিক্যাল\nকম্পিউটার 'মার্ক-১, তৈরি করেন, তাই অপশনগুলোর মধ্যে তিনিই Cea |\nপ্যাসকেল যান্ত্রিক ক্যালকুলেটর এবং অটরেড স্লাইড রুল তৈরি করেন।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ         বিক্রয়ের জন্যনয় ৪\n\n===== PAGE 9 =====\n১৭তম বিসিএস",
       "id": "cocr_0006",
@@ -155,7 +158,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -196,7 +200,7 @@
       "answer_raw": "গ",
       "explanation_raw": "ফটো লিখোগ্রাফিতে আলোকচিত্রের সাহায্যে সরাসরি ছাপার প্লেট তৈরি হয়;\nতাই ধাতুর অক্ষর একটি একটি করে সাজাতে হয় না।",
       "question_text_raw": "b. আধুনিক মুদ্রণ ব্যবস্থায় ধাতুনির্মিত অক্ষরের প্রয়োজন ফুরাবার বড় কারণ-_",
-      "source_page": null,
+      "source_page": 9,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "b. আধুনিক মুদ্রণ ব্যবস্থায় ধাতুনির্মিত অক্ষরের প্রয়োজন ফুরাবার বড়\nকারণ-_\n\nক) কম্পিউটার         খ) অফসেট পদ্ধতি\nগ) ফটো লিখোগ্রাফী      ঘ) প্রসেস ক্যামেরা\nউত্তর: গ\nব্যাখ্যা\n\nফটো লিখোগ্রাফিতে আলোকচিত্রের সাহায্যে সরাসরি ছাপার প্লেট তৈরি হয়;\nতাই ধাতুর অক্ষর একটি একটি করে সাজাতে হয় না।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য য় 9\n\n===== PAGE 10 =====\nটপিক ১.২ * ২৫টি প্রশ্ন\n\nবাস)\n\n৩১তম-৪০তম        ৪১তম-৫০তম\nদা       হে\n১১টি                 ১৪টি\n৫০তম বিসিএস",
       "id": "cocr_0008",
@@ -205,7 +209,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -245,7 +250,7 @@
       "answer_raw": "খ",
       "explanation_raw": "প্রসেসরের গতি মাপা হয় ব্লক স্পিড দিয়ে, যার একক ACT | ১ GHz মানে\nসেকেন্ডে ১০০ কোটি সাইকেল। মেমোরির আকার মাপা হয় বাইটে আর\nতথ্য স্থানান্তরের গতি bps-4 |",
       "question_text_raw": "GHz কিসের একক?",
-      "source_page": null,
+      "source_page": 10,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১০. GHz কিসের একক?\nক) মেমরির আকার\nখ) প্রসেসরের গতি\nগ) তথ্য স্থানান্তরের গতি\nঘ) তথ্য উৎপাদনের পরিমাণ\nউত্তর: খ\n\nব্যাখ্যা\n\nপ্রসেসরের গতি মাপা হয় ব্লক স্পিড দিয়ে, যার একক ACT | ১ GHz মানে\nসেকেন্ডে ১০০ কোটি সাইকেল। মেমোরির আকার মাপা হয় বাইটে আর\nতথ্য স্থানান্তরের গতি bps-4 |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 10\n\n===== PAGE 11 =====\n৫০তম বিসিএস",
       "id": "cocr_0010",
@@ -254,7 +259,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -319,7 +325,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "স্মার্টফোনের প্রায় সব প্রসেসর ARM নকশার, আর ARM হলো RISC\n(Reduced Instruction Set Computer) আর্কিটেকচার; এতে\nবিদ্যুৎ কম লাগে। x86 ও x64 ডেস্কটপ-ল্যাপটপে ব্যবহৃত CISC\nআর্কিটেকচার; Qualcomm একটি কোম্পানি।",
       "question_text_raw": "কোন CPU আর্কিটেকচার স্মার্টফোনে বেশি ব্যবহৃত হয়ঃ",
-      "source_page": null,
+      "source_page": 12,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৪. কোন CPU আর্কিটেকচার স্মার্টফোনে বেশি ব্যবহৃত হয়ঃ\nক) X86                                x) X64\nগ) Qualcomm                   ঘ) RISC\nউত্তর: ঘ\nব্যাখ্যা\n\nস্মার্টফোনের প্রায় সব প্রসেসর ARM নকশার, আর ARM হলো RISC\n(Reduced Instruction Set Computer) আর্কিটেকচার; এতে\nবিদ্যুৎ কম লাগে। x86 ও x64 ডেস্কটপ-ল্যাপটপে ব্যবহৃত CISC\nআর্কিটেকচার; Qualcomm একটি কোম্পানি।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 12\n\n===== PAGE 13 =====\n৪৭তম বিসিএস",
       "id": "cocr_0013",
@@ -328,7 +334,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -369,7 +376,7 @@
       "answer_raw": "খ",
       "explanation_raw": "বেঞ্চমার্কিং হলো নির্দিষ্ট পরীক্ষামূলক প্রোগ্রাম চালিয়ে কম্পিউটারের\nকর্মক্ষমতা মাপা ও অন্য সিস্টেমের সাথে তুলনা করা।",
       "question_text_raw": "কম্পিউটার সিস্টেমের বেঞ্চমার্কিং করা হয় কী পরিমাপের জন্যঃ",
-      "source_page": null,
+      "source_page": 13,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৬. কম্পিউটার সিস্টেমের বেঞ্চমার্কিং করা হয় কী পরিমাপের জন্যঃ\nক) সিস্টেমের দাম\nখ) সিস্টেমের কর্ম ক্ষমতা (Performance)\nগ) শুধু বিদ্যুৎ শক্তি খরচের পরিমাণ\nঘ) স্টোরেজের ধারণ ক্ষমতা\nউত্তর: খ\n\nব্যাখ্যা\nবেঞ্চমার্কিং হলো নির্দিষ্ট পরীক্ষামূলক প্রোগ্রাম চালিয়ে কম্পিউটারের\nকর্মক্ষমতা মাপা ও অন্য সিস্টেমের সাথে তুলনা করা।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 13\n\n===== PAGE 14 =====\n৪৬তম বিসিএস",
       "id": "cocr_0015",
@@ -378,7 +385,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -418,7 +426,7 @@
       "answer_raw": "গ",
       "explanation_raw": "GPU = Graphics Processing Unit; ছবি ও ভিডিও প্রক্রিয়াকরণের\nবিশেষ প্রসেসর।",
       "question_text_raw": "GPU -এর পূর্ণরূপ কীঃ",
-      "source_page": null,
+      "source_page": 14,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৮. GPU -এর পূর্ণরূপ কীঃ\nক) Graph Processing Unit\nখ) Graphic Processing Unit\nগ) Graphics Processing Unit\n4) Geographical Processing Unit\nউত্তর: গ\n\nব্যাখ্যা\nGPU = Graphics Processing Unit; ছবি ও ভিডিও প্রক্রিয়াকরণের\nবিশেষ প্রসেসর।\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 14\n\n===== PAGE 15 =====\n৪৫তম বিসিএস",
       "id": "cocr_0017",
@@ -427,7 +435,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -467,7 +476,7 @@
       "answer_raw": "ক",
       "explanation_raw": "SCSI = Small Computer System Interface; হার্ডডিস্ক, স্ক্যানার\nইত্যাদি যন্ত্র কম্পিউটারের সাথে যুক্ত করার একটি ইন্টারফেস মান।",
       "question_text_raw": "SCSI এর পূর্ণরূপ কী?",
-      "source_page": null,
+      "source_page": 15,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "২০. SCSI এর পূর্ণরূপ কী?\nক) Small Computer System Interface\n21) Small Computer Software Interface\nগ) Small Computer Storage Interface\nঘ) Small Computer Standard Interface\nউত্তর: ক\n\nব্যাখ্যা\nSCSI = Small Computer System Interface; হার্ডডিস্ক, স্ক্যানার\nইত্যাদি যন্ত্র কম্পিউটারের সাথে যুক্ত করার একটি ইন্টারফেস মান।\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 15\n\n===== PAGE 16 =====\n8৪তম, ৪০তম বিসিএস",
       "id": "cocr_0019",
@@ -476,7 +485,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -514,7 +524,7 @@
       "answer_raw": "খ",
       "explanation_raw": "মাইক্রোফোন শব্দকে কম্পিউটারে পাঠায়, তাই এটি ইনপুট ডিভাইস।\nমনিটর, প্রিন্টার ও স্পিকার আউটপুট ডিভাইস।",
       "question_text_raw": "নিচের কোনটি output device নয়ঃ",
-      "source_page": null,
+      "source_page": 16,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "২২. নিচের কোনটি output device নয়ঃ\nক) monitor          খ) microphone\n\\) printer              ঘ) speaker\nউত্তর: খ\nব্যাখ্যা\n\nমাইক্রোফোন শব্দকে কম্পিউটারে পাঠায়, তাই এটি ইনপুট ডিভাইস।\nমনিটর, প্রিন্টার ও স্পিকার আউটপুট ডিভাইস।\n\n8৪তম, ৪০তম বিসিএস",
       "id": "cocr_0021",
@@ -523,7 +533,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -538,7 +549,7 @@
       "answer_raw": "গ",
       "explanation_raw": "টাচ স্ক্রিনে স্পর্শ করে নির্দেশ দেওয়া যায় (ইনপুট), আবার একই পরায়\nফলাফল দেখা যায় (আউটপুট)",
       "question_text_raw": "নিচের কোনটি একই সাথে ইনপুট ও আউটপুট হিসেবে কাজ করেঃ",
-      "source_page": null,
+      "source_page": 16,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "২৩. নিচের কোনটি একই সাথে ইনপুট ও আউটপুট হিসেবে কাজ\nকরেঃ\n\nক) Mouse           খ) Microphone\nগ) Touch Screen      \") Printer\nউত্তর: গ\nব্যাখ্যা\n\nটাচ স্ক্রিনে স্পর্শ করে নির্দেশ দেওয়া যায় (ইনপুট), আবার একই পরায়\nফলাফল দেখা যায় (আউটপুট)\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 16\n\n===== PAGE 17 =====\n8০তম বিসিএস",
       "id": "cocr_0022",
@@ -547,7 +558,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -588,7 +600,7 @@
       "answer_raw": "খ",
       "explanation_raw": "OCR (Optical Character Reader) ছাপা বা লেখা অক্ষর পড়ে\nসম্পাদনাযোগ্য টেক্সটে পরিণত করে। OMR পড়ে ভরাট করা বৃত্ত (যেমন\nMCQ উত্তরপত্র), MICR পড়ে চেকের চৌম্বক কালির অক্ষর।",
       "question_text_raw": "মুদ্রিত লেখা সরাসরি ইনপুট নেয়ার জন্য নীচের কোনটি ব্যবহৃত হয়?",
-      "source_page": null,
+      "source_page": 17,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "২৫. মুদ্রিত লেখা সরাসরি ইনপুট নেয়ার জন্য নীচের কোনটি ব্যবহৃত\nহয়?\n\nক) OMR            খ) OCR\nগ) MICR          ঘ) Scanner\nউত্তর: খ\nব্যাখ্যা\n\nOCR (Optical Character Reader) ছাপা বা লেখা অক্ষর পড়ে\nসম্পাদনাযোগ্য টেক্সটে পরিণত করে। OMR পড়ে ভরাট করা বৃত্ত (যেমন\nMCQ উত্তরপত্র), MICR পড়ে চেকের চৌম্বক কালির অক্ষর।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 17\n\n===== PAGE 18 =====\n৩৮তম বিসিএস",
       "id": "cocr_0024",
@@ -597,7 +609,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -687,7 +700,7 @@
       "answer_raw": "খ",
       "explanation_raw": "ইন্টেল 8086 (১৯৭৮) ১৬ বিটের মাইক্রোপ্রসেসর। ইন্টেলের 4004 ছিল ৪\nবিটের, 8080 ও 8085 ৮ বিটের এবং 80386 ৩২ বিটের।",
       "question_text_raw": "8086 কত বিটের মাইক্রো প্রসেসরঃ",
-      "source_page": null,
+      "source_page": 19,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "২৯. 8086 কত বিটের মাইক্রো প্রসেসরঃ\nক) 8              খ) 16\nগ) 32             ঘ) উপরের কোনোটিই নয়\nউত্তর: খ\nব্যাখ্যা\n\nইন্টেল 8086 (১৯৭৮) ১৬ বিটের মাইক্রোপ্রসেসর। ইন্টেলের 4004 ছিল ৪\nবিটের, 8080 ও 8085 ৮ বিটের এবং 80386 ৩২ বিটের।\n\n৩৬তম বিসিএস",
       "id": "cocr_0028",
@@ -696,7 +709,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -712,7 +726,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "কিপ্যাড, টাচ স্ক্রিন ও ক্যামেরা দিয়ে ফোনে তথ্য ঢোকানো BA | পাওয়ার\nসাপ্লাই শুধু বিদ্যুৎ দেয়; এটি ইনপুট ডিভাইস নয়।",
       "question_text_raw": "Mobile Phone-44 কোনটি input device নয়ঃ",
-      "source_page": null,
+      "source_page": 19,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৩০. Mobile Phone-44 কোনটি input device নয়ঃ\n\nক) Keypad          খ) Touch Screen\nগ) Camera         ঘ) Power Supply\nউত্তর: ঘ\nব্যাখ্যা\n\nকিপ্যাড, টাচ স্ক্রিন ও ক্যামেরা দিয়ে ফোনে তথ্য ঢোকানো BA | পাওয়ার\nসাপ্লাই শুধু বিদ্যুৎ দেয়; এটি ইনপুট ডিভাইস নয়।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 19\n\n===== PAGE 20 =====\n৩৬তম বিসিএস",
       "id": "cocr_0029",
@@ -721,7 +735,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -762,7 +777,7 @@
       "answer_raw": "ক",
       "explanation_raw": "MICR = Magnetic Ink Character Reader (বা\n\nRecognition) | ব্যাংকের চেকের নিচে চৌম্বক কালিতে ছাপা নম্বর\nপড়তে ব্যবহৃত হয়।",
       "question_text_raw": "MICR-aa পূর্ণরূপ কিঃ",
-      "source_page": null,
+      "source_page": 20,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৩২. MICR-aa পূর্ণরূপ কিঃ\n\nক) Magnetic Ink Character Reader\nখ) Magnetic Ink Code Reader\n\nগ) Magnetic Ink Case Reader\nঘ) কোনোটিই নয়\n\nউত্তর: ক\nব্যাখ্যা\nMICR = Magnetic Ink Character Reader (বা\n\nRecognition) | ব্যাংকের চেকের নিচে চৌম্বক কালিতে ছাপা নম্বর\nপড়তে ব্যবহৃত হয়।\n\n৩৫তম বিসিএস",
       "id": "cocr_0031",
@@ -771,7 +786,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -787,7 +803,7 @@
       "answer_raw": "ক",
       "explanation_raw": "স্ক্যানার কাগজের ছবি বা লেখা ডিজিটাল আকারে কম্পিউটারে ঢোকায়,\nতাই এটি ইনপুট ডিভাইস",
       "question_text_raw": "কম্পিউটার সিস্টেম এ Scanner একটি কোন ধরনের TR?",
-      "source_page": null,
+      "source_page": 20,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৩৩. কম্পিউটার সিস্টেম এ Scanner একটি কোন ধরনের TR?\nক) Input                        খ) Output\nগ) উভয়েই                       ঘ) কোনোটিই নয়\nউত্তর:ক\nব্যাখ্যা\n\nস্ক্যানার কাগজের ছবি বা লেখা ডিজিটাল আকারে কম্পিউটারে ঢোকায়,\nতাই এটি ইনপুট ডিভাইস\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 20\n\n===== PAGE 21 =====\nটপিক ১.৩ * ১৩টি প্রশ্ন\n\nমেমোরি ও স্টোরেজ\n\n২১তম-৩০তম       ৩১তম-৪8০তম       ৪১তম-৫&০তম\n=                                      হর\noft                     aft                    €্টি\n\n৪৭তম বিসিএস",
       "id": "cocr_0032",
@@ -796,7 +812,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -886,7 +903,7 @@
       "answer_raw": "ক",
       "explanation_raw": "গতির ক্রম (দ্রুত থেকে ধীর): রেজিস্টার -৯ ক্যাশ মেমোরি > RAM >\nSSD > হার্ডডিস্ক। রেজিস্টার প্রসেসরের ভেতরেই থাকে, তাই সবচেয়ে\nBo |",
       "question_text_raw": "ob. নিচের কোন মেমোরিটিতে Access Time সবচেয়ে FH?",
-      "source_page": null,
+      "source_page": 23,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "ob. নিচের কোন মেমোরিটিতে Access Time সবচেয়ে FH?\n\nক) Registers         খ) SSD\nগ) RAM          ঘ) Cache memory\nউত্তর: ক\nব্যাখ্যা\n\nগতির ক্রম (দ্রুত থেকে ধীর): রেজিস্টার -৯ ক্যাশ মেমোরি > RAM >\nSSD > হার্ডডিস্ক। রেজিস্টার প্রসেসরের ভেতরেই থাকে, তাই সবচেয়ে\nBo |\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 23\n\n===== PAGE 24 =====\n৩৮তম বিসিএস",
       "id": "cocr_0036",
@@ -895,7 +912,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -936,7 +954,7 @@
       "answer_raw": "গ",
       "explanation_raw": "বিদ্যুৎ চলে গেলেও যে মেমোরির তথ্য থাকে তা Non-volatile; যেমন\nROM | SRAM ও DRAM দুটোই RAM, বিদ্যুৎ গেলে এদের তথ্য মুছে\nযায়।",
       "question_text_raw": "নিচের কোন মেমোরীটি Non-volatile?",
-      "source_page": null,
+      "source_page": 24,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৪০. নিচের কোন মেমোরীটি Non-volatile?\nক) SRAM                    খ) DRAM\nগ) ROM                     ঘ) উপরের সবগুলো\nউত্তর: গ\nব্যাখ্যা\n\nবিদ্যুৎ চলে গেলেও যে মেমোরির তথ্য থাকে তা Non-volatile; যেমন\nROM | SRAM ও DRAM দুটোই RAM, বিদ্যুৎ গেলে এদের তথ্য মুছে\nযায়।\n\n৩৬তম বিসিএস",
       "id": "cocr_0038",
@@ -945,7 +963,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -961,7 +980,7 @@
       "answer_raw": "ক",
       "explanation_raw": "১ কিলোবাইট = ২১০ = ১০২৪ বাইট এবং ১ মেগাবাইট = ১০২৪\nকিলোবাইট।",
       "question_text_raw": "নিচের কোন উক্তিটি সঠিকঃ",
-      "source_page": null,
+      "source_page": 24,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৪১. নিচের কোন উক্তিটি সঠিকঃ\nক) ১ কিলোবাইট = ১০২৪ বাইট\nখ) ১ মেগাবাইট = ১০২৪ বাইট\nগ) ১ কিলোবাইট = ১০০০ বাইট\nঘ) ১ মেগাবাইট = ১০০০ বাইট\nউত্তর: ক\n\nব্যাখ্যা\n১ কিলোবাইট = ২১০ = ১০২৪ বাইট এবং ১ মেগাবাইট = ১০২৪\nকিলোবাইট।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 24\n\n===== PAGE 25 =====\n৩৬তম বিসিএস",
       "id": "cocr_0039",
@@ -970,7 +989,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1011,7 +1031,7 @@
       "answer_raw": "গ",
       "explanation_raw": "RAM ও ROM অর্ধপরিবাহী (সেমিকন্ডাক্টর) চিপ, ঘা সিলিকন দিয়ে তৈরি।",
       "question_text_raw": "কম্পিউটার মূল মেমোরি তৈরি হয় কি দিয়ে?",
-      "source_page": null,
+      "source_page": 25,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৪৩. কম্পিউটার মূল মেমোরি তৈরি হয় কি দিয়ে?\nক) এ্যলুমিনিয়াম         খ) প্লাস্টিক\nগ) সিলিকন          ঘ) কোনোটিই নয়\nউত্তর: গ\nব্যাখ্যা\n\nRAM ও ROM অর্ধপরিবাহী (সেমিকন্ডাক্টর) চিপ, ঘা সিলিকন দিয়ে তৈরি।\n\n৩৫তম বিসিএস",
       "id": "cocr_0041",
@@ -1020,7 +1040,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1035,7 +1056,7 @@
       "answer_raw": "গ",
       "explanation_raw": "মেমোরি থেকে ডেটা তুলে আনাকে Read এবং মেমোরিতে ডেটা রাখাকে\nWrite বলে।",
       "question_text_raw": "কম্পিউটার মেমোরি থেকে সংরক্ষিত ডাটা উত্তোলনের পদ্ধতিকে কি বলেঃ =) Read-out",
-      "source_page": null,
+      "source_page": 25,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৪৪. কম্পিউটার মেমোরি থেকে সংরক্ষিত ডাটা উত্তোলনের পদ্ধতিকে\nকি বলেঃ\n\n=) Read-out         খ) Read from\nগ) Read           ঘ) উপরের সবগুলোই\nউত্তর: গ\nব্যাখ্যা\n\nমেমোরি থেকে ডেটা তুলে আনাকে Read এবং মেমোরিতে ডেটা রাখাকে\nWrite বলে।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 25\n\n===== PAGE 26 =====\n৩৫তম বিসিএস",
       "id": "cocr_0042",
@@ -1044,7 +1065,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1085,7 +1107,7 @@
       "answer_raw": "খ",
       "explanation_raw": "ROM (Read Only Memory) স্থায়ী মেমোরি; বিদ্যুৎ চলে গেলেও\nএর তথ্য মোছে A | RAM অস্থায়ী মেমোরি।",
       "question_text_raw": "কম্পিউটারের স্থায়ী স্মৃতিশক্তিকে কি বলেঃ",
-      "source_page": null,
+      "source_page": 26,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৪৬. কম্পিউটারের স্থায়ী স্মৃতিশক্তিকে কি বলেঃ\nক) RAM                     খ) ROM\nগ) হার্ডওয়্যার                  ঘ) WHA\nউত্তর: খ\nব্যাখ্যা\n\nROM (Read Only Memory) স্থায়ী মেমোরি; বিদ্যুৎ চলে গেলেও\nএর তথ্য মোছে A | RAM অস্থায়ী মেমোরি।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 26\n\n===== PAGE 27 =====\nটপিক ১.৪ * ১৩টি প্রশ্ন\n\nসংখ্যা পদ্ধতি ও কোড\n\n৩১তম-৪০তম            ৪১তম-৫&০তম\na          রে\n\naig                       ৮টি\n\n৫০তম বিসিএস",
       "id": "cocr_0044",
@@ -1094,7 +1116,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1135,7 +1158,7 @@
       "answer_raw": "খ",
       "explanation_raw": "2:5 complement = 175 complement + 1 | শুন্য = 0000; 15\ncomplement = 1111; ১ যোগ করলে 1 0000 হয়। 8 বিটে শেষ\nক্যারি বাদ যায়, থাকে 0000 = o | অর্থাৎ শুন্যের 2’s complement\n\nশূন্যই।",
       "question_text_raw": "একটা 4-bit বাইনারি সিস্টেমে শুন্য এর 2's complement এর ডেসিম্যাল মান কত হবেঃ",
-      "source_page": null,
+      "source_page": 27,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৪৮. একটা 4-bit বাইনারি সিস্টেমে শুন্য এর 2's complement এর\nডেসিম্যাল মান কত হবেঃ\n\nক) ১৬             খ) ০\nগ) ১৫            ঘ) কোনটিই নয়\nউত্তর: খ\nব্যাখ্যা\n\n2:5 complement = 175 complement + 1 | শুন্য = 0000; 15\ncomplement = 1111; ১ যোগ করলে 1 0000 হয়। 8 বিটে শেষ\nক্যারি বাদ যায়, থাকে 0000 = o | অর্থাৎ শুন্যের 2’s complement\n\nশূন্যই।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 27\n\n===== PAGE 28 =====\n৪৭তম বিসিএস",
       "id": "cocr_0046",
@@ -1144,7 +1167,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -1185,7 +1209,7 @@
       "answer_raw": "খ",
       "explanation_raw": "অক্টালের প্রতিটি অঙ্ককে ৩ বিটে লিখতে হয়: 2 = 010, 4= 1001 তাই\n(24)৪ = (010 100)> |",
       "question_text_raw": "নিচের কোনটি অক্টাল সংখ্যা (২৪)৪ এর সঠিক বাইনারি রূপঃ",
-      "source_page": null,
+      "source_page": 28,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৫০. নিচের কোনটি অক্টাল সংখ্যা (২৪)৪ এর সঠিক বাইনারি রূপঃ\nক) (111101),            খ) (010 100)5\nগ) (111 100)2           ঘ) (101 010)2\nউত্তর: খ\nব্যাখ্যা\n\nঅক্টালের প্রতিটি অঙ্ককে ৩ বিটে লিখতে হয়: 2 = 010, 4= 1001 তাই\n(24)৪ = (010 100)> |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 28\n\n===== PAGE 29 =====\n৪৫তম বিসিএস",
       "id": "cocr_0048",
@@ -1194,7 +1218,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1260,7 +1285,7 @@
       "answer_raw": "ক",
       "explanation_raw": "101110-৩২+০+৮+৪+২+০_ন ৪৬।",
       "question_text_raw": "GO. ১০১১১০ বাইনারি নাম্বারের সমতুল্য ডেসিমাল নাম্বার কোনটিঃ",
-      "source_page": null,
+      "source_page": 29,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "GO. ১০১১১০ বাইনারি নাম্বারের সমতুল্য ডেসিমাল নাম্বার কোনটিঃ\nক) ৪৬             খ) ১৬\nগ) ২৪            ঘ) ৫৪\nউত্তর: ক\nব্যাখ্যা\n\n101110-৩২+০+৮+৪+২+০_ন ৪৬।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 29\n\n===== PAGE 30 =====\n৪১তম বিসিএস",
       "id": "cocr_0051",
@@ -1269,7 +1294,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1310,7 +1336,7 @@
       "answer_raw": "ক",
       "explanation_raw": "প্রতিটি হেক্স Os ৪ বিটে: 5 = 0101, 2 = 00101 তাই (52)16 =\n(01010010)2।",
       "question_text_raw": "নিচের কোনটি (৫২)1€ এর বাইনারি রূপঃ",
-      "source_page": null,
+      "source_page": 30,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৫৫. নিচের কোনটি (৫২)1€ এর বাইনারি রূপঃ\nক) (01010010),               খ) (01110011),\nগ) (00001100)               ঘ) (11110000),\nউত্তর: ক\nব্যাখ্যা\nপ্রতিটি হেক্স Os ৪ বিটে: 5 = 0101, 2 = 00101 তাই (52)16 =\n(01010010)2।\n৪০তম বিসিএস",
       "id": "cocr_0053",
@@ -1319,7 +1345,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1335,7 +1362,7 @@
       "answer_raw": "ক",
       "explanation_raw": "অক্টাল সংখ্যা পদ্ধতিতে অঙ্ক ০ থেকে ৭ ALG | 19-এ ৯ আছে, যা অক্টালে\nহয় না।",
       "question_text_raw": "ev. নিচের কোনটি Octal number নয়?",
-      "source_page": null,
+      "source_page": 30,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "ev. নিচের কোনটি Octal number নয়?\nক) 19                          খ) 77\nগ) 15                          ঘ) 101\nউত্তর: ক\nব্যাখ্যা\n\nঅক্টাল সংখ্যা পদ্ধতিতে অঙ্ক ০ থেকে ৭ ALG | 19-এ ৯ আছে, যা অক্টালে\nহয় না।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 30\n\n===== PAGE 31 =====\n৩৮তম বিসিএস",
       "id": "cocr_0054",
@@ -1344,7 +1371,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1385,7 +1413,7 @@
       "answer_raw": "গ",
       "explanation_raw": "ইউনিকোডের মূল সংস্করণ ১৬ বিটের, তাই 216 = ৬৫,৫৩৬টি চিহ নির্দিষ্ট\nকরা যায়। বর্তমান ইউনিকোডে ১১ লাখেরও বেশি কোড পয়েন্ট আছে, তবে\nপ্রশ্নে ১৬ বিটের হিসাবই ধরা হয়েছে।\n\nসুত্র: তথ্য ও যোগাযোগ প্রযুক্তি, একাদশ-দ্বাদশ শ্রেণি (এনসিটিবি)",
       "question_text_raw": "ইউনিকোডের মাধ্যমে ASS কতগুলো চিহৃকে নিদিষ্ট করা যায়ঃ",
-      "source_page": null,
+      "source_page": 31,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৫৮. ইউনিকোডের মাধ্যমে ASS কতগুলো চিহৃকে নিদিষ্ট করা যায়ঃ\nক) ২৫৬টি           খ) ৪০৯৬টি\nগ) ৬৫৫৩৬টি        ঘ) ৪২৯৪৯৬৭২৯৬টি\nউত্তর: গ\nব্যাখ্যা\n\nইউনিকোডের মূল সংস্করণ ১৬ বিটের, তাই 216 = ৬৫,৫৩৬টি চিহ নির্দিষ্ট\nকরা যায়। বর্তমান ইউনিকোডে ১১ লাখেরও বেশি কোড পয়েন্ট আছে, তবে\nপ্রশ্নে ১৬ বিটের হিসাবই ধরা হয়েছে।\n\nসুত্র: তথ্য ও যোগাযোগ প্রযুক্তি, একাদশ-দ্বাদশ শ্রেণি (এনসিটিবি)\n\n৩৬তম বিসিএস",
       "id": "cocr_0056",
@@ -1394,7 +1422,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1410,7 +1439,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "1011 + 0101 = 10000 (দশমিকে ১১ + & = SY) | এ মান অপশনে\nনেই, তাই উত্তর “কোনোটিই নয়+।",
       "question_text_raw": "(011)2+ (0101). =?",
-      "source_page": null,
+      "source_page": 31,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৫৯. (011)2+ (0101). =?\nক) (1100)5          খ) (11000),\nগ) (01100)2         ঘ) কোনোটিই নয়\nউত্তর: ঘ\nব্যাখ্যা\n\n1011 + 0101 = 10000 (দশমিকে ১১ + & = SY) | এ মান অপশনে\nনেই, তাই উত্তর “কোনোটিই নয়+।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 31\n\n===== PAGE 32 =====\nটপিক ১.৫ * ৮টি প্রশ্ন\n\nলজিক গেট ও বুলিয়ান আালজেবরা\n৩১তম-৪০তম       ৪১তম-৫০তম\nহত হে\n৪টি               ৪টি\n&০তম বিসিএস",
       "id": "cocr_0057",
@@ -1419,7 +1448,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1460,7 +1490,7 @@
       "answer_raw": "গ",
       "explanation_raw": "শুধু NAND অথবা শুধু NOR গেট দিয়ে অন্য সব গেট (AND, OR,\nNOT) তৈরি করা যায়, তাই এ দুটিকে সার্বজনীন গেট বলে।\nসুত্র: তথ্য ও যোগাযোগ প্রযুক্তি, একাদশ-দ্বাদশ শ্রেণি (এনসিটিবি)",
       "question_text_raw": "নিচের কোনটি সার্বজনীন ডিজিটাল লজিক গেইট?",
-      "source_page": null,
+      "source_page": 32,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৬১. নিচের কোনটি সার্বজনীন ডিজিটাল লজিক গেইট?\nক) XOR                            খ) AND\nগ) NOR                           ঘ) OR\nউত্তর: গ\nব্যাখ্যা\n\nশুধু NAND অথবা শুধু NOR গেট দিয়ে অন্য সব গেট (AND, OR,\nNOT) তৈরি করা যায়, তাই এ দুটিকে সার্বজনীন গেট বলে।\nসুত্র: তথ্য ও যোগাযোগ প্রযুক্তি, একাদশ-দ্বাদশ শ্রেণি (এনসিটিবি)\n\nঅনন্য একাডেমি - বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ       বিক্রয়ের জন্য নয় 32\n\n===== PAGE 33 =====\n৪১তম বিসিএস",
       "id": "cocr_0059",
@@ -1469,7 +1499,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1508,7 +1539,7 @@
       "answer_raw": "খ",
       "explanation_raw": "ডি মরগানের সুত্র: (A +B)! = AB! এবং (A-B)' = A' + ৪11 অর্থাৎ\nযোগের পুরক হলো পুরকগুলোর A | তাই (A + B)'=A' +B’ সঠিক\nনয়।",
       "question_text_raw": "নিচের কোনটি সঠিক নয়?",
-      "source_page": null,
+      "source_page": 33,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৬৩. নিচের কোনটি সঠিক নয়?\nক) (A+B)'=A\"B\n2) (A+B)'=A'+B'\nগ) (A:B:C)'=A'+B'+C'\n2) (A+B+C)'=A'-B'C’\nউত্তর: খ\n\nব্যাখ্যা\n\nডি মরগানের সুত্র: (A +B)! = AB! এবং (A-B)' = A' + ৪11 অর্থাৎ\nযোগের পুরক হলো পুরকগুলোর A | তাই (A + B)'=A' +B’ সঠিক\nনয়।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 33\n\n===== PAGE 34 =====\n৩৮তম বিসিএস",
       "id": "cocr_0061",
@@ -1517,7 +1548,8 @@
         "has_explanation": true,
         "detected_option_count": 2,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1583,7 +1615,7 @@
       "answer_raw": "ক",
       "explanation_raw": "AG 4-এর একটি সব সময় ১, তাই A + Al _ | বুলিয়ান আযালজেবরায়\nAA=A এবং A+A=Al",
       "question_text_raw": "Boolean 4186198-এর নিচের কোনটি সঠিকঃ",
-      "source_page": null,
+      "source_page": 35,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৬৭. Boolean 4186198-এর নিচের কোনটি সঠিকঃ\nক) A+A'=1\nখ) AA=1\nগ) At+A=2A\nঘ) উপরের কোনোটিই নয়\nউত্তর: ক\nব্যাখ্যা\n\nAG 4-এর একটি সব সময় ১, তাই A + Al _ | বুলিয়ান আযালজেবরায়\nAA=A এবং A+A=Al\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 35\n\n===== PAGE 36 =====\nটপিক ১.৬ * ২০টি প্রশ্ন\n\nঅপারেটিং সিস্টেম ও সফটওয়্যার\n\n১০ম-২০তম          ৩১তম-৪০তম        ৪১তম-৫০তম\nছা                    হর     Es\noft                   ৯টি                  ১০টি\n৫০তম বিসিএস",
       "id": "cocr_0064",
@@ -1592,7 +1624,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1633,7 +1666,7 @@
       "answer_raw": "গ",
       "explanation_raw": "RAM ভরে গেলে অপারেটিং সিস্টেম হার্ডডিস্ক বা 957১-র একটি অংশকে\nRAM-&4 মতো ব্যবহার করে; একে ভার্চুয়াল মেমোরি বলে | এতে RAM-\nএর চেয়ে বড় প্রোগ্রামও চালানো যায়।",
       "question_text_raw": "অপারেটিং সিস্টেমে ভার্চুয়াল মেমোরি ব্যবহার করা হয়-",
-      "source_page": null,
+      "source_page": 36,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৬৯. অপারেটিং সিস্টেমে ভার্চুয়াল মেমোরি ব্যবহার করা হয়-\n\nক) অনেক বেশি ডেটা সংরক্ষণের জন্য\n\nখ) ক্লাউডে ডেটা সংরক্ষণের জন্য\n\nগ) সেকেন্ডারি স্টোরেজ ব্যবহার করে RAM বাড়াতে\nঘ) এক্সটারনাল মেমোরি সংযোগের জন্য\n\nউত্তর: গ\n\nব্যাখ্যা\n\nRAM ভরে গেলে অপারেটিং সিস্টেম হার্ডডিস্ক বা 957১-র একটি অংশকে\nRAM-&4 মতো ব্যবহার করে; একে ভার্চুয়াল মেমোরি বলে | এতে RAM-\nএর চেয়ে বড় প্রোগ্রামও চালানো যায়।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 36\n\n===== PAGE 37 =====\n৪৭তম বিসিএস",
       "id": "cocr_0066",
@@ -1642,7 +1675,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1682,7 +1716,7 @@
       "answer_raw": "ক",
       "explanation_raw": "উইন্ডোজে একসাথে একাধিক প্রোগ্রাম চালানো যায়, তাই এটি মাল্টিটাস্কিং।\n\nতবে এটি মাইক্রোসফটের মালিকানাধীন (proprietary), ওপেন সোর্স\nনয়।",
       "question_text_raw": "Windows অপারেটিং সিস্টেম সম্পর্কিত নিম্নের কোন তথ্যটি সঠিকঃ",
-      "source_page": null,
+      "source_page": 37,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৭১. Windows অপারেটিং সিস্টেম সম্পর্কিত নিম্নের কোন তথ্যটি\nসঠিকঃ\nক) এটি মাল্টি টাস্কিং অপারেটিং সিস্টেম\nখ) এটি Open source অপারেটিং সিস্টেম\nগ) ক এবং খ উভয়ই সত্য\nঘ) কোনোটিই সত্য নয়\nউত্তর:ক\nব্যাখ্যা\nউইন্ডোজে একসাথে একাধিক প্রোগ্রাম চালানো যায়, তাই এটি মাল্টিটাস্কিং।\n\nতবে এটি মাইক্রোসফটের মালিকানাধীন (proprietary), ওপেন সোর্স\nনয়।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 37\n\n===== PAGE 38 =====\n৪৬তম বিসিএস",
       "id": "cocr_0068",
@@ -1691,7 +1725,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1732,7 +1767,7 @@
       "answer_raw": "গ",
       "explanation_raw": "লিনাক্স, আযান্দ্রয়েড ও iOS অপারেটিং সিস্টেম, অর্থাৎ সিস্টেম\nসফটওয়্যার | Mozilla Firefox একটি ওয়েব ব্রাউজার, ঘা আ্যাপ্লিকেশন\nসফটওয়্যার।",
       "question_text_raw": "qu. নিচের কোনটি System Software নয়ঃ",
-      "source_page": null,
+      "source_page": 38,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "qu. নিচের কোনটি System Software নয়ঃ\nক) Linux                       খ) Android\nগ) Mozilla Firefox           ঘ) Apple ios\nউত্তর: গ\nব্যাখ্যা\n\nলিনাক্স, আযান্দ্রয়েড ও iOS অপারেটিং সিস্টেম, অর্থাৎ সিস্টেম\nসফটওয়্যার | Mozilla Firefox একটি ওয়েব ব্রাউজার, ঘা আ্যাপ্লিকেশন\nসফটওয়্যার।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 38\n\n===== PAGE 39 =====\n৪৪তম বিসিএস",
       "id": "cocr_0070",
@@ -1741,7 +1776,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1781,7 +1817,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "রাউন্ড-রবিন পদ্ধতিতে প্রতিটি কাজ পালাক্রমে নির্দিষ্ট সময় (টাইম স্লাইস)\nপায়, তাই কোনো কাজ অনির্দিষ্টকাল অপেক্ষায় থাকে না। Priority বা\nShortest Job First পদ্ধতিতে কিছু কাজ বারবার পিছিয়ে পড়তে পারে;\nএকে starvation বলে।",
       "question_text_raw": "নিচের Job Scheduling Policy সমূহের মধ্যে কোনটি Starvation থেকে মুক্ত?",
-      "source_page": null,
+      "source_page": 39,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৭৫. নিচের Job Scheduling Policy সমূহের মধ্যে কোনটি\nStarvation থেকে মুক্ত?\nক) Priority Scheduling\nখ) Shortest Job First\nগ) Youngest Job First\nঘ) Round-robin\nউত্তর: ঘ\n\nব্যাখ্যা\n\nরাউন্ড-রবিন পদ্ধতিতে প্রতিটি কাজ পালাক্রমে নির্দিষ্ট সময় (টাইম স্লাইস)\nপায়, তাই কোনো কাজ অনির্দিষ্টকাল অপেক্ষায় থাকে না। Priority বা\nShortest Job First পদ্ধতিতে কিছু কাজ বারবার পিছিয়ে পড়তে পারে;\nএকে starvation বলে।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 39\n\n===== PAGE 40 =====\n৪৩তম বিসিএস",
       "id": "cocr_0072",
@@ -1790,7 +1826,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1829,7 +1866,7 @@
       "answer_raw": "গ",
       "explanation_raw": "বুট করা মানে অপারেটিং সিস্টেমকে মেমোরিতে তুলে কম্পিউটার চালু\nPat | অপারেটিং সিস্টেম না থাকলে বুট সম্পন্ন হয় AT |",
       "question_text_raw": "একটি কম্পিউটার boot করতে পারে না যদি তাতে না থাকে-",
-      "source_page": null,
+      "source_page": 40,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৭৭. একটি কম্পিউটার boot করতে পারে না যদি তাতে না থাকে-\nক) Compiler                      খ) Loader\n2) Operating system         x) Bootstrap\nউত্তর: গ\n\nব্যাখ্যা\nবুট করা মানে অপারেটিং সিস্টেমকে মেমোরিতে তুলে কম্পিউটার চালু\nPat | অপারেটিং সিস্টেম না থাকলে বুট সম্পন্ন হয় AT |\n\n8০তম বিসিএস",
       "id": "cocr_0074",
@@ -1838,7 +1875,8 @@
         "has_explanation": true,
         "detected_option_count": 2,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1853,7 +1891,7 @@
       "answer_raw": "খ",
       "explanation_raw": "টাইম-শেয়ারিং সিস্টেমে প্রতিটি ব্যবহারকারী বা কাজকে পালাক্রমে অল্প\nসময় দেওয়া হয়; এটিই রাউন্ড-রবিন পদ্ধতি।",
       "question_text_raw": ">. Time-shared OS -এর জন্য কোন scheduling policy সবচেয়ে Sie?",
-      "source_page": null,
+      "source_page": 40,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": ">. Time-shared OS -এর জন্য কোন scheduling policy\nসবচেয়ে Sie?\n\nক) First come first serve\n2) Round-robin\nগ) Shortest job first\n\nঘ) Last come first serve\n\nউত্তর: খ\n\nব্যাখ্যা\nটাইম-শেয়ারিং সিস্টেমে প্রতিটি ব্যবহারকারী বা কাজকে পালাক্রমে অল্প\nসময় দেওয়া হয়; এটিই রাউন্ড-রবিন পদ্ধতি।\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 40\n\n===== PAGE 41 =====\n৩৮তম বিসিএস",
       "id": "cocr_0075",
@@ -1862,7 +1900,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1901,7 +1940,7 @@
       "answer_raw": "গ",
       "explanation_raw": "ব্যবহার করতে করতে ফাইলের অংশগুলো ডিস্কের বিভিন্ন জায়গায় ছড়িয়ে\nপড়ে। ডিক্র্যাগমেন্টেশন সেগুলোকে পাশাপাশি সাজিয়ে দেয়, ফলে ফাইল\nদ্রুত পড়া যায়।",
       "question_text_raw": "ডিস্ক ডিফ্রাগমেন্টেশান ব্যবহৃত হয়-",
-      "source_page": null,
+      "source_page": 41,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৮০. ডিস্ক ডিফ্রাগমেন্টেশান ব্যবহৃত হয়-\nক) ভাইরাস ধ্বংসের জন্য\nখ) খারাপ সেক্টরসমূহ পরীক্ষা করতে\nগ) ডিস্কের ফাইলগুলোকে পুনর্বিন্যস্ত করতে\nঘ) ডিস্ক ফরমেট করতে\nউত্তর: গ\nব্যাখ্যা\n\nব্যবহার করতে করতে ফাইলের অংশগুলো ডিস্কের বিভিন্ন জায়গায় ছড়িয়ে\nপড়ে। ডিক্র্যাগমেন্টেশন সেগুলোকে পাশাপাশি সাজিয়ে দেয়, ফলে ফাইল\nদ্রুত পড়া যায়।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 41\n\n===== PAGE 42 =====\n৩৮তম বিসিএস",
       "id": "cocr_0077",
@@ -1910,7 +1949,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1951,7 +1991,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "ওপেন সোর্স অপারেটিং সিস্টেম; মুলত টাচস্ত্রিন মোবাইল ডিভাইসের জন্য।",
       "question_text_raw": "এনড্রয়েড অপারেটিং সিস্টেমের ক্ষেত্রে নিচের কোনটি সঠিকঃ",
-      "source_page": null,
+      "source_page": 42,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৮২. এনড্রয়েড অপারেটিং সিস্টেমের ক্ষেত্রে নিচের কোনটি সঠিকঃ\nক) এটির নির্মাতা গুগল\nখ) এটি লিনাক্স (Linux) কার্নেল নির্ভর\nগ) এটি প্রধানত টাচস্ত্রিন মোবাইল ডিভাইসের জন্য তৈরি\nঘ) উপরের সবগুলো সঠিক\nউত্তর: ঘ\n\nব্যাখ্যা\nওপেন সোর্স অপারেটিং সিস্টেম; মুলত টাচস্ত্রিন মোবাইল ডিভাইসের জন্য।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 42\n\n===== PAGE 43 =====\n৩৭তম বিসিএস",
       "id": "cocr_0079",
@@ -1960,7 +2000,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2001,7 +2042,7 @@
       "answer_raw": "ক",
       "explanation_raw": "C একটি প্রোগ্রামিং ভাষা | DOS, CP/M ও XENIX অপারেটিং সিস্টেম।",
       "question_text_raw": "কোনটি অপারেটিং সিস্টেম নয়ঃ",
-      "source_page": null,
+      "source_page": 43,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৮৪. কোনটি অপারেটিং সিস্টেম নয়ঃ\nক) C              খ) DOS\nগ) CP/M           ঘ) XENIX\nউত্তর: ক\nব্যাখ্যা\n\nC একটি প্রোগ্রামিং ভাষা | DOS, CP/M ও XENIX অপারেটিং সিস্টেম।\n\n৩৫তম বিসিএস",
       "id": "cocr_0081",
@@ -2010,7 +2051,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -2026,7 +2068,7 @@
       "answer_raw": "ক",
       "explanation_raw": "ব্যাকআপ হলো গুরুত্বপুর্ণ ফাইলের বাড়তি কপি অন্য জায়গায় রেখে\nদেওয়া, যাতে মুল ফাইল নষ্ট হলে ফিরে পাওয়া যায়।",
       "question_text_raw": "Back up প্রোগ্রাম বলতে কী বোঝানো হয়ঃ",
-      "source_page": null,
+      "source_page": 43,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৮৫. Back up প্রোগ্রাম বলতে কী বোঝানো হয়ঃ\nক) নির্ধারিত ফাইল কপি করা\nখ) আগের প্রোগ্রামে ফিরে যাওয়া\nগ) সবশেষ পরিবর্তন Undo করা\nঘ) কোনোটিই নয়\nউত্তর:ক\nব্যাখ্যা\n\nব্যাকআপ হলো গুরুত্বপুর্ণ ফাইলের বাড়তি কপি অন্য জায়গায় রেখে\nদেওয়া, যাতে মুল ফাইল নষ্ট হলে ফিরে পাওয়া যায়।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 43\n\n===== PAGE 44 =====\n৩৫তম বিসিএস",
       "id": "cocr_0082",
@@ -2035,7 +2077,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2076,7 +2119,7 @@
       "answer_raw": "ক",
       "explanation_raw": "কম্পিউটারকে দিয়ে কাজ করানোর জন্য লেখা নির্দেশমালা বা প্রোগ্রামের\nসমষ্টিই সফটওয়্যার যন্ত্রাংশগুলো হার্ডওয়্যার |",
       "question_text_raw": "কম্পিউটারের সফটওয়্যার বলতে বুঝানো হয়-",
-      "source_page": null,
+      "source_page": 44,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৮৭. কম্পিউটারের সফটওয়্যার বলতে বুঝানো হয়-\nক) এর প্রোগ্রাম বা কর্ম পরিকল্পনার কৌশল\nখ) তথ্য দেয়া ও তথ্য নেয়ার অংশ বিশেষ\nগ) যেসব অংশ মুদ্রায়িত অবস্থায় থাকে\nঘ) কম্পিউটার তৈরির নকশা\nউত্তর:ক\n\nব্যাখ্যা\nকম্পিউটারকে দিয়ে কাজ করানোর জন্য লেখা নির্দেশমালা বা প্রোগ্রামের\nসমষ্টিই সফটওয়্যার যন্ত্রাংশগুলো হার্ডওয়্যার |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 44\n\n===== PAGE 45 =====\nটপিক ১.৭ * ৮টি প্রশ্ন\nপ্রোগ্রামিং ভাষা, অনুবাদক, আযালগরিদম ও ডেটা\nস্ট্রাকচার\n\n৩১তম-৪০তম        ৪১তম-৫০তম\nরর               |\noft                              aig\n\n৪৭তম বিসিএস",
       "id": "cocr_0084",
@@ -2085,7 +2128,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2151,7 +2195,7 @@
       "answer_raw": "ক",
       "explanation_raw": "শুধু ০ ও ১ দিয়ে লেখা ভাষা মেশিন ভাষা (১ম প্রজন্মের ভাষা); কম্পিউটার\nসরাসরি এ ভাষাই বোঝে । C, Java ও Python উচ্চস্তরের ভাষা |\nসুত্র: তথ্য ও যোগাযোগ প্রযুক্তি, একাদশ-দ্বাদশ শ্রেণি (এনসিটিবি)",
       "question_text_raw": "যে কম্পিউটার ভাষায় সবকিছু শুধুমাত্র বাইনারি কোডে লেখা হয় তাকে বলে-",
-      "source_page": null,
+      "source_page": 46,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৯০. যে কম্পিউটার ভাষায় সবকিছু শুধুমাত্র বাইনারি কোডে লেখা হয়\nতাকে বলে-\nক) Machine language      খ) ০\nগ) Java                       ঘ) Python\nউত্তর: ক\nব্যাখ্যা\nশুধু ০ ও ১ দিয়ে লেখা ভাষা মেশিন ভাষা (১ম প্রজন্মের ভাষা); কম্পিউটার\nসরাসরি এ ভাষাই বোঝে । C, Java ও Python উচ্চস্তরের ভাষা |\nসুত্র: তথ্য ও যোগাযোগ প্রযুক্তি, একাদশ-দ্বাদশ শ্রেণি (এনসিটিবি)\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য য় 46\n\n===== PAGE 47 =====\n৪১তম বিসিএস",
       "id": "cocr_0087",
@@ -2160,7 +2204,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -2200,7 +2245,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "Queue-cS উপাদান AF ACB (rear) ঢোকে আর অন্য প্রান্ত (front)\nথেকে বের হয়: First In First Out (FIFO) | Stack-4 একই প্রান্তে\nঢোকে ও বের হয়: Last In First Out (LIFO) |",
       "question_text_raw": "একটি সিস্টেম যেখানে আইটেমগুলো এক প্রান্তে সংযোজিত হয়",
-      "source_page": null,
+      "source_page": 47,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৯২. একটি সিস্টেম যেখানে আইটেমগুলো এক প্রান্তে সংযোজিত হয়\n\nক) Array            খ) Linked list\nগ) Stack          ঘ) Queue\nউত্তর: ঘ\nব্যাখ্যা\n\nQueue-cS উপাদান AF ACB (rear) ঢোকে আর অন্য প্রান্ত (front)\nথেকে বের হয়: First In First Out (FIFO) | Stack-4 একই প্রান্তে\nঢোকে ও বের হয়: Last In First Out (LIFO) |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 47\n\n===== PAGE 48 =====\n৪০তম বিসিএস",
       "id": "cocr_0089",
@@ -2209,7 +2254,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2324,7 +2370,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "Java একটি প্রোগ্রামিং ভাষা; MySQL ও Oracle ডেটাবেস ব্যবস্থাপনা\nসফটওয়্যার (DBMS), ঘারা SQL ভাষা ব্যবহার করে | কোনোটিই নিজে\nStructured Query Language নয়।",
       "question_text_raw": "ov. নিচের কোনটি Structured Query Language নয়",
-      "source_page": null,
+      "source_page": 50,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "ov. নিচের কোনটি Structured Query Language নয়\n\nক) Java             খ) MySQL\n1) Oracle          ঘ) উপরের সবগুলো\nউত্তর: ঘ\nব্যাখ্যা\n\nJava একটি প্রোগ্রামিং ভাষা; MySQL ও Oracle ডেটাবেস ব্যবস্থাপনা\nসফটওয়্যার (DBMS), ঘারা SQL ভাষা ব্যবহার করে | কোনোটিই নিজে\nStructured Query Language নয়।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 50\n\n===== PAGE 51 =====\n৪৩তম বিসিএস",
       "id": "cocr_0094",
@@ -2333,7 +2379,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2373,7 +2420,7 @@
       "answer_raw": "গ",
       "explanation_raw": "রিলেশনাল ডেটাবেসে তথ্য টেবিলে থাকে, আর টেবিলকেই Relation\nবলে। টেবিলের সারি হলো Tuple (রেকর্ড) এবং কলাম হলো Attribute\n(ফিল্ড)।",
       "question_text_raw": "একটি রিলেশনাল ডাটাবেস মডেলে নিচের কোনটি দ্বারা Relation প্রকাশ করা হয়ঃ",
-      "source_page": null,
+      "source_page": 51,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১০০. একটি রিলেশনাল ডাটাবেস মডেলে নিচের কোনটি দ্বারা\nRelation প্রকাশ করা হয়ঃ\nক) Tuples                       খ) Attributes\n1) Tables                        ঘ) Rows\nউত্তর: গ\n\nব্যাখ্যা\nরিলেশনাল ডেটাবেসে তথ্য টেবিলে থাকে, আর টেবিলকেই Relation\nবলে। টেবিলের সারি হলো Tuple (রেকর্ড) এবং কলাম হলো Attribute\n(ফিল্ড)।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 51\n\n===== PAGE 52 =====\n৩৬তম বিসিএস",
       "id": "cocr_0096",
@@ -2382,7 +2429,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2423,7 +2471,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "ডেটাবেস ভাষার BI: DDL (টেবিল তৈরি ও কাঠামো৷ AH), DML\n(তথ্য যোগ, বদল ও মোছা) এবং Query Language (তথ্য খোঁজা)।\nতাই সবগুলোই।\nসূত্র: তথ্য ও যোগাযোগ প্রযুক্তি, একাদশ-দ্বাদশ শ্রেণি (এনসিটিবি)",
       "question_text_raw": "নিচের কোনটি ডাটাবেজ ল্যাংগুয়েজ?",
-      "source_page": null,
+      "source_page": 52,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১০২. নিচের কোনটি ডাটাবেজ ল্যাংগুয়েজ?\nক) Data Definition Language\nখ) Data Manipulation Language\nগ) Query Language\nঘ) উপরের সবগুলোই\n\nউত্তর: ঘ\nব্যাখ্যা\nডেটাবেস ভাষার BI: DDL (টেবিল তৈরি ও কাঠামো৷ AH), DML\n(তথ্য যোগ, বদল ও মোছা) এবং Query Language (তথ্য খোঁজা)।\nতাই সবগুলোই।\nসূত্র: তথ্য ও যোগাযোগ প্রযুক্তি, একাদশ-দ্বাদশ শ্রেণি (এনসিটিবি)\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 52\n\n===== PAGE 53 =====\nঅধ্যায় ২\n\nতথ্য প্রযুক্তি\n\n৭টি টপিক * ১০০টি প্রশ্ন\n\nকোন টপিক থেকে কত প্রশ্ন\n\nডিভাইস, মাধ্যম)                                   a                     ১৪\nইন্টারনেট, প্রোটোকল, ওয়েব ও ই-মেইল\n\nরেলে                                         ঢালা          ২৭\nমোবাইল ও তারহীন প্রযুক্তি (সেলুলার,\nবুটুথ, ওয়াই-ফাই, জিপিএস,                   —_ =]               ১৯\nআরএফআইডি) বেশি আসে\nসাইবার নিরাপত্তা ও ম্যালওয়্যার                চর                     ১২\nক্লাউড কম্পিউটিং                                 —                          ৯\nনুন যুক্তি (fare a, আইওটি, পর       ;\nব্লকচেইন, কোয়ান্টাম কম্পিউটিং)\nই-কমার্স, সামাজিক মাধ্যম, আইসিটির\n\nরা                     ১৪\n\nব্যবহার ও প্রতিষ্ঠান-ব্যক্তিত্ব\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ\n\nবিক্রয়ের জন্য নয় 53\n\n===== PAGE 54 =====\nটপিক ২.১ * ১৪টি প্রশ্ন\n\nকম্পিউটার নেটওয়ার্ক (প্রকার, টপোলজি, ডিভাইস,\nমাধ্যম)\n৩১তম-৪8০তম        ৪১তম-৫০তম\nদে        হর\nvfs                  oft\n৪৭তম বিসিএস",
       "id": "cocr_0098",
@@ -2432,7 +2480,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2473,7 +2522,7 @@
       "answer_raw": "খ",
       "explanation_raw": "ব্যাপ্তির ভ্রম: PAN (কয়েক মিটার) < LAN (একটি ভবন বা ক্যাম্পাস) €\nMAN (একটি শহর) < WAN (দেশ বা মহাদেশজুড়ে)। ইন্টারনেট\nসবচেয়ে বড় WAN |",
       "question_text_raw": "নিচের কোন নেটওয়ার্কটি সবচেয়ে বেশি জায়গা ব্যাপ্তি হয়?",
-      "source_page": null,
+      "source_page": 54,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১০৪. নিচের কোন নেটওয়ার্কটি সবচেয়ে বেশি জায়গা ব্যাপ্তি হয়?\nক) LAN                           খ) WAN\nগ) MAN                          ঘ) PAN\nউত্তর: খ\nব্যাখ্যা\n\nব্যাপ্তির ভ্রম: PAN (কয়েক মিটার) < LAN (একটি ভবন বা ক্যাম্পাস) €\nMAN (একটি শহর) < WAN (দেশ বা মহাদেশজুড়ে)। ইন্টারনেট\nসবচেয়ে বড় WAN |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 54\n\n===== PAGE 55 =====\n৪৬তম বিসিএস",
       "id": "cocr_0100",
@@ -2482,7 +2531,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2523,7 +2573,7 @@
       "answer_raw": "ক",
       "explanation_raw": "রাউটার এক নেটওয়ার্ক থেকে অন্য নেটওয়ার্কে ডেটা পাঠানোর পথ ঠিক\nBA | হাব ও সুইচ একই নেটওয়ার্কের ভেতরের ডিভাইসগুলোকে যুক্ত\nBCA | তাই [./াব-কে WAN বা ইন্টারনেটের সাথে যুক্ত করতে রাউটার\nলাগে।",
       "question_text_raw": "একটি কম্পিউটার নেটওয়ার্কে একটি LAN -এর একাধিক ডিভাইসকে একটি WAN -এর সাথে সংযুক্ত করে এমন ডিভাইস কোনটিঃ",
-      "source_page": null,
+      "source_page": 55,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১০৬. একটি কম্পিউটার নেটওয়ার্কে একটি LAN -এর একাধিক\nডিভাইসকে একটি WAN -এর সাথে সংযুক্ত করে এমন ডিভাইস\nকোনটিঃ\nক) রাউটার                            খ) ওয়েব সার্ভার\nগ) ব্রীজ                               ঘ) হাব\nউত্তর: ক\n\nব্যাখ্যা\n\nরাউটার এক নেটওয়ার্ক থেকে অন্য নেটওয়ার্কে ডেটা পাঠানোর পথ ঠিক\nBA | হাব ও সুইচ একই নেটওয়ার্কের ভেতরের ডিভাইসগুলোকে যুক্ত\nBCA | তাই [./াব-কে WAN বা ইন্টারনেটের সাথে যুক্ত করতে রাউটার\nলাগে।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 55\n\n===== PAGE 56 =====\n৪৩তম, ৩৮তম বিসিএস",
       "id": "cocr_0102",
@@ -2532,7 +2582,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2574,7 +2625,7 @@
       "answer_raw": "গ",
       "explanation_raw": "মডেম = Modulator + Demodulator | পাঠানোর সময় ডিজিটাল\n\nসংকেতকে আযানালগে (মডুলেশন) এবং গ্রহণের সময় আানালগকে\nডিজিটালে (ডিমডুলেশন) বদলায়।",
       "question_text_raw": "নিচের কোন ডিভাইসটি ডিজিটাল সিগন্যালকে আযানালগ সিগন্যালে পরিবর্তনে ব্যবহৃত হয়ঃ",
-      "source_page": null,
+      "source_page": 56,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১০৮. নিচের কোন ডিভাইসটি ডিজিটাল সিগন্যালকে আযানালগ\nসিগন্যালে পরিবর্তনে ব্যবহৃত হয়ঃ\nক) Router                         খ) Switch\nগ) Modem                        ঘ) HUB\nউত্তর: গ\n\nব্যাখ্যা\nমডেম = Modulator + Demodulator | পাঠানোর সময় ডিজিটাল\n\nসংকেতকে আযানালগে (মডুলেশন) এবং গ্রহণের সময় আানালগকে\nডিজিটালে (ডিমডুলেশন) বদলায়।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 56\n\n===== PAGE 57 =====\n৪৩তম বিসিএস",
       "id": "cocr_0104",
@@ -2583,7 +2634,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2623,7 +2675,7 @@
       "answer_raw": "গ",
       "explanation_raw": "স্টার টপোলজিতে সব কম্পিউটার একটি কেন্দ্রীয় হাব বা সুইচের সাথে যুক্ত\nথাকে।",
       "question_text_raw": "কোন নেটওয়ার্ক টপোলজিতে হাব (hub) ব্যবহার করা হয়?",
-      "source_page": null,
+      "source_page": 57,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১১০. কোন নেটওয়ার্ক টপোলজিতে হাব (hub) ব্যবহার করা হয়?\nক) বাস টপোলজি         খ) রিং টপোলজি\nগ) স্টার টপোলজি       ঘ) ট্রিটপোলজি\nউত্তর: গ\nব্যাখ্যা\n\nস্টার টপোলজিতে সব কম্পিউটার একটি কেন্দ্রীয় হাব বা সুইচের সাথে যুক্ত\nথাকে।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 57\n\n===== PAGE 58 =====\n৪৩তম, ৩৮তম বিসিএস",
       "id": "cocr_0106",
@@ -2632,7 +2684,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2699,7 +2752,7 @@
       "answer_raw": "খ",
       "explanation_raw": "গেটওয়ে ভিন্ন প্রোটোকলের দুই বা ততোধিক নেটওয়ার্কে যুক্ত করে এবং\n\nপ্রয়োজনে এক প্রোটোকলের ডেটা অন্য প্রোটোকলে রূপান্তর করে।",
       "question_text_raw": "কমিউনিকেশন সিস্টেমে গেটওয়ে কি কাজে ব্যবহার হয়ঃ",
-      "source_page": null,
+      "source_page": 59,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১১৩. কমিউনিকেশন সিস্টেমে গেটওয়ে কি কাজে ব্যবহার হয়ঃ\nক) বিভিন্ন নেটওয়ার্ক ডিভাইস সংযুক্ত করার কাজে\nখ) দুই বা তার অধিক ভিন্ন ধরনের নেটওয়ার্কে সংযুক্ত করার কাজে\nগ) এটি নেটওয়ার্ক হাব কিংবা সুইচের মতই কাজ করে\nঘ) কোনোটিই নয়\nউত্তর: খ\n\nব্যাখ্যা\nগেটওয়ে ভিন্ন প্রোটোকলের দুই বা ততোধিক নেটওয়ার্কে যুক্ত করে এবং\n\nপ্রয়োজনে এক প্রোটোকলের ডেটা অন্য প্রোটোকলে রূপান্তর করে।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 59\n\n===== PAGE 60 =====\n৩৫তম বিসিএস",
       "id": "cocr_0109",
@@ -2708,7 +2761,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2749,7 +2803,7 @@
       "answer_raw": "খ",
       "explanation_raw": "দুই বা ততোধিক কম্পিউটার পরস্পর যুক্ত করে তথ্য ও যন্ত্র ভাগাভাগির\nব্যবস্থাই নেটওয়ার্ক।",
       "question_text_raw": "পারসনাল কম্পিউটার যুক্ত করে নিচের কোনটি তৈরি করা যায়ঃ",
-      "source_page": null,
+      "source_page": 60,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১১৫. পারসনাল কম্পিউটার যুক্ত করে নিচের কোনটি তৈরি করা যায়ঃ\nক) Super Computer         খ) Network\nগ) Server                       ঘ) Enterprise\nউত্তর: খ\nব্যাখ্যা\n\nদুই বা ততোধিক কম্পিউটার পরস্পর যুক্ত করে তথ্য ও যন্ত্র ভাগাভাগির\nব্যবস্থাই নেটওয়ার্ক।\n\n৩২তম বিশেষ বিসিএস",
       "id": "cocr_0111",
@@ -2758,7 +2812,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2774,7 +2829,7 @@
       "answer_raw": "খ",
       "explanation_raw": "মডেম শব্দটি এসেছে Modulator ও Demodulator থেকে; এতে\n\nদুটোই থাকে।",
       "question_text_raw": "মডেম এর মধ্যে যা থাকে তা হলো-",
-      "source_page": null,
+      "source_page": 60,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১১৬. মডেম এর মধ্যে যা থাকে তা হলো-\nক) একটি মড়ুলেটর\nখ) একটি মড়ুলেটর ও একটি ডিমডুলেটর\nগ) একটি কোডেক\nঘ) একটি এনকোডার\nউত্তর: খ\n\nব্যাখ্যা\nমডেম শব্দটি এসেছে Modulator ও Demodulator থেকে; এতে\n\nদুটোই থাকে।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 60\n\n===== PAGE 61 =====\nটপিক ২.২ - ২৭টি প্রশ্ন\n\nইন্টারনেট, প্রোটোকল, ওয়েব ও ই-মেইল\n\n২১তম-৩০তম            ৩১তম-৪০তম            ৪১তম-৫০তম\njas)                                       as                Es\nsft                       ১১টি                      ১৫টি\n\n৫০তম বিসিএস",
       "id": "cocr_0112",
@@ -2783,7 +2838,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2874,7 +2930,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "Safari আযাপলের ওয়েব ব্রাউজার | Bing, Google ও Yahoo সার্চ\nইঞ্জিন।",
       "question_text_raw": "নিচের কোনটি সার্চ ইঞ্জিন নয়?",
-      "source_page": null,
+      "source_page": 62,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১২০. নিচের কোনটি সার্চ ইঞ্জিন নয়?\nক) Bing                  খ) Google\nগ) Yahoo                 ঘ) Safari\nউত্তর: ঘ\n\nব্যাখ্যা\nSafari আযাপলের ওয়েব ব্রাউজার | Bing, Google ও Yahoo সার্চ\nইঞ্জিন।\n\n৪৬তম বিসিএস",
       "id": "cocr_0116",
@@ -2883,7 +2939,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2899,7 +2956,7 @@
       "answer_raw": "গ",
       "explanation_raw": "WWW (World Wide Web) হলো হাইপারলিংক দিয়ে পরস্পর যুক্ত\nওয়েব ডকুমেন্টের HAR | HTML ওয়েবপেজ লেখার STAT |",
       "question_text_raw": "ইন্টারনেট জগতে hyper-linked document গুলোর কালেকশানকে কী বলে?",
-      "source_page": null,
+      "source_page": 62,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১২১. ইন্টারনেট জগতে hyper-linked document গুলোর\nকালেকশানকে কী বলে?\nক) HTML                      খ) Email\nগ) WWW                      ঘ) DWws\nউত্তর: গ\n\nব্যাখ্যা\nWWW (World Wide Web) হলো হাইপারলিংক দিয়ে পরস্পর যুক্ত\nওয়েব ডকুমেন্টের HAR | HTML ওয়েবপেজ লেখার STAT |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 62\n\n===== PAGE 63 =====\n৪৫তম বিসিএস",
       "id": "cocr_0117",
@@ -2908,7 +2965,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2948,7 +3006,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "ইন্টারনেটের মূল প্রোটোকল TCP/IP | HTTP, FTP, SMTP ইত্যাদি সব\nপ্রোটোকল এর ওপর ভিত্তি করেই চলে।",
       "question_text_raw": "ইন্টারনেটের মাধ্যমে তথ্য আদান-প্রদানের জন্য সর্বাধিক ব্যবহৃত প্রোটোকল কীঃ",
-      "source_page": null,
+      "source_page": 63,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "ব্যাখ্যা\n\nগুগলের পাবলিক DNS সার্ভারের [74 ঠিকানা 8.8.8.8 এবং 8.8.4.4 |\n\nsewn বিসিএস\n১২৩. ইন্টারনেটের মাধ্যমে তথ্য আদান-প্রদানের জন্য সর্বাধিক ব্যবহৃত\nপ্রোটোকল কীঃ\n\nক) HTTP                           খ) FTP\nগ) DNS                              ঘ) TCP/IP\nউত্তর: ঘ\nব্যাখ্যা\nইন্টারনেটের মূল প্রোটোকল TCP/IP | HTTP, FTP, SMTP ইত্যাদি সব\nপ্রোটোকল এর ওপর ভিত্তি করেই চলে।\n৪৪তম বিসিএস",
       "id": "cocr_0119",
@@ -2957,7 +3015,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2972,7 +3031,7 @@
       "answer_raw": "খ",
       "explanation_raw": "HTTPS = HTTP Secure | এতে ব্রাউজার ও সার্ভারের মধ্যে ডেটা\nএনক্রিপ্ট হয়ে যায় (SSL/TLS), ফলে মাঝপথে কেউ পড়তে বা বদলাতে\nপারে না।",
       "question_text_raw": "নিচের কোন Protocol টি ইন্টারনেট তথ্য আদান-প্রদানের নিরাপত্তা নিশ্চিত করে থাকেঃ",
-      "source_page": null,
+      "source_page": 63,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১২৪. নিচের কোন Protocol টি ইন্টারনেট তথ্য আদান-প্রদানের\nনিরাপত্তা নিশ্চিত করে থাকেঃ\nক) FTP                              খ) HTTPS\nগ) TCP                              =) DNS\nউত্তর: খ\nব্যাখ্যা\n\nHTTPS = HTTP Secure | এতে ব্রাউজার ও সার্ভারের মধ্যে ডেটা\nএনক্রিপ্ট হয়ে যায় (SSL/TLS), ফলে মাঝপথে কেউ পড়তে বা বদলাতে\nপারে না।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 63\n\n===== PAGE 64 =====\n8৪তম বিসিএস",
       "id": "cocr_0120",
@@ -2981,7 +3040,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3021,7 +3081,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "SMTP (Simple Mail Transfer Protocol) ই-মেইল পাঠানোর\nপ্রোটোকল। ই-মেইল গ্রহণের প্রোটোকল POPS ও IMAP |",
       "question_text_raw": "এক মেশিন থেকে অন্য মেশিনে ই-মেইল মেসেজ স্থানান্তর করতে কোন TCP/IP প্রটোকল ব্যবহার করা হয়ঃ",
-      "source_page": null,
+      "source_page": 64,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১২৬. এক মেশিন থেকে অন্য মেশিনে ই-মেইল মেসেজ স্থানান্তর\nকরতে কোন TCP/IP প্রটোকল ব্যবহার করা হয়ঃ\nক) FTP                           খ) RPC\nগ) SNMP                        ঘ) SMTP\n\nউত্তর: ঘ\n\nব্যাখ্যা\nSMTP (Simple Mail Transfer Protocol) ই-মেইল পাঠানোর\nপ্রোটোকল। ই-মেইল গ্রহণের প্রোটোকল POPS ও IMAP |\n\n৪৩তম, ৩৮তম বিসিএস",
       "id": "cocr_0122",
@@ -3030,7 +3090,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3046,7 +3107,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "ই-মেইল ঠিকানার দুটি অংশ @ চিহ্ন দিয়ে আলাদা থাকে: ব্যবহারকারীর নাম\n@ ডোমেইন নাম (যেমন name@example.com) |",
       "question_text_raw": "কোন চিহটি ই-মেইল ঠিকানায় অবশ্যই থাকবে?",
-      "source_page": null,
+      "source_page": 64,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১২৭. কোন চিহটি ই-মেইল ঠিকানায় অবশ্যই থাকবে?\nক) $              খ) #\nগ) &            ঘ) @\nউত্তর: ঘ\nব্যাখ্যা\n\nই-মেইল ঠিকানার দুটি অংশ @ চিহ্ন দিয়ে আলাদা থাকে: ব্যবহারকারীর নাম\n@ ডোমেইন নাম (যেমন name@example.com) |\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 64\n\n===== PAGE 65 =====\n৪৩তম বিসিএস",
       "id": "cocr_0123",
@@ -3055,7 +3116,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3095,7 +3157,7 @@
       "answer_raw": "গ",
       "explanation_raw": "URL (Uniform Resource Locator) হলো কোনো ওয়েবসাইট বা\nওয়েবপেজের পুর্ণ ঠিকানা; যেমন https://www.bpsc.gov.bd |",
       "question_text_raw": "নিচের কোনটি একটি প্রতিষ্ঠানের ওয়েব ঠিকানাকে নিদেশ করেঃ",
-      "source_page": null,
+      "source_page": 65,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১২৯. নিচের কোনটি একটি প্রতিষ্ঠানের ওয়েব ঠিকানাকে নিদেশ করেঃ\nক) http                              খ) www\nগ) URL                              ঘ) HTML\nউত্তর: গ\nব্যাখ্যা\n\nURL (Uniform Resource Locator) হলো কোনো ওয়েবসাইট বা\nওয়েবপেজের পুর্ণ ঠিকানা; যেমন https://www.bpsc.gov.bd |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 65\n\n===== PAGE 66 =====\n৪১তম বিসিএস",
       "id": "cocr_0125",
@@ -3104,7 +3166,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3145,7 +3208,7 @@
       "answer_raw": "খ",
       "explanation_raw": "IIS = Internet Information Services; এটি মাইক্রোসফটের\nওয়েব সার্ভার সফটওয়্যার |",
       "question_text_raw": "মাইক্রোসফট IIS হচ্ছে একটি-",
-      "source_page": null,
+      "source_page": 66,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৩১. মাইক্রোসফট IIS হচ্ছে একটি-\nক) ইমেইল সার্ভার         খ) ওয়েব সার্ভার\nগ) ডাটাবেইস সার্ভার      ঘ) ফাইল সার্ভার\nউত্তর: খ\nব্যাখ্যা\n\nIIS = Internet Information Services; এটি মাইক্রোসফটের\nওয়েব সার্ভার সফটওয়্যার |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 66\n\n===== PAGE 67 =====\n৪০তম বিসিএস",
       "id": "cocr_0127",
@@ -3154,7 +3217,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3195,7 +3259,7 @@
       "answer_raw": "খ",
       "explanation_raw": "H.323 হলো ITU-4 একটি মান, যা ইন্টারনেটের মাধ্যমে কথা বলা\n(VoIP) ও ভিডিও কনফারেন্সে ব্যবহৃত হয়।",
       "question_text_raw": "H.323 Protocol সাধারণত কি কাজে ব্যবহৃত হয়?",
-      "source_page": null,
+      "source_page": 67,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৩৩. H.323 Protocol সাধারণত কি কাজে ব্যবহৃত হয়?\nক) File transfer                 খ) VoIP\nগ) Data Security               ঘ) File download\nউত্তর: খ\nব্যাখ্যা\n\nH.323 হলো ITU-4 একটি মান, যা ইন্টারনেটের মাধ্যমে কথা বলা\n(VoIP) ও ভিডিও কনফারেন্সে ব্যবহৃত হয়।\n\n৩৮তম বিসিএস",
       "id": "cocr_0129",
@@ -3204,7 +3268,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3220,7 +3285,7 @@
       "answer_raw": "ক",
       "explanation_raw": "ই-মেইল গ্রহণে POP3 (Post Office Protocol 3) ও IMAP ব্যবহৃত\nহয়; পাঠাতে ব্যবহৃত হয় SMTP |",
       "question_text_raw": "ই-মেইল গ্রহণ করার অধিক ব্যবহৃত প্রোটোকল কোনটি?",
-      "source_page": null,
+      "source_page": 67,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৩৪. ই-মেইল গ্রহণ করার অধিক ব্যবহৃত প্রোটোকল কোনটি?\nক) POP3                          খ) POPS\nগ) HTML                        ঘ) SMTP\nউত্তর:ক\nব্যাখ্যা\n\nই-মেইল গ্রহণে POP3 (Post Office Protocol 3) ও IMAP ব্যবহৃত\nহয়; পাঠাতে ব্যবহৃত হয় SMTP |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 67\n\n===== PAGE 68 =====\n৩৮তম বিসিএস",
       "id": "cocr_0130",
@@ -3229,7 +3294,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3270,7 +3336,7 @@
       "answer_raw": "ক",
       "explanation_raw": "IPV6 ঠিকানা ১২৮ বিটের; [Pv4 ঠিকানা ৩২ বিটের।",
       "question_text_raw": "IP-V6 এড্রেস কত বিটেরঃ",
-      "source_page": null,
+      "source_page": 68,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৩৬. IP-V6 এড্রেস কত বিটেরঃ\nক) ১২৮                               খ) ৩২\nগ) ১২                                 ঘ) ৬\nউত্তর:ক\nব্যাখ্যা\nIPV6 ঠিকানা ১২৮ বিটের; [Pv4 ঠিকানা ৩২ বিটের।\n৩৭তম বিসিএস",
       "id": "cocr_0132",
@@ -3279,7 +3345,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -3294,7 +3361,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "SMTP = Simple Mail Transfer Protocol; ই-মেইল পাঠানোর\nপ্রোটোকল।",
       "question_text_raw": "ই-মেইল আদান প্রদানে ব্যবহৃত 91ণ\"৮-এর পূর্ণরূপ কিঃ",
-      "source_page": null,
+      "source_page": 68,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৩৭. ই-মেইল আদান প্রদানে ব্যবহৃত 91ণ\"৮-এর পূর্ণরূপ কিঃ\n\nক) Simple Message Transmission Protocol\nখ) Strategic Mail Transfer Protocol\n) Strategic Mail Transmission Protocol\n\nঘ) Simple Mail Transfer Protocol\nউত্তর: ঘ\n\nব্যাখ্যা\nSMTP = Simple Mail Transfer Protocol; ই-মেইল পাঠানোর\nপ্রোটোকল।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 68\n\n===== PAGE 69 =====\n৩৭তম বিসিএস",
       "id": "cocr_0133",
@@ -3303,7 +3370,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3344,7 +3412,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "ওয়েবসাইট দেখতে ওয়েব ব্রাউজার লাগে; যেমন Chrome, Firefox,\nEdge |",
       "question_text_raw": "নিচের কোনটি ছাড়া Internet-4 AG করা সহজ নয়?",
-      "source_page": null,
+      "source_page": 69,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৩৯. নিচের কোনটি ছাড়া Internet-4 AG করা সহজ নয়?\nক) Task bar\nখ) Notification area\nগ) Menu bar\nঘ) Web browser\nউত্তর: ঘ\n\nব্যাখ্যা\nওয়েবসাইট দেখতে ওয়েব ব্রাউজার লাগে; যেমন Chrome, Firefox,\nEdge |\n\n৩৩তম বিসিএস",
       "id": "cocr_0135",
@@ -3353,7 +3421,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3369,7 +3438,7 @@
       "answer_raw": "গ",
       "explanation_raw": "১৯৬৯ সালে যুক্তরাষ্ট্রের প্রতিরক্ষা বিভাগের ARPANET চালু হয়;\nএটিকেই ইন্টারনেটের সুচনা ধরা হয়।",
       "question_text_raw": "ইন্টারনেট চালুর বছর-",
-      "source_page": null,
+      "source_page": 69,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৪০. ইন্টারনেট চালুর বছর-\nক) ১৯৫৯           খ) ১৯৬৫\nগ) ১৯৬৯          ঘ) ১৯৮১\nউত্তর: গ\nব্যাখ্যা\n১৯৬৯ সালে যুক্তরাষ্ট্রের প্রতিরক্ষা বিভাগের ARPANET চালু হয়;\nএটিকেই ইন্টারনেটের সুচনা ধরা হয়।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 69\n\n===== PAGE 70 =====\n৩১তম, ৩০তম, ২৪তম (বাতিলকৃত) বিসিএস",
       "id": "cocr_0136",
@@ -3378,7 +3447,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3419,7 +3489,7 @@
       "answer_raw": "গ",
       "explanation_raw": "বিশ্বজুড়ে কম্পিউটার নেটওয়ার্কগুলোর পারস্পরিক সংযোগই ইন্টারনেট।\nই-মেইল ইন্টারনেটের একটি সেবা মাত্র।",
       "question_text_raw": "কম্পিউটার থেকে কম্পিউটারে তথ্য আদান-প্রদানের প্রযুক্তিকে বলা হয়-",
-      "source_page": null,
+      "source_page": 70,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৪২. কম্পিউটার থেকে কম্পিউটারে তথ্য আদান-প্রদানের প্রযুক্তিকে\n\nবলা হয়-\nক) ই-মেইল                     খ) ইন্টারকম\nগ) ইন্টারনেট                   ঘ) টেলিগ্রাম\nউত্তর: গ\nব্যাখ্যা\nবিশ্বজুড়ে কম্পিউটার নেটওয়ার্কগুলোর পারস্পরিক সংযোগই ইন্টারনেট।\nই-মেইল ইন্টারনেটের একটি সেবা মাত্র।\n\n৩১তম, ৩০তম, ২৪তম (বাতিলকৃত) বিসিএস",
       "id": "cocr_0138",
@@ -3428,7 +3498,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3444,7 +3515,7 @@
       "answer_raw": "খ",
       "explanation_raw": "বিশ্বজুড়ে কম্পিউটার নেটওয়ার্কগুলোর পারস্পরিক সংযোগই ইন্টারনেট।\nই-মেইল ইন্টারনেটের একটি সেবা মাত্র।",
       "question_text_raw": "কম্পিউটার থেকে কম্পিউটারে তথ্য আদান-প্রদানের প্রযুক্তিকে বলা হয়-",
-      "source_page": null,
+      "source_page": 70,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৪৩. কম্পিউটার থেকে কম্পিউটারে তথ্য আদান-প্রদানের প্রযুক্তিকে\n\nবলা হয়-\nক) ইন্টারকম           খ) ইন্টারনেট\nগ) ই-মেইল          ঘ) ইন্টারসীড\nউত্তর: খ\nব্যাখ্যা\nবিশ্বজুড়ে কম্পিউটার নেটওয়ার্কগুলোর পারস্পরিক সংযোগই ইন্টারনেট।\nই-মেইল ইন্টারনেটের একটি সেবা মাত্র।\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 70\n\n===== PAGE 71 =====\nটপিক ২.৩ * ১৯টি প্রশ্ন\n\nমোবাইল ও তারহীন প্রযুক্তি (সেলুলার, বুটুথ, ওয়াই-\nফাই, জিপিএস, আরএফআইডি)\n\n৩১তম-৪০তম            ৪১তম-৫০তম\n[\n\n৯টি                       ১০টি\n\n৫০তম বিসিএস",
       "id": "cocr_0139",
@@ -3453,7 +3524,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3493,7 +3565,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "GPS রিসিভার অন্তত চারটি কৃত্রিম উপগ্রহের সংকেত থেকে নিজের\nঅবস্থান হিসাব করে। তাই স্যাটেলাইট সংকেত অপরিহার্ষ।",
       "question_text_raw": "স্মার্টফোনে GPS ব্যবহারের জন্য কোনটি প্রয়োজন?",
-      "source_page": null,
+      "source_page": 71,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৪৫. স্মার্টফোনে GPS ব্যবহারের জন্য কোনটি প্রয়োজন?\nক) DHCP                         খ) Accelerometer\nগ) Gyroscope                 ঘ) Satellite Signal\nউত্তর: ঘ\nব্যাখ্যা\n\nGPS রিসিভার অন্তত চারটি কৃত্রিম উপগ্রহের সংকেত থেকে নিজের\nঅবস্থান হিসাব করে। তাই স্যাটেলাইট সংকেত অপরিহার্ষ।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 71\n\n===== PAGE 72 =====\n৪৬তম বিসিএস",
       "id": "cocr_0141",
@@ -3502,7 +3574,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3543,7 +3616,7 @@
       "answer_raw": "গ",
       "explanation_raw": "একটি মাস্টার ও কয়েকটি cow ডিভাইস নিয়ে গঠিত ছোট বুট\nনেটওয়ার্ককে পিকোনেট বলে; এতে সর্বোচ্চ ৮টি ডিভাইস সক্রিয় থাকতে\nপারে। একাধিক পিকোনেট মিলে হয় স্ক্যাটারনেট।\n\nসুত্র: তথ্য ও যোগাযোগ প্রযুক্তি, একাদশ-দ্বাদশ শ্রেণি (এনসিটিবি)",
       "question_text_raw": "Piconet কীঃ",
-      "source_page": null,
+      "source_page": 72,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৪৭. Piconet কীঃ\nক) Wifi network\nখ) Wide Area network\nগ) Bluetooth Network\nঘ) 5G Network\nউত্তর: গ\n\nব্যাখ্যা\nএকটি মাস্টার ও কয়েকটি cow ডিভাইস নিয়ে গঠিত ছোট বুট\nনেটওয়ার্ককে পিকোনেট বলে; এতে সর্বোচ্চ ৮টি ডিভাইস সক্রিয় থাকতে\nপারে। একাধিক পিকোনেট মিলে হয় স্ক্যাটারনেট।\n\nসুত্র: তথ্য ও যোগাযোগ প্রযুক্তি, একাদশ-দ্বাদশ শ্রেণি (এনসিটিবি)\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ    বিক্রয়ের জন্য নয় 72\n\n===== PAGE 73 =====\n8৪তম বিসিএস",
       "id": "cocr_0143",
@@ -3552,7 +3625,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3593,7 +3667,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "RFID = Radio Frequency Identification | এতে বেতার\n\nতরঙ্গের সাহায্যে ট্যাগ লাগানো VS শনাক্ত করা হয়; CWT টোল আদায়,\nপণ্য ট্র্যাকিং |",
       "question_text_raw": "RFID বলতে বোঝায়-",
-      "source_page": null,
+      "source_page": 73,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৪৯. RFID বলতে বোঝায়-\n\nক) Random Frequency Identification\nখ) Random Frequency Information\nগ) Radio Frequency Information\n\nঘ) Radio Frequency Identification\nউত্তর: ঘ\n\nব্যাখ্যা\nRFID = Radio Frequency Identification | এতে বেতার\n\nতরঙ্গের সাহায্যে ট্যাগ লাগানো VS শনাক্ত করা হয়; CWT টোল আদায়,\nপণ্য ট্র্যাকিং |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 73\n\n===== PAGE 74 =====\n৪৩তম বিসিএস",
       "id": "cocr_0145",
@@ -3602,7 +3676,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3667,7 +3742,7 @@
       "answer_raw": "গ",
       "explanation_raw": "বুটুখের পাল্লা ডিভাইসের শ্রেণির ওপর নির্ভর করে: Class 2 (মোবাইল,\nহেডফোন) প্রায় ১০ মিটার, Class 1 প্রায় ১০০ FB | তাই ১০-১০০\nমিটার।",
       "question_text_raw": "GOA কত দুরত্ব পর্যন্ত কাজ করেঃ",
-      "source_page": null,
+      "source_page": 75,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৫৩. GOA কত দুরত্ব পর্যন্ত কাজ করেঃ\nক) ১০-৩০ মিটার        খ) ১০-৫০ মিটার\nগ) ১০-১০০ মিটার      ঘ) 90-000 মিটার\nউত্তর: গ\nব্যাখ্যা\n\nবুটুখের পাল্লা ডিভাইসের শ্রেণির ওপর নির্ভর করে: Class 2 (মোবাইল,\nহেডফোন) প্রায় ১০ মিটার, Class 1 প্রায় ১০০ FB | তাই ১০-১০০\nমিটার।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 75\n\n===== PAGE 76 =====\n৪০তম বিসিএস",
       "id": "cocr_0148",
@@ -3676,7 +3751,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3717,7 +3793,7 @@
       "answer_raw": "গ",
       "explanation_raw": "মোবাইল ফোনে দুই পক্ষ একই সময়ে কথা বলতে ও শুনতে পারে, তাই এটি\n\nফুল-ডুপ্লেকস।",
       "question_text_raw": "মোবাইল ফোনে কোন Mode- এ যোগাযোগ হয়ঃ",
-      "source_page": null,
+      "source_page": 76,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৫৫. মোবাইল ফোনে কোন Mode- এ যোগাযোগ হয়ঃ\nক) Simplex          খ) Half-duplex\nগ) Full-duplex          ঘ) কোনটিই নয়\nউত্তর: গ\n\nব্যাখ্যা\nমোবাইল ফোনে দুই পক্ষ একই সময়ে কথা বলতে ও শুনতে পারে, তাই এটি\n\nফুল-ডুপ্লেকস।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 76\n\n===== PAGE 77 =====\n৪০তম বিসিএস",
       "id": "cocr_0150",
@@ -3726,7 +3802,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3767,7 +3844,7 @@
       "answer_raw": "গ",
       "explanation_raw": "Wi-Fi = Wireless Fidelity; এতে ডিভাইস রেডিও তরঙ্গের মাধ্যমে\nতার ছাড়াই নেটওয়ার্কে যুক্ত হয়।",
       "question_text_raw": "ওয়াই-ফাই (Wi-Fi) নেটওয়ার্কে সংযোগের জন্য সংশ্লিষ্ট ডিভাইসটির সংযোগ মাধ্যম কোনটি?",
-      "source_page": null,
+      "source_page": 77,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৫৭. ওয়াই-ফাই (Wi-Fi) নেটওয়ার্কে সংযোগের জন্য সংশ্লিষ্ট\nডিভাইসটির সংযোগ মাধ্যম কোনটি?\nক) তামার তার         খ) অপটিক্যাল ফাইবার\nগ) তারহীন সংযোগ       ঘ) উপরের সবকটি\nউত্তর: গ\nব্যাখ্যা\n\nWi-Fi = Wireless Fidelity; এতে ডিভাইস রেডিও তরঙ্গের মাধ্যমে\nতার ছাড়াই নেটওয়ার্কে যুক্ত হয়।\n\n৩৬তম বিসিএস",
       "id": "cocr_0152",
@@ -3776,7 +3853,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3792,7 +3870,7 @@
       "answer_raw": "ক",
       "explanation_raw": "ওয়াই-ফাই চলে IEEE 802.11 মানের ওপর ভিত্তি করে।\n\nসূত্র: তথ্য ও যোগাযোগ প্রযুক্তি, একাদশ-দ্বাদশ শ্রেণি (এনসিটিবি)",
       "question_text_raw": "Wi-fi কোন স্ট্যান্ডার্-এর উপর ভিত্তি করে কাজ করেঃ",
-      "source_page": null,
+      "source_page": 77,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৫৮- Wi-fi কোন স্ট্যান্ডার্-এর উপর ভিত্তি করে কাজ করেঃ\nক) IEEE 802.11                খ) IEEE 804.11\nগ) IEEE 803.11                ঘ) IEEE 806.11\nউত্তর: ক\n\nব্যাখ্যা\nওয়াই-ফাই চলে IEEE 802.11 মানের ওপর ভিত্তি করে।\n\nসূত্র: তথ্য ও যোগাযোগ প্রযুক্তি, একাদশ-দ্বাদশ শ্রেণি (এনসিটিবি)\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 77\n\n===== PAGE 78 =====\n৩৬তম বিসিএস",
       "id": "cocr_0153",
@@ -3801,7 +3879,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3841,7 +3920,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "টিভির রিমোট অবলোহিত (ইনফ্রারেড) রশ্মি দিয়ে সংকেত পাঠায় |",
       "question_text_raw": "নিচের কোনটিতে সাধারণত ইনক্রারেড ডিভাইস ব্যবহার করা হয়ঃ",
-      "source_page": null,
+      "source_page": 78,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৬০. নিচের কোনটিতে সাধারণত ইনক্রারেড ডিভাইস ব্যবহার করা হয়ঃ\nক) WAN\n2) Satellite Communication\nগ) MAN\nঘ) TV রিমোট কন্ট্রোলে\nউত্তর: ঘ\nব্যাখ্যা\n\nটিভির রিমোট অবলোহিত (ইনফ্রারেড) রশ্মি দিয়ে সংকেত পাঠায় |\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 78\n\n===== PAGE 79 =====\n৩৫তম বিসিএস",
       "id": "cocr_0155",
@@ -3850,7 +3929,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3891,7 +3971,7 @@
       "answer_raw": "ক",
       "explanation_raw": "ওয়াইম্যাক্স দুরপাল্লার (কয়েক কিলোমিটার) তারবিহীন দ্রুতগতির ইন্টারনেট\nপ্রযুক্তি বুটুথ স্বল্প পাল্লার।",
       "question_text_raw": "কোনটি তারবিহীন দ্রুতগতির ইন্টারনেট সংযোগের জন্য উপযোগীঃ",
-      "source_page": null,
+      "source_page": 79,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৬২. কোনটি তারবিহীন দ্রুতগতির ইন্টারনেট সংযোগের জন্য\nউপযোগীঃ\nক) ওয়াইম্যাক্স                              খ) সি-মস\nগ) বুটুথ                                     ঘ) ব্রডব্যান্ড\nউত্তর:ক\nব্যাখ্যা\n\nওয়াইম্যাক্স দুরপাল্লার (কয়েক কিলোমিটার) তারবিহীন দ্রুতগতির ইন্টারনেট\nপ্রযুক্তি বুটুথ স্বল্প পাল্লার।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 79\n\n===== PAGE 80 =====\nটপিক ২.৪ * ১হটি প্রশ্ন\n\nসাইবার নিরাপত্ত ও ম্যালওয়্যার\n২১তম-৩০তম        ৩১তম-৪০তম        ৪১তম-৫০তম\n\nB                  |}                ee\noft                 Rig                 ১০টি\n\n১৬৩. কম্পিউটার সায়েন্সে Trojan Horse একটি-\nক) ছবি এডিট করার সফটওয়্যার\nখ) অপারেটিং সিস্টেম\n\nগ) প্রোগ্রামিং ল্যাঙ্গুয়েজ\nঘ) ম্যালওয়্যার\n\nব্যাখ্যা\n\n৫০তম বিসিএস",
       "id": "cocr_0157",
@@ -3900,7 +3980,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3935,7 +4016,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "",
       "question_text_raw": "বাহিরের আক্রমণ থেকে প্রাইভেট নেটওয়ার্ক রক্ষার্থে নিচের কোনটি ব্যবহৃত হয়?",
-      "source_page": null,
+      "source_page": 80,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৬৪. বাহিরের আক্রমণ থেকে প্রাইভেট নেটওয়ার্ক রক্ষার্থে নিচের\n\nকোনটি ব্যবহৃত হয়?\n\nক) Antivirus\n\nখ) Digital Signature\nগ) Encryption\n\n4) Firewall\n\nব্যাখ্যা\n\nউত্তর: ঘ\n\nফায়ারওয়াল নেটওয়ার্কে আসা ও যাওয়া ডেটা নির্দিষ্ট নিয়ম অনুযায়ী পরীক্ষা\n\nকরে এবং অননুমোদিত প্রবেশ আটকায়।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 80\n\n===== PAGE 81 =====\n৪৫তম বিসিএস",
       "id": "cocr_0159",
@@ -3944,7 +4025,8 @@
         "has_explanation": false,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3984,7 +4066,7 @@
       "answer_raw": "গ",
       "explanation_raw": "ফায়ারওয়াল নেটওয়ার্কে আসা ও যাওয়া ডেটা নির্দিষ্ট নিয়ম অনুযায়ী পরীক্ষা\nকরে এবং অননুমোদিত প্রবেশ আটকায়। এটি সব ট্রাফিক বন্ধও করে না,\nসব ট্রাফিক ঢুকতেও দেয় না।",
       "question_text_raw": "ফায়ারওয়ালের প্রাথমিক কাজ কীঃ",
-      "source_page": null,
+      "source_page": 81,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৬৬. ফায়ারওয়ালের প্রাথমিক কাজ কীঃ\nক) সমস্ত আগত ট্রাফিক নেটওয়ার্কে টুকতে না দেওয়া।\nখ) সমস্ত আগত ট্রাফিক নেটওয়ার্কে ঢুকার অনুমতি দেওয়া |\nগ) আগত এবং বহির্গত নেটওয়ার্ক ট্রাফিক নিরীক্ষা এবং নিয়ন্ত্রণ\nকরা।\nঘ) সমস্ত নেটওয়ার্ক ট্রাফিক এনক্রিপ্ট করা।\nউত্তর: গ\nব্যাখ্যা\nফায়ারওয়াল নেটওয়ার্কে আসা ও যাওয়া ডেটা নির্দিষ্ট নিয়ম অনুযায়ী পরীক্ষা\nকরে এবং অননুমোদিত প্রবেশ আটকায়। এটি সব ট্রাফিক বন্ধও করে না,\nসব ট্রাফিক ঢুকতেও দেয় না।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 81\n\n===== PAGE 82 =====\nacon বিসিএস\n১৬৭. প্রতারণামুলকভাবে সংবেদনশীল তথ্য যেমন পাসওয়ার্ড ও\nক্রেডিট কার্ড নম্বর অর্জন করার জন্য ইন্টারনেট ব্যবহার করার\n\nঅনুশীলনকে কী বলা হয়ঃ\n\nক) Phishing                            খ) Spamming\n\nগ) Ransom ware     x) Sniffing",
       "id": "cocr_0161",
@@ -3993,7 +4075,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4082,7 +4165,7 @@
       "answer_raw": "ক",
       "explanation_raw": "Oracle একটি ডেটাবেস সফটওয়্যার (ও HPA) | McAfee,\nNorton ও Kaspersky আ্যান্টিভাইরাস সফটওয়্যার।",
       "question_text_raw": "নিচের কোনটি anti-virus সফটওয়্যার নয়?",
-      "source_page": null,
+      "source_page": 83,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৭০. নিচের কোনটি anti-virus সফটওয়্যার নয়?\n\nক) Oracle           খ) McAfee\nগ) Norton         ঘ) Kaspersky\nউত্তর: ক\n\nব্যাখ্যা\nOracle একটি ডেটাবেস সফটওয়্যার (ও HPA) | McAfee,\nNorton ও Kaspersky আ্যান্টিভাইরাস সফটওয়্যার।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 83\n\n===== PAGE 84 =====\n৪৩তম বিসিএস",
       "id": "cocr_0165",
@@ -4091,7 +4174,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4132,7 +4216,7 @@
       "answer_raw": "খ",
       "explanation_raw": "ফায়ারওয়াল নেটওয়ার্কে আসা ও যাওয়া ডেটা নির্দিষ্ট নিয়ম অনুযায়ী পরীক্ষ।\nকরে এবং অননুমোদিত প্রবেশ আটকায়।",
       "question_text_raw": "Firewall কি protection দেবার জন্য ব্যবহৃত হয়ঃ",
-      "source_page": null,
+      "source_page": 84,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৭২. Firewall কি protection দেবার জন্য ব্যবহৃত হয়ঃ\nক) Fire attacks\nখ) Unauthorized access\nগ) Virus attacks\n\nঘ) Data-driven attacks\n\nউত্তর: খ\n\nব্যাখ্যা\nফায়ারওয়াল নেটওয়ার্কে আসা ও যাওয়া ডেটা নির্দিষ্ট নিয়ম অনুযায়ী পরীক্ষ।\nকরে এবং অননুমোদিত প্রবেশ আটকায়।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 84\n\n===== PAGE 85 =====\n৩২তম বিশেষ বিসিএস",
       "id": "cocr_0167",
@@ -4141,7 +4225,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4182,7 +4267,7 @@
       "answer_raw": "ক",
       "explanation_raw": "কম্পিউটার ভাইরাস এক ধরনের ক্ষতিকর প্রোগ্রাম, যা নিজের কপি তৈরি\nকরে অন্য ফাইল ও প্রোগ্রামে ছড়িয়ে পড়ে।",
       "question_text_raw": "কম্পিউটার ভাইরাস হলো-",
-      "source_page": null,
+      "source_page": 85,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৭৪. কম্পিউটার ভাইরাস হলো-\nক) এক ধরনের বিশেষ কম্পিউটার প্রোগ্রাম\nখ) কম্পিউটারের ঘন্ত্রাংশে কোথাও শর্টসার্কিট\nগ) কম্পিউটারের যন্ত্রাংশের মধ্যে জমে থাকা ধুলা\nঘ) কম্পিউটারের কোনো যন্ত্রাংশ সার্কিটে টিলা৷ কানেকশন\nউত্তর:ক\nব্যাখ্যা\nকম্পিউটার ভাইরাস এক ধরনের ক্ষতিকর প্রোগ্রাম, যা নিজের কপি তৈরি\nকরে অন্য ফাইল ও প্রোগ্রামে ছড়িয়ে পড়ে।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 85\n\n===== PAGE 86 =====\nটপিক ২.৫ + ৯টি প্রশ্ন\n\nক্লাউড কম্পিউটিং\n\n৩১তম-৪8০তম     ৪১তম-৫&০তম\nজা            হর\noft            ৮টি\n৫০তম বিসিএস",
       "id": "cocr_0169",
@@ -4191,7 +4276,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4281,7 +4367,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "FISTS সার্ভারের মালিক সেবাদাতা প্রতিষ্ঠান; গ্রাহক শুধু ইন্টারনেটের\nমাধ্যমে ব্যবহার করে। তাই সার্ভারের ভৌত মালিকানা ক্লাউডের বৈশিষ্ট্য\nনয়।",
       "question_text_raw": "Sob. নিচের কোনটি ক্লাউড কম্পিউটিং এর বৈশিষ্ট্য নয়?",
-      "source_page": null,
+      "source_page": 88,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "Sob. নিচের কোনটি ক্লাউড কম্পিউটিং এর বৈশিষ্ট্য নয়?\nক) On-demand self service\nখ) Broad network access\nগ) Limited customization\n\"]) Physical ownership of servers\nউত্তর: ঘ\n\nব্যাখ্যা\nFISTS সার্ভারের মালিক সেবাদাতা প্রতিষ্ঠান; গ্রাহক শুধু ইন্টারনেটের\nমাধ্যমে ব্যবহার করে। তাই সার্ভারের ভৌত মালিকানা ক্লাউডের বৈশিষ্ট্য\nনয়।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 88\n\n===== PAGE 89 =====\n8৪তম বিসিএস",
       "id": "cocr_0173",
@@ -4290,7 +4376,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4330,7 +4417,7 @@
       "answer_raw": "খ",
       "explanation_raw": "AWS = Amazon Web Services | Azure মাইক্রোসফটের ক্লাউড\nATO |",
       "question_text_raw": "আামাজন এর ক্লাউড প্লাটফর্ম কোনটি?",
-      "source_page": null,
+      "source_page": 89,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৮০. আামাজন এর ক্লাউড প্লাটফর্ম কোনটি?\nক) Azure                           খ) AWS\n1) Cloudera                      ঘ) উপরের WAST\nউত্তর: খ\nব্যাখ্যা\n\nAWS = Amazon Web Services | Azure মাইক্রোসফটের ক্লাউড\nATO |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 89\n\n===== PAGE 90 =====\n৪৩তম বিসিএস",
       "id": "cocr_0175",
@@ -4339,7 +4426,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4378,7 +4466,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "ক্লাউড কম্পিউটিংয়ের তিনটি সেবা মডেল: 7999 (সার্ভার, স্টোরেজের\nমতো! অবকাঠামো), PaaS (্যাপ্রিকেশন তৈরির প্ল্যাটফর্ম) ও Saas (তৈরি\nসফটওয়্যার, যেমন Gmail) |\n\nসুত্র: তথ্য ও যোগাযোগ প্রযুক্তি, একাদশ-দ্বাদশ শ্রেণি (এনসিটিবি)",
       "question_text_raw": "ক্লাউড কম্পিউটিং এর সার্ভিস মডেল কোনটি?",
-      "source_page": null,
+      "source_page": 90,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৮২. ক্লাউড কম্পিউটিং এর সার্ভিস মডেল কোনটি?\nক) অবকাঠামোগত                 খ) প্লাটফর্মভিত্তিক\nগ) সফটওয়্যার                    ঘ) উপরের সবগুলো\nউত্তর: ঘ\n\nব্যাখ্যা\n\nক্লাউড কম্পিউটিংয়ের তিনটি সেবা মডেল: 7999 (সার্ভার, স্টোরেজের\nমতো! অবকাঠামো), PaaS (্যাপ্রিকেশন তৈরির প্ল্যাটফর্ম) ও Saas (তৈরি\nসফটওয়্যার, যেমন Gmail) |\n\nসুত্র: তথ্য ও যোগাযোগ প্রযুক্তি, একাদশ-দ্বাদশ শ্রেণি (এনসিটিবি)\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 90\n\n===== PAGE 91 =====\n৩৭তম বিসিএস",
       "id": "cocr_0177",
@@ -4387,7 +4475,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4453,7 +4542,7 @@
       "answer_raw": "ক",
       "explanation_raw": "ব্রিটিশ পদার্থবিদ ডেভিড ভয়েচ ১৯৮৫ সালে সার্বজনীন কোয়ান্টাম\nকম্পিউটারের তাত্বিক ধারণা দেন, তাই তাকে কোয়ান্টাম কম্পিউটিংয়ের\nজনক বলা BT | এর আগে পল বেনিওফ (১৯৮০) ও রিচার্ড ফাইনম্যান\n(১৯৮২) প্রাথমিক ধারণা দিয়েছিলেন, তাই কোনো কোনো গাইড বইয়ে\nতাদের নামও বলা BT |",
       "question_text_raw": "১৮৫, Quantum Computing এর জনক কাকে মনে করা হয়ঃ",
-      "source_page": null,
+      "source_page": 92,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৮৫, Quantum Computing এর জনক কাকে মনে করা হয়ঃ\n\nক) David Deutsch        খ) Richard Feynman\nগ) Paul Benioff         ঘ) Alexei Kitaev\n\nউত্তর: ক\n\nব্যাখ্যা\n\nব্রিটিশ পদার্থবিদ ডেভিড ভয়েচ ১৯৮৫ সালে সার্বজনীন কোয়ান্টাম\nকম্পিউটারের তাত্বিক ধারণা দেন, তাই তাকে কোয়ান্টাম কম্পিউটিংয়ের\nজনক বলা BT | এর আগে পল বেনিওফ (১৯৮০) ও রিচার্ড ফাইনম্যান\n(১৯৮২) প্রাথমিক ধারণা দিয়েছিলেন, তাই কোনো কোনো গাইড বইয়ে\nতাদের নামও বলা BT |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 92\n\n===== PAGE 93 =====\n৪৬তম বিসিএস",
       "id": "cocr_0180",
@@ -4462,7 +4551,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4502,7 +4592,7 @@
       "answer_raw": "ক",
       "explanation_raw": "",
       "question_text_raw": "নিচের কোন প্রযুক্তি Face Recognition System এর",
-      "source_page": null,
+      "source_page": 93,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৮৭. নিচের কোন প্রযুক্তি Face Recognition System এর\nক) Applied Artificial Intelligence (AI)\n2) Applied Internet of Things (IoT)\nগ) Virtual Reality\nঘ) উপরের কোনটিই নয়\nউত্তর: ক\n\nব্যখ্যা\nফেস রিকগনিশনে কৃত্রিম বুদ্ধিমত্তা (মেশিন লার্নিং) মুখের বৈশিষ্ট্য বিশ্লেষণ\nকরে মানুষ শনাক্ত করে।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 93\n\n===== PAGE 94 =====\n৪৩তম বিসিএস",
       "id": "cocr_0182",
@@ -4511,7 +4601,8 @@
         "has_explanation": false,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4552,7 +4643,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "Amazon সরাসরি ই-কমার্স সাইট | Facebook-4 পেজ ও\nমার্কেটপ্লেসের মাধ্যমে এবং YouTube- শপিং সুবিধার মাধ্যমে পণ্য\nবিক্রি হয়। তাই সবগুলোই ই-কমার্সের প্ল্যাটফর্ম হতে পারে।",
       "question_text_raw": "কোনটি ই-কমার্সেঁর প্লাটফর্ম হিসাবে কাজ করতে পারেঃ",
-      "source_page": null,
+      "source_page": 94,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "ব্যাখ্যা\nরকচেইনের প্রতিটি ACE থাকে লেনদেনের তালিকা, সময়ের ছাপ\n(timestamp) এবং আগের ব্লকের হ্যাশ | আগের ব্লকের হ্যাশ থাকায়\nABST শিকলের মতো যুক্ত থাকে এবং পুরোনো তথ্য বদলানো প্রায়\nঅসম্ভব হয়।\n\nটপিক ২.৭ - ১৪টি প্রশ্ন\n\nই-কমার্স, সামাজিক মাধ্যম, আইসিটির ব্যবহার ও\nপ্রতিষ্ঠান-ব্যক্তিত্ব\n\n১০ম-২০তম         ৩১তম-৪০তম       ৪১তম-৫০তম\n=                হে হে\noft                ৮টি               et\ncous বিসিএস\n১৮৯. কোনটি ই-কমার্সেঁর প্লাটফর্ম হিসাবে কাজ করতে পারেঃ\nক) Facebook                  খ) Amazon\nগ) YouTube                  ঘ) All of the above\nউত্তর: ঘ\nব্যাখ্যা\n\nAmazon সরাসরি ই-কমার্স সাইট | Facebook-4 পেজ ও\nমার্কেটপ্লেসের মাধ্যমে এবং YouTube- শপিং সুবিধার মাধ্যমে পণ্য\nবিক্রি হয়। তাই সবগুলোই ই-কমার্সের প্ল্যাটফর্ম হতে পারে।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 94\n\n===== PAGE 95 =====\n৪৮তম বিশেষ (ares) বিসিএস",
       "id": "cocr_0184",
@@ -4561,7 +4652,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4602,7 +4694,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "QR (Quick Response) কোড সাদা-কালো ছকের দ্বিমাত্রিক বারকোড।\nক্যামেরা বা স্ক্যানার আলোর সাহায্যে এটি পড়ে, অর্থাৎ অপটিক্যাল Favs |",
       "question_text_raw": "QR কোডে ব্যবহৃত হয়-",
-      "source_page": null,
+      "source_page": 95,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৯১. QR কোডে ব্যবহৃত হয়-\nক) তড়িৎ চৌন্বকত্ব\nখ) রেডিও ফ্রিকুয়েন্সি\nগ) কোয়ান্টাম কম্পিউটিং\nঘ) অপটিক্যাল রিডিং\nউত্তর: ঘ\nব্যাখ্যা\n\nQR (Quick Response) কোড সাদা-কালো ছকের দ্বিমাত্রিক বারকোড।\nক্যামেরা বা স্ক্যানার আলোর সাহায্যে এটি পড়ে, অর্থাৎ অপটিক্যাল Favs |\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 95\n\n===== PAGE 96 =====\n৪৬তম বিসিএস",
       "id": "cocr_0186",
@@ -4611,7 +4703,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4652,7 +4745,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "চিকিৎসায় কম্পিউটার রোগীর তথ্য সংরক্ষণ, এক্স-রে ও সিটি স্ক্যানের ছবি\n\nবিশ্লেষণ এবং আইসিইউতে রোগী পর্যবেক্ষণ, সব কাজেই ব্যবহৃত হয়।",
       "question_text_raw": "চিকিৎসা ক্ষেত্রে কম্পিউটার এর কাজ কোনটিঃ",
-      "source_page": null,
+      "source_page": 96,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৯৩. চিকিৎসা ক্ষেত্রে কম্পিউটার এর কাজ কোনটিঃ\nক) তথ্য সংরক্ষণ              খ) ইমেজ বিশ্লেষণ\nগ) রোগী পর্যবেক্ষণ                 ঘ) উপরের সবগুলো\nউত্তর: ঘ\n\nব্যাখ্যা\nচিকিৎসায় কম্পিউটার রোগীর তথ্য সংরক্ষণ, এক্স-রে ও সিটি স্ক্যানের ছবি\n\nবিশ্লেষণ এবং আইসিইউতে রোগী পর্যবেক্ষণ, সব কাজেই ব্যবহৃত হয়।\n\n8০তম বিসিএস",
       "id": "cocr_0188",
@@ -4661,7 +4754,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4677,7 +4771,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "সামাজিক যোগাযোগ মাধ্যমে লেখা, ছবি, ভিডিও ও অডিও সব ধরনের\nমাধ্যমই ব্যবহৃত হয়।",
       "question_text_raw": "Social Networking Site- এ যোগাযোগে কোন media ব্যবহৃত হয়ঃ",
-      "source_page": null,
+      "source_page": 96,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "588. Social Networking Site- এ যোগাযোগে কোন media\nব্যবহৃত হয়ঃ\nক) Image/Video           খ) Audio\nগ) Text                     ঘ) উপরের সবগুলো\nউত্তর: ঘ\n\nব্যাখ্যা\nসামাজিক যোগাযোগ মাধ্যমে লেখা, ছবি, ভিডিও ও অডিও সব ধরনের\nমাধ্যমই ব্যবহৃত হয়।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 96\n\n===== PAGE 97 =====\n৩৮তম, ৩৫তম বিসিএস",
       "id": "cocr_0189",
@@ -4686,7 +4780,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4727,7 +4822,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "ফেসবুক, টুইটার ও লিংকডইন সামাজিক যোগাযোগ মাধ্যম। উইকিপিডিয়া\n\nএকটি অনলাইন বিশ্বকোষ |",
       "question_text_raw": "নিচের কোনটি সামঞ্জস্যপূর্ণ নয়ঃ",
-      "source_page": null,
+      "source_page": 97,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৯৬. নিচের কোনটি সামঞ্জস্যপূর্ণ নয়ঃ\nক) ফেসবুক                        খ) টুইটার\nগ) লিংকড ইন                     ঘ) উইকিপিডিয়া\nউত্তর: ঘ\n\nব্যাখ্যা\nফেসবুক, টুইটার ও লিংকডইন সামাজিক যোগাযোগ মাধ্যম। উইকিপিডিয়া\n\nএকটি অনলাইন বিশ্বকোষ |\n\n৩৭তম বিসিএস",
       "id": "cocr_0191",
@@ -4736,7 +4831,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4752,7 +4848,7 @@
       "answer_raw": "গ",
       "explanation_raw": "জেফ বেজোস ১৯৯৪ সালে আ্যামাজন প্রতিষ্ঠ। করেন; শুরুতে এটি ছিল\nঅনলাইন বইয়ের দোকান।",
       "question_text_raw": "ই-কমার্স সাইট amazon.com কত সালে প্রতিষ্ঠিত হয়ঃ",
-      "source_page": null,
+      "source_page": 97,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৯৭. ই-কমার্স সাইট amazon.com কত সালে প্রতিষ্ঠিত হয়ঃ\nক) ১৯৯০ সালে        খ) ১৯৮৮ সালে\nগ) ১৯৯৪ সালে       ঘ) ১৯৯৮ সালে\nউত্তর: গ\n\nব্যাখ্যা\nজেফ বেজোস ১৯৯৪ সালে আ্যামাজন প্রতিষ্ঠ। করেন; শুরুতে এটি ছিল\nঅনলাইন বইয়ের দোকান।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 97\n\n===== PAGE 98 =====\n৩৬তম বিসিএস",
       "id": "cocr_0192",
@@ -4761,7 +4857,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4802,7 +4899,7 @@
       "answer_raw": "খ",
       "explanation_raw": "টুইটার ২০০৬ সালে চালু হয়; প্রতিষ্ঠাতাদের মধ্যে জ্যাক ডরসি অন্যতম।\n২০২৩ সালে এর নাম বদলে স্‌ রাখা BT |",
       "question_text_raw": "সোশ্যাল নেটওয়ার্কিং টুইটার কত সালে তৈরি হয়ঃ",
-      "source_page": null,
+      "source_page": 98,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৯৯. সোশ্যাল নেটওয়ার্কিং টুইটার কত সালে তৈরি হয়ঃ\nক) ২০০৪           খ) ২০০৬\nগ) ২০০৩          ঘ) ২০০৮\nউত্তর: খ\nব্যাখ্যা\nটুইটার ২০০৬ সালে চালু হয়; প্রতিষ্ঠাতাদের মধ্যে জ্যাক ডরসি অন্যতম।\n২০২৩ সালে এর নাম বদলে স্‌ রাখা BT |\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 98\n\n===== PAGE 99 =====\n৩৫তম বিসিএস",
       "id": "cocr_0194",
@@ -4811,7 +4908,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4851,7 +4949,7 @@
       "answer_raw": "গ",
       "explanation_raw": "google.com একটি সার্ট ইঞ্জিন। বাকি তিনটি অনলাইনে পণ্য কেনাবেচার\n\nসাইট (ekhanei.com ও olx.com বাংলাদেশে পরে বন্ধ হয়ে গেছে)।",
       "question_text_raw": "নিচের কোন সাইটটি কেনা-বেচার জন্য নয়?",
-      "source_page": null,
+      "source_page": 99,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "২০১. নিচের কোন সাইটটি কেনা-বেচার জন্য নয়?\nক) ekhanei.com              খ) Olx.com\n\n) google.com                  ঘ) amazon.com\n\nউত্তর: গ\n\nব্যাখ্যা\ngoogle.com একটি সার্ট ইঞ্জিন। বাকি তিনটি অনলাইনে পণ্য কেনাবেচার\n\nসাইট (ekhanei.com ও olx.com বাংলাদেশে পরে বন্ধ হয়ে গেছে)।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 99\n\n===== PAGE 100 =====\n১৯তম বিসিএস",
       "id": "cocr_0196",
@@ -4860,7 +4958,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
