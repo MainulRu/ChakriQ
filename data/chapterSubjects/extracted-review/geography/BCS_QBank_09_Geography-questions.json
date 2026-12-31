@@ -484,7 +484,7 @@
       "answer_raw": "গ",
       "explanation_raw": "সমান বৃষ্টিপাতের স্থানগুলো যোগ করা রেখা আইসোহাইট (সমবর্ষণ রেখা)।\nআইসোথার্ম সমান তাপমাত্রার, আইসোবার সমান বায়ুচাপের এবং\nআইসোহ্যালাইন সমান লবণাক্ততার রেখা।",
       "question_text_raw": "সমবৃষ্টিপাত সম্পন্ন স্থানসমূহকে যোগকারী রেখাকে বলা হয়-",
-      "source_page": null,
+      "source_page": 15,
       "source_pdf": "BCS_QBank_09_Geography.pdf",
       "source_text_before_cleanup": "১৯. সমবৃষ্টিপাত সম্পন্ন স্থানসমূহকে যোগকারী রেখাকে বলা হয়-\nক) আইসোথার্ম          খ) আইসোবার\nগ) আইসোহাইট         ঘ) আইসোহেলাইন\nউত্তর: গ\nব্যাখ্যা\n\nসমান বৃষ্টিপাতের স্থানগুলো যোগ করা রেখা আইসোহাইট (সমবর্ষণ রেখা)।\nআইসোথার্ম সমান তাপমাত্রার, আইসোবার সমান বায়ুচাপের এবং\nআইসোহ্যালাইন সমান লবণাক্ততার রেখা।\n\n৩৯তম বিশেষ বিসিএস",
       "id": "gecr_0019",
@@ -493,7 +493,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -560,7 +561,7 @@
       "answer_raw": "খ",
       "explanation_raw": "বায়ুপ্রবাহ, পর্বতের অবস্থান ইত্যাদি। দ্রাঘিমারেখা দিয়ে শুধু স্থানীয় সময়\nঠিক হয়; জলবায়ু এর ওপর নির্ভর করে না।",
       "question_text_raw": "নিম্নের কোন নিয়ামকটি একটি অঞ্চলের বা দেশের জলবায়ু নির্ধারণ করে নাঃ",
-      "source_page": null,
+      "source_page": 16,
       "source_pdf": "BCS_QBank_09_Geography.pdf",
       "source_text_before_cleanup": "২২. নিম্নের কোন নিয়ামকটি একটি অঞ্চলের বা দেশের জলবায়ু\nনির্ধারণ করে নাঃ\n\nক) অক্ষরেখা            খ) ভ্রাঘিমারেখা\nগ) উচ্চতা            ঘ) সুদ্রস্বোত\nউত্তর: খ\nব্যাখ্যা\n\nবায়ুপ্রবাহ, পর্বতের অবস্থান ইত্যাদি। দ্রাঘিমারেখা দিয়ে শুধু স্থানীয় সময়\nঠিক হয়; জলবায়ু এর ওপর নির্ভর করে না।\n\n৩৬তম বিসিএস",
       "id": "gecr_0022",
@@ -569,7 +570,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -840,7 +842,7 @@
       "answer_raw": "গ",
       "explanation_raw": "পৃথিবীর গভীরতম স্থান প্রশান্ত মহাসাগরের মারিয়ান৷ ট্রেঞ্চ (গভীরতম বিন্দু\nচ্যালেঞ্জার ডিপ, প্রায় ১১ কিলোমিটার)।",
       "question_text_raw": "Oo. পৃথিবীর গভীরতম স্থান কোন মহাসাগরে?",
-      "source_page": null,
+      "source_page": 21,
       "source_pdf": "BCS_QBank_09_Geography.pdf",
       "source_text_before_cleanup": "Oo. পৃথিবীর গভীরতম স্থান কোন মহাসাগরে?\nক) ভারত             খ) আটলান্টিক\nগ) প্রশান্ত           ঘ) উত্তর\nউত্তর: গ\nব্যাখ্যা\n\nপৃথিবীর গভীরতম স্থান প্রশান্ত মহাসাগরের মারিয়ান৷ ট্রেঞ্চ (গভীরতম বিন্দু\nচ্যালেঞ্জার ডিপ, প্রায় ১১ কিলোমিটার)।\n\n৩২তম বিশেষ বিসিএস",
       "id": "gecr_0033",
@@ -849,7 +851,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -991,7 +994,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "বাংলাদেশের আন্তর্জাতিক সীমানা আছে দুটি দেশের সাথে: ভারত ও\nমিয়ানমার",
       "question_text_raw": "নিম্নের কোন দেশটির সাথে বাংলাদেশের আন্তর্জাতিক সীমানা রয়েছেঃ",
-      "source_page": null,
+      "source_page": 24,
       "source_pdf": "BCS_QBank_09_Geography.pdf",
       "source_text_before_cleanup": "৩৯. নিম্নের কোন দেশটির সাথে বাংলাদেশের আন্তর্জাতিক সীমানা\nরয়েছেঃ\nক) চীন              খ) পাকিস্তান\nগ) থাইল্যান্ড          ঘ) মায়ানমার\nউত্তর: ঘ\nব্যাখ্যা\nবাংলাদেশের আন্তর্জাতিক সীমানা আছে দুটি দেশের সাথে: ভারত ও\nমিয়ানমার\n৪৩তম বিসিএস",
       "id": "gecr_0039",
@@ -1000,7 +1003,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -1322,7 +1326,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "“সোয়াচ অব নো গ্রাউন্ড বঙ্গোপসাগরের একটি গভীর খাদ বা সাবমেরিন\nক্যানিয়ন; সুন্দরবনের দক্ষিণে অবস্থিত। ২০১৪ সালে এটি দেশের প্রথম\n\nমেরিন প্রোটেক্টেভ এরিয়া ঘোষিত হয়।",
       "question_text_raw": "“সোয়াচ অব নো গ্রাউন্ড কীঃ",
-      "source_page": null,
+      "source_page": 30,
       "source_pdf": "BCS_QBank_09_Geography.pdf",
       "source_text_before_cleanup": "৫২. “সোয়াচ অব নো গ্রাউন্ড কীঃ\nক) একটি দেশের নাম\nখ) ম্যানগ্রোভ বন\nগ) একটি দ্বীপ\nঘ) সাবমেরিন ক্যানিয়ন\nউত্তর: ঘ\n\nব্যাখ্যা\n“সোয়াচ অব নো গ্রাউন্ড বঙ্গোপসাগরের একটি গভীর খাদ বা সাবমেরিন\nক্যানিয়ন; সুন্দরবনের দক্ষিণে অবস্থিত। ২০১৪ সালে এটি দেশের প্রথম\n\nমেরিন প্রোটেক্টেভ এরিয়া ঘোষিত হয়।\n৪১তম বিসিএস",
       "id": "gecr_0052",
@@ -1331,7 +1335,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -1604,7 +1609,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "ম্যানগ্রোভ বন উপকুলে জোয়ার-ভাটার লবণাক্ত পানিতে নিয়মিত প্লাবিত\nহয়। সুন্দরবন পৃথিবীর বৃহত্তম ম্যানগ্রোভ বন।",
       "question_text_raw": "কোন বনাঞ্চল প্রতিনিয়ত লবণাক্ত পানি দ্বার৷ প্লাবিত হয়?",
-      "source_page": null,
+      "source_page": 35,
       "source_pdf": "BCS_QBank_09_Geography.pdf",
       "source_text_before_cleanup": "৬৩. কোন বনাঞ্চল প্রতিনিয়ত লবণাক্ত পানি দ্বার৷ প্লাবিত হয়?\nক) পার্বত্য বন           খ) শালবন\nগ) মধুপুর বন          ঘ) ম্যানগ্রোভ বন\nউত্তর: ঘ\nব্যাখ্যা\n\nম্যানগ্রোভ বন উপকুলে জোয়ার-ভাটার লবণাক্ত পানিতে নিয়মিত প্লাবিত\nহয়। সুন্দরবন পৃথিবীর বৃহত্তম ম্যানগ্রোভ বন।\n\n৪০তম বিসিএস",
       "id": "gecr_0063",
@@ -1613,7 +1618,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -2135,7 +2141,7 @@
       "answer_raw": "ক",
       "explanation_raw": "ঘূর্ণিঝড় সিভর ১৫ নভেম্বর ২০০৭ রাতে বাংলাদেশের দক্ষিণ-পশ্চিম\nউপকূলে আঘাত হানে | \"সিডর\" সিংহলি শব্দ, অর্থ “core” |",
       "question_text_raw": "বাংলাদেশে সিভর কখন আঘাত হানে?",
-      "source_page": null,
+      "source_page": 46,
       "source_pdf": "BCS_QBank_09_Geography.pdf",
       "source_text_before_cleanup": "ব্যাখ্যা\n\nখরা সরাসরি ফসল উৎপাদন ব্যাহত করে এবং এটি আবহাওয়ার কারণে\nঘটে, তাই এটি কৃষি আবহাওয়াজনিত আপদ | ভূমিকম্প ও সুনামি ভূতান্তিক\nআপদ।\n\nacon বিসিএস\n৮৪. বাংলাদেশে সিভর কখন আঘাত হানে?\nক) ১৫ নভেম্বর ২০০৭      খ) ১৬ নভেম্বর ২০০৭\nগ) ১৭ নভেম্বর ২০০৭     ঘ) ১৮ নভেম্বর ২০০৭\nউত্তর:ক\n\nব্যাখ্যা\nঘূর্ণিঝড় সিভর ১৫ নভেম্বর ২০০৭ রাতে বাংলাদেশের দক্ষিণ-পশ্চিম\nউপকূলে আঘাত হানে | \"সিডর\" সিংহলি শব্দ, অর্থ “core” |\n\n8৪তম বিসিএস",
       "id": "gecr_0084",
@@ -2144,7 +2150,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -2921,7 +2928,7 @@
     "extracted_records": 114,
     "pdf_cover_question_count": 115,
     "difference_from_cover": -1,
-    "records_missing_page": 7,
+    "records_missing_page": 0,
     "records_missing_question_text": 2,
     "records_missing_exam_history": 5,
     "records_with_invalid_answer": 0,
