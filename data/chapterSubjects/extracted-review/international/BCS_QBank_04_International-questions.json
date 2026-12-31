@@ -1,6 +1,6 @@
 {
   "source": [
-    "data/chapterSubjects/pdf-input/04_International.pdf",
+    "data/chapterSubjects/pdf-input/BCS_QBank_04_International.pdf",
     "data/chapterSubjects/extracted-review/international/BCS_QBank_04_International-ocr-psm3.txt",
     "data/chapterSubjects/extracted-review/international/BCS_QBank_04_International-ocr-psm4.txt"
   ],
@@ -18911,5 +18911,6 @@
     "records_without_four_detected_options": 19,
     "records_missing_explanation": 17,
     "status": "review_required"
-  }
+  },
+  "pdf_cover_count_note": "Count agrees in two OCR versions; direct visual PDF verification is still required."
 }
