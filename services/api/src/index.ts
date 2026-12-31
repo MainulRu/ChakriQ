@@ -2269,7 +2269,7 @@ async function banglaTopicReviewRequest(req:Request,env:Env){
      if(value.encoding!=="base64"||typeof value.content!=="string")throw new Error("BANGLA_PUBLISH_BLOB_INVALID:"+filePath);
      encoded=value.content;
     }
-    const bytes=Uint8Array.from(atob(encoded.replace(/\\s/g,"")),ch=>ch.charCodeAt(0));
+    const bytes=Uint8Array.from(atob(encoded.replace(/\s/g,"")),ch=>ch.charCodeAt(0));
     return {value:JSON.parse(new TextDecoder().decode(bytes)),file};
    };
    const [catalogDoc,mappingDoc,deletions]=await Promise.all([
@@ -2282,7 +2282,7 @@ async function banglaTopicReviewRequest(req:Request,env:Env){
    const targetByReview=new Map<string,string>(),ids=confirmed.map((item:any)=>String(item.reviewAssessment.humanReview.candidateId));
    if(new Set(ids).size!==28)return respond(req,{success:false,message:"২৮টি রিভিউতে Duplicate Candidate ID পাওয়া গেছে।"},409);
    for(const item of confirmed){
-    const topicNumber=String(item.source?.topic||"").match(/^(\\d+(?:\\.\\d+)?)/)?.[1]||"";
+    const topicNumber=String(item.source?.topic||"").match(/^(\d+(?:\.\d+)?)/)?.[1]||"";
     const targets=[...new Set(mapping.acceptedMatches.filter((match:any)=>String(match.pdfTopicNumber)===topicNumber).map((match:any)=>String(match.targetCatalogId||"")).filter(Boolean))];
     if(!topicNumber||targets.length!==1)return respond(req,{success:false,message:"রিভিউ "+String(item.reviewId)+"-এর Topic Catalog target এককভাবে নির্ধারণ করা যায়নি।"},422);
     targetByReview.set(String(item.reviewId),targets[0]);
@@ -2326,7 +2326,7 @@ async function banglaTopicReviewRequest(req:Request,env:Env){
    }
    const now=new Date().toISOString();
    catalog.updatedAt=now;
-   const catalogBytes=new TextEncoder().encode(JSON.stringify(catalog,null,2)+"\\n");let catalogBinary="";
+   const catalogBytes=new TextEncoder().encode(JSON.stringify(catalog,null,2)+"\n");let catalogBinary="";
    for(const byte of catalogBytes)catalogBinary+=String.fromCharCode(byte);
    const catalogPut=await fetch(api+"/repos/"+repo+"/contents/data/chapterSubjects/catalog.json",{method:"PUT",headers,body:JSON.stringify({message:"Publish 28 human-confirmed Bangla topic mappings",content:btoa(catalogBinary),sha:catalogDoc.file.sha,branch:"main"})});
    if(!catalogPut.ok){
