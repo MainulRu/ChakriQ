@@ -1642,12 +1642,34 @@ async function loadBanglaTopicReview(){
   banglaTopicReviewRecords=Array.isArray(data.records)?data.records:[];
   const summary=data.summary||{},bn=n=>Number(n||0).toLocaleString("bn-BD");
   $("#banglaReviewTotal").textContent=bn(summary.total);$("#banglaReviewPending").textContent=bn(summary.pending);$("#banglaReviewConfirmed").textContent=bn(summary.confirmed);$("#banglaReviewOther").textContent=bn(Number(summary.rejected||0)+Number(summary.needsMoreReview||0));
-  status.textContent=bn(summary.total)+"টি Candidate review · GitHub Main থেকে সরাসরি পড়া হয়েছে · সিদ্ধান্তও GitHub-এ সংরক্ষিত হবে।";
+  const published=Number(summary.published||0),publishButton=$("#publishBanglaConfirmed");
+  if(publishButton){
+   publishButton.disabled=Number(summary.confirmed||0)!==28||published>=28;
+   publishButton.textContent=published>=28?"২৮টি ম্যাপিং প্রকাশিত":"২৮টি Confirmed ম্যাপিং প্রকাশ করুন";
+  }
+  $("#banglaPublishProgress").textContent="প্রকাশিত "+bn(published)+" / ২৮টি · Confirmed "+bn(summary.confirmed||0)+"টি";
+  status.textContent=bn(summary.total)+"টি Candidate review · GitHub Main থেকে সরাসরি পড়া হয়েছে · সিদ্ধান্ত GitHub-এ সংরক্ষিত।";
   renderBanglaTopicReviewList();
  }catch(error){status.textContent="বাংলা রিভিউ তালিকা লোড হয়নি: "+error.message;$("#banglaTopicReviewList").innerHTML='<div class="empty">Worker deploy হওয়ার পর আবার রিফ্রেশ করুন।</div>'}
  finally{banglaTopicReviewLoading=false}
 }
 $("#refreshBanglaTopicReview")?.addEventListener("click",loadBanglaTopicReview);
+$("#publishBanglaConfirmed")?.addEventListener("click",async()=>{
+ const confirmed=banglaTopicReviewRecords.filter(item=>item.reviewStatus==="human_confirmed"&&item.reviewAssessment?.humanReview?.decision==="confirmed");
+ if(confirmed.length!==28){$("#banglaPublishProgress").textContent="সব ২৮টি Candidate Confirmed না হওয়া পর্যন্ত প্রকাশ করা যাবে না।";return}
+ if(!confirm("২৮টি Confirmed Candidate শিক্ষার্থীদের জন্য প্রকাশ করবেন? প্রশ্ন, অপশন, উত্তর ও ব্যাখ্যার কোনো লেখা পরিবর্তন হবে না।"))return;
+ const button=$("#publishBanglaConfirmed"),old=button.textContent;
+ button.disabled=true;button.textContent="প্রকাশ হচ্ছে…";$("#banglaPublishProgress").textContent="GitHub Catalog Mapping ও Published Status সংরক্ষণ হচ্ছে…";
+ try{
+  const result=await banglaTopicReviewApi({action:"publishConfirmedBanglaTopicCandidates"});
+  $("#banglaPublishProgress").textContent="প্রকাশ সম্পন্ন: "+Number(result.published||0).toLocaleString("bn-BD")+"টি · নতুন Catalog Mapping "+Number(result.addedToCatalog||0).toLocaleString("bn-BD")+"টি · আগে যুক্ত ছিল "+Number(result.alreadyMapped||0).toLocaleString("bn-BD")+"টি।";
+  $("#banglaTopicReviewStatus").textContent="২৮টি Confirmed বাংলা Candidate GitHub Main-এ Published হয়েছে। মূল MCQ, অপশন, উত্তর ও ব্যাখ্যা অপরিবর্তিত।";
+  await loadBanglaTopicReview();
+ }catch(error){
+  $("#banglaPublishProgress").textContent="প্রকাশ সম্পন্ন হয়নি: "+error.message;
+  button.disabled=false;button.textContent=old;
+ }
+});
 $("#banglaReviewSearch")?.addEventListener("input",renderBanglaTopicReviewList);
 $("#banglaReviewStatusFilter")?.addEventListener("change",renderBanglaTopicReviewList);
 
