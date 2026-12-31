@@ -30,18 +30,29 @@ function renderHomeSubjectCards(groups){
  host.innerHTML=visible.map((g,i)=>{const base=subjects.find(s=>s.id===g.id);return '<button class="subject-card tone-card tone-'+(i%6)+'" data-home-subject="'+escapeHTML(g.id)+'"><span><b title="'+escapeHTML(g.name)+'">'+escapeHTML(g.name)+'</b><small>'+(base?escapeHTML(base.sub):"প্রকাশিত প্রশ্ন")+'</small></span><span class="subject-count">'+formatOnlyOne(g.questions)+' টি প্রশ্ন</span></button>'}).join("")||'<div class="empty-bank">এখনো কোনো প্রকাশিত প্রশ্নের বিষয় নেই।</div>';
  host.querySelectorAll("[data-home-subject]").forEach(b=>b.onclick=async()=>{const id=studentSubjectId(b.dataset.homeSubject);home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();setNav("bank");await renderSubjects();activeSubject=subjects.find(x=>x.id===id)||{id,name:subjectLabels[id]||id,sub:"প্রকাশিত MCQ",icon:"📘",chapters:[]};openSubject(id)});
 }
+var homeSubjectRequestId=0;
 async function renderHomeSubjects(){
+ const requestId=++homeSubjectRequestId;
  const host=$("#homeSubjects");if(!host)return;
  let cached=null;
  try{const saved=JSON.parse(localStorage.getItem(HOME_SUBJECT_CACHE_KEY)||"null");if(Array.isArray(saved))cached=saved}catch(_){}
  if(cached&&cached.length)renderHomeSubjectCards(cached);else host.innerHTML='<div class="empty-bank">বিষয় লোড হচ্ছে…</div>';
  try{
-  const published=await loadPublishedQuestions(),groups=new Map();
+  let published;
+  for(let attempt=0;attempt<3;attempt++){
+   if(requestId!==homeSubjectRequestId)return;
+   try{published=await loadPublishedQuestions();break}catch(error){
+    if(attempt===2||!cqUser)throw error;
+    await new Promise(resolve=>setTimeout(resolve,(attempt+1)*1000));
+   }
+  }
+  if(requestId!==homeSubjectRequestId)return;
+  const groups=new Map();
   published.forEach(q=>{const id=studentSubjectId(q.subjectId);if(!groups.has(id))groups.set(id,{id,name:subjectLabels[id]||q.subjectName||id,questions:0});groups.get(id).questions++});
   const summary=[...groups.values()];
   try{localStorage.setItem(HOME_SUBJECT_CACHE_KEY,JSON.stringify(summary))}catch(_){}
   renderHomeSubjectCards(summary);
- }catch(error){console.error("Home subjects load failed:",error);if(!cached)host.innerHTML='<div class="empty-bank">বিষয় লোড করা যায়নি। আবার চেষ্টা করুন।</div>'}
+ }catch(error){if(requestId!==homeSubjectRequestId)return;console.error("Home subjects load failed:",error);if(!cached||!cached.length)host.innerHTML='<div class="empty-bank">বিষয় লোড করা যায়নি। আবার চেষ্টা করুন।</div>'}
 }
 async function renderChapterSubjects(){
  const host=$("#chapterSubjects");if(!host)return;
@@ -748,11 +759,12 @@ async function loadPracticeHistory(){const view=$("#historyView");view.innerHTML
 async function refreshPracticeSummary(){const total=$("#statAttempts"),correct=$("#statCorrect"),rate=$("#statAccuracy");if(!total||!correct||!rate)return;if(!cqUser||!cqDb){total.textContent="০";correct.textContent="০";rate.textContent="০%";return}try{const results=await Promise.allSettled([cqDb.collection("users").doc(cqUser.uid).collection("practiceAttempts").limit(500).get(),loadCloudflarePracticeHistory(200)]),firebaseFailed=results[0].status==="rejected",fb=results[0].status==="fulfilled"?results[0].value.docs.map(d=>({id:d.id,...d.data()})):[],cf=results[1].status==="fulfilled"?results[1].value:[];if(firebaseFailed&&!cf.length){const progress=await loadCloudflareStudentProgress();total.textContent=Number(progress.totalAttempts||0).toLocaleString("bn-BD");correct.textContent=Number(progress.correctAnswers||0).toLocaleString("bn-BD");rate.textContent=Number(progress.accuracy||0).toLocaleString("bn-BD")+"%";return}const rows=mergePracticeRows(fb,cf),n=rows.length,c=rows.filter(x=>x.isCorrect===true).length;total.textContent=n.toLocaleString("bn-BD");correct.textContent=c.toLocaleString("bn-BD");rate.textContent=(n?Math.round(c/n*100):0).toLocaleString("bn-BD")+"%"}catch(error){console.error("Practice summary load failed:",error);try{const progress=await loadCloudflareStudentProgress();total.textContent=Number(progress.totalAttempts||0).toLocaleString("bn-BD");correct.textContent=Number(progress.correctAnswers||0).toLocaleString("bn-BD");rate.textContent=Number(progress.accuracy||0).toLocaleString("bn-BD")+"%"}catch(fallbackError){console.warn("Student progress fallback unavailable:",fallbackError)}}}
 try{
  if(window.firebase&&firebase.apps.length===0)firebase.initializeApp(CHAKRIQ_FIREBASE_CONFIG);
- if(window.firebase){cqAuth=firebase.auth();cqDb=firebase.firestore();cqStorage=firebase.storage();cqAuth.onAuthStateChanged(user=>{cqUser=user||null;resolveCqAuthReady();const profile=$("#profileBtn");if(profile)profile.textContent=user?(user.email||"").slice(0,2).toUpperCase():"শি";refreshPracticeSummary();syncPendingPracticeAttempts();syncPendingBookmarks();syncStudentProgressRecovery();refreshNotificationBadge();if(!$("#historyView").classList.contains("view-hidden"))loadPracticeHistory();});}
+ if(window.firebase){cqAuth=firebase.auth();cqDb=firebase.firestore();cqStorage=firebase.storage();cqAuth.onAuthStateChanged(user=>{cqUser=user||null;if(user)renderHomeSubjects();resolveCqAuthReady();const profile=$("#profileBtn");if(profile)profile.textContent=user?(user.email||"").slice(0,2).toUpperCase():"শি";refreshPracticeSummary();syncPendingPracticeAttempts();syncPendingBookmarks();syncStudentProgressRecovery();refreshNotificationBadge();if(!$("#historyView").classList.contains("view-hidden"))loadPracticeHistory();});}
 else resolveCqAuthReady();
 }catch(error){resolveCqAuthReady();console.error("ChakriQ Firebase initialization failed:",error);notify("Firebase সংযোগ স্থাপন করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।")}
 
 renderHomeSubjects();
+window.addEventListener("online",()=>{if(cqUser)renderHomeSubjects()});
 renderChapterSubjects();
 renderHomeChapters();
 $("#backToSubjects")?.addEventListener("click",()=>{showHome();$("#homeSubjects")?.scrollIntoView({block:"center",behavior:"smooth"})});
