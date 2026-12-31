@@ -775,3 +775,40 @@ html[data-theme="dark"] .cq-bangla-review-section .cq-review-step-copy small{col
 html[data-theme="dark"] .cq-bangla-review-section .cq-review-step-card>strong,html[data-theme="dark"] .cq-bangla-review-section .cq-review-step-card>i,html[data-theme="dark"] .cq-bangla-review-section .cq-review-step-row>i{color:#c7a9ff}
 html[data-theme="dark"] .cq-bangla-review-section .cq-review-step-back{background:#261d37;border-color:#493761;color:#d8c4ff}
 @media(max-width:580px){.cq-bangla-review-section .cq-review-step-card,.cq-bangla-review-section .cq-review-step-row{padding:10px 11px}.cq-bangla-review-section .cq-review-step-card{min-height:74px}}
+
+
+/* Bangla completed-review nested accordion: keep the established lavender palette. */
+.cq-bangla-review-section .cq-bangla-review-chapters{display:grid;gap:13px}
+.cq-review-accordion-section{min-width:0}
+.cq-review-accordion-subject{overflow:hidden;border:1px solid #e7e0f4;border-radius:18px;background:#fff;box-shadow:0 7px 22px #30205b0b}
+.cq-review-accordion-subject-head{display:flex;align-items:center;gap:12px;padding:15px 16px;list-style:none;cursor:pointer;background:linear-gradient(110deg,#fbf9ff,#fff);color:#29213f}
+.cq-review-accordion-subject-head::-webkit-details-marker,.cq-review-accordion-chapter>summary::-webkit-details-marker{display:none}
+.cq-review-accordion-icon{display:grid;place-items:center;width:43px;height:43px;flex:0 0 43px;border-radius:13px;background:linear-gradient(145deg,#eee6ff,#e1d5ff);color:#6741c5;font-size:21px}
+.cq-review-accordion-copy{display:grid;gap:3px;flex:1;min-width:0}
+.cq-review-accordion-copy b{font-size:14px;font-weight:800;color:#302747}
+.cq-review-accordion-copy small{font-size:11px;color:#827b91}
+.cq-review-accordion-subject-head>strong{font-size:14px;color:#6d45bd;white-space:nowrap}
+.cq-review-accordion-chevron{flex:0 0 auto;color:#847b98;font-size:21px;transition:transform .2s}
+.cq-review-accordion-subject[open]>.cq-review-accordion-subject-head .cq-review-accordion-chevron{transform:rotate(180deg)}
+.cq-review-accordion-body{padding:0 12px 13px;background:#fcfbff}
+.cq-review-accordion-chapter{margin-top:9px;border:1px solid #e5ddf2;border-radius:14px;background:#fff;overflow:hidden}
+.cq-review-accordion-chapter>summary{display:flex;align-items:center;gap:10px;padding:12px;list-style:none;cursor:pointer}
+.cq-review-accordion-number{display:grid;place-items:center;min-width:35px;height:35px;padding:0 5px;flex:0 0 auto;border-radius:10px;background:#f0eaff;color:#6946c5;font-size:12px;font-weight:800}
+.cq-review-accordion-chapter[open]>summary .cq-review-accordion-chevron{transform:rotate(90deg)}
+.cq-review-accordion-chapter>summary .cq-review-accordion-copy b{font-size:13px}
+.cq-review-accordion-topics{display:grid;gap:7px;padding:0 10px 10px 48px}
+.cq-review-accordion-topic{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border:1px solid #e9e4f0;border-radius:11px;background:#fff;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.cq-review-accordion-topic .cq-review-accordion-number{min-width:31px;height:30px;border-radius:9px;font-size:11px}
+.cq-review-accordion-topic .cq-review-accordion-copy b{font-size:12px;color:#393047}
+.cq-review-accordion-topic .cq-review-accordion-copy small{font-size:10px}
+.cq-review-accordion-topic:active{background:#f5efff}
+html[data-theme="dark"] .cq-review-accordion-subject{background:#211a30;border-color:#493761;box-shadow:none}
+html[data-theme="dark"] .cq-review-accordion-subject-head{background:linear-gradient(110deg,#2b2140,#211a30);color:#f1eaff}
+html[data-theme="dark"] .cq-review-accordion-icon,html[data-theme="dark"] .cq-review-accordion-number{background:#392b56;color:#d8c4ff}
+html[data-theme="dark"] .cq-review-accordion-copy b{color:#f1eaff}
+html[data-theme="dark"] .cq-review-accordion-copy small{color:#b9a9d2}
+html[data-theme="dark"] .cq-review-accordion-chevron,html[data-theme="dark"] .cq-review-accordion-subject-head>strong{color:#c7a9ff}
+html[data-theme="dark"] .cq-review-accordion-body{background:#1d1729}
+html[data-theme="dark"] .cq-review-accordion-chapter,html[data-theme="dark"] .cq-review-accordion-topic{background:#261d37;border-color:#493761;color:#f1eaff}
+html[data-theme="dark"] .cq-review-accordion-topic .cq-review-accordion-copy b{color:#f1eaff}
+@media(max-width:580px){.cq-review-accordion-subject-head{padding:13px}.cq-review-accordion-body{padding:0 9px 10px}.cq-review-accordion-topics{padding-left:39px}.cq-review-accordion-topic{padding:8px}}
