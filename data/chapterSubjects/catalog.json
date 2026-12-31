@@ -1,0 +1,841 @@
+{
+  "schemaVersion": 1,
+  "sourceOfTruth": "github",
+  "description": "CHAPTER PRACTICE homepage catalog. GitHub is the sole source of truth. The bangla-completed-review dataset is independent and must never be matched to or substituted with Universal Question Bank records.",
+  "subjects": [
+    {
+      "id": "bn",
+      "title": "১. বাংলা",
+      "name": "বাংলা",
+      "questionCount": 802,
+      "questionCountLabel": "৮০২টি প্রশ্ন",
+      "sortOrder": 1,
+      "catalogStatus": "available"
+    },
+    {
+      "id": "en",
+      "title": "২. English",
+      "name": "English",
+      "questionCount": 11545,
+      "questionCountLabel": "১১৫৪৫টি প্রশ্ন",
+      "sortOrder": 2,
+      "catalogStatus": "available"
+    },
+    {
+      "id": "gk",
+      "title": "৩. সাধারণ জ্ঞান",
+      "name": "সাধারণ জ্ঞান",
+      "questionCount": 1495,
+      "questionCountLabel": "১৪৯৫টি প্রশ্ন",
+      "sortOrder": 3,
+      "catalogStatus": "chapter-data-pending"
+    },
+    {
+      "id": "math",
+      "title": "৪. গণিত",
+      "name": "গণিত",
+      "questionCount": 8436,
+      "questionCountLabel": "৮৪৩৬টি প্রশ্ন",
+      "sortOrder": 4,
+      "catalogStatus": "chapter-data-pending"
+    },
+    {
+      "id": "science",
+      "title": "৫. বিজ্ঞান",
+      "name": "বিজ্ঞান",
+      "questionCount": 809,
+      "questionCountLabel": "৮০৯টি প্রশ্ন",
+      "sortOrder": 5,
+      "catalogStatus": "chapter-data-pending"
+    },
+    {
+      "id": "ict",
+      "title": "৬. কম্পিউটার",
+      "name": "কম্পিউটার",
+      "questionCount": 663,
+      "questionCountLabel": "৬৬৩টি প্রশ্ন",
+      "sortOrder": 6,
+      "catalogStatus": "chapter-data-pending"
+    },
+    {
+      "id": "mental",
+      "title": "৭. মানসিক দক্ষতা",
+      "name": "মানসিক দক্ষতা",
+      "questionCount": 168,
+      "questionCountLabel": "১৬৮টি প্রশ্ন",
+      "sortOrder": 7,
+      "catalogStatus": "chapter-data-pending"
+    },
+    {
+      "id": "other",
+      "title": "অন্যান্য",
+      "name": "অন্যান্য",
+      "questionCount": 891,
+      "questionCountLabel": "৮৯১টি প্রশ্ন",
+      "sortOrder": 8,
+      "catalogStatus": "chapter-data-pending"
+    }
+  ],
+  "groups": [
+    {
+      "id": "bn-bangla-grammar",
+      "subjectId": "bn",
+      "title": "বাংলা ব্যাকরণ",
+      "count": "৬টি সাব টপিক · ৫২৯টি প্রশ্ন",
+      "sortOrder": 1,
+      "chapters": [
+        {
+          "id": "bn-chapter-1-1",
+          "no": "১.১",
+          "title": "ভাষা ও ব্যাকরণের ধারণা",
+          "desc": "৪টি টপিক",
+          "sortOrder": 1,
+          "topics": [
+            {
+              "id": "bn-topic-1-1-1",
+              "no": "১.১.১",
+              "title": "ভাষার উৎপত্তি",
+              "desc": "",
+              "sortOrder": 1,
+              "questionMapping": {
+                "status": "partial",
+                "questionIds": [
+                  "q_5b74e93578fa3147af2c6ea86abf35f82268f73a648dd11e5eaf0b2de1127125",
+                  "q_3100f6bf30c00bff1c1d00a116e17bb7a4db4f742df8fe3949bb76781de77ed0"
+                ],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 2
+              }
+            },
+            {
+              "id": "bn-topic-1-1-2",
+              "no": "১.১.২",
+              "title": "সাধু-চলিত রীতি",
+              "desc": "",
+              "sortOrder": 2,
+              "questionMapping": {
+                "status": "not_mapped",
+                "questionIds": [],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+              }
+            },
+            {
+              "id": "bn-topic-1-1-3",
+              "no": "১.১.৩",
+              "title": "উপভাষা",
+              "desc": "",
+              "sortOrder": 3,
+              "questionMapping": {
+                "status": "not_mapped",
+                "questionIds": [],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+              }
+            },
+            {
+              "id": "bn-topic-1-1-4",
+              "no": "১.১.৪",
+              "title": "ব্যাকরণের ভাগ",
+              "desc": "",
+              "sortOrder": 4,
+              "questionMapping": {
+                "status": "not_mapped",
+                "questionIds": [],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+              }
+            }
+          ],
+          "questionMapping": {
+            "status": "not_mapped",
+            "questionIds": [],
+            "verifiedMatchCount": 0,
+            "source": "BCS_QBank_02_Bangla.pdf",
+            "matchRule": "Exact normalized question text + all four option texts + answer letter"
+          }
+        },
+        {
+          "id": "bn-chapter-1-2",
+          "no": "১.২",
+          "title": "ধ্বনিতত্ত্ব",
+          "desc": "২টি টপিক",
+          "sortOrder": 2,
+          "topics": [
+            {
+              "id": "bn-topic-1-2-1",
+              "no": "১.২.১",
+              "title": "ধ্বনি ও বর্ণ",
+              "desc": "ভেতরে আছে: স্বর-বর্ণ, উচ্চারণের স্থান, মূলধ্বনি, ধ্বনি পরিবর্তন",
+              "sortOrder": 1,
+              "questionMapping": {
+                "status": "not_mapped",
+                "questionIds": [],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+              }
+            },
+            {
+              "id": "bn-topic-1-2-2",
+              "no": "১.২.২",
+              "title": "সন্ধি",
+              "desc": "ভেতরে আছে: স্বরসন্ধি, ব্যঞ্জনসন্ধি, বিসর্গসন্ধি",
+              "sortOrder": 2,
+              "questionMapping": {
+                "status": "partial",
+                "questionIds": [
+                  "q_b3c514b19eef7afca320544e0e28821cf8253069b096eac996be917d1e90c207"
+                ],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 1
+              }
+            }
+          ],
+          "questionMapping": {
+            "status": "not_mapped",
+            "questionIds": [],
+            "verifiedMatchCount": 0,
+            "source": "BCS_QBank_02_Bangla.pdf",
+            "matchRule": "Exact normalized question text + all four option texts + answer letter"
+          }
+        },
+        {
+          "id": "bn-chapter-1-3",
+          "no": "১.৩",
+          "title": "শব্দতত্ত্ব — শব্দ ও পদ",
+          "desc": "৪টি টপিক",
+          "sortOrder": 3,
+          "topics": [
+            {
+              "id": "bn-topic-1-3-1",
+              "no": "১.৩.১",
+              "title": "শব্দ",
+              "desc": "ভেতরে আছে: উৎস, গঠন, অর্থ ও ব্যবহার",
+              "sortOrder": 1,
+              "questionMapping": {
+                "status": "partial",
+                "questionIds": [
+                  "q_b87e3968a25dca669a3ecb539d6451032565d795b87a051073cdd9575a000523",
+                  "q_e75a7e7a18b6406fe117e3fbe3a547bcf788bb21b6aed3d809ff25be14a74cb7"
+                ],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 2
+              }
+            },
+            {
+              "id": "bn-topic-1-3-2",
+              "no": "১.৩.২",
+              "title": "প্রকৃতি-প্রত্যয় ও উপসর্গ",
+              "desc": "ভেতরে আছে: প্রকৃতি, প্রত্যয়, উপসর্গ",
+              "sortOrder": 2,
+              "questionMapping": {
+                "status": "partial",
+                "questionIds": [
+                  "q_d01109aa194711bfc65e7ceef2ae1af4551b8fd6eabc56c7d84e8d91b772a975",
+                  "q_8174b72a99fc5e4f498784b8096a4d7227393f2a9c48f042468d3eeda49766d7"
+                ],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 2
+              }
+            },
+            {
+              "id": "bn-topic-1-3-3",
+              "no": "১.৩.৩",
+              "title": "সমাস",
+              "desc": "ভেতরে আছে: দ্বন্দ্ব, কর্মধারয়, তৎপুরুষ, বহুব্রীহি",
+              "sortOrder": 3,
+              "questionMapping": {
+                "status": "not_mapped",
+                "questionIds": [],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+              }
+            },
+            {
+              "id": "bn-topic-1-3-4",
+              "no": "১.৩.৪",
+              "title": "পদ, কারক ও ক্রিয়া",
+              "desc": "ভেতরে আছে: বিশেষ্য, সর্বনাম, বিশেষণ, ক্রিয়া ও কারক-বিভক্তি",
+              "sortOrder": 4,
+              "questionMapping": {
+                "status": "partial",
+                "questionIds": [
+                  "q_1b2b028fcc58996630935a6726d773fc9ae16aeaf937c187c4e9dca6a9dbcf5b",
+                  "q_decf617e4feebe8d7e9ce360950bd5aad9c6eef66d27a1b59b2526a9b45c589b",
+                  "q_1e9c654dece25bdfd1a71ec39344f6a926be12c16a3065b8cb5e7d58793abe2e"
+                ],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 3
+              }
+            }
+          ],
+          "questionMapping": {
+            "status": "not_mapped",
+            "questionIds": [],
+            "verifiedMatchCount": 0,
+            "source": "BCS_QBank_02_Bangla.pdf",
+            "matchRule": "Exact normalized question text + all four option texts + answer letter"
+          }
+        },
+        {
+          "id": "bn-chapter-1-4",
+          "no": "১.৪",
+          "title": "বাক্যতত্ত্ব",
+          "desc": "ভেতরে আছে: বাক্যের গঠন, শ্রেণিবিভাগ ও শুদ্ধ বাক্য",
+          "sortOrder": 4,
+          "topics": [],
+          "questionMapping": {
+            "status": "partial",
+            "questionIds": [
+              "q_eaf80b196e51e574c7cf2786e4dca8055e6e632609373a144b2b933555cdb6fa",
+              "q_386f3eed88b404fbead28bd3d1a538f3e06424f112cfbb6ea54dfc6f522de998"
+            ],
+            "verifiedMatchCount": 0,
+            "source": "BCS_QBank_02_Bangla.pdf",
+            "matchRule": "Exact normalized question text + all four option texts + answer letter",
+            "legacyPublishedQuestionCount": 2
+          }
+        },
+        {
+          "id": "bn-chapter-1-5",
+          "no": "১.৫",
+          "title": "শব্দের অর্থ ও প্রয়োগ",
+          "desc": "৪টি টপিক",
+          "sortOrder": 5,
+          "topics": [
+            {
+              "id": "bn-topic-1-5-1",
+              "no": "১.৫.১",
+              "title": "সমার্থক ও বিপরীত শব্দ",
+              "desc": "ভেতরে আছে: সমার্থক শব্দ, বিপরীতার্থক শব্দ",
+              "sortOrder": 1,
+              "questionMapping": {
+                "status": "not_mapped",
+                "questionIds": [],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+              }
+            },
+            {
+              "id": "bn-topic-1-5-2",
+              "no": "১.৫.২",
+              "title": "বাগধারা ও প্রবাদ",
+              "desc": "ভেতরে আছে: বাগধারা, প্রবাদ-প্রবচন",
+              "sortOrder": 2,
+              "questionMapping": {
+                "status": "partial",
+                "questionIds": [
+                  "q_134126d30dff1f24751c35234b5fe5edadd426800c41db1023ece22d0138fd08",
+                  "q_8aa10c7089544f9dfb4e38aac91b3a8ba70d5a9e9df3906d170323cfc68b7e49",
+                  "q_502ef5267e90378cb9b949df5e2872268a3925181d601984787e65fa936d8367",
+                  "q_d31db9e8573bc4879bc8b7749ed836d8a63fc2497fab2e53ba47c71c4a42fca9"
+                ],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 4
+              }
+            },
+            {
+              "id": "bn-topic-1-5-3",
+              "no": "১.৫.৩",
+              "title": "এক কথায় প্রকাশ",
+              "desc": "ভেতরে আছে: বাক্যাংশের এক কথায় প্রকাশ",
+              "sortOrder": 3,
+              "questionMapping": {
+                "status": "partial",
+                "questionIds": [
+                  "q_44af2338b16fee6f4880dc34303a66affb3ccaba890ee4293fe97ca8df0280f7"
+                ],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 1
+              }
+            },
+            {
+              "id": "bn-topic-1-5-4",
+              "no": "১.৫.৪",
+              "title": "প্রয়োগ ও অপপ্রয়োগ",
+              "desc": "ভেতরে আছে: শুদ্ধ ও অশুদ্ধ শব্দের ব্যবহার",
+              "sortOrder": 4,
+              "questionMapping": {
+                "status": "partial",
+                "questionIds": [
+                  "q_dfbef942c937283d4adba8541583459027afa760dc59f0cf5afffb77486be143"
+                ],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 1
+              }
+            }
+          ],
+          "questionMapping": {
+            "status": "not_mapped",
+            "questionIds": [],
+            "verifiedMatchCount": 0,
+            "source": "BCS_QBank_02_Bangla.pdf",
+            "matchRule": "Exact normalized question text + all four option texts + answer letter"
+          }
+        },
+        {
+          "id": "bn-chapter-1-6",
+          "no": "১.৬",
+          "title": "বানান ও উচ্চারণ",
+          "desc": "ভেতরে আছে: শুদ্ধ বানান, উচ্চারণ ও বিরামচিহ্ন",
+          "sortOrder": 6,
+          "topics": [],
+          "questionMapping": {
+            "status": "partial",
+            "questionIds": [
+              "q_d4aa32613bddb11c6656f6aff5f09f1e044e75479316e54f1457a75e3441d32f",
+              "q_29bb4770f1b08b5318656399f52b69ebc91aa0f78ae158b7f5ac672b9224293a"
+            ],
+            "verifiedMatchCount": 0,
+            "source": "BCS_QBank_02_Bangla.pdf",
+            "matchRule": "Exact normalized question text + all four option texts + answer letter",
+            "legacyPublishedQuestionCount": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "bn-bangla-literature",
+      "subjectId": "bn",
+      "title": "বাংলা সাহিত্য",
+      "count": "৬টি সাব টপিক · ২০১৫টি প্রশ্ন",
+      "sortOrder": 2,
+      "chapters": [
+        {
+          "id": "bn-chapter-2-1",
+          "no": "২.১",
+          "title": "প্রাচীন ও মধ্যযুগ",
+          "desc": "ভেতরে আছে: চর্যাপদ, শ্রীকৃষ্ণকীর্তন, মঙ্গলকাব্য, বৈষ্ণব পদাবলি, আরাকান রাজসভা, লোকসাহিত্য · পরীক্ষায় আসা ৪২১টি + আসতে পারে ১৯টি · সঠিক ০/৪৪০",
+          "sortOrder": 1,
+          "topics": [],
+          "questionMapping": {
+            "status": "partial",
+            "questionIds": [
+              "q_094fc540dc86debe8091f2a5544bfeac19312cff7203bd771376c6665770542c",
+              "q_d77749bcc96bf987fc4bb5abab055453b88764aea220b619caccb43cc30127c9",
+              "q_5ffbaf6ca80f3f22f05e9b485af09e361a60a5db0e91849e8d3f903a5866b085",
+              "q_bbeea161e95c131a8d4e23ce791a023319f1679b96854f5b862da9e5e4179836"
+            ],
+            "verifiedMatchCount": 4,
+            "source": "BCS_QBank_02_Bangla.pdf",
+            "matchRule": "Exact normalized question text + all four option texts + answer letter, or explicit human confirmation in the Bangla Topic Mapping Review queue.",
+            "humanConfirmedMatchCount": 12,
+            "legacyPublishedQuestionCount": 4
+          }
+        },
+        {
+          "id": "bn-chapter-2-2",
+          "no": "২.২",
+          "title": "আধুনিক যুগ",
+          "desc": "৪টি টপিক",
+          "sortOrder": 2,
+          "topics": [
+            {
+              "id": "bn-topic-2-2-1",
+              "no": "২.২.১",
+              "title": "উনিশ শতক",
+              "desc": "ভেতরে আছে: ফোর্ট উইলিয়াম কলেজ, বিদ্যাসাগর, মধুসূদন, বঙ্কিম, মীর মশাররফ · পরীক্ষায় আসা ৩৮১টি + আসতে পারে ২০টি · সঠিক ০/৪০১",
+              "sortOrder": 1,
+              "questionMapping": {
+                "status": "partial",
+                "questionIds": [
+                  "q_3fb3efdffc0b8ece1ed90b84778a74731396bc265e6b614393279ca1cd086fe6",
+                  "q_507eeb0c8fa09256b5958e09e60c8969a65097691344cdb888232c4f9265132f",
+                  "q_647d9009177c9a9dd681354922b775e8b4d9a8faf5f7315f052af5120f345e4d"
+                ],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 3
+              }
+            },
+            {
+              "id": "bn-topic-2-2-2",
+              "no": "২.২.২",
+              "title": "রবীন্দ্রনাথ ঠাকুর",
+              "desc": "ভেতরে আছে: রবীন্দ্রনাথের কাব্য, উপন্যাস, নাটক, গল্প ও জীবন · পরীক্ষায় আসা ২৫১টি + আসতে পারে ২২টি · সঠিক ০/২৭৩",
+              "sortOrder": 2,
+              "questionMapping": {
+                "status": "partial",
+                "questionIds": [
+                  "q_c05697f383cfb572885ec01017c65b279bc40653e8c7a13949a291bfc1b1a674"
+                ],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 1
+              }
+            },
+            {
+              "id": "bn-topic-2-2-3",
+              "no": "২.২.৩",
+              "title": "কাজী নজরুল ইসলাম",
+              "desc": "ভেতরে আছে: নজরুলের কাব্য, উপন্যাস, প্রবন্ধ ও জীবন · পরীক্ষায় আসা ১৬৮টি + আসতে পারে ২০টি · সঠিক ০/১৮৮",
+              "sortOrder": 3,
+              "questionMapping": {
+                "status": "partial",
+                "questionIds": [
+                  "q_d10af3c139fc0181fbae0b3d0fd35396d097db04bb8f00561d4535804b455e36"
+                ],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 1
+              }
+            },
+            {
+              "id": "bn-topic-2-2-4",
+              "no": "২.২.৪",
+              "title": "বিশ শতক ও বাংলাদেশের সাহিত্য",
+              "desc": "ভেতরে আছে: শরৎচন্দ্র, জীবনানন্দ, অসীমউদ্দীন থেকে ভাষা আন্দোলন ও মুক্তিযুদ্ধের সাহিত্য · পরীক্ষায় আসা ৮৭৩টি + আসতে পারে ২১টি · সঠিক ০/৮৯৪",
+              "sortOrder": 4,
+              "questionMapping": {
+                "status": "partial",
+                "questionIds": [
+                  "q_bdbee6d604f88f173ce49e0a2303b105d21072112c4aefa0f8d64f23b6828b61",
+                  "q_83be6563d2377502e0aaa91984fdac65c0c60260b7014a430851468576029837",
+                  "q_13416570059277f1185c4cae7c2c1b8b1d276489e6e8f745270c196a151700c0",
+                  "q_d5ae5a4f669ef81b215ff474af92f0f3dc1bc4de5517e111fc0581c21d11da3a",
+                  "q_c0ae02f4ab687f86d28c26f0d7f63173fd67b1972986b311c5ee626d3fee0357"
+                ],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 5
+              }
+            }
+          ],
+          "questionMapping": {
+            "status": "not_mapped",
+            "questionIds": [],
+            "verifiedMatchCount": 0,
+            "source": "BCS_QBank_02_Bangla.pdf",
+            "matchRule": "Exact normalized question text + all four option texts + answer letter",
+            "legacyPublishedQuestionCount": 0
+          }
+        },
+        {
+          "id": "bn-chapter-2-3",
+          "no": "২.৩",
+          "title": "পত্রপত্রিকা, ছদ্মনাম ও ছন্দ-অলংকার",
+          "desc": "ভেতরে আছে: সাহিত্য পত্রিকা ও সম্পাদক, ছদ্মনাম, ছন্দ, অলংকার · পরীক্ষায় আসা ২২১টি + আসতে পারে ১৭টি · সঠিক ০/২৩৮",
+          "sortOrder": 3,
+          "topics": [],
+          "questionMapping": {
+            "status": "partial",
+            "questionIds": [
+              "q_36d04ec51f4ffd026fb2536c351e08b9fa53e5cfaa2f2847edaea7f8ceff105d",
+              "q_f880d47faf13b646a51c7fc500d4cfb06c9a1c2ec62b52e75c35e45863fbba22",
+              "q_6690a991efe6ca9184181bf148aee86355788cfa44eb945ddadbce0837127d4f",
+              "q_76616ec971baa1eee4c39548ee63c1defe48ba789a3e88ffbf7079c5e1422757"
+            ],
+            "verifiedMatchCount": 4,
+            "source": "BCS_QBank_02_Bangla.pdf",
+            "matchRule": "Exact normalized question text + all four option texts + answer letter",
+            "humanConfirmedMatchCount": 14
+          }
+        }
+      ]
+    },
+    {
+      "id": "en-english-grammar",
+      "subjectId": "en",
+      "title": "English Grammar",
+      "count": "৬টি সাব টপিক · ৮৩০৬টি প্রশ্ন",
+      "sortOrder": 3,
+      "chapters": [
+        {
+          "id": "en-chapter-1-1",
+          "no": "১.১",
+          "title": "Parts of Speech",
+          "desc": "৬টি টপিক",
+          "sortOrder": 1,
+          "topics": [
+            {
+              "id": "en-topic-1-1-1",
+              "no": "১.১.১",
+              "title": "Parts of Speech ও শব্দের রূপ",
+              "desc": "ভেতরে আছে: noun-pronoun-adjective-adverb চর্চা, noun/verb/adjective form, gerund, participle · পরীক্ষায় আসা ৩০৬টি + আসতে পারে ৫টি · সঠিক ০/৩১১",
+              "sortOrder": 1,
+              "questionMapping": {
+                "status": "not_mapped",
+                "questionIds": [],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+              }
+            },
+            {
+              "id": "en-topic-1-1-2",
+              "no": "১.১.২",
+              "title": "Article",
+              "desc": "ভেতরে আছে: a, an, the — কোথায় কোনটি · পরীক্ষায় আসা ৪৮টি + আসতে পারে ০টি · সঠিক ০/৪৮",
+              "sortOrder": 2,
+              "questionMapping": {
+                "status": "not_mapped",
+                "questionIds": [],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+              }
+            },
+            {
+              "id": "en-topic-1-1-3",
+              "no": "১.১.৩",
+              "title": "Preposition",
+              "desc": "ভেতরে আছে: সঠিক preposition, appropriate preposition, since-for, between-among · পরীক্ষায় আসা ৬৮৮টি + আসতে পারে ২২টি · সঠিক ০/৭১০",
+              "sortOrder": 3,
+              "questionMapping": {
+                "status": "not_mapped",
+                "questionIds": [],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+              }
+            }
+          ],
+          "questionMapping": {
+            "status": "not_mapped",
+            "questionIds": [],
+            "verifiedMatchCount": 0,
+            "source": "BCS_QBank_02_Bangla.pdf",
+            "matchRule": "Exact normalized question text + all four option texts + answer letter"
+          }
+        },
+        {
+          "id": "en-chapter-1-2",
+          "no": "১.২",
+          "title": "Verb ও Tense",
+          "desc": "ভেতরে আছে: right form of verb, tense, conditional, agreement · পরীক্ষায় আসা ১১৯৮টি + আসতে পারে ২২টি · সঠিক ০/১২২০",
+          "sortOrder": 2,
+          "topics": [],
+          "questionMapping": {
+            "status": "not_mapped",
+            "questionIds": [],
+            "verifiedMatchCount": 0,
+            "source": "BCS_QBank_02_Bangla.pdf",
+            "matchRule": "Exact normalized question text + all four option texts + answer letter"
+          }
+        },
+        {
+          "id": "en-chapter-1-3",
+          "no": "১.৩",
+          "title": "Number ও Gender",
+          "desc": "ভেতরে আছে: singular-plural, masculine-feminine-common gender · পরীক্ষায় আসা ২৬০টি + আসতে পারে ১৪টি · সঠিক ০/২৭৪",
+          "sortOrder": 3,
+          "topics": [],
+          "questionMapping": {
+            "status": "not_mapped",
+            "questionIds": [],
+            "verifiedMatchCount": 0,
+            "source": "BCS_QBank_02_Bangla.pdf",
+            "matchRule": "Exact normalized question text + all four option texts + answer letter"
+          }
+        },
+        {
+          "id": "en-chapter-1-4",
+          "no": "১.৪",
+          "title": "Sentence, Voice ও Narration",
+          "desc": "৩টি টপিক",
+          "sortOrder": 4,
+          "topics": [
+            {
+              "id": "en-topic-1-4-1",
+              "no": "১.৪.১",
+              "title": "Sentence ও Transformation",
+              "desc": "ভেতরে আছে: simple-complex-compound, degree, tag question, sentence-এর প্রকার · পরীক্ষায় আসা ৩৬৩টি + আসতে পারে ২৮টি · সঠিক ০/৩৯১",
+              "sortOrder": 1,
+              "questionMapping": {
+                "status": "not_mapped",
+                "questionIds": [],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+              }
+            },
+            {
+              "id": "en-topic-1-4-2",
+              "no": "১.৪.২",
+              "title": "Voice",
+              "desc": "ভেতরে আছে: active থেকে passive, passive থেকে active · পরীক্ষায় আসা ২৯৬টি + আসতে পারে ১৩টি · সঠিক ০/৩০৯",
+              "sortOrder": 2,
+              "questionMapping": {
+                "status": "not_mapped",
+                "questionIds": [],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+              }
+            },
+            {
+              "id": "en-topic-1-4-3",
+              "no": "১.৪.৩",
+              "title": "Narration",
+              "desc": "ভেতরে আছে: direct থেকে indirect, indirect থেকে direct · পরীক্ষায় আসা ১৭৮টি + আসতে পারে ২১টি · সঠিক ০/১৯৯",
+              "sortOrder": 3,
+              "questionMapping": {
+                "status": "not_mapped",
+                "questionIds": [],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+              }
+            }
+          ],
+          "questionMapping": {
+            "status": "not_mapped",
+            "questionIds": [],
+            "verifiedMatchCount": 0,
+            "source": "BCS_QBank_02_Bangla.pdf",
+            "matchRule": "Exact normalized question text + all four option texts + answer letter"
+          }
+        },
+        {
+          "id": "en-chapter-1-5",
+          "no": "১.৫",
+          "title": "শুদ্ধ বাক্য ও ভুল নির্ণয়",
+          "desc": "ভেতরে আছে: correct sentence, error detection, সাধারণ ভুল · পরীক্ষায় আসা ২০৬টি + আসতে পারে ১৬টি · সঠিক ০/২২২",
+          "sortOrder": 5,
+          "topics": [],
+          "questionMapping": {
+            "status": "not_mapped",
+            "questionIds": [],
+            "verifiedMatchCount": 0,
+            "source": "BCS_QBank_02_Bangla.pdf",
+            "matchRule": "Exact normalized question text + all four option texts + answer letter"
+          }
+        }
+      ]
+    },
+    {
+      "id": "en-vocabulary",
+      "subjectId": "en",
+      "title": "Vocabulary",
+      "count": "৩টি সাব টপিক · ২৫৬৮টি প্রশ্ন",
+      "sortOrder": 4,
+      "chapters": [
+        {
+          "id": "en-chapter-2-1",
+          "no": "২.১",
+          "title": "শব্দ ও অর্থ",
+          "desc": "২টি টপিক",
+          "sortOrder": 1,
+          "topics": [
+            {
+              "id": "en-topic-2-1-1",
+              "no": "২.১.১",
+              "title": "Synonym, Antonym ও শব্দার্থ",
+              "desc": "ভেতরে আছে: সমার্থক, বিপরীত, শব্দের অর্থ, প্রাসঙ্গিক সঠিক শব্দ · পরীক্ষায় আসা ১০৯৬টি + আসতে পারে ৪৮টি · সঠিক ০/১১৪৪",
+              "sortOrder": 1,
+              "questionMapping": {
+                "status": "not_mapped",
+                "questionIds": [],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+              }
+            },
+            {
+              "id": "en-topic-2-1-2",
+              "no": "২.১.২",
+              "title": "বানান, One-word ও Analogy",
+              "desc": "ভেতরে আছে: শুদ্ধ বানান, এক কথায় প্রকাশ, analogy, odd word · পরীক্ষায় আসা ৩২৬টি + আসতে পারে ১৫টি · সঠিক ০/৩৪১",
+              "sortOrder": 2,
+              "questionMapping": {
+                "status": "not_mapped",
+                "questionIds": [],
+                "verifiedMatchCount": 0,
+                "source": "BCS_QBank_02_Bangla.pdf",
+                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+              }
+            }
+          ],
+          "questionMapping": {
+            "status": "not_mapped",
+            "questionIds": [],
+            "verifiedMatchCount": 0,
+            "source": "BCS_QBank_02_Bangla.pdf",
+            "matchRule": "Exact normalized question text + all four option texts + answer letter"
+          }
+        },
+        {
+          "id": "en-chapter-2-2",
+          "no": "২.২",
+          "title": "Idioms & Phrases",
+          "desc": "ভেতরে আছে: idiom, phrase, প্রবাদ-প্রবচন, বাগধারা · পরীক্ষায় আসা ৭১৬টি + আসতে পারে ৮০টি · সঠিক ০/৭৯৬",
+          "sortOrder": 2,
+          "topics": [],
+          "questionMapping": {
+            "status": "not_mapped",
+            "questionIds": [],
+            "verifiedMatchCount": 0,
+            "source": "BCS_QBank_02_Bangla.pdf",
+            "matchRule": "Exact normalized question text + all four option texts + answer letter"
+          }
+        },
+        {
+          "id": "en-chapter-2-3",
+          "no": "২.৩",
+          "title": "Translation",
+          "desc": "ভেতরে আছে: বাংলা থেকে ইংরেজি, ইংরেজি থেকে বাংলা · পরীক্ষায় আসা ৮৪টি + আসতে পারে ১৬টি · সঠিক ০/১০০",
+          "sortOrder": 3,
+          "topics": [],
+          "questionMapping": {
+            "status": "not_mapped",
+            "questionIds": [],
+            "verifiedMatchCount": 0,
+            "source": "BCS_QBank_02_Bangla.pdf",
+            "matchRule": "Exact normalized question text + all four option texts + answer letter"
+          }
+        }
+      ]
+    },
+    {
+      "id": "en-english-literature",
+      "subjectId": "en",
+      "title": "English Literature",
+      "count": "১টি সাব টপিক · ৪৫৭টি প্রশ্ন",
+      "sortOrder": 5,
+      "chapters": [
+        {
+          "id": "en-chapter-3-1",
+          "no": "৩.১",
+          "title": "লেখক ও সাহিত্যকর্ম",
+          "desc": "ভেতরে আছে: লেখক ও কবি, রচনা, যুগ, সাহিত্যকর্মের রূপ · পরীক্ষায় আসা ৪৫৭টি + আসতে পারে ১৭টি · সঠিক ০/৪৭৪",
+          "sortOrder": 1,
+          "topics": [],
+          "questionMapping": {
+            "status": "not_mapped",
+            "questionIds": [],
+            "verifiedMatchCount": 0,
+            "source": "BCS_QBank_02_Bangla.pdf",
+            "matchRule": "Exact normalized question text + all four option texts + answer letter"
+          }
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-31T21:45:00+06:00"
+}
