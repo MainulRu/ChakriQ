@@ -481,24 +481,3 @@ html[data-theme="dark"] .cq-bcs-image{background:#152335}
 /* Lucide-style SVG icons for dashboard statistics. */
 .stats-grid .stat-icon svg{width:21px;height:21px;display:block;flex:0 0 auto;stroke:currentColor}
 @media(max-width:700px){.stats-grid .stat-icon svg{width:19px;height:19px}}
-
-
-/* Match the main Question Bank MCQ card layout in the independent Bangla review section. */
-.cq-mcq-top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.cq-mcq-top .cq-question-number{font-size:20px;font-weight:800;color:var(--accent,#168bd8)}
-.cq-appearance-count{display:inline-flex;align-items:center;padding:7px 12px;border-radius:24px;background:#e8f7f1;color:#07875b;font-size:13px;font-weight:700}
-.cq-question-title{display:block;margin:0 0 18px;font-size:20px;line-height:1.55;font-weight:750;color:var(--navy)}
-.cq-question-content{padding-top:8px}
-.cq-answer-hint[hidden]{display:none!important}
-.cq-answer-hint{display:block;margin:18px 0 16px;padding:0;border:0;background:transparent;color:#145a91;font:inherit;font-weight:750;text-align:left}
-.cq-exam-history{margin-top:10px;color:#15558d}
-.cq-exam-history h4{font-size:16px;margin:0 0 7px;font-weight:800}
-.cq-exam-history-item{padding:8px 0;border-bottom:1px dashed #c8d5e2;font-size:15px;line-height:1.5}
-.cq-exam-history-empty{font-size:13px;color:var(--muted);padding:7px 0}
-.cq-more-exams{margin-top:10px;padding:0;border:0;background:transparent;color:#15558d;text-decoration:underline;font:inherit;font-weight:700}
-.answer-option .option-key{width:32px!important;height:32px!important;min-width:32px!important;flex:0 0 32px!important;border:1.5px solid #c8d3e2!important;border-radius:50%!important;background:#fff!important;color:#334a68!important;display:grid;place-items:center;font-weight:700;font-size:14px}
-html[data-theme="dark"] .cq-question-title{color:#eeeaff}
-html[data-theme="dark"] .cq-exam-history{color:#9dc8ef}
-html[data-theme="dark"] .cq-exam-history-item{border-bottom-color:#423953}
-html[data-theme="dark"] .answer-option .option-key{background:#1b162b!important;color:#eeeaff!important;border-color:#625778!important}
-@media(max-width:700px){.cq-question-title{font-size:19px}.cq-appearance-count{font-size:12px;padding:6px 10px}.cq-exam-history-item{font-size:14px}}
