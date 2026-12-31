@@ -652,7 +652,7 @@
       "answer_raw": "ক",
       "explanation_raw": "ALU (Arithmetic Logic Unit) যোগ-বিয়োগের মতো গাণিতিক\nকাজ এবং তুলনা ও সিদ্ধান্তের মতো যুক্তিমূলক কাজ করে। কন্ট্রোল ইউনিট\nসব অংশের কাজ নিয়ন্ত্রণ করে।",
       "question_text_raw": "কম্পিউটার সিপিইউ (0)-এর কোন অংশ গাণিতিক সিদ্ধান্ত",
-      "source_page": null,
+      "source_page": 18,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "২৭. কম্পিউটার সিপিইউ (0)-এর কোন অংশ গাণিতিক সিদ্ধান্ত\n\nক) এ. এল. ইউ (ALU)\n\nখ) কন্ট্রোল ইউনিট (control unit)\nগ) রেজিস্টার সেট (Register set)\nঘ) কোনোটিই নয়\n\nউত্তর: ক\n\nব্যাখ্যা\n\nALU (Arithmetic Logic Unit) যোগ-বিয়োগের মতো গাণিতিক\nকাজ এবং তুলনা ও সিদ্ধান্তের মতো যুক্তিমূলক কাজ করে। কন্ট্রোল ইউনিট\nসব অংশের কাজ নিয়ন্ত্রণ করে।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 18\n\n===== PAGE 19 =====\n৩৭তম বিসিএস",
       "id": "cocr_0026",
@@ -661,7 +661,9 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified_from_ocr": true,
+        "source_page_from_ocr_footer": true
       }
     },
     {
@@ -1261,7 +1263,7 @@
       "answer_raw": "গ",
       "explanation_raw": "৫৫ + ৮3 ৬, ভাগশেষ ৭; ৬ +₹ ৮ ০, ভাগশেষ ৬ | ভাগশেষ নিচ থেকে\nউপরে সাজালে ৬৭। যাচাই: ৬ * ৮+৭ ₹ CE!",
       "question_text_raw": "নিচের কোন Octal সংখ্যাটি Decimal সংখ্যা ৫৫ এর সমতুল্যঃ",
-      "source_page": null,
+      "source_page": 29,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "৫২. নিচের কোন Octal সংখ্যাটি Decimal সংখ্যা ৫৫ এর সমতুল্যঃ\nক) ee                        খ) ৭৭\nগ) ৬৭                        ঘ) ৮৭\nউত্তর: গ\nব্যাখ্যা\n\n৫৫ + ৮3 ৬, ভাগশেষ ৭; ৬ +₹ ৮ ০, ভাগশেষ ৬ | ভাগশেষ নিচ থেকে\nউপরে সাজালে ৬৭। যাচাই: ৬ * ৮+৭ ₹ CE!\n\n৪৩তম বিসিএস",
       "id": "cocr_0050",
@@ -1270,7 +1272,9 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified_from_ocr": false,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -2297,7 +2301,7 @@
       "answer_raw": "খ",
       "explanation_raw": "Stack-4 উপাদান ঢোকানোকে Push এবং বের করাকে Pop বলে।\nQueue-cS এ দুটি কাজের নাম Enqueue ও Dequeue |",
       "question_text_raw": "Push এবং Pop নিচের কার সাথে সম্পর্কিত?",
-      "source_page": null,
+      "source_page": 48,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "58. Push এবং Pop নিচের কার সাথে সম্পর্কিত?\n\nক) Queue           খ) Stack\nগ) Union          ঘ) Array\nউত্তর: খ\nব্যাখ্যা\n\nStack-4 উপাদান ঢোকানোকে Push এবং বের করাকে Pop বলে।\nQueue-cS এ দুটি কাজের নাম Enqueue ও Dequeue |\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য য় 48\n\n===== PAGE 49 =====\n৩৬তম বিসিএস",
       "id": "cocr_0091",
@@ -2306,7 +2310,9 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified_from_ocr": true,
+        "source_page_from_ocr_footer": true
       }
     },
     {
@@ -2881,7 +2887,7 @@
       "answer_raw": "ক",
       "explanation_raw": "HTTPS = HTTP Secure | এতে ব্রাউজার ও সার্ভারের মধ্যে ডেটা\nএনক্রিপ্ট হয়ে যায় (SSL/TLS), ফলে মাঝপথে কেউ পড়তে বা বদলাতে\nপারে না।",
       "question_text_raw": "HTTPS কোন বৈশিষ্ট্য নণশ\"৮-এর সাথে যোগ করেঃ",
-      "source_page": null,
+      "source_page": 61,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১১৮. HTTPS কোন বৈশিষ্ট্য নণশ\"৮-এর সাথে যোগ করেঃ\n\nক) Security         খ) Standardization\nগ) Software        ঘ) Sense\n\nউত্তর: ক\n\nব্যাখ্যা\n\nHTTPS = HTTP Secure | এতে ব্রাউজার ও সার্ভারের মধ্যে ডেটা\nএনক্রিপ্ট হয়ে যায় (SSL/TLS), ফলে মাঝপথে কেউ পড়তে বা বদলাতে\nপারে না।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 61\n\n===== PAGE 62 =====\n৪৭তম বিসিএস",
       "id": "cocr_0114",
@@ -2890,7 +2896,9 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified_from_ocr": true,
+        "source_page_from_ocr_footer": true
       }
     },
     {
@@ -4123,7 +4131,7 @@
       "answer_raw": "খ",
       "explanation_raw": "ওয়ার্ম নেটওয়ার্কের মাধ্যমে নিজে নিজেই এক কম্পিউটার থেকে অন্য\n\nকম্পিউটারে কপি হয়; ভাইরাসের মতো অন্য ফাইলের সাথে যুক্ত হওয়ার\nদরকার হয় না।",
       "question_text_raw": "যে কম্পিউটার প্রোগ্রাম নিজে নিজেই অন্য কম্পিউটারে ইন্টারনেটের মাধ্যমে কপি হয় তাকে ___._.__ বলে।",
-      "source_page": null,
+      "source_page": 82,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
       "source_text_before_cleanup": "১৬৮. যে কম্পিউটার প্রোগ্রাম নিজে নিজেই অন্য কম্পিউটারে\nইন্টারনেটের মাধ্যমে কপি হয় তাকে ___._.__ বলে।\nক) Program Virus              খ) Worms\n%) Trojan Horse                 ঘ) Boot Virus\nউত্তর: খ\n\nব্যাখ্যা\nওয়ার্ম নেটওয়ার্কের মাধ্যমে নিজে নিজেই এক কম্পিউটার থেকে অন্য\n\nকম্পিউটারে কপি হয়; ভাইরাসের মতো অন্য ফাইলের সাথে যুক্ত হওয়ার\nদরকার হয় না।\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 82\n\n===== PAGE 83 =====\n8৪তম বিসিএস",
       "id": "cocr_0163",
@@ -4132,7 +4140,9 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified_from_ocr": true,
+        "source_page_from_ocr_footer": true
       }
     },
     {
@@ -5002,7 +5012,7 @@
     "extracted_records": 197,
     "pdf_cover_question_count": null,
     "difference_from_cover": null,
-    "records_missing_page": 5,
+    "records_missing_page": 0,
     "records_missing_question_text": 1,
     "records_missing_exam_history": 3,
     "records_with_invalid_answer": 2,
