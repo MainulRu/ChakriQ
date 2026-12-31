@@ -448,15 +448,16 @@ function openBanglaReviewTopic(chapter,topic){
  const reader=$("#banglaReviewReaderView"),indexView=$("#banglaIndexView");if(!reader||!banglaCompletedReviewData)return;
  const items=banglaCompletedReviewData.questions.filter(q=>q.chapter_context===chapter&&q.topic_context===topic).sort((a,b)=>(Number(a.question_number)||0)-(Number(b.question_number)||0));
  const count=items.length;
+ const cleanLabel=value=>String(value||"").replace(/^\s*\d+(?:\.\d+)*\s*[·.)-]\s*/,"").trim();
  let html='<div class="crumbs"><button type="button" id="backBanglaReviewIndex">‹ বাংলা সম্পূর্ণ প্রশ্ন বিভাগ</button></div>'+head(escapeHTML(topic),formatBengaliNumber(count)+"টি MCQ · স্বাধীন প্রশ্ন সংগ্রহ",false)+'<label class="cq-answer-privacy"><input type="checkbox" id="banglaReviewHideToggle" '+(banglaReviewHideAnswers?'checked':'')+'><span>🙈 উত্তর লুকিয়ে পড়ুন</span><small>নিজে ভেবে উত্তর দিন, পরে মিলিয়ে নিন</small></label><div class="cq-question-stack">';
  items.forEach((q,index)=>{
   const raw=String(q.question_and_options_raw||"").split(/\r?\n/)[0].trim();
-  const question=raw.replace(/^\s*[0-9০-৯]+\s*[.)।-]?\s*/,"");
-  const opts=q.options_detected||{};
-  const answer=String(q.answer_raw||"উল্লেখ নেই");
+  const question=raw.replace(/^\s*[0-9০-৯]+\s*[.)।-]?\s*/,"").replace(/^\s*\[[^\]]+\]\s*/,"").trim();
+  const opts=q.options_detected||{},answer=String(q.answer_raw||"উল্লেখ নেই").trim();
+  const answerText=opts[answer]?"<b>সঠিক উত্তর:</b> "+escapeHTML(answer)+" — "+formatMathHTML(String(opts[answer])):"<b>সঠিক উত্তর:</b> "+escapeHTML(answer);
   const explanation=String(q.explanation_raw||"");
-  const feedback='<div class="answer-feedback '+(banglaReviewHideAnswers?'':'show')+'" data-independent-feedback '+(banglaReviewHideAnswers?'hidden':'')+'><b>সঠিক উত্তর:</b> '+escapeHTML(answer)+(explanation?'<div class="explanation"><b>ব্যাখ্যা:</b> '+escapeHTML(explanation)+'</div>':'')+'</div>';
-  html+='<article class="mcq-card cq-bank-mcq cq-independent-mcq"><div class="cq-mcq-top"><span class="cq-question-number">'+formatBengaliNumber(q.question_number||index+1)+'.</span><span class="cq-appearance-count">📘 '+escapeHTML(chapter)+'</span></div><h3 class="cq-question-title">'+formatMathHTML(question)+'</h3><div class="cq-question-content"><div class="answer-list">'+["ক","খ","গ","ঘ"].filter(key=>opts[key]!==undefined).map(key=>'<button class="answer-option" type="button" data-independent-option="'+key+'"><span class="option-key">'+key+'</span>'+formatMathHTML(String(opts[key]))+'</button>').join("")+'</div>'+feedback+'</div></article>';
+  const feedback='<div class="answer-feedback '+(banglaReviewHideAnswers?'':'show')+'" data-independent-feedback '+(banglaReviewHideAnswers?'hidden':'')+'>'+answerText+(explanation?'<div class="explanation"><b>ব্যাখ্যা:</b> '+formatMathHTML(explanation)+'</div>':'')+'</div>';
+  html+='<article class="mcq-card cq-independent-mcq"><div class="question-meta"><span class="meta-chip">বাংলা সম্পূর্ণ প্রশ্ন</span><span class="meta-chip">'+escapeHTML(cleanLabel(chapter))+'</span><span class="meta-chip">'+escapeHTML(q.exam_history_raw||"বিগত প্রশ্ন")+'</span></div><h2 class="question-text">'+formatMathHTML(question)+'</h2><div class="answer-list">'+["ক","খ","গ","ঘ"].filter(key=>opts[key]!==undefined).map(key=>'<button class="answer-option" type="button" data-independent-option="'+key+'"><span class="option-key">'+key+'</span>'+formatMathHTML(String(opts[key]))+'</button>').join("")+'</div>'+feedback+'</article>';
  });
  html+='</div>';
  reader.innerHTML=html;
@@ -473,7 +474,6 @@ function openBanglaReviewTopic(chapter,topic){
   if(feedback){feedback.hidden=false;feedback.classList.add("show")}
  }));
 }
-
 function chapterFrame(chapter,description,content,backFn=renderSubjects){bank.innerHTML='<div class="crumbs"><button id="crumbBank">প্রশ্ন ব্যাংক</button> / <button id="crumbSubject">'+escapeHTML(activeSubject.name)+'</button> / '+escapeHTML(chapter)+'</div>'+head(escapeHTML(chapter),description,true,"chapter-view-head")+content;bank.querySelector(".chapter-view-head .back-btn")?.addEventListener("click",renderSubjects);$("#crumbBank").onclick=renderSubjects;$("#crumbSubject").onclick=()=>openSubject(activeSubject.id)}
 async function openChapter(i,backFn=renderSubjects){
   const chapter=activeSubject.chapters[i],savedScrollY=window.scrollY;
