@@ -1546,7 +1546,7 @@
       "options_detected": {},
       "answer_raw": "খ",
       "explanation_raw": "",
-      "question_text_raw": "",
+      "question_text_raw": "কোন ভগ্নাংশটি ২/৩ থেকে বড়?",
       "source_page": 43,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "উত্তর: খ\n\nবিক্রয়ের জন্য নয় 43\n\n===== PAGE 44 =====\n১৫তম বিসিএস",
@@ -1556,8 +1556,10 @@
         "has_explanation": false,
         "detected_option_count": 0,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": false,
+        "correction_note": "Normalized from both OCR passes, page 43; mathematical reconstruction requires original PDF verification."
+      },
+      "source_question_number": 64
     },
     {
       "question_number": 63,
@@ -8266,7 +8268,7 @@
       },
       "answer_raw": "খ",
       "explanation_raw": "",
-      "question_text_raw": "",
+      "question_text_raw": "log₂(1/32) এর মান কত?",
       "source_page": null,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "খ) -5\n-i\nঘ)  নর\nউত্তর: খ\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ            বিক্রয়ের জন্য নয় 244\n\n===== PAGE 245 =====\n৩০তম বিসিএস",
@@ -8276,8 +8278,10 @@
         "has_explanation": false,
         "detected_option_count": 2,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": false,
+        "correction_note": "Normalized from both OCR passes, page 244; mathematical reconstruction requires original PDF verification."
+      },
+      "source_question_number": 342
     },
     {
       "question_number": 335,
@@ -12818,7 +12822,7 @@
       "options_detected": {},
       "answer_raw": "খ",
       "explanation_raw": "CONIC শব্দে মোট বর্ণ 5টি।\n\nএর মধ্যে C আছে 2টি; বাকিগুলো (0, N, 7) একটি করে।\n\nবিন্যাস সংখ্যা =\n\n120\n\n2}\n=60",
-      "question_text_raw": "",
+      "question_text_raw": "যদি ⁿC₁₂ = ⁿC₈ হয়, তবে ²²Cₙ এর মান কত?",
       "source_page": 388,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "উত্তর: খ\n\n৪৬তম বিসিএস",
@@ -12828,8 +12832,10 @@
         "has_explanation": true,
         "detected_option_count": 0,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": false,
+        "correction_note": "Normalized from both OCR passes, page 388; mathematical reconstruction requires original PDF verification."
+      },
+      "source_question_number": 526
     },
     {
       "question_number": 518,
