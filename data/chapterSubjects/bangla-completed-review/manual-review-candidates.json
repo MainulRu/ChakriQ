@@ -2,15 +2,17 @@
   "schemaVersion": 1,
   "createdAt": "2026-12-31",
   "sourceMapping": "data/chapterSubjects/bangla-completed-review/canonical-topic-mapping.json",
-  "canonicalDataset": "data/bcs_db/dataset/universal_admin_questions.json",
   "sourceQuestionFile": "data/chapterSubjects/bangla-completed-review/questions.json",
-  "policy": "This is a manual-review queue only. Do not add any candidate to catalog.json until a human confirms the canonical question and topic relationship. No question or answer record is modified.",
+  "canonicalDataset": null,
+  "policy": "RETIRED: bangla-completed-review is an independent question section. Never compare, match, replace, or map its questions to Universal Question Bank records.",
   "summary": {
-    "conflictingCandidates": 24,
-    "ambiguousSourceQuestions": 4,
-    "totalReviewItems": 28
+    "conflictingCandidates": 0,
+    "ambiguousSourceQuestions": 0,
+    "totalReviewItems": 0,
+    "archivedFormerItems": 28
   },
-  "records": [
+  "records": [],
+  "archivedRecords": [
     {
       "reviewId": "conflict-1",
       "reviewStatus": "human_confirmed",
@@ -2714,14 +2716,8 @@
       }
     }
   ],
-  "analysisUpdate": {
-    "updatedAt": "2026-12-31",
-    "method": "Compare source exam ordinal with candidate exam history; retain all cases as pending human review.",
-    "outcome": {
-      "total": 28,
-      "uniquelySuggestedAmbiguousCandidates": 4,
-      "stillPendingHuman": 28
-    }
-  },
-  "updatedAt": "2026-12-31T15:00:09.553Z"
+  "rollback": {
+    "at": "2026-12-31T15:59:50.316Z",
+    "reason": "User confirmed that the 1,021 source questions are a separate section; prior canonical matching and publish decisions were withdrawn."
+  }
 }
