@@ -373,7 +373,7 @@
     },
     {
       "question_number": 15,
-      "exam_history_raw": "",
+      "exam_history_raw": "৪৪তম বিশেষ বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\n\nমায়া সভ্যতা গড়ে উঠেছিল মধ্য আমেরিকায়: বর্তমান মেক্সিকোর দক্ষিণাংশ\n(ইউকাটান), গুয়াতেমালা, বেলিজ ও হন্ডুরাস এলাকায়। মায়ারা পিরামিড\nনির্মাণ, পঞ্জিকা, গণিত ও জ্যোতিরবিদ্যায় দক্ষ ছিল।\n\n৪হতম বিশেষ বিসিএস\n১৫. ব্রিটিশ কৃষি বিপ্লব কখন সংঘটিত হয়েছিলঃ",
       "options_detected": {
         "ক": "উনবিংশ শতাব্দীতে",
@@ -396,8 +396,9 @@
         "psm3_psm4_match": false,
         "source_page_verified": true,
         "explanation_verified_from_ocr": true,
-        "correction_note": "PSM3/PSM4 OCR থেকে অনুপস্থিত ব্যাখ্যা পুনরুদ্ধার করা হয়েছে; OCR-এ অস্পষ্ট শব্দ থাকায় ম্যানুয়াল রিভিউ রাখা হয়েছে। PSM3/PSM4 OCR-এ চারটি বিকল্প দৃশ্যমান; OCR-এ 1)/2) হিসেবে ধরা লেবেল যথাক্রমে গ/খ হিসেবে স্বাভাবিক করা হয়েছে।",
-        "options_reconstructed_from_dual_ocr": true
+        "correction_note": "PSM3/PSM4 OCR থেকে অনুপস্থিত ব্যাখ্যা পুনরুদ্ধার করা হয়েছে; OCR-এ অস্পষ্ট শব্দ থাকায় ম্যানুয়াল রিভিউ রাখা হয়েছে। PSM3/PSM4 OCR-এ চারটি বিকল্প দৃশ্যমান; OCR-এ 1)/2) হিসেবে ধরা লেবেল যথাক্রমে গ/খ হিসেবে স্বাভাবিক করা হয়েছে। PSM3 ও PSM4-এ OCR-এ বিকৃত পরীক্ষার শিরোনামটি ৪৪তম বিশেষ বিসিএস হিসেবে স্বাভাবিক করা হয়েছে।",
+        "options_reconstructed_from_dual_ocr": true,
+        "exam_history_verified_from_ocr": true
       }
     },
     {
@@ -889,7 +890,7 @@
     },
     {
       "question_number": 35,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৭তম বিসিএস",
       "question_and_options_raw": "২থ্তম বিসিএস\n৩৫. কোন দেশের মহিলারা সর্বপ্রথম ভোটাধিকার লাভ করেঃ\nক) মার্কিন যুক্তরাষ্ট্র\nখ) নিউজিল্যান্ড\nগ) বাহামা\nঘ) সুইজারল্যান্ড",
       "options_detected": {
         "ক": "মার্কিন যুক্তরাষ্ট্র",
@@ -909,12 +910,14 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4-এ OCR-এ বিকৃত পরীক্ষার শিরোনামটি ২৭তম বিসিএস হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
       "question_number": 36,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৭তম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\nনিউজিল্যান্ডের নারীরা ১৮৯৩ সালে জাতীয় নির্বাচনে ভোটাধিকার লাভ\nকরে; বিশ্বে এটিই প্রথম । যুক্তরাষ্ট্রে নারীরা ভোটাধিকার পায় ১৯২০ সালে\n\nএবং সুইজারল্যান্ডে ১৯৭১ সালে।\n\nহথ্তম বিসিএস\n৩৬. কোনটি বিংশ শতাব্দীর শেষভাগে উপনিবেশবাদের নিগড় থেকে\nমুক্ত হয়?\nক) হংকং                            খ) শ্রীলংকা\nগ) ম্যাকাউ                          ঘ) বাংলাদেশ",
       "options_detected": {
         "ক": "হংকং",
@@ -935,7 +938,9 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4-এ OCR-এ বিকৃত পরীক্ষার শিরোনামটি ২৭তম বিসিএস হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
@@ -2665,7 +2670,8 @@
       "question_and_options_raw": "১০৫. নাইজেরিয়ার বিরোধী নেতা মাসুদ আবিওলা কবে নিজেকে\n\nনাইজেরিয়ার প্রেসিডেন্ট বলে ঘোষণা করেনঃ\nক) ৭ জুন, ১৯৯৪        খ) ১১ জুন, ১৯৯৪\n) ১ জুলাই, ১৯৯৪      ঘ) ১২ জুলাই, ১৯৯৪",
       "options_detected": {
         "ক": "৭ জুন, ১৯৯৪",
-        "খ": "১১ জুন, ১৯৯৪ ) ১ জুলাই, ১৯৯৪",
+        "খ": "১১ জুন, ১৯৯৪",
+        "গ": "১ জুলাই, ১৯৯৪",
         "ঘ": "১২ জুলাই, ১৯৯৪"
       },
       "answer_raw": "খ",
@@ -2678,9 +2684,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "options_reconstructed_from_dual_ocr": true,
+        "correction_note": "খ ও ঘ-এর মাঝখানে OCR-এ লেবেল বাদ পড়া বিকল্পটি ধারাবাহিক ক্রমে গ হিসেবে চিহ্নিত করা হয়েছে; বিকল্পের পাঠ OCR থেকে নেওয়া।"
       }
     },
     {
@@ -5072,7 +5080,7 @@
     },
     {
       "question_number": 198,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৭তম বিসিএস",
       "question_and_options_raw": "২থ্তম বিসিএস\n২০৩. কোন পরিষদের সুপারিশক্রমে জাতিসংঘে নতুন সদস্য গ্রহণ করা\nহয়ঃ\nক) অছি পরিষদ\nখ) অর্থনৈতিক ও সামাজিক পরিষদ\nগ) নিরাপত্তা পরিষদ\nঘ) সাধারণ পরিষদ",
       "options_detected": {
         "ক": "অছি পরিষদ",
@@ -5092,7 +5100,9 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4-এ OCR-এ বিকৃত পরীক্ষার শিরোনামটি ২৭তম বিসিএস হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
@@ -7680,7 +7690,7 @@
     },
     {
       "question_number": 300,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৭তম বিসিএস",
       "question_and_options_raw": "২হতম বিসিএস\n৩০৯. ইসলামী সম্মেলন সংস্থার প্রধান কার্যালয় কোথায়ঃ\n\nক) তেহরান           খ) জেদ্দা\nগ) কায়রো           ঘ) রিয়াদ",
       "options_detected": {
         "ক": "তেহরান",
@@ -7700,12 +7710,14 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4-এ OCR-এ বিকৃত পরীক্ষার শিরোনামটি ২৭তম বিসিএস হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
       "question_number": 301,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৭তম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\n\nইসলামী সহযোগিতা সংস্থার (ওআইসি; আগের নাম ইসলামী সম্মেলন সংস্থা)\nপ্রধান কার্যালয় বা সচিবালয় সৌদি আরবের জেদ্দায়। ১৯৬৯ সালে আল-\nআকসা মসজিদে অগ্নিসংযোগের ঘটনার পর মরক্কোর রাবাতে এটি প্রতিষ্ঠিত\nহয়।\n\n২হতম বিসিএস\n৩১০. জোট নিরপেক্ষ আন্দোলন (NAM) এর আগামী শীর্ষ সম্মেলন\nকোন শহরে অনুষ্ঠিত হবেঃ *\nক) দিল্লী              খ) ডারবান\nগ) ঢাকা            ঘ) জাকার্তা",
       "options_detected": {
         "ক": "দিল্লী",
@@ -7726,12 +7738,14 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_from_ocr_footer": true
+        "source_page_from_ocr_footer": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4-এ OCR-এ বিকৃত পরীক্ষার শিরোনামটি ২৭তম বিসিএস হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
       "question_number": 302,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৭তম বিসিএস",
       "question_and_options_raw": "২হতম বিসিএস\n৩১১. উপসাগরীয় সহযোগিতা পরিষদ (30:0)-এর সদস্য সংখ্যা কতঃ\nক) ৬                                  খ) ৪\nগ) ৮                                  ঘ) ¢",
       "options_detected": {
         "ক": "৬",
@@ -7751,12 +7765,14 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4-এ OCR-এ বিকৃত পরীক্ষার শিরোনামটি ২৭তম বিসিএস হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
       "question_number": 303,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৭তম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\nউপসাগরীয় সহযোগিতা পরিষদের (GCC) সদস্য ৬টি: সৌদি আরব,\n\nকুয়েত, সংযুক্ত আরব আমিরাত, কাতার, বাহরাইন ও ওমান। এটি ১৯৮১\nসালে প্রতিষ্ঠিত; সদর দপ্তর রিয়াদে।\n\n২হতম বিসিএস\n৩১২. BIMSTEC কি ধরনের সংগঠন?\nক) রাজনৈতিক          খ) অর্থনৈতিক\nগ) বাণিজ্যিক         ঘ) সামাজিক",
       "options_detected": {
         "ক": "রাজনৈতিক",
@@ -7777,12 +7793,14 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4-এ OCR-এ বিকৃত পরীক্ষার শিরোনামটি ২৭তম বিসিএস হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
       "question_number": 304,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৭তম বিসিএস",
       "question_and_options_raw": "২হতম বিসিএস\n৩১৩. সার্ক কোন সালে, কোথায় প্রতিষ্ঠিত হয়ঃ\n\nক) ১৯৮৫ সালে, ঢাকায়\n\nখ) ১৯৮৩ সালে, দিল্লীতে\nগ) ১৯৮৫ সালে, কলঘ্বোতে\nঘ) ১৯৮৬ সালে, মালেতে",
       "options_detected": {
         "ক": "১৯৮৫ সালে, ঢাকায়",
@@ -7802,7 +7820,9 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4-এ OCR-এ বিকৃত পরীক্ষার শিরোনামটি ২৭তম বিসিএস হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
@@ -7833,7 +7853,7 @@
     },
     {
       "question_number": 306,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৭তম বিসিএস",
       "question_and_options_raw": "২হতম বিসিএস\n\n৩১৫. কমনওয়েলথ সেক্রেটারিয়েট যে অক্টালিকায় অবস্থিত তার নাম\nকিঃ\nক) মার্লবোরো হাউজ      খ) হোয়াইট হাউজ\nগ) বাকিংহাম প্রাসাদ      ঘ) দি চেকার্স",
       "options_detected": {
         "ক": "মার্লবোরো হাউজ",
@@ -7853,7 +7873,9 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4-এ OCR-এ বিকৃত পরীক্ষার শিরোনামটি ২৭তম বিসিএস হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
@@ -11737,7 +11759,7 @@
         "ঘ": "১০২"
       },
       "answer_raw": "খ",
-      "explanation_raw": "",
+      "explanation_raw": "যুক্তরাষ্ট্রের সিনেটের আসন ১০০টি; ৫০টি অঙ্গরাজ্যের প্রতিটি থেকে ২ জন করে সিনেটর নির্বাচিত হন। সিনেটরের মেয়াদ ৬ বছর।",
       "question_text_raw": "যুক্তরাষ্ট্রের সিনেটের মোট আসন সংখ্যা কতটি?",
       "source_page": 237,
       "source_pdf": "BCS_QBank_04_International.pdf",
@@ -11745,10 +11767,12 @@
       "id": "incr_0458",
       "validation": {
         "has_answer": true,
-        "has_explanation": false,
+        "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "explanation_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4 OCR-এ থাকা ব্যাখ্যা পুনরুদ্ধার করা হয়েছে।"
       }
     },
     {
@@ -12292,7 +12316,7 @@
     },
     {
       "question_number": 480,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৭তম বিসিএস",
       "question_and_options_raw": "২হতম বিসিএস\n৪৯১. হেলসিংকি কোন দেশের রাজধানী?\n\nক) সুইডেন            খ) নরওয়ে\nগ) ফিনল্যান্ড         ঘ) পোল্যান্ড",
       "options_detected": {
         "ক": "সুইডেন",
@@ -12312,7 +12336,9 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4-এ OCR-এ বিকৃত পরীক্ষার শিরোনামটি ২৭তম বিসিএস হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
@@ -14089,7 +14115,7 @@
     },
     {
       "question_number": 550,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৭তম বিসিএস",
       "question_and_options_raw": "২হতম বিসিএস\n৫৬১. পৃথিবীর বৃহত্তম মহাদেশ কোনটিঃ\nক) আফ্রিকা            খ) ইউরোপ\nগ) এশিয়া           ঘ) উত্তর আমেরিকা",
       "options_detected": {
         "ক": "আফ্রিকা",
@@ -14109,7 +14135,9 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4-এ OCR-এ বিকৃত পরীক্ষার শিরোনামটি ২৭তম বিসিএস হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
@@ -15087,7 +15115,7 @@
     },
     {
       "question_number": 589,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৭তম বিসিএস",
       "question_and_options_raw": "২হতম বিসিএস\n৬০০. বাংলাদেশ-ভারত পানি চুক্তির মেয়াদ-\n\nক) ১০ বছর          খ) ২০ বছর\nগ) ২৫ বছর         ঘ) ৩০ বছর",
       "options_detected": {
         "ক": "১০ বছর",
@@ -15107,12 +15135,14 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4-এ OCR-এ বিকৃত পরীক্ষার শিরোনামটি ২৭তম বিসিএস হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
       "question_number": 590,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৭তম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\nবাংলাদেশ-ভারত গঙ্গার পানি বণ্টন চুক্তি ১৯৯৬ সালের ১২ ডিসেম্বর\n\nনয়াদিল্লিতে স্বাক্ষরিত হয়; মেয়াদ ৩০ বছর। বাংলাদেশের পক্ষে প্রধানমন্ত্রী\nশেখ হাসিনা ও ভারতের পক্ষে প্রধানমন্ত্রী এইচ ডি দেবগৌড়া স্বাক্ষর করেন।\n\n২হতম বিসিএস\n৬০১. কোন আরব দেশ সর্বপ্রথম বাংলাদেশকে স্বীকৃতি প্রদান করেঃ\nক) ইরাক              খ) মিশর\nগ) কুয়েত           ঘ) জর্ডান",
       "options_detected": {
         "ক": "ইরাক",
@@ -15133,7 +15163,9 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4-এ OCR-এ বিকৃত পরীক্ষার শিরোনামটি ২৭তম বিসিএস হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
@@ -16098,7 +16130,7 @@
         "ঘ": "১ জুলাই, ১৯৯৪"
       },
       "answer_raw": "খ",
-      "explanation_raw": "",
+      "explanation_raw": "অসলো চুক্তির পর ইয়াসির আরাফাত ২৭ বছরের নির্বাসন শেষে ১৯৯৪ সালের ১ জুলাই প্রথম গাজায় আসেন। এরপর তিউনিস ছেড়ে স্থায়ীভাবে বসবাসের জন্য গাজায় ফেরেন ১২ জুলাই ১৯৯৪। কোনো কোনো গাইড বইয়ে ১ জুলাই (ঘ)-কে উত্তর দেখানো হয়েছে।",
       "question_text_raw": "পিএলও চেয়ারম্যান ইয়াসির আরাফাত তিউনিসিয়ায় নির্বাসিত জীবন ছেড়ে স্থায়ীভাবে বসবাসের উদ্দেশ্যে কবে গাজা ভূখণ্ডে আসেনঃ",
       "source_page": 316,
       "source_pdf": "BCS_QBank_04_International.pdf",
@@ -16106,10 +16138,12 @@
       "id": "incr_0628",
       "validation": {
         "has_answer": true,
-        "has_explanation": false,
+        "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "explanation_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4 OCR-এ থাকা ব্যাখ্যা পুনরুদ্ধার করা হয়েছে।"
       }
     },
     {
@@ -16347,7 +16381,7 @@
     },
     {
       "question_number": 638,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৭তম বিসিএস",
       "question_and_options_raw": "২থ্তম বিসিএস\n৬৪৯. কোন মুসলিম মনীষী সর্বপ্রথম নোবেল পুরস্কার পানঃ\nক) ইয়াসির আরাফাত\nখ) নাগীব মাহফুজ\nগ) আনোয়ার সাদাত\nঘ) প্রফেসর আব্দুস সালাম",
       "options_detected": {
         "ক": "ইয়াসির আরাফাত",
@@ -16367,7 +16401,9 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4-এ OCR-এ বিকৃত পরীক্ষার শিরোনামটি ২৭তম বিসিএস হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
@@ -16940,7 +16976,7 @@
     },
     {
       "question_number": 661,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৭তম বিসিএস",
       "question_and_options_raw": "২হতম বিসিএস\n৬৭৩. প্রথম সাফ গেমস কোথায় অনুষ্ঠিত হয়ঃ\n\nক) ঢাকা              খ) নয়াদিল্লী\nগ) কলছ্ছো           ঘ) কাঠমান্ডু",
       "options_detected": {
         "ক": "ঢাকা",
@@ -16960,7 +16996,9 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4-এ OCR-এ বিকৃত পরীক্ষার শিরোনামটি ২৭তম বিসিএস হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
@@ -18607,7 +18645,7 @@
     },
     {
       "question_number": 726,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৭তম বিসিএস",
       "question_and_options_raw": "২হতম বিসিএস\n\n৭৪০. রাশিয়ার কুরস্ক নামক সাবমেরিনটির ওজন কত টন? x\n\nক) ১২৮০০ টন        খ) ১৩,৯০০ টন\nগ) ১৪,২০০ BF       ঘ) ১৫,০০০ টন\nসঠিক উত্তর অপশনে নেই\nব্যাখ্যা\n\nপ্রশ্নটি সমস্যাযুক্ত। ২০০০ সালের ১২ আগস্ট ব্যারেন্টস সাগরে ডুবে যাওয়া\nরুশ পারমাণবিক সাবমেরিন কুরস্কের ওজন (পানি অপসারণ ক্ষমতা) ভিন্ন\nভিন্ন উৎসে ভিন্ন দেওয়া আছে: ভাসমান অবস্থায় ১৩,৪০০ থেকে ১৪,৭০০\nটন। দুর্ঘটনায় ১১৮ জন নাবিকের সবাই মারা যান।\n\n২হতম বিসিএস\n\n৭৪১, ট্রান্সপারেন্সি ইন্টারন্যাশনালের মতো বিশ্বের সবচেয়ে বেশি\nদুর্নীতিগ্রস্ত দেশ কোনটিঃ *\n\nক) সুইডেন            খ) নাইজেরিয়া\nগ) বাংলাদেশ         ঘ) ভারত",
       "options_detected": {
         "ক": "১২৮০০ টন",
@@ -18627,12 +18665,14 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4-এ OCR-এ বিকৃত পরীক্ষার শিরোনামটি ২৭তম বিসিএস হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
       "question_number": 727,
-      "exam_history_raw": "",
+      "exam_history_raw": "২৭তম বিসিএস",
       "question_and_options_raw": "২হতম বিসিএস\n\n৭৪২. “বিশ্বের জনসংখ্যা পরিস্থিতি ২০০০, রিপোর্ট অনুসারে নারী\n\nনির্যাতনের ক্ষেত্রে শীর্ষে রয়েছে কোন দেশঃ\nক) পাকিস্তান          খ) কেনিয়া\nগ) পাপুয়া নিউগিনি       ঘ) বাংলাদেশ",
       "options_detected": {
         "ক": "পাকিস্তান",
@@ -18652,7 +18692,9 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "PSM3 ও PSM4-এ OCR-এ বিকৃত পরীক্ষার শিরোনামটি ২৭তম বিসিএস হিসেবে স্বাভাবিক করা হয়েছে।"
       }
     },
     {
