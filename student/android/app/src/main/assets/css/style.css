@@ -493,7 +493,7 @@ body.cq-review-fullscreen-open{overflow:hidden!important}
 
 
 /* Independent Bangla completed-review index: restore the original lavender card design. */
-.cq-review-chapters{display:grid;gap:10px}
+.cq-bangla-review-chapters{display:grid;gap:10px}
 .cq-review-chapter{margin:0;border:1px solid #e5ddf2;border-radius:15px;background:#fff;overflow:hidden}
 .cq-review-chapter>summary,.cq-review-topic-card>summary{display:flex;align-items:center;gap:11px;padding:13px;list-style:none;cursor:pointer}
 .cq-review-chapter>summary::-webkit-details-marker,.cq-review-topic-card>summary::-webkit-details-marker{display:none}
