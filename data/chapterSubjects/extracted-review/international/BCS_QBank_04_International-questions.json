@@ -317,7 +317,8 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "correction_note": "পরীক্ষার শিরোনাম PSM3/PSM4 OCR-এ স্পষ্টভাবে পাঠোদ্ধার করা যায়নি; অনুমান করে যোগ করা হয়নি।"
       }
     },
     {
@@ -1244,7 +1245,8 @@
         "has_explanation": true,
         "detected_option_count": 2,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "correction_note": "উৎস OCR-এ চারটি বিকল্প সম্পূর্ণ দৃশ্যমান নয়; অনুপস্থিত বিকল্প অনুমান করে যোগ করা হয়নি।"
       }
     },
     {
@@ -3562,7 +3564,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "correction_note": "পরীক্ষার শিরোনাম PSM3/PSM4 OCR-এ স্পষ্টভাবে পাঠোদ্ধার করা যায়নি; অনুমান করে যোগ করা হয়নি।"
       }
     },
     {
@@ -4814,7 +4817,8 @@
         "has_explanation": true,
         "detected_option_count": 2,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "correction_note": "উৎস OCR-এ চারটি বিকল্প সম্পূর্ণ দৃশ্যমান নয়; অনুপস্থিত বিকল্প অনুমান করে যোগ করা হয়নি।"
       }
     },
     {
@@ -6074,7 +6078,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "correction_note": "পরীক্ষার শিরোনাম PSM3/PSM4 OCR-এ স্পষ্টভাবে পাঠোদ্ধার করা যায়নি; অনুমান করে যোগ করা হয়নি।"
       }
     },
     {
@@ -8773,7 +8778,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "correction_note": "পরীক্ষার শিরোনাম PSM3/PSM4 OCR-এ স্পষ্টভাবে পাঠোদ্ধার করা যায়নি; অনুমান করে যোগ করা হয়নি।"
       }
     },
     {
@@ -13164,7 +13170,8 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "correction_note": "পরীক্ষার শিরোনাম PSM3/PSM4 OCR-এ স্পষ্টভাবে পাঠোদ্ধার করা যায়নি; অনুমান করে যোগ করা হয়নি।"
       }
     },
     {
@@ -15629,7 +15636,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "correction_note": "উৎস OCR-এ চারটি বিকল্প সম্পূর্ণ দৃশ্যমান নয়; অনুপস্থিত বিকল্প অনুমান করে যোগ করা হয়নি।"
       }
     },
     {
@@ -15733,7 +15741,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "correction_note": "পরীক্ষার শিরোনাম PSM3/PSM4 OCR-এ স্পষ্টভাবে পাঠোদ্ধার করা যায়নি; অনুমান করে যোগ করা হয়নি।"
       }
     },
     {
@@ -16583,7 +16592,8 @@
         "detected_option_count": 3,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "correction_note": "উৎস OCR-এ চারটি বিকল্প সম্পূর্ণ দৃশ্যমান নয়; অনুপস্থিত বিকল্প অনুমান করে যোগ করা হয়নি।"
       }
     },
     {
@@ -18512,7 +18522,8 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "correction_note": "উৎস OCR-এ এই প্রশ্নের ব্যাখ্যা পাওয়া যায়নি; অনুমান করে লেখা হয়নি।"
       }
     },
     {
@@ -18928,7 +18939,8 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "correction_note": "উৎস OCR-এ এই প্রশ্নের ব্যাখ্যা পাওয়া যায়নি; অনুমান করে লেখা হয়নি।"
       }
     },
     {
@@ -18979,7 +18991,8 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "correction_note": "উৎস OCR-এ এই প্রশ্নের ব্যাখ্যা পাওয়া যায়নি; অনুমান করে লেখা হয়নি।"
       }
     },
     {
@@ -19005,7 +19018,8 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "correction_note": "উৎস OCR-এ এই প্রশ্নের ব্যাখ্যা পাওয়া যায়নি; অনুমান করে লেখা হয়নি।"
       }
     },
     {
