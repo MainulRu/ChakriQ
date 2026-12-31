@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "sourceOfTruth": "github",
-  "description": "CHAPTER PRACTICE homepage catalog. Question mappings are intentionally left pending until verified question IDs are available.",
+  "description": "CHAPTER PRACTICE homepage catalog. GitHub is the sole source of truth. Question mappings remain pending until canonical question records can be matched and verified.",
   "subjects": [
     {
       "id": "bn",
@@ -78,7 +78,7 @@
   ],
   "groups": [
     {
-      "id": "bn-",
+      "id": "bn-bangla-grammar",
       "subjectId": "bn",
       "title": "বাংলা ব্যাকরণ",
       "count": "৬টি সাব টপিক · ৫২৯টি প্রশ্ন",
@@ -293,7 +293,7 @@
       ]
     },
     {
-      "id": "bn-",
+      "id": "bn-bangla-literature",
       "subjectId": "bn",
       "title": "বাংলা সাহিত্য",
       "count": "৬টি সাব টপিক · ২০১৫টি প্রশ্ন",
