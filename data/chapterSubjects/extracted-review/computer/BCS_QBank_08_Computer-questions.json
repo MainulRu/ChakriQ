@@ -2559,7 +2559,7 @@
         "needs_manual_review": false,
         "psm3_psm4_match": true
       },
-      "common_question_id": "common_0001"
+      "common_question_id": "co_common_0001"
     },
     {
       "question_number": 104,
@@ -2659,7 +2659,7 @@
         "needs_manual_review": false,
         "psm3_psm4_match": true
       },
-      "common_question_id": "common_0001"
+      "common_question_id": "co_common_0001"
     },
     {
       "question_number": 108,
