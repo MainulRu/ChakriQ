@@ -1757,7 +1757,7 @@
     },
     {
       "reviewId": "conflict-521",
-      "reviewStatus": "pending_human",
+      "reviewStatus": "human_confirmed",
       "reason": "question_text_match_but_options_or_answer_conflict",
       "source": {
         "questionNumber": 521,
@@ -1833,8 +1833,16 @@
           "sameAnswerLetter": false
         },
         "evidence": "Source and canonical answer letters differ or source answer is missing.",
-        "reviewStatus": "pending_human",
-        "guardrail": "No canonical mapping change; preserve source and canonical question records."
+        "reviewStatus": "human_confirmed",
+        "guardrail": "No canonical mapping change; preserve source and canonical question records.",
+        "humanReviewHistory": [],
+        "humanReview": {
+          "decision": "confirmed",
+          "candidateId": "q_5c1eac3da698bbda35bfe00206e87f84a526ae8f6f0e437a8c06f2ca02deb29d",
+          "note": "",
+          "reviewedBy": "mainul.ru.ac.bd@gmail.com",
+          "reviewedAt": "2026-12-31T14:59:33.631Z"
+        }
       }
     },
     {
@@ -2651,5 +2659,5 @@
       "stillPendingHuman": 28
     }
   },
-  "updatedAt": "2026-12-31T14:59:29.257Z"
+  "updatedAt": "2026-12-31T14:59:33.631Z"
 }
