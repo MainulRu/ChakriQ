@@ -1560,6 +1560,89 @@ $("#refreshPayments")?.addEventListener("click",loadPayments);
 $("#savePaymentSettings")?.addEventListener("click",async()=>{const status=$("#paymentSettingsStatus"),button=$("#savePaymentSettings");button.disabled=true;try{const plans=JSON.parse($("#paymentPlansJson").value||"[]"),accounts=JSON.parse($("#paymentAccountsJson").value||"[]"),featurePolicy=JSON.parse($("#featurePolicyJson").value||"{}");if(!Array.isArray(plans)||!Array.isArray(accounts)||!featurePolicy||typeof featurePolicy!=="object"||Array.isArray(featurePolicy))throw Error("Plans ও Accounts array এবং Feature Policy JSON object হতে হবে।");await paymentApi({action:"settings_set",plans,accounts,featurePolicy});status.textContent="পেমেন্ট ও Free/Premium Feature Policy সংরক্ষিত হয়েছে।"}catch(e){status.textContent=e.message}finally{button.disabled=false}});
 
 
+
+const BANGLA_TOPIC_REVIEW_API="https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/admin/bangla-topic-review";
+let banglaTopicReviewRecords=[],banglaTopicReviewLoading=false;
+async function banglaTopicReviewApi(payload){
+ const response=await fetch(BANGLA_TOPIC_REVIEW_API,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+await user.getIdToken()},body:JSON.stringify(payload)});
+ const raw=await response.text();let data={};try{data=JSON.parse(raw)}catch{}
+ if(!response.ok||!data.success)throw Error(data.message||("HTTP "+response.status));
+ return data;
+}
+function banglaReviewStatusLabel(status){
+ return ({pending_human:"অপেক্ষমাণ",human_confirmed:"প্রার্থী নিশ্চিত",human_rejected:"প্রার্থী বাতিল",needs_more_review:"আরও যাচাই দরকার"})[status]||"অপেক্ষমাণ";
+}
+function banglaReviewOptionRows(sourceOptions,candidateOptions){
+ const pairs=[["ক","A"],["খ","B"],["গ","C"],["ঘ","D"]];
+ return pairs.map(([bn,key])=>{
+  const source=String(sourceOptions?.[bn]||""),candidate=String(candidateOptions?.[key]||""),same=source.normalize("NFKC").replace(/\s+/g," ").trim()===candidate.normalize("NFKC").replace(/\s+/g," ").trim();
+  return '<div class="bangla-review-option '+(same?"same":"different")+'"><b>'+bn+'</b><span>'+esc(source||"—")+'</span><span class="bangla-review-arrow">→</span><span>'+esc(candidate||"—")+'</span></div>';
+ }).join("");
+}
+function renderBanglaTopicReviewCard(item){
+ const source=item.source||{},candidates=[item.candidate,...(item.candidates||[])].filter(Boolean),assessment=item.reviewAssessment||{},human=assessment.humanReview||{};
+ const sourceExam=(source.questionAndOptions||"").match(/\[([^\]]+)\]/)?.[1]||"পরীক্ষার নাম নেই";
+ const sourceAnswer=source.answer||"উল্লেখ নেই",status=item.reviewStatus||"pending_human";
+ const recommended=assessment.recommendedCandidateId||human.candidateId||candidates[0]?.id||"";
+ const candidateHtml=candidates.map((c,i)=>{
+  const exam=c.examHistory?.[0]?.examName||c.sourceMetadata?.sourceExamTitle||"পরীক্ষার তথ্য নেই";
+  const answer={A:"ক",B:"খ",C:"গ",D:"ঘ"}[c.answer]||c.answer||"—";
+  return '<label class="bangla-candidate"><div class="bangla-candidate-head"><input type="radio" name="candidate-'+esc(item.reviewId)+'" value="'+esc(c.id)+'" '+(c.id===recommended?"checked":"")+'><strong>Candidate '+(i+1)+'</strong><span>'+esc(exam)+'</span></div><div class="bangla-candidate-question">'+esc(c.question||"")+'</div><div class="bangla-candidate-meta"><span>উত্তর: <b>'+esc(answer)+'</b></span><span>ID: <code>'+esc(c.id||"")+'</code></span></div><div class="bangla-review-options-head"><span>PDF অপশন</span><span>Canonical অপশন</span></div>'+banglaReviewOptionRows(source.options,c.options)+'<details><summary>Canonical ব্যাখ্যা দেখুন</summary><p>'+esc(c.explanation||"ব্যাখ্যা নেই")+'</p></details></label>';
+ }).join("");
+ const humanNote=human.note||"";
+ return '<article class="bangla-review-card" data-bangla-review-card="'+esc(item.reviewId)+'">'+
+ '<div class="bangla-review-card-head"><div><span class="tag">'+esc(item.reason==="multiple_canonical_candidates_for_same_question_text"?"একাধিক Candidate":"অপশন / উত্তর অমিল")+'</span><h3>'+esc(item.reviewId)+' · প্রশ্ন '+esc(String(source.questionNumber||"—"))+'</h3><p>'+esc(sourceExam)+' · পৃষ্ঠা '+esc(String(source.page||"—"))+' · '+esc(source.topic||"টপিক অনির্দিষ্ট")+'</p></div><span class="bangla-review-status">'+esc(banglaReviewStatusLabel(status))+'</span></div>'+
+ '<div class="bangla-review-source"><strong>PDF-এর মূল প্রশ্ন</strong><p>'+esc(source.questionAndOptions||"")+'</p><p><b>উত্তর:</b> '+esc(sourceAnswer)+' <span>·</span> <b>অধ্যায়:</b> '+esc(source.chapter||"—")+'</p><details><summary>PDF ব্যাখ্যা</summary><p>'+esc(source.explanation||"ব্যাখ্যা নেই")+'</p></details></div>'+
+ '<div class="bangla-candidate-list"><strong>Canonical Candidate তুলনা</strong>'+candidateHtml+'</div>'+
+ '<p class="bangla-review-evidence"><b>স্বয়ংক্রিয় প্রাথমিক পর্যবেক্ষণ:</b> '+esc(assessment.evidence||"মানবীয় তুলনা প্রয়োজন")+'</p>'+
+ '<label class="bangla-review-note">যাচাই নোট<textarea rows="2" data-bangla-note placeholder="কেন এই Candidate সঠিক/ভুল, সংক্ষেপে লিখুন">'+esc(humanNote)+'</textarea></label>'+
+ '<div class="bangla-review-actions"><button type="button" class="primary" data-bangla-decision="confirmed">নির্বাচিত Candidate নিশ্চিত</button><button type="button" class="secondary" data-bangla-decision="rejected">Candidate বাতিল</button><button type="button" class="secondary" data-bangla-decision="needs_more_review">আরও যাচাই দরকার</button></div>'+
+ '<p class="bangla-review-footnote">'+(human.reviewedAt?"শেষ সিদ্ধান্ত: "+esc(new Date(human.reviewedAt).toLocaleString("bn-BD"))+" · "+esc(human.reviewedBy||""):"এখনো মানবীয় সিদ্ধান্ত হয়নি")+'</p></article>';
+}
+function renderBanglaTopicReviewList(){
+ const list=$("#banglaTopicReviewList"),query=clean($("#banglaReviewSearch")?.value).toLocaleLowerCase(),filter=$("#banglaReviewStatusFilter")?.value||"all";
+ const rows=banglaTopicReviewRecords.filter(item=>{
+  const status=item.reviewStatus||"pending_human",source=item.source||{},hay=[item.reviewId,source.questionAndOptions,source.topic,source.chapter,...[item.candidate,...(item.candidates||[])].filter(Boolean).flatMap(c=>[c.question,c.id,...(c.examHistory||[]).map(x=>x.examName)])].join(" ").toLocaleLowerCase();
+  return (filter==="all"||status===filter)&&(!query||hay.includes(query));
+ });
+ list.innerHTML=rows.map(renderBanglaTopicReviewCard).join("")||'<div class="empty">এই ফিল্টারে কোনো রিভিউ আইটেম পাওয়া যায়নি।</div>';
+ list.querySelectorAll("[data-bangla-decision]").forEach(button=>button.addEventListener("click",async()=>{
+  const card=button.closest("[data-bangla-review-card]"),reviewId=card?.dataset.banglaReviewCard,decision=button.dataset.banglaDecision;
+  if(!card||!reviewId)return;
+  const candidateId=card.querySelector('input[type="radio"]:checked')?.value||"";
+  if(decision==="confirmed"&&!candidateId){$("#banglaTopicReviewStatus").textContent="নিশ্চিত করার আগে একটি Candidate নির্বাচন করুন।";return}
+  const labels={confirmed:"নির্বাচিত Candidate-কে মানবীয়ভাবে নিশ্চিত",rejected:"Candidate বাতিল",needs_more_review:"আরও যাচাই প্রয়োজন"};
+  if(!confirm(labels[decision]+" হিসেবে GitHub-এ সংরক্ষণ করবেন? এতে MCQ বা Catalog বদলাবে না।"))return;
+  const note=card.querySelector("[data-bangla-note]")?.value||"";
+  button.disabled=true;const old=button.textContent;button.textContent="সংরক্ষণ হচ্ছে…";
+  card.querySelectorAll("button").forEach(x=>x.disabled=true);
+  try{
+   const result=await banglaTopicReviewApi({action:"decideBanglaTopicCandidate",reviewId,decision,candidateId,note});
+   $("#banglaTopicReviewStatus").textContent="সিদ্ধান্ত GitHub-এ সংরক্ষিত: "+reviewId+" · "+banglaReviewStatusLabel(result.reviewStatus)+"। মূল MCQ ও Topic Mapping অপরিবর্তিত।";
+   await loadBanglaTopicReview();
+  }catch(error){
+   $("#banglaTopicReviewStatus").textContent="সংরক্ষণ ব্যর্থ: "+error.message;
+   card.querySelectorAll("button").forEach(x=>x.disabled=false);button.textContent=old;
+  }
+ }));
+}
+async function loadBanglaTopicReview(){
+ if(banglaTopicReviewLoading)return;
+ const status=$("#banglaTopicReviewStatus");banglaTopicReviewLoading=true;status.textContent="GitHub থেকে বাংলা রিভিউ তালিকা আনা হচ্ছে…";
+ try{
+  const data=await banglaTopicReviewApi({action:"listBanglaTopicCandidates"});
+  banglaTopicReviewRecords=Array.isArray(data.records)?data.records:[];
+  const summary=data.summary||{},bn=n=>Number(n||0).toLocaleString("bn-BD");
+  $("#banglaReviewTotal").textContent=bn(summary.total);$("#banglaReviewPending").textContent=bn(summary.pending);$("#banglaReviewConfirmed").textContent=bn(summary.confirmed);$("#banglaReviewOther").textContent=bn(Number(summary.rejected||0)+Number(summary.needsMoreReview||0));
+  status.textContent=bn(summary.total)+"টি Candidate review · GitHub Main থেকে সরাসরি পড়া হয়েছে · সিদ্ধান্তও GitHub-এ সংরক্ষিত হবে।";
+  renderBanglaTopicReviewList();
+ }catch(error){status.textContent="বাংলা রিভিউ তালিকা লোড হয়নি: "+error.message;$("#banglaTopicReviewList").innerHTML='<div class="empty">Worker deploy হওয়ার পর আবার রিফ্রেশ করুন।</div>'}
+ finally{banglaTopicReviewLoading=false}
+}
+$("#refreshBanglaTopicReview")?.addEventListener("click",loadBanglaTopicReview);
+$("#banglaReviewSearch")?.addEventListener("input",renderBanglaTopicReviewList);
+$("#banglaReviewStatusFilter")?.addEventListener("change",renderBanglaTopicReviewList);
+
 const UNIVERSAL_REVIEW_API="https://chakriq-auth-otp.mainul-ru-ac-bd.workers.dev/admin/universal-review";
 let universalDraftItems=[],universalDraftFiltered=[],universalDraftLoading=false,universalDraftTotal=0,universalDraftPage=0;
 function universalDraftMeta(item){
@@ -1801,7 +1884,7 @@ $("#loadMoreUniversalReview")?.addEventListener("click",()=>loadUniversalReview(
 
 
 const adminPages={"students":["শিক্ষার্থী ব্যবস্থাপনা","শিক্ষার্থীর তালিকা, অ্যাকাউন্ট অবস্থা ও Block/Unblock পরিচালনার জন্য নিরাপদ student API ও Firestore rules প্রয়োজন।"],"exams":["পরীক্ষা ও মডেল টেস্ট","পরীক্ষা তৈরি, সময়সীমা, প্রশ্ন বণ্টন ও ফলাফল প্রকাশের backend এখনো যুক্ত হয়নি।"],"subjects":["বিষয় ও অধ্যায়","বিষয় ও অধ্যায়ের master data তৈরি করে Question Bank-এর সঙ্গে সংযুক্ত করা হবে।"],"previous":["বিগত বছরের প্রশ্ন","বিগত বছরের প্রশ্ন আলাদা করে পরীক্ষা, সাল ও সেট অনুযায়ী সাজানো হবে।"],"notices":["নোটিশ ও বিজ্ঞপ্তি","নোটিশ তৈরি এবং শিক্ষার্থীদের কাছে notification পাঠানোর ব্যবস্থা যুক্ত হবে।"],"subscription":["সাবস্ক্রিপশন","Premium plan, subscription status ও payment verification যুক্ত করা হবে।"],"reports":["প্রতিবেদন ও বিশ্লেষণ","শিক্ষার্থীর প্রস্তুতি, পরীক্ষা ও ব্যবহারের বাস্তব তথ্য থেকে রিপোর্ট তৈরি হবে।"],"admins":["প্রশাসক ও দায়িত্ব","Super Admin, Full Admin ও Limited Admin-এর role-based permission যুক্ত করা হবে।"],"logs":["কার্যক্রমের নথি","কে কখন কোন তথ্য তৈরি, পরিবর্তন বা মুছে ফেলেছে তার audit log সংরক্ষণ করা হবে।"],"settings":["সেটিংস","অ্যাপের সাধারণ কনফিগারেশন ও প্রশাসনিক সেটিংস এখানে থাকবে।"]};
-function showAdminPage(page){const reviewOnly=page==="review-publish"||page==="universal-review";$("#questionStudio").hidden=true;$("#questionStudio").classList.toggle("review-only-mode",reviewOnly);$("#questionStudioHeader").hidden=reviewOnly;$("#reviewOnlyHeader").hidden=page!=="review-publish";$("#questionStudio .shared-import-exam").hidden=reviewOnly;$("#questionStudioTabs").hidden=reviewOnly;document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.querySelectorAll(".page-view").forEach(s=>s.hidden=true);if(page==="overview"){$("#page-overview").hidden=false;loadAdminOverview();return}if(page==="questions"){$("#questionStudio").hidden=false;activate("manual");return}if(page==="review-publish"){$("#questionStudio").hidden=false;activate("review");return}if(page==="universal-review"){$("#page-universal-review").hidden=false;loadUniversalDashboard();return}if(page==="reports"){$("#page-reports").hidden=false;loadAdminReports();return}if(page==="admins"){$("#page-admins").hidden=false;loadAdminRoles();return}if(page==="subscription"){$("#page-subscription").hidden=false;loadPayments();return}if(page==="students"){$("#page-students").hidden=false;loadStudents();return}if(page==="institutions"){$("#page-institutions").hidden=false;loadInstitutions();return}if(page==="circulars"){$("#page-circulars").hidden=false;loadCirculars();return}if(page==="subjects"){$("#page-subjects").hidden=false;loadSubjects();loadChapterCatalog();return}if(page==="exams"){$("#page-exams").hidden=false;loadModelQuestionPicker();loadModelTests();return}if(page==="previous"){$("#page-previous").hidden=false;loadAdminPreviousQuestions();return}if(page==="notices"){$("#page-notices").hidden=false;loadNotices();return}const info=adminPages[page];if(info){$("#placeholderTitle").textContent=info[0];$("#placeholderDescription").textContent=info[1];$("#page-placeholder").hidden=false}}
+function showAdminPage(page){const reviewOnly=page==="review-publish"||page==="universal-review";$("#questionStudio").hidden=true;$("#questionStudio").classList.toggle("review-only-mode",reviewOnly);$("#questionStudioHeader").hidden=reviewOnly;$("#reviewOnlyHeader").hidden=page!=="review-publish";$("#questionStudio .shared-import-exam").hidden=reviewOnly;$("#questionStudioTabs").hidden=reviewOnly;document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.querySelectorAll(".page-view").forEach(s=>s.hidden=true);if(page==="overview"){$("#page-overview").hidden=false;loadAdminOverview();return}if(page==="questions"){$("#questionStudio").hidden=false;activate("manual");return}if(page==="review-publish"){$("#questionStudio").hidden=false;activate("review");return}if(page==="universal-review"){$("#page-universal-review").hidden=false;loadUniversalDashboard();return}if(page==="bangla-topic-review"){$("#page-bangla-topic-review").hidden=false;loadBanglaTopicReview();return}if(page==="reports"){$("#page-reports").hidden=false;loadAdminReports();return}if(page==="admins"){$("#page-admins").hidden=false;loadAdminRoles();return}if(page==="subscription"){$("#page-subscription").hidden=false;loadPayments();return}if(page==="students"){$("#page-students").hidden=false;loadStudents();return}if(page==="institutions"){$("#page-institutions").hidden=false;loadInstitutions();return}if(page==="circulars"){$("#page-circulars").hidden=false;loadCirculars();return}if(page==="subjects"){$("#page-subjects").hidden=false;loadSubjects();loadChapterCatalog();return}if(page==="exams"){$("#page-exams").hidden=false;loadModelQuestionPicker();loadModelTests();return}if(page==="previous"){$("#page-previous").hidden=false;loadAdminPreviousQuestions();return}if(page==="notices"){$("#page-notices").hidden=false;loadNotices();return}const info=adminPages[page];if(info){$("#placeholderTitle").textContent=info[0];$("#placeholderDescription").textContent=info[1];$("#page-placeholder").hidden=false}}
 document.querySelectorAll(".side-link").forEach(b=>b.addEventListener("click",()=>showAdminPage(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showAdminPage(b.dataset.go)));
 
