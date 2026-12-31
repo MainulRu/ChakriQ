@@ -53,3 +53,10 @@ A conservative exact-match pass was run against the 1,021 extracted PDF question
 
 The remaining English, general knowledge, mathematics, science, computer, mental ability, and other subject PDF contents still require page-level TOC extraction and validation. The PDFs are present in `pdf-input/`, but their chapter/topic outlines have not yet been independently verified; their catalog status must remain pending until that review is completed.
 
+
+## Manual review queue (2026-12-31)
+
+- `bangla-completed-review/manual-review-candidates.json` contains the 24 exact-question-text candidates with option/answer conflicts and the 4 source questions with multiple canonical candidates.
+- Each record includes the extracted source question and its canonical candidate record(s), including options, answer, explanation, and available exam history.
+- All 28 items remain `pending_human`. This file is a review aid only; it does not alter question records or authorize adding any candidate to `catalog.json`.
+- After manual verification, update the canonical mapping evidence first, then update only the matching catalog node's `questionMapping.questionIds`.
