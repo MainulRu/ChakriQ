@@ -663,3 +663,24 @@ html[data-theme="dark"] .cq-bcs-image{background:#152335}
 /* Lucide-style SVG icons for dashboard statistics. */
 .stats-grid .stat-icon svg{width:21px;height:21px;display:block;flex:0 0 auto;stroke:currentColor}
 @media(max-width:700px){.stats-grid .stat-icon svg{width:19px;height:19px}}
+
+/* Independent Bangla completed-review section; additive styles only. */
+.cq-bangla-review-section{margin-top:22px}
+.cq-bangla-review-status{margin:10px 0;color:var(--muted);font-size:13px}
+.cq-bangla-review-chapters{display:grid;gap:10px}
+.cq-review-chapter{border:1px solid var(--line);border-radius:13px;background:var(--card,#fff);overflow:hidden}
+.cq-review-chapter>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;cursor:pointer;font-weight:700;list-style:none}
+.cq-review-chapter>summary::-webkit-details-marker{display:none}
+.cq-review-chapter>summary small,.cq-review-topic small{color:var(--muted);font-size:11px;font-weight:600;white-space:nowrap}
+.cq-review-topic-list{display:grid;gap:7px;padding:0 10px 10px}
+.cq-review-topic{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.cq-review-topic span{font-size:13px}
+.cq-review-questions{margin-top:12px}
+.cq-review-back{border:0;border-radius:9px;padding:9px 12px;background:var(--navy);color:#fff;font:inherit;cursor:pointer}
+.cq-review-questions>h3{font-size:17px;margin:14px 0}
+.cq-review-privacy{display:flex;align-items:center;gap:8px;margin:10px 0 14px;font-size:13px}
+.cq-review-question{padding:14px;margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--card,#fff)}
+.cq-review-question h4{font-size:14px;line-height:1.7;margin:0 0 10px}
+.cq-review-options p,.cq-review-answer p{font-size:13px;line-height:1.7;margin:6px 0}
+.cq-review-answer{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+.cq-review-answer[hidden],.cq-review-questions[hidden],.cq-review-chapters[hidden],.cq-bangla-review-status[hidden]{display:none!important}
