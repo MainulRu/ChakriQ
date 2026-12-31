@@ -108,6 +108,23 @@ test("Published canonical MCQs expose only exam appearances explicitly published
   assert.equal(row.questionNumber, "62");
 });
 
+test("Published exam history removes duplicate occurrences of the same exam", () => {
+  const row = { examAppearances: [
+    { name: "12th BCS", year: "1991", stage: "প্রিলিমিনারি", categoryId: "bcs", questionNumber: "1" },
+    { name: "12th BCS", year: "1991", stage: "প্রিলিমিনারি", categoryId: "bcs", questionNumber: "15" },
+    { name: "10th BCS", year: "1989", stage: "প্রিলিমিনারি", categoryId: "bcs", questionNumber: "7" }
+  ] };
+  filterPublishedExamAppearances(row, [
+    { name: "12th BCS", year: "1991", stage: "প্রিলিমিনারি", categoryId: "bcs", questionNumber: "1" },
+    { name: "12th BCS", year: "1991", stage: "প্রিলিমিনারি", categoryId: "bcs", questionNumber: "15" },
+    { name: "10th BCS", year: "1989", stage: "প্রিলিমinary", categoryId: "bcs", questionNumber: "7" }
+  ]);
+  assert.equal(row.publishedExamAppearances.length, 2);
+  assert.equal(row.examAppearances.length, 2);
+  assert.deepEqual(row.publishedExamAppearances.map(item => item.name), ["12th BCS", "10th BCS"]);
+  assert.deepEqual(row.examAppearances.map(item => item.name), ["12th BCS", "10th BCS"]);
+});
+
 test("Published canonical MCQs can be explicitly published in multiple exams", () => {
   const row = {
     examAppearances: [
