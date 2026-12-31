@@ -10,7 +10,8 @@
   "notes": [
     "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.",
     "OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.",
-    "Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id."
+    "Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.",
+    "Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null."
   ],
   "questions": [
     {
@@ -74,7 +75,7 @@
       "answer_raw": "খ",
       "explanation_raw": "Kiwi, Emu ও Ostrich উড়তে পারে না; Eagle উড়তে পারে।",
       "question_text_raw": "নিচের কোন শব্দটি অন্যদের থেকে আলাদাঃ",
-      "source_page": null,
+      "source_page": 6,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৩. নিচের কোন শব্দটি অন্যদের থেকে আলাদাঃ\nক) Kiwi                           খ) Eagle\nগ) Emu                           ঘ) Ostrich\nউত্তর: খ\nব্যাখ্যা\n\nKiwi, Emu ও Ostrich উড়তে পারে না; Eagle উড়তে পারে।\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 6\n\n===== PAGE 7 =====\n৪৬তম বিসিএস",
       "id": "mecr_0003",
@@ -83,7 +84,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -124,7 +126,7 @@
       "answer_raw": "গ",
       "explanation_raw": "স্টেপলার কাজ করে স্টেপল (পিন) দিয়ে; YO কাজ করে সুতা দিয়ে।",
       "question_text_raw": "স্টেপলারের সাথে যেমন স্টেপল, সুচের সাথে তেমন-",
-      "source_page": null,
+      "source_page": 7,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৫. স্টেপলারের সাথে যেমন স্টেপল, সুচের সাথে তেমন-\nক) ছিদ্র              খ) কাপড়\nগ) সুতা            ঘ) সেলাই মেশিন\nউত্তর: গ\nব্যাখ্যা\n\nস্টেপলার কাজ করে স্টেপল (পিন) দিয়ে; YO কাজ করে সুতা দিয়ে।\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 7\n\n===== PAGE 8 =====\n৪৩তম বিসিএস",
       "id": "mecr_0005",
@@ -133,7 +135,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -173,7 +176,7 @@
       "answer_raw": "খ",
       "explanation_raw": "Conventional, Conservative ও Traditional তিনটির অর্থই\n\nপ্রথাগত বা রক্ষণশীল। Peculiar অর্থ অদ্ভুত, অস্বাভাবিক।",
       "question_text_raw": "নিচের শব্দগুলোর মধ্যে ৩টি সমগোত্রীয়। কোন শব্দটি আলাদা?",
-      "source_page": null,
+      "source_page": 8,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৭. নিচের শব্দগুলোর মধ্যে ৩টি সমগোত্রীয়। কোন শব্দটি আলাদা?\n\nক) Conventional      2) Peculiar\nগ) Conservative      ঘ) Traditional\nউত্তর: খ\nব্যাখ্যা\n\nConventional, Conservative ও Traditional তিনটির অর্থই\n\nপ্রথাগত বা রক্ষণশীল। Peculiar অর্থ অদ্ভুত, অস্বাভাবিক।\n\n৪৩তম বিসিএস",
       "id": "mecr_0007",
@@ -182,7 +185,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -198,7 +202,7 @@
       "answer_raw": "ক",
       "explanation_raw": "চাদ একটি উপগ্রহ। মঙ্গল ও পৃথিবী গ্রহ, প্লুটো বামন গ্রহ; তিনটিই সূর্যকে\nঘিরে ঘোরে।",
       "question_text_raw": "নিচের কোন শব্দটি ভিন্ন ধরনেরঃ",
-      "source_page": null,
+      "source_page": 8,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৮. নিচের কোন শব্দটি ভিন্ন ধরনেরঃ\nক) চাদ              খ) প্লুটো\nগ) মঙ্গল            ঘ) পৃথিবী\nউত্তর: ক\nব্যাখ্যা\n\nচাদ একটি উপগ্রহ। মঙ্গল ও পৃথিবী গ্রহ, প্লুটো বামন গ্রহ; তিনটিই সূর্যকে\nঘিরে ঘোরে।\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য য় ৪\n\n===== PAGE 9 =====\naxon বিশেষ বিসিএস\n». যদি ICE: COLDNESS হয়, তবে EARTH:?\n\nক) weight                      খ) jungle\nগ) sea                           q) Gravity",
       "id": "mecr_0008",
@@ -207,7 +211,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -247,7 +252,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "৩৯তম বিশেষ বিসিএস\n১১. নিচের উপমাটি পুর্ণকারী শব্দ কোনটি? Finger : Hand :\nLeaf:\nকট) Flower                      খ) Twig\nগ) Tree                         \") Branch",
       "question_text_raw": "ঘড়ি : কীট :: থার্মোমিটার : £",
-      "source_page": null,
+      "source_page": 9,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১০. ঘড়ি : কীট :: থার্মোমিটার : £\nক) ফারেনহাইট                    খ) তাপমাত্রা\nগ) চিকিওস৷                       ঘ) পারদ\nউত্তর: ঘ\nব্যাখ্যা\n৩৯তম বিশেষ বিসিএস",
       "id": "mecr_0010",
@@ -256,7 +261,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -270,7 +276,7 @@
       "answer_raw": "খ",
       "explanation_raw": "আঙুল (Finger) হাতের (Hand) অংশ; পাতা (Leaf) ছোট ভালের\n(Twig) অংশ। পাতা সরাসরি ছোট ভালেই লেগে থাকে, তাই Branch বা\nTree-4 চেয়ে Twig বেশি সঠিক।",
       "question_text_raw": "নিচের উপমাটি পুর্ণকারী শব্দ কোনটি? Finger : Hand : Leaf: কট) Flower",
-      "source_page": null,
+      "source_page": 9,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১১. নিচের উপমাটি পুর্ণকারী শব্দ কোনটি? Finger : Hand :\nLeaf:\nকট) Flower                      খ) Twig\nগ) Tree                         \") Branch\nউত্তর: খ\nব্যাখ্যা\n\nআঙুল (Finger) হাতের (Hand) অংশ; পাতা (Leaf) ছোট ভালের\n(Twig) অংশ। পাতা সরাসরি ছোট ভালেই লেগে থাকে, তাই Branch বা\nTree-4 চেয়ে Twig বেশি সঠিক।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 9\n\n===== PAGE 10 =====\n৩৮তম বিসিএস",
       "id": "mecr_0011",
@@ -279,7 +285,8 @@
         "has_explanation": true,
         "detected_option_count": 2,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -319,7 +326,7 @@
       "answer_raw": "খ",
       "explanation_raw": "টেলিফোনের সংকেত যায় তারের (Cable) মাধ্যমে; রেডিওর সংকেত যায়\nতার ছাড়া (Wireless) |",
       "question_text_raw": "Telephone : Cable :: Radio:?",
-      "source_page": null,
+      "source_page": 10,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "5. Telephone : Cable :: Radio:?\nক) Microphone       খ) Wireless\nগ) Electricity       x) Wire\nউত্তর: খ\nব্যাখ্যা\n\nটেলিফোনের সংকেত যায় তারের (Cable) মাধ্যমে; রেডিওর সংকেত যায়\nতার ছাড়া (Wireless) |\n\n৩৭তম বিসিএস",
       "id": "mecr_0013",
@@ -328,7 +335,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -343,7 +351,7 @@
       "answer_raw": "খ",
       "explanation_raw": "বিভা ও কিরণ সমার্থক (আলো)। সুবলিত অর্থ সুগঠিত; তাই দুটি সমার্থক।",
       "question_text_raw": "বিভা : কিরণ :: সুবলিত : 2 =) সুবিদিত",
-      "source_page": null,
+      "source_page": 10,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৪. বিভা : কিরণ :: সুবলিত : 2\n=) সুবিদিত             খ) সুগঠিত\nগ) সুবিনীত           ঘ) বিধিত\nউত্তর: খ\nব্যাখ্যা\n\nবিভা ও কিরণ সমার্থক (আলো)। সুবলিত অর্থ সুগঠিত; তাই দুটি সমার্থক।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 10\n\n===== PAGE 11 =====\n৩৫তম বিসিএস",
       "id": "mecr_0014",
@@ -352,7 +360,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -393,7 +402,7 @@
       "answer_raw": "খ",
       "explanation_raw": "প্রাণদ শব্দের একটি অর্থ জল। মহীজ (মহী = পৃথিবী, জ = জাত) মঙ্গল\nগ্রহের নাম; তাই উত্তর গ্রহ।",
       "question_text_raw": "প্রাণদ : জল :: মহীজ : ?",
-      "source_page": null,
+      "source_page": 11,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৬. প্রাণদ : জল :: মহীজ : ?\nক) Wea             খ) গ্রহ\nগ) নিঃসর্গ           ঘ) অশ্ব\nউত্তর: খ\nব্যাখ্যা\n\nপ্রাণদ শব্দের একটি অর্থ জল। মহীজ (মহী = পৃথিবী, জ = জাত) মঙ্গল\nগ্রহের নাম; তাই উত্তর গ্রহ।\n\n২৮তম বিসিএস",
       "id": "mecr_0016",
@@ -402,7 +411,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -417,7 +427,7 @@
       "answer_raw": "ক",
       "explanation_raw": "ভাঙা (Break) জিনিস ঠিক হয় মেরামতে (Repair); ক্ষত (Wound)\nঠিক হয় সেরে ওঠায় (Heal) | দুই জোড়াতেই ক্ষতি ও তার প্রতিকার,\nPaes | কোনো কোনো গাইভ বইয়ে উত্তর Plaster দেওয়া আছে, তবে\nPlaster একটি উপকরণ, প্রতিকারের ক্রিয়া নয়।",
       "question_text_raw": "oo. Break : Repair : : Wound:",
-      "source_page": null,
+      "source_page": 11,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "oo. Break : Repair : : Wound:\nক) Heal            খ) Hurt\nগ) Fix            \") Plaster\nউত্তর: ক\nব্যাখ্যা\n\nভাঙা (Break) জিনিস ঠিক হয় মেরামতে (Repair); ক্ষত (Wound)\nঠিক হয় সেরে ওঠায় (Heal) | দুই জোড়াতেই ক্ষতি ও তার প্রতিকার,\nPaes | কোনো কোনো গাইভ বইয়ে উত্তর Plaster দেওয়া আছে, তবে\nPlaster একটি উপকরণ, প্রতিকারের ক্রিয়া নয়।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 11\n\n===== PAGE 12 =====\n২৮তম বিসিএস",
       "id": "mecr_0017",
@@ -426,7 +436,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -467,7 +478,7 @@
       "answer_raw": "ক",
       "explanation_raw": "",
       "question_text_raw": "যদি P= 16 এবং TAP = 37 হয় তবে CUP = কতঃ",
-      "source_page": null,
+      "source_page": 12,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৯. যদি P= 16 এবং TAP = 37 হয় তবে CUP = কতঃ\n\nক) 40              খ) 38\nগ) 36            ঘ) 39\nউত্তর: ক\nব্যখ্যা\n\nঅক্ষরের মান = বর্ণমালায় তার ভ্রম | P= 16; TAP=20+1+16=\n371 তাই CUP =3+21+16=401\n\nঅনন্য একাডেমি - বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ       বিক্রয়ের জন্য নয় 12\n\n===== PAGE 13 =====\n৪৭তম বিসিএস",
       "id": "mecr_0019",
@@ -476,7 +487,8 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -566,7 +578,7 @@
       "answer_raw": "খ",
       "explanation_raw": "উপরের সংখ্যা ১, ৩, & প্রতিবার ২ করে বাড়ছে, তাই পরেরটি 9 | নিচের\n\nঅক্ষর A, 0, E একটি করে বাদ দিয়ে এগোচ্ছে, তাই পরেরটি 31 উত্তর 7/\nGl",
       "question_text_raw": "প্রশ্নবোধক চিহ্িত স্থানে কোনটি AACA? 1/A, 3/C, 5/E, ১ (চিত্র দেখুন) 1, wo u",
-      "source_page": null,
+      "source_page": 14,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "ব্যাখ্যা\n\nচ বাংলা ব্যঞ্জনবর্ণের ৬ষ্ঠ বর্ণ (ক খ গ ঘ ও চ) এবং G ইংরেজি বর্ণমালার\n৭ম অক্ষর: ৬ * 1 = ৪২। একইভাবে J ১০ম অক্ষর এবং ট ১১তম\nব্যঞ্জনবর্ণ: ১০ x ১১ _ ১১০।\n\nsecon বিসিএস\n২৩. প্রশ্নবোধক চিহ্িত স্থানে কোনটি AACA? 1/A, 3/C, 5/E, ১ (চিত্র\nদেখুন)\n\n1,\nwo\nu\n\nক) +              2) 7/G\nগ) 11/K          ঘ) 10/P\nউত্তর: খ\n\nব্যাখ্যা\nউপরের সংখ্যা ১, ৩, & প্রতিবার ২ করে বাড়ছে, তাই পরেরটি 9 | নিচের\n\nঅক্ষর A, 0, E একটি করে বাদ দিয়ে এগোচ্ছে, তাই পরেরটি 31 উত্তর 7/\nGl\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 14\n\n===== PAGE 15 =====\n৪৪তম বিসিএস",
       "id": "mecr_0023",
@@ -575,7 +587,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -616,7 +629,7 @@
       "answer_raw": "খ",
       "explanation_raw": "সংখ্যাগুলো অক্ষরের ক্রম: 16-5-1-3-5 = P-E-A-C-E | একইভাবে\n12-15-22-5 = L-O-V-E |",
       "question_text_raw": "165135 যদি Peace হয়, তবে 1215225 হবে-",
-      "source_page": null,
+      "source_page": 15,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "২৫. 165135 যদি Peace হয়, তবে 1215225 হবে-\nক) Lead                           খ) Love\nগ) Loop                          ঘ) Castle\nউত্তর: খ\nব্যাখ্যা\n\nসংখ্যাগুলো অক্ষরের ক্রম: 16-5-1-3-5 = P-E-A-C-E | একইভাবে\n12-15-22-5 = L-O-V-E |\n\n৪৩তম বিসিএস",
       "id": "mecr_0025",
@@ -625,7 +638,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -690,7 +704,7 @@
       "answer_raw": "গ",
       "explanation_raw": "জোড়াগুলো পালাক্রমে উল্টো ও সোজা: DC (উল্টো), DE (সোজা), FE\n(উল্টো), এরপর FG (সোজা), HG (উল্টো), HI (সোজা)।",
       "question_text_raw": "Sb. DC DE FE 22 HG HI সিরিজের প্রশ্নবোধক Seed স্থানে কোন বিকল্পটি বসবেঃ",
-      "source_page": null,
+      "source_page": 16,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "Sb. DC DE FE 22 HG HI সিরিজের প্রশ্নবোধক Seed স্থানে কোন\nবিকল্পটি বসবেঃ\nক) DE                         খ) ED\nগ) FG                         ঘ) GF\nউত্তর: গ\nব্যাখ্যা\n\nজোড়াগুলো পালাক্রমে উল্টো ও সোজা: DC (উল্টো), DE (সোজা), FE\n(উল্টো), এরপর FG (সোজা), HG (উল্টো), HI (সোজা)।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 16\n\n===== PAGE 17 =====\n৪২তম বিশেষ বিসিএস",
       "id": "mecr_0028",
@@ -699,7 +713,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -739,7 +754,7 @@
       "answer_raw": "খ",
       "explanation_raw": "ম-এর আগের বর্ণগুলো পিছন দিকে গুনলে: ভ (১), ব (২), ফ (৩), প (৪),\nন (৫)। তাই পঞ্চম বর্ণ ন।",
       "question_text_raw": "বাংলা ব্যঞ্জনবর্ণ- মালায় “ম” অক্ষরটির পূর্বের পঞ্চম অক্ষরটি কীঃ",
-      "source_page": null,
+      "source_page": 17,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৩০. বাংলা ব্যঞ্জনবর্ণ- মালায় “ম” অক্ষরটির পূর্বের পঞ্চম অক্ষরটি কীঃ\nক) ধি                     খ) নি\nগ) ‘oP                     ঘ) oy\nউত্তর: খ\nব্যাখ্যা\n\nম-এর আগের বর্ণগুলো পিছন দিকে গুনলে: ভ (১), ব (২), ফ (৩), প (৪),\nন (৫)। তাই পঞ্চম বর্ণ ন।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 17\n\n===== PAGE 18 =====\n৪০তম বিসিএস",
       "id": "mecr_0030",
@@ -748,7 +763,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -863,7 +879,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "১ম, OF ও ৫ম অক্ষর দুই ঘর পিছিয়েছে; ২য় ও ৪র্থ অক্ষর একই আছে:\nL>J, 030, YoW, A>A, L>J | তাই PRONE: ৮-াব, RR,\nO>M, NN, E>C = NRMNC |!",
       "question_text_raw": "If LOYAL is coded as ‘JOWAJ’, then PRONE is coded as-",
-      "source_page": null,
+      "source_page": 19,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৩৫. If LOYAL is coded as ‘JOWAJ’, then PRONE is\ncoded as-\nক) QRPNF                       খ) NRMND\nগ) ORNMG                      ঘ) NRMNC\nউত্তর: ঘ\nব্যাখ্যা\n\n১ম, OF ও ৫ম অক্ষর দুই ঘর পিছিয়েছে; ২য় ও ৪র্থ অক্ষর একই আছে:\nL>J, 030, YoW, A>A, L>J | তাই PRONE: ৮-াব, RR,\nO>M, NN, E>C = NRMNC |!\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 19\n\n===== PAGE 20 =====\n৩৬তম বিসিএস",
       "id": "mecr_0035",
@@ -872,7 +888,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -986,7 +1003,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "P-AF ছেলে 5-এর ভাই, অর্থাৎ S (এবং তার বোন R) ৮-এর মেয়ে । 3\nহলেন ৮-এর ভাই, তাই 0 হলেন চ-এর চাচা |",
       "question_text_raw": "৮ এবং Q দুই ভাই। ঢ এবং S দুই বোন। P এর ছেলে হলো S এর ভাই। তাহলে 3 হলো R এর-",
-      "source_page": null,
+      "source_page": 22,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৪১. ৮ এবং Q দুই ভাই। ঢ এবং S দুই বোন। P এর ছেলে হলো S এর\nভাই। তাহলে 3 হলো R এর-\n\nক) পুত্র              খ) ভাই\nগ) পিতা            ঘ) চাচা\nউত্তর: ঘ\nব্যাখ্যা\n\nP-AF ছেলে 5-এর ভাই, অর্থাৎ S (এবং তার বোন R) ৮-এর মেয়ে । 3\nহলেন ৮-এর ভাই, তাই 0 হলেন চ-এর চাচা |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 22\n\n===== PAGE 23 =====\n৪৩তম বিসিএস",
       "id": "mecr_0040",
@@ -995,7 +1012,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1036,7 +1054,7 @@
       "answer_raw": "ক",
       "explanation_raw": "ক হলেন গ-এর মা এবং খ হলেন ক-এর স্বামী, তাই খ হলেন গ-এর AAT | গ\nহলেন ও-এর স্ত্রী। স্ত্রীর বাবা মানে শ্বশুর; তাই খ হলেন ঙ-এর শ্বশুর |",
       "question_text_raw": "পাঁচজন ব্যক্তি ট্রেনে ভ্রমণ করেছেন। তারা হলেন ক, খ, গ, ঘ, ঙ। ক হলেন গ এর মা, গ আবার ঙ এর স্ত্রী। ঘ হলেন ক এর ভাই এবং খ হলেন ক এর স্বামী। ও এর সঙ্গে খ এর সম্পর্ক কীঃ",
-      "source_page": null,
+      "source_page": 23,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৪৩. পাঁচজন ব্যক্তি ট্রেনে ভ্রমণ করেছেন। তারা হলেন ক, খ, গ, ঘ, ঙ।\nক হলেন গ এর মা, গ আবার ঙ এর স্ত্রী। ঘ হলেন ক এর ভাই এবং\n\nখ হলেন ক এর স্বামী। ও এর সঙ্গে খ এর সম্পর্ক কীঃ\n\nক) শ্বশুর             খ) পিতা\nগ) চাচা             ঘ) ভাই\nউত্তর: ক\nব্যাখ্যা\n\nক হলেন গ-এর মা এবং খ হলেন ক-এর স্বামী, তাই খ হলেন গ-এর AAT | গ\nহলেন ও-এর স্ত্রী। স্ত্রীর বাবা মানে শ্বশুর; তাই খ হলেন ঙ-এর শ্বশুর |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 23\n\n===== PAGE 24 =====\n৩৪তম বিসিএস",
       "id": "mecr_0042",
@@ -1045,7 +1063,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1135,7 +1154,7 @@
       "answer_raw": "খ",
       "explanation_raw": "সব শব্দের প্রথম অক্ষর ৮, তাই দ্বিতীয় অক্ষর দেখে সাজাতে হবে: Pa\n(Pastel), Pe (Pebble), Po (Postal), Pr | ৮1-এর দুটি শাব্দে তৃতীয়\nঅক্ষর দেখলে Pra (Pragmatic) আগে, Pro (Protect) পরে। ক্রম:\n৩, ৫ ৪, ২, 51",
       "question_text_raw": "নিচের শব্দগুলো অভিধানে যে ক্রমে আছে সেভাবে সাজান; (১) Protect (২) Pragmatic (৩) Pastel (8) Postal (৫) Pebble",
-      "source_page": null,
+      "source_page": 26,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৪৭. নিচের শব্দগুলো অভিধানে যে ক্রমে আছে সেভাবে সাজান; (১)\nProtect (২) Pragmatic (৩) Pastel (8) Postal (৫)\nPebble\n\nক) ৪৩৫২১           খ) ৩৫৪২১\nগ) ৩৪৫১২          ঘ) ৪৩৫১২\nউত্তর: খ\nব্যাখ্যা\n\nসব শব্দের প্রথম অক্ষর ৮, তাই দ্বিতীয় অক্ষর দেখে সাজাতে হবে: Pa\n(Pastel), Pe (Pebble), Po (Postal), Pr | ৮1-এর দুটি শাব্দে তৃতীয়\nঅক্ষর দেখলে Pra (Pragmatic) আগে, Pro (Protect) পরে। ক্রম:\n৩, ৫ ৪, ২, 51\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 26\n\n===== PAGE 27 =====\n৪৬তম বিসিএস",
       "id": "mecr_0046",
@@ -1144,7 +1163,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1181,7 +1201,7 @@
       "answer_raw": "খ",
       "explanation_raw": "দ্বিতীয় বর্ণ দেখে সাজালে: নিদ (দ), নিম্ন (ম), নির (র), নিস (স)। “নির'-এর\nদুটি শব্দে নিরাময় আগে, নিরাসক্ত পরে (ম আগে, স ACA) | এভাবে\nসাজানো আছে খ অপশনে |",
       "question_text_raw": "নিম্ের কোন গুচ্ছের শব্দগুলো বর্ণনানুক্রমিকভাবে সাজানো রয়েছেঃ",
-      "source_page": null,
+      "source_page": 27,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৪৯. নিম্ের কোন গুচ্ছের শব্দগুলো বর্ণনানুক্রমিকভাবে সাজানো\nরয়েছেঃ\nগ) নিষ্ক্রিয়, নিসর্গ, নিম্বোক্ত, নিদর্শন, নিরাসক্ত, নিরাময়\nঘ) নিদর্শন, নিরাসক্ত, নিষ্ক্রিয়, নিসর্গ, নিম্নোক্ত, নিরাময়\n\nউত্তর: খ\n\nব্যাখ্যা\n\nদ্বিতীয় বর্ণ দেখে সাজালে: নিদ (দ), নিম্ন (ম), নির (র), নিস (স)। “নির'-এর\nদুটি শব্দে নিরাময় আগে, নিরাসক্ত পরে (ম আগে, স ACA) | এভাবে\nসাজানো আছে খ অপশনে |\n\naxon বিশেষ বিসিএস\n৫০. কোনটি শুদ্ধ নয়ঃ\nক) যন্ত্রনা             খ) শুদ্র\nগ) সহযোগিতা         ঘ) স্বতঃস্ফুর্ত",
       "id": "mecr_0048",
@@ -1190,7 +1210,8 @@
         "has_explanation": true,
         "detected_option_count": 2,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1206,7 +1227,7 @@
       "answer_raw": "ক",
       "explanation_raw": "শুদ্ধ বানান TAA (ণ-ত্ব বিধান অনুযায়ী র-এর পরে ৭)। বাকি তিনটি শুদ্ধ।",
       "question_text_raw": "কোনটি শুদ্ধ নয়ঃ",
-      "source_page": null,
+      "source_page": 27,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "ব্যাখ্যা\n\nদ্বিতীয় বর্ণ দেখে সাজালে: নিদ (দ), নিম্ন (ম), নির (র), নিস (স)। “নির'-এর\nদুটি শব্দে নিরাময় আগে, নিরাসক্ত পরে (ম আগে, স ACA) | এভাবে\nসাজানো আছে খ অপশনে |\n\naxon বিশেষ বিসিএস\n৫০. কোনটি শুদ্ধ নয়ঃ\nক) যন্ত্রনা             খ) শুদ্র\nগ) সহযোগিতা         ঘ) স্বতঃস্ফুর্ত\nউত্তর:ক\nব্যাখ্যা\n\nশুদ্ধ বানান TAA (ণ-ত্ব বিধান অনুযায়ী র-এর পরে ৭)। বাকি তিনটি শুদ্ধ।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 27\n\n===== PAGE 28 =====\n৪১তম বিসিএস",
       "id": "mecr_0049",
@@ -1215,7 +1236,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1256,7 +1278,7 @@
       "answer_raw": "খ",
       "explanation_raw": "সঠিক বানান Encyclopedia; অর্থ বিশ্বকোষ |",
       "question_text_raw": "কোন বানানটি Wa?",
-      "source_page": null,
+      "source_page": 28,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৫২. কোন বানানটি Wa?\nক) Incyclopedia       খ) Encyclopedia\nগ) Enciclopadia      ঘ) Encyclopedea\nউত্তর: খ\n\nব্যাখ্যা\nসঠিক বানান Encyclopedia; অর্থ বিশ্বকোষ |\n\n৪০তম বিসিএস",
       "id": "mecr_0051",
@@ -1265,7 +1287,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1281,7 +1304,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "অন্য গুচ্ছগুলোতে ভুল আছে: ক-তে TAA শুদ্ধ অহোরাত্র) ও\n'অদ্যপি' (শুদ্ধ অদ্যাপি), খ-তে “কল্যান (শুদ্ধ কল্যাণ), গ-তে aw’ (শুদ্ধ\nগৃহস্থ) ও ইদানিং (শুদ্ধ ইদানীং)।",
       "question_text_raw": "CO. কোন শব্দগুচ্ছ শুদ্ধঃ",
-      "source_page": null,
+      "source_page": 28,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "CO. কোন শব্দগুচ্ছ শুদ্ধঃ\nক) আয়ভ্তাধীন, অহোরাত্রি, অদ্যপি\nখ) গড্ডালিকা, চিন্ময়, কল্যান\nগ) JES, গণনা, ইদানিং\nঘ) আবশ্যক, মিথস্্িয়া, গীতালি\nউত্তর: ঘ\n\nব্যাখ্যা\nঅন্য গুচ্ছগুলোতে ভুল আছে: ক-তে TAA শুদ্ধ অহোরাত্র) ও\n'অদ্যপি' (শুদ্ধ অদ্যাপি), খ-তে “কল্যান (শুদ্ধ কল্যাণ), গ-তে aw’ (শুদ্ধ\nগৃহস্থ) ও ইদানিং (শুদ্ধ ইদানীং)।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 28\n\n===== PAGE 29 =====\n৪০তম বিসিএস",
       "id": "mecr_0052",
@@ -1290,7 +1313,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1331,7 +1355,7 @@
       "answer_raw": "ক",
       "explanation_raw": "অধঃ + গতি = অধোগতি (বিসর্গ সন্ধিতে বিসর্গের জায়গায় ও-কার হয়)।",
       "question_text_raw": "শুদ্ধ বানান কোনটিঃ",
-      "source_page": null,
+      "source_page": 29,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৫৫. শুদ্ধ বানান কোনটিঃ\nক) অধোগতি            খ) অধঃগতি\nগ) অধগতি           ঘ) অধোঃগতি\nউত্তর: ক\nব্যাখ্যা\n\nঅধঃ + গতি = অধোগতি (বিসর্গ সন্ধিতে বিসর্গের জায়গায় ও-কার হয়)।\n\n৩৯তম বিশেষ বিসিএস",
       "id": "mecr_0054",
@@ -1340,7 +1364,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1354,7 +1379,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "সঠিক বানান Lieutenant | মনে রাখার কৌশল: Lie + 0. + ten +\n\nant |",
       "question_text_raw": "লেফটেন্যান্ট জেনারেল শব্দের সঠিক ইংরেজি বানান কোনটি?",
-      "source_page": null,
+      "source_page": 29,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৫৬. লেফটেন্যান্ট জেনারেল শব্দের সঠিক ইংরেজি বানান কোনটি?\nক) Lieaftenant                 2) Leaftenant\n}) Leiftenant                   ঘ) Lieutenant\nউত্তর: ঘ\n\nব্যাখ্যা\nসঠিক বানান Lieutenant | মনে রাখার কৌশল: Lie + 0. + ten +\n\nant |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 29\n\n===== PAGE 30 =====\n৩৮তম বিসিএস",
       "id": "mecr_0055",
@@ -1363,7 +1388,8 @@
         "has_explanation": true,
         "detected_option_count": 2,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1402,7 +1428,7 @@
       "answer_raw": "F",
       "explanation_raw": "সঠিক বানান Achievement (achieve + ment; 1-এর পরে e) |",
       "question_text_raw": "কোন বানানটি wa? =) Achievment 2) Acheivment",
-      "source_page": null,
+      "source_page": 30,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৫৮. কোন বানানটি wa?\n=) Achievment       2) Acheivment\nগ) Achievement      ঘ) Acheivement\nউত্তর: F\n\nব্যাখ্যা\nসঠিক বানান Achievement (achieve + ment; 1-এর পরে e) |\n\n৩৬তম বিসিএস",
       "id": "mecr_0057",
@@ -1411,7 +1437,8 @@
         "has_explanation": true,
         "detected_option_count": 2,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1427,7 +1454,7 @@
       "answer_raw": "গ",
       "explanation_raw": "শুদ্ধ বানান “কুসংস্কার” ক + সংস্কার)।",
       "question_text_raw": "সঠিক বানান কোনটি;",
-      "source_page": null,
+      "source_page": 30,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৫৯. সঠিক বানান কোনটি;\nক) কুসংস্কার           খ) কুসংকার\nগ) কুসংস্কার          ঘ) কুশংক্কার\nউত্তর: গ\nব্যাখ্যা\n\nশুদ্ধ বানান “কুসংস্কার” ক + সংস্কার)।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 30\n\n===== PAGE 31 =====\n৩৫তম বিসিএস",
       "id": "mecr_0058",
@@ -1436,7 +1463,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1477,7 +1505,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "শুদ্ধ বানান GVA (প্রথমে শ্ব, পরে শু)।",
       "question_text_raw": "কোনটি শুদ্ধ বানান?",
-      "source_page": null,
+      "source_page": 31,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৬১. কোনটি শুদ্ধ বানান?\nক) স্বশুর              খ) শ্বসুর\nগ) শশুর            ঘ) শ্বশুর\nউত্তর: ঘ\nব্যাখ্যা\n\nশুদ্ধ বানান GVA (প্রথমে শ্ব, পরে শু)।\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 31\n\n===== PAGE 32 =====\nটপিক ২.২ * ৯টি প্রশ্ন\n\nশব্দার্থ, সমার্থক শব্দ ও বাক্য পুরণ\n৩১তম-৪০তম       ৪১তম-৫&০তম\n\na          রে\n\noft               Mig\n\n৪৭তম বিসিএস",
       "id": "mecr_0060",
@@ -1486,7 +1514,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1527,7 +1556,7 @@
       "answer_raw": "গ",
       "explanation_raw": "Ubiquitous অর্থ সর্বত্র বিদ্যমান; সমার্থক Widespread | Scarce ও\nLimited এর বিপরীত অর্থের।",
       "question_text_raw": "‘Ubiquitous’ সমার্থক শব্দ কোনটি চিহ্নিত করুন।",
-      "source_page": null,
+      "source_page": 32,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৬৩. ‘Ubiquitous’ সমার্থক শব্দ কোনটি চিহ্নিত করুন।\nক) Scarce                   খ) Abundant\nগ) Widespread             ঘ) Limited\nউত্তর: গ\nব্যাখ্যা\n\nUbiquitous অর্থ সর্বত্র বিদ্যমান; সমার্থক Widespread | Scarce ও\nLimited এর বিপরীত অর্থের।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 32\n\n===== PAGE 33 =====\n৪৫তম বিসিএস",
       "id": "mecr_0062",
@@ -1536,7 +1565,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1576,7 +1606,7 @@
       "answer_raw": "গ",
       "explanation_raw": "কারণ জানতে চাইলে Why (কেন) দিয়ে প্রশ্ন করা হয়। How = কীভাবে,\nWhat = 1, Who = কে।",
       "question_text_raw": "কোনো কিছুর কারণ জানতে হলে আমরা ইংরেজিতে যে প্রশ্ন করি তা সাধারণত কোন শব্দটি দিয়ে শুরু হয়ঃ কট) how",
-      "source_page": null,
+      "source_page": 33,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৬৫. কোনো কিছুর কারণ জানতে হলে আমরা ইংরেজিতে যে প্রশ্ন করি\nতা সাধারণত কোন শব্দটি দিয়ে শুরু হয়ঃ\nকট) how             খ) what\nগ) why           ঘ) who\nউত্তর: গ\nব্যাখ্যা\n\nকারণ জানতে চাইলে Why (কেন) দিয়ে প্রশ্ন করা হয়। How = কীভাবে,\nWhat = 1, Who = কে।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 33\n\n===== PAGE 34 =====\n৪২তম বিশেষ বিসিএস",
       "id": "mecr_0064",
@@ -1585,7 +1615,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1626,7 +1657,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "Notification-44 প্রশাসনিক পরিভাষ৷ প্রজ্ঞাপন” | বিজ্ঞপ্তি = Notice,\nবিজ্ঞাপন = Advertisement |",
       "question_text_raw": "‘Notification-44 বাংলা পরিভাষা কোনটি?",
-      "source_page": null,
+      "source_page": 34,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৬৭. ‘Notification-44 বাংলা পরিভাষা কোনটি?\nক) বিজ্ঞাপন                   খ) বিজ্ঞপ্তি\nগ) বিজ্ঞপ্তি ফলক               ঘ) প্রজ্ঞাপন\nউত্তর: ঘ\nব্যাখ্যা\n\nNotification-44 প্রশাসনিক পরিভাষ৷ প্রজ্ঞাপন” | বিজ্ঞপ্তি = Notice,\nবিজ্ঞাপন = Advertisement |\n\n৩৮তম বিসিএস",
       "id": "mecr_0066",
@@ -1635,7 +1666,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1651,7 +1683,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "BIS অর্থ আকাশ (আরেক অর্থ AA) | আকাশের অন্য প্রতিশব্দ: গগন,\nনভ, ব্যোম।",
       "question_text_raw": "vb. অন্বর এর প্রতিশব্দ কোনটি?",
-      "source_page": null,
+      "source_page": 34,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "vb. অন্বর এর প্রতিশব্দ কোনটি?\nক) পৃথিবী             খ) জল\nগ) সমুদ্র            ঘ) আকাশ\nউত্তর: ঘ\nব্যাখ্যা\n\nBIS অর্থ আকাশ (আরেক অর্থ AA) | আকাশের অন্য প্রতিশব্দ: গগন,\nনভ, ব্যোম।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 34\n\n===== PAGE 35 =====\n৩৮তম বিসিএস",
       "id": "mecr_0067",
@@ -1660,7 +1692,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1698,7 +1731,7 @@
       "answer_raw": "খ",
       "explanation_raw": "Tenuous অর্থ পাতলা, সরু, দুর্বল; সমার্থক Thin |",
       "question_text_raw": "Find out the correct synonym of ‘TENUOUS-",
-      "source_page": null,
+      "source_page": 35,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৭০. Find out the correct synonym of ‘TENUOUS-\n\nক) Vital            খ) Thin\n\\) Careful         ঘ) Dangerous\nউত্তর: খ\nব্যাখ্যা\n\nTenuous অর্থ পাতলা, সরু, দুর্বল; সমার্থক Thin |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 35\n\n===== PAGE 36 =====\nঅধ্যায় ৩\n\nসমস্যা সমাধান ও সংখ্যাগত ক্ষমতা\n\n€&টি টপিক * ১০০টি প্রশ্ন\n\nকোন টপিক থেকে কত প্রশ্ন\n\nসংখ্যাগত ক্ষমত৷ (হিসাব, শতকরা, ভগ্মাংশ,\n\nগাণিতিক সমস্যা) লিল             জজ      ৩৯\nসংখ্যা-ধারা ও চিত্রে সংখ্যা বসানো             a                 ৩\nদিন, তারিখ ও ঘড়ি                    =               ১৪\nদিক ও দুরত্ব নির্ণয়               =            ১০\nসমস্যা সমাধান, যুক্তি ও পরিস্থিতি বিচার ভর           ১৪\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ\n\nবিক্রয়ের জন্য নয় 36\n\n===== PAGE 37 =====\nটপিক ৩.১ * ৩৯টি প্রশ্ন\nসংখ্যাগত ক্ষমতা (হিসাব, শতকরা, ভগ্নাংশ,\nগাণিতিক সমস্যা)\n\n৩১তম-৪০তম            ৪১তম-৫০তম\nরর                  হর\n১৬টি                     ২৩টি\n\n৫০তম বিসিএস",
       "id": "mecr_0069",
@@ -1707,7 +1740,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1748,7 +1782,7 @@
       "answer_raw": "গ",
       "explanation_raw": "পদগুলো 3/1, 3/2, 3/4, 3/8, 3/16, 3/32, 3/64; হর প্রতিবার দ্বিগুণ\n(29 থেকে 26) | মোট ৭টি পদ।",
       "question_text_raw": "3+3/2 + 3/4 +... 3/64 ধারাটিতে মোট কতটি পদ আছে?",
-      "source_page": null,
+      "source_page": 37,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৭২. 3+3/2 + 3/4 +... 3/64 ধারাটিতে মোট কতটি পদ আছে?\nক) 5                           খ) 6\nগ) ও                           ঘ) 8\nউত্তর: গ\nব্যাখ্যা\n\nপদগুলো 3/1, 3/2, 3/4, 3/8, 3/16, 3/32, 3/64; হর প্রতিবার দ্বিগুণ\n(29 থেকে 26) | মোট ৭টি পদ।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 37\n\n===== PAGE 38 =====\ncous বিসিএস\n৭৩. O.@ X 0.0@ * 0.00G =?\n\nক) ০.১২৫           খ) ০০১২৫\nগ) ০.০০১২৫        ঘ) ০.০০০১২৫",
       "id": "mecr_0071",
@@ -1757,7 +1791,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -1798,7 +1833,7 @@
       "answer_raw": "গ",
       "explanation_raw": "ব্যক্তি চলন্ত ট্রেনে আছেন, তাই গুলির সাথে ট্রেনের বেগও যোগ হবে: ২০০\n+১০০ = ৩০০ ফুট/সেকেন্ড। ৩০০ ফুট যেতে সময় = ৩০০ + ৩০০ -১\nCPS |",
       "question_text_raw": "একটি ট্রেন প্রতি সেকেন্ডে ১০০ ফুট বেগে চলছে। এক ব্যক্তির বন্দুকের গুলির বেগ সেকেন্ডে ২০০ ফুট | SH ব্যক্তি চলন্ত ট্রেনের ৩০০ ফুট সামনে AGO BS লক্ষ্য করে গুলি ছুড়লে কত সেকেন্ড পর Ol SSC আঘাত PAC?",
-      "source_page": null,
+      "source_page": 38,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৭৪. একটি ট্রেন প্রতি সেকেন্ডে ১০০ ফুট বেগে চলছে। এক ব্যক্তির\nবন্দুকের গুলির বেগ সেকেন্ডে ২০০ ফুট | SH ব্যক্তি চলন্ত\nট্রেনের ৩০০ ফুট সামনে AGO BS লক্ষ্য করে গুলি ছুড়লে কত\n\nসেকেন্ড পর Ol SSC আঘাত PAC?\nক) ৩              খ) ১.৫\nগ) ১            ঘ) ০.৫\nউত্তর: গ\nব্যাখ্যা\n\nব্যক্তি চলন্ত ট্রেনে আছেন, তাই গুলির সাথে ট্রেনের বেগও যোগ হবে: ২০০\n+১০০ = ৩০০ ফুট/সেকেন্ড। ৩০০ ফুট যেতে সময় = ৩০০ + ৩০০ -১\nCPS |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 38\n\n===== PAGE 39 =====\n৪৯তম বিশেষ (শিক্ষা) বিসিএস",
       "id": "mecr_0073",
@@ -1807,7 +1842,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -1848,7 +1884,7 @@
       "answer_raw": "ক",
       "explanation_raw": "দুটি সমান্তরাল বলের লব্ধি এমন বিন্দুতে কাজ করে, যেখানে দুই পাশের\n(ওজন x দুরত্ব) সমান: ৬ x AC= ৪ x 0.1 AC= ৬ মিটার হলে ৬ * ৬\n_ ৪ * BC, তাই BC - ৯ মিটার।",
       "question_text_raw": "নিচের চিত্রে BC এর মান কতঃ A বিন্দুতে ৬ কেজি ও 9 বিন্দুতে ৪ কেজি ওজন; লব্ধি C বিন্দুতে; AC = ৬ মিটার",
-      "source_page": null,
+      "source_page": 39,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৭৬. নিচের চিত্রে BC এর মান কতঃ\n\nA বিন্দুতে ৬ কেজি ও 9 বিন্দুতে ৪ কেজি ওজন; লব্ধি C বিন্দুতে; AC = ৬ মিটার\n\nক) 9 মিটার          খ) 6 মিটার\nগ) 4 মিটার          ঘ) 3 মিটার\nউত্তর:ক\nব্যাখ্যা\n\nদুটি সমান্তরাল বলের লব্ধি এমন বিন্দুতে কাজ করে, যেখানে দুই পাশের\n(ওজন x দুরত্ব) সমান: ৬ x AC= ৪ x 0.1 AC= ৬ মিটার হলে ৬ * ৬\n_ ৪ * BC, তাই BC - ৯ মিটার।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 39\n\n===== PAGE 40 =====\n৪৮তম বিশেষ (স্বাস্থ্য) বিসিএস",
       "id": "mecr_0075",
@@ -1857,7 +1893,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1898,7 +1935,7 @@
       "answer_raw": "ক",
       "explanation_raw": "0.6 = 6/9 = 2/3 এবং 0.9 = 9/9 = 1 | তাই ভাগফল = 2/3 +1 = 2/3=\n0.6 |",
       "question_text_raw": "0.6 কে 0.9 দ্বারা ভাগ করলে, নিচের কোনটি সঠিক?",
-      "source_page": null,
+      "source_page": 40,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৭৮. 0.6 কে 0.9 দ্বারা ভাগ করলে, নিচের কোনটি সঠিক?\nক) 0.6             খ) 0.9\nগ) 0.23                  ঘ) 0.3\nউত্তর:ক\nব্যাখ্যা\n\n0.6 = 6/9 = 2/3 এবং 0.9 = 9/9 = 1 | তাই ভাগফল = 2/3 +1 = 2/3=\n0.6 |\n\n৪৭তম বিসিএস",
       "id": "mecr_0077",
@@ -1907,7 +1944,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1923,7 +1961,7 @@
       "answer_raw": "গ",
       "explanation_raw": "৪ জন ৪ দিনে ৪টি, অর্থাৎ ১ জন ৪ দিনে ১টি মাদুর বানায়। ৮ দিনে ১ জন\nবানাবে ২টি; তাই ৮ জন বানাবে ৮ * R= ১৬টি। (লোক দ্বিগুণ ও সময়\nদ্বিগুণ হলে কাজ চার গুণ |)",
       "question_text_raw": "4 জন তাতী 4 দিনে 4টি মাদুর তৈরি করতে ACA | একই হারে 8 জন Stel 8 দিনে কতটি মাদুর তৈরি করতে পারবেঃ",
-      "source_page": null,
+      "source_page": 40,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৭৯. 4 জন তাতী 4 দিনে 4টি মাদুর তৈরি করতে ACA | একই হারে 8\nজন Stel 8 দিনে কতটি মাদুর তৈরি করতে পারবেঃ\n\nক) ৪টি             খ) 12টি\nগ) 16টি           ঘ) 20টি\nউত্তর: গ\nব্যাখ্যা\n\n৪ জন ৪ দিনে ৪টি, অর্থাৎ ১ জন ৪ দিনে ১টি মাদুর বানায়। ৮ দিনে ১ জন\nবানাবে ২টি; তাই ৮ জন বানাবে ৮ * R= ১৬টি। (লোক দ্বিগুণ ও সময়\nদ্বিগুণ হলে কাজ চার গুণ |)\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 40\n\n===== PAGE 41 =====\n৮০.\n\n৪৬তম বিসিএস",
       "id": "mecr_0078",
@@ -1932,7 +1970,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -1998,7 +2037,7 @@
       "answer_raw": "গ",
       "explanation_raw": "১/৫ সেকেন্ডে ২০ ফুট, তাই ১ সেকেন্ডে ২০ x ৫ = ১০০ ফুট। ৩ সেকেন্ডে\n১০০ * © = 900 ফুট।",
       "question_text_raw": "একটি ট্রেন ১/৫ সেকেন্ডে চলে ২০ ফুট। একই দ্রততায় ট্রেনটি ৩ সেকেন্ডে কত ফুট চলবেঃ",
-      "source_page": null,
+      "source_page": 42,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৮৪. একটি ট্রেন ১/৫ সেকেন্ডে চলে ২০ ফুট। একই দ্রততায় ট্রেনটি ৩\nসেকেন্ডে কত ফুট চলবেঃ\nক) ১০০ ফুট          খ) ১১০ ফুট\nগ) ৩০০ ফুট         ঘ) কোনোটিই নয়\nউত্তর: গ\nব্যাখ্যা\n\n১/৫ সেকেন্ডে ২০ ফুট, তাই ১ সেকেন্ডে ২০ x ৫ = ১০০ ফুট। ৩ সেকেন্ডে\n১০০ * © = 900 ফুট।\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 42\n\n===== PAGE 43 =====\n৪৫তম বিসিএস",
       "id": "mecr_0081",
@@ -2007,7 +2046,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2048,7 +2088,7 @@
       "answer_raw": "ক",
       "explanation_raw": "আন্ডারগ্রাজুয়েট 80%, বাকি ৬০%। এর অর্ধেক (৩০০) গ্রাজুয়েট, বাকি\n৩০% পোস্ট গ্রাজুয়েট = ১৮০ জন। | ACIDS ৩০%, তাই ১৮০ জন।",
       "question_text_raw": "একটি প্রতিষ্ঠানের 80% কর্মচারী আন্ডারগ্রাজুয়েট, অবশিষ্ট কর্মচারীদের ৫০% গ্রাজুয়েট এবং অবশিষ্ট ১৮০ জন পোস্টগ্রাজুয়েট। প্রতিষ্ঠানটির কতজন কর্মচারী গ্রাজুয়েটঃ",
-      "source_page": null,
+      "source_page": 43,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৮৭. একটি প্রতিষ্ঠানের 80% কর্মচারী আন্ডারগ্রাজুয়েট, অবশিষ্ট\nকর্মচারীদের ৫০% গ্রাজুয়েট এবং অবশিষ্ট ১৮০ জন\nপোস্টগ্রাজুয়েট। প্রতিষ্ঠানটির কতজন কর্মচারী গ্রাজুয়েটঃ\nক) ১৮০            খ) ২৪০\nগ) ৩০০           ঘ) ৩৬০\nউত্তর:ক\nব্যাখ্যা\n\nআন্ডারগ্রাজুয়েট 80%, বাকি ৬০%। এর অর্ধেক (৩০০) গ্রাজুয়েট, বাকি\n৩০% পোস্ট গ্রাজুয়েট = ১৮০ জন। | ACIDS ৩০%, তাই ১৮০ জন।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 43\n\n===== PAGE 44 =====\n৪৩তম বিসিএস",
       "id": "mecr_0083",
@@ -2057,7 +2097,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2098,7 +2139,7 @@
       "answer_raw": "ক",
       "explanation_raw": "208 = ৪০০ এবং ২১২_ ৪৪১, তাই ১ থেকে ৪৪০-এর মধ্যে বর্গসংখ্যা\noft | ABI = 80/880 = ১/২২।",
       "question_text_raw": "১ থেকে ৪৪০ পর্যন্ত সংখ্যাগুলোর একটি দৈবচয়ন পদ্ধতিতে নেওয়া হলে সংখ্যাটি বর্গসংখ্যা হওয়ার সম্তাবনা-",
-      "source_page": null,
+      "source_page": 44,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৮৯. ১ থেকে ৪৪০ পর্যন্ত সংখ্যাগুলোর একটি দৈবচয়ন পদ্ধতিতে\nনেওয়া হলে সংখ্যাটি বর্গসংখ্যা হওয়ার সম্তাবনা-\n\nক) ১/২২            খ) ১/৬৪\nগ) ১/৬০          ঘ) ২/৬৫\nউত্তর:ক\nব্যাখ্যা\n\n208 = ৪০০ এবং ২১২_ ৪৪১, তাই ১ থেকে ৪৪০-এর মধ্যে বর্গসংখ্যা\noft | ABI = 80/880 = ১/২২।\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ         বিক্রয়ের জন্য নয় 44\n\n===== PAGE 45 =====\n৪১তম বিসিএস",
       "id": "mecr_0085",
@@ -2107,7 +2148,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2148,7 +2190,7 @@
       "answer_raw": "গ",
       "explanation_raw": "১১ X ৩.৩৩ = 0,90; ০,৩৩৩ X ৭.১ নদ ২৩৬।",
       "question_text_raw": ",১ ৮ ৩,৩৩ X 94,9 =?",
-      "source_page": null,
+      "source_page": 45,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৯১. ,১ ৮ ৩,৩৩ X 94,9 =?\nক) ০১৫                   খ) &.১৮\nগ) ২৩৬                   ঘ) ১.৯৮\nউত্তর: গ\nব্যাখ্যা\n১১ X ৩.৩৩ = 0,90; ০,৩৩৩ X ৭.১ নদ ২৩৬।\n৪১তম বিসিএস",
       "id": "mecr_0087",
@@ -2157,7 +2199,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2173,7 +2216,7 @@
       "answer_raw": "গ",
       "explanation_raw": "বেতন ১০০ হলে ৫০% কমে ৯৫; এরপর ৯৫-এর ৫% (8.9) বেড়ে\n৯৯.৭৫। মোট কমল ১০০ — ৯৯.৭৫ = 0.26% |",
       "question_text_raw": "একজন ব্যক্তির বেতন ৫০ কমেছে। কিন্তু এক বছর পর তা আবার ৫% বেড়েছে | মোটের উপর তার বেতন শতকরা কত বৃদ্ধি বা হ্রাস পেয়েছেঃ",
-      "source_page": null,
+      "source_page": 45,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৯২. একজন ব্যক্তির বেতন ৫০ কমেছে। কিন্তু এক বছর পর তা\nআবার ৫% বেড়েছে | মোটের উপর তার বেতন শতকরা কত বৃদ্ধি\nবা হ্রাস পেয়েছেঃ\n\nক) ০.৫% বেড়েছে       খ) 0.26% বেড়েছে\nগ) ০.২৫% কমেছে      ঘ) ০.৫% কমেছে\nউত্তর: গ\nব্যাখ্যা\n\nবেতন ১০০ হলে ৫০% কমে ৯৫; এরপর ৯৫-এর ৫% (8.9) বেড়ে\n৯৯.৭৫। মোট কমল ১০০ — ৯৯.৭৫ = 0.26% |\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 45\n\n===== PAGE 46 =====\n৪১তম বিসিএস",
       "id": "mecr_0088",
@@ -2182,7 +2225,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2223,7 +2267,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "OX ১% ১5 ১; দশমিকের পরের ঘর মোট ১+ ২+ ৩ 5 ৬টি। তাই .\n\n000008 |",
       "question_text_raw": ".9X,0$xX.00$=?",
-      "source_page": null,
+      "source_page": 46,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৯৪. .9X,0$xX.00$=?\nক) 9.0005          খ) ১০০০১\nগ) ০০০০১         ঘ) .00000%\nউত্তর: ঘ\nব্যাখ্যা\n\nOX ১% ১5 ১; দশমিকের পরের ঘর মোট ১+ ২+ ৩ 5 ৬টি। তাই .\n\n000008 |\n\n৩৯তম বিশেষ বিসিএস",
       "id": "mecr_0090",
@@ -2232,7 +2276,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2248,7 +2293,7 @@
       "answer_raw": "ক",
       "explanation_raw": "৪ * ২* b= ৬৪; দশমিকের পরের ঘর মোট ১+ ২+ ২- &টি। তাই\n\n০.০০০৬৪।",
       "question_text_raw": "SC. 0.8 X ০,০২% 0,0b =?",
-      "source_page": null,
+      "source_page": 46,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "SC. 0.8 X ০,০২% 0,0b =?\nক) 0.0008         খ) &.80000\nগ) 0.68000        ঘ) ০.০৬৪০০\nউত্তর: ক\n\nব্যাখ্যা\n৪ * ২* b= ৬৪; দশমিকের পরের ঘর মোট ১+ ২+ ২- &টি। তাই\n\n০.০০০৬৪।\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 46\n\n===== PAGE 47 =====\n৩৯তম বিশেষ বিসিএস",
       "id": "mecr_0091",
@@ -2257,7 +2302,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2298,7 +2344,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "২৫৩ = ১১ * 20, তাই এটি মৌলিক Ta | (১১ দিয়ে বিভাজ্যতার নিয়ম: ২-\n৫+৩ 5০91) বাকি তিনটি মৌলিক।",
       "question_text_raw": "নিচের কোনটি মৌলিক সংখ্য। নয়ঃ",
-      "source_page": null,
+      "source_page": 47,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "৯৭. নিচের কোনটি মৌলিক সংখ্য। নয়ঃ\nক) ২৪১             খ) ২৬৩\nগ) ২৩৩           ঘ) ২৫৩\nউত্তর: ঘ\nব্যাখ্যা\n\n২৫৩ = ১১ * 20, তাই এটি মৌলিক Ta | (১১ দিয়ে বিভাজ্যতার নিয়ম: ২-\n৫+৩ 5০91) বাকি তিনটি মৌলিক।\n\n৩৭তম বিসিএস",
       "id": "mecr_0093",
@@ -2307,7 +2353,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2323,7 +2370,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "(1+ ৪) x ১০০ = ১৪০%।",
       "question_text_raw": "ab. ৫&-এর কত শতাংশ ৭ হবে-",
-      "source_page": null,
+      "source_page": 47,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "ab. ৫&-এর কত শতাংশ ৭ হবে-\nক) ৪০             খ) ১২৫\nগ) ৯০            ঘ) ১৪০\nউত্তর: ঘ\nব্যাখ্যা\n\n(1+ ৪) x ১০০ = ১৪০%।\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 47\n\n===== PAGE 48 =====\n৩৭তম বিসিএস",
       "id": "mecr_0094",
@@ -2332,7 +2379,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2373,7 +2421,7 @@
       "answer_raw": "গ",
       "explanation_raw": "ক্ষেত্রফল ব্যাসার্ধের বর্গের সমানুপাতিক । ব্যাসার্ধ ২০% কমে ০.৮ গুণ হলে\nক্ষেত্রফল হয় ০.৮২- ০.৬৪ গুণ; অর্থাৎ ৩৬% BH |",
       "question_text_raw": "কোনো বৃত্তের ব্যাসার্ধ দি ২০% কমে, তবে উক্ত বৃত্তের CHART কত % কমবে",
-      "source_page": null,
+      "source_page": 48,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১০০. কোনো বৃত্তের ব্যাসার্ধ দি ২০% কমে, তবে উক্ত বৃত্তের\nCHART কত % কমবে\nক) ১০%            খ) 20%\nগ) ৩৬%          ঘ) 80%\nউত্তর: গ\nব্যাখ্যা\n\nক্ষেত্রফল ব্যাসার্ধের বর্গের সমানুপাতিক । ব্যাসার্ধ ২০% কমে ০.৮ গুণ হলে\nক্ষেত্রফল হয় ০.৮২- ০.৬৪ গুণ; অর্থাৎ ৩৬% BH |\n\n৩৬তম বিসিএস",
       "id": "mecr_0096",
@@ -2382,7 +2430,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2398,7 +2447,7 @@
       "answer_raw": "খ",
       "explanation_raw": "ধারাটির সাধারণ অন্তর 8 | পদসংখ্যা = (৮১ — ১) ৯৪ + ১২ ২১। যোগফল\n= পদসংখ্যা * (প্রথম + শেষ) + ২- ২১ * ৮২২ ২-৮৬১।",
       "question_text_raw": "১4৫7 ৯ tees +৮১ =?",
-      "source_page": null,
+      "source_page": 48,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১০১. ১4৫7 ৯ tees +৮১ =?\nক) ৯৬১            খ) ৮৬১\nগ) ৭৬১                 ঘ) ৬৬১\nউত্তর: খ\nব্যাখ্যা\n\nধারাটির সাধারণ অন্তর 8 | পদসংখ্যা = (৮১ — ১) ৯৪ + ১২ ২১। যোগফল\n= পদসংখ্যা * (প্রথম + শেষ) + ২- ২১ * ৮২২ ২-৮৬১।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 48\n\n===== PAGE 49 =====\n৩৬তম বিসিএস",
       "id": "mecr_0097",
@@ -2407,7 +2456,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2448,7 +2498,7 @@
       "answer_raw": "খ",
       "explanation_raw": "(& + ২) * ১০০ = 800% |",
       "question_text_raw": "২-এর কত শতাংশ ৮ হবেঃ",
-      "source_page": null,
+      "source_page": 49,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১০৪. ২-এর কত শতাংশ ৮ হবেঃ\nক) ২০০            খ) ৪০০\nগ) ৩৪৫           ঘ) ৩০০\nউত্তর: খ\nব্যাখ্যা\n\n(& + ২) * ১০০ = 800% |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য য় 49\n\n===== PAGE 50 =====\n৩৫তম বিসিএস",
       "id": "mecr_0099",
@@ -2457,7 +2507,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2498,7 +2549,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "দুই প্রশ্ন বোধকে একই সংখ্যা x হলে ৭/. = স/৩৪৩, অর্থাৎ সত _ ৭ ৩৪৩\n= ২৪০১, তাই x=85|",
       "question_text_raw": "নিচের দুইটি প্রশ্ন বোধক চিহ্কের জায়গায় কোন সংখ্যাটি বসবেঃ q/? = 2/989",
-      "source_page": null,
+      "source_page": 50,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১০৬. নিচের দুইটি প্রশ্ন বোধক চিহ্কের জায়গায় কোন সংখ্যাটি বসবেঃ\nq/? = 2/989\nক) ৭              খ) ৩৪৩\nগ) ৭৭           ঘ) ৪৯\nউত্তর: ঘ\nব্যাখ্যা\n\nদুই প্রশ্ন বোধকে একই সংখ্যা x হলে ৭/. = স/৩৪৩, অর্থাৎ সত _ ৭ ৩৪৩\n= ২৪০১, তাই x=85|\n\n৩৫তম বিসিএস",
       "id": "mecr_0101",
@@ -2507,7 +2558,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -2522,7 +2574,7 @@
       "answer_raw": "গ",
       "explanation_raw": "€টি আধুলি = ৫ x ৫০ পয়সা  ২.৫০ টাকা; ৮টি সিকি = ৮ x ২৫ পয়সা _\n২টাকা; মোট ৪.৫০ টাকা । বাকি ৫০ পয়সার জন্য ১০ পয়সার মুদ্রা লাগবে\naf |",
       "question_text_raw": "আপনার কাছে পাঁচটি আধুলি, ৮টা সিকি আছে। আর কয়টা ১০ পয়সার মুদ্রা দিলে মোট € টাকা হবেঃ",
-      "source_page": null,
+      "source_page": 50,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১০৭. আপনার কাছে পাঁচটি আধুলি, ৮টা সিকি আছে। আর কয়টা ১০\nপয়সার মুদ্রা দিলে মোট € টাকা হবেঃ\nক) ১০             a) ১৫\nগ) ০৫           ঘ) ০৩\nউত্তর: গ\nব্যাখ্যা\n\n€টি আধুলি = ৫ x ৫০ পয়সা  ২.৫০ টাকা; ৮টি সিকি = ৮ x ২৫ পয়সা _\n২টাকা; মোট ৪.৫০ টাকা । বাকি ৫০ পয়সার জন্য ১০ পয়সার মুদ্রা লাগবে\naf |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 50\n\n===== PAGE 51 =====\nOb. ১২ এর কত শতাংশ ১৮ হবেঃ\n\nক) ১১০\nগ) ১২৫\n\nব্যাখ্যা\n(১৮ ₹ ১২) * ১০০ 5 ১৫০০%০।\n\nছোট অংশ বড় অংশের দুই তৃতীয়াংশ হয়, ছোট অংশের দৈর্ঘ্য\n\nকত ফুটঃ\nক) ৬\nগ) ৮\n\nব্যাখ্যা\n\nবড় অংশ ৩ ভাগ হলে ছোট অংশ ২ ভাগ; মোট € ভাগ = ২০ ফুট, তাই ১\n\nখ) ১৫০\nঘ) ১৬০\n\nভাগ = ৪ ফুট | ছোট অংশ _ ২৯৪ _৮ ফুট।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ\n\n৩৫তম বিসিএস",
       "id": "mecr_0102",
@@ -2531,7 +2583,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2562,7 +2615,7 @@
       "answer_raw": "গ",
       "explanation_raw": "",
       "question_text_raw": "২০ ফুট লম্বা একটি বাশ এমনভাবে কেটে দু'ভাগ করা হলো যেন",
-      "source_page": null,
+      "source_page": 51,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১০৯. ২০ ফুট লম্বা একটি বাশ এমনভাবে কেটে দু'ভাগ করা হলো যেন\n\nউত্তর: গ\n\nবিক্রয়ের জন্য নয়\n\n51\n\n===== PAGE 52 =====\nটপিক ৩.২ * ২৩টি প্রশ্ন\nসংখ্যা-ধারা ও চিত্রে সংখ্যা বসানো\n\n৩১তম-৪০তম            ৪১তম-৫০তম\n[তত               হর\n১০টি                     ১৩টি\n\n৪৯তম বিশেষ (শিক্ষা) বিসিএস",
       "id": "mecr_0104",
@@ -2571,7 +2624,8 @@
         "has_explanation": false,
         "detected_option_count": 0,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -2711,7 +2765,7 @@
       "answer_raw": "গ",
       "explanation_raw": "প্রথম AGTH (৪ + ৮) x ৯- Ob | একই নিয়মে দ্বিতীয়টিতে (৫ + ৪) x\n১২_ ১০৮।",
       "question_text_raw": "নিম্নের প্রশ্ন বোধক চিহ্কে কোন সংখ্যাটি বসবেঃ (চিত্র দেখুন) ৪ রি ৮ lcd | | 8 ৯ ১২",
-      "source_page": null,
+      "source_page": 54,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১১৫. নিম্নের প্রশ্ন বোধক চিহ্কে কোন সংখ্যাটি বসবেঃ (চিত্র দেখুন)\n৪ রি ৮        lcd |   | 8\n৯               ১২\nক) ৮০             খ) ১১৪\n\nগ) ১০৮             ঘ) কোনোটিই নয়\nউত্তর: গ\n\nব্যাখ্যা\nপ্রথম AGTH (৪ + ৮) x ৯- Ob | একই নিয়মে দ্বিতীয়টিতে (৫ + ৪) x\n১২_ ১০৮।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 54\n\n===== PAGE 55 =====\n৪৫তম বিসিএস",
       "id": "mecr_0110",
@@ -2720,7 +2774,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2761,7 +2816,7 @@
       "answer_raw": "গ",
       "explanation_raw": "ব্যবধান প্রাতিবার ১ করে বাড়ছে: +১, +২, +, +8 | পরের ব্যবধান +৫)\nতাই ১১+ ৫& 5 ১৬।",
       "question_text_raw": "নিম্নলিখিত সংখ্যা শ্রেণির সর্বশেষ সংখ্যার পরের সংখ্যাটি কত হবেঃ ১২৪ ৭ ১১",
-      "source_page": null,
+      "source_page": 55,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১১৭. নিম্নলিখিত সংখ্যা শ্রেণির সর্বশেষ সংখ্যার পরের সংখ্যাটি কত\nহবেঃ ১২৪ ৭ ১১\nক) ১৪             খ) ১৫\nগ) ১৬           ঘ) ১৮\nউত্তর: গ\n\nব্যাখ্যা\nব্যবধান প্রাতিবার ১ করে বাড়ছে: +১, +২, +, +8 | পরের ব্যবধান +৫)\nতাই ১১+ ৫& 5 ১৬।\n\n8৪তম বিসিএস",
       "id": "mecr_0112",
@@ -2770,7 +2825,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2786,7 +2842,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "প্রতিটি সংখ্য। আগের দুটির যোগফল: ৩ +৫&-৮, &+৮-১৩,৮+১৩\n= ২১। পরেরটি ১৩ + ২১- ৩৪।",
       "question_text_raw": "এই সিরিজটিতে পরের সংখ্যাটি কতঃ © € ৮ ১৩ ২১",
-      "source_page": null,
+      "source_page": 55,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১১৮. এই সিরিজটিতে পরের সংখ্যাটি কতঃ © € ৮ ১৩ ২১\nক) ২৪             খ) ২৬\nগ) ২৯            ঘ) ৩৪\nউত্তর: ঘ\nব্যাখ্যা\n\nপ্রতিটি সংখ্য। আগের দুটির যোগফল: ৩ +৫&-৮, &+৮-১৩,৮+১৩\n= ২১। পরেরটি ১৩ + ২১- ৩৪।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 55\n\n===== PAGE 56 =====\n8৪তম বিসিএস",
       "id": "mecr_0113",
@@ -2795,7 +2851,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -2985,7 +3042,7 @@
       "answer_raw": "গ",
       "explanation_raw": "ধারাটিতে দুটি ধারা মিশে আছে। বিজোড় অবস্থানে: ৩, ৪, &, ৬। জোড়\nঅবস্থানে ৭-এর গুণিতক: ৭, ১৪, ২১; তাই অষ্টম সংখ্যা ২৮।",
       "question_text_raw": "৩, ৭, 8, ১৪, &১ ২১, ৬ ধারার অষ্টম সংখ্যাটি কত হবে?",
-      "source_page": null,
+      "source_page": 59,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১২৬. ৩, ৭, 8, ১৪, &১ ২১, ৬ ধারার অষ্টম সংখ্যাটি কত হবে?\nক) ৬              a) 4\nগ) ২৮           ঘ) ২৯\nউত্তর: গ\nব্যাখ্যা\n\nধারাটিতে দুটি ধারা মিশে আছে। বিজোড় অবস্থানে: ৩, ৪, &, ৬। জোড়\nঅবস্থানে ৭-এর গুণিতক: ৭, ১৪, ২১; তাই অষ্টম সংখ্যা ২৮।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 59\n\n===== PAGE 60 =====\n৩৬তম বিসিএস",
       "id": "mecr_0121",
@@ -2994,7 +3051,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3082,7 +3140,7 @@
       "answer_raw": "ক",
       "explanation_raw": "৯ _ ৩ এবং ৭২৫ = ৫, তাই ধারাটি ২, ৩, ৪, ৫: পরপর স্বাভাবিক HVAT |\nপরেরটি ৬।",
       "question_text_raw": "১৩০, প্রশ্ন বোধক স্থানের সংখ্যাটি কত হবে? ২, ৭৯, ৪, 4২৫) ?",
-      "source_page": null,
+      "source_page": 61,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৩০, প্রশ্ন বোধক স্থানের সংখ্যাটি কত হবে? ২, ৭৯, ৪, 4২৫) ?\nক) ৬              খ) ৮\nগ) ৩            ঘ) ৫\nউত্তর: ক\nব্যাখ্যা\n\n৯ _ ৩ এবং ৭২৫ = ৫, তাই ধারাটি ২, ৩, ৪, ৫: পরপর স্বাভাবিক HVAT |\nপরেরটি ৬।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 61\n\n===== PAGE 62 =====\n৩৫তম বিসিএস",
       "id": "mecr_0125",
@@ -3091,7 +3149,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -3132,7 +3191,7 @@
       "answer_raw": "গ",
       "explanation_raw": "প্রতিটি সংখ্য। আগেরটির ৪ গুণ: ০.০৩ X ৪ ₹ ০.১২; ০.১২ * ৪ ₹0.8৮।\nপরেরটি ০.৪৮ x ৪ _ ১.৯২।",
       "question_text_raw": "0,00, ০.১২, ০.৪৮ -শুন্যস্থানে সংখ্যাটি কত হবেঃ",
-      "source_page": null,
+      "source_page": 62,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৩২. 0,00, ০.১২, ০.৪৮ -শুন্যস্থানে সংখ্যাটি কত হবেঃ\nক) ০.৯৬           খ) ১.৪৮\nগ) ১.৯২          ঘ) ১.৫০\nউত্তর: গ\nব্যাখ্যা\n\nপ্রতিটি সংখ্য। আগেরটির ৪ গুণ: ০.০৩ X ৪ ₹ ০.১২; ০.১২ * ৪ ₹0.8৮।\nপরেরটি ০.৪৮ x ৪ _ ১.৯২।\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 62\n\n===== PAGE 63 =====\nটপিক ৩.৩ * ১৪টি প্রশ্ন\n\nদিন, তারিখ ও ঘড়ি\n\n১০ম-২০তম     ৩১তম-৪০তম    ৪১তম-৫০তম\nBa          4   হে\nof          uf          af\n&০তম বিসিএস",
       "id": "mecr_0127",
@@ -3141,7 +3200,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3182,7 +3242,7 @@
       "answer_raw": "ক",
       "explanation_raw": "১০০ =bX ১২+৪। ৯৬ মাস (৮ বছর) পরে আবার জানুয়ারি; তার ৪ মাস\nপরে মে।",
       "question_text_raw": "এখন জানুয়ারী মাস হলে এখন থেকে ১০০ মাস পর কোন মাস হবে?",
-      "source_page": null,
+      "source_page": 63,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "ব্যাখ্যা\n\n২৯ ফেব্রুয়ারি আসে শুধু অধিবর্ষে (লিপ ইয়ার), অর্থাৎ যে সাল ৪ দিয়ে\nবিভাজ্য। অপশনগুলোর মধ্যে শুধু ২০০৪ চার দিয়ে বিভাজ্য |\n\ncous বিসিএস\n১৩৪. এখন জানুয়ারী মাস হলে এখন থেকে ১০০ মাস পর কোন মাস\nহবে?\nক) মে              খ) মার্চ\nগ) এপ্রিল          ঘ) ফেব্রুয়ারী\nউত্তর: ক\n\nব্যাখ্যা\n১০০ =bX ১২+৪। ৯৬ মাস (৮ বছর) পরে আবার জানুয়ারি; তার ৪ মাস\nপরে মে।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য য় 63\n\n===== PAGE 64 =====\ncous বিসিএস\n\n১৩৫. ঘড়ির ঘণ্টার কাটা ও মিনিটের কাটা একদিনে কতবার মিলিত হয়?\nক) ১হ             খ) ১৮\nst) &&           ঘ) ২৪",
       "id": "mecr_0129",
@@ -3191,7 +3251,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -3231,7 +3292,7 @@
       "answer_raw": "খ",
       "explanation_raw": "গতকাল শুক্রবার হলে আজ শনিবার | ৮১ = ৭ x ১১+ ৪) পূর্ণ সপ্তাহ বাদ\nদিলে থাকে ৪ দিন। শনিবারের ৪ দিন পরে বুধবার।",
       "question_text_raw": "ঘদি গতকাল শুক্রবার হতো, তাহলে আজ থেকে ৮১ তম দিন কি বার হবেঃ",
-      "source_page": null,
+      "source_page": 64,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৩৬. ঘদি গতকাল শুক্রবার হতো, তাহলে আজ থেকে ৮১ তম দিন কি\n\nবার হবেঃ\nক) শুক্রবার            খ) বুধবার\nগ) সোমবার         ঘ) রবিবার\n\nউত্তর: খ\n\nব্যাখ্যা\nগতকাল শুক্রবার হলে আজ শনিবার | ৮১ = ৭ x ১১+ ৪) পূর্ণ সপ্তাহ বাদ\nদিলে থাকে ৪ দিন। শনিবারের ৪ দিন পরে বুধবার।\n\n৪৭তম বিসিএস",
       "id": "mecr_0131",
@@ -3240,7 +3301,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3256,7 +3318,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "পৃথিবী ২৪ ঘণ্টায় ৩৬০০ ঘোরে, অর্থাৎ ১০ ঘুরতে লাগে ৪ মিনিট। তাই ৩০০\nড্রাঘিমার জন্য ৩০ x ৪ = ১২০ মিনিট।",
       "question_text_raw": "প্রতি ৩০০ দ্রাধিমার স্থানান্তরে সময়ের ব্যবধান কত মিনিট হয়ঃ",
-      "source_page": null,
+      "source_page": 64,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৩৭. প্রতি ৩০০ দ্রাধিমার স্থানান্তরে সময়ের ব্যবধান কত মিনিট হয়ঃ\nক) ১৫ মিনিট          খ) ৩০ মিনিট\nগ) ৬০ মিনিট        ঘ) ১২০ মিনিট\nউত্তর: ঘ\n\nব্যাখ্যা\nপৃথিবী ২৪ ঘণ্টায় ৩৬০০ ঘোরে, অর্থাৎ ১০ ঘুরতে লাগে ৪ মিনিট। তাই ৩০০\nড্রাঘিমার জন্য ৩০ x ৪ = ১২০ মিনিট।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 64\n\n===== PAGE 65 =====\n8৪তম বিসিএস",
       "id": "mecr_0132",
@@ -3265,7 +3327,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3306,7 +3369,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "২ তারিখ সোমবার হলে ৭ দিন পর পর ৯ ও ১৬ তারিখও সোমবার | তাই\n১৭ মঙ্গলবার, ১৮ বুধবার।",
       "question_text_raw": "ঘদি মাসের ২য় দিন সোমবার হয়, তবে মাসের ১৮তম দিন কী বার হবেঃ",
-      "source_page": null,
+      "source_page": 65,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৩৯. ঘদি মাসের ২য় দিন সোমবার হয়, তবে মাসের ১৮তম দিন কী\nবার হবেঃ\nক) রবিবার            খ) সোমবার\nগ) মঙ্গলবার          ঘ) বুধবার\nউত্তর: ঘ\nব্যাখ্যা\n\n২ তারিখ সোমবার হলে ৭ দিন পর পর ৯ ও ১৬ তারিখও সোমবার | তাই\n১৭ মঙ্গলবার, ১৮ বুধবার।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 65\n\n===== PAGE 66 =====\n৩৯তম বিশেষ বিসিএস",
       "id": "mecr_0134",
@@ -3315,7 +3378,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3381,7 +3445,7 @@
       "answer_raw": "খ",
       "explanation_raw": "২৮ আগস্টের পর আগস্টে বাকি ৩ দিন, সেপ্টেম্বর ৩০ দিন, আক্টোবরে ১\nদিন: মোট ৩৪ দিন। ৩৪ ₹ ৭ * 8 + ৬; শুক্রবারের ৬ দিন পরে\n\nবৃহস্পতিবার।",
       "question_text_raw": "২০০৯ সালের ২৮ আগস্ট শুক্রবার ছিল। এঁ বছরের ১ অক্টোবর কি বার ছিলঃ",
-      "source_page": null,
+      "source_page": 67,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৪৩. ২০০৯ সালের ২৮ আগস্ট শুক্রবার ছিল। এঁ বছরের ১ অক্টোবর\nকি বার ছিলঃ\nক) বুধবার             খ) বৃহস্পতিবার\nগ) শুক্রবার          ঘ) শনিবার\nউত্তর: খ\nব্যাখ্যা\n\n২৮ আগস্টের পর আগস্টে বাকি ৩ দিন, সেপ্টেম্বর ৩০ দিন, আক্টোবরে ১\nদিন: মোট ৩৪ দিন। ৩৪ ₹ ৭ * 8 + ৬; শুক্রবারের ৬ দিন পরে\n\nবৃহস্পতিবার।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 67\n\n===== PAGE 68 =====\n৩৪তম বিসিএস",
       "id": "mecr_0137",
@@ -3390,7 +3454,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3431,7 +3496,7 @@
       "answer_raw": "ক",
       "explanation_raw": "আজ ২৩ তারিখ; ১৭ দিন আগে ছিল ৬ তারিখ | সেদিনের “আগামীকাল?\n\nমানে ৭ তারিখ।",
       "question_text_raw": "১৭ দিন আগে আবদুর রহিম বলেছিল যে তার জন্মদিন UAB | আজ ২৩ তারিখ হলে তার জন্মদিন কোন তারিখেঃ",
-      "source_page": null,
+      "source_page": 68,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৪৫. ১৭ দিন আগে আবদুর রহিম বলেছিল যে তার জন্মদিন\nUAB | আজ ২৩ তারিখ হলে তার জন্মদিন কোন\nতারিখেঃ\nক) 4              খ) ৮\nগ) ৯            ঘ) ১০\n\nউত্তর: ক\n\nব্যাখ্যা\nআজ ২৩ তারিখ; ১৭ দিন আগে ছিল ৬ তারিখ | সেদিনের “আগামীকাল?\n\nমানে ৭ তারিখ।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 68\n\n===== PAGE 69 =====\n৩৮তম, ১৭তম বিসিএস",
       "id": "mecr_0139",
@@ -3440,7 +3505,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -3606,7 +3672,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "উত্তরমুখী অবস্থায় ডানে ঘুরলে পূর্ব; AAA অবস্থায় আবার ডানে ঘুরলে\nদক্ষিণ।",
       "question_text_raw": "রহিম উত্তর দিকে ১০ মাইল হেঁটে ভানদিকে ঘুরে ৫ মাইল হাটেন।",
-      "source_page": null,
+      "source_page": 72,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৫২. রহিম উত্তর দিকে ১০ মাইল হেঁটে ভানদিকে ঘুরে ৫ মাইল হাটেন।\nক) পুর্ব             খ) পশ্চিম\nগ) উত্তর            ঘ) দক্ষিণ\nউত্তর: ঘ\nব্যাখ্যা\n\nউত্তরমুখী অবস্থায় ডানে ঘুরলে পূর্ব; AAA অবস্থায় আবার ডানে ঘুরলে\nদক্ষিণ।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 72\n\n===== PAGE 73 =====\n৪০তম বিসিএস",
       "id": "mecr_0146",
@@ -3615,7 +3681,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3656,7 +3723,7 @@
       "answer_raw": "গ",
       "explanation_raw": "ধরি তিনি প্রথমে পুর্বে ১০ ফুট যান। এরপর বামে (উত্তরে) ২০, আবার বামে\n(পশ্চিমে) ২০, আবার বামে (দক্ষিণে) ২০ ফুট। উত্তর-দক্ষিণে ২০ _ ২০ =\n0; পুর্ব-পশ্চিমে ১০ _ ২০ = পশ্চিমে ১০ ফুট। তাই A থেকে 7₹-র দুরত্ব ১০\nফুট।",
       "question_text_raw": "একজন লোক A অবস্থান থেকে হেঁটে ডান দিকে ১০ ফুট, অতঃপর বামদিকে ২০ ফুট, তারপর বামদিকে ২০ ফুট এবং সবশেষে বামদিকে ২০ ফুট গিয়ে ৪ অবস্থানে পৌছাল। AS B এর মধ্যকার দুরত্ব কত ফুটঃ",
-      "source_page": null,
+      "source_page": 73,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৫৪. একজন লোক A অবস্থান থেকে হেঁটে ডান দিকে ১০ ফুট,\nঅতঃপর বামদিকে ২০ ফুট, তারপর বামদিকে ২০ ফুট এবং\nসবশেষে বামদিকে ২০ ফুট গিয়ে ৪ অবস্থানে পৌছাল। AS B\n\nএর মধ্যকার দুরত্ব কত ফুটঃ\nক) ৩০ ফুট           খ) ৪০ ফুট\nগ) ১০ ফুট         ঘ) ২০ ফুট\nউত্তর: গ\nব্যাখ্যা\n\nধরি তিনি প্রথমে পুর্বে ১০ ফুট যান। এরপর বামে (উত্তরে) ২০, আবার বামে\n(পশ্চিমে) ২০, আবার বামে (দক্ষিণে) ২০ ফুট। উত্তর-দক্ষিণে ২০ _ ২০ =\n0; পুর্ব-পশ্চিমে ১০ _ ২০ = পশ্চিমে ১০ ফুট। তাই A থেকে 7₹-র দুরত্ব ১০\nফুট।\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ    বিক্রয়ের জন্য নয় 73\n\n===== PAGE 74 =====\n৩৮তম বিসিএস",
       "id": "mecr_0148",
@@ -3665,7 +3732,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3731,7 +3799,7 @@
       "answer_raw": "ক",
       "explanation_raw": "পেন্সিল বাক্সে, বাক্স তাকে, আর তাক জানালার নিচে | তাই পেন্সিলটিও\nজানালার নিচে।",
       "question_text_raw": "একটি বাক্সের মধ্যে একটি পেন্সিল আছে। বাক্সটি একটি তাকের উপরে অবস্থান করছে। তাকটি জানালার নিচে অবস্থান করছে। তাহলে নিচের কোন বাক্যটি উপরের বর্ণনার জন্য প্রযোজ্য হবেঃ",
-      "source_page": null,
+      "source_page": 75,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৫৭. একটি বাক্সের মধ্যে একটি পেন্সিল আছে। বাক্সটি একটি তাকের\nউপরে অবস্থান করছে। তাকটি জানালার নিচে অবস্থান করছে।\nতাহলে নিচের কোন বাক্যটি উপরের বর্ণনার জন্য প্রযোজ্য হবেঃ\nক) পেন্সিলটি জানালার নিচে আছে\nখ) পেন্সিলটি জানালার উপরে আছে\nগ) পেন্সিলটি জানালার মধ্যে অবস্থান করছে\nঘ) বাক্সটি পেন্সিলের নিচে অবস্থান করছে\nউত্তর:ক\n\nব্যাখ্যা\nপেন্সিল বাক্সে, বাক্স তাকে, আর তাক জানালার নিচে | তাই পেন্সিলটিও\nজানালার নিচে।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 75\n\n===== PAGE 76 =====\n&০তম বিসিএস",
       "id": "mecr_0151",
@@ -3740,7 +3808,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3781,7 +3850,7 @@
       "answer_raw": "গ",
       "explanation_raw": "& জন একসাথে নিজের নিজের কলা খাবে; প্রত্যেকের লাগবে ১ মিনিট।\nতাই মোট সময় ১ মিনিটই।",
       "question_text_raw": "১ জন লোক ১ টা কলা ১ মিনিটে খেতে পারে। তাহলে ৫ জন লোকের € টা কলা খেতে কত মিনিট সময় লাগবে?",
-      "source_page": null,
+      "source_page": 76,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৫৯. ১ জন লোক ১ টা কলা ১ মিনিটে খেতে পারে। তাহলে ৫ জন\nলোকের € টা কলা খেতে কত মিনিট সময় লাগবে?\nক) ¢              খ) ২৫\nগ) ১            ঘ) ১০\nউত্তর: গ\nব্যাখ্যা\n\n& জন একসাথে নিজের নিজের কলা খাবে; প্রত্যেকের লাগবে ১ মিনিট।\nতাই মোট সময় ১ মিনিটই।\n\nঅনন্য একাডেমি + বিসিএস প্রশ্নব্যাংক নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 76\n\n===== PAGE 77 =====\n৪৯তম বিশেষ (শিক্ষা) বিসিএস",
       "id": "mecr_0153",
@@ -3790,7 +3859,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -3831,7 +3901,7 @@
       "answer_raw": "গ",
       "explanation_raw": "দিকে | বিজয় অনিকের ডানে এবং অনিক ও নুরুলের মাঝে, তাই ডান দিক\nবরাবর ক্রম: অনিক — বিজয় _৯ নুরুল। বাকি দুজনের মধ্যে মুকুল\nরাজিবের বামে, অর্থাৎ ডান দিক বরাবর আগে মুকুল, পরে রাজিব | পুরো\nক্রম: অনিক -৯ বিজয় > নুরুল -৯ মুকুল -৯ রাজিব। তাই নুরুলের ডানে\n\nমুকুল।",
       "question_text_raw": "পাঁচজন ব্যক্তি গোল হয়ে বসে আছে এবং মাঝখানে তাকিয়ে তাস ও নুরুলের মাঝখানে এবং অনিকের ভান দিকে। তাহলে নুরুলের",
-      "source_page": null,
+      "source_page": 77,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৬১. পাঁচজন ব্যক্তি গোল হয়ে বসে আছে এবং মাঝখানে তাকিয়ে তাস\nও নুরুলের মাঝখানে এবং অনিকের ভান দিকে। তাহলে নুরুলের\n\nক) অনিক            খ) বিজয়\nগ) মুকুল            ঘ) রাজিব\nউত্তর: গ\nব্যাখ্যা\n\nদিকে | বিজয় অনিকের ডানে এবং অনিক ও নুরুলের মাঝে, তাই ডান দিক\nবরাবর ক্রম: অনিক — বিজয় _৯ নুরুল। বাকি দুজনের মধ্যে মুকুল\nরাজিবের বামে, অর্থাৎ ডান দিক বরাবর আগে মুকুল, পরে রাজিব | পুরো\nক্রম: অনিক -৯ বিজয় > নুরুল -৯ মুকুল -৯ রাজিব। তাই নুরুলের ডানে\n\nমুকুল।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 77\n\n===== PAGE 78 =====\n৪৬তম বিসিএস",
       "id": "mecr_0155",
@@ -3840,7 +3910,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3881,7 +3952,7 @@
       "answer_raw": "গ",
       "explanation_raw": "প্রশ্নে কোনো উক্তি দেওয়াই নেই; মূল প্রশ্নপত্রেও এটুকুই ছিল। শুধু প্রথম\n\nদুটি উক্তি সত্য” জানা থাকলে শেষের উক্তিটি সত্য না মিথ্যা তা বলা যায় না।",
       "question_text_raw": "মনে কর প্রথম দুটি উক্তি সত্য। তবে শেষের উক্তিটি-",
-      "source_page": null,
+      "source_page": 78,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৬৩. মনে কর প্রথম দুটি উক্তি সত্য। তবে শেষের উক্তিটি-\nক) সত্য              খ) মিথ্যা\nগ) অনিশ্চিত          ঘ) আংশিক সত্য\nউত্তর: গ\nব্যাখ্যা\nপ্রশ্নে কোনো উক্তি দেওয়াই নেই; মূল প্রশ্নপত্রেও এটুকুই ছিল। শুধু প্রথম\n\nদুটি উক্তি সত্য” জানা থাকলে শেষের উক্তিটি সত্য না মিথ্যা তা বলা যায় না।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 78\n\n===== PAGE 79 =====\n৪৩তম বিসিএস",
       "id": "mecr_0157",
@@ -3890,7 +3961,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3930,7 +4002,7 @@
       "answer_raw": "খ",
       "explanation_raw": "টিকা, পুষ্টি বা অর্থ থাকলেও মানুষ সচেতন না হলে সেগুলো কাজে লাগে\nনা; রোগ প্রতিরোধের প্রথম শর্ত সচেতনতা |",
       "question_text_raw": "সঠিক উত্তর কোনটি; ___ ছাড়া রোগ প্রতিরোধ করা PASS |",
-      "source_page": null,
+      "source_page": 79,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৬৫. সঠিক উত্তর কোনটি; ___ ছাড়া রোগ প্রতিরোধ করা PASS |\nক) টীকাদান কর্মসুচি        খ) সচেতনতা\nগ) পুষ্টিকর খাদ্য        ঘ) অর্থ\nউত্তর: খ\n\nব্যাখ্যা\nটিকা, পুষ্টি বা অর্থ থাকলেও মানুষ সচেতন না হলে সেগুলো কাজে লাগে\nনা; রোগ প্রতিরোধের প্রথম শর্ত সচেতনতা |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 79\n\n===== PAGE 80 =====\n৩৫তম বিসিএস",
       "id": "mecr_0159",
@@ -3939,7 +4011,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -3980,7 +4053,7 @@
       "answer_raw": "গ",
       "explanation_raw": "এ ধরনের প্রশ্নে ইতিবাচক ও দায়িত্বশীল মনোভাব দেখা BT | হতাশ বা ক্ষুব্ধ\n\nনা হয়ে সংসারের প্রতি আরও মনোযোগী হওয়াই গঠনমূলক সমাধান।",
       "question_text_raw": "ইদানীং আপনার মনে হচ্ছে সংসারে আপনার গুরুত্ব হ্রাস পাচ্ছে। আপনি এমন অবস্থায় -",
-      "source_page": null,
+      "source_page": 80,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৬৭. ইদানীং আপনার মনে হচ্ছে সংসারে আপনার গুরুত্ব হ্রাস পাচ্ছে।\nআপনি এমন অবস্থায় -\nক) খুবই হতাশাবোধ করবেন\nখ) বন্ধুদের সাথে বিষয়টি আলাপ করবেন\nগ) সংসারের প্রতি গভীর মনোযোগ দেবেন\nঘ) ক্ষোভ ও দুঃখ প্রকাশ করে মন খারাপ করবেন\nউত্তর: গ\n\nব্যাখ্যা\nএ ধরনের প্রশ্নে ইতিবাচক ও দায়িত্বশীল মনোভাব দেখা BT | হতাশ বা ক্ষুব্ধ\n\nনা হয়ে সংসারের প্রতি আরও মনোযোগী হওয়াই গঠনমূলক সমাধান।\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 80\n\n===== PAGE 81 =====\n৩৪তম বিসিএস",
       "id": "mecr_0161",
@@ -3989,7 +4062,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4148,7 +4222,7 @@
       "answer_raw": "ক",
       "explanation_raw": "আয়নায় ভান-বাম উল্টে যায়: শেষ অক্ষরটি প্রথমে আসে এবং প্রতিটি অক্ষর\nউল্টো দেখায়, কিন্ত উপর-নিচ ঠিক থাকে। RELATION-4A প্রতিবিদ্বে\nপ্রথমে উল্টো N, শেষে উল্টো R |",
       "question_text_raw": "‘RELATION” এর আয়নায় প্রতিবিদ্ব কোনটি হবেঃ",
-      "source_page": null,
+      "source_page": 85,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৭৫. ‘RELATION” এর আয়নায় প্রতিবিদ্ব কোনটি হবেঃ\nক) MOITAINA          খ) 011৬. নম\nশ) wEIVLION           ঘ) NOITALHA\nউত্তর: ক\n\nব্যাখ্যা\nআয়নায় ভান-বাম উল্টে যায়: শেষ অক্ষরটি প্রথমে আসে এবং প্রতিটি অক্ষর\nউল্টো দেখায়, কিন্ত উপর-নিচ ঠিক থাকে। RELATION-4A প্রতিবিদ্বে\nপ্রথমে উল্টো N, শেষে উল্টো R |\n\n৪০তম বিসিএস",
       "id": "mecr_0168",
@@ -4157,7 +4231,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4171,7 +4246,7 @@
       "answer_raw": "খ",
       "explanation_raw": "আয়নায় ভান-বাম উল্টে যায়: শেষ অক্ষরটি প্রথমে আসে এবং প্রতিটি অক্ষর\n\nউল্টো দেখায়, কিন্তু উপর-নিচ ঠিক থাকে | UNICEF-4A প্রতিবিদ্বে প্রথমে\nউল্টো 7\" শেষে UI",
       "question_text_raw": "‘UNICEF’ এর আয়নায় প্রতিবিম্ব কোনটি হবেঃ",
-      "source_page": null,
+      "source_page": 85,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৭৬. ‘UNICEF’ এর আয়নায় প্রতিবিম্ব কোনটি হবেঃ\nক) 33911       খ) 73910\n%) SACINN      ৭) FAHCINN\nউত্তর: খ\n\nব্যাখ্যা\nআয়নায় ভান-বাম উল্টে যায়: শেষ অক্ষরটি প্রথমে আসে এবং প্রতিটি অক্ষর\n\nউল্টো দেখায়, কিন্তু উপর-নিচ ঠিক থাকে | UNICEF-4A প্রতিবিদ্বে প্রথমে\nউল্টো 7\" শেষে UI\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 85\n\n===== PAGE 86 =====\n৩৮তম বিসিএস",
       "id": "mecr_0169",
@@ -4180,7 +4255,8 @@
         "has_explanation": true,
         "detected_option_count": 2,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4216,7 +4292,7 @@
       "answer_raw": "ক",
       "explanation_raw": "আয়নায় ভান-বাম উল্টে যায়: শেষ অক্ষর E প্রথমে আসে এবং প্রতিটি\nঅক্ষর উল্টো দেখায়, কিন্তু উপর-নিচ ঠিক থাকে। ক চিত্রে ঠিক তা-ই\nহয়েছে। খ চিত্রে অক্ষরের ক্রম বদলায়নি; গ ও ঘ চিত্রে অক্ষরগুলো উপর-\nনিচ উল্টে গেছে (এটি পানিতে প্রতিবিদ্বের মতো)।",
       "question_text_raw": "JUVANN ©) 01811251572",
-      "source_page": null,
+      "source_page": 86,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৭৮. গ্যাবা£&২৮ এর আয়নায় দেখলে তার সঠিক রূপটি হবে-\n=) 38970       *) 01/47415৮7\n১) JUVANN      ©) 01811251572\nউত্তর:ক\n\nব্যাখ্যা\n\nআয়নায় ভান-বাম উল্টে যায়: শেষ অক্ষর E প্রথমে আসে এবং প্রতিটি\nঅক্ষর উল্টো দেখায়, কিন্তু উপর-নিচ ঠিক থাকে। ক চিত্রে ঠিক তা-ই\nহয়েছে। খ চিত্রে অক্ষরের ক্রম বদলায়নি; গ ও ঘ চিত্রে অক্ষরগুলো উপর-\nনিচ উল্টে গেছে (এটি পানিতে প্রতিবিদ্বের মতো)।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 86\n\n===== PAGE 87 =====\n৩৬তম বিসিএস",
       "id": "mecr_0171",
@@ -4225,7 +4301,8 @@
         "has_explanation": true,
         "detected_option_count": 0,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4266,7 +4343,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "ততটা পিছনে তৈরি হয়। তাই প্রতিবিম্ব আয়না থেকে ২ ফুট দুরে।",
       "question_text_raw": "আয়না থেকে ২ ফুট দুরত্বে দাড়িয়ে, আয়নাতে আপনার প্রতিবিস্ব কতদুর দেখা যাবেঃ",
-      "source_page": null,
+      "source_page": 87,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৮০. আয়না থেকে ২ ফুট দুরত্বে দাড়িয়ে, আয়নাতে আপনার প্রতিবিস্ব\nকতদুর দেখা যাবেঃ\nক) € ফুট            খ) ৪ ফুট\nগ) © RB          ঘ) ২ ফুট\nউত্তর: ঘ\nব্যাখ্যা\n\nততটা পিছনে তৈরি হয়। তাই প্রতিবিম্ব আয়না থেকে ২ ফুট দুরে।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 87\n\n===== PAGE 88 =====\n৩৬তম বিসিএস",
       "id": "mecr_0173",
@@ -4275,7 +4352,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4313,7 +4391,7 @@
       "answer_raw": "খ",
       "explanation_raw": "পাওয়া যায় RELATION |",
       "question_text_raw": "নিচের আয়নায় কোন শব্দটির প্রতিফলনঃ (চিত্র দেখুন) UOITAISA",
-      "source_page": null,
+      "source_page": 88,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৮২. নিচের আয়নায় কোন শব্দটির প্রতিফলনঃ (চিত্র দেখুন)\n\nUOITAISA\n\nক) TENSION         খ) RELATION\nগ) NATIONAL       ঘ) RELATIVE\n\nউত্তর: খ\n\nব্যাখ্যা\nপাওয়া যায় RELATION |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 88\n\n===== PAGE 89 =====\nটপিক ৪.২ - ১৪টি প্রশ্ন\n\nba গণনা, চিত্র-ধারা ও নকশা\n৩১তম-৪8০তম      ৪১তম-৫&০তম\nরে        হর\naig            ৯টি\n\n৪৮তম বিশেষ (স্বাস্থ্য) বিসিএস",
       "id": "mecr_0175",
@@ -4322,7 +4400,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4458,7 +4537,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "তিনটি রেখা ব্রিভুজটিকে ৬টি ছোট ব্রিভুজে ভাগ করেছে। ছোট ত্রিভুজ\n৬টি; দুটি করে মিলে ৩টি; তিনটি করে মিলে ৬টি (প্রতিটি রেখা বড়\nত্রিভুজকে দুই ভাগ করে, ৩ x R=); আর পুরো ত্রিভুজ ১টি । মোট ৬+৩\n+৬+১৯-১৬টি।",
       "question_text_raw": "নিচের চিত্রে মোট কতটি ত্রিভুজ আছে?",
-      "source_page": null,
+      "source_page": 92,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৮৮. নিচের চিত্রে মোট কতটি ত্রিভুজ আছে?\nক) ১০টি            খ) ১২টি\nগ) ১৪টি                 ঘ) ১৬টি\nউত্তর: ঘ\nব্যাখ্যা\n\nতিনটি রেখা ব্রিভুজটিকে ৬টি ছোট ব্রিভুজে ভাগ করেছে। ছোট ত্রিভুজ\n৬টি; দুটি করে মিলে ৩টি; তিনটি করে মিলে ৬টি (প্রতিটি রেখা বড়\nত্রিভুজকে দুই ভাগ করে, ৩ x R=); আর পুরো ত্রিভুজ ১টি । মোট ৬+৩\n+৬+১৯-১৬টি।\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 92\n\n===== PAGE 93 =====\n৪৩তম বিসিএস",
       "id": "mecr_0181",
@@ -4467,7 +4546,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4502,7 +4582,7 @@
       "answer_raw": "ক",
       "explanation_raw": "প্রথম দুই ঘরে আকৃতিগুলো৷ যেভাবে বদলেছে ও জায়গা পাল্টেছে, তৃতীয়\nঘরের আকৃতিগুলোতে একই পরিবর্তন করলে ক নকশাটি পাওয়া ATT |",
       "question_text_raw": "নিচের ক, খ, গ ও ঘ এই ৪টি বিকল্প নকশার মধ্যে চিত্রের প্রশ্ন বোধক চিহ্বের ঘরে কোন নকশাটি বসবে; (চিত্র দেখুন) a + oO 9 4 1 O} al? ক",
-      "source_page": null,
+      "source_page": 93,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৯০. নিচের ক, খ, গ ও ঘ এই ৪টি বিকল্প নকশার মধ্যে চিত্রের\nপ্রশ্ন বোধক চিহ্বের ঘরে কোন নকশাটি বসবে; (চিত্র দেখুন)\n\na   +   oO   9\n4 1 O} al?\nক      খ)\nনু        ঢু\nগ) |ল       ঘ) Ss\nae      7\nউত্তর:ক\n\nব্যাখ্যা\nপ্রথম দুই ঘরে আকৃতিগুলো৷ যেভাবে বদলেছে ও জায়গা পাল্টেছে, তৃতীয়\nঘরের আকৃতিগুলোতে একই পরিবর্তন করলে ক নকশাটি পাওয়া ATT |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 93\n\n===== PAGE 94 =====\n৪হতম বিশেষ বিসিএস\n১৯১. অংশগুলি জোড়া দিলে কোন চিত্রটি হবেঃ (চিত্র দেখুন)\n\nগ)                                       ঘ)\nব্যাখ্যা\n\nতিনটি টুকরো পাশাপাশি জুড়লে খ চিত্রের কাছাকাছি আকৃতি পাওয়া যায়:\nমাঝের টুকরোর দুই পাশে ত্রিভুজ দুটি বসে, উপরে ঘ-আকৃতির খাঁজ থাকে।\nতবে টুকরোগুলো হুবহু মেলে না! প্রশ্নের চিত্রটি কিছুটা সমস্যাযুক্ত।",
       "id": "mecr_0183",
@@ -4511,7 +4591,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -4595,7 +4676,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "",
       "question_text_raw": "প্রশ্ন বোধক চিহ্নিত স্থানে কোন চিত্রটি বসবে? (চিত্র দেখুন)",
-      "source_page": null,
+      "source_page": 96,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "১৯৪. প্রশ্ন বোধক চিহ্নিত স্থানে কোন চিত্রটি বসবে? (চিত্র দেখুন)\n\nক)                                       খ)\nগ)                                       ঘ)         (   ;\nব্যাখ্যা\n\nবড় ত্রিভুজের ভেতরে একই আকৃতির ছোট ব্রিভুজ ও কোনা থেকে আসা\nরেখাগুলোর সাথে মিল রেখে প্রশ্ন বোধক স্থানে ঘ চিত্রটি ACH |\n\nউত্তর: ঘ\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ         বিক্রয়ের জন্য নয় 96\n\n===== PAGE 97 =====\n৩৫তম বিসিএস",
       "id": "mecr_0187",
@@ -4604,7 +4685,8 @@
         "has_explanation": false,
         "detected_option_count": 2,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -4720,7 +4802,7 @@
       "answer_raw": "গ",
       "explanation_raw": "৪ সেকেন্ডে বস্তুটি আয়না থেকে ১০ x ৪ = 80 সে.মি. দুরে যায়। প্রতিবিস্ব\n\nআয়নার পিছনে সমান দুরত্বে (8০ সে.মি.) থাকে | তাই বস্ত ও প্রতিবিষ্বের\nদুরত্ব ৪০+ ৪০ ₹ ৮০ সে.মি.।",
       "question_text_raw": "একটি আয়না থেকে একটি TB আয়নার পৃষ্ঠ থেকে পৃষ্ঠের লম্ব বরাবর সেকেন্ডে ১০ সে.মি. বেগে চলতে শুরু করল। ৪ সেকেন্ড পর বস্তুটি ও তার প্রতিবিম্বের মধ্যে দুরত্ব কত হবে?",
-      "source_page": null,
+      "source_page": 100,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "ব্যাখ্যা\n\nঘনকটি অর্ধেক ডুবে ভাসছে মানে ওই অবস্থায় ওজন ও প্লবতা সমান।\nআরও GACT ATS! ওজনের চেয়ে বেড়ে যায়, তাই ছেড়ে দিলে পানি একে\nউপরে ঠেলে তোলে এবং (কিছুক্ষণ দুলে) এটি আগের সাম্যাবস্থায় ফিরে\nআসে।\n\ncous বিসিএস\n১৯৯. একটি আয়না থেকে একটি TB আয়নার পৃষ্ঠ থেকে পৃষ্ঠের লম্ব\nবরাবর সেকেন্ডে ১০ সে.মি. বেগে চলতে শুরু করল। ৪\nসেকেন্ড পর বস্তুটি ও তার প্রতিবিম্বের মধ্যে দুরত্ব কত হবে?\nক) ৪০ সে.মি.         খ) ১৬০ সে.মি.\nগ) ৮০ সে.মি.        ঘ) ০ সে.মি.\nউত্তর: গ\nব্যাখ্যা\n৪ সেকেন্ডে বস্তুটি আয়না থেকে ১০ x ৪ = 80 সে.মি. দুরে যায়। প্রতিবিস্ব\n\nআয়নার পিছনে সমান দুরত্বে (8০ সে.মি.) থাকে | তাই বস্ত ও প্রতিবিষ্বের\nদুরত্ব ৪০+ ৪০ ₹ ৮০ সে.মি.।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 100\n\n===== PAGE 101 =====\n৪৯তম বিশেষ (শিক্ষা) বিসিএস",
       "id": "mecr_0192",
@@ -4729,7 +4811,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4770,7 +4853,7 @@
       "answer_raw": "গ",
       "explanation_raw": "১৫ মিটার স্কেল ৩ : ২ অনুপাতে ভাগ হলে ১০ কেজির দিকের বাহু ৯\nমিটার, অন্য বাহু ৬ মিটার। ভারসাম্যের শর্ত: ওজন x দুরত্ব দুই পাশে\nসমান। ১০ x ৯ _ WX ৬, তাই W= ১৫ কেজি।",
       "question_text_raw": "15 মিটার লম্বা একটি স্কেলের এক প্রান্তে 10 কেজি ওজন বাঁধা হয়েছে। একই প্রান্ত থেকে স্কেলের দৈর্ঘ্যের 3:2 অনুপাতে একটি পেরেক লাগানো আছে। অপর প্রান্তে কত কেজি ওজন দিলে",
-      "source_page": null,
+      "source_page": 101,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "২০১. 15 মিটার লম্বা একটি স্কেলের এক প্রান্তে 10 কেজি ওজন বাঁধা\nহয়েছে। একই প্রান্ত থেকে স্কেলের দৈর্ঘ্যের 3:2 অনুপাতে একটি\nপেরেক লাগানো আছে। অপর প্রান্তে কত কেজি ওজন দিলে\nক) 45             খ) 30\nগ) 15           ঘ) 5\nউত্তর: গ\n\nব্যাখ্যা\n১৫ মিটার স্কেল ৩ : ২ অনুপাতে ভাগ হলে ১০ কেজির দিকের বাহু ৯\nমিটার, অন্য বাহু ৬ মিটার। ভারসাম্যের শর্ত: ওজন x দুরত্ব দুই পাশে\nসমান। ১০ x ৯ _ WX ৬, তাই W= ১৫ কেজি।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 10?\n\n===== PAGE 102 =====\n৪৭তম বিসিএস",
       "id": "mecr_0194",
@@ -4779,7 +4862,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -4919,7 +5003,7 @@
       "answer_raw": "ক",
       "explanation_raw": "সাধারণ স্তু ঘড়ির কাটার দিকে ঘোরালে ভেতরে ঢোকে (ডানহাতি AT) |\nতাই দুটির ঘোরার দিক একই।",
       "question_text_raw": "Be ঘড়ির কীটার ঘূর্ণন গতির দিক-",
-      "source_page": null,
+      "source_page": 105,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "২০৭. Be ঘড়ির কীটার ঘূর্ণন গতির দিক-\nক) একই দিকে          খ) উল্টো দিকে\nগ) উলম্ব রেখায়        ঘ) সমান্তরালে\nউত্তর: ক\nব্যাখ্যা\n\nসাধারণ স্তু ঘড়ির কাটার দিকে ঘোরালে ভেতরে ঢোকে (ডানহাতি AT) |\nতাই দুটির ঘোরার দিক একই।\n\nঅনন্য একাডেমি : বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 105\n\n===== PAGE 106 =====\n৪০তম বিসিএস",
       "id": "mecr_0200",
@@ -4928,7 +5012,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -4969,7 +5054,7 @@
       "answer_raw": "খ",
       "explanation_raw": "লিভারের ভারসাম্যের শর্ত: বা পাশের (ওজন x অবলম্বন থেকে দুরত্ব) =\n\nডান পাশের (ওজন x দুরত্ব) । ১০০ X1= WX ৫, তাই ঘর 5 ৭০০ + ৫ _\n১৪০ কেজি।",
       "question_text_raw": "ভারসাম্য রক্ষা করতে Fiche স্থানে কত কেজি রাখতে হবেঃ (চিত্র: অবলম্বনের বাম দিকে ৭ মিটার দুরে 100 keg, ভান দিকে ৫ মিটার দুরে ?) 100 ? ৭ A ¢ বাঁ বাহু ৭ মিটার, ডান বাহু ৫ মিটার; বাঁয়ে 100 kg",
-      "source_page": null,
+      "source_page": 106,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "২০৯. ভারসাম্য রক্ষা করতে Fiche স্থানে কত কেজি রাখতে হবেঃ\n(চিত্র: অবলম্বনের বাম দিকে ৭ মিটার দুরে 100 keg, ভান দিকে\n৫ মিটার দুরে ?)\n\n100                                                                      ?\n৭                   A            ¢\n\nবাঁ বাহু ৭ মিটার, ডান বাহু ৫ মিটার; বাঁয়ে 100 kg\n\nক) ১২০            খ) ১৪০\nগ) ১৬০           ঘ) ৮০\nউত্তর: খ\nব্যাখ্যা\nলিভারের ভারসাম্যের শর্ত: বা পাশের (ওজন x অবলম্বন থেকে দুরত্ব) =\n\nডান পাশের (ওজন x দুরত্ব) । ১০০ X1= WX ৫, তাই ঘর 5 ৭০০ + ৫ _\n১৪০ কেজি।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 106\n\n===== PAGE 107 =====\n৩৭তম বিসিএস",
       "id": "mecr_0202",
@@ -4978,7 +5063,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -5069,7 +5155,7 @@
       "answer_raw": "গ",
       "explanation_raw": "লিভারের ভারসাম্যের শত্ত: বাঁ পাশের (ওজন x অবলম্বন থেকে দুরত্ব) =\n\nভান পাশের (ওজন x FAQ) | Wx ৩_৬ x 8, তাই ঘঘ_২৪৯৩-৮\nকেজি।",
       "question_text_raw": "ভারসাম্য রক্ষা করতে নিচের চিত্রে বাম দিকে কত ওজন রাখতে হবেঃ (চিত্র: বাম বাহু ৩ মি. ডান বাহু ৪ মি., ভান দিকে ৬ কেজি) বাঁ বাহু ৩ মিটার, ডান বাহু ৪ মিটার; ডানে ৬ কেজি",
-      "source_page": null,
+      "source_page": 108,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "২১৩. ভারসাম্য রক্ষা করতে নিচের চিত্রে বাম দিকে কত ওজন রাখতে\nহবেঃ (চিত্র: বাম বাহু ৩ মি. ডান বাহু ৪ মি., ভান দিকে ৬ কেজি)\n\nবাঁ বাহু ৩ মিটার, ডান বাহু ৪ মিটার; ডানে ৬ কেজি\n\nক) ৪ কেজি         খ) ৬ কেজি\nগ) ৮ কেজি         ঘ) ১০ কেজি\nউত্তর: গ\nব্যাখ্যা\nলিভারের ভারসাম্যের শত্ত: বাঁ পাশের (ওজন x অবলম্বন থেকে দুরত্ব) =\n\nভান পাশের (ওজন x FAQ) | Wx ৩_৬ x 8, তাই ঘঘ_২৪৯৩-৮\nকেজি।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক * নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 108\n\n===== PAGE 109 =====\nটপিক 8.৪ * ৪টি প্রশ্ন\n\nবিবিধ\n\n৫০তম বিসিএস",
       "id": "mecr_0206",
@@ -5078,7 +5164,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -5119,7 +5206,7 @@
       "answer_raw": "ক",
       "explanation_raw": "টারম্যানের শ্রেণিবিভাগে বুদ্ধ্যহ্ক (0) ১৪০ বা তার বেশি হলে তাকে\nসর্বোচ্চ স্তর, অর্থাৎ অতিশয় প্রতিভাশালী” (near genius or genius)\nধরা হয়।",
       "question_text_raw": "যাদের বুদ্ধ্যঙ্ক ১৪০ বা তার উধের্ব তাদের বলা হয়-",
-      "source_page": null,
+      "source_page": 109,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "২১৫. যাদের বুদ্ধ্যঙ্ক ১৪০ বা তার উধের্ব তাদের বলা হয়-\nক) অতিশয় প্রতিভাশালী\nখ) প্রতিভাশালী\nগ) সাধারণ\nঘ) মানসিক প্রতিবন্ধী\nউত্তর: ক\n\nব্যাখ্যা\n\nটারম্যানের শ্রেণিবিভাগে বুদ্ধ্যহ্ক (0) ১৪০ বা তার বেশি হলে তাকে\nসর্বোচ্চ স্তর, অর্থাৎ অতিশয় প্রতিভাশালী” (near genius or genius)\nধরা হয়।\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 109\n\n===== PAGE 110 =====\n৪১তম বিসিএস",
       "id": "mecr_0208",
@@ -5128,7 +5215,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -5169,7 +5257,7 @@
       "answer_raw": "খ",
       "explanation_raw": "আসল কারণ পৃথিবীর আহিকি গতি: পৃথিবী নিজ অক্ষের ওপর পশ্চিম থেকে\nপূর্ব দিকে ঘোরে, তাই পূর্বের দেশে সূর্য আগে ওঠে ও আগে ডোবে। প্লেন\nপুর্ব দিকে গেলে সে সুর্যোঁদয়-সূর্যাস্তের দিকেই এগোয়; ফলে দিন দ্রুত ফুরায়\nও ছোট মনে হয়। অপশনগুলোতে এ কারণটি হুবহু নেই (ক অপশনে\nঘোরার দিক ভুল লেখা); পৃথিবীর ঘূর্ণনের কথা বলায় খ-কেই সবচেয়ে",
       "question_text_raw": "ঢাকা থেকে হংকং হয়ে প্লেন নিউইয়র্ক যাওয়ার সময় দিনের সময় কালকে অপেক্ষাকৃত ছোট মনে হয়, কেনঃ",
-      "source_page": null,
+      "source_page": 110,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
       "source_text_before_cleanup": "২১৭. ঢাকা থেকে হংকং হয়ে প্লেন নিউইয়র্ক যাওয়ার সময় দিনের সময়\nকালকে অপেক্ষাকৃত ছোট মনে হয়, কেনঃ\nক) পৃথিবী পশ্চিম দিকে ঘুরছে বলে\nখ) পৃথিবী সূর্যের চারদিকে ঘুরছে বলে\nগ) এক্ষেত্রে এসব ঘূর্ণনের কোন প্রভাব নেই\nঘ) অন্য কোন কারণ আছে\n\nউত্তর: খ\n\nব্যাখ্যা\n\nআসল কারণ পৃথিবীর আহিকি গতি: পৃথিবী নিজ অক্ষের ওপর পশ্চিম থেকে\nপূর্ব দিকে ঘোরে, তাই পূর্বের দেশে সূর্য আগে ওঠে ও আগে ডোবে। প্লেন\nপুর্ব দিকে গেলে সে সুর্যোঁদয়-সূর্যাস্তের দিকেই এগোয়; ফলে দিন দ্রুত ফুরায়\nও ছোট মনে হয়। অপশনগুলোতে এ কারণটি হুবহু নেই (ক অপশনে\nঘোরার দিক ভুল লেখা); পৃথিবীর ঘূর্ণনের কথা বলায় খ-কেই সবচেয়ে\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 110\n\n===== PAGE 111 =====\nবাকি বিষয়গুলোর প্রশ্নব্যাংকও ক্রি\n\nবিসিএস প্রিলিমিনারির ১০টি বিষয়, প্রতিটি আলাদ PDF — বিষয় ও টপিক\nধরে সাজানো, ব্যাখ্যাসহ।\n\nEnglish                                   বাংলা\nবাংলাদেশ বিষয়াবলি                         আন্তর্জাতিক বিষয়াবলি\nসাধারণ বিজ্ঞান                              গাণিতিক যুক্তি\nমানসিক দক্ষতা                       কম্পিউটার ও আইসিটি\nভূগোল ও দুর্যোগ                               নৈতিকতা ও সুশাসন\n\nসব বিষয় এক জায়গায়, ফ্রি ডাউনলোড:\nononnoacademy.com/bces-question-bank\n\nNeoVocab\n\nগল্পে গল্পে\n\nছে\n\nNeoVocab + NeoGrammar, সাথে ৪১-৫০তম বিসিএস প্রশ্ন বিশ্লেষণ",
       "id": "mecr_0210",
@@ -5178,7 +5266,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     }
   ]
