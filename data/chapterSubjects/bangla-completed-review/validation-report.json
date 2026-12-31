@@ -27,13 +27,48 @@
   "records_with_answer": 1021,
   "records_with_explanation": 1021,
   "records_with_four_detected_options": 1021,
-  "manual_review_records": 340,
-  "ocr_manual_review_records": 338,
+  "manual_review_records": 345,
+  "ocr_manual_review_records": 335,
   "validation_status": "complete_number_coverage_but_manual_review_required",
   "limitations": [
     "OCR spelling/diacritic errors may remain, especially in long explanations and English terms.",
     "All PDF-derived OCR records are marked for manual review.",
     "No Catalog IDs were assigned.",
-    "No Firebase/D1 import or GitHub repository update was performed."
-  ]
+    "No Firebase/D1 import or GitHub repository update was performed.",
+    "Mechanical cleanup only: OCR spellings, question correctness, options and explanations have not been fully checked against rendered PDF pages.",
+    "Six non-standard answer values were retained unchanged and flagged for manual review."
+  ],
+  "format_cleanup": {
+    "date": "2026-12-31",
+    "pdf_page_markers_removed": 208,
+    "text_fields_cleaned": 248,
+    "question_and_options_raw_answer_explanation_sections_separated": 1020,
+    "nonstandard_answers_preserved_for_manual_review": [
+      {
+        "question_number": 189,
+        "answer": "সঠিক উত্তর অপশনে নেই"
+      },
+      {
+        "question_number": 431,
+        "answer": "সঠিক উত্তর অপশনে নেই"
+      },
+      {
+        "question_number": 526,
+        "answer": "প্রশ্নটি সমস্যাযুক্ত"
+      },
+      {
+        "question_number": 536,
+        "answer": "প্রশ্নটি সমস্যাযুক্ত"
+      },
+      {
+        "question_number": 872,
+        "answer": "ক/ঘ (উৎস অনুযায়ী সংস্কৃ ত উপসর্গ)"
+      },
+      {
+        "question_number": 951,
+        "answer": "ক, ঘ"
+      }
+    ],
+    "source_text_before_cleanup_preserved": true
+  }
 }
