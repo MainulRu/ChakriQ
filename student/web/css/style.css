@@ -684,3 +684,8 @@ html[data-theme="dark"] .cq-bcs-image{background:#152335}
 .cq-review-options p,.cq-review-answer p{font-size:13px;line-height:1.7;margin:6px 0}
 .cq-review-answer{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
 .cq-review-answer[hidden],.cq-review-questions[hidden],.cq-review-chapters[hidden],.cq-bangla-review-status[hidden]{display:none!important}
+
+/* Dedicated full-screen reader for the independent Bangla completed-review topics. */
+.cq-review-questions-fullscreen{position:fixed!important;inset:0!important;z-index:10050!important;display:block!important;overflow-y:auto!important;overscroll-behavior:contain;background:var(--bg,var(--card,#fff))!important;color:var(--text,inherit)!important;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px))!important;margin:0!important;border-radius:0!important;box-sizing:border-box!important;-webkit-overflow-scrolling:touch}
+body.cq-review-fullscreen-open{overflow:hidden!important}
+.cq-review-questions-fullscreen>.cq-review-back{position:sticky;top:0;z-index:1;margin:0 0 12px}
