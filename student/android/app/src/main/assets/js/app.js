@@ -432,9 +432,15 @@ function openBanglaReviewTopic(chapter,topic){
   html+='</div><div class="cq-review-answer" '+(banglaReviewHideAnswers?'hidden':'')+'><p><b>সঠিক উত্তর:</b> '+escapeHTML(String(q.answer_raw||"উল্লেখ নেই"))+'</p>'+(q.explanation_raw?'<p><b>ব্যাখ্যা:</b> '+escapeHTML(String(q.explanation_raw))+'</p>':'')+'</div></article>';
  });
  host.innerHTML=html;
- $("#banglaReviewBack")?.addEventListener("click",()=>{host.hidden=true;chapters.hidden=false;status.hidden=false;});
+ host.classList.add("cq-review-questions-fullscreen");
+ document.body.classList.add("cq-review-fullscreen-open");
+ host.scrollTop=0;
+ $("#banglaReviewBack")?.addEventListener("click",()=>{
+  host.classList.remove("cq-review-questions-fullscreen");
+  document.body.classList.remove("cq-review-fullscreen-open");
+  host.hidden=true;chapters.hidden=false;status.hidden=false;
+ });
  $("#banglaReviewHideToggle")?.addEventListener("change",event=>{banglaReviewHideAnswers=event.target.checked;host.querySelectorAll(".cq-review-answer").forEach(answer=>answer.hidden=banglaReviewHideAnswers)});
- window.scrollTo({top:$("#banglaCompletedReviewSection")?.offsetTop||0,behavior:"smooth"});
 }
 
 function chapterFrame(chapter,description,content,backFn=renderSubjects){bank.innerHTML='<div class="crumbs"><button id="crumbBank">প্রশ্ন ব্যাংক</button> / <button id="crumbSubject">'+escapeHTML(activeSubject.name)+'</button> / '+escapeHTML(chapter)+'</div>'+head(escapeHTML(chapter),description,true,"chapter-view-head")+content;bank.querySelector(".chapter-view-head .back-btn")?.addEventListener("click",renderSubjects);$("#crumbBank").onclick=renderSubjects;$("#crumbSubject").onclick=()=>openSubject(activeSubject.id)}
