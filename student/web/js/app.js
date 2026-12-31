@@ -478,7 +478,8 @@ async function bindChapterPracticeTopicCards(){
 
 // Independent Bangla completed-review dataset. Keep this source separate from the Universal Question Bank.
 let banglaCompletedReviewData=null;
-let banglaReviewHideAnswers=false;\nlet banglaReviewStep=1,banglaReviewSection='grammar',banglaReviewChapter='';
+let banglaReviewHideAnswers=false;
+let banglaReviewStep=1,banglaReviewSection='grammar',banglaReviewChapter='';
 async function loadBanglaCompletedReview(){
  const section=$("#banglaCompletedReviewSection");if(!section)return;
  const status=$("#banglaReviewStatus"),host=$("#banglaReviewChapters");
@@ -506,10 +507,10 @@ function renderBanglaReviewChapters(){
   topics.get(topic).push(q);
  });
  const bn=value=>String(value).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);
- const clean=value=>String(value).replace(/^\\s*\\d+(?:\\.\\d+)*\\s*[·.)-]\\s*/,"").trim();
+ const clean=value=>String(value).replace(/^\s*\d+(?:\.\d+)*\s*[·.)-]\s*/,"").trim();
  const sections=[
-  {id:"grammar",title:"বাংলা ব্যাকরণ",count:"৫২৯",icon:"✎",test:/^[5-8]\\s*·/},
-  {id:"literature",title:"বাংলা সাহিত্য",count:"২,০১৫",icon:"▤",test:/^[1-4]\\s*·/}
+  {id:"grammar",title:"বাংলা ব্যাকরণ",count:"৫২৯",icon:"✎",test:/^[5-8]\s*·/},
+  {id:"literature",title:"বাংলা সাহিত্য",count:"২,০১৫",icon:"▤",test:/^[1-4]\s*·/}
  ];
  const topicCount=[...groups.values()].reduce((count,topics)=>count+topics.size,0);
  const questionCount=data.questions.length;
@@ -526,7 +527,7 @@ function renderBanglaReviewChapters(){
   const section=sections.find(x=>x.id===banglaReviewSection)||sections[0];
   const chapters=[...groups.entries()].filter(([chapter])=>section.test.test(chapter));
   host.innerHTML=backButton(1,"বিভাগে ফিরে যান")+'<div class="cq-review-step-indicator"><b>ধাপ ২</b><span>'+section.title+' — অধ্যায় নির্বাচন করুন</span></div><div class="cq-review-step-list">'+chapters.map(([chapter,topics])=>{
-   const chapterNo=(chapter.match(/^\\s*\\d+/)||[])[0]||"";
+   const chapterNo=(chapter.match(/^\s*\d+/)||[])[0]||"";
    const total=[...topics.values()].reduce((n,items)=>n+items.length,0);
    return '<button type="button" class="cq-review-step-row" data-review-chapter="'+escapeHTML(chapter)+'"><span class="cq-review-step-number">'+bn(chapterNo)+'</span><span class="cq-review-step-copy"><b>'+escapeHTML(clean(chapter))+'</b><small>'+topics.size.toLocaleString("bn-BD")+'টি টপিক · '+total.toLocaleString("bn-BD")+'টি প্রশ্ন</small></span><i>›</i></button>';
   }).join("")+'</div>';
@@ -535,7 +536,7 @@ function renderBanglaReviewChapters(){
   const section=sections.find(x=>x.id===banglaReviewSection)||sections[0];
   const topics=groups.get(banglaReviewChapter)||new Map();
   host.innerHTML=backButton(2,"অধ্যায় তালিকায় ফিরে যান")+'<div class="cq-review-step-indicator"><b>ধাপ ৩</b><span>'+escapeHTML(clean(banglaReviewChapter))+' — টপিক নির্বাচন করুন</span></div><div class="cq-review-step-list">'+[...topics.entries()].map(([topic,questions])=>{
-   const number=(topic.match(/^\\s*\\d+(?:\\.\\d+)*/)||[])[0]||"";
+   const number=(topic.match(/^\s*\d+(?:\.\d+)*/)||[])[0]||"";
    return '<button type="button" class="cq-review-step-row cq-review-topic-row" data-review-topic="'+escapeHTML(topic)+'"><span class="cq-review-step-number">'+bn(number)+'</span><span class="cq-review-step-copy"><b>'+escapeHTML(clean(topic))+'</b><small>'+questions.length.toLocaleString("bn-BD")+'টি MCQ</small></span><i>›</i></button>';
   }).join("")+'</div>';
   setStatus(3);
