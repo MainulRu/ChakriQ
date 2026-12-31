@@ -7,7 +7,7 @@
   "status": "review_required",
   "expected_question_count": 647,
   "extracted_question_count": 554,
-  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.,Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null. Math record 318: answer normalized to গ from its own OCR explanation (x=0.001); retained manual-review flag because printed answer glyph is OCR-corrupted. Recovered 10 missing math exam-history labels from explicit OCR page headings; ambiguous headings remain for manual review.",
+  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.,Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null. Math record 318: answer normalized to গ from its own OCR explanation (x=0.001); retained manual-review flag because printed answer glyph is OCR-corrupted. Recovered 10 missing math exam-history labels from explicit OCR page headings; ambiguous headings remain for manual review. Recovered 11 additional missing exam-history labels from explicit PSM3/PSM4 OCR headings; ambiguous headings remain flagged.",
   "questions": [
     {
       "question_number": 1,
@@ -5399,7 +5399,7 @@
     },
     {
       "question_number": 216,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\na-{a-(at+1)}}\n=a-fa-a-1}\n০25\n\n=at+l\n\n১০ম বিসিএস\n২২২. a+b=5 এবং a—-b=3 হলে ab এর মান কতঃ\nক) 2              খ) 3\nগ) এ             ঘ) 5",
       "options_detected": {
         "ক": "2",
@@ -5420,12 +5420,14 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": false,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "history_recovered_from_ocr": true,
+        "history_review_note": "PSM3/PSM4 page 167: explicit ১০ম বিসিএস heading immediately before source question 222."
       }
     },
     {
       "question_number": 217,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "১০ম বিসিএস\n\n২২৩. যদি (x - 5)(at+ x) =x2- 25 তবে a এর মান কতঃ\n\nক) -5              খ) 5\nগ) 25            ঘ) -25\n\nব্যাখ্যা\n\nআমরা জানি, স_ 25 = x2 - 52=(x-5)(x+ 5)\nপ্রশ্নমতে,\n\n(x — 5)(a+x) = (x- 5)(x +5)\nq,at+tx=x+5\n\n৮5৪55\n\n২২৪. atb+c=0 হলে ৪3+133+ 03 এর মান কতঃ\n\nক) abc             খ) 38120\nগ) 68190          ঘ) 98100\nব্যাখ্যা\nদেওয়৷ আছে, at+b+c=0\nq,at+b=-c\nউভয় পক্ষকে ঘন করে,\n\n(a + b)3 = (-c)8\n\nবা, a3 + b3 + 3ab(a + b) = -c3\n\nবা, a3 + b? + 3ab(-c) = -c3 [a + b =-c বসিয়ে]\nবা, a3 + b’ — 3abe = -c3\n\n“a3 + b3 + 03 = 38100",
       "options_detected": {
         "ক": "-5",
@@ -5445,7 +5447,9 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "history_recovered_from_ocr": true,
+        "history_review_note": "PSM3/PSM4 page 168: explicit ১০ম বিসিএস heading for source question 223."
       }
     },
     {
@@ -5471,7 +5475,7 @@
     },
     {
       "question_number": 219,
-      "exam_history_raw": "",
+      "exam_history_raw": "৫০তম বিসিএস",
       "question_and_options_raw": "টপিক ২.২ * ২১টি প্রশ্ন\n\nউৎপাদক, বহুপদী, ভাগশেষ ও বীজগাণিতিক\nল.সা.গু.-গ.সা.গু.\n\n১০ম-২০তম          ২১তম-৩০তম         ৩১তম-৪8০তম         8১তম-৫০তম\nহে      2]\nuf                  Mig                  ef                   ঙ্টি\ncoum বিসিএস\n২২৫. x4- Ox +1 Ex — 3 দিয়ে ভাগ করলে ভাগশেষ কত হবেঃ\nক) 2                                   খ) 81\nগ) 0                                   ঘ) 76",
       "options_detected": {
         "ক": "2",
@@ -5491,7 +5495,9 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "history_recovered_from_ocr": true,
+        "history_review_note": "PSM4 page 169: explicit ৫০তম বিসিএস heading before source question 225."
       }
     },
     {
@@ -6541,7 +6547,7 @@
     },
     {
       "question_number": 262,
-      "exam_history_raw": "",
+      "exam_history_raw": "২২তম বিসিএস",
       "question_and_options_raw": "২হতম বিসিএস\n২৬৯. একটি প্রকৃত ALC হর ও লবের অন্তর ২, হর ও লব উভয়\nথেকে ৩ বিয়োগ করলে যে ভগ্নাংশ পাওয়া যায় তার সঙ্গে ৯\n\nযোগ করলে যোগফল ১ হয়, ভগ্মাংশটি কতঃ\n\nক) এ            খ) =\n৯             ১১\nay ২          ঘ) -১৩.\n১৩             ১৫",
       "options_detected": {
         "ক": "এ",
@@ -6560,7 +6566,9 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "history_recovered_from_ocr": true,
+        "history_review_note": "PSM4 page 200: explicit ২২তম বিসিএস heading before source question 269."
       }
     },
     {
@@ -6891,7 +6899,7 @@
     },
     {
       "question_number": 276,
-      "exam_history_raw": "",
+      "exam_history_raw": "৫০তম বিসিএস",
       "question_and_options_raw": "টপিক ২.৪ * ১৭টি প্রশ্ন\n\nঅসমতা\n\n২১তম-৩০তম       ৩১তম-৪8০তম       ৪১তম-৫&০তম\n\n|                                        a                     Es\nsft                     Mig                    ১০টি\n\n২৮৩, [3য় _ 1] «2 এর সমাধান সেট:\n\nক) (-ব্*০)          খ) (3১০\nগ) (১3)         ঘ) (,-4)\nব্যাখ্যা\n[38122\n\nবা72422 1 <2\n\nA, -2+1<3x<241 [প্রতি পক্ষে 1 যোগ করে]\nal, -1<3x<3\n\nবা,-ঁ <x <1 [প্রতি পক্ষকে ও দ্বারা ভাগ করে]\n\na সমাধান সেট (৮, 1)\n\ncous বিসিএস",
       "options_detected": {
         "ক": "(-ব্*০)",
@@ -6911,7 +6919,9 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "history_recovered_from_ocr": true,
+        "history_review_note": "PSM4 page 211: explicit ৫০তম বিসিএস heading before source question 283."
       }
     },
     {
@@ -8618,7 +8628,7 @@
     },
     {
       "question_number": 346,
-      "exam_history_raw": "",
+      "exam_history_raw": "৪৩তম বিসিএস",
       "question_and_options_raw": "",
       "options_detected": {},
       "answer_raw": "খ",
@@ -8634,7 +8644,9 @@
         "detected_option_count": 0,
         "needs_manual_review": true,
         "psm3_psm4_match": false,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "history_recovered_from_ocr": true,
+        "history_review_note": "PSM3/PSM4 page 253: explicit ৪৩তম বিসিএস heading for source question 354."
       }
     },
     {
@@ -9371,7 +9383,7 @@
     },
     {
       "question_number": 376,
-      "exam_history_raw": "",
+      "exam_history_raw": "৫০তম বিসিএস",
       "question_and_options_raw": "cous বিসিএস\n\n৩৮৪. (2727 585)7 এর বিস্ত তিতে মধ্যপদ কততম পদটি?\n\n1\nxX\nক) পঞ্চম\nগ) অষ্টম\n\nব্যাখ্যা\n\n1      iL\nx2-24+   =(x-   2\n=  (  =)\n\nএ (2-24 2)7= f(x- 20257 3)\n\nদ্বিপদী বিস্তৃতিতে ঘাত n হলে পদসংখ্যা + 1\n\nএখানে পদসংখ্যা _14+1 715\n\n15টি পদের মধ্যপদ = 4৯7 = gy পদ\n\n.. মধ্যপদ অষ্টম পদটি\n\n৩৮৫. 149 এর মান কতঃ\nক) -1\nগ) 1\n\nব্যাখ্যা\nআমরা জানি, 12--_1 এবং 1451\n149 5 148 ৮15 (14)12 ৮151 ৮151\n\nwrest =f\n\nwm 4\n= 4 [লব ও ete i aa গুণ করে]\n\n1\n=1\n\n=-i\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ",
       "options_detected": {
         "ক": "পঞ্চম",
@@ -9389,7 +9401,9 @@
         "has_explanation": false,
         "detected_option_count": 2,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "history_recovered_from_ocr": true,
+        "history_review_note": "PSM3/PSM4 page 270: explicit ৫০তম বিসিএস heading before source question 384."
       }
     },
     {
@@ -10446,7 +10460,7 @@
     },
     {
       "question_number": 419,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "১০ম বিসিএস\n৪২৭. ত্রিভুজের একটি কোণ এর অপর দুটি কোণের সমষ্টির সমান হলে\nত্রিভুজটি-\nক) সমকোণী           খ) স্ুলকোণী\nগ) সমবাহু           ঘ) সুক্ষ্মকোণী",
       "options_detected": {
         "ক": "সমকোণী",
@@ -10466,7 +10480,9 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "history_recovered_from_ocr": true,
+        "history_review_note": "PSM3/PSM4 page 304: explicit ১০ম বিসিএস heading before source question 427."
       }
     },
     {
@@ -11917,7 +11933,7 @@
     },
     {
       "question_number": 478,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "১০ম বিসিএস\n৪৮৬. সমবাহু ত্রিভুজের বাহুর দৈর্ঘ্য ঘদি ‘a’ হয় তবে ক্ষেত্রফল হবে-\n\nক) ( eS a2          খ) 410)9\n৩                 ১\nগ) (3)          ঘ) 4102)92",
       "options_detected": {
         "ক": "( eS a2",
@@ -11937,12 +11953,14 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "history_recovered_from_ocr": true,
+        "history_review_note": "PSM3/PSM4 page 359: explicit ১০ম বিসিএস heading before source question 486."
       }
     },
     {
       "question_number": 479,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "১০ম বিসিএস\n৪৮৭. fage ABC এর BE = FE = CF | AEC এর ক্ষেত্রফল ৪৮\n\nবর্গফুট হলে, ত্রিভুজ ABC এর ক্ষেত্রফল কত SPH?\nক) ৭২             খ) ৬০\nগ) ৪৮           ঘ) ৬৪",
       "options_detected": {
         "ক": "৭২",
@@ -11962,7 +11980,9 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "history_recovered_from_ocr": true,
+        "history_review_note": "PSM3/PSM4 page 360: explicit ১০ম বিসিএস heading before source question 487."
       }
     },
     {
@@ -12389,7 +12409,7 @@
     },
     {
       "question_number": 497,
-      "exam_history_raw": "",
+      "exam_history_raw": "৫০তম বিসিএস",
       "question_and_options_raw": "cous বিসিএস\n৫০৫. সেট 12, 3, 4} এর প্রকৃত উপসেট কয়টি:\nক) 3              a) 7\nগ) 8            ঘ) 9",
       "options_detected": {
         "ক": "3 a) 7",
@@ -12408,7 +12428,9 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "history_recovered_from_ocr": true,
+        "history_review_note": "PSM3/PSM4 page 376: explicit ৫০তম বিসিএস heading before source question 505."
       }
     },
     {
@@ -13844,7 +13866,7 @@
     "difference_from_cover": -9,
     "records_missing_page": 0,
     "records_missing_question_text": 9,
-    "records_missing_exam_history": 29,
+    "records_missing_exam_history": 18,
     "records_with_invalid_answer": 1,
     "records_without_four_detected_options": 127,
     "records_missing_explanation": 65,
