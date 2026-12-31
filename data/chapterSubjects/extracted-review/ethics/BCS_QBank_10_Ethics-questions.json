@@ -641,42 +641,56 @@
     {
       "question_number": 26,
       "exam_history_raw": "৪১তম বিসিএস",
-      "question_and_options_raw": "",
-      "options_detected": {},
+      "question_and_options_raw": "২৬. Political Ideals গ্রন্থের লেখক কে?\nক) মেকিয়াভেলি\nখ) রাসেল\nগ) প্লেটো\nঘ) এরিস্টটল",
+      "options_detected": {
+        "ক": "মেকিয়াভেলি",
+        "খ": "রাসেল",
+        "গ": "প্লেটো",
+        "ঘ": "এরিস্টটল"
+      },
       "answer_raw": "খ",
       "explanation_raw": "",
-      "question_text_raw": "",
+      "question_text_raw": "Political Ideals গ্রন্থের লেখক কে?",
       "source_page": 17,
       "source_pdf": "BCS_QBank_10_Ethics.pdf",
-      "source_text_before_cleanup": "উত্তর: খ\n\n৪১তম বিসিএস",
+      "source_text_before_cleanup": "উত্তর: খ\n\n৪১তম বিসিএস\n[Recovery: OCR PSM3 and PSM4, page 17]\n২৬. Political Ideals গ্রন্থের লেখক কে?\nক) মেকিয়াভেলি\nখ) রাসেল\nগ) প্লেটো\nঘ) এরিস্টটল",
       "id": "etcr_0026",
       "validation": {
         "has_answer": true,
         "has_explanation": false,
-        "detected_option_count": 0,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": true,
+        "correction_note": "Question/options recovered from both OCR modes; visual PDF verification pending."
+      },
+      "source_question_number": "২৬"
     },
     {
       "question_number": 27,
       "exam_history_raw": "৪১তম বিসিএস",
-      "question_and_options_raw": "",
-      "options_detected": {},
+      "question_and_options_raw": "২৭. প্লেটো ‘Republic’ বলতে বুঝিয়েছেন—\nক) প্রজ্ঞা, সাহস, আত্মনিয়ন্ত্রণ ও ন্যায়\nখ) আত্মপ্রত্যয়, প্রেষণা ও নিয়ন্ত্রণ\nগ) সুখ, ভালোত্ব ও প্রেম\nঘ) প্রজ্ঞা, আত্মনিয়ন্ত্রণ ও সুখ ও ন্যায়",
+      "options_detected": {
+        "ক": "প্রজ্ঞা, সাহস, আত্মনিয়ন্ত্রণ ও ন্যায়",
+        "খ": "আত্মপ্রত্যয়, প্রেষণা ও নিয়ন্ত্রণ",
+        "গ": "সুখ, ভালোত্ব ও প্রেম",
+        "ঘ": "প্রজ্ঞা, আত্মনিয়ন্ত্রণ ও সুখ ও ন্যায়"
+      },
       "answer_raw": "ক",
       "explanation_raw": "",
-      "question_text_raw": "",
-      "source_page": null,
+      "question_text_raw": "প্লেটো ‘Republic’ বলতে বুঝিয়েছেন—",
+      "source_page": 17,
       "source_pdf": "BCS_QBank_10_Ethics.pdf",
-      "source_text_before_cleanup": "উত্তর: ক\n\nপ্লেটো Republic গ্রন্থে চারটি প্রধান সদ্গুণের কথা বলেছেন: প্রজ্ঞা\n(wisdom), সাহস (courage), আত্মনিয়ন্ত্রণ (temperance) ও ন্যায়\n\n(justice) |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 17\n\n===== PAGE 18 =====\n৪৬তম, ৪০তম বিসিএস",
+      "source_text_before_cleanup": "উত্তর: ক\n\nপ্লেটো Republic গ্রন্থে চারটি প্রধান সদ্গুণের কথা বলেছেন: প্রজ্ঞা\n(wisdom), সাহস (courage), আত্মনিয়ন্ত্রণ (temperance) ও ন্যায়\n\n(justice) |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 17\n\n===== PAGE 18 =====\n৪৬তম, ৪০তম বিসিএস\n[Recovery: OCR PSM3 and PSM4, page 17]\n২৭. প্লেটো ‘Republic’ বলতে বুঝিয়েছেন—\nক) প্রজ্ঞা, সাহস, আত্মনিয়ন্ত্রণ ও ন্যায়\nখ) আত্মপ্রত্যয়, প্রেষণা ও নিয়ন্ত্রণ\nগ) সুখ, ভালোত্ব ও প্রেম\nঘ) প্রজ্ঞা, আত্মনিয়ন্ত্রণ ও সুখ ও ন্যায়",
       "id": "etcr_0027",
       "validation": {
         "has_answer": true,
         "has_explanation": false,
-        "detected_option_count": 0,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": true,
+        "correction_note": "Question/options recovered from both OCR modes; visual PDF verification pending."
+      },
+      "source_question_number": "২৭"
     },
     {
       "question_number": 28,
@@ -2905,7 +2919,7 @@
     {
       "question_number": 117,
       "exam_history_raw": "৩৬তম বিসিএস",
-      "question_and_options_raw": "ক) স্বাধীনতা            খ) ক্ষমতা\nগ) কর্মদক্ষতা                 ঘ) জনকল্যাণ",
+      "question_and_options_raw": "১১৮. একজন জনপ্রশাসকের মৌলিক মূল্যবোধ হলো—\nক) স্বাধীনতা\nখ) ক্ষমতা\nগ) কর্মদক্ষতা\nঘ) জনকল্যাণ",
       "options_detected": {
         "ক": "স্বাধীনতা",
         "খ": "ক্ষমতা",
@@ -2914,18 +2928,20 @@
       },
       "answer_raw": "ঘ",
       "explanation_raw": "",
-      "question_text_raw": "",
+      "question_text_raw": "একজন জনপ্রশাসকের মৌলিক মূল্যবোধ হলো—",
       "source_page": 58,
       "source_pdf": "BCS_QBank_10_Ethics.pdf",
-      "source_text_before_cleanup": "ক) স্বাধীনতা            খ) ক্ষমতা\nগ) কর্মদক্ষতা                 ঘ) জনকল্যাণ\nউত্তর: ঘ\nটপিক ২.৪ * ৭টি প্রশ্ন\nসংবিধান, অধিকার ও আইন\n৩১তম-৪8০তম      ৪১তম-৫০তম\nহর     Pi\noft            ৪টি\n৪৭তম বিসিএস",
+      "source_text_before_cleanup": "ক) স্বাধীনতা            খ) ক্ষমতা\nগ) কর্মদক্ষতা                 ঘ) জনকল্যাণ\nউত্তর: ঘ\nটপিক ২.৪ * ৭টি প্রশ্ন\nসংবিধান, অধিকার ও আইন\n৩১তম-৪8০তম      ৪১তম-৫০তম\nহর     Pi\noft            ৪টি\n৪৭তম বিসিএস\n[Recovery: OCR PSM3 and PSM4, page 58]\n১১৮. একজন জনপ্রশাসকের মৌলিক মূল্যবোধ হলো—\nক) স্বাধীনতা\nখ) ক্ষমতা\nগ) কর্মদক্ষতা\nঘ) জনকল্যাণ",
       "id": "etcr_0117",
       "validation": {
         "has_answer": true,
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": true,
+        "correction_note": "Question/options recovered from both OCR modes; visual PDF verification pending."
+      },
+      "source_question_number": "১১৮"
     },
     {
       "question_number": 118,
@@ -3112,11 +3128,11 @@
     "extracted_records": 124,
     "pdf_cover_question_count": 125,
     "difference_from_cover": -1,
-    "records_missing_page": 67,
-    "records_missing_question_text": 5,
+    "records_missing_page": 66,
+    "records_missing_question_text": 2,
     "records_missing_exam_history": 8,
     "records_with_invalid_answer": 0,
-    "records_without_four_detected_options": 3,
+    "records_without_four_detected_options": 1,
     "records_missing_explanation": 41,
     "status": "review_required"
   },
