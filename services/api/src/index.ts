@@ -411,9 +411,19 @@ async function fetchCanonicalUniversalDataset(){
  })();
  try{return await bcsDatasetLoad}catch(error){cachedBcsDataset=null;cachedBcsDatasetUntil=0;throw error}finally{bcsDatasetLoad=null}
 }
-let cachedBcsUniversalIndex:{dataset:any;statusUpdatedAt:string;deletionUpdatedAt:string;rows:any[];commonRows:any[];byId:Map<string,any>}|null=null;
+async function fetchChapterPracticeCatalogForStudent(){
+ const url="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/chapterSubjects/catalog.json";
+ const response=await fetch(url,{headers:{accept:"application/json","cache-control":"no-cache"},cache:"no-store"});
+ if(!response.ok)throw Error("GITHUB_CHAPTER_PRACTICE_CATALOG_READ_FAILED:"+response.status);
+ const catalog=await response.json() as any;
+ if(catalog?.sourceOfTruth!=="github"||!Array.isArray(catalog.groups))throw Error("GITHUB_CHAPTER_PRACTICE_CATALOG_INVALID");
+ return catalog;
+}
+let cachedBcsUniversalIndex:{dataset:any;statusUpdatedAt:string;deletionUpdatedAt:string;catalogFingerprint:string;rows:any[];commonRows:any[];byId:Map<string,any>}|null=null;
 async function githubUniversalIndex(){
  const dataset=await fetchCanonicalUniversalDataset();
+ const catalog=await fetchChapterPracticeCatalogForStudent().catch(error=>{console.error("CHAPTER_PRACTICE_CATALOG_ENRICHMENT_UNAVAILABLE",error instanceof Error?error.message:String(error));return null;});
+ const catalogFingerprint=catalog?JSON.stringify(catalog):"";
  // Student MCQ reads remain GitHub-only: apply the canonical status-only snapshot
  // so Publish actions become visible without rewriting the master question dataset.
  const [statusSnapshot,deletionSnapshot]=await Promise.all([readUniversalQuestionStatusSnapshot(),readUniversalQuestionDeletionSnapshot()]);
@@ -422,7 +432,21 @@ async function githubUniversalIndex(){
  const deletedIds=new Set((deletionSnapshot.questionDeletions||[]).filter(item=>item.deleted===true).map(item=>String(item.id)));
  const publishedExamById=new Map((statusSnapshot.questionStatuses||[]).map(item=>[String(item.id),Array.isArray(item.publishedExamAppearances)&&item.publishedExamAppearances.length?item.publishedExamAppearances:(item.publishedExam?[item.publishedExam]:[])]));
  const statusUpdatedAt=String(statusSnapshot.updatedAt||""),deletionUpdatedAt=String(deletionSnapshot.updatedAt||"");
- if(cachedBcsUniversalIndex?.dataset===dataset&&cachedBcsUniversalIndex.statusUpdatedAt===statusUpdatedAt&&cachedBcsUniversalIndex.deletionUpdatedAt===deletionUpdatedAt)return cachedBcsUniversalIndex;
+ if(cachedBcsUniversalIndex?.dataset===dataset&&cachedBcsUniversalIndex.statusUpdatedAt===statusUpdatedAt&&cachedBcsUniversalIndex.deletionUpdatedAt===deletionUpdatedAt&&cachedBcsUniversalIndex.catalogFingerprint===catalogFingerprint)return cachedBcsUniversalIndex;
+ const chapterPracticeMappingByQuestion=new Map<string,any>();
+ for(const group of catalog?.groups||[]){
+  const visit=(node:any,parentChapter:any)=>{
+   const mapping=node?.questionMapping,ids=Array.isArray(mapping?.questionIds)?mapping.questionIds:[];
+   const chapterNode=parentChapter||node;
+   for(const questionId of ids){
+    const id=String(questionId||"");
+    if(/^q_[a-f0-9]{64}$/.test(id))chapterPracticeMappingByQuestion.set(id,{subjectId:String(group.subjectId||"bn"),chapter:String(chapterNode.title||""),topicId:String(node.id||""),topic:parentChapter?String(node.title||""):"",subtopicId:"",subtopic:""});
+   }
+   for(const child of Array.isArray(node?.topics)?node.topics:[])visit(child,chapterNode);
+   for(const child of Array.isArray(node?.subtopics)?node.subtopics:[])visit(child,parentChapter||node);
+  };
+  for(const chapter of Array.isArray(group?.chapters)?group.chapters:[])visit(chapter,null);
+ }
  const byId=new Map<string,any>(),rows:any[]=[];
  for(const record of studentDataset.questions){
   const id=String(record?.id||record?.payload?.id||"");
@@ -433,6 +457,15 @@ async function githubUniversalIndex(){
   const answer=String(payload.answer||"").toUpperCase();
   if(!["A","B","C","D"].includes(answer))continue;
   const mapped:{[key:string]:any}=mapUniversalQuestionForStudent(id,payload);
+  const chapterMapping=chapterPracticeMappingByQuestion.get(id);
+  if(chapterMapping){
+   mapped.subjectId=chapterMapping.subjectId||mapped.subjectId;
+   mapped.chapter=chapterMapping.chapter||mapped.chapter;
+   mapped.topicId=chapterMapping.topicId||mapped.topicId;
+   mapped.topic=chapterMapping.topic||mapped.topic;
+   mapped.subtopicId=chapterMapping.subtopicId||"";
+   mapped.subtopic=chapterMapping.subtopic||"";
+  }
   // The canonical payload can contain appearances from exams that are not published.
   // Never expose those appearances in the student-facing Published MCQ history.
   const publishedExams=publishedExamById.get(id)||[];
@@ -443,7 +476,7 @@ async function githubUniversalIndex(){
  }
  const studentRows=mergePublishedDuplicateExamHistory(rows,byId);
  const commonRows=groupCommonPublishedQuestions(rows,byId);
- const index={dataset,statusUpdatedAt,deletionUpdatedAt,rows:studentRows,commonRows,byId};
+ const index={dataset,statusUpdatedAt,deletionUpdatedAt,catalogFingerprint,rows:studentRows,commonRows,byId};
  cachedBcsUniversalIndex=index;
  return index;
 }
@@ -2186,7 +2219,7 @@ async function banglaTopicReviewRequest(req:Request,env:Env){
  const actor=await firebaseUser(env,idToken);
  if(!actor)return respond(req,{success:false,message:"সেশন মেয়াদোত্তীর্ণ।"},401);
  const b=await body(req),action=String(b.action||"");
- if(!canPerformUniversalReviewAction(actor,action)||!["listBanglaTopicCandidates","decideBanglaTopicCandidate"].includes(action))
+ if(!canPerformUniversalReviewAction(actor,action)||!["listBanglaTopicCandidates","decideBanglaTopicCandidate","publishConfirmedBanglaTopicCandidates"].includes(action))
   return respond(req,{success:false,message:"এই কাজের জন্য Super Admin অনুমতি প্রয়োজন।"},403);
  if(!env.GITHUB_TOKEN)return respond(req,{success:false,message:"GitHub write configuration পাওয়া যায়নি।"},503);
  const repo="MainulRu/ChakriQ",path="data/chapterSubjects/bangla-completed-review/manual-review-candidates.json";
@@ -2216,7 +2249,102 @@ async function banglaTopicReviewRequest(req:Request,env:Env){
     candidates:Array.isArray(item.candidates)?item.candidates:[],comparison:item.comparison||{},
     reviewAssessment:item.reviewAssessment||{}
    }));
-   return respond(req,{success:true,records,summary:{total:records.length,pending:records.filter((x:any)=>x.reviewStatus==="pending_human").length,confirmed:records.filter((x:any)=>x.reviewStatus==="human_confirmed").length,rejected:records.filter((x:any)=>x.reviewStatus==="human_rejected").length,needsMoreReview:records.filter((x:any)=>x.reviewStatus==="needs_more_review").length},source:"GitHub Main"});
+   const statuses=await readUniversalQuestionStatusSnapshotFromGitHub(env);
+   const statusById=new Map((statuses.questionStatuses||[]).map((item:any)=>[String(item.id),String(item.status)]));
+   const published=records.filter((item:any)=>item.reviewStatus==="human_confirmed"&&statusById.get(String(item.reviewAssessment?.humanReview?.candidateId||""))==="published").length;
+   return respond(req,{success:true,records,summary:{total:records.length,pending:records.filter((x:any)=>x.reviewStatus==="pending_human").length,confirmed:records.filter((x:any)=>x.reviewStatus==="human_confirmed").length,rejected:records.filter((x:any)=>x.reviewStatus==="human_rejected").length,needsMoreReview:records.filter((x:any)=>x.reviewStatus==="needs_more_review").length,published},source:"GitHub Main"});
+  }
+  if(action==="publishConfirmedBanglaTopicCandidates"){
+   const {snapshot:reviewSnapshot}=await readSnapshot();
+   const confirmed=reviewSnapshot.records.filter((item:any)=>item.reviewStatus==="human_confirmed"&&item.reviewAssessment?.humanReview?.decision==="confirmed"&&/^q_[a-f0-9]{64}$/.test(String(item.reviewAssessment?.humanReview?.candidateId||"")));
+   if(reviewSnapshot.records.length!==28||confirmed.length!==28)return respond(req,{success:false,message:"প্রকাশের আগে ২৮টি রিভিউ আইটেমই Confirmed থাকতে হবে।"},409);
+   const readJsonFile=async(filePath:string)=>{
+    const response=await fetch(api+"/repos/"+repo+"/contents/"+filePath+"?ref=main",{headers,cache:"no-store"});
+    if(!response.ok)throw new Error("BANGLA_PUBLISH_READ_FAILED:"+filePath+":"+response.status);
+    const file=await response.json() as any;let encoded=String(file.content||"");
+    if(!encoded.trim()){
+     const blob=await fetch(api+"/repos/"+repo+"/git/blobs/"+String(file.sha||""),{headers});
+     if(!blob.ok)throw new Error("BANGLA_PUBLISH_BLOB_FAILED:"+filePath+":"+blob.status);
+     const value=await blob.json() as any;
+     if(value.encoding!=="base64"||typeof value.content!=="string")throw new Error("BANGLA_PUBLISH_BLOB_INVALID:"+filePath);
+     encoded=value.content;
+    }
+    const bytes=Uint8Array.from(atob(encoded.replace(/\\s/g,"")),ch=>ch.charCodeAt(0));
+    return {value:JSON.parse(new TextDecoder().decode(bytes)),file};
+   };
+   const [catalogDoc,mappingDoc,deletions]=await Promise.all([
+    readJsonFile("data/chapterSubjects/catalog.json"),
+    readJsonFile("data/chapterSubjects/bangla-completed-review/canonical-topic-mapping.json"),
+    readUniversalQuestionDeletionSnapshotFromGitHub(env)
+   ]);
+   const catalog=catalogDoc.value,mapping=mappingDoc.value;
+   if(catalog?.sourceOfTruth!=="github"||!Array.isArray(catalog.groups)||!Array.isArray(mapping.acceptedMatches))return respond(req,{success:false,message:"GitHub-এর Topic Catalog বা Canonical Mapping কাঠামো সঠিক নয়।"},422);
+   const targetByReview=new Map<string,string>(),ids=confirmed.map((item:any)=>String(item.reviewAssessment.humanReview.candidateId));
+   if(new Set(ids).size!==28)return respond(req,{success:false,message:"২৮টি রিভিউতে Duplicate Candidate ID পাওয়া গেছে।"},409);
+   for(const item of confirmed){
+    const topicNumber=String(item.source?.topic||"").match(/^(\\d+(?:\\.\\d+)?)/)?.[1]||"";
+    const targets=[...new Set(mapping.acceptedMatches.filter((match:any)=>String(match.pdfTopicNumber)===topicNumber).map((match:any)=>String(match.targetCatalogId||"")).filter(Boolean))];
+    if(!topicNumber||targets.length!==1)return respond(req,{success:false,message:"রিভিউ "+String(item.reviewId)+"-এর Topic Catalog target এককভাবে নির্ধারণ করা যায়নি।"},422);
+    targetByReview.set(String(item.reviewId),targets[0]);
+    const candidates=[item.candidate,...(Array.isArray(item.candidates)?item.candidates:[])].filter(Boolean);
+    if(!candidates.some((candidate:any)=>String(candidate.id)===String(item.reviewAssessment.humanReview.candidateId)))return respond(req,{success:false,message:"রিভিউ "+String(item.reviewId)+"-এর নির্বাচিত Candidate পাওয়া যায়নি।"},409);
+   }
+   const deletedIds=new Set((deletions.questionDeletions||[]).filter((item:any)=>item.deleted===true).map((item:any)=>String(item.id)));
+   const shardLookup=await validatePublishShardRecords(env,ids);
+   const invalid:any[]=[];
+   for(const id of ids){
+    const record=shardLookup.records.get(id),payload=record?.payload||{},options=payload.options||{};
+    if(deletedIds.has(id)||!record||record.deleted||!["draft","review","published"].includes(String(record.status))||(!String(payload.question||payload.questionText||"").trim()&&!(Array.isArray(payload.questionImages)&&payload.questionImages.some(Boolean)))||!String(payload.subjectId||"").trim()||!["A","B","C","D"].includes(String(payload.answer||""))||!["A","B","C","D"].every((key:string)=>String(options[key]||"").trim()))invalid.push(id);
+   }
+   if(invalid.length)return respond(req,{success:false,message:"কিছু Candidate প্রশ্নের প্রকাশযোগ্য মূল রেকর্ড পাওয়া যায়নি বা অসম্পূর্ণ।",invalidIds:invalid},422);
+   const findNode=(nodes:any[],id:string):any=>{
+    for(const node of nodes||[]){
+     if(String(node.id)===id)return node;
+     const nested=findNode(node.topics||node.subtopics||[],id);
+     if(nested)return nested;
+    }
+    return null;
+   };
+   const additions=new Map<string,string[]>();
+   for(const item of confirmed){
+    const target=targetByReview.get(String(item.reviewId))||"";
+    additions.set(target,[...(additions.get(target)||[]),String(item.reviewAssessment.humanReview.candidateId)]);
+   }
+   let addedToCatalog=0,alreadyMapped=0;
+   for(const [target,questionIds] of additions){
+    const node=findNode(catalog.groups.flatMap((group:any)=>Array.isArray(group.chapters)?group.chapters:[]),target);
+    if(!node)return respond(req,{success:false,message:"Catalog-এ "+target+" node পাওয়া যায়নি।"},422);
+    const questionMapping=node.questionMapping&&typeof node.questionMapping==="object"?node.questionMapping:{};
+    const existing=Array.isArray(questionMapping.questionIds)?questionMapping.questionIds.map((id:any)=>String(id)):[];
+    const merged=[...new Set([...existing,...questionIds])];
+    addedToCatalog+=merged.length-existing.length;alreadyMapped+=questionIds.length-(merged.length-existing.length);
+    questionMapping.questionIds=merged;
+    questionMapping.verifiedMatchCount=merged.length;
+    questionMapping.humanConfirmedMatchCount=Number(questionMapping.humanConfirmedMatchCount||0)+(merged.length-existing.length);
+    questionMapping.status=merged.length?"partial":"not_mapped";
+    node.questionMapping=questionMapping;
+   }
+   const now=new Date().toISOString();
+   catalog.updatedAt=now;
+   const catalogBytes=new TextEncoder().encode(JSON.stringify(catalog,null,2)+"\\n");let catalogBinary="";
+   for(const byte of catalogBytes)catalogBinary+=String.fromCharCode(byte);
+   const catalogPut=await fetch(api+"/repos/"+repo+"/contents/data/chapterSubjects/catalog.json",{method:"PUT",headers,body:JSON.stringify({message:"Publish 28 human-confirmed Bangla topic mappings",content:btoa(catalogBinary),sha:catalogDoc.file.sha,branch:"main"})});
+   if(!catalogPut.ok){
+    const detail=(await catalogPut.text()).slice(0,240);
+    return respond(req,{success:false,message:"Topic Catalog GitHub-এ সংরক্ষণ করা যায়নি ("+catalogPut.status+")। "+detail},catalogPut.status===409||catalogPut.status===422?409:503);
+   }
+   try{
+    await writePublishedStatusBatch(env,ids.map((id:string)=>({id})),actor.uid);
+   }catch(error){
+    console.error("Bangla confirmed mappings Catalog saved but status publish failed",error);
+    return respond(req,{success:false,message:"Catalog Mapping সংরক্ষিত হয়েছে, কিন্তু Published Status সম্পন্ন হয়নি। একই Publish বোতাম আবার চাপলে বাকি কাজ সম্পন্ন হবে।",catalogUpdated:true,published:0},503);
+   }
+   cachedBcsUniversalIndex=null;
+   const verifyStatuses=await readUniversalQuestionStatusSnapshotFromGitHub(env);
+   const verifyById=new Map((verifyStatuses.questionStatuses||[]).map((item:any)=>[String(item.id),String(item.status)]));
+   const publishedCount=ids.filter((id:string)=>verifyById.get(id)==="published").length;
+   if(publishedCount!==28)return respond(req,{success:false,message:"Publish Status-এর GitHub Read-back অসম্পূর্ণ।",published:publishedCount},503);
+   return respond(req,{success:true,published:publishedCount,total:28,addedToCatalog,alreadyMapped,source:"GitHub Main",catalogUpdated:true,questionContentChanged:false});
   }
   const reviewId=String(b.reviewId||""),decision=String(b.decision||""),candidateId=String(b.candidateId||""),note=String(b.note||"").trim().slice(0,1000);
   if(!/^(?:conflict|ambiguous)-\d+$/.test(reviewId)||!["confirmed","rejected","needs_more_review"].includes(decision))
