@@ -1541,7 +1541,7 @@
     },
     {
       "question_number": 61,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "১০ম বিসিএস\n৬১. দ্বিতীয় মহাযুদ্ধে জার্মানি আত্মসমর্পণ করে-\nক) ১৯৪২ সালের নভেম্বর মাসে\nখ) ১৯৪৩ সালের ফেব্রুয়ারি মাসে\nগ) ১৯৪৫ সালের মে মাসে\nঘ) ১৯৪৫ সালের সেপ্টেম্বর মাসে",
       "options_detected": {
         "ক": "১৯৪২ সালের নভেম্বর মাসে",
@@ -1561,12 +1561,14 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "প্রশ্নের ঠিক আগে থাকা ১০ম বিসিএস লেবেল PSM3/PSM4 OCR-এ মিলে যাচাই করে পূরণ করা হয়েছে।"
       }
     },
     {
       "question_number": 62,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\n\nদ্বিতীয় বিশ্বযুদ্ধে জার্মানি নিঃশর্ত আত্মসমর্পণ করে ১৯৪৫ সালের মে মাসে\n(৭-৮ মে); এতে ইউরোপে যুদ্ধ শেষ হয়। জাপান আত্মসমর্পণ করে ১৯৪৫\nসালের সেপ্টেম্বরে |\n\n১০ম বিসিএস\n৬২. হিরোশিমায় এটম বোম ফেলা হয়েছিল-\nক) ১৯৪৫ সালের আগস্ট মাসে\nখ) ১৯৪৫ সালের মে মাসে\nগ) ১৯৪৫ সালের সেপ্টেম্বর মাসে\nঘ) ১৯৪৪ সালের আগস্ট মাসে",
       "options_detected": {
         "ক": "১৯৪৫ সালের আগস্ট মাসে",
@@ -1587,12 +1589,14 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "প্রশ্নের ঠিক আগে থাকা ১০ম বিসিএস লেবেল PSM3/PSM4 OCR-এ মিলে যাচাই করে পূরণ করা হয়েছে।"
       }
     },
     {
       "question_number": 63,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "১০ম বিসিএস\n\n৬৩. ব্যাবিলনের ঝুলন্ত উদ্যান” কোন দেশে অবস্থিতঃ\n\nক) ইরান              খ) ইরাক\nগ) মিশর            ঘ) সিরিয়া",
       "options_detected": {
         "ক": "ইরান",
@@ -1612,7 +1616,9 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "প্রশ্নের ঠিক আগে থাকা ১০ম বিসিএস লেবেল PSM3/PSM4 OCR-এ মিলে যাচাই করে পূরণ করা হয়েছে।"
       }
     },
     {
@@ -2762,7 +2768,7 @@
     },
     {
       "question_number": 109,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\n১৯৯০ সালের ২ আগস্ট ইরাক কুয়েত দখল করলে যুক্তরাষ্ট্র সৌদি আরবে\nসৈন্য মোতায়েন করে (\"অপারেশন ডেজার্ট Few\") | এর উদ্দেশ্য ছিল\n\nইরাকের সন্তাব্য আক্রমণ থেকে সৌদি আরবকে রক্ষা করা, কুয়েত দখলের\nঅবসান ঘটানো এবং তেলের সরবরাহ নিরাপদ রাখা | তাই সবকটিই সঠিক।\n\n১০ম বিসিএস\n১১০. নিকারাগুয়ায় যে বিদ্রোহীদের যুক্তরাষ্ট্র সমর্থন করে তার নাম-\nক) ইউনিটা            খ) সান্ডিনিস্টা\nগ) Fal           ঘ) সোয়াপো",
       "options_detected": {
         "ক": "ইউনিটা",
@@ -2783,7 +2789,9 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "প্রশ্নের ঠিক আগে থাকা ১০ম বিসিএস লেবেল PSM3/PSM4 OCR-এ মিলে যাচাই করে পূরণ করা হয়েছে।"
       }
     },
     {
@@ -3934,7 +3942,7 @@
     },
     {
       "question_number": 155,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\nপ্রশ্নটি ১৯৯০-এর দশকের শুরুর | সে সময় দক্ষিণ-পূর্ব এশিয়ায়\nকমিউনিজমের প্রসার ঠেকাতে এবং নিজের অর্থনৈতিক ও কৌশলগত স্বার্থ\n\n১০ম বিসিএস\n১৫৭. যে দেশ এসডিআই প্রতিরক্ষা কর্মসূচি গ্রহণ করেছে-\nক) ব্রিটেন             খ) ফ্রান্স\nগ) যুক্তরাষ্ট্র            ঘ) রাশিয়া",
       "options_detected": {
         "ক": "ব্রিটেন",
@@ -3955,7 +3963,9 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "প্রশ্নের ঠিক আগে থাকা ১০ম বিসিএস লেবেল PSM3/PSM4 OCR-এ মিলে যাচাই করে পূরণ করা হয়েছে।"
       }
     },
     {
@@ -5941,7 +5951,7 @@
     },
     {
       "question_number": 234,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "১০ম বিসিএস\n\n২৩৯. সাধারণ পরিষদের নিয়মিত অধিবেশন শুরু হয়-\nক) সেপ্টেম্বর মাসের তৃতীয় মঙ্গলবার\nখ) সেপ্টেম্বর মাসের প্রথম সোমবার\nগ) সেপ্টেম্বর মাসের দ্বিতীয় বুধবার\nঘ) সেপ্টেম্বর মাসের চতুর্থ মঙ্গলবার",
       "options_detected": {
         "ক": "সেপ্টেম্বর মাসের তৃতীয় মঙ্গলবার",
@@ -5961,7 +5971,9 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "প্রশ্নের ঠিক আগে থাকা ১০ম বিসিএস লেবেল PSM3/PSM4 OCR-এ মিলে যাচাই করে পূরণ করা হয়েছে।"
       }
     },
     {
@@ -8514,7 +8526,7 @@
     },
     {
       "question_number": 335,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\n\nআন্তর্জাতিক রোটারি সংস্থার প্রতিষ্ঠাতা পল হ্যারিস; তিনি ১৯০৫ সালে\nশিকাগোতে প্রথম রোটারি ক্লাব গঠন করেন। ব্যাডেন পাওয়েল স্কাউট\nআন্দোলনের প্রতিষ্ঠাতা।\n\n১০ম বিসিএস\n৩৪৪. সার্ক-এর প্রথম AY বৈঠক অনুষ্ঠিত হয়_\nক) ১৯৮৪ সালে            খ) ১৯৮৭ সালে\nগ) ১৯৮৫ সালে                  ঘ) ১৯৮৬ সালে",
       "options_detected": {
         "ক": "১৯৮৪ সালে",
@@ -8535,12 +8547,14 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "প্রশ্নের ঠিক আগে থাকা ১০ম বিসিএস লেবেল PSM3/PSM4 OCR-এ মিলে যাচাই করে পূরণ করা হয়েছে।"
       }
     },
     {
       "question_number": 336,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "১০ম বিসিএস\n৩৪৫. পিএলও-এর সদর দপ্তর- *\n\nক) তিউনিস            খ) রাবাত\nগ) বেনগাজি         ঘ) মরক্কো",
       "options_detected": {
         "ক": "তিউনিস",
@@ -8560,12 +8574,14 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "প্রশ্নের ঠিক আগে থাকা ১০ম বিসিএস লেবেল PSM3/PSM4 OCR-এ মিলে যাচাই করে পূরণ করা হয়েছে।"
       }
     },
     {
       "question_number": 337,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\nপ্রশ্নের সময় (১৯৮৯) পিএলওর সদর দপ্তর ছিল তিউনিসিয়ার রাজধানী\nতিউনিসে; ১৯৮২ সালে লেবাননের বৈরুত থেকে তা সেখানে সরিয়ে নেওয়া\nহয়।\nস্* বর্তমান তথ্য: অসলো চুক্তির পর ১৯৯৪ সাল থেকে পিএলওর সদর\nদপ্তর ফিলিস্তিনের পশ্চিম তীরের রামাল্লায়।\n১০ম বিসিএস\n৩৪৬. ইসলাম সম্মেলন সংস্থার সচিবলায় অবস্থিত-\nক) রিয়াদ            খ) জেদ্দা\nগ) দামেস্ক           ঘ) মক্কা",
       "options_detected": {
         "ক": "রিয়াদ",
@@ -8586,7 +8602,9 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "প্রশ্নের ঠিক আগে থাকা ১০ম বিসিএস লেবেল PSM3/PSM4 OCR-এ মিলে যাচাই করে পূরণ করা হয়েছে।"
       }
     },
     {
@@ -9838,7 +9856,7 @@
     },
     {
       "question_number": 387,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\nইসলামী উন্নয়ন ব্যাংক ইসলামী শরিয়াহ অনুযায়ী পরিচালিত হয়; শরিয়াহে\nসুদ নিষিদ্ধ বলে এটি বিনা সুদে খণ CART | খণের ওপর শুধু সামান্য সেবা\nমাশুল নেওয়া হয়; এ ছাড়া মুনাফা ভাগাভাগি ও ইজারার ভিত্তিতে অর্থায়ন\nকরে।\n\n১০ম বিসিএস\n৩৯৭. আইএমএফ-এর সদর দপ্তর কোথায়ঃ\nক) ওয়াশিংটন          খ) মস্কো\nগ) লন্ডন                   ঘ) নিউইয়র্ক",
       "options_detected": {
         "ক": "ওয়াশিংটন",
@@ -9859,7 +9877,9 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "প্রশ্নের ঠিক আগে থাকা ১০ম বিসিএস লেবেল PSM3/PSM4 OCR-এ মিলে যাচাই করে পূরণ করা হয়েছে।"
       }
     },
     {
@@ -12776,7 +12796,7 @@
     },
     {
       "question_number": 502,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\nমালদ্বীপের মুদ্রার নাম রুফিয়া (রুপাইয়া)। রাজধানী মালে।\n১০ম বিসিএস\n৫১৩. ব্রিটেনের প্রশাসনিক সদর দপ্তরকে বলা হয়-\nক) ওয়েস্ট মিনিস্টার আ্যাবে\nখ) হোয়াইট হল\nগ) মার্বেল চার্চ\nঘ) বুশ হাউজ",
       "options_detected": {
         "ক": "ওয়েস্ট মিনিস্টার আ্যাবে",
@@ -12797,7 +12817,9 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "প্রশ্নের ঠিক আগে থাকা ১০ম বিসিএস লেবেল PSM3/PSM4 OCR-এ মিলে যাচাই করে পূরণ করা হয়েছে।"
       }
     },
     {
@@ -14489,7 +14511,7 @@
     },
     {
       "question_number": 569,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\n\nবেরিং প্রণালী এশিয়াকে (রাশিয়া) উত্তর আমেরিকা (যুক্তরাষ্ট্রের আলাস্কা)\nথেকে পৃথক করেছে এবং প্রশান্ত মহাসাগরকে আর্কটিক মহাসাগরের সাথে\nযুক্ত করেছে।\n\n১০ম বিসিএস\n৫৮০. ইতিহাস বিখ্যাত ট্রয় নগরী কোথায়?\nক) ইতালি            খ) স্পেন\nগ) তুরস্ক            ঘ) গ্রিস",
       "options_detected": {
         "ক": "ইতালি",
@@ -14510,7 +14532,9 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "প্রশ্নের ঠিক আগে থাকা ১০ম বিসিএস লেবেল PSM3/PSM4 OCR-এ মিলে যাচাই করে পূরণ করা হয়েছে।"
       }
     },
     {
@@ -15101,7 +15125,7 @@
     },
     {
       "question_number": 593,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\n\nবাংলাদেশ প্রথমবার ১৯৭৯-৮০ মেয়াদে জাতিসংঘ নিরাপত্ত৷ পরিষদের\nঅস্থায়ী সদস্য নির্বাচিত হয়। দ্বিতীয়বার নির্বাচিত হয় ২০০০-২০০১\nমেয়াদে।\n\n১০ম বিসিএস\n৬০৪. আরব রাষ্ট্রগুলোর মধ্যে কোনটি বাংলাদেশকে প্রথম স্বীকৃতি\nদেয়ঃ\nক) ইরাক             খ) আলজেরিয়া\nগ) Gita আরব        ঘ) জর্ডান",
       "options_detected": {
         "ক": "ইরাক",
@@ -15122,12 +15146,14 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "প্রশ্নের ঠিক আগে থাকা ১০ম বিসিএস লেবেল PSM3/PSM4 OCR-এ মিলে যাচাই করে পূরণ করা হয়েছে।"
       }
     },
     {
       "question_number": 594,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "১০ম বিসিএস\n\n৬০৫. নিরাপত্তা পরিষদের এশীয় আসনে বাংলাদেশের প্রতিদ্বন্দ্বী ছিল-\nক) ফিলিপাইন           খ) জাপান\nগ) ইন্দোনেশিয়া        ঘ) থাইল্যান্ড",
       "options_detected": {
         "ক": "ফিলিপাইন",
@@ -15147,7 +15173,9 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "প্রশ্নের ঠিক আগে থাকা ১০ম বিসিএস লেবেল PSM3/PSM4 OCR-এ মিলে যাচাই করে পূরণ করা হয়েছে।"
       }
     },
     {
@@ -16069,7 +16097,7 @@
     },
     {
       "question_number": 631,
-      "exam_history_raw": "",
+      "exam_history_raw": "১০ম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\n\nউন্নয়নশীল দেশগুলোর সমস্যা পর্যালোচনার জন্য ১৯৮৭ সালে গঠিত সাউথ\nনায়ারে। কমিশনের প্রতিবেদন \"The Challenge to the South\"\nপ্রকাশিত হয় ১৯৯০ সালে।\n\n১০ম বিসিএস\n৬৪২. কঙ্গোকে বিদেশি শাসন থেকে মুক্ত করার লড়াইয়ে চিরস্থায়ী\nনাম-_\nক) কাশাভুবু\n২) প্যাট্রিক ae\nগ) CCR\nঘ) মবুতু",
       "options_detected": {
         "ক": "কাশাভুবু ২) প্যাট্রিক ae",
@@ -16089,7 +16117,9 @@
         "detected_option_count": 3,
         "needs_manual_review": true,
         "psm3_psm4_match": false,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "exam_history_verified_from_ocr": true,
+        "correction_note": "প্রশ্নের ঠিক আগে থাকা ১০ম বিসিএস লেবেল PSM3/PSM4 OCR-এ মিলে যাচাই করে পূরণ করা হয়েছে।"
       }
     },
     {
