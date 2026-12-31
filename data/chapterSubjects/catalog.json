@@ -429,11 +429,14 @@
               "q_b1598178b1613f79312f1a76e50da95ec4921d63cd799b4d21db6ec8246804b6",
               "q_df2fff89005b80a24f8a1448078abee8f1e053e35e7f9ea05db886d5227848ca",
               "q_edbf0f37c02363599e98c83ba2dcf32e3a3a78e4766a9190942181332ee70e12",
-              "q_fc6b69fdc10ec6265ac0f3058c3c779fa45e66e782667650f99a17cc80cda7dd"
+              "q_fc6b69fdc10ec6265ac0f3058c3c779fa45e66e782667650f99a17cc80cda7dd",
+              "q_998c184a6372f4f92c89b09994d7ae748eb9cdd0eb4a4806c1d565b87ec34d91",
+              "q_42b10225eed768f464d85e2f59844928b77ed6738d5e5bda61f771124dd2fd67"
             ],
-            "verifiedMatchCount": 19,
+            "verifiedMatchCount": 21,
             "source": "BCS_QBank_02_Bangla.pdf",
-            "matchRule": "Exact normalized question text + all four option texts + answer letter"
+            "matchRule": "Exact normalized question text + all four option texts + answer letter, or explicit human confirmation in the Bangla Topic Mapping Review queue.",
+            "humanConfirmedMatchCount": 2
           }
         },
         {
