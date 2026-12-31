@@ -211,8 +211,18 @@
           "candidateId": "q_42b10225eed768f464d85e2f59844928b77ed6738d5e5bda61f771124dd2fd67",
           "note": "",
           "reviewedBy": "mainul.ru.ac.bd@gmail.com",
-          "reviewedAt": "2026-12-31T14:39:57.695Z"
-        }
+          "reviewedAt": "2026-12-31T14:58:04.829Z"
+        },
+        "humanReviewHistory": [
+          {
+            "decision": "confirmed",
+            "candidateId": "q_42b10225eed768f464d85e2f59844928b77ed6738d5e5bda61f771124dd2fd67",
+            "note": "",
+            "reviewedBy": "mainul.ru.ac.bd@gmail.com",
+            "reviewedAt": "2026-12-31T14:39:57.695Z",
+            "supersededAt": "2026-12-31T14:58:04.829Z"
+          }
+        ]
       }
     },
     {
@@ -2505,5 +2515,5 @@
       "stillPendingHuman": 28
     }
   },
-  "updatedAt": "2026-12-31T14:57:57.508Z"
+  "updatedAt": "2026-12-31T14:58:04.829Z"
 }
