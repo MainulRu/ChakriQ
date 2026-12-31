@@ -8081,7 +8081,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "প্রথমে ভেতরের অংশ: ধরি, log_ve 92 =x\nবা, (/০)-৪,\nনার\n<<\nবা, রি =2\n“x=4\n\nএখন, 19824 = logs2? = 2",
       "question_text_raw": "logs log_vye e2 =?",
-      "source_page": null,
+      "source_page": 240,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "998. logs log_vye e2 =?\nক) -2              খ) -1\nগ) 1            ঘ) 2\nউত্তর: ঘ\nব্যাখ্যা\nপ্রথমে ভেতরের অংশ: ধরি, log_ve 92 =x\nবা, (/০)-৪,\nনার\n<<\nবা, রি =2\n“x=4\n\nএখন, 19824 = logs2? = 2\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ           বিক্রয়ের জন্য নয় 240\n\n===== PAGE 241 =====\n৩৩৫. কোন শর্তে 1085] = 0?\n\nক) ৪৯০,৪৪৫]\nগ) ৪৯০,৪-]\n\nব্যাখ্যা\nlogal = 0 মানে ৪০-1.\n\n৪০তম বিসিএস",
       "id": "macr_0326",
@@ -8090,7 +8090,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -8174,7 +8175,7 @@
       "answer_raw": "গ",
       "explanation_raw": "ধরি, 1963 81=x\nবা, (3)*_ 81 [লগারিদমের সংজ্ঞা থেকো]",
       "question_text_raw": "19৪_৭3 81 কতঃ",
-      "source_page": null,
+      "source_page": 242,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "৩৩৮.19৪_৭3 81 কতঃ\nক) 4              খ) 2753\n1\nগ) 8            y =\nউত্তর: গ\nব্যাখ্যা\n\nধরি, 1963 81=x\nবা, (3)*_ 81 [লগারিদমের সংজ্ঞা থেকো]\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ      বিক্রয়ের জন্য নয় 242\n\n===== PAGE 243 =====\n৩৫তম বিসিএস",
       "id": "macr_0330",
@@ -8183,7 +8184,8 @@
         "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
@@ -8271,7 +8273,7 @@
       "answer_raw": "খ",
       "explanation_raw": "",
       "question_text_raw": "log₂(1/32) এর মান কত?",
-      "source_page": null,
+      "source_page": 244,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "খ) -5\n-i\nঘ)  নর\nউত্তর: খ\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ            বিক্রয়ের জন্য নয় 244\n\n===== PAGE 245 =====\n৩০তম বিসিএস",
       "id": "macr_0334",
@@ -8281,7 +8283,8 @@
         "detected_option_count": 2,
         "needs_manual_review": true,
         "psm3_psm4_match": false,
-        "correction_note": "Normalized from both OCR passes, page 244; mathematical reconstruction requires original PDF verification."
+        "correction_note": "Normalized from both OCR passes, page 244; mathematical reconstruction requires original PDF verification.",
+        "source_page_verified": true
       },
       "source_question_number": 342
     },
