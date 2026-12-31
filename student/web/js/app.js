@@ -519,10 +519,12 @@ function renderBanglaReviewChapters(){
   const chapters=[...groups.entries()].filter(([chapter])=>section.test.test(chapter));
   const chapterTotal=chapters.reduce((n,[,topics])=>n+[...topics.values()].reduce((m,items)=>m+items.length,0),0);
   return '<section class="cq-review-accordion-section"><details class="cq-review-accordion-subject" '+(sectionIndex===0?'open':'')+'><summary class="cq-review-accordion-subject-head"><span class="cq-review-accordion-icon">'+section.icon+'</span><span class="cq-review-accordion-copy"><b>'+section.title+'</b><small>'+chapters.length.toLocaleString("bn-BD")+'টি অধ্যায় · '+chapterTotal.toLocaleString("bn-BD")+'টি MCQ</small></span><strong>'+section.count+'</strong><span class="cq-review-accordion-chevron">⌄</span></summary><div class="cq-review-accordion-body">'+chapters.map(([chapter,topics],chapterIndex)=>{
-   const chapterNo=(chapter.match(/^\s*\d+/)||[])[0]||"";
+   const chapterNo=String(chapterIndex+1);
    const total=[...topics.values()].reduce((n,items)=>n+items.length,0);
    return '<details class="cq-review-accordion-chapter" data-review-chapter="'+escapeHTML(chapter)+'" '+(chapterIndex===0?'open':'')+'><summary><span class="cq-review-accordion-number">'+bn(chapterNo)+'</span><span class="cq-review-accordion-copy"><b>'+escapeHTML(clean(chapter))+'</b><small>'+topics.size.toLocaleString("bn-BD")+'টি টপিক · '+total.toLocaleString("bn-BD")+'টি MCQ</small></span><span class="cq-review-accordion-chevron">›</span></summary><div class="cq-review-accordion-topics">'+[...topics.entries()].map(([topic,questions])=>{
-    const number=(topic.match(/^\s*\d+(?:\.\d+)*/)||[])[0]||"";
+    const originalNumber=(topic.match(/^\s*\d+(?:\.\d+)*/)||[])[0]||"";
+    const suffix=originalNumber.includes(".")?originalNumber.slice(originalNumber.indexOf(".")):"";
+    const number=String(chapterIndex+1)+suffix;
     return '<button type="button" class="cq-review-accordion-topic" data-review-topic="'+escapeHTML(topic)+'"><span class="cq-review-accordion-number">'+bn(number)+'</span><span class="cq-review-accordion-copy"><b>'+escapeHTML(clean(topic))+'</b><small>'+questions.length.toLocaleString("bn-BD")+'টি MCQ</small></span><span class="cq-review-accordion-chevron">›</span></button>';
    }).join("")+'</div></details>';
   }).join("")+'</div></details></section>';
