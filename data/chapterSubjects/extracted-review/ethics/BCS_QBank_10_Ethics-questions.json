@@ -673,7 +673,7 @@
       "answer_raw": "ক",
       "explanation_raw": "",
       "question_text_raw": "",
-      "source_page": null,
+      "source_page": 17,
       "source_pdf": "BCS_QBank_10_Ethics.pdf",
       "source_text_before_cleanup": "উত্তর: ক\n\nপ্লেটো Republic গ্রন্থে চারটি প্রধান সদ্গুণের কথা বলেছেন: প্রজ্ঞা\n(wisdom), সাহস (courage), আত্মনিয়ন্ত্রণ (temperance) ও ন্যায়\n\n(justice) |\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ          বিক্রয়ের জন্য নয় 17\n\n===== PAGE 18 =====\n৪৬তম, ৪০তম বিসিএস",
       "id": "etcr_0027",
@@ -682,7 +682,8 @@
         "has_explanation": false,
         "detected_option_count": 0,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "source_page_verified": true
       }
     },
     {
