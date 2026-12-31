@@ -5154,14 +5154,14 @@
     {
       "question_number": 208,
       "exam_history_raw": "২০তম বিসিএস",
-      "question_and_options_raw": "খ)    Reo 2y?\nxy\nঘ)    x2-y?\nxy",
+      "question_and_options_raw": "x+y=12 এবং x−y=2 হলে xy-এর মান কত?\nখ)    Reo 2y?\nxy\nঘ)    x2-y?\nxy",
       "options_detected": {
         "খ": "Reo 2y? xy",
         "ঘ": "x2-y? xy"
       },
       "answer_raw": "ক",
       "explanation_raw": "",
-      "question_text_raw": "",
+      "question_text_raw": "x+y=12 এবং x−y=2 হলে xy-এর মান কত?",
       "source_page": null,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "খ)    Reo 2y?\nxy\nঘ)    x2-y?\nxy\nউত্তর: ক\n\nবিক্রয়ের জন্য নয় 163\n\n===== PAGE 164 =====\n২০তম বিসিএস",
@@ -5171,8 +5171,11 @@
         "has_explanation": false,
         "detected_option_count": 2,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": false,
+        "correction_note": "Dual OCR recovery with mathematical notation normalized using the existing explanation where needed; existing options and answer unchanged. Visual PDF verification pending."
+      },
+      "source_question_number": "২১৩",
+      "ocr_recovery_source_page": 163
     },
     {
       "question_number": 209,
@@ -5278,11 +5281,11 @@
     {
       "question_number": 213,
       "exam_history_raw": "১৪তম বিসিএস",
-      "question_and_options_raw": "",
+      "question_and_options_raw": "√{(a+b)²+(a−b)²} = কত?",
       "options_detected": {},
       "answer_raw": "ক",
       "explanation_raw": "আমরা জানি,\n\na3 — b? = (a- b)3+ 3ab(a—-b)\nবা, 513 = 33 + 3ab x3\n\nবা, 513 = 27+ 9ab\n\nবা, 9ab = 486\n\n“ab =54",
-      "question_text_raw": "",
+      "question_text_raw": "√{(a+b)²+(a−b)²} = কত?",
       "source_page": 166,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "উত্তর: ক\n\n১১তম বিসিএস",
@@ -5292,8 +5295,11 @@
         "has_explanation": true,
         "detected_option_count": 0,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": false,
+        "correction_note": "Dual OCR recovery with mathematical notation normalized using the existing explanation where needed; existing options and answer unchanged. Visual PDF verification pending."
+      },
+      "source_question_number": "২১৯",
+      "ocr_recovery_source_page": 166
     },
     {
       "question_number": 214,
@@ -6170,11 +6176,11 @@
     {
       "question_number": 249,
       "exam_history_raw": "৩৫তম বিসিএস",
-      "question_and_options_raw": "",
+      "question_and_options_raw": "3/x + 4/(x+1) = 2 হলে x-এর মান কত?",
       "options_detected": {},
       "answer_raw": "গ",
       "explanation_raw": "",
-      "question_text_raw": "",
+      "question_text_raw": "3/x + 4/(x+1) = 2 হলে x-এর মান কত?",
       "source_page": 189,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "উত্তর: গ\n\nবিক্রয়ের জন্য নয় 189\n\n===== PAGE 190 =====\n৩৪তম বিসিএস",
@@ -6184,8 +6190,11 @@
         "has_explanation": false,
         "detected_option_count": 0,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": false,
+        "correction_note": "Dual OCR recovery with mathematical notation normalized using the existing explanation where needed; existing options and answer unchanged. Visual PDF verification pending."
+      },
+      "source_question_number": "২৫৬",
+      "ocr_recovery_source_page": 189
     },
     {
       "question_number": 250,
@@ -9312,11 +9321,11 @@
     {
       "question_number": 377,
       "exam_history_raw": "8৪তম বিসিএস",
-      "question_and_options_raw": "",
+      "question_and_options_raw": "(x²−2+1/x²)⁷ এর বিস্তৃতিতে মধ্যপদ কততম পদটি?",
       "options_detected": {},
       "answer_raw": "ঘ",
       "explanation_raw": "",
-      "question_text_raw": "",
+      "question_text_raw": "(x²−2+1/x²)⁷ এর বিস্তৃতিতে মধ্যপদ কততম পদটি?",
       "source_page": null,
       "source_pdf": "BCS_QBank_06_Math.pdf",
       "source_text_before_cleanup": "উত্তর: ঘ\n\nবিক্রয়ের জন্য নয় 270\n\n===== PAGE 271 =====\n8৪তম বিসিএস",
@@ -9326,8 +9335,11 @@
         "has_explanation": false,
         "detected_option_count": 0,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": false,
+        "correction_note": "Dual OCR recovery with mathematical notation normalized using the existing explanation where needed; existing options and answer unchanged. Visual PDF verification pending."
+      },
+      "source_question_number": "৩৮৪",
+      "ocr_recovery_source_page": 270
     },
     {
       "question_number": 378,
@@ -13745,7 +13757,7 @@
     "pdf_cover_question_count": 563,
     "difference_from_cover": -9,
     "records_missing_page": 54,
-    "records_missing_question_text": 13,
+    "records_missing_question_text": 9,
     "records_missing_exam_history": 39,
     "records_with_invalid_answer": 2,
     "records_without_four_detected_options": 127,
