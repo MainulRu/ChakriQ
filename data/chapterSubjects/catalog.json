@@ -513,12 +513,13 @@
                 "status": "partial",
                 "questionIds": [
                   "q_3fb3efdffc0b8ece1ed90b84778a74731396bc265e6b614393279ca1cd086fe6",
-                  "q_507eeb0c8fa09256b5958e09e60c8969a65097691344cdb888232c4f9265132f"
+                  "q_507eeb0c8fa09256b5958e09e60c8969a65097691344cdb888232c4f9265132f",
+                  "q_647d9009177c9a9dd681354922b775e8b4d9a8faf5f7315f052af5120f345e4d"
                 ],
                 "verifiedMatchCount": 0,
                 "source": "BCS_QBank_02_Bangla.pdf",
                 "matchRule": "Exact normalized question text + all four option texts + answer letter",
-                "legacyPublishedQuestionCount": 2
+                "legacyPublishedQuestionCount": 3
               }
             },
             {
@@ -562,28 +563,28 @@
               "desc": "ভেতরে আছে: শরৎচন্দ্র, জীবনানন্দ, অসীমউদ্দীন থেকে ভাষা আন্দোলন ও মুক্তিযুদ্ধের সাহিত্য · পরীক্ষায় আসা ৮৭৩টি + আসতে পারে ২১টি · সঠিক ০/৮৯৪",
               "sortOrder": 4,
               "questionMapping": {
-                "status": "not_mapped",
-                "questionIds": [],
+                "status": "partial",
+                "questionIds": [
+                  "q_bdbee6d604f88f173ce49e0a2303b105d21072112c4aefa0f8d64f23b6828b61",
+                  "q_83be6563d2377502e0aaa91984fdac65c0c60260b7014a430851468576029837",
+                  "q_13416570059277f1185c4cae7c2c1b8b1d276489e6e8f745270c196a151700c0",
+                  "q_d5ae5a4f669ef81b215ff474af92f0f3dc1bc4de5517e111fc0581c21d11da3a",
+                  "q_c0ae02f4ab687f86d28c26f0d7f63173fd67b1972986b311c5ee626d3fee0357"
+                ],
                 "verifiedMatchCount": 0,
                 "source": "BCS_QBank_02_Bangla.pdf",
-                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 5
               }
             }
           ],
           "questionMapping": {
             "status": "partial",
-            "questionIds": [
-              "q_bdbee6d604f88f173ce49e0a2303b105d21072112c4aefa0f8d64f23b6828b61",
-              "q_83be6563d2377502e0aaa91984fdac65c0c60260b7014a430851468576029837",
-              "q_13416570059277f1185c4cae7c2c1b8b1d276489e6e8f745270c196a151700c0",
-              "q_647d9009177c9a9dd681354922b775e8b4d9a8faf5f7315f052af5120f345e4d",
-              "q_d5ae5a4f669ef81b215ff474af92f0f3dc1bc4de5517e111fc0581c21d11da3a",
-              "q_c0ae02f4ab687f86d28c26f0d7f63173fd67b1972986b311c5ee626d3fee0357"
-            ],
+            "questionIds": [],
             "verifiedMatchCount": 0,
             "source": "BCS_QBank_02_Bangla.pdf",
             "matchRule": "Exact normalized question text + all four option texts + answer letter",
-            "legacyPublishedQuestionCount": 6
+            "legacyPublishedQuestionCount": 0
           }
         },
         {
