@@ -82,7 +82,91 @@ async function renderChapterSubjects(){
   });
  }catch(error){console.error("GitHub Chapter Practice Catalog load failed:",error);host.innerHTML='<div class="empty-bank">অধ্যায়ভিত্তিক সূচিপত্র GitHub থেকে লোড করা যায়নি। আবার চেষ্টা করুন।</div>'}
 }
-function showBanglaIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#banglaIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0)}
+function showBanglaIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#banglaIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0);renderBanglaCompletedReviewIndex()}
+
+const BANGLA_COMPLETED_REVIEW_URL="https://raw.githubusercontent.com/MainulRu/ChakriQ/main/data/chapterSubjects/bangla-completed-review/questions.json";
+let banglaCompletedReviewPromise=null;
+async function loadBanglaCompletedReviewQuestions(){
+ if(!banglaCompletedReviewPromise){
+  banglaCompletedReviewPromise=fetch(BANGLA_COMPLETED_REVIEW_URL,{cache:"no-cache"}).then(async response=>{
+   if(!response.ok)throw Error("বাংলা সম্পূর্ণ প্রশ্নের ডেটা GitHub থেকে পাওয়া যায়নি।");
+   const data=await response.json();
+   if(!data||!Array.isArray(data.questions)||data.questions.length!==Number(data.expected_question_count||1021))throw Error("বাংলা সম্পূর্ণ প্রশ্নের ডেটা যাচাই করা যায়নি।");
+   return data.questions;
+  }).catch(error=>{banglaCompletedReviewPromise=null;throw error});
+ }
+ return banglaCompletedReviewPromise;
+}
+function renderBanglaCompletedReviewIndex(){
+ const host=$("#banglaCompletedReviewChapters");if(!host)return;
+ host.innerHTML='<div class="empty-bank">১,০২১টি বাংলা প্রশ্নের সূচিপত্র লোড হচ্ছে…</div>';
+ loadBanglaCompletedReviewQuestions().then(rows=>{
+  const chapters=new Map();
+  rows.forEach(q=>{
+   const chapter=String(q.chapter_context||"অধ্যায় অনির্দিষ্ট"),topic=String(q.topic_context||"টপিক অনির্দিষ্ট");
+   if(!chapters.has(chapter))chapters.set(chapter,new Map());
+   const topics=chapters.get(chapter);
+   if(!topics.has(topic))topics.set(topic,[]);
+   topics.get(topic).push(q);
+  });
+  host.innerHTML=[...chapters.entries()].map(([chapter,topics],ci)=>{
+   const count=[...topics.values()].reduce((sum,items)=>sum+items.length,0);
+   const topicHtml=[...topics.entries()].map(([topic,items],ti)=>
+    '<details class="home-subtopic-card"><summary><span class="home-chapter-symbol">'+formatBengaliNumber(ti+1)+'</span><span class="home-subtopic-copy"><b>'+escapeChapterCatalogText(topic)+'</b><small>'+formatBengaliNumber(items.length)+'টি প্রশ্ন</small></span><span class="home-chapter-chevron">›</span></summary><div class="chapter-topic-action-wrap"><div class="chapter-topic-actions"><button type="button" class="chapter-topic-action" data-review-chapter="'+escapeChapterCatalogText(chapter)+'" data-review-topic="'+escapeChapterCatalogText(topic)+'">প্রশ্ন দেখুন</button></div></div></details>'
+   ).join("");
+   return '<details class="home-chapter-item"><summary><span class="home-chapter-symbol">'+formatBengaliNumber(ci+1)+'</span><span class="home-chapter-copy"><b>'+escapeChapterCatalogText(chapter)+'</b><small>'+formatBengaliNumber(topics.size)+'টি টপিক · '+formatBengaliNumber(count)+'টি প্রশ্ন</small></span><span class="home-chapter-chevron">›</span></summary><div class="home-subtopic-topics">'+topicHtml+'</div></details>';
+  }).join("");
+  host.querySelectorAll("[data-review-topic]").forEach(button=>button.addEventListener("click",()=>{
+   const chapter=button.dataset.reviewChapter,topic=button.dataset.reviewTopic;
+   const items=rows.filter(q=>String(q.chapter_context||"অধ্যায় অনির্দিষ্ট")===chapter&&String(q.topic_context||"টপিক অনির্দিষ্ট")===topic);
+   renderBanglaCompletedReviewQuestionList(items,topic,showBanglaIndex);
+  }));
+ }).catch(error=>{
+  console.error("Bangla completed-review dataset load failed:",error);
+  host.innerHTML='<div class="empty-bank">বাংলা প্রশ্নের আলাদা ডেটাসেট লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</div>';
+ });
+}
+function banglaReviewQuestionText(raw){
+ const value=String(raw||"");
+ const optionStart=value.search(/\n\s*ক\)/);
+ let stem=(optionStart>=0?value.slice(0,optionStart):value).trim();
+ stem=stem.replace(/^\s*\d+\s*[.)।]\s*/,"").replace(/^\[[^\]]+\]\s*/,"").trim();
+ return stem||value;
+}
+function renderBanglaCompletedReviewQuestionList(sourceRows,title,backFn){
+ const keyMap={"ক":"A","খ":"B","গ":"C","ঘ":"D"};
+ const labelMap={A:"ক",B:"খ",C:"গ",D:"ঘ"};
+ const rows=sourceRows.slice().sort((a,b)=>Number(a.question_number||0)-Number(b.question_number||0)).map(raw=>{
+  const options={};Object.entries(raw.options_detected||{}).forEach(([key,value])=>{if(keyMap[key])options[keyMap[key]]=String(value??"")});
+  const rawAnswer=String(raw.answer_raw??"").trim();
+  return {id:"bangla-review-"+String(raw.question_number),number:Number(raw.question_number||0),question:banglaReviewQuestionText(raw.question_and_options_raw),options,answerKey:keyMap[rawAnswer]||"",answerRaw:rawAnswer,explanation:String(raw.explanation_raw||""),exam:String(raw.exam_history_raw||""),chapter:String(raw.chapter_context||""),topic:String(raw.topic_context||""),sourcePage:raw.source_page};
+ });
+ const cards=rows.map(q=>{
+  const optionHtml=Object.entries(q.options).map(([key,value])=>'<button type="button" class="answer-option" data-review-answer="'+key+'"><span class="option-key">'+labelMap[key]+'</span>'+formatMathHTML(value)+'</button>').join("");
+  const answerText=q.answerKey?"সঠিক উত্তর: "+labelMap[q.answerKey]+" — "+String(q.options[q.answerKey]||""):"উৎসে প্রদত্ত উত্তর: "+(q.answerRaw||"উত্তর উল্লেখ নেই");
+  return '<article class="mcq-card cq-bank-mcq" data-review-qid="'+q.id+'"><div class="cq-mcq-top"><span class="cq-question-number">'+formatBengaliNumber(q.number)+'.</span><span class="cq-appearance-count">'+escapeChapterCatalogText(q.exam||"বাংলা প্রশ্ন")+'</span><span class="cq-question-number">পৃষ্ঠা '+formatBengaliNumber(q.sourcePage||"—")+'</span></div><h3 class="cq-question-title">'+formatMathHTML(q.question)+'</h3><div class="cq-question-content"><div class="answer-list">'+optionHtml+'</div><div class="answer-feedback review-answer-panel" hidden><b>'+escapeChapterCatalogText(answerText)+'</b><div class="explanation"><b>ব্যাখ্যা:</b> '+formatMathHTML(q.explanation||"এই প্রশ্নের ব্যাখ্যা উৎসে দেওয়া হয়নি।")+'</div></div></div></article>';
+ }).join("");
+ bank.innerHTML='<div class="crumbs"><button id="backBanglaReviewIndex">বাংলা সূচিপত্র</button> / '+escapeChapterCatalogText(title)+'</div>'+head(escapeChapterCatalogText(title),formatBengaliNumber(rows.length)+"টি স্বতন্ত্র বাংলা প্রশ্ন")+'<label class="cq-answer-privacy"><input type="checkbox" id="cqReviewHideAnswers"><span>🙈 উত্তর লুকিয়ে পড়ুন</span><small>বন্ধ থাকলে উত্তর ও ব্যাখ্যা দেখা যাবে</small></label><div class="cq-question-stack">'+cards+'</div>';
+ $("#backBanglaReviewIndex").onclick=backFn;window.scrollTo(0,0);
+ let hideAnswers=false;
+ const showPanel=card=>{const panel=card.querySelector(".review-answer-panel");if(panel)panel.hidden=hideAnswers};
+ bank.querySelectorAll(".cq-bank-mcq").forEach(card=>{
+  const q=rows.find(item=>item.id===card.dataset.reviewQid);
+  showPanel(card);
+  card.querySelectorAll("[data-review-answer]").forEach(button=>button.addEventListener("click",()=>{
+   card.querySelectorAll("[data-review-answer]").forEach(x=>x.classList.remove("correct","wrong"));
+   const selected=button.dataset.reviewAnswer;
+   if(q.answerKey){button.classList.add(selected===q.answerKey?"correct":"wrong");if(selected!==q.answerKey)card.querySelector('[data-review-answer="'+q.answerKey+'"]')?.classList.add("correct")}
+   const panel=card.querySelector(".review-answer-panel");
+   if(panel){panel.hidden=hideAnswers;if(!hideAnswers)panel.classList.add("show")}
+  }));
+ });
+ $("#cqReviewHideAnswers")?.addEventListener("change",event=>{
+  hideAnswers=event.target.checked;
+  bank.querySelectorAll(".review-answer-panel").forEach(panel=>{panel.hidden=hideAnswers;if(!hideAnswers)panel.classList.add("show");else panel.classList.remove("show")});
+ });
+}
+
 function showEnglishIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#englishIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0);}
 function chapterActionButtons(item,subjectId){
  const attrs=' data-chapter-action-id="'+escapeChapterCatalogText(item.id)+'" data-chapter-action-title="'+escapeChapterCatalogText(item.title)+'" data-chapter-action-desc="'+escapeChapterCatalogText(item.desc||"")+'" data-chapter-subject-id="'+escapeChapterCatalogText(subjectId)+'"';
