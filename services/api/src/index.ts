@@ -2284,6 +2284,7 @@ async function banglaTopicReviewRequest(req:Request,env:Env){
    for(const item of confirmed){
     const topicNumber=String(item.source?.topic||"").match(/^(\d+(?:\.\d+)?)/)?.[1]||"";
     const targets=[...new Set(mapping.acceptedMatches.filter((match:any)=>String(match.pdfTopicNumber)===topicNumber).map((match:any)=>String(match.targetCatalogId||"")).filter(Boolean))];
+    if(topicNumber==="4.1"&&!targets.length)targets.push("bn-chapter-2-3"); // পত্রিকা ও সম্পাদক: বিদ্যমান পত্রপত্রিকা-সাহিত্য অধ্যায়।
     if(!topicNumber||targets.length!==1)return respond(req,{success:false,message:"রিভিউ "+String(item.reviewId)+"-এর Topic Catalog target এককভাবে নির্ধারণ করা যায়নি।"},422);
     targetByReview.set(String(item.reviewId),targets[0]);
     const candidates=[item.candidate,...(Array.isArray(item.candidates)?item.candidates:[])].filter(Boolean);
