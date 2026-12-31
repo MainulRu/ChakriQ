@@ -2179,6 +2179,81 @@ async function readUniversalAdminQuestion(env:Env,id:string,statuses:("draft"|"r
  if(!selected||selected.deleted||!statuses.includes(selected.status))return null;
  return {id:String(selected.id||id),payload_json:JSON.stringify(selected.payload??{}),status:String(selected.status),created_at:String(selected.updatedAt||""),updated_at:String(selected.updatedAt||""),statusRecord:selected===masterRecord?null:selected,statusSource:selected===masterRecord?"github":"durable-object"};
 }
+
+async function banglaTopicReviewRequest(req:Request,env:Env){
+ const idToken=bearerToken(req.headers.get("Authorization")||"");
+ if(!idToken)return respond(req,{success:false,message:"প্রশাসনিক লগইন প্রয়োজন।"},401);
+ const actor=await firebaseUser(env,idToken);
+ if(!actor)return respond(req,{success:false,message:"সেশন মেয়াদোত্তীর্ণ।"},401);
+ const b=await body(req),action=String(b.action||"");
+ if(!canPerformUniversalReviewAction(actor,action)||!["listBanglaTopicCandidates","decideBanglaTopicCandidate"].includes(action))
+  return respond(req,{success:false,message:"এই কাজের জন্য Super Admin অনুমতি প্রয়োজন।"},403);
+ if(!env.GITHUB_TOKEN)return respond(req,{success:false,message:"GitHub write configuration পাওয়া যায়নি।"},503);
+ const repo="MainulRu/ChakriQ",path="data/chapterSubjects/bangla-completed-review/manual-review-candidates.json";
+ const api="https://api.github.com",headers={authorization:"Bearer "+env.GITHUB_TOKEN,accept:"application/vnd.github+json","content-type":"application/json","x-github-api-version":"2022-11-28","user-agent":"ChakriQ-Bangla-Topic-Review"};
+ const readSnapshot=async()=>{
+  const response=await fetch(api+"/repos/"+repo+"/contents/"+path+"?ref=main",{headers,cache:"no-store"});
+  if(!response.ok)throw new Error("BANGLA_REVIEW_READ_FAILED:"+response.status);
+  const file=await response.json() as any;let encoded=String(file.content||"");
+  if(!encoded.trim()){
+   const blob=await fetch(api+"/repos/"+repo+"/git/blobs/"+String(file.sha||""),{headers});
+   if(!blob.ok)throw new Error("BANGLA_REVIEW_BLOB_FAILED:"+blob.status);
+   const value=await blob.json() as any;
+   if(value.encoding!=="base64"||typeof value.content!=="string")throw new Error("BANGLA_REVIEW_BLOB_INVALID");
+   encoded=value.content;
+  }
+  const decoded=new TextDecoder().decode(Uint8Array.from(atob(encoded.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+  const snapshot=JSON.parse(decoded);
+  if(!snapshot||!Array.isArray(snapshot.records))throw new Error("BANGLA_REVIEW_SCHEMA_INVALID");
+  return {snapshot,file};
+ };
+ try{
+  if(action==="listBanglaTopicCandidates"){
+   const {snapshot}=await readSnapshot();
+   const records=snapshot.records.map((item:any)=>({
+    reviewId:String(item.reviewId||""),reviewStatus:String(item.reviewStatus||"pending_human"),
+    reason:String(item.reason||""),source:item.source||{},candidate:item.candidate||null,
+    candidates:Array.isArray(item.candidates)?item.candidates:[],comparison:item.comparison||{},
+    reviewAssessment:item.reviewAssessment||{}
+   }));
+   return respond(req,{success:true,records,summary:{total:records.length,pending:records.filter((x:any)=>x.reviewStatus==="pending_human").length,confirmed:records.filter((x:any)=>x.reviewStatus==="human_confirmed").length,rejected:records.filter((x:any)=>x.reviewStatus==="human_rejected").length,needsMoreReview:records.filter((x:any)=>x.reviewStatus==="needs_more_review").length},source:"GitHub Main"});
+  }
+  const reviewId=String(b.reviewId||""),decision=String(b.decision||""),candidateId=String(b.candidateId||""),note=String(b.note||"").trim().slice(0,1000);
+  if(!/^(?:conflict|ambiguous)-\d+$/.test(reviewId)||!["confirmed","rejected","needs_more_review"].includes(decision))
+   return respond(req,{success:false,message:"রিভিউ আইডি বা সিদ্ধান্ত সঠিক নয়।"},400);
+  if(decision==="confirmed"&&!/^q_[a-f0-9]{64}$/.test(candidateId))
+   return respond(req,{success:false,message:"নিশ্চিত করার জন্য একটি Canonical Candidate নির্বাচন করুন।"},400);
+  for(let attempt=0;attempt<3;attempt++){
+   const {snapshot,file}=await readSnapshot();
+   const record=snapshot.records.find((item:any)=>String(item.reviewId)===reviewId);
+   if(!record)return respond(req,{success:false,message:"রিভিউ আইটেম পাওয়া যায়নি।"},404);
+   const candidates=[record.candidate,...(Array.isArray(record.candidates)?record.candidates:[])].filter(Boolean);
+   if(decision==="confirmed"&&!candidates.some((item:any)=>String(item.id)===candidateId))
+    return respond(req,{success:false,message:"নির্বাচিত Candidate এই রিভিউ আইটেমের নয়।"},400);
+   const now=new Date().toISOString(),status=decision==="confirmed"?"human_confirmed":decision==="rejected"?"human_rejected":"needs_more_review";
+   record.reviewStatus=status;
+   record.reviewAssessment={...(record.reviewAssessment||{}),reviewStatus:status,humanReview:{decision,candidateId:decision==="confirmed"?candidateId:null,note,reviewedBy:actor.email||actor.uid,reviewedAt:now}};
+   snapshot.updatedAt=now;
+   const content=JSON.stringify(snapshot,null,2)+"\n",bytes=new TextEncoder().encode(content);let binary="";for(const byte of bytes)binary+=String.fromCharCode(byte);
+   const put=await fetch(api+"/repos/"+repo+"/contents/"+path,{method:"PUT",headers,body:JSON.stringify({message:"Record human decision for Bangla topic mapping candidate",content:btoa(binary),sha:file.sha,branch:"main"})});
+   if(!put.ok){
+    const detail=(await put.text()).slice(0,240);
+    if((put.status===409||put.status===422)&&attempt<2)continue;
+    throw new Error("BANGLA_REVIEW_WRITE_FAILED:"+put.status+":"+detail);
+   }
+   const {snapshot:verified}=await readSnapshot();
+   const saved=verified.records.find((item:any)=>String(item.reviewId)===reviewId);
+   if(!saved||saved.reviewStatus!==status||saved.reviewAssessment?.humanReview?.reviewedAt!==now)
+    throw new Error("BANGLA_REVIEW_WRITE_VERIFY_FAILED");
+   return respond(req,{success:true,reviewId,reviewStatus:status,candidateId:decision==="confirmed"?candidateId:null,reviewedAt:now,source:"GitHub Main",mappingChanged:false,questionDataChanged:false});
+  }
+  throw new Error("BANGLA_REVIEW_WRITE_CONFLICT");
+ }catch(error){
+  console.error("Bangla topic review request failed",error instanceof Error?error.message:String(error));
+  return respond(req,{success:false,message:"বাংলা টপিক রিভিউ GitHub-এ সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"},503);
+ }
+}
+
 async function universalReviewRequest(req:Request,env:Env){
  const idToken=bearerToken(req.headers.get("Authorization")||"");
  if(!idToken)return respond(req,{success:false,message:"লগইন প্রয়োজন।"},401);
@@ -2826,6 +2901,6 @@ export default {
   }
   ctx.waitUntil(syncUniversalPublishedToFirebase(env,25).catch(error=>console.error("Scheduled Universal-to-Firebase sync deferred",error instanceof Error?error.message:String(error))));
  },
- async fetch(req:Request,env:Env){const u=new URL(req.url);if(req.method==="OPTIONS"){const origin=req.headers.get("Origin");return origin&&ALLOWED_ORIGINS.includes(origin)?respond(req,{success:true}):out({success:false,error:"ORIGIN_NOT_ALLOWED"},403);}const origin=req.headers.get("Origin");if(origin&&!ALLOWED_ORIGINS.includes(origin))return respond(req,{success:false,error:"ORIGIN_NOT_ALLOWED"},403);if(req.method==="GET"&&u.pathname==="/health")return respond(req,{success:true,service:"chakriq-auth-otp",environment:env.APP_ENV||"development",status:"running",passwordReset:"email-otp"});if(req.method==="GET"&&u.pathname==="/admin/universal-status/diagnostics")return await universalStatusDiagnosticsRequest(req,env);const route=u.pathname==="/auth/password-reset/send-otp"?"send":u.pathname==="/auth/password-reset/verify-otp"?"verify":u.pathname==="/auth/password-reset/complete"?"complete":u.pathname==="/questions/check-answer"?"answer":u.pathname==="/questions/answer-key"?"answerkey":u.pathname==="/practice/history"?"history":u.pathname==="/bookmarks"?"bookmarks":u.pathname==="/progress"?"progress":u.pathname==="/progress/recover"?"progressrecover":u.pathname==="/progress/recovery-report"?"progressrecoveryreport":u.pathname==="/admin/dashboard/progress-recovery"?"dashprogressrecovery":u.pathname==="/admin/dashboard/progress-recovery/conflicts"?"dashprogressrecoveryconflicts":u.pathname==="/content/public-list"?"publiclist":u.pathname==="/questions/list"?"questionlist":u.pathname==="/tests/start"?"teststart":u.pathname==="/tests/submit"?"test":u.pathname==="/questions/smart-import"?"import":u.pathname==="/content/sync"?"content":u.pathname==="/admin/dashboard/stats"?"dashstats":u.pathname==="/admin/dashboard/sync"?"dashsync":u.pathname==="/admin/dashboard/backfill"?"dashbackfill":u.pathname==="/admin/students"?"students":u.pathname==="/admin/roles"?"roles":u.pathname==="/payments"?"payments":u.pathname==="/admin/universal-review"?"universalreview":null;if(req.method!=="POST"||!route)return respond(req,{success:false,error:"NOT_FOUND"},404);try{let withinRateLimit=true;try{withinRateLimit=await limited(req,env,route==="send"?"send":route==="verify"?"verify":route==="questionlist"?"questionlist":route==="content"||route==="publiclist"||route==="universalreview"?"content":route==="import"?"import":"answer")}catch(error){if(route!=="universalreview")throw error;console.error("UNIVERSAL_ADMIN_RATE_LIMIT_STORE_UNAVAILABLE; continuing with Firebase authentication and role authorization",error instanceof Error?error.message:String(error))}if(!withinRateLimit)return respond(req,{success:false,message:"Too many requests. Please wait and try again."},429);if(route==="send")return await sendOtp(req,env);if(route==="verify")return await verifyOtp(req,env);if(route==="answer")return await checkAnswer(req,env);if(route==="answerkey")return await questionAnswerKeyRequest(req,env);if(route==="history")return await practiceHistoryRequest(req,env);if(route==="bookmarks")return await studentBookmarksRequest(req,env);if(route==="progress")return await studentProgressRequest(req,env);if(route==="progressrecover")return await recoverStudentProgressRequest(req,env);if(route==="progressrecoveryreport")return await studentProgressRecoveryReportRequest(req,env);if(route==="dashprogressrecovery")return await adminProgressRecoveryStatsRequest(req,env);if(route==="dashprogressrecoveryconflicts")return await adminProgressRecoveryConflictListRequest(req,env);if(route==="publiclist")return await publicContentListRequest(req,env);if(route==="questionlist")return await publishedQuestionsRequest(req,env);if(route==="import")return await smartImport(req,env);if(route==="content")return await syncContent(req,env);if(route==="teststart")return await startModelTest(req,env);if(route==="test")return await submitModelTest(req,env);if(route==="dashstats")return await adminDashboardStatsRequest(req,env);if(route==="dashsync")return await syncDashboardContentRequest(req,env);if(route==="dashbackfill")return await backfillDashboardContentRequest(req,env);if(route==="students")return await adminStudentRequest(req,env);if(route==="roles")return await adminRoleRequest(req,env);if(route==="payments")return await paymentRequest(req,env);if(route==="universalreview")return await universalReviewRequest(req,env);return await complete(req,env)}catch(e){const detail=e instanceof Error?{name:e.name,message:e.message,stack:e.stack}:String(e);console.error("ChakriQ API error",JSON.stringify(detail));const m=e instanceof Error?e.message:"";if(m==="BODY_SIZE")return respond(req,{success:false,message:"Request body is too large."},413);if(m==="BAD_JSON")return respond(req,{success:false,message:"Invalid JSON."},400);if(route==="universalreview"){const diagnosticCode=/^(?:GITHUB_[A-Z_]+|UNIVERSAL_[A-Z_]+)(?::\d{3})?$/.test(m)?m:"UNIVERSAL_REVIEW_BACKEND_UNAVAILABLE";return respond(req,{success:false,error:diagnosticCode,message:"Universal Admin তালিকা লোড হয়নি। GitHub snapshot ও backend সংযোগ পরীক্ষা করুন।",diagnosticCode},503);}return respond(req,{success:false,message:"The request could not be completed. Please try again later."},500)}}};
+ async fetch(req:Request,env:Env){const u=new URL(req.url);if(req.method==="OPTIONS"){const origin=req.headers.get("Origin");return origin&&ALLOWED_ORIGINS.includes(origin)?respond(req,{success:true}):out({success:false,error:"ORIGIN_NOT_ALLOWED"},403);}const origin=req.headers.get("Origin");if(origin&&!ALLOWED_ORIGINS.includes(origin))return respond(req,{success:false,error:"ORIGIN_NOT_ALLOWED"},403);if(req.method==="GET"&&u.pathname==="/health")return respond(req,{success:true,service:"chakriq-auth-otp",environment:env.APP_ENV||"development",status:"running",passwordReset:"email-otp"});if(req.method==="GET"&&u.pathname==="/admin/universal-status/diagnostics")return await universalStatusDiagnosticsRequest(req,env);const route=u.pathname==="/auth/password-reset/send-otp"?"send":u.pathname==="/auth/password-reset/verify-otp"?"verify":u.pathname==="/auth/password-reset/complete"?"complete":u.pathname==="/questions/check-answer"?"answer":u.pathname==="/questions/answer-key"?"answerkey":u.pathname==="/practice/history"?"history":u.pathname==="/bookmarks"?"bookmarks":u.pathname==="/progress"?"progress":u.pathname==="/progress/recover"?"progressrecover":u.pathname==="/progress/recovery-report"?"progressrecoveryreport":u.pathname==="/admin/dashboard/progress-recovery"?"dashprogressrecovery":u.pathname==="/admin/dashboard/progress-recovery/conflicts"?"dashprogressrecoveryconflicts":u.pathname==="/content/public-list"?"publiclist":u.pathname==="/questions/list"?"questionlist":u.pathname==="/tests/start"?"teststart":u.pathname==="/tests/submit"?"test":u.pathname==="/questions/smart-import"?"import":u.pathname==="/content/sync"?"content":u.pathname==="/admin/dashboard/stats"?"dashstats":u.pathname==="/admin/dashboard/sync"?"dashsync":u.pathname==="/admin/dashboard/backfill"?"dashbackfill":u.pathname==="/admin/students"?"students":u.pathname==="/admin/roles"?"roles":u.pathname==="/payments"?"payments":u.pathname==="/admin/universal-review"?"universalreview":u.pathname==="/admin/bangla-topic-review"?"banglatopicreview":null;if(req.method!=="POST"||!route)return respond(req,{success:false,error:"NOT_FOUND"},404);try{let withinRateLimit=true;try{withinRateLimit=await limited(req,env,route==="send"?"send":route==="verify"?"verify":route==="questionlist"?"questionlist":route==="content"||route==="publiclist"||route==="universalreview"||route==="banglatopicreview"?"content":route==="import"?"import":"answer")}catch(error){if(route!=="universalreview")throw error;console.error("UNIVERSAL_ADMIN_RATE_LIMIT_STORE_UNAVAILABLE; continuing with Firebase authentication and role authorization",error instanceof Error?error.message:String(error))}if(!withinRateLimit)return respond(req,{success:false,message:"Too many requests. Please wait and try again."},429);if(route==="send")return await sendOtp(req,env);if(route==="verify")return await verifyOtp(req,env);if(route==="answer")return await checkAnswer(req,env);if(route==="answerkey")return await questionAnswerKeyRequest(req,env);if(route==="history")return await practiceHistoryRequest(req,env);if(route==="bookmarks")return await studentBookmarksRequest(req,env);if(route==="progress")return await studentProgressRequest(req,env);if(route==="progressrecover")return await recoverStudentProgressRequest(req,env);if(route==="progressrecoveryreport")return await studentProgressRecoveryReportRequest(req,env);if(route==="dashprogressrecovery")return await adminProgressRecoveryStatsRequest(req,env);if(route==="dashprogressrecoveryconflicts")return await adminProgressRecoveryConflictListRequest(req,env);if(route==="publiclist")return await publicContentListRequest(req,env);if(route==="questionlist")return await publishedQuestionsRequest(req,env);if(route==="import")return await smartImport(req,env);if(route==="content")return await syncContent(req,env);if(route==="teststart")return await startModelTest(req,env);if(route==="test")return await submitModelTest(req,env);if(route==="dashstats")return await adminDashboardStatsRequest(req,env);if(route==="dashsync")return await syncDashboardContentRequest(req,env);if(route==="dashbackfill")return await backfillDashboardContentRequest(req,env);if(route==="students")return await adminStudentRequest(req,env);if(route==="roles")return await adminRoleRequest(req,env);if(route==="payments")return await paymentRequest(req,env);if(route==="universalreview")return await universalReviewRequest(req,env);if(route==="banglatopicreview")return await banglaTopicReviewRequest(req,env);return await complete(req,env)}catch(e){const detail=e instanceof Error?{name:e.name,message:e.message,stack:e.stack}:String(e);console.error("ChakriQ API error",JSON.stringify(detail));const m=e instanceof Error?e.message:"";if(m==="BODY_SIZE")return respond(req,{success:false,message:"Request body is too large."},413);if(m==="BAD_JSON")return respond(req,{success:false,message:"Invalid JSON."},400);if(route==="universalreview"){const diagnosticCode=/^(?:GITHUB_[A-Z_]+|UNIVERSAL_[A-Z_]+)(?::\d{3})?$/.test(m)?m:"UNIVERSAL_REVIEW_BACKEND_UNAVAILABLE";return respond(req,{success:false,error:diagnosticCode,message:"Universal Admin তালিকা লোড হয়নি। GitHub snapshot ও backend সংযোগ পরীক্ষা করুন।",diagnosticCode},503);}return respond(req,{success:false,message:"The request could not be completed. Please try again later."},500)}}};
 
 export { UniversalStatusStore } from "./universal-status.ts";
