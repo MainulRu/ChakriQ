@@ -13818,7 +13818,7 @@
     "extracted_records": 554,
     "pdf_cover_question_count": 563,
     "difference_from_cover": -9,
-    "records_missing_page": 54,
+    "records_missing_page": 0,
     "records_missing_question_text": 9,
     "records_missing_exam_history": 39,
     "records_with_invalid_answer": 2,
