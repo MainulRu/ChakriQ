@@ -410,11 +410,11 @@ function renderBanglaReviewChapters(){
  let html="";
  for(const [chapter,topics] of groups){
   const total=[...topics.values()].reduce((n,items)=>n+items.length,0);
-  const topicCards=[...topics.entries()].map(([topic,questions],index)=>'<button type="button" class="cq-review-topic-card" data-review-topic="'+escapeHTML(topic)+'" data-review-chapter="'+escapeHTML(chapter)+'"><span class="cq-review-number">'+(index+1).toLocaleString("bn-BD")+'</span><span class="cq-review-topic-copy"><b>'+escapeHTML(topic)+'</b></span><span class="cq-review-chevron">›</span></button>').join("");
-  html+='<details class="cq-review-chapter"><summary><span class="cq-review-number">'+([...groups.keys()].indexOf(chapter)+1).toLocaleString("bn-BD")+'</span><span class="cq-review-chapter-copy"><b>'+escapeHTML(chapter)+'</b><small>'+topics.size.toLocaleString("bn-BD")+'টি টপিক · '+total.toLocaleString("bn-BD")+'টি প্রশ্ন</small></span><span class="cq-review-chevron">›</span></summary><div class="cq-review-topic-list">'+topicCards+'</div></details>';
+  const topicCards=[...topics.entries()].map(([topic,questions],index)=>'<details class="home-subtopic-card cq-review-topic-card"><summary role="button" tabindex="0" data-review-topic="'+escapeHTML(topic)+'" data-review-chapter="'+escapeHTML(chapter)+'"><span class="home-chapter-symbol">'+(index+1).toLocaleString("bn-BD")+'</span><span class="home-subtopic-copy"><b>'+escapeHTML(topic)+'</b><small>'+questions.length.toLocaleString("bn-BD")+'টি প্রশ্ন</small></span><span class="home-chapter-chevron">›</span></summary></details>').join("");
+  html+='<section class="home-chapter-subject parbei-subject"><details><summary class="home-chapter-subject-head"><span class="home-chapter-subject-icon">▤</span><span class="home-chapter-subject-title"><b>'+escapeHTML(chapter)+'</b><small>'+topics.size.toLocaleString("bn-BD")+'টি টপিক · '+total.toLocaleString("bn-BD")+'টি প্রশ্ন</small></span><span class="home-chapter-chevron">⌄</span></summary><div class="home-chapter-subject-body">'+topicCards+'</div></details></section>';
  }
  host.innerHTML=html;
- host.querySelectorAll("[data-review-topic]").forEach(button=>button.addEventListener("click",()=>openBanglaReviewTopic(button.dataset.reviewChapter,button.dataset.reviewTopic)));
+ host.querySelectorAll("[data-review-topic]").forEach(summary=>{const open=e=>{e.preventDefault();openBanglaReviewTopic(summary.dataset.reviewChapter,summary.dataset.reviewTopic)};summary.addEventListener("click",open);summary.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open(e)}})});
  status.textContent=data.questions.length.toLocaleString("bn-BD")+"টি প্রশ্ন · "+groups.size.toLocaleString("bn-BD")+"টি অধ্যায় · ৪৪টি টপিক";
 }
 function openBanglaReviewTopic(chapter,topic){
