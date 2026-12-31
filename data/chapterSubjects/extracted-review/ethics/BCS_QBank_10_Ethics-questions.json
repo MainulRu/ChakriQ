@@ -204,7 +204,7 @@
       "answer_raw": "ক",
       "explanation_raw": "",
       "question_text_raw": "নৈতিক শক্তির প্রধান উপাদান কিঃ",
-      "source_page": null,
+      "source_page": 8,
       "source_pdf": "BCS_QBank_10_Ethics.pdf",
       "source_text_before_cleanup": "৮. নৈতিক শক্তির প্রধান উপাদান কিঃ\nক) সততা ও নিষ্ঠা         খ) কর্তব্যপরায়ণতা৷\nগ) মায় ও মমতা        ঘ) উদারতা\nউত্তর: ক\n৩৬তম বিসিএস",
       "id": "etcr_0008",
@@ -213,7 +213,8 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -889,7 +890,7 @@
       "answer_raw": "গ",
       "explanation_raw": "",
       "question_text_raw": "সাংস্কৃতিক মুল্যবোধগুলো বেশি উদ্ভূত হয় “সামাজিক __.__._, থেকে।",
-      "source_page": null,
+      "source_page": 21,
       "source_pdf": "BCS_QBank_10_Ethics.pdf",
       "source_text_before_cleanup": "ব্যাখ্যা\n\nসত্য, সুন্দর ও মঙ্গল (সদ্গুণ): গ্রিক দর্শন থেকে চলে আসা তিনটি পরম\nমূল্যবোধ (Truth, Beauty, Goodness) |\n\n৩৫. সাংস্কৃতিক মুল্যবোধগুলো বেশি উদ্ভূত হয় “সামাজিক __.__._,\nথেকে।\nক) আচরণ             খ) বৈষম্য\nগ) প্রথা            ঘ) নীতি\nউত্তর: গ\n\n৫০তম বিসিএস",
       "id": "etcr_0035",
@@ -898,7 +899,8 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -965,7 +967,7 @@
       "answer_raw": "ক",
       "explanation_raw": "",
       "question_text_raw": "Ob. ভালো-মন্দ কোন ধরনের মূল্যবোধঃ",
-      "source_page": null,
+      "source_page": 22,
       "source_pdf": "BCS_QBank_10_Ethics.pdf",
       "source_text_before_cleanup": "Ob. ভালো-মন্দ কোন ধরনের মূল্যবোধঃ\nক) নৈতিক             খ) অর্থনৈতিক\nগ) রাজনৈতিক         ঘ) সামাজিক\nউত্তর:ক\n৪৫তম বিসিএস",
       "id": "etcr_0038",
@@ -974,7 +976,8 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -990,7 +993,7 @@
       "answer_raw": "গ",
       "explanation_raw": "",
       "question_text_raw": "মূল্যবোধের উৎস কোনটিঃ",
-      "source_page": null,
+      "source_page": 22,
       "source_pdf": "BCS_QBank_10_Ethics.pdf",
       "source_text_before_cleanup": "৩৯. মূল্যবোধের উৎস কোনটিঃ\nক) ধর্ম              খ) সমাজ\nগ) নৈতিক চেতনা        ঘ) রাষ্ট্র\nউত্তর: গ\n৪৪তম বিসিএস",
       "id": "etcr_0039",
@@ -999,7 +1002,8 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -1219,7 +1223,7 @@
       "answer_raw": "গ",
       "explanation_raw": "",
       "question_text_raw": "মূল্যবোধের চালিকা শক্তি হলো-",
-      "source_page": null,
+      "source_page": 26,
       "source_pdf": "BCS_QBank_10_Ethics.pdf",
       "source_text_before_cleanup": "৪৮. মূল্যবোধের চালিকা শক্তি হলো-\nক) উন্নয়ন             খ) গণতন্ত্র\nগ) সংস্কৃতি           ঘ) সুশাসন\nউত্তর: গ\n৩৮তম বিসিএস",
       "id": "etcr_0048",
@@ -1228,7 +1232,8 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -1295,7 +1300,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "",
       "question_text_raw": "ব্যক্তি সহনশীলতার শিক্ষা লাভ করে-",
-      "source_page": null,
+      "source_page": 27,
       "source_pdf": "BCS_QBank_10_Ethics.pdf",
       "source_text_before_cleanup": "৫১. ব্যক্তি সহনশীলতার শিক্ষা লাভ করে-\nক) সুশাসনের শিক্ষা থেকে\nখ) আইনের শিক্ষা থেকে\nগ) কর্তব্যবোধ থেকে\nঘ) মূল্যবোধের শিক্ষা থেকে\nউত্তর: ঘ\n৩৭তম বিসিএস",
       "id": "etcr_0051",
@@ -1304,7 +1309,8 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -1320,7 +1326,7 @@
       "answer_raw": "ক",
       "explanation_raw": "",
       "question_text_raw": "আমাদের চিরন্তন মূল্যবোধ কোনটিঃ",
-      "source_page": null,
+      "source_page": 27,
       "source_pdf": "BCS_QBank_10_Ethics.pdf",
       "source_text_before_cleanup": "৫২. আমাদের চিরন্তন মূল্যবোধ কোনটিঃ\nক) সত্য ও ন্যায়          খ) সার্থকতা\nগ) শঠতা            ঘ) অসহিষ্ণুতা\nউত্তর:ক\n৩৬তম বিসিএস",
       "id": "etcr_0052",
@@ -1329,7 +1335,8 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -1471,7 +1478,7 @@
       "answer_raw": "গ",
       "explanation_raw": "",
       "question_text_raw": "coun বিসিএস গণতান্ত্রিক ব্যবস্থার ফলপ্রসূতার জন্য অগ্রাধিকার পাবে ____।",
-      "source_page": null,
+      "source_page": 31,
       "source_pdf": "BCS_QBank_10_Ethics.pdf",
       "source_text_before_cleanup": "coun বিসিএস\nগণতান্ত্রিক ব্যবস্থার ফলপ্রসূতার জন্য অগ্রাধিকার পাবে ____।\nক) আইনসমূহ\nখ) টাকা\nগ) গুণগত শিক্ষা\nঘ) অবকাঠামোগত সুবিধাসমূহ\nউত্তর: গ\n\n৫০তম বিসিএস",
       "id": "etcr_0058",
@@ -1480,7 +1487,8 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -1547,7 +1555,7 @@
       "answer_raw": "গ",
       "explanation_raw": "",
       "question_text_raw": "দুর্বল শাসন ব্যবস্থায় উন্নয়ন প্রকল্প ব্যর্থ হয় কারণ-",
-      "source_page": null,
+      "source_page": 32,
       "source_pdf": "BCS_QBank_10_Ethics.pdf",
       "source_text_before_cleanup": "cous বিসিএস\n৬২. দুর্বল শাসন ব্যবস্থায় উন্নয়ন প্রকল্প ব্যর্থ হয় কারণ-\nক) সম্পদের অভাব\nখ) নাগরিকের বিরোধিতা\nগ) সিদ্ধান্ত গ্রহণে স্বচ্ছতা ও সততার অভাব\nঘ) প্রযুক্তির অভাব\nউত্তর: গ\n৫০তম বিসিএস",
       "id": "etcr_0061",
@@ -1556,7 +1564,8 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -1623,7 +1632,7 @@
       "answer_raw": "গ",
       "explanation_raw": "",
       "question_text_raw": "স্বচ্ছতা কেন সু-শাসন সম্পর্কে নাগরিকের ধারণাকে উন্নত ও স্বচ্ছ করে?",
-      "source_page": null,
+      "source_page": 33,
       "source_pdf": "BCS_QBank_10_Ethics.pdf",
       "source_text_before_cleanup": "coun বিসিএস\n\n৬৫. স্বচ্ছতা কেন সু-শাসন সম্পর্কে নাগরিকের ধারণাকে উন্নত ও স্বচ্ছ\nকরে?\n\nক) এটি প্রশাসনিক চাপ বাড়ায়\n\nখ) এটি রাজনৈতিক প্রতিযোগিতা কমায়\n\nগ) এটি জনগণের নজরদারি ও সচেতন মূল্যায়নের জন্য সুযোগ\nদেয়\n\nঘ) উপরের সবগুলো\n\nউত্তর: গ\n৪৬তম বিসিএস",
       "id": "etcr_0064",
@@ -1632,7 +1641,8 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -1801,7 +1811,7 @@
       "answer_raw": "খ",
       "explanation_raw": "আইনের শাসন = আইনের চোখে সবাই সমান এবং কেউ আইনের Sree\nনয়। এটি না থাকলে স্বচ্ছতা, জবাবদিহি ও ন্যায়বিচার কোনোটিই কার্যকর\nহয় না।",
       "question_text_raw": "সুশাসনের মূল ভিত্তি Be",
-      "source_page": null,
+      "source_page": 36,
       "source_pdf": "BCS_QBank_10_Ethics.pdf",
       "source_text_before_cleanup": "৭২. সুশাসনের মূল ভিত্তি Be\n\nক) মুল্যবোধ            খ) আইনের শাসন\nগ) গণতন্ত্র           ঘ) আমলাতন্ত্\nউত্তর: খ\nব্যাখ্যা\n\nআইনের শাসন = আইনের চোখে সবাই সমান এবং কেউ আইনের Sree\nনয়। এটি না থাকলে স্বচ্ছতা, জবাবদিহি ও ন্যায়বিচার কোনোটিই কার্যকর\nহয় না।\n\n৪১তম বিসিএস",
       "id": "etcr_0071",
@@ -1810,7 +1820,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -1877,7 +1888,7 @@
       "answer_raw": "খ",
       "explanation_raw": "সুশাসন থাকলে আইনকানুন স্থিতিশীল ও অনুমানযোগ্য হয় এবং দুর্নীতির\nখরচ কমে; ফলে বিনিয়োগকারীর আস্থা ও বিনিয়োগ বাড়ে। উল্লেখ্য,\nপ্রচলিত প্রশ্নপত্রে গ ও ঘ অপশন এভাবে ভাঙা অবস্থায় পাওয়া যায়; সম্ভবত\nমূল অপশনটি ছিল “আইনের শাসন প্রতিষ্ঠিত হয়” |",
       "question_text_raw": "অর্থনৈতিক ক্ষেত্রে সুশাসন প্রতিষ্ঠিত হলে-",
-      "source_page": null,
+      "source_page": 37,
       "source_pdf": "BCS_QBank_10_Ethics.pdf",
       "source_text_before_cleanup": "৭৫. অর্থনৈতিক ক্ষেত্রে সুশাসন প্রতিষ্ঠিত হলে-\nক) দুনীতি দুর হয়\nখ) বিনিয়োগ বৃদ্ধি পায়\nগ) আইনের শাসন\nঘ) প্রতিষ্ঠিত হয়\nউত্তর: খ\n\nব্যাখ্যা\n\nসুশাসন থাকলে আইনকানুন স্থিতিশীল ও অনুমানযোগ্য হয় এবং দুর্নীতির\nখরচ কমে; ফলে বিনিয়োগকারীর আস্থা ও বিনিয়োগ বাড়ে। উল্লেখ্য,\nপ্রচলিত প্রশ্নপত্রে গ ও ঘ অপশন এভাবে ভাঙা অবস্থায় পাওয়া যায়; সম্ভবত\nমূল অপশনটি ছিল “আইনের শাসন প্রতিষ্ঠিত হয়” |\n\n৪০তম বিসিএস",
       "id": "etcr_0074",
@@ -1886,7 +1897,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": false,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -2004,7 +2016,7 @@
       "answer_raw": "ক",
       "explanation_raw": "",
       "question_text_raw": "জনগণ, রাষ্ট্র ও প্রশাসনের সাথে ঘনিষ্ঠ প্রত্যয় হলো-",
-      "source_page": null,
+      "source_page": 39,
       "source_pdf": "BCS_QBank_10_Ethics.pdf",
       "source_text_before_cleanup": "৮০. জনগণ, রাষ্ট্র ও প্রশাসনের সাথে ঘনিষ্ঠ প্রত্যয় হলো-\nক) সুশাসন             খ) আইনের শাসন\nগ) রাজনীতি          ঘ) মানবাধিকার\nউত্তর: ক\n\n৩৬তম বিসিএস",
       "id": "etcr_0079",
@@ -2013,7 +2025,8 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -2845,7 +2858,7 @@
       "answer_raw": "গ",
       "explanation_raw": "",
       "question_text_raw": ". বাংলাদেশে কত সালে 'জাতীয় শুদ্ধাচার কৌশল, প্রণয়ন করা হয়ঃ",
-      "source_page": null,
+      "source_page": 56,
       "source_pdf": "BCS_QBank_10_Ethics.pdf",
       "source_text_before_cleanup": ". বাংলাদেশে কত সালে 'জাতীয় শুদ্ধাচার কৌশল, প্রণয়ন করা\nহয়ঃ\nক) ২০১০           খ) ২০১১\nগ) ২০১২          ঘ) ২০১৩\n\nউত্তর: গ\n\nজাতীয় শুদ্ধাচার কৌশল প্রণীত ও মন্ত্রিসভায় অনুমোদিত হয় ২০১২ সালে।\nসুত্র: জাতীয় শুদ্ধাচার কৌশল, ২০১২ (মন্ত্রিপরিষদ বিভাগ)\n\n১১৪.\n\n৩৭তম বিসিএস",
       "id": "etcr_0112",
@@ -2854,7 +2867,8 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -2921,7 +2935,7 @@
       "answer_raw": "গ",
       "explanation_raw": "",
       "question_text_raw": "সরকারি চাকরিতে সততার মাপকাঠি কিঃ",
-      "source_page": null,
+      "source_page": 57,
       "source_pdf": "BCS_QBank_10_Ethics.pdf",
       "source_text_before_cleanup": "১১৬. সরকারি চাকরিতে সততার মাপকাঠি কিঃ\n\nক) যথা সময়ে অফিসে আগমন ও অফিস ত্যাগ করা\n\nখ) দাগ্তরিক কাজে কোনো অবৈধ সুবিধা গ্রহণ না করা\n\nগ) নির্মোহ ও নিরপেক্ষভাবে অর্পিত দায়িত্ব যথাবিধি সম্পন্ন করা\n\nঘ) উধর্বতন কর্তৃপক্ষের যে কোনো নির্দেশ প্রতিপালন কর!\nউত্তর: গ\n\n৩৬তম বিসিএস",
       "id": "etcr_0115",
@@ -2930,7 +2944,8 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_inferred_from_adjacent_records": true
       }
     },
     {
@@ -3175,7 +3190,7 @@
     "extracted_records": 124,
     "pdf_cover_question_count": 125,
     "difference_from_cover": -1,
-    "records_missing_page": 15,
+    "records_missing_page": 0,
     "records_missing_question_text": 2,
     "records_missing_exam_history": 8,
     "records_with_invalid_answer": 0,
