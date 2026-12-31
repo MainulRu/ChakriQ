@@ -65,12 +65,13 @@ async function loadChapterPracticeCatalogData(){
  }
  return chapterPracticeCatalogDataPromise;
 }
+function escapeChapterCatalogText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function renderChapterSubjects(){
  const host=$("#chapterSubjects");if(!host)return;
  try{
   const catalog=await loadChapterPracticeCatalogData();
   const items=catalog.subjects.slice().sort((a,b)=>a.sortOrder-b.sortOrder);
-  host.innerHTML=items.map((x,i)=>'<button type="button" class="subject-picker-card tone-'+i+'" data-chapter-subject="'+escapeHTML(x.id)+'"><b>'+escapeHTML(x.title)+'</b><small>'+escapeHTML(x.questionCountLabel)+'</small></button>').join("");
+  host.innerHTML=items.map((x,i)=>'<button type="button" class="subject-picker-card tone-'+i+'" data-chapter-subject="'+escapeChapterCatalogText(x.id)+'"><b>'+escapeChapterCatalogText(x.title)+'</b><small>'+escapeChapterCatalogText(x.questionCountLabel)+'</small></button>').join("");
   host.querySelectorAll("[data-chapter-subject]").forEach(b=>b.onclick=async()=>{
    const id=b.dataset.chapterSubject;
    if(id==="bn"){showBanglaIndex();return}if(id==="en"){showEnglishIndex();return}
@@ -80,12 +81,12 @@ async function renderChapterSubjects(){
  }catch(error){console.error("GitHub Chapter Practice Catalog load failed:",error);host.innerHTML='<div class="empty-bank">অধ্যায়ভিত্তিক সূচিপত্র GitHub থেকে লোড করা যায়নি। আবার চেষ্টা করুন।</div>'}
 }
 function showBanglaIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#banglaIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0)}
-function showEnglishIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#englishIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0);bindChapterPracticeTopicCards()}
+function showEnglishIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#englishIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0);}
 async function renderHomeChapters(){
  const host=$("#homeChapters"),englishHost=$("#homeEnglishChapters");if(!host||!englishHost)return;
  try{
   const catalog=await loadChapterPracticeCatalogData();
-  const renderGroups=groups=>groups.map((subject,si)=>'<section class="home-chapter-subject parbei-subject"><details '+(si<=1?'open':'')+'><summary class="home-chapter-subject-head"><span class="home-chapter-subject-icon">▤</span><span class="home-chapter-subject-title"><b>'+escapeHTML(subject.title)+'</b><small>'+escapeHTML(subject.count)+'</small></span><span class="home-chapter-chevron">⌄</span></summary><div class="home-chapter-subject-body">'+subject.chapters.map(ch=>'<details class="home-chapter-item" '+(["১.১","২.২"].includes(ch.no)?'open':'')+'><summary><span class="home-chapter-symbol">'+escapeHTML(ch.no)+'</span><span class="home-chapter-copy"><b>'+escapeHTML(ch.title)+'</b><small>'+escapeHTML(ch.desc)+'</small></span><span class="home-chapter-chevron">›</span></summary>'+(ch.topics&&ch.topics.length?'<div class="home-subtopic-topics">'+ch.topics.map(t=>'<details class="home-subtopic-card"><summary><span class="home-chapter-symbol">'+escapeHTML(t.no)+'</span><span class="home-subtopic-copy"><b>'+escapeHTML(t.title)+'</b><small>'+escapeHTML(t.desc)+'</small></span><span class="home-chapter-chevron">›</span></summary></details>').join("")+'</div>':'')+'</details>').join("")+'</div></details></section>').join("");
+  const renderGroups=groups=>groups.map((subject,si)=>'<section class="home-chapter-subject parbei-subject"><details '+(si<=1?'open':'')+'><summary class="home-chapter-subject-head"><span class="home-chapter-subject-icon">▤</span><span class="home-chapter-subject-title"><b>'+escapeChapterCatalogText(subject.title)+'</b><small>'+escapeChapterCatalogText(subject.count)+'</small></span><span class="home-chapter-chevron">⌄</span></summary><div class="home-chapter-subject-body">'+subject.chapters.map(ch=>'<details class="home-chapter-item" '+(["১.১","২.২"].includes(ch.no)?'open':'')+'><summary><span class="home-chapter-symbol">'+escapeChapterCatalogText(ch.no)+'</span><span class="home-chapter-copy"><b>'+escapeChapterCatalogText(ch.title)+'</b><small>'+escapeChapterCatalogText(ch.desc)+'</small></span><span class="home-chapter-chevron">›</span></summary>'+(ch.topics&&ch.topics.length?'<div class="home-subtopic-topics">'+ch.topics.map(t=>'<details class="home-subtopic-card"><summary><span class="home-chapter-symbol">'+escapeChapterCatalogText(t.no)+'</span><span class="home-subtopic-copy"><b>'+escapeChapterCatalogText(t.title)+'</b><small>'+escapeChapterCatalogText(t.desc)+'</small></span><span class="home-chapter-chevron">›</span></summary></details>').join("")+'</div>':'')+'</details>').join("")+'</div></details></section>').join("");
   const groups=catalog.groups.slice().sort((a,b)=>a.sortOrder-b.sortOrder);
   host.innerHTML=renderGroups(groups.filter(g=>g.subjectId==="bn"));
   englishHost.innerHTML=renderGroups(groups.filter(g=>g.subjectId==="en"));
