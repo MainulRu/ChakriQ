@@ -1,0 +1,31 @@
+{
+  "source_pdf": "data/chapterSubjects/pdf-input/BCS_QBank_09_Geography.pdf",
+  "page_count": 63,
+  "native_text_characters": 83854,
+  "ocr_characters": 48597,
+  "question_markers_detected": 116,
+  "structured_parse_source": "ocr",
+  "complete_four_option_questions": 104,
+  "questions_with_answer_key": 104,
+  "subject_detection": "question_level_keyword_classifier_with_manual_review",
+  "subject_distribution": [],
+  "questions_with_subject": 68,
+  "outputs": [
+    "data/chapterSubjects/extracted-review/geography/BCS_QBank_09_Geography.txt",
+    "data/chapterSubjects/extracted-review/geography/BCS_QBank_09_Geography-ocr.txt",
+    "data/chapterSubjects/extracted-review/geography/BCS_QBank_09_Geography-ocr-psm3.txt",
+    "data/chapterSubjects/extracted-review/geography/BCS_QBank_09_Geography-ocr-psm4.txt",
+    "data/chapterSubjects/extracted-review/geography/BCS_QBank_09_Geography-questions.json",
+    "data/chapterSubjects/extracted-review/geography/BCS_QBank_09_Geography-questions.csv",
+    "data/chapterSubjects/extracted-review/geography/BCS_QBank_09_Geography-validation-report.json",
+    "data/chapterSubjects/extracted-review/geography/BCS_QBank_09_Geography-manual-review.md"
+  ],
+  "manual_review_items": 58,
+  "validation": {
+    "all_questions_have_four_options": false,
+    "all_questions_have_answer": false,
+    "all_subjects_classified": false
+  },
+  "manual_review_file": "data/chapterSubjects/extracted-review/geography/BCS_QBank_09_Geography-manual-review.md",
+  "warning": "OCR and parsed question data are drafts. Verify question text, options, answer and explanation against the source PDF before publishing."
+}

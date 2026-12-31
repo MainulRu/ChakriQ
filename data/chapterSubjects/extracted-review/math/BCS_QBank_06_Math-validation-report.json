@@ -1,0 +1,31 @@
+{
+  "source_pdf": "data/chapterSubjects/pdf-input/BCS_QBank_06_Math.pdf",
+  "page_count": 412,
+  "native_text_characters": 459776,
+  "ocr_characters": 247977,
+  "question_markers_detected": 647,
+  "structured_parse_source": "ocr",
+  "complete_four_option_questions": 436,
+  "questions_with_answer_key": 510,
+  "subject_detection": "question_level_keyword_classifier_with_manual_review",
+  "subject_distribution": [],
+  "questions_with_subject": 248,
+  "outputs": [
+    "data/chapterSubjects/extracted-review/math/BCS_QBank_06_Math.txt",
+    "data/chapterSubjects/extracted-review/math/BCS_QBank_06_Math-ocr.txt",
+    "data/chapterSubjects/extracted-review/math/BCS_QBank_06_Math-ocr-psm3.txt",
+    "data/chapterSubjects/extracted-review/math/BCS_QBank_06_Math-ocr-psm4.txt",
+    "data/chapterSubjects/extracted-review/math/BCS_QBank_06_Math-questions.json",
+    "data/chapterSubjects/extracted-review/math/BCS_QBank_06_Math-questions.csv",
+    "data/chapterSubjects/extracted-review/math/BCS_QBank_06_Math-validation-report.json",
+    "data/chapterSubjects/extracted-review/math/BCS_QBank_06_Math-manual-review.md"
+  ],
+  "manual_review_items": 491,
+  "validation": {
+    "all_questions_have_four_options": false,
+    "all_questions_have_answer": false,
+    "all_subjects_classified": false
+  },
+  "manual_review_file": "data/chapterSubjects/extracted-review/math/BCS_QBank_06_Math-manual-review.md",
+  "warning": "OCR and parsed question data are drafts. Verify question text, options, answer and explanation against the source PDF before publishing."
+}

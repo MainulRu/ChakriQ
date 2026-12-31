@@ -1,0 +1,31 @@
+{
+  "source_pdf": "data/chapterSubjects/pdf-input/BCS_QBank_08_Computer.pdf",
+  "page_count": 101,
+  "native_text_characters": 133725,
+  "ocr_characters": 79254,
+  "question_markers_detected": 225,
+  "structured_parse_source": "psm3",
+  "complete_four_option_questions": 150,
+  "questions_with_answer_key": 179,
+  "subject_detection": "question_level_keyword_classifier_with_manual_review",
+  "subject_distribution": [],
+  "questions_with_subject": 91,
+  "outputs": [
+    "data/chapterSubjects/extracted-review/computer/BCS_QBank_08_Computer.txt",
+    "data/chapterSubjects/extracted-review/computer/BCS_QBank_08_Computer-ocr.txt",
+    "data/chapterSubjects/extracted-review/computer/BCS_QBank_08_Computer-ocr-psm3.txt",
+    "data/chapterSubjects/extracted-review/computer/BCS_QBank_08_Computer-ocr-psm4.txt",
+    "data/chapterSubjects/extracted-review/computer/BCS_QBank_08_Computer-questions.json",
+    "data/chapterSubjects/extracted-review/computer/BCS_QBank_08_Computer-questions.csv",
+    "data/chapterSubjects/extracted-review/computer/BCS_QBank_08_Computer-validation-report.json",
+    "data/chapterSubjects/extracted-review/computer/BCS_QBank_08_Computer-manual-review.md"
+  ],
+  "manual_review_items": 160,
+  "validation": {
+    "all_questions_have_four_options": false,
+    "all_questions_have_answer": false,
+    "all_subjects_classified": false
+  },
+  "manual_review_file": "data/chapterSubjects/extracted-review/computer/BCS_QBank_08_Computer-manual-review.md",
+  "warning": "OCR and parsed question data are drafts. Verify question text, options, answer and explanation against the source PDF before publishing."
+}
