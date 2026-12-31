@@ -2762,7 +2762,7 @@
     {
       "question_number": 111,
       "exam_history_raw": "8৪তম বিসিএস",
-      "question_and_options_raw": "ক) আইনের প্রয়োগের অভাব\nখ) নৈতিকতা ও মূল্যবোধের অভাব\nগ) দুর্বল পরিবীক্ষণ ব্যবস্থা\n\nঘ) অসৎ নেতৃত্ব",
+      "question_and_options_raw": "রাষ্ট্র ও সমাজে দুর্নীতিপ্রবণতার জন্য সবচেয়ে বেশি দায়ী-\nক) আইনের প্রয়োগের অভাব\nখ) নৈতিকতা ও মূল্যবোধের অভাব\nগ) দুর্বল পরিবীক্ষণ ব্যবস্থা\n\nঘ) অসৎ নেতৃত্ব",
       "options_detected": {
         "ক": "আইনের প্রয়োগের অভাব",
         "খ": "নৈতিকতা ও মূল্যবোধের অভাব",
@@ -2771,7 +2771,7 @@
       },
       "answer_raw": "খ",
       "explanation_raw": "",
-      "question_text_raw": "",
+      "question_text_raw": "রাষ্ট্র ও সমাজে দুর্নীতিপ্রবণতার জন্য সবচেয়ে বেশি দায়ী-",
       "source_page": 56,
       "source_pdf": "BCS_QBank_10_Ethics.pdf",
       "source_text_before_cleanup": "ক) আইনের প্রয়োগের অভাব\nখ) নৈতিকতা ও মূল্যবোধের অভাব\nগ) দুর্বল পরিবীক্ষণ ব্যবস্থা\n\nঘ) অসৎ নেতৃত্ব\n\nউত্তর: খ\n\n৪৩তম বিসিএস",
@@ -2781,8 +2781,10 @@
         "has_explanation": false,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": false,
+        "correction_note": "Question text recovered from PSM4 OCR only; PSM3 omitted the question line. Existing answer and options unchanged. Pending visual PDF verification."
+      },
+      "source_question_number": "১১২"
     },
     {
       "question_number": 112,
@@ -3122,7 +3124,7 @@
     "pdf_cover_question_count": 125,
     "difference_from_cover": -1,
     "records_missing_page": 67,
-    "records_missing_question_text": 3,
+    "records_missing_question_text": 2,
     "records_missing_exam_history": 8,
     "records_with_invalid_answer": 0,
     "records_without_four_detected_options": 2,
