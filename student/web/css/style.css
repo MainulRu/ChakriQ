@@ -727,3 +727,23 @@ html[data-theme="dark"] .cq-bangla-review-section .cq-review-topic-card{backgrou
 html[data-theme="dark"] .cq-bangla-review-section .cq-review-topic-card .home-chapter-copy b{color:#e4f4eb}
 html[data-theme="dark"] .cq-bangla-review-section .cq-review-topic-card .home-chapter-copy small{color:#a0b8ab}
 @media(max-width:580px){.cq-bangla-review-section .cq-review-chapter>details>.home-chapter-subject-head{padding:12px}.cq-bangla-review-section .cq-review-chapter .home-chapter-subject-body{padding:9px 9px 10px 12px}.cq-bangla-review-section .cq-review-topic-card>summary{min-height:58px;padding:9px}}
+
+
+/* Three-level Bangla review index: section > source chapter > source topic. */
+.cq-bangla-review-section .cq-review-section>.details{display:block}
+.cq-bangla-review-section .cq-review-subchapter{display:block;margin:0 0 9px;border:1px solid #e1ece6;border-radius:12px;background:#f7fbf8;overflow:hidden}
+.cq-bangla-review-section .cq-review-subchapter:last-child{margin-bottom:0}
+.cq-bangla-review-section .cq-review-subchapter>summary{display:flex;align-items:center;gap:10px;min-height:55px;padding:9px 11px;list-style:none;cursor:pointer}
+.cq-bangla-review-section .cq-review-subchapter>summary::-webkit-details-marker{display:none}
+.cq-bangla-review-section .cq-review-subchapter>summary>.home-chapter-copy{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.cq-bangla-review-section .cq-review-subchapter>summary .home-chapter-copy b{color:#29483b;font-size:13px;font-weight:800}
+.cq-bangla-review-section .cq-review-subchapter>summary .home-chapter-copy small{display:block;margin-top:2px;color:#81958c;font-size:10px}
+.cq-bangla-review-section .cq-review-subchapter>.home-subtopic-topics{display:grid;gap:7px;padding:0 9px 9px 17px}
+.cq-bangla-review-section .cq-review-topic-card{margin:0;border:1px solid #e5ece8;border-radius:10px;background:#fff}
+.cq-bangla-review-section .cq-review-topic-card>summary{min-height:49px;padding:8px 10px}
+.cq-bangla-review-section .cq-review-topic-card .home-subtopic-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cq-bangla-review-section .cq-review-topic-card .home-subtopic-copy b{color:#29483b;font-size:12px;font-weight:750}
+.cq-bangla-review-section .cq-review-topic-card .home-subtopic-copy small{color:#82968c;font-size:10px}
+html[data-theme="dark"] .cq-bangla-review-section .cq-review-subchapter{background:#1d3028;border-color:#365344}
+html[data-theme="dark"] .cq-bangla-review-section .cq-review-subchapter>summary .home-chapter-copy b,html[data-theme="dark"] .cq-bangla-review-section .cq-review-topic-card .home-subtopic-copy b{color:#e4f4eb}
+html[data-theme="dark"] .cq-bangla-review-section .cq-review-subchapter>summary .home-chapter-copy small,html[data-theme="dark"] .cq-bangla-review-section .cq-review-topic-card .home-subtopic-copy small{color:#a0b8ab}
