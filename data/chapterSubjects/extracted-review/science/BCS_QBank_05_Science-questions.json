@@ -4022,7 +4022,7 @@
       "answer_raw": "ঘ",
       "explanation_raw": "প্রকাশ করা হয় রিখটার স্কেলে। ব্যারোমিটার বায়ুর চাপ, ম্যানোমিটার\nগ্যাসের চাপ এবং সেক্সট্যান্ট সূর্য ও নক্ষত্রের কৌণিক উন্নতি মাপে।",
       "question_text_raw": "ভূমিকম্প নির্ণায়ক যন্ত্র-",
-      "source_page": null,
+      "source_page": 87,
       "source_pdf": "BCS_QBank_05_Science.pdf",
       "source_text_before_cleanup": "ব্যাখ্যা\nহয়। ট্যাকোমিটার মুলত ইঞ্জিন বা ঘূর্ণায়মান অংশের ঘূর্ণন গতি মাপে।\nওডোমিটার যানবাহনের অতিক্রান্ত দুরত্ব, আযালটি মিটার উচ্চতা, ভ্রনোমিটার\nসুক্মভাবে সময় এবং ক্রেসকোগ্রাফ উদ্ভিদের বৃদ্ধি মাপে।\n\n২হতম বিসিএস\n১৬৩. ভূমিকম্প নির্ণায়ক যন্ত্র-\nক) ব্যারোমিটার         খ) সেক্সট্যান্ট\nগ) ম্যানোমিটার         ঘ) সিসমোগ্রাফ\nউত্তর: ঘ\nব্যাখ্যা\n\nপ্রকাশ করা হয় রিখটার স্কেলে। ব্যারোমিটার বায়ুর চাপ, ম্যানোমিটার\nগ্যাসের চাপ এবং সেক্সট্যান্ট সূর্য ও নক্ষত্রের কৌণিক উন্নতি মাপে।\n\n২০তম বিসিএস",
       "id": "sccr_0161",
@@ -4031,7 +4031,8 @@
         "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "source_page_verified": true
       }
     },
     {
@@ -13099,7 +13100,7 @@
     "extracted_records": 523,
     "pdf_cover_question_count": 525,
     "difference_from_cover": -2,
-    "records_missing_page": 1,
+    "records_missing_page": 0,
     "records_missing_question_text": 2,
     "records_missing_exam_history": 23,
     "records_with_invalid_answer": 4,
