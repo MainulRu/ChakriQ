@@ -1,0 +1,284 @@
+{
+  "title": "বাংলা QBank — প্রশ্ন পুনরুদ্ধার অডিট",
+  "branch": "feature/bangla-qbank-pdf-extraction",
+  "source_file": "data/chapterSubjects/BCS_QBank_02_Bangla_Full.json",
+  "total_questions": 1016,
+  "recovered_in_this_batch": [
+    {
+      "id": 209,
+      "question": "কোন সালে রবীন্দ্রনাথ ঠাকুরের জন্ম-শতবার্ষিকী পালিত হয়?",
+      "source": "13th BCS structured question draft, question 27",
+      "match": "all four options and answer matched"
+    },
+    {
+      "id": 572,
+      "question": "বাংলা বর্ণমালায় যৌগিক স্বর কয়টি?",
+      "source": "46th BCS structured question draft, question 169",
+      "match": "all four options and answer matched"
+    },
+    {
+      "id": 617,
+      "question": "‘রত্নাকর’ শব্দটির সন্ধি বিচ্ছেদ—",
+      "source": "10th BCS structured question draft, question 8",
+      "match": "all four options and answer matched"
+    }
+  ],
+  "remaining_blank_questions": 549,
+  "source_drafts_checked": 13,
+  "source_questions_checked": 1433,
+  "unresolved_example": {
+    "id": 854,
+    "reason": "An option-set match exists in the 18th BCS draft, but the correct-answer letter conflicts with the bank record; question stem not copied."
+  },
+  "warning": "Only exact four-option plus answer matches were used. No question text was invented. Remaining blanks require additional reliable source text or manual review.",
+  "pdf_master_source": "BCS_QBank_02_Bangla.pdf",
+  "pdf_pages": 500,
+  "pdf_declared_question_count": 1021,
+  "verified_from_pdf_pages_7_to_10": [
+    {
+      "ids": [
+        1,
+        2
+      ],
+      "pdf_pages": [
+        7,
+        8
+      ],
+      "status": "question, four options, answer, exam reference and explanation transcribed/checked against rendered PDF pages"
+    },
+    {
+      "ids": [
+        3,
+        4,
+        5
+      ],
+      "pdf_pages": [
+        8,
+        9
+      ],
+      "status": "question, four options, answer, exam reference and explanation transcribed/checked against rendered PDF pages"
+    },
+    {
+      "ids": [
+        6,
+        7
+      ],
+      "pdf_pages": [
+        10
+      ],
+      "status": "question, four options, answer, exam reference and explanation transcribed/checked against rendered PDF page"
+    }
+  ],
+  "full_json_records": 1016,
+  "note": "PDF pages 7-10 visually checked. PDF has 1,021 questions while this JSON currently has 1,016 records; full-document reconciliation remains pending. Do not infer missing records.",
+  "verified_from_pdf_pages_11_to_15": [
+    {
+      "ids": [
+        8,
+        9
+      ],
+      "pdf_pages": [
+        11
+      ],
+      "status": "question, options, answer, exam reference and explanation transcribed/checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        10,
+        11,
+        12
+      ],
+      "pdf_pages": [
+        12
+      ],
+      "status": "question, options, answer, exam reference and explanation transcribed/checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        13,
+        14
+      ],
+      "pdf_pages": [
+        13
+      ],
+      "status": "question, options, answer, exam reference and explanation transcribed/checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        15,
+        16
+      ],
+      "pdf_pages": [
+        14
+      ],
+      "status": "question, options, answer, exam reference and explanation transcribed/checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        17,
+        18
+      ],
+      "pdf_pages": [
+        15
+      ],
+      "status": "question, options, answer, exam reference and explanation transcribed/checked against rendered PDF page"
+    }
+  ],
+  "verified_from_pdf_pages_16_to_20": [
+    {
+      "ids": [
+        19,
+        20
+      ],
+      "pdf_pages": [
+        16
+      ],
+      "status": "question, options, answer, exam reference and explanation checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        21,
+        22,
+        23
+      ],
+      "pdf_pages": [
+        17
+      ],
+      "status": "question, options, answer, exam reference and explanation checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        24,
+        25
+      ],
+      "pdf_pages": [
+        18
+      ],
+      "status": "question, options, answer, exam reference and explanation checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        26,
+        27
+      ],
+      "pdf_pages": [
+        19
+      ],
+      "status": "question, options, answer, exam reference and explanation checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        28,
+        29
+      ],
+      "pdf_pages": [
+        20
+      ],
+      "status": "question, options, answer, exam reference and explanation checked against rendered PDF page"
+    }
+  ],
+  "verified_from_pdf_pages_21_to_25": [
+    {
+      "ids": [
+        30,
+        31
+      ],
+      "pdf_pages": [
+        21
+      ],
+      "status": "question, options, answer, exam reference and explanation checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        32,
+        33
+      ],
+      "pdf_pages": [
+        22
+      ],
+      "status": "question, options, answer, exam reference and explanation checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        34,
+        35
+      ],
+      "pdf_pages": [
+        23
+      ],
+      "status": "question, options, answer, exam reference and explanation checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        36,
+        37
+      ],
+      "pdf_pages": [
+        24
+      ],
+      "status": "question, options, answer, exam reference and explanation checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        38,
+        39
+      ],
+      "pdf_pages": [
+        25
+      ],
+      "status": "question, options, answer, exam reference and explanation checked against rendered PDF page"
+    }
+  ],
+  "verified_from_pdf_pages_26_to_30": [
+    {
+      "ids": [
+        40,
+        41
+      ],
+      "pdf_pages": [
+        26
+      ],
+      "status": "question, options, answer, exam reference and explanation checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        42,
+        43
+      ],
+      "pdf_pages": [
+        27
+      ],
+      "status": "question, options, answer, exam reference and explanation checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        44,
+        45
+      ],
+      "pdf_pages": [
+        28
+      ],
+      "status": "question, options, answer, exam reference and explanation checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        46,
+        47
+      ],
+      "pdf_pages": [
+        29
+      ],
+      "status": "question, options, answer, exam reference and explanation checked against rendered PDF page"
+    },
+    {
+      "ids": [
+        48,
+        49
+      ],
+      "pdf_pages": [
+        30
+      ],
+      "status": "question, options, answer, exam reference and explanation checked against rendered PDF page"
+    }
+  ]
+}
