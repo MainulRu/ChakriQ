@@ -82,14 +82,62 @@ async function renderChapterSubjects(){
 }
 function showBanglaIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#banglaIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0)}
 function showEnglishIndex(){home.classList.add("view-hidden");bank.classList.add("view-hidden");hideOtherViews();$("#englishIndexView")?.classList.remove("view-hidden");setNav("home");window.scrollTo(0,0);}
+function chapterActionButtons(item,subjectId){
+ const attrs=' data-chapter-action-id="'+escapeChapterCatalogText(item.id)+'" data-chapter-action-title="'+escapeChapterCatalogText(item.title)+'" data-chapter-action-desc="'+escapeChapterCatalogText(item.desc||"")+'" data-chapter-subject-id="'+escapeChapterCatalogText(subjectId)+'"';
+ return '<div class="chapter-topic-action-wrap"><div class="chapter-topic-actions">'+
+  '<button type="button" class="chapter-topic-action" data-chapter-action="read"'+attrs+'>পড়া (মূল কথা)</button>'+
+  '<button type="button" class="chapter-topic-action" data-chapter-action="practice"'+attrs+'>অনুশীলন</button>'+
+  '<button type="button" class="chapter-topic-action" data-chapter-action="past"'+attrs+'>পরীক্ষায় আসা প্রশ্ন</button>'+
+  '<button type="button" class="chapter-topic-action" data-chapter-action="test"'+attrs+'>টপিকের পরীক্ষা</button>'+
+  '</div><div class="chapter-action-result" aria-live="polite"></div></div>';
+}
+function renderChapterTopic(item,subjectId){
+ return '<details class="home-subtopic-card"><summary><span class="home-chapter-symbol">'+escapeChapterCatalogText(item.no)+'</span><span class="home-subtopic-copy"><b>'+escapeChapterCatalogText(item.title)+'</b><small>'+escapeChapterCatalogText(item.desc||"")+'</small></span><span class="home-chapter-chevron">›</span></summary>'+chapterActionButtons(item,subjectId)+'</details>';
+}
+function renderChapterNode(ch,subjectId){
+ const topics=Array.isArray(ch.topics)?ch.topics:[];
+ const content=topics.length?'<div class="home-subtopic-topics">'+topics.map(t=>renderChapterTopic(t,subjectId)).join("")+'</div>':chapterActionButtons(ch,subjectId);
+ return '<details class="home-chapter-item"><summary><span class="home-chapter-symbol">'+escapeChapterCatalogText(ch.no)+'</span><span class="home-chapter-copy"><b>'+escapeChapterCatalogText(ch.title)+'</b><small>'+escapeChapterCatalogText(ch.desc||"")+'</small></span><span class="home-chapter-chevron">›</span></summary>'+content+'</details>';
+}
+async function handleChapterTopicAction(button){
+ const action=button.dataset.chapterAction;
+ const itemId=button.dataset.chapterActionId;
+ const title=button.dataset.chapterActionTitle||"টপিক";
+ const desc=button.dataset.chapterActionDesc||"";
+ const subjectId=button.dataset.chapterSubjectId||"bn";
+ const result=button.closest(".chapter-topic-action-wrap")?.querySelector(".chapter-action-result");
+ if(!result)return;
+ if(action==="read"){
+  result.innerHTML='<div class="chapter-action-reading"><b>'+escapeChapterCatalogText(title)+' — মূল কথা</b><p>'+escapeChapterCatalogText(desc||"এই টপিকের বিস্তারিত মূল কথা এখনো যুক্ত করা হয়নি।")+'</p></div>';
+  return;
+ }
+ result.innerHTML='<div class="chapter-action-loading">প্রশ্ন লোড হচ্ছে…</div>';
+ try{
+  const questions=await loadPublishedQuestions("","",itemId,"",false,!cqUser,!cqUser);
+  const items=action==="past"?questions.filter(q=>(Array.isArray(q.examAppearances)&&q.examAppearances.length)||q.exam):questions;
+  if(!items.length){
+   result.innerHTML='<div class="chapter-action-empty">এই টপিকের সঙ্গে যুক্ত প্রকাশিত প্রশ্ন এখনো পাওয়া যায়নি। প্রশ্ন যুক্ত হলে এখানেই দেখা যাবে।</div>';
+   return;
+  }
+  const actionTitle=action==="past"?"পরীক্ষায় আসা প্রশ্ন":action==="test"?"টপিকের পরীক্ষা":"অনুশীলন";
+  home.classList.add("view-hidden");bank.classList.remove("view-hidden");hideOtherViews();setNav("home");
+  renderBankQuestionList(items,title+" — "+actionTitle,()=>{if(subjectId==="en")showEnglishIndex();else showBanglaIndex()},true);
+ }catch(error){
+  console.error("Chapter topic questions load failed:",error);
+  result.innerHTML='<div class="chapter-action-empty">প্রশ্ন লোড করা যায়নি। আবার চেষ্টা করুন।</div>';
+ }
+}
 async function renderHomeChapters(){
  const host=$("#homeChapters"),englishHost=$("#homeEnglishChapters");if(!host||!englishHost)return;
  try{
   const catalog=await loadChapterPracticeCatalogData();
-  const renderGroups=groups=>groups.map((subject,si)=>'<section class="home-chapter-subject parbei-subject"><details '+(si<=1?'open':'')+'><summary class="home-chapter-subject-head"><span class="home-chapter-subject-icon">▤</span><span class="home-chapter-subject-title"><b>'+escapeChapterCatalogText(subject.title)+'</b><small>'+escapeChapterCatalogText(subject.count)+'</small></span><span class="home-chapter-chevron">⌄</span></summary><div class="home-chapter-subject-body">'+subject.chapters.map(ch=>'<details class="home-chapter-item" '+(["১.১","২.২"].includes(ch.no)?'open':'')+'><summary><span class="home-chapter-symbol">'+escapeChapterCatalogText(ch.no)+'</span><span class="home-chapter-copy"><b>'+escapeChapterCatalogText(ch.title)+'</b><small>'+escapeChapterCatalogText(ch.desc)+'</small></span><span class="home-chapter-chevron">›</span></summary>'+(ch.topics&&ch.topics.length?'<div class="home-subtopic-topics">'+ch.topics.map(t=>'<details class="home-subtopic-card"><summary><span class="home-chapter-symbol">'+escapeChapterCatalogText(t.no)+'</span><span class="home-subtopic-copy"><b>'+escapeChapterCatalogText(t.title)+'</b><small>'+escapeChapterCatalogText(t.desc)+'</small></span><span class="home-chapter-chevron">›</span></summary></details>').join("")+'</div>':'')+'</details>').join("")+'</div></details></section>').join("");
-  const groups=catalog.groups.slice().sort((a,b)=>a.sortOrder-b.sortOrder);
-  host.innerHTML=renderGroups(groups.filter(g=>g.subjectId==="bn"));
-  englishHost.innerHTML=renderGroups(groups.filter(g=>g.subjectId==="en"));
+  const renderGroups=(groups,subjectId)=>groups.map(subject=>'<section class="home-chapter-subject parbei-subject"><details><summary class="home-chapter-subject-head"><span class="home-chapter-subject-icon">▤</span><span class="home-chapter-subject-title"><b>'+escapeChapterCatalogText(subject.title)+'</b><small>'+escapeChapterCatalogText(subject.count)+'</small></span><span class="home-chapter-chevron">⌄</span></summary><div class="home-chapter-subject-body">'+(Array.isArray(subject.chapters)?subject.chapters.map(ch=>renderChapterNode(ch,subjectId)).join(""):"")+'</div></details></section>').join("");
+  host.innerHTML=renderGroups(catalog.groups.filter(g=>g.subjectId==="bn").sort((a,b)=>a.sortOrder-b.sortOrder),"bn");
+  englishHost.innerHTML=renderGroups(catalog.groups.filter(g=>g.subjectId==="en").sort((a,b)=>a.sortOrder-b.sortOrder),"en");
+  [host,englishHost].forEach(container=>container.onclick=event=>{
+   const button=event.target.closest("[data-chapter-action]");
+   if(button&&container.contains(button)){event.preventDefault();event.stopPropagation();handleChapterTopicAction(button)}
+  });
  }catch(error){console.error("GitHub Chapter Practice Catalog load failed:",error);host.innerHTML='<div class="empty-bank">অধ্যায়ভিত্তিক সূচিপত্র GitHub থেকে লোড করা যায়নি।</div>';englishHost.innerHTML=""}
 }
 function head(title,desc,back=true,extraClass=""){return '<div class="view-head '+extraClass+'">'+(back?'<button class="back-btn" id="goBack" type="button" aria-label="ফিরে যান">‹</button>':'')+'<div><h1>'+title+'</h1><p>'+desc+'</p></div></div>'}
