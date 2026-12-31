@@ -98,11 +98,15 @@
               "desc": "",
               "sortOrder": 1,
               "questionMapping": {
-                "status": "not_mapped",
-                "questionIds": [],
+                "status": "partial",
+                "questionIds": [
+                  "q_5b74e93578fa3147af2c6ea86abf35f82268f73a648dd11e5eaf0b2de1127125",
+                  "q_3100f6bf30c00bff1c1d00a116e17bb7a4db4f742df8fe3949bb76781de77ed0"
+                ],
                 "verifiedMatchCount": 0,
                 "source": "BCS_QBank_02_Bangla.pdf",
-                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 2
               }
             },
             {
@@ -195,11 +199,14 @@
               "desc": "ভেতরে আছে: স্বরসন্ধি, ব্যঞ্জনসন্ধি, বিসর্গসন্ধি",
               "sortOrder": 2,
               "questionMapping": {
-                "status": "not_mapped",
-                "questionIds": [],
+                "status": "partial",
+                "questionIds": [
+                  "q_b3c514b19eef7afca320544e0e28821cf8253069b096eac996be917d1e90c207"
+                ],
                 "verifiedMatchCount": 0,
                 "source": "BCS_QBank_02_Bangla.pdf",
-                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 1
               }
             }
           ],
@@ -234,11 +241,15 @@
               "desc": "ভেতরে আছে: উৎস, গঠন, অর্থ ও ব্যবহার",
               "sortOrder": 1,
               "questionMapping": {
-                "status": "not_mapped",
-                "questionIds": [],
+                "status": "partial",
+                "questionIds": [
+                  "q_b87e3968a25dca669a3ecb539d6451032565d795b87a051073cdd9575a000523",
+                  "q_e75a7e7a18b6406fe117e3fbe3a547bcf788bb21b6aed3d809ff25be14a74cb7"
+                ],
                 "verifiedMatchCount": 0,
                 "source": "BCS_QBank_02_Bangla.pdf",
-                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 2
               }
             },
             {
@@ -248,11 +259,15 @@
               "desc": "ভেতরে আছে: প্রকৃতি, প্রত্যয়, উপসর্গ",
               "sortOrder": 2,
               "questionMapping": {
-                "status": "not_mapped",
-                "questionIds": [],
+                "status": "partial",
+                "questionIds": [
+                  "q_d01109aa194711bfc65e7ceef2ae1af4551b8fd6eabc56c7d84e8d91b772a975",
+                  "q_8174b72a99fc5e4f498784b8096a4d7227393f2a9c48f042468d3eeda49766d7"
+                ],
                 "verifiedMatchCount": 0,
                 "source": "BCS_QBank_02_Bangla.pdf",
-                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 2
               }
             },
             {
@@ -276,11 +291,16 @@
               "desc": "ভেতরে আছে: বিশেষ্য, সর্বনাম, বিশেষণ, ক্রিয়া ও কারক-বিভক্তি",
               "sortOrder": 4,
               "questionMapping": {
-                "status": "not_mapped",
-                "questionIds": [],
+                "status": "partial",
+                "questionIds": [
+                  "q_1b2b028fcc58996630935a6726d773fc9ae16aeaf937c187c4e9dca6a9dbcf5b",
+                  "q_decf617e4feebe8d7e9ce360950bd5aad9c6eef66d27a1b59b2526a9b45c589b",
+                  "q_1e9c654dece25bdfd1a71ec39344f6a926be12c16a3065b8cb5e7d58793abe2e"
+                ],
                 "verifiedMatchCount": 0,
                 "source": "BCS_QBank_02_Bangla.pdf",
-                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 3
               }
             }
           ],
@@ -300,11 +320,15 @@
           "sortOrder": 4,
           "topics": [],
           "questionMapping": {
-            "status": "not_mapped",
-            "questionIds": [],
+            "status": "partial",
+            "questionIds": [
+              "q_eaf80b196e51e574c7cf2786e4dca8055e6e632609373a144b2b933555cdb6fa",
+              "q_386f3eed88b404fbead28bd3d1a538f3e06424f112cfbb6ea54dfc6f522de998"
+            ],
             "verifiedMatchCount": 0,
             "source": "BCS_QBank_02_Bangla.pdf",
-            "matchRule": "Exact normalized question text + all four option texts + answer letter"
+            "matchRule": "Exact normalized question text + all four option texts + answer letter",
+            "legacyPublishedQuestionCount": 2
           }
         },
         {
@@ -335,11 +359,17 @@
               "desc": "ভেতরে আছে: বাগধারা, প্রবাদ-প্রবচন",
               "sortOrder": 2,
               "questionMapping": {
-                "status": "not_mapped",
-                "questionIds": [],
+                "status": "partial",
+                "questionIds": [
+                  "q_134126d30dff1f24751c35234b5fe5edadd426800c41db1023ece22d0138fd08",
+                  "q_8aa10c7089544f9dfb4e38aac91b3a8ba70d5a9e9df3906d170323cfc68b7e49",
+                  "q_502ef5267e90378cb9b949df5e2872268a3925181d601984787e65fa936d8367",
+                  "q_d31db9e8573bc4879bc8b7749ed836d8a63fc2497fab2e53ba47c71c4a42fca9"
+                ],
                 "verifiedMatchCount": 0,
                 "source": "BCS_QBank_02_Bangla.pdf",
-                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 4
               }
             },
             {
@@ -349,11 +379,14 @@
               "desc": "ভেতরে আছে: বাক্যাংশের এক কথায় প্রকাশ",
               "sortOrder": 3,
               "questionMapping": {
-                "status": "not_mapped",
-                "questionIds": [],
+                "status": "partial",
+                "questionIds": [
+                  "q_44af2338b16fee6f4880dc34303a66affb3ccaba890ee4293fe97ca8df0280f7"
+                ],
                 "verifiedMatchCount": 0,
                 "source": "BCS_QBank_02_Bangla.pdf",
-                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 1
               }
             },
             {
@@ -363,11 +396,14 @@
               "desc": "ভেতরে আছে: শুদ্ধ ও অশুদ্ধ শব্দের ব্যবহার",
               "sortOrder": 4,
               "questionMapping": {
-                "status": "not_mapped",
-                "questionIds": [],
+                "status": "partial",
+                "questionIds": [
+                  "q_dfbef942c937283d4adba8541583459027afa760dc59f0cf5afffb77486be143"
+                ],
                 "verifiedMatchCount": 0,
                 "source": "BCS_QBank_02_Bangla.pdf",
-                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 1
               }
             }
           ],
@@ -387,11 +423,15 @@
           "sortOrder": 6,
           "topics": [],
           "questionMapping": {
-            "status": "not_mapped",
-            "questionIds": [],
+            "status": "partial",
+            "questionIds": [
+              "q_d4aa32613bddb11c6656f6aff5f09f1e044e75479316e54f1457a75e3441d32f",
+              "q_29bb4770f1b08b5318656399f52b69ebc91aa0f78ae158b7f5ac672b9224293a"
+            ],
             "verifiedMatchCount": 0,
             "source": "BCS_QBank_02_Bangla.pdf",
-            "matchRule": "Exact normalized question text + all four option texts + answer letter"
+            "matchRule": "Exact normalized question text + all four option texts + answer letter",
+            "legacyPublishedQuestionCount": 2
           }
         }
       ]
@@ -443,12 +483,17 @@
               "q_e28705f4eb285fba8434101c1f29670e172594808a1059ef40b4713a6fab4386",
               "q_5256a9ac4b03662091e9aa25d1d2c0efdbd3f18422c07bee3ce5c4ec186b1d16",
               "q_38f8064a3d38245ac50d1f9868aee8feb704a846337aee2a73703fe639684b00",
-              "q_8464a901350df6bccfc580674893fb9868d3b7638660d6491c2bcf13f841e7f9"
+              "q_8464a901350df6bccfc580674893fb9868d3b7638660d6491c2bcf13f841e7f9",
+              "q_094fc540dc86debe8091f2a5544bfeac19312cff7203bd771376c6665770542c",
+              "q_d77749bcc96bf987fc4bb5abab055453b88764aea220b619caccb43cc30127c9",
+              "q_5ffbaf6ca80f3f22f05e9b485af09e361a60a5db0e91849e8d3f903a5866b085",
+              "q_bbeea161e95c131a8d4e23ce791a023319f1679b96854f5b862da9e5e4179836"
             ],
             "verifiedMatchCount": 31,
             "source": "BCS_QBank_02_Bangla.pdf",
             "matchRule": "Exact normalized question text + all four option texts + answer letter, or explicit human confirmation in the Bangla Topic Mapping Review queue.",
-            "humanConfirmedMatchCount": 12
+            "humanConfirmedMatchCount": 12,
+            "legacyPublishedQuestionCount": 4
           }
         },
         {
@@ -465,11 +510,15 @@
               "desc": "ভেতরে আছে: ফোর্ট উইলিয়াম কলেজ, বিদ্যাসাগর, মধুসূদন, বঙ্কিম, মীর মশাররফ · পরীক্ষায় আসা ৩৮১টি + আসতে পারে ২০টি · সঠিক ০/৪০১",
               "sortOrder": 1,
               "questionMapping": {
-                "status": "not_mapped",
-                "questionIds": [],
+                "status": "partial",
+                "questionIds": [
+                  "q_3fb3efdffc0b8ece1ed90b84778a74731396bc265e6b614393279ca1cd086fe6",
+                  "q_507eeb0c8fa09256b5958e09e60c8969a65097691344cdb888232c4f9265132f"
+                ],
                 "verifiedMatchCount": 0,
                 "source": "BCS_QBank_02_Bangla.pdf",
-                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 2
               }
             },
             {
@@ -479,11 +528,14 @@
               "desc": "ভেতরে আছে: রবীন্দ্রনাথের কাব্য, উপন্যাস, নাটক, গল্প ও জীবন · পরীক্ষায় আসা ২৫১টি + আসতে পারে ২২টি · সঠিক ০/২৭৩",
               "sortOrder": 2,
               "questionMapping": {
-                "status": "not_mapped",
-                "questionIds": [],
+                "status": "partial",
+                "questionIds": [
+                  "q_c05697f383cfb572885ec01017c65b279bc40653e8c7a13949a291bfc1b1a674"
+                ],
                 "verifiedMatchCount": 0,
                 "source": "BCS_QBank_02_Bangla.pdf",
-                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 1
               }
             },
             {
@@ -493,11 +545,14 @@
               "desc": "ভেতরে আছে: নজরুলের কাব্য, উপন্যাস, প্রবন্ধ ও জীবন · পরীক্ষায় আসা ১৬৮টি + আসতে পারে ২০টি · সঠিক ০/১৮৮",
               "sortOrder": 3,
               "questionMapping": {
-                "status": "not_mapped",
-                "questionIds": [],
+                "status": "partial",
+                "questionIds": [
+                  "q_d10af3c139fc0181fbae0b3d0fd35396d097db04bb8f00561d4535804b455e36"
+                ],
                 "verifiedMatchCount": 0,
                 "source": "BCS_QBank_02_Bangla.pdf",
-                "matchRule": "Exact normalized question text + all four option texts + answer letter"
+                "matchRule": "Exact normalized question text + all four option texts + answer letter",
+                "legacyPublishedQuestionCount": 1
               }
             },
             {
@@ -516,11 +571,19 @@
             }
           ],
           "questionMapping": {
-            "status": "not_mapped",
-            "questionIds": [],
+            "status": "partial",
+            "questionIds": [
+              "q_bdbee6d604f88f173ce49e0a2303b105d21072112c4aefa0f8d64f23b6828b61",
+              "q_83be6563d2377502e0aaa91984fdac65c0c60260b7014a430851468576029837",
+              "q_13416570059277f1185c4cae7c2c1b8b1d276489e6e8f745270c196a151700c0",
+              "q_647d9009177c9a9dd681354922b775e8b4d9a8faf5f7315f052af5120f345e4d",
+              "q_d5ae5a4f669ef81b215ff474af92f0f3dc1bc4de5517e111fc0581c21d11da3a",
+              "q_c0ae02f4ab687f86d28c26f0d7f63173fd67b1972986b311c5ee626d3fee0357"
+            ],
             "verifiedMatchCount": 0,
             "source": "BCS_QBank_02_Bangla.pdf",
-            "matchRule": "Exact normalized question text + all four option texts + answer letter"
+            "matchRule": "Exact normalized question text + all four option texts + answer letter",
+            "legacyPublishedQuestionCount": 6
           }
         },
         {
@@ -886,5 +949,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-31T15:28:57.127Z"
+  "updatedAt": "2026-12-31T21:45:00+06:00"
 }
