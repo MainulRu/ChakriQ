@@ -28,6 +28,42 @@
   const x=availableExams.find(item=>item.id===examSelect?.value)||{};
   return{metadataId:x.id||"",categoryId:clean(x.categoryId),name:clean(x.name),year:x.year||"",stage:clean(x.stage),set:clean(x.set),date:clean(x.date),source:clean(x.source),sourceTitle:clean(x.sourceTitle),sourceUrl:clean(x.sourceUrl),rightsStatus:clean(x.rightsStatus)||"pending",rightsReference:clean(x.rightsReference)}
  };
+ function downloadReviewJson(){
+  if(!rows.length){msg("#smartMsg","প্রথমে PDF থেকে প্রশ্ন সাজান।",true);return}
+  const sourceFiles=Array.from($("#sourceFile")?.files||[]).map(f=>({name:f.name,size_bytes:f.size,type:f.type||"application/pdf"}));
+  const questions=rows.map((q,i)=>({
+   question_number:q.questionNumber||i+1,
+   question:q.questionText||"",
+   options:{A:q.options?.A||"",B:q.options?.B||"",C:q.options?.C||"",D:q.options?.D||""},
+   correct_option:q.correctOptionKey||null,
+   answer_source:q.answerSource||"unknown",
+   explanation:q.explanation||"",
+   subject:q.subject||"",
+   chapter:q.chapter||"",
+   source_page:q.sourcePage??null,
+   confidence:q.confidence??null,
+   review_status:"needs_human_review",
+   warnings:q.warnings||[]
+  }));
+  const payload={
+   schema_version:"1.0",
+   title:"ChakriQ PDF extraction review draft",
+   publish_status:"blocked_pending_original_pdf_verification",
+   generated_at:new Date().toISOString(),
+   exam:parsedExam||examSnapshot(),
+   source_files:sourceFiles,
+   summary:{detected_questions:questions.length,complete_questions:questions.filter(q=>q.question&&Object.values(q.options).every(Boolean)).length,needs_review:questions.length,confirmed_questions:0},
+   questions,
+   original_extracted_text:$("#extractedText")?.value||"",
+   notes:["এটি পর্যালোচনা খসড়া; সরাসরি প্রকাশযোগ্য নয়।","প্রতিটি প্রশ্ন, অপশন, উত্তর ও ব্যাখ্যা মূল PDF-এর সঙ্গে মিলিয়ে যাচাই করতে হবে।","OCR বা AI-এর অনুমানকে PDF-প্রমাণ ছাড়া সঠিক তথ্য হিসেবে গ্রহণ করা যাবে না।"]
+  };
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json;charset=utf-8"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  const base=(sourceFiles[0]?.name||"chakriq-pdf").replace(/\\.pdf$/i,"").replace(/[^\\p{L}\\p{N}-]+/gu,"-").replace(/^-+|-+$/g,"")||"chakriq-pdf";
+  a.href=url;a.download=base+"-questions-review.json";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  msg("#smartMsg","পর্যালোচনা JSON ডাউনলোড হয়েছে। PDF যাচাই ছাড়া এটি প্রকাশ করা যাবে না।");
+ }
  function render(){
   const box=$("#smartPreview");if(!box)return;
   const ready=rows.filter(valid).length;
@@ -51,6 +87,7 @@
   });
   box.querySelectorAll("[data-approve-ai]").forEach(el=>el.addEventListener("click",()=>{const q=rows[+el.dataset.approveAi],x=q?.aiSuggestion;if(!q||!x)return;if(x.correctedQuestion)q.questionText=x.correctedQuestion;if(x.correctedOptions)for(const k of ["A","B","C","D"])if(x.correctedOptions[k])q.options[k]=x.correctedOptions[k];if(["A","B","C","D"].includes(x.suggestedAnswer))q.correctOptionKey=x.suggestedAnswer;if(x.correctedExplanation)q.explanation=x.correctedExplanation;q.answerSource="admin_ai_review";q.aiSuggestion=null;render();msg("#smartMsg","অনুমোদিত সংশোধন প্রয়োগ হয়েছে।")}));
   const ai=document.createElement("button");ai.type="button";ai.className="secondary";ai.id="smartAiReview";ai.textContent="AI দিয়ে বানান ও উত্তর যাচাই";ai.onclick=reviewWithAi;box.appendChild(ai);
+  const exportBtn=document.createElement("button");exportBtn.type="button";exportBtn.className="secondary";exportBtn.id="smartExportJson";exportBtn.textContent="পর্যালোচনা JSON ডাউনলোড";exportBtn.onclick=downloadReviewJson;box.appendChild(exportBtn);
   const btn=document.createElement("button");btn.type="button";btn.className="primary";btn.id="smartSave";btn.textContent="সম্পূর্ণ প্রশ্নগুলো খসড়া হিসেবে সংরক্ষণ করুন";btn.onclick=saveRows;box.appendChild(btn);refreshButton();
  }
  function refreshButton(){const b=$("#smartSave");if(b)b.disabled=!rows.some(valid)}
