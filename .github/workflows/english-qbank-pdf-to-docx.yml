@@ -52,6 +52,8 @@ jobs:
           path: |
             data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-test-10-pages.docx
             data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-test-10-pages-report.json
+            data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-adaptive-test-10-pages.docx
+            data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-adaptive-test-10-pages-report.json
             data/chapterSubjects/docx-output/ocr-diagnostics/
           if-no-files-found: error
           retention-days: 14
