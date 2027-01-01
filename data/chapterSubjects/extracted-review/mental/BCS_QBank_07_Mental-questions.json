@@ -7,12 +7,7 @@
   "status": "review_required",
   "expected_question_count": 235,
   "extracted_question_count": 210,
-  "notes": [
-    "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.",
-    "OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.",
-    "Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.",
-    "Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null."
-  ],
+  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.,Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null. Mental ability OCR audit follow-up: corrected record 57 answer from OCR-corrupted marker F to option গ after both OCR transcriptions and explanation confirmed Achievement. Unclear histories and diagram-dependent records remain for visual PDF review.",
   "questions": [
     {
       "question_number": 1,
@@ -1430,7 +1425,7 @@
         "গ": "Achievement",
         "ঘ": "Acheivement"
       },
-      "answer_raw": "F",
+      "answer_raw": "গ",
       "explanation_raw": "সঠিক বানান Achievement (achieve + ment; 1-এর পরে e) |",
       "question_text_raw": "কোন বানানটি wa? =) Achievment 2) Acheivment",
       "source_page": 30,
@@ -1443,7 +1438,8 @@
         "detected_option_count": 2,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "review_notes": "PSM3 ও PSM4 OCR page 30-এ উত্তর F দেখা গেলেও উভয় OCR-এ অপশন গ) Achievement এবং ব্যাখ্যায় সঠিক বানান Achievement নিশ্চিত; উত্তর গ সংশোধন।"
       }
     },
     {
