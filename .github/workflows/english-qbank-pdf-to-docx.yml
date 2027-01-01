@@ -19,7 +19,7 @@ concurrency:
 jobs:
   ocr-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Checkout ChakriQ repository
         uses: actions/checkout@v4
@@ -35,21 +35,22 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install pymupdf python-docx pillow pytesseract
-      - name: OCR first 10 PDF pages
-        run: python scripts/convert_english_qbank_pdf_to_docx.py --limit 10 --dpi 300
+      - name: OCR first 10 PDF pages and compare PSM modes
+        run: python scripts/convert_english_qbank_pdf_to_docx.py --limit 10 --dpi 300 --diagnose-pages 7,8,9,10
       - name: Save OCR test DOCX and report in repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-test-10-pages.docx data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-test-10-pages-report.json
-          git commit -m "Add 10-page Bengali-English OCR test for English QBank"
+          git commit -m "Add OCR PSM comparison and page diagnostics for English QBank"
           git push
-      - name: Upload OCR test files as backup
+      - name: Upload OCR diagnostics and test files
         uses: actions/upload-artifact@v4
         with:
-          name: ChakriQ-English-OCR-test-10-pages
+          name: ChakriQ-English-OCR-PSM-diagnostics
           path: |
             data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-test-10-pages.docx
             data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-test-10-pages-report.json
+            data/chapterSubjects/docx-output/ocr-diagnostics/
           if-no-files-found: error
           retention-days: 14
