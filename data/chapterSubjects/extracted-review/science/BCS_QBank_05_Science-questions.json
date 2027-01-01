@@ -7,7 +7,7 @@
   "status": "review_required",
   "expected_question_count": 532,
   "extracted_question_count": 523,
-  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id. Further science OCR cross-check: restored 8 exam-history labels from explicit PSM3/PSM4 page headings (records 27,61,124,125,297,346,511,512); normalized trailing OCR commas in 4 answer labels. Ambiguous headers and unresolved OCR fields remain flagged for manual PDF review. Science OCR audit follow-up: restored four-option labels/text for records 7, 65, 374, 435, and 456 by aligning PSM3/PSM4 OCR option rows; retained manual-review flags where OCR glyphs or source alignment remain imperfect.",
+  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id. Further science OCR cross-check: restored 8 exam-history labels from explicit PSM3/PSM4 page headings (records 27,61,124,125,297,346,511,512); normalized trailing OCR commas in 4 answer labels. Ambiguous headers and unresolved OCR fields remain flagged for manual PDF review. Science OCR audit follow-up: restored four-option labels/text for records 7, 65, 374, 435, and 456 by aligning PSM3/PSM4 OCR option rows; retained manual-review flags where OCR glyphs or source alignment remain imperfect. Restored record 62 explanation from identical PSM3/PSM4 page 37 OCR; OCR-corrupted formula wording is retained verbatim and remains flagged for manual PDF review.",
   "questions": [
     {
       "question_number": 1,
@@ -1550,7 +1550,7 @@
         "ঘ": "তরঙ্গবেগ হলো এর কম্পাহ্ক ও তরঙ্গ দৈর্ঘ্যের অনুপাত"
       },
       "answer_raw": "ক",
-      "explanation_raw": "",
+      "explanation_raw": "তড়িৎচোম্বক তরঙ্গ শূন্যস্থানে আলোর বেগে (প্রায় ৩ x ১০৮ মিটার/সেকেন্ড) চলে; আলো নিজেও একটি তড়িৎচৌম্বক তরঙ্গ | শব্দ যান্ত্রিক তরঙ্গ, তড়িৎটৌম্বক নয়। সব তরঙ্গেরই প্রতিফলন ও প্রতিসরণ হয়। তরজবেগ FOOTE ও তরজঈদৈর্ঘের গুণফল (v = fA), অনুপাত নয়।",
       "question_text_raw": "তরঙ্গের বেলায় কোনটি সত্যঃ",
       "source_page": 37,
       "source_pdf": "BCS_QBank_05_Science.pdf",
@@ -1558,10 +1558,11 @@
       "id": "sccr_0062",
       "validation": {
         "has_answer": true,
-        "has_explanation": false,
+        "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "explanation_recovered_from_ocr": true
       }
     },
     {
