@@ -144,6 +144,33 @@ def adaptive_page_lines(image):
     return result
 
 
+def normalize_option_markers(lines):
+    """Normalize four consecutive option markers in reading order per answer block."""
+    labels = ["ক", "খ", "গ", "ঘ"]
+    option_index = 0
+    marker_re = re.compile(r"(?<!\\S)([^\\s]{1,3})\\)\\s*")
+    for item in lines:
+        value = item.get("text", "")
+        if re.search(r"উত্তর\\s*[:：]", value):
+            option_index = 0
+            continue
+        matches = list(marker_re.finditer(value))
+        if not matches or matches[0].start() != 0 or option_index >= 4:
+            continue
+        rebuilt = []
+        cursor = 0
+        for match in matches:
+            if option_index >= 4:
+                break
+            rebuilt.append(value[cursor:match.start()])
+            rebuilt.append(labels[option_index] + ") ")
+            cursor = match.end()
+            option_index += 1
+        rebuilt.append(value[cursor:])
+        item["text"] = "".join(rebuilt).rstrip()
+    return lines
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=10, help="initial PDF pages; use 0 for all")
@@ -331,7 +358,7 @@ def main():
             adaptive_doc.add_page_break()
         adaptive_doc.add_heading(f"Source PDF page {idx + 1}", level=2)
         page_image = render_page(pdf[idx], args.dpi)
-        detected_lines = adaptive_page_lines(page_image)
+        detected_lines = normalize_option_markers(adaptive_page_lines(page_image))
         for item in detected_lines:
             para = adaptive_doc.add_paragraph(item["text"])
             para.paragraph_format.space_after = Pt(3)
