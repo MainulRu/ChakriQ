@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OCR the original ChakriQ English QBank PDF into an editable DOCX.
+"""OCR the original ChakriQ English QBank PDF into an editable DOCX. Diagnostic rerun.
 
 The source PDF is authoritative. OCR output is a draft and is never used to
 infer or repair question/answer content.
