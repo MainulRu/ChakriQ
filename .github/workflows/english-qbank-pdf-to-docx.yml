@@ -1,0 +1,46 @@
+name: Convert English QBank PDF to DOCX
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/convert_english_qbank_pdf_to_docx.py"
+      - "data/chapterSubjects/pdf-input/BCS_QBank_01_English.pdf"
+      - ".github/workflows/english-qbank-pdf-to-docx.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: english-qbank-docx-conversion
+  cancel-in-progress: false
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout ChakriQ repository
+        uses: actions/checkout@v4
+      - name: Install English OCR engine
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install conversion libraries
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pymupdf python-docx pillow pytesseract
+      - name: Convert PDF to editable DOCX
+        run: python scripts/convert_english_qbank_pdf_to_docx.py
+      - name: Upload DOCX and conversion report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChakriQ-English-PDF-to-DOCX
+          path: data/chapterSubjects/docx-output/
+          if-no-files-found: error
+          retention-days: 14
