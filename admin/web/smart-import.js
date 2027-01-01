@@ -59,7 +59,7 @@
   };
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json;charset=utf-8"});
   const url=URL.createObjectURL(blob),a=document.createElement("a");
-  const base=(sourceFiles[0]?.name||"chakriq-pdf").replace(/\\.pdf$/i,"").replace(/[^\\p{L}\\p{N}-]+/gu,"-").replace(/^-+|-+$/g,"")||"chakriq-pdf";
+  const base=(sourceFiles[0]?.name||"chakriq-pdf").replace(/\.pdf$/i,"")||"chakriq-pdf";
   a.href=url;a.download=base+"-questions-review.json";document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
   msg("#smartMsg","পর্যালোচনা JSON ডাউনলোড হয়েছে। PDF যাচাই ছাড়া এটি প্রকাশ করা যাবে না।");
