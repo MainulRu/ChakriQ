@@ -1,0 +1,3690 @@
+{
+  "source_pdf": "data/chapterSubjects/pdf-input/BCS_QBank_01_English.pdf",
+  "output_docx": "data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR.docx",
+  "pdf_total_pages": 478,
+  "pages_ocr_processed": 478,
+  "dpi": 300,
+  "languages": "ben+eng",
+  "main_ocr_psm": 3,
+  "mean_word_confidence": 88.5,
+  "page_stats": [
+    {
+      "page": 1,
+      "ocr_lines": 10,
+      "ocr_words": 34,
+      "mean_confidence": 80.0,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 2,
+      "ocr_lines": 57,
+      "ocr_words": 119,
+      "mean_confidence": 85.66,
+      "low_confidence_words": 15
+    },
+    {
+      "page": 3,
+      "ocr_lines": 25,
+      "ocr_words": 129,
+      "mean_confidence": 76.9,
+      "low_confidence_words": 26
+    },
+    {
+      "page": 4,
+      "ocr_lines": 24,
+      "ocr_words": 132,
+      "mean_confidence": 80.73,
+      "low_confidence_words": 20
+    },
+    {
+      "page": 5,
+      "ocr_lines": 24,
+      "ocr_words": 164,
+      "mean_confidence": 89.09,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 6,
+      "ocr_lines": 19,
+      "ocr_words": 83,
+      "mean_confidence": 85.8,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 7,
+      "ocr_lines": 20,
+      "ocr_words": 110,
+      "mean_confidence": 88.14,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 8,
+      "ocr_lines": 23,
+      "ocr_words": 124,
+      "mean_confidence": 89.18,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 9,
+      "ocr_lines": 24,
+      "ocr_words": 135,
+      "mean_confidence": 89.96,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 10,
+      "ocr_lines": 23,
+      "ocr_words": 142,
+      "mean_confidence": 89.5,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 11,
+      "ocr_lines": 21,
+      "ocr_words": 107,
+      "mean_confidence": 89.05,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 12,
+      "ocr_lines": 26,
+      "ocr_words": 156,
+      "mean_confidence": 89.75,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 13,
+      "ocr_lines": 21,
+      "ocr_words": 111,
+      "mean_confidence": 89.14,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 14,
+      "ocr_lines": 28,
+      "ocr_words": 139,
+      "mean_confidence": 86.6,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 15,
+      "ocr_lines": 20,
+      "ocr_words": 107,
+      "mean_confidence": 88.83,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 16,
+      "ocr_lines": 22,
+      "ocr_words": 133,
+      "mean_confidence": 89.41,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 17,
+      "ocr_lines": 25,
+      "ocr_words": 143,
+      "mean_confidence": 90.79,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 18,
+      "ocr_lines": 24,
+      "ocr_words": 116,
+      "mean_confidence": 91.0,
+      "low_confidence_words": 3
+    },
+    {
+      "page": 19,
+      "ocr_lines": 22,
+      "ocr_words": 107,
+      "mean_confidence": 89.15,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 20,
+      "ocr_lines": 20,
+      "ocr_words": 105,
+      "mean_confidence": 87.8,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 21,
+      "ocr_lines": 20,
+      "ocr_words": 102,
+      "mean_confidence": 87.59,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 22,
+      "ocr_lines": 21,
+      "ocr_words": 102,
+      "mean_confidence": 89.42,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 23,
+      "ocr_lines": 24,
+      "ocr_words": 121,
+      "mean_confidence": 88.02,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 24,
+      "ocr_lines": 22,
+      "ocr_words": 117,
+      "mean_confidence": 88.7,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 25,
+      "ocr_lines": 27,
+      "ocr_words": 136,
+      "mean_confidence": 91.21,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 26,
+      "ocr_lines": 20,
+      "ocr_words": 114,
+      "mean_confidence": 89.35,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 27,
+      "ocr_lines": 28,
+      "ocr_words": 145,
+      "mean_confidence": 87.27,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 28,
+      "ocr_lines": 29,
+      "ocr_words": 154,
+      "mean_confidence": 90.18,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 29,
+      "ocr_lines": 28,
+      "ocr_words": 131,
+      "mean_confidence": 85.95,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 30,
+      "ocr_lines": 22,
+      "ocr_words": 124,
+      "mean_confidence": 89.73,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 31,
+      "ocr_lines": 22,
+      "ocr_words": 115,
+      "mean_confidence": 89.21,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 32,
+      "ocr_lines": 23,
+      "ocr_words": 123,
+      "mean_confidence": 90.81,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 33,
+      "ocr_lines": 23,
+      "ocr_words": 119,
+      "mean_confidence": 89.31,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 34,
+      "ocr_lines": 22,
+      "ocr_words": 106,
+      "mean_confidence": 88.78,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 35,
+      "ocr_lines": 24,
+      "ocr_words": 117,
+      "mean_confidence": 84.85,
+      "low_confidence_words": 16
+    },
+    {
+      "page": 36,
+      "ocr_lines": 20,
+      "ocr_words": 111,
+      "mean_confidence": 89.83,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 37,
+      "ocr_lines": 29,
+      "ocr_words": 147,
+      "mean_confidence": 88.86,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 38,
+      "ocr_lines": 24,
+      "ocr_words": 146,
+      "mean_confidence": 88.79,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 39,
+      "ocr_lines": 24,
+      "ocr_words": 131,
+      "mean_confidence": 90.16,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 40,
+      "ocr_lines": 20,
+      "ocr_words": 116,
+      "mean_confidence": 87.85,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 41,
+      "ocr_lines": 22,
+      "ocr_words": 110,
+      "mean_confidence": 86.36,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 42,
+      "ocr_lines": 22,
+      "ocr_words": 132,
+      "mean_confidence": 88.28,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 43,
+      "ocr_lines": 28,
+      "ocr_words": 155,
+      "mean_confidence": 87.99,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 44,
+      "ocr_lines": 24,
+      "ocr_words": 149,
+      "mean_confidence": 89.54,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 45,
+      "ocr_lines": 19,
+      "ocr_words": 110,
+      "mean_confidence": 86.48,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 46,
+      "ocr_lines": 24,
+      "ocr_words": 132,
+      "mean_confidence": 87.99,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 47,
+      "ocr_lines": 23,
+      "ocr_words": 124,
+      "mean_confidence": 87.49,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 48,
+      "ocr_lines": 25,
+      "ocr_words": 140,
+      "mean_confidence": 88.39,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 49,
+      "ocr_lines": 27,
+      "ocr_words": 123,
+      "mean_confidence": 87.33,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 50,
+      "ocr_lines": 24,
+      "ocr_words": 128,
+      "mean_confidence": 88.05,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 51,
+      "ocr_lines": 26,
+      "ocr_words": 130,
+      "mean_confidence": 87.8,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 52,
+      "ocr_lines": 30,
+      "ocr_words": 131,
+      "mean_confidence": 87.23,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 53,
+      "ocr_lines": 23,
+      "ocr_words": 143,
+      "mean_confidence": 87.99,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 54,
+      "ocr_lines": 28,
+      "ocr_words": 156,
+      "mean_confidence": 88.31,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 55,
+      "ocr_lines": 24,
+      "ocr_words": 139,
+      "mean_confidence": 90.89,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 56,
+      "ocr_lines": 29,
+      "ocr_words": 168,
+      "mean_confidence": 90.5,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 57,
+      "ocr_lines": 20,
+      "ocr_words": 123,
+      "mean_confidence": 85.41,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 58,
+      "ocr_lines": 26,
+      "ocr_words": 129,
+      "mean_confidence": 90.4,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 59,
+      "ocr_lines": 24,
+      "ocr_words": 155,
+      "mean_confidence": 90.26,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 60,
+      "ocr_lines": 22,
+      "ocr_words": 123,
+      "mean_confidence": 89.17,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 61,
+      "ocr_lines": 23,
+      "ocr_words": 113,
+      "mean_confidence": 86.01,
+      "low_confidence_words": 13
+    },
+    {
+      "page": 62,
+      "ocr_lines": 26,
+      "ocr_words": 129,
+      "mean_confidence": 89.3,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 63,
+      "ocr_lines": 26,
+      "ocr_words": 136,
+      "mean_confidence": 89.68,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 64,
+      "ocr_lines": 19,
+      "ocr_words": 101,
+      "mean_confidence": 88.34,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 65,
+      "ocr_lines": 28,
+      "ocr_words": 149,
+      "mean_confidence": 90.1,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 66,
+      "ocr_lines": 19,
+      "ocr_words": 100,
+      "mean_confidence": 90.34,
+      "low_confidence_words": 2
+    },
+    {
+      "page": 67,
+      "ocr_lines": 30,
+      "ocr_words": 116,
+      "mean_confidence": 89.09,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 68,
+      "ocr_lines": 20,
+      "ocr_words": 103,
+      "mean_confidence": 89.47,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 69,
+      "ocr_lines": 29,
+      "ocr_words": 152,
+      "mean_confidence": 90.18,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 70,
+      "ocr_lines": 19,
+      "ocr_words": 87,
+      "mean_confidence": 89.94,
+      "low_confidence_words": 3
+    },
+    {
+      "page": 71,
+      "ocr_lines": 28,
+      "ocr_words": 145,
+      "mean_confidence": 88.74,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 72,
+      "ocr_lines": 28,
+      "ocr_words": 138,
+      "mean_confidence": 89.45,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 73,
+      "ocr_lines": 28,
+      "ocr_words": 136,
+      "mean_confidence": 89.43,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 74,
+      "ocr_lines": 21,
+      "ocr_words": 104,
+      "mean_confidence": 90.6,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 75,
+      "ocr_lines": 21,
+      "ocr_words": 109,
+      "mean_confidence": 91.14,
+      "low_confidence_words": 3
+    },
+    {
+      "page": 76,
+      "ocr_lines": 27,
+      "ocr_words": 142,
+      "mean_confidence": 88.99,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 77,
+      "ocr_lines": 28,
+      "ocr_words": 154,
+      "mean_confidence": 89.47,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 78,
+      "ocr_lines": 28,
+      "ocr_words": 145,
+      "mean_confidence": 88.83,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 79,
+      "ocr_lines": 27,
+      "ocr_words": 132,
+      "mean_confidence": 88.5,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 80,
+      "ocr_lines": 18,
+      "ocr_words": 86,
+      "mean_confidence": 88.8,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 81,
+      "ocr_lines": 21,
+      "ocr_words": 119,
+      "mean_confidence": 89.48,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 82,
+      "ocr_lines": 21,
+      "ocr_words": 110,
+      "mean_confidence": 90.99,
+      "low_confidence_words": 2
+    },
+    {
+      "page": 83,
+      "ocr_lines": 22,
+      "ocr_words": 110,
+      "mean_confidence": 90.81,
+      "low_confidence_words": 3
+    },
+    {
+      "page": 84,
+      "ocr_lines": 23,
+      "ocr_words": 128,
+      "mean_confidence": 89.95,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 85,
+      "ocr_lines": 28,
+      "ocr_words": 133,
+      "mean_confidence": 89.91,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 86,
+      "ocr_lines": 25,
+      "ocr_words": 126,
+      "mean_confidence": 86.05,
+      "low_confidence_words": 13
+    },
+    {
+      "page": 87,
+      "ocr_lines": 19,
+      "ocr_words": 96,
+      "mean_confidence": 87.3,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 88,
+      "ocr_lines": 29,
+      "ocr_words": 160,
+      "mean_confidence": 90.28,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 89,
+      "ocr_lines": 33,
+      "ocr_words": 154,
+      "mean_confidence": 87.29,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 90,
+      "ocr_lines": 25,
+      "ocr_words": 146,
+      "mean_confidence": 90.67,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 91,
+      "ocr_lines": 22,
+      "ocr_words": 129,
+      "mean_confidence": 87.64,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 92,
+      "ocr_lines": 29,
+      "ocr_words": 133,
+      "mean_confidence": 86.79,
+      "low_confidence_words": 15
+    },
+    {
+      "page": 93,
+      "ocr_lines": 21,
+      "ocr_words": 117,
+      "mean_confidence": 88.22,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 94,
+      "ocr_lines": 10,
+      "ocr_words": 61,
+      "mean_confidence": 86.21,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 95,
+      "ocr_lines": 17,
+      "ocr_words": 91,
+      "mean_confidence": 88.33,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 96,
+      "ocr_lines": 25,
+      "ocr_words": 73,
+      "mean_confidence": 92.34,
+      "low_confidence_words": 1
+    },
+    {
+      "page": 97,
+      "ocr_lines": 26,
+      "ocr_words": 139,
+      "mean_confidence": 85.88,
+      "low_confidence_words": 15
+    },
+    {
+      "page": 98,
+      "ocr_lines": 22,
+      "ocr_words": 142,
+      "mean_confidence": 88.35,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 99,
+      "ocr_lines": 28,
+      "ocr_words": 146,
+      "mean_confidence": 90.2,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 100,
+      "ocr_lines": 28,
+      "ocr_words": 151,
+      "mean_confidence": 89.13,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 101,
+      "ocr_lines": 22,
+      "ocr_words": 116,
+      "mean_confidence": 87.09,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 102,
+      "ocr_lines": 20,
+      "ocr_words": 122,
+      "mean_confidence": 90.53,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 103,
+      "ocr_lines": 28,
+      "ocr_words": 165,
+      "mean_confidence": 87.64,
+      "low_confidence_words": 13
+    },
+    {
+      "page": 104,
+      "ocr_lines": 23,
+      "ocr_words": 157,
+      "mean_confidence": 91.22,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 105,
+      "ocr_lines": 23,
+      "ocr_words": 126,
+      "mean_confidence": 92.54,
+      "low_confidence_words": 2
+    },
+    {
+      "page": 106,
+      "ocr_lines": 28,
+      "ocr_words": 157,
+      "mean_confidence": 89.27,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 107,
+      "ocr_lines": 25,
+      "ocr_words": 134,
+      "mean_confidence": 90.66,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 108,
+      "ocr_lines": 22,
+      "ocr_words": 117,
+      "mean_confidence": 90.5,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 109,
+      "ocr_lines": 22,
+      "ocr_words": 132,
+      "mean_confidence": 91.79,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 110,
+      "ocr_lines": 29,
+      "ocr_words": 155,
+      "mean_confidence": 88.57,
+      "low_confidence_words": 14
+    },
+    {
+      "page": 111,
+      "ocr_lines": 20,
+      "ocr_words": 111,
+      "mean_confidence": 89.24,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 112,
+      "ocr_lines": 30,
+      "ocr_words": 138,
+      "mean_confidence": 90.11,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 113,
+      "ocr_lines": 23,
+      "ocr_words": 97,
+      "mean_confidence": 86.87,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 114,
+      "ocr_lines": 28,
+      "ocr_words": 150,
+      "mean_confidence": 90.48,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 115,
+      "ocr_lines": 27,
+      "ocr_words": 143,
+      "mean_confidence": 86.73,
+      "low_confidence_words": 18
+    },
+    {
+      "page": 116,
+      "ocr_lines": 33,
+      "ocr_words": 160,
+      "mean_confidence": 89.86,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 117,
+      "ocr_lines": 19,
+      "ocr_words": 121,
+      "mean_confidence": 90.58,
+      "low_confidence_words": 3
+    },
+    {
+      "page": 118,
+      "ocr_lines": 25,
+      "ocr_words": 143,
+      "mean_confidence": 90.61,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 119,
+      "ocr_lines": 28,
+      "ocr_words": 160,
+      "mean_confidence": 87.7,
+      "low_confidence_words": 13
+    },
+    {
+      "page": 120,
+      "ocr_lines": 24,
+      "ocr_words": 131,
+      "mean_confidence": 90.45,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 121,
+      "ocr_lines": 12,
+      "ocr_words": 82,
+      "mean_confidence": 91.43,
+      "low_confidence_words": 2
+    },
+    {
+      "page": 122,
+      "ocr_lines": 23,
+      "ocr_words": 152,
+      "mean_confidence": 88.94,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 123,
+      "ocr_lines": 18,
+      "ocr_words": 140,
+      "mean_confidence": 91.81,
+      "low_confidence_words": 3
+    },
+    {
+      "page": 124,
+      "ocr_lines": 26,
+      "ocr_words": 167,
+      "mean_confidence": 91.36,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 125,
+      "ocr_lines": 25,
+      "ocr_words": 162,
+      "mean_confidence": 90.61,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 126,
+      "ocr_lines": 25,
+      "ocr_words": 154,
+      "mean_confidence": 92.64,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 127,
+      "ocr_lines": 24,
+      "ocr_words": 144,
+      "mean_confidence": 89.81,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 128,
+      "ocr_lines": 25,
+      "ocr_words": 151,
+      "mean_confidence": 88.4,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 129,
+      "ocr_lines": 37,
+      "ocr_words": 208,
+      "mean_confidence": 90.24,
+      "low_confidence_words": 14
+    },
+    {
+      "page": 130,
+      "ocr_lines": 32,
+      "ocr_words": 162,
+      "mean_confidence": 89.69,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 131,
+      "ocr_lines": 15,
+      "ocr_words": 106,
+      "mean_confidence": 90.51,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 132,
+      "ocr_lines": 32,
+      "ocr_words": 169,
+      "mean_confidence": 89.72,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 133,
+      "ocr_lines": 25,
+      "ocr_words": 171,
+      "mean_confidence": 90.54,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 134,
+      "ocr_lines": 38,
+      "ocr_words": 175,
+      "mean_confidence": 89.11,
+      "low_confidence_words": 15
+    },
+    {
+      "page": 135,
+      "ocr_lines": 29,
+      "ocr_words": 163,
+      "mean_confidence": 91.23,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 136,
+      "ocr_lines": 25,
+      "ocr_words": 123,
+      "mean_confidence": 88.37,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 137,
+      "ocr_lines": 25,
+      "ocr_words": 188,
+      "mean_confidence": 91.89,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 138,
+      "ocr_lines": 16,
+      "ocr_words": 116,
+      "mean_confidence": 91.1,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 139,
+      "ocr_lines": 18,
+      "ocr_words": 135,
+      "mean_confidence": 91.9,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 140,
+      "ocr_lines": 29,
+      "ocr_words": 124,
+      "mean_confidence": 87.82,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 141,
+      "ocr_lines": 17,
+      "ocr_words": 100,
+      "mean_confidence": 90.71,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 142,
+      "ocr_lines": 19,
+      "ocr_words": 132,
+      "mean_confidence": 92.38,
+      "low_confidence_words": 2
+    },
+    {
+      "page": 143,
+      "ocr_lines": 16,
+      "ocr_words": 101,
+      "mean_confidence": 91.43,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 144,
+      "ocr_lines": 30,
+      "ocr_words": 170,
+      "mean_confidence": 92.0,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 145,
+      "ocr_lines": 23,
+      "ocr_words": 142,
+      "mean_confidence": 90.08,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 146,
+      "ocr_lines": 16,
+      "ocr_words": 88,
+      "mean_confidence": 90.84,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 147,
+      "ocr_lines": 23,
+      "ocr_words": 147,
+      "mean_confidence": 93.27,
+      "low_confidence_words": 2
+    },
+    {
+      "page": 148,
+      "ocr_lines": 28,
+      "ocr_words": 168,
+      "mean_confidence": 87.51,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 149,
+      "ocr_lines": 25,
+      "ocr_words": 135,
+      "mean_confidence": 89.84,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 150,
+      "ocr_lines": 32,
+      "ocr_words": 106,
+      "mean_confidence": 87.22,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 151,
+      "ocr_lines": 21,
+      "ocr_words": 110,
+      "mean_confidence": 90.55,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 152,
+      "ocr_lines": 34,
+      "ocr_words": 136,
+      "mean_confidence": 85.24,
+      "low_confidence_words": 16
+    },
+    {
+      "page": 153,
+      "ocr_lines": 23,
+      "ocr_words": 135,
+      "mean_confidence": 89.1,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 154,
+      "ocr_lines": 22,
+      "ocr_words": 113,
+      "mean_confidence": 88.89,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 155,
+      "ocr_lines": 29,
+      "ocr_words": 159,
+      "mean_confidence": 87.5,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 156,
+      "ocr_lines": 41,
+      "ocr_words": 120,
+      "mean_confidence": 85.25,
+      "low_confidence_words": 15
+    },
+    {
+      "page": 157,
+      "ocr_lines": 23,
+      "ocr_words": 111,
+      "mean_confidence": 85.05,
+      "low_confidence_words": 14
+    },
+    {
+      "page": 158,
+      "ocr_lines": 30,
+      "ocr_words": 114,
+      "mean_confidence": 85.68,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 159,
+      "ocr_lines": 23,
+      "ocr_words": 120,
+      "mean_confidence": 91.53,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 160,
+      "ocr_lines": 26,
+      "ocr_words": 140,
+      "mean_confidence": 87.01,
+      "low_confidence_words": 13
+    },
+    {
+      "page": 161,
+      "ocr_lines": 21,
+      "ocr_words": 119,
+      "mean_confidence": 89.5,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 162,
+      "ocr_lines": 17,
+      "ocr_words": 120,
+      "mean_confidence": 90.1,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 163,
+      "ocr_lines": 16,
+      "ocr_words": 92,
+      "mean_confidence": 92.48,
+      "low_confidence_words": 3
+    },
+    {
+      "page": 164,
+      "ocr_lines": 28,
+      "ocr_words": 188,
+      "mean_confidence": 91.46,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 165,
+      "ocr_lines": 22,
+      "ocr_words": 121,
+      "mean_confidence": 92.43,
+      "low_confidence_words": 2
+    },
+    {
+      "page": 166,
+      "ocr_lines": 22,
+      "ocr_words": 125,
+      "mean_confidence": 90.73,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 167,
+      "ocr_lines": 21,
+      "ocr_words": 118,
+      "mean_confidence": 91.76,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 168,
+      "ocr_lines": 21,
+      "ocr_words": 123,
+      "mean_confidence": 89.56,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 169,
+      "ocr_lines": 23,
+      "ocr_words": 122,
+      "mean_confidence": 88.09,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 170,
+      "ocr_lines": 23,
+      "ocr_words": 138,
+      "mean_confidence": 90.26,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 171,
+      "ocr_lines": 22,
+      "ocr_words": 123,
+      "mean_confidence": 90.08,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 172,
+      "ocr_lines": 22,
+      "ocr_words": 138,
+      "mean_confidence": 91.21,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 173,
+      "ocr_lines": 27,
+      "ocr_words": 169,
+      "mean_confidence": 89.05,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 174,
+      "ocr_lines": 22,
+      "ocr_words": 133,
+      "mean_confidence": 89.59,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 175,
+      "ocr_lines": 24,
+      "ocr_words": 143,
+      "mean_confidence": 89.99,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 176,
+      "ocr_lines": 23,
+      "ocr_words": 138,
+      "mean_confidence": 91.51,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 177,
+      "ocr_lines": 27,
+      "ocr_words": 161,
+      "mean_confidence": 90.6,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 178,
+      "ocr_lines": 28,
+      "ocr_words": 167,
+      "mean_confidence": 92.26,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 179,
+      "ocr_lines": 24,
+      "ocr_words": 145,
+      "mean_confidence": 90.29,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 180,
+      "ocr_lines": 23,
+      "ocr_words": 149,
+      "mean_confidence": 91.17,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 181,
+      "ocr_lines": 22,
+      "ocr_words": 133,
+      "mean_confidence": 86.7,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 182,
+      "ocr_lines": 24,
+      "ocr_words": 160,
+      "mean_confidence": 91.02,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 183,
+      "ocr_lines": 31,
+      "ocr_words": 162,
+      "mean_confidence": 89.93,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 184,
+      "ocr_lines": 22,
+      "ocr_words": 140,
+      "mean_confidence": 89.35,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 185,
+      "ocr_lines": 23,
+      "ocr_words": 125,
+      "mean_confidence": 88.35,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 186,
+      "ocr_lines": 32,
+      "ocr_words": 174,
+      "mean_confidence": 90.03,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 187,
+      "ocr_lines": 27,
+      "ocr_words": 145,
+      "mean_confidence": 87.76,
+      "low_confidence_words": 14
+    },
+    {
+      "page": 188,
+      "ocr_lines": 22,
+      "ocr_words": 116,
+      "mean_confidence": 86.98,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 189,
+      "ocr_lines": 26,
+      "ocr_words": 64,
+      "mean_confidence": 89.83,
+      "low_confidence_words": 2
+    },
+    {
+      "page": 190,
+      "ocr_lines": 25,
+      "ocr_words": 118,
+      "mean_confidence": 85.15,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 191,
+      "ocr_lines": 25,
+      "ocr_words": 122,
+      "mean_confidence": 84.54,
+      "low_confidence_words": 16
+    },
+    {
+      "page": 192,
+      "ocr_lines": 21,
+      "ocr_words": 110,
+      "mean_confidence": 86.64,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 193,
+      "ocr_lines": 27,
+      "ocr_words": 130,
+      "mean_confidence": 87.51,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 194,
+      "ocr_lines": 28,
+      "ocr_words": 132,
+      "mean_confidence": 87.43,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 195,
+      "ocr_lines": 26,
+      "ocr_words": 127,
+      "mean_confidence": 86.31,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 196,
+      "ocr_lines": 19,
+      "ocr_words": 92,
+      "mean_confidence": 88.02,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 197,
+      "ocr_lines": 28,
+      "ocr_words": 128,
+      "mean_confidence": 87.38,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 198,
+      "ocr_lines": 26,
+      "ocr_words": 128,
+      "mean_confidence": 86.27,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 199,
+      "ocr_lines": 25,
+      "ocr_words": 116,
+      "mean_confidence": 87.99,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 200,
+      "ocr_lines": 25,
+      "ocr_words": 116,
+      "mean_confidence": 86.72,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 201,
+      "ocr_lines": 25,
+      "ocr_words": 128,
+      "mean_confidence": 88.05,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 202,
+      "ocr_lines": 22,
+      "ocr_words": 96,
+      "mean_confidence": 84.59,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 203,
+      "ocr_lines": 25,
+      "ocr_words": 104,
+      "mean_confidence": 87.93,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 204,
+      "ocr_lines": 27,
+      "ocr_words": 113,
+      "mean_confidence": 88.53,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 205,
+      "ocr_lines": 19,
+      "ocr_words": 91,
+      "mean_confidence": 88.15,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 206,
+      "ocr_lines": 28,
+      "ocr_words": 124,
+      "mean_confidence": 86.35,
+      "low_confidence_words": 13
+    },
+    {
+      "page": 207,
+      "ocr_lines": 26,
+      "ocr_words": 128,
+      "mean_confidence": 85.66,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 208,
+      "ocr_lines": 26,
+      "ocr_words": 105,
+      "mean_confidence": 87.42,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 209,
+      "ocr_lines": 28,
+      "ocr_words": 119,
+      "mean_confidence": 86.18,
+      "low_confidence_words": 14
+    },
+    {
+      "page": 210,
+      "ocr_lines": 26,
+      "ocr_words": 106,
+      "mean_confidence": 85.14,
+      "low_confidence_words": 13
+    },
+    {
+      "page": 211,
+      "ocr_lines": 26,
+      "ocr_words": 117,
+      "mean_confidence": 87.99,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 212,
+      "ocr_lines": 16,
+      "ocr_words": 75,
+      "mean_confidence": 86.29,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 213,
+      "ocr_lines": 25,
+      "ocr_words": 136,
+      "mean_confidence": 89.29,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 214,
+      "ocr_lines": 26,
+      "ocr_words": 116,
+      "mean_confidence": 86.42,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 215,
+      "ocr_lines": 21,
+      "ocr_words": 107,
+      "mean_confidence": 89.54,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 216,
+      "ocr_lines": 20,
+      "ocr_words": 111,
+      "mean_confidence": 88.71,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 217,
+      "ocr_lines": 21,
+      "ocr_words": 111,
+      "mean_confidence": 86.6,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 218,
+      "ocr_lines": 28,
+      "ocr_words": 139,
+      "mean_confidence": 88.67,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 219,
+      "ocr_lines": 19,
+      "ocr_words": 98,
+      "mean_confidence": 88.63,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 220,
+      "ocr_lines": 28,
+      "ocr_words": 105,
+      "mean_confidence": 84.87,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 221,
+      "ocr_lines": 27,
+      "ocr_words": 134,
+      "mean_confidence": 87.79,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 222,
+      "ocr_lines": 26,
+      "ocr_words": 103,
+      "mean_confidence": 86.61,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 223,
+      "ocr_lines": 23,
+      "ocr_words": 100,
+      "mean_confidence": 87.32,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 224,
+      "ocr_lines": 19,
+      "ocr_words": 95,
+      "mean_confidence": 87.86,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 225,
+      "ocr_lines": 21,
+      "ocr_words": 108,
+      "mean_confidence": 89.32,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 226,
+      "ocr_lines": 22,
+      "ocr_words": 120,
+      "mean_confidence": 88.9,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 227,
+      "ocr_lines": 20,
+      "ocr_words": 94,
+      "mean_confidence": 88.77,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 228,
+      "ocr_lines": 28,
+      "ocr_words": 151,
+      "mean_confidence": 89.64,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 229,
+      "ocr_lines": 20,
+      "ocr_words": 92,
+      "mean_confidence": 88.21,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 230,
+      "ocr_lines": 22,
+      "ocr_words": 117,
+      "mean_confidence": 88.66,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 231,
+      "ocr_lines": 28,
+      "ocr_words": 134,
+      "mean_confidence": 90.02,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 232,
+      "ocr_lines": 21,
+      "ocr_words": 116,
+      "mean_confidence": 89.75,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 233,
+      "ocr_lines": 23,
+      "ocr_words": 118,
+      "mean_confidence": 89.97,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 234,
+      "ocr_lines": 29,
+      "ocr_words": 158,
+      "mean_confidence": 87.14,
+      "low_confidence_words": 17
+    },
+    {
+      "page": 235,
+      "ocr_lines": 25,
+      "ocr_words": 116,
+      "mean_confidence": 87.57,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 236,
+      "ocr_lines": 26,
+      "ocr_words": 133,
+      "mean_confidence": 87.68,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 237,
+      "ocr_lines": 32,
+      "ocr_words": 155,
+      "mean_confidence": 88.23,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 238,
+      "ocr_lines": 19,
+      "ocr_words": 110,
+      "mean_confidence": 88.84,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 239,
+      "ocr_lines": 21,
+      "ocr_words": 120,
+      "mean_confidence": 88.08,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 240,
+      "ocr_lines": 21,
+      "ocr_words": 124,
+      "mean_confidence": 90.54,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 241,
+      "ocr_lines": 28,
+      "ocr_words": 139,
+      "mean_confidence": 85.78,
+      "low_confidence_words": 14
+    },
+    {
+      "page": 242,
+      "ocr_lines": 21,
+      "ocr_words": 106,
+      "mean_confidence": 87.5,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 243,
+      "ocr_lines": 21,
+      "ocr_words": 124,
+      "mean_confidence": 89.33,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 244,
+      "ocr_lines": 27,
+      "ocr_words": 132,
+      "mean_confidence": 87.86,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 245,
+      "ocr_lines": 20,
+      "ocr_words": 123,
+      "mean_confidence": 87.38,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 246,
+      "ocr_lines": 20,
+      "ocr_words": 102,
+      "mean_confidence": 86.32,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 247,
+      "ocr_lines": 21,
+      "ocr_words": 107,
+      "mean_confidence": 88.85,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 248,
+      "ocr_lines": 19,
+      "ocr_words": 86,
+      "mean_confidence": 82.05,
+      "low_confidence_words": 13
+    },
+    {
+      "page": 249,
+      "ocr_lines": 24,
+      "ocr_words": 141,
+      "mean_confidence": 89.26,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 250,
+      "ocr_lines": 25,
+      "ocr_words": 117,
+      "mean_confidence": 87.98,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 251,
+      "ocr_lines": 21,
+      "ocr_words": 118,
+      "mean_confidence": 88.0,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 252,
+      "ocr_lines": 19,
+      "ocr_words": 101,
+      "mean_confidence": 87.26,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 253,
+      "ocr_lines": 22,
+      "ocr_words": 86,
+      "mean_confidence": 87.6,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 254,
+      "ocr_lines": 22,
+      "ocr_words": 108,
+      "mean_confidence": 87.33,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 255,
+      "ocr_lines": 20,
+      "ocr_words": 95,
+      "mean_confidence": 88.24,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 256,
+      "ocr_lines": 17,
+      "ocr_words": 101,
+      "mean_confidence": 89.5,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 257,
+      "ocr_lines": 20,
+      "ocr_words": 110,
+      "mean_confidence": 90.57,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 258,
+      "ocr_lines": 28,
+      "ocr_words": 149,
+      "mean_confidence": 89.56,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 259,
+      "ocr_lines": 21,
+      "ocr_words": 117,
+      "mean_confidence": 85.91,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 260,
+      "ocr_lines": 32,
+      "ocr_words": 139,
+      "mean_confidence": 86.53,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 261,
+      "ocr_lines": 24,
+      "ocr_words": 127,
+      "mean_confidence": 85.82,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 262,
+      "ocr_lines": 21,
+      "ocr_words": 106,
+      "mean_confidence": 88.38,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 263,
+      "ocr_lines": 28,
+      "ocr_words": 114,
+      "mean_confidence": 85.37,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 264,
+      "ocr_lines": 26,
+      "ocr_words": 130,
+      "mean_confidence": 84.88,
+      "low_confidence_words": 15
+    },
+    {
+      "page": 265,
+      "ocr_lines": 20,
+      "ocr_words": 89,
+      "mean_confidence": 87.33,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 266,
+      "ocr_lines": 20,
+      "ocr_words": 81,
+      "mean_confidence": 82.96,
+      "low_confidence_words": 14
+    },
+    {
+      "page": 267,
+      "ocr_lines": 21,
+      "ocr_words": 105,
+      "mean_confidence": 90.34,
+      "low_confidence_words": 3
+    },
+    {
+      "page": 268,
+      "ocr_lines": 24,
+      "ocr_words": 111,
+      "mean_confidence": 85.66,
+      "low_confidence_words": 14
+    },
+    {
+      "page": 269,
+      "ocr_lines": 24,
+      "ocr_words": 122,
+      "mean_confidence": 89.16,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 270,
+      "ocr_lines": 31,
+      "ocr_words": 125,
+      "mean_confidence": 85.91,
+      "low_confidence_words": 16
+    },
+    {
+      "page": 271,
+      "ocr_lines": 24,
+      "ocr_words": 127,
+      "mean_confidence": 88.13,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 272,
+      "ocr_lines": 20,
+      "ocr_words": 98,
+      "mean_confidence": 85.71,
+      "low_confidence_words": 13
+    },
+    {
+      "page": 273,
+      "ocr_lines": 19,
+      "ocr_words": 88,
+      "mean_confidence": 88.66,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 274,
+      "ocr_lines": 27,
+      "ocr_words": 149,
+      "mean_confidence": 83.29,
+      "low_confidence_words": 22
+    },
+    {
+      "page": 275,
+      "ocr_lines": 20,
+      "ocr_words": 105,
+      "mean_confidence": 86.34,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 276,
+      "ocr_lines": 21,
+      "ocr_words": 103,
+      "mean_confidence": 85.89,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 277,
+      "ocr_lines": 19,
+      "ocr_words": 106,
+      "mean_confidence": 86.51,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 278,
+      "ocr_lines": 20,
+      "ocr_words": 114,
+      "mean_confidence": 89.21,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 279,
+      "ocr_lines": 19,
+      "ocr_words": 104,
+      "mean_confidence": 88.79,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 280,
+      "ocr_lines": 22,
+      "ocr_words": 112,
+      "mean_confidence": 86.03,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 281,
+      "ocr_lines": 22,
+      "ocr_words": 122,
+      "mean_confidence": 87.18,
+      "low_confidence_words": 14
+    },
+    {
+      "page": 282,
+      "ocr_lines": 27,
+      "ocr_words": 141,
+      "mean_confidence": 87.65,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 283,
+      "ocr_lines": 20,
+      "ocr_words": 96,
+      "mean_confidence": 85.85,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 284,
+      "ocr_lines": 23,
+      "ocr_words": 109,
+      "mean_confidence": 84.34,
+      "low_confidence_words": 16
+    },
+    {
+      "page": 285,
+      "ocr_lines": 24,
+      "ocr_words": 112,
+      "mean_confidence": 86.17,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 286,
+      "ocr_lines": 27,
+      "ocr_words": 119,
+      "mean_confidence": 85.25,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 287,
+      "ocr_lines": 25,
+      "ocr_words": 106,
+      "mean_confidence": 83.16,
+      "low_confidence_words": 16
+    },
+    {
+      "page": 288,
+      "ocr_lines": 24,
+      "ocr_words": 104,
+      "mean_confidence": 86.59,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 289,
+      "ocr_lines": 23,
+      "ocr_words": 95,
+      "mean_confidence": 86.55,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 290,
+      "ocr_lines": 23,
+      "ocr_words": 108,
+      "mean_confidence": 87.84,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 291,
+      "ocr_lines": 26,
+      "ocr_words": 118,
+      "mean_confidence": 86.52,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 292,
+      "ocr_lines": 24,
+      "ocr_words": 100,
+      "mean_confidence": 86.15,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 293,
+      "ocr_lines": 22,
+      "ocr_words": 113,
+      "mean_confidence": 88.12,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 294,
+      "ocr_lines": 19,
+      "ocr_words": 92,
+      "mean_confidence": 89.11,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 295,
+      "ocr_lines": 26,
+      "ocr_words": 119,
+      "mean_confidence": 87.87,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 296,
+      "ocr_lines": 23,
+      "ocr_words": 107,
+      "mean_confidence": 85.19,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 297,
+      "ocr_lines": 27,
+      "ocr_words": 142,
+      "mean_confidence": 89.58,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 298,
+      "ocr_lines": 28,
+      "ocr_words": 148,
+      "mean_confidence": 89.51,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 299,
+      "ocr_lines": 43,
+      "ocr_words": 151,
+      "mean_confidence": 88.03,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 300,
+      "ocr_lines": 23,
+      "ocr_words": 118,
+      "mean_confidence": 88.74,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 301,
+      "ocr_lines": 32,
+      "ocr_words": 123,
+      "mean_confidence": 87.75,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 302,
+      "ocr_lines": 30,
+      "ocr_words": 143,
+      "mean_confidence": 88.37,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 303,
+      "ocr_lines": 30,
+      "ocr_words": 153,
+      "mean_confidence": 89.97,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 304,
+      "ocr_lines": 28,
+      "ocr_words": 166,
+      "mean_confidence": 90.46,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 305,
+      "ocr_lines": 24,
+      "ocr_words": 122,
+      "mean_confidence": 84.56,
+      "low_confidence_words": 16
+    },
+    {
+      "page": 306,
+      "ocr_lines": 27,
+      "ocr_words": 132,
+      "mean_confidence": 89.05,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 307,
+      "ocr_lines": 28,
+      "ocr_words": 152,
+      "mean_confidence": 87.21,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 308,
+      "ocr_lines": 27,
+      "ocr_words": 145,
+      "mean_confidence": 88.17,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 309,
+      "ocr_lines": 27,
+      "ocr_words": 147,
+      "mean_confidence": 89.03,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 310,
+      "ocr_lines": 31,
+      "ocr_words": 146,
+      "mean_confidence": 86.78,
+      "low_confidence_words": 15
+    },
+    {
+      "page": 311,
+      "ocr_lines": 29,
+      "ocr_words": 124,
+      "mean_confidence": 88.88,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 312,
+      "ocr_lines": 21,
+      "ocr_words": 103,
+      "mean_confidence": 88.07,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 313,
+      "ocr_lines": 28,
+      "ocr_words": 141,
+      "mean_confidence": 87.78,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 314,
+      "ocr_lines": 21,
+      "ocr_words": 108,
+      "mean_confidence": 82.31,
+      "low_confidence_words": 15
+    },
+    {
+      "page": 315,
+      "ocr_lines": 27,
+      "ocr_words": 138,
+      "mean_confidence": 88.69,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 316,
+      "ocr_lines": 33,
+      "ocr_words": 137,
+      "mean_confidence": 83.73,
+      "low_confidence_words": 16
+    },
+    {
+      "page": 317,
+      "ocr_lines": 19,
+      "ocr_words": 88,
+      "mean_confidence": 90.41,
+      "low_confidence_words": 2
+    },
+    {
+      "page": 318,
+      "ocr_lines": 24,
+      "ocr_words": 132,
+      "mean_confidence": 89.77,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 319,
+      "ocr_lines": 28,
+      "ocr_words": 139,
+      "mean_confidence": 90.66,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 320,
+      "ocr_lines": 29,
+      "ocr_words": 122,
+      "mean_confidence": 88.54,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 321,
+      "ocr_lines": 31,
+      "ocr_words": 120,
+      "mean_confidence": 86.91,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 322,
+      "ocr_lines": 26,
+      "ocr_words": 150,
+      "mean_confidence": 87.87,
+      "low_confidence_words": 13
+    },
+    {
+      "page": 323,
+      "ocr_lines": 25,
+      "ocr_words": 126,
+      "mean_confidence": 88.83,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 324,
+      "ocr_lines": 23,
+      "ocr_words": 109,
+      "mean_confidence": 86.16,
+      "low_confidence_words": 13
+    },
+    {
+      "page": 325,
+      "ocr_lines": 28,
+      "ocr_words": 140,
+      "mean_confidence": 88.8,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 326,
+      "ocr_lines": 21,
+      "ocr_words": 139,
+      "mean_confidence": 90.01,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 327,
+      "ocr_lines": 28,
+      "ocr_words": 155,
+      "mean_confidence": 88.99,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 328,
+      "ocr_lines": 21,
+      "ocr_words": 113,
+      "mean_confidence": 91.12,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 329,
+      "ocr_lines": 27,
+      "ocr_words": 125,
+      "mean_confidence": 89.5,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 330,
+      "ocr_lines": 28,
+      "ocr_words": 133,
+      "mean_confidence": 88.38,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 331,
+      "ocr_lines": 20,
+      "ocr_words": 96,
+      "mean_confidence": 89.14,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 332,
+      "ocr_lines": 19,
+      "ocr_words": 115,
+      "mean_confidence": 89.69,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 333,
+      "ocr_lines": 27,
+      "ocr_words": 136,
+      "mean_confidence": 88.06,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 334,
+      "ocr_lines": 29,
+      "ocr_words": 100,
+      "mean_confidence": 86.58,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 335,
+      "ocr_lines": 27,
+      "ocr_words": 140,
+      "mean_confidence": 88.04,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 336,
+      "ocr_lines": 25,
+      "ocr_words": 129,
+      "mean_confidence": 88.51,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 337,
+      "ocr_lines": 24,
+      "ocr_words": 134,
+      "mean_confidence": 89.81,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 338,
+      "ocr_lines": 27,
+      "ocr_words": 98,
+      "mean_confidence": 87.32,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 339,
+      "ocr_lines": 22,
+      "ocr_words": 126,
+      "mean_confidence": 91.32,
+      "low_confidence_words": 3
+    },
+    {
+      "page": 340,
+      "ocr_lines": 27,
+      "ocr_words": 110,
+      "mean_confidence": 87.91,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 341,
+      "ocr_lines": 28,
+      "ocr_words": 133,
+      "mean_confidence": 89.36,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 342,
+      "ocr_lines": 24,
+      "ocr_words": 128,
+      "mean_confidence": 88.52,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 343,
+      "ocr_lines": 31,
+      "ocr_words": 152,
+      "mean_confidence": 89.91,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 344,
+      "ocr_lines": 26,
+      "ocr_words": 135,
+      "mean_confidence": 90.79,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 345,
+      "ocr_lines": 23,
+      "ocr_words": 104,
+      "mean_confidence": 89.88,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 346,
+      "ocr_lines": 30,
+      "ocr_words": 135,
+      "mean_confidence": 89.47,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 347,
+      "ocr_lines": 31,
+      "ocr_words": 144,
+      "mean_confidence": 88.65,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 348,
+      "ocr_lines": 16,
+      "ocr_words": 84,
+      "mean_confidence": 87.27,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 349,
+      "ocr_lines": 27,
+      "ocr_words": 159,
+      "mean_confidence": 89.79,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 350,
+      "ocr_lines": 9,
+      "ocr_words": 46,
+      "mean_confidence": 88.54,
+      "low_confidence_words": 3
+    },
+    {
+      "page": 351,
+      "ocr_lines": 7,
+      "ocr_words": 37,
+      "mean_confidence": 85.19,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 352,
+      "ocr_lines": 23,
+      "ocr_words": 133,
+      "mean_confidence": 93.34,
+      "low_confidence_words": 3
+    },
+    {
+      "page": 353,
+      "ocr_lines": 28,
+      "ocr_words": 162,
+      "mean_confidence": 91.23,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 354,
+      "ocr_lines": 27,
+      "ocr_words": 147,
+      "mean_confidence": 90.62,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 355,
+      "ocr_lines": 31,
+      "ocr_words": 159,
+      "mean_confidence": 90.51,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 356,
+      "ocr_lines": 33,
+      "ocr_words": 212,
+      "mean_confidence": 93.07,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 357,
+      "ocr_lines": 41,
+      "ocr_words": 186,
+      "mean_confidence": 88.46,
+      "low_confidence_words": 16
+    },
+    {
+      "page": 358,
+      "ocr_lines": 35,
+      "ocr_words": 195,
+      "mean_confidence": 90.0,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 359,
+      "ocr_lines": 26,
+      "ocr_words": 181,
+      "mean_confidence": 94.73,
+      "low_confidence_words": 2
+    },
+    {
+      "page": 360,
+      "ocr_lines": 31,
+      "ocr_words": 138,
+      "mean_confidence": 89.19,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 361,
+      "ocr_lines": 43,
+      "ocr_words": 161,
+      "mean_confidence": 89.23,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 362,
+      "ocr_lines": 25,
+      "ocr_words": 143,
+      "mean_confidence": 91.42,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 363,
+      "ocr_lines": 23,
+      "ocr_words": 156,
+      "mean_confidence": 93.48,
+      "low_confidence_words": 3
+    },
+    {
+      "page": 364,
+      "ocr_lines": 20,
+      "ocr_words": 95,
+      "mean_confidence": 88.45,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 365,
+      "ocr_lines": 31,
+      "ocr_words": 134,
+      "mean_confidence": 88.46,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 366,
+      "ocr_lines": 23,
+      "ocr_words": 116,
+      "mean_confidence": 90.25,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 367,
+      "ocr_lines": 33,
+      "ocr_words": 97,
+      "mean_confidence": 90.27,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 368,
+      "ocr_lines": 19,
+      "ocr_words": 83,
+      "mean_confidence": 85.33,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 369,
+      "ocr_lines": 22,
+      "ocr_words": 108,
+      "mean_confidence": 89.34,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 370,
+      "ocr_lines": 19,
+      "ocr_words": 110,
+      "mean_confidence": 89.25,
+      "low_confidence_words": 3
+    },
+    {
+      "page": 371,
+      "ocr_lines": 22,
+      "ocr_words": 110,
+      "mean_confidence": 90.84,
+      "low_confidence_words": 3
+    },
+    {
+      "page": 372,
+      "ocr_lines": 27,
+      "ocr_words": 131,
+      "mean_confidence": 89.02,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 373,
+      "ocr_lines": 37,
+      "ocr_words": 139,
+      "mean_confidence": 87.63,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 374,
+      "ocr_lines": 32,
+      "ocr_words": 113,
+      "mean_confidence": 88.12,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 375,
+      "ocr_lines": 19,
+      "ocr_words": 96,
+      "mean_confidence": 90.5,
+      "low_confidence_words": 3
+    },
+    {
+      "page": 376,
+      "ocr_lines": 16,
+      "ocr_words": 88,
+      "mean_confidence": 88.72,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 377,
+      "ocr_lines": 29,
+      "ocr_words": 125,
+      "mean_confidence": 86.0,
+      "low_confidence_words": 13
+    },
+    {
+      "page": 378,
+      "ocr_lines": 23,
+      "ocr_words": 135,
+      "mean_confidence": 89.68,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 379,
+      "ocr_lines": 31,
+      "ocr_words": 133,
+      "mean_confidence": 88.98,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 380,
+      "ocr_lines": 29,
+      "ocr_words": 101,
+      "mean_confidence": 84.69,
+      "low_confidence_words": 14
+    },
+    {
+      "page": 381,
+      "ocr_lines": 30,
+      "ocr_words": 159,
+      "mean_confidence": 85.6,
+      "low_confidence_words": 19
+    },
+    {
+      "page": 382,
+      "ocr_lines": 25,
+      "ocr_words": 126,
+      "mean_confidence": 88.21,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 383,
+      "ocr_lines": 23,
+      "ocr_words": 130,
+      "mean_confidence": 89.02,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 384,
+      "ocr_lines": 20,
+      "ocr_words": 104,
+      "mean_confidence": 87.11,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 385,
+      "ocr_lines": 22,
+      "ocr_words": 131,
+      "mean_confidence": 88.93,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 386,
+      "ocr_lines": 28,
+      "ocr_words": 125,
+      "mean_confidence": 88.84,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 387,
+      "ocr_lines": 30,
+      "ocr_words": 132,
+      "mean_confidence": 87.6,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 388,
+      "ocr_lines": 18,
+      "ocr_words": 84,
+      "mean_confidence": 88.99,
+      "low_confidence_words": 3
+    },
+    {
+      "page": 389,
+      "ocr_lines": 22,
+      "ocr_words": 129,
+      "mean_confidence": 88.05,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 390,
+      "ocr_lines": 20,
+      "ocr_words": 112,
+      "mean_confidence": 87.46,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 391,
+      "ocr_lines": 30,
+      "ocr_words": 123,
+      "mean_confidence": 88.0,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 392,
+      "ocr_lines": 22,
+      "ocr_words": 100,
+      "mean_confidence": 85.06,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 393,
+      "ocr_lines": 19,
+      "ocr_words": 96,
+      "mean_confidence": 82.26,
+      "low_confidence_words": 14
+    },
+    {
+      "page": 394,
+      "ocr_lines": 20,
+      "ocr_words": 121,
+      "mean_confidence": 88.53,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 395,
+      "ocr_lines": 20,
+      "ocr_words": 95,
+      "mean_confidence": 85.73,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 396,
+      "ocr_lines": 28,
+      "ocr_words": 145,
+      "mean_confidence": 86.7,
+      "low_confidence_words": 15
+    },
+    {
+      "page": 397,
+      "ocr_lines": 23,
+      "ocr_words": 109,
+      "mean_confidence": 90.27,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 398,
+      "ocr_lines": 29,
+      "ocr_words": 132,
+      "mean_confidence": 86.91,
+      "low_confidence_words": 13
+    },
+    {
+      "page": 399,
+      "ocr_lines": 19,
+      "ocr_words": 97,
+      "mean_confidence": 84.06,
+      "low_confidence_words": 14
+    },
+    {
+      "page": 400,
+      "ocr_lines": 22,
+      "ocr_words": 116,
+      "mean_confidence": 87.64,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 401,
+      "ocr_lines": 27,
+      "ocr_words": 116,
+      "mean_confidence": 86.71,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 402,
+      "ocr_lines": 13,
+      "ocr_words": 85,
+      "mean_confidence": 88.18,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 403,
+      "ocr_lines": 20,
+      "ocr_words": 113,
+      "mean_confidence": 86.16,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 404,
+      "ocr_lines": 28,
+      "ocr_words": 157,
+      "mean_confidence": 90.11,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 405,
+      "ocr_lines": 22,
+      "ocr_words": 115,
+      "mean_confidence": 90.33,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 406,
+      "ocr_lines": 23,
+      "ocr_words": 104,
+      "mean_confidence": 86.62,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 407,
+      "ocr_lines": 21,
+      "ocr_words": 119,
+      "mean_confidence": 87.45,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 408,
+      "ocr_lines": 22,
+      "ocr_words": 110,
+      "mean_confidence": 87.9,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 409,
+      "ocr_lines": 29,
+      "ocr_words": 125,
+      "mean_confidence": 87.25,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 410,
+      "ocr_lines": 13,
+      "ocr_words": 67,
+      "mean_confidence": 88.94,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 411,
+      "ocr_lines": 19,
+      "ocr_words": 105,
+      "mean_confidence": 87.57,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 412,
+      "ocr_lines": 17,
+      "ocr_words": 90,
+      "mean_confidence": 88.97,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 413,
+      "ocr_lines": 24,
+      "ocr_words": 100,
+      "mean_confidence": 86.2,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 414,
+      "ocr_lines": 25,
+      "ocr_words": 128,
+      "mean_confidence": 88.38,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 415,
+      "ocr_lines": 24,
+      "ocr_words": 130,
+      "mean_confidence": 88.68,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 416,
+      "ocr_lines": 23,
+      "ocr_words": 97,
+      "mean_confidence": 90.0,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 417,
+      "ocr_lines": 20,
+      "ocr_words": 90,
+      "mean_confidence": 86.67,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 418,
+      "ocr_lines": 23,
+      "ocr_words": 139,
+      "mean_confidence": 87.97,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 419,
+      "ocr_lines": 22,
+      "ocr_words": 115,
+      "mean_confidence": 87.91,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 420,
+      "ocr_lines": 22,
+      "ocr_words": 106,
+      "mean_confidence": 88.01,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 421,
+      "ocr_lines": 19,
+      "ocr_words": 110,
+      "mean_confidence": 84.36,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 422,
+      "ocr_lines": 25,
+      "ocr_words": 132,
+      "mean_confidence": 90.74,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 423,
+      "ocr_lines": 19,
+      "ocr_words": 95,
+      "mean_confidence": 83.69,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 424,
+      "ocr_lines": 30,
+      "ocr_words": 125,
+      "mean_confidence": 88.99,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 425,
+      "ocr_lines": 19,
+      "ocr_words": 108,
+      "mean_confidence": 88.35,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 426,
+      "ocr_lines": 22,
+      "ocr_words": 104,
+      "mean_confidence": 89.25,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 427,
+      "ocr_lines": 21,
+      "ocr_words": 109,
+      "mean_confidence": 88.17,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 428,
+      "ocr_lines": 19,
+      "ocr_words": 96,
+      "mean_confidence": 86.42,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 429,
+      "ocr_lines": 19,
+      "ocr_words": 104,
+      "mean_confidence": 87.84,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 430,
+      "ocr_lines": 36,
+      "ocr_words": 148,
+      "mean_confidence": 88.01,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 431,
+      "ocr_lines": 28,
+      "ocr_words": 117,
+      "mean_confidence": 86.57,
+      "low_confidence_words": 13
+    },
+    {
+      "page": 432,
+      "ocr_lines": 28,
+      "ocr_words": 137,
+      "mean_confidence": 87.5,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 433,
+      "ocr_lines": 28,
+      "ocr_words": 108,
+      "mean_confidence": 86.63,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 434,
+      "ocr_lines": 27,
+      "ocr_words": 102,
+      "mean_confidence": 87.54,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 435,
+      "ocr_lines": 20,
+      "ocr_words": 99,
+      "mean_confidence": 87.23,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 436,
+      "ocr_lines": 23,
+      "ocr_words": 128,
+      "mean_confidence": 90.41,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 437,
+      "ocr_lines": 29,
+      "ocr_words": 103,
+      "mean_confidence": 85.03,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 438,
+      "ocr_lines": 21,
+      "ocr_words": 116,
+      "mean_confidence": 87.66,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 439,
+      "ocr_lines": 29,
+      "ocr_words": 149,
+      "mean_confidence": 87.46,
+      "low_confidence_words": 13
+    },
+    {
+      "page": 440,
+      "ocr_lines": 21,
+      "ocr_words": 94,
+      "mean_confidence": 89.99,
+      "low_confidence_words": 3
+    },
+    {
+      "page": 441,
+      "ocr_lines": 28,
+      "ocr_words": 155,
+      "mean_confidence": 88.77,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 442,
+      "ocr_lines": 21,
+      "ocr_words": 107,
+      "mean_confidence": 87.1,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 443,
+      "ocr_lines": 22,
+      "ocr_words": 121,
+      "mean_confidence": 86.68,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 444,
+      "ocr_lines": 25,
+      "ocr_words": 122,
+      "mean_confidence": 88.02,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 445,
+      "ocr_lines": 30,
+      "ocr_words": 123,
+      "mean_confidence": 85.96,
+      "low_confidence_words": 15
+    },
+    {
+      "page": 446,
+      "ocr_lines": 22,
+      "ocr_words": 105,
+      "mean_confidence": 87.53,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 447,
+      "ocr_lines": 20,
+      "ocr_words": 108,
+      "mean_confidence": 85.53,
+      "low_confidence_words": 12
+    },
+    {
+      "page": 448,
+      "ocr_lines": 25,
+      "ocr_words": 128,
+      "mean_confidence": 89.27,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 449,
+      "ocr_lines": 21,
+      "ocr_words": 103,
+      "mean_confidence": 89.09,
+      "low_confidence_words": 3
+    },
+    {
+      "page": 450,
+      "ocr_lines": 35,
+      "ocr_words": 136,
+      "mean_confidence": 88.04,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 451,
+      "ocr_lines": 21,
+      "ocr_words": 108,
+      "mean_confidence": 87.79,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 452,
+      "ocr_lines": 22,
+      "ocr_words": 116,
+      "mean_confidence": 88.72,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 453,
+      "ocr_lines": 30,
+      "ocr_words": 133,
+      "mean_confidence": 88.63,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 454,
+      "ocr_lines": 25,
+      "ocr_words": 122,
+      "mean_confidence": 89.19,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 455,
+      "ocr_lines": 29,
+      "ocr_words": 165,
+      "mean_confidence": 89.03,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 456,
+      "ocr_lines": 28,
+      "ocr_words": 155,
+      "mean_confidence": 89.75,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 457,
+      "ocr_lines": 22,
+      "ocr_words": 118,
+      "mean_confidence": 88.28,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 458,
+      "ocr_lines": 21,
+      "ocr_words": 119,
+      "mean_confidence": 89.55,
+      "low_confidence_words": 5
+    },
+    {
+      "page": 459,
+      "ocr_lines": 21,
+      "ocr_words": 110,
+      "mean_confidence": 84.97,
+      "low_confidence_words": 14
+    },
+    {
+      "page": 460,
+      "ocr_lines": 23,
+      "ocr_words": 110,
+      "mean_confidence": 89.94,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 461,
+      "ocr_lines": 19,
+      "ocr_words": 97,
+      "mean_confidence": 87.64,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 462,
+      "ocr_lines": 21,
+      "ocr_words": 111,
+      "mean_confidence": 88.91,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 463,
+      "ocr_lines": 24,
+      "ocr_words": 119,
+      "mean_confidence": 85.32,
+      "low_confidence_words": 13
+    },
+    {
+      "page": 464,
+      "ocr_lines": 29,
+      "ocr_words": 158,
+      "mean_confidence": 88.37,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 465,
+      "ocr_lines": 28,
+      "ocr_words": 106,
+      "mean_confidence": 87.87,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 466,
+      "ocr_lines": 28,
+      "ocr_words": 156,
+      "mean_confidence": 84.49,
+      "low_confidence_words": 19
+    },
+    {
+      "page": 467,
+      "ocr_lines": 30,
+      "ocr_words": 141,
+      "mean_confidence": 88.3,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 468,
+      "ocr_lines": 21,
+      "ocr_words": 133,
+      "mean_confidence": 89.13,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 469,
+      "ocr_lines": 34,
+      "ocr_words": 162,
+      "mean_confidence": 86.15,
+      "low_confidence_words": 16
+    },
+    {
+      "page": 470,
+      "ocr_lines": 22,
+      "ocr_words": 103,
+      "mean_confidence": 87.54,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 471,
+      "ocr_lines": 27,
+      "ocr_words": 108,
+      "mean_confidence": 89.76,
+      "low_confidence_words": 6
+    },
+    {
+      "page": 472,
+      "ocr_lines": 33,
+      "ocr_words": 116,
+      "mean_confidence": 84.82,
+      "low_confidence_words": 16
+    },
+    {
+      "page": 473,
+      "ocr_lines": 28,
+      "ocr_words": 141,
+      "mean_confidence": 87.3,
+      "low_confidence_words": 11
+    },
+    {
+      "page": 474,
+      "ocr_lines": 26,
+      "ocr_words": 127,
+      "mean_confidence": 86.46,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 475,
+      "ocr_lines": 27,
+      "ocr_words": 110,
+      "mean_confidence": 84.44,
+      "low_confidence_words": 15
+    },
+    {
+      "page": 476,
+      "ocr_lines": 19,
+      "ocr_words": 119,
+      "mean_confidence": 90.16,
+      "low_confidence_words": 4
+    },
+    {
+      "page": 477,
+      "ocr_lines": 28,
+      "ocr_words": 110,
+      "mean_confidence": 85.32,
+      "low_confidence_words": 14
+    },
+    {
+      "page": 478,
+      "ocr_lines": 18,
+      "ocr_words": 86,
+      "mean_confidence": 89.47,
+      "low_confidence_words": 4
+    }
+  ],
+  "diagnostic_psm_modes": [
+    3,
+    4,
+    6,
+    11
+  ],
+  "diagnostic_pages": [
+    {
+      "page": 7,
+      "psm": 3,
+      "lines": 20,
+      "words": 110,
+      "mean_confidence": 88.14,
+      "low_confidence_words": 8,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-007-psm-3.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-007.png"
+    },
+    {
+      "page": 7,
+      "psm": 4,
+      "lines": 20,
+      "words": 110,
+      "mean_confidence": 88.14,
+      "low_confidence_words": 8,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-007-psm-4.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-007.png"
+    },
+    {
+      "page": 7,
+      "psm": 6,
+      "lines": 20,
+      "words": 112,
+      "mean_confidence": 85.37,
+      "low_confidence_words": 13,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-007-psm-6.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-007.png"
+    },
+    {
+      "page": 7,
+      "psm": 11,
+      "lines": 26,
+      "words": 107,
+      "mean_confidence": 86.66,
+      "low_confidence_words": 13,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-007-psm-11.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-007.png"
+    },
+    {
+      "page": 7,
+      "mode": "adaptive_line_level",
+      "lines": 20,
+      "json_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-007-adaptive-lines.json"
+    },
+    {
+      "page": 7,
+      "mode": "question-english",
+      "languages": "eng",
+      "psm": 6,
+      "words": 39,
+      "mean_confidence": 84.13,
+      "low_confidence_words": 6,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-007-question-english.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-007-question-english.png"
+    },
+    {
+      "page": 7,
+      "mode": "explanation-bengali",
+      "languages": "ben+eng",
+      "psm": 6,
+      "words": 33,
+      "mean_confidence": 88.52,
+      "low_confidence_words": 3,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-007-explanation-bengali.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-007-explanation-bengali.png"
+    },
+    {
+      "page": 7,
+      "mode": "explanation-bengali-sparse",
+      "languages": "ben+eng",
+      "psm": 11,
+      "words": 34,
+      "mean_confidence": 84.41,
+      "low_confidence_words": 6,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-007-explanation-bengali-sparse.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-007-explanation-bengali-sparse.png"
+    },
+    {
+      "page": 8,
+      "psm": 3,
+      "lines": 23,
+      "words": 124,
+      "mean_confidence": 89.18,
+      "low_confidence_words": 7,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-psm-3.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-008.png"
+    },
+    {
+      "page": 8,
+      "psm": 4,
+      "lines": 23,
+      "words": 124,
+      "mean_confidence": 89.18,
+      "low_confidence_words": 7,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-psm-4.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-008.png"
+    },
+    {
+      "page": 8,
+      "psm": 6,
+      "lines": 23,
+      "words": 124,
+      "mean_confidence": 88.77,
+      "low_confidence_words": 9,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-psm-6.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-008.png"
+    },
+    {
+      "page": 8,
+      "psm": 11,
+      "lines": 29,
+      "words": 122,
+      "mean_confidence": 89.81,
+      "low_confidence_words": 7,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-psm-11.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-008.png"
+    },
+    {
+      "page": 8,
+      "mode": "adaptive_line_level",
+      "lines": 23,
+      "json_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-adaptive-lines.json"
+    },
+    {
+      "page": 8,
+      "mode": "question-english",
+      "languages": "eng",
+      "psm": 6,
+      "words": 31,
+      "mean_confidence": 64.29,
+      "low_confidence_words": 14,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-question-english.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-question-english.png"
+    },
+    {
+      "page": 8,
+      "mode": "explanation-bengali",
+      "languages": "ben+eng",
+      "psm": 6,
+      "words": 25,
+      "mean_confidence": 85.28,
+      "low_confidence_words": 3,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-explanation-bengali.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-explanation-bengali.png"
+    },
+    {
+      "page": 8,
+      "mode": "explanation-bengali-sparse",
+      "languages": "ben+eng",
+      "psm": 11,
+      "words": 24,
+      "mean_confidence": 89.12,
+      "low_confidence_words": 1,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-explanation-bengali-sparse.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-explanation-bengali-sparse.png"
+    },
+    {
+      "page": 9,
+      "psm": 3,
+      "lines": 24,
+      "words": 135,
+      "mean_confidence": 89.96,
+      "low_confidence_words": 8,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-009-psm-3.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-009.png"
+    },
+    {
+      "page": 9,
+      "psm": 4,
+      "lines": 24,
+      "words": 135,
+      "mean_confidence": 89.96,
+      "low_confidence_words": 8,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-009-psm-4.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-009.png"
+    },
+    {
+      "page": 9,
+      "psm": 6,
+      "lines": 24,
+      "words": 135,
+      "mean_confidence": 89.7,
+      "low_confidence_words": 7,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-009-psm-6.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-009.png"
+    },
+    {
+      "page": 9,
+      "psm": 11,
+      "lines": 28,
+      "words": 133,
+      "mean_confidence": 90.35,
+      "low_confidence_words": 7,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-009-psm-11.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-009.png"
+    },
+    {
+      "page": 9,
+      "mode": "adaptive_line_level",
+      "lines": 24,
+      "json_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-009-adaptive-lines.json"
+    },
+    {
+      "page": 9,
+      "mode": "question-english",
+      "languages": "eng",
+      "psm": 6,
+      "words": 34,
+      "mean_confidence": 63.91,
+      "low_confidence_words": 15,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-009-question-english.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-009-question-english.png"
+    },
+    {
+      "page": 9,
+      "mode": "explanation-bengali",
+      "languages": "ben+eng",
+      "psm": 6,
+      "words": 25,
+      "mean_confidence": 90.56,
+      "low_confidence_words": 1,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-009-explanation-bengali.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-009-explanation-bengali.png"
+    },
+    {
+      "page": 9,
+      "mode": "explanation-bengali-sparse",
+      "languages": "ben+eng",
+      "psm": 11,
+      "words": 24,
+      "mean_confidence": 92.21,
+      "low_confidence_words": 0,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-009-explanation-bengali-sparse.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-009-explanation-bengali-sparse.png"
+    },
+    {
+      "page": 10,
+      "psm": 3,
+      "lines": 23,
+      "words": 142,
+      "mean_confidence": 89.5,
+      "low_confidence_words": 7,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-psm-3.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-010.png"
+    },
+    {
+      "page": 10,
+      "psm": 4,
+      "lines": 23,
+      "words": 142,
+      "mean_confidence": 89.5,
+      "low_confidence_words": 7,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-psm-4.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-010.png"
+    },
+    {
+      "page": 10,
+      "psm": 6,
+      "lines": 23,
+      "words": 143,
+      "mean_confidence": 90.31,
+      "low_confidence_words": 5,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-psm-6.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-010.png"
+    },
+    {
+      "page": 10,
+      "psm": 11,
+      "lines": 26,
+      "words": 138,
+      "mean_confidence": 90.08,
+      "low_confidence_words": 7,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-psm-11.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-010.png"
+    },
+    {
+      "page": 10,
+      "mode": "adaptive_line_level",
+      "lines": 23,
+      "json_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-adaptive-lines.json"
+    },
+    {
+      "page": 10,
+      "mode": "question-english",
+      "languages": "eng",
+      "psm": 6,
+      "words": 48,
+      "mean_confidence": 67.73,
+      "low_confidence_words": 19,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-question-english.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-question-english.png"
+    },
+    {
+      "page": 10,
+      "mode": "explanation-bengali",
+      "languages": "ben+eng",
+      "psm": 6,
+      "words": 30,
+      "mean_confidence": 87.67,
+      "low_confidence_words": 4,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-explanation-bengali.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-explanation-bengali.png"
+    },
+    {
+      "page": 10,
+      "mode": "explanation-bengali-sparse",
+      "languages": "ben+eng",
+      "psm": 11,
+      "words": 30,
+      "mean_confidence": 86.63,
+      "low_confidence_words": 3,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-explanation-bengali-sparse.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-explanation-bengali-sparse.png"
+    }
+  ],
+  "diagnostic_images": [
+    "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-007.png",
+    "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-008.png",
+    "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-009.png",
+    "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-010.png"
+  ],
+  "status": "full_ocr_draft",
+  "warning": "OCR is not guaranteed accurate. Do not publish or correct MCQ data from this DOCX without checking the original PDF page by page. Confidence scores do not prove character accuracy; manually compare the diagnostic text against the page images."
+}

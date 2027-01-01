@@ -1,0 +1,5748 @@
+{
+  "source_pdf": "data/chapterSubjects/pdf-input/BCS_QBank_01_English.pdf",
+  "output_docx": "data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-adaptive-test-478-pages.docx",
+  "pdf_total_pages": 478,
+  "pages_ocr_processed": 478,
+  "dpi": 300,
+  "method": "All pages are editable text using adaptive Bengali/English line OCR; no source-page images are embedded. PDF-verified corrections are applied only to inspected MCQ pages.",
+  "page_stats": [
+    {
+      "page": 1,
+      "lines": 10,
+      "languages": {
+        "eng": 1,
+        "bilingual_or_detected": 9
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 2,
+      "lines": 57,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 50
+      },
+      "low_detection_confidence_lines": 9,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 3,
+      "lines": 25,
+      "languages": {
+        "eng": 0,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 0,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 4,
+      "lines": 24,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 0,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 5,
+      "lines": 24,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 6,
+      "lines": 19,
+      "languages": {
+        "eng": 1,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 1,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 7,
+      "lines": 20,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 8,
+      "lines": 23,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 9,
+      "lines": 24,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 10,
+      "lines": 23,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 11,
+      "lines": 21,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 15
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 12,
+      "lines": 26,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 13,
+      "lines": 21,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 14,
+      "lines": 28,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 15,
+      "lines": 20,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 16,
+      "lines": 22,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 17,
+      "lines": 25,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 18,
+      "lines": 24,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 19,
+      "lines": 22,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 20,
+      "lines": 20,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 21,
+      "lines": 20,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 22,
+      "lines": 21,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 23,
+      "lines": 24,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 24,
+      "lines": 22,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 25,
+      "lines": 27,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 26,
+      "lines": 20,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 27,
+      "lines": 28,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 28,
+      "lines": 29,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 24
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 29,
+      "lines": 28,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 30,
+      "lines": 22,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 31,
+      "lines": 22,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 32,
+      "lines": 23,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 33,
+      "lines": 23,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 34,
+      "lines": 22,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 35,
+      "lines": 24,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 36,
+      "lines": 20,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 15
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 37,
+      "lines": 29,
+      "languages": {
+        "eng": 8,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 38,
+      "lines": 24,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 39,
+      "lines": 24,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 40,
+      "lines": 20,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 15
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 41,
+      "lines": 22,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 42,
+      "lines": 22,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 43,
+      "lines": 28,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 44,
+      "lines": 24,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 45,
+      "lines": 19,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 46,
+      "lines": 24,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 47,
+      "lines": 23,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 48,
+      "lines": 25,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 49,
+      "lines": 27,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 50,
+      "lines": 24,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 51,
+      "lines": 26,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 52,
+      "lines": 30,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 53,
+      "lines": 23,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 54,
+      "lines": 28,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 55,
+      "lines": 24,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 15
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 56,
+      "lines": 29,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 24
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 57,
+      "lines": 20,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 13
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 58,
+      "lines": 26,
+      "languages": {
+        "eng": 10,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 59,
+      "lines": 24,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 60,
+      "lines": 22,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 61,
+      "lines": 23,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 62,
+      "lines": 26,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 63,
+      "lines": 26,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 64,
+      "lines": 19,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 13
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 65,
+      "lines": 28,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 66,
+      "lines": 19,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 13
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 67,
+      "lines": 30,
+      "languages": {
+        "eng": 10,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 68,
+      "lines": 20,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 13
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 69,
+      "lines": 29,
+      "languages": {
+        "eng": 10,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 70,
+      "lines": 19,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 13
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 71,
+      "lines": 28,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 72,
+      "lines": 28,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 73,
+      "lines": 28,
+      "languages": {
+        "eng": 10,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 74,
+      "lines": 21,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 75,
+      "lines": 21,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 76,
+      "lines": 27,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 77,
+      "lines": 28,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 78,
+      "lines": 28,
+      "languages": {
+        "eng": 12,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 79,
+      "lines": 27,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 80,
+      "lines": 18,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 81,
+      "lines": 21,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 82,
+      "lines": 21,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 83,
+      "lines": 22,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 13
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 84,
+      "lines": 23,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 85,
+      "lines": 28,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 24
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 86,
+      "lines": 25,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 87,
+      "lines": 19,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 88,
+      "lines": 29,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 24
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 89,
+      "lines": 33,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 24
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 90,
+      "lines": 25,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 91,
+      "lines": 22,
+      "languages": {
+        "eng": 8,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 92,
+      "lines": 29,
+      "languages": {
+        "eng": 8,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 6,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 93,
+      "lines": 21,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 94,
+      "lines": 10,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 7
+      },
+      "low_detection_confidence_lines": 1,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 95,
+      "lines": 17,
+      "languages": {
+        "eng": 0,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 1,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 96,
+      "lines": 25,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 97,
+      "lines": 26,
+      "languages": {
+        "eng": 10,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 98,
+      "lines": 22,
+      "languages": {
+        "eng": 8,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 99,
+      "lines": 28,
+      "languages": {
+        "eng": 8,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 100,
+      "lines": 28,
+      "languages": {
+        "eng": 10,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 101,
+      "lines": 22,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 102,
+      "lines": 20,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 103,
+      "lines": 28,
+      "languages": {
+        "eng": 10,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 104,
+      "lines": 23,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 105,
+      "lines": 23,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 106,
+      "lines": 28,
+      "languages": {
+        "eng": 12,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 107,
+      "lines": 25,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 108,
+      "lines": 22,
+      "languages": {
+        "eng": 10,
+        "bilingual_or_detected": 12
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 109,
+      "lines": 22,
+      "languages": {
+        "eng": 8,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 110,
+      "lines": 29,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 111,
+      "lines": 20,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 112,
+      "lines": 30,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 113,
+      "lines": 23,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 114,
+      "lines": 28,
+      "languages": {
+        "eng": 11,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 115,
+      "lines": 27,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 116,
+      "lines": 33,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 29
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 117,
+      "lines": 19,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 118,
+      "lines": 25,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 119,
+      "lines": 28,
+      "languages": {
+        "eng": 8,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 120,
+      "lines": 24,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 121,
+      "lines": 12,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 9
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 122,
+      "lines": 23,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 123,
+      "lines": 18,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 1,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 124,
+      "lines": 26,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 125,
+      "lines": 25,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 126,
+      "lines": 25,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 127,
+      "lines": 24,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 128,
+      "lines": 25,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 129,
+      "lines": 37,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 33
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 130,
+      "lines": 32,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 28
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 131,
+      "lines": 15,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 13
+      },
+      "low_detection_confidence_lines": 1,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 132,
+      "lines": 32,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 133,
+      "lines": 25,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 134,
+      "lines": 38,
+      "languages": {
+        "eng": 10,
+        "bilingual_or_detected": 28
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 135,
+      "lines": 29,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 136,
+      "lines": 25,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 137,
+      "lines": 25,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 138,
+      "lines": 16,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 12
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 139,
+      "lines": 18,
+      "languages": {
+        "eng": 1,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 1,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 140,
+      "lines": 29,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 24
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 141,
+      "lines": 17,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 1,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 142,
+      "lines": 19,
+      "languages": {
+        "eng": 1,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 143,
+      "lines": 16,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 1,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 144,
+      "lines": 30,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 145,
+      "lines": 23,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 146,
+      "lines": 16,
+      "languages": {
+        "eng": 1,
+        "bilingual_or_detected": 15
+      },
+      "low_detection_confidence_lines": 1,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 147,
+      "lines": 23,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 148,
+      "lines": 28,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 149,
+      "lines": 25,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 150,
+      "lines": 32,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 151,
+      "lines": 21,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 152,
+      "lines": 34,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 28
+      },
+      "low_detection_confidence_lines": 7,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 153,
+      "lines": 23,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 154,
+      "lines": 22,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 13
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 155,
+      "lines": 29,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 156,
+      "lines": 41,
+      "languages": {
+        "eng": 11,
+        "bilingual_or_detected": 30
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 157,
+      "lines": 23,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 158,
+      "lines": 30,
+      "languages": {
+        "eng": 8,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 159,
+      "lines": 23,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 160,
+      "lines": 26,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 24
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 161,
+      "lines": 21,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 162,
+      "lines": 17,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 1,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 163,
+      "lines": 16,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 10
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 164,
+      "lines": 28,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 165,
+      "lines": 22,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 166,
+      "lines": 22,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 167,
+      "lines": 21,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 168,
+      "lines": 21,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 169,
+      "lines": 23,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 170,
+      "lines": 23,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 171,
+      "lines": 22,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 172,
+      "lines": 22,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 173,
+      "lines": 27,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 1,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 174,
+      "lines": 22,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 175,
+      "lines": 24,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 176,
+      "lines": 23,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 177,
+      "lines": 27,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 178,
+      "lines": 28,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 179,
+      "lines": 24,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 180,
+      "lines": 23,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 181,
+      "lines": 22,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 182,
+      "lines": 24,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 183,
+      "lines": 31,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 28
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 184,
+      "lines": 22,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 185,
+      "lines": 23,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 186,
+      "lines": 32,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 26
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 187,
+      "lines": 27,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 188,
+      "lines": 22,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 189,
+      "lines": 26,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 190,
+      "lines": 25,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 191,
+      "lines": 25,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 192,
+      "lines": 21,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 193,
+      "lines": 27,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 24
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 194,
+      "lines": 28,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 24
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 195,
+      "lines": 26,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 196,
+      "lines": 19,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 197,
+      "lines": 28,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 198,
+      "lines": 26,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 6,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 199,
+      "lines": 25,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 200,
+      "lines": 25,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 201,
+      "lines": 25,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 6,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 202,
+      "lines": 22,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 203,
+      "lines": 25,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 204,
+      "lines": 27,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 205,
+      "lines": 19,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 206,
+      "lines": 28,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 6,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 207,
+      "lines": 26,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 208,
+      "lines": 26,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 209,
+      "lines": 28,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 24
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 210,
+      "lines": 26,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 211,
+      "lines": 26,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 212,
+      "lines": 16,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 12
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 213,
+      "lines": 25,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 214,
+      "lines": 26,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 215,
+      "lines": 21,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 216,
+      "lines": 20,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 15
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 217,
+      "lines": 21,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 15
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 218,
+      "lines": 28,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 219,
+      "lines": 19,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 220,
+      "lines": 28,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 221,
+      "lines": 27,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 222,
+      "lines": 26,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 223,
+      "lines": 23,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 224,
+      "lines": 19,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 225,
+      "lines": 21,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 226,
+      "lines": 22,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 227,
+      "lines": 20,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 15
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 228,
+      "lines": 28,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 229,
+      "lines": 20,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 230,
+      "lines": 22,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 231,
+      "lines": 28,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 232,
+      "lines": 21,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 233,
+      "lines": 23,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 234,
+      "lines": 29,
+      "languages": {
+        "eng": 8,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 235,
+      "lines": 25,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 236,
+      "lines": 26,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 237,
+      "lines": 32,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 6,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 238,
+      "lines": 19,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 15
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 239,
+      "lines": 21,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 15
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 240,
+      "lines": 21,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 241,
+      "lines": 28,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 242,
+      "lines": 21,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 243,
+      "lines": 21,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 244,
+      "lines": 27,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 6,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 245,
+      "lines": 20,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 246,
+      "lines": 20,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 247,
+      "lines": 21,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 248,
+      "lines": 19,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 12
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 249,
+      "lines": 24,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 250,
+      "lines": 25,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 251,
+      "lines": 21,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 15
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 252,
+      "lines": 19,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 253,
+      "lines": 22,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 254,
+      "lines": 22,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 255,
+      "lines": 20,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 256,
+      "lines": 17,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 1,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 257,
+      "lines": 20,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 11
+      },
+      "low_detection_confidence_lines": 1,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 258,
+      "lines": 28,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 259,
+      "lines": 21,
+      "languages": {
+        "eng": 1,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 260,
+      "lines": 32,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 261,
+      "lines": 24,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 262,
+      "lines": 21,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 263,
+      "lines": 28,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 24
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 264,
+      "lines": 26,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 265,
+      "lines": 20,
+      "languages": {
+        "eng": 8,
+        "bilingual_or_detected": 12
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 266,
+      "lines": 20,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 13
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 267,
+      "lines": 21,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 268,
+      "lines": 24,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 269,
+      "lines": 24,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 270,
+      "lines": 31,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 271,
+      "lines": 24,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 272,
+      "lines": 20,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 15
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 273,
+      "lines": 19,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 13
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 274,
+      "lines": 27,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 275,
+      "lines": 20,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 276,
+      "lines": 21,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 277,
+      "lines": 19,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 278,
+      "lines": 20,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 279,
+      "lines": 19,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 280,
+      "lines": 22,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 281,
+      "lines": 22,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 282,
+      "lines": 27,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 283,
+      "lines": 20,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 284,
+      "lines": 23,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 285,
+      "lines": 24,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 286,
+      "lines": 27,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 287,
+      "lines": 25,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 288,
+      "lines": 24,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 289,
+      "lines": 23,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 290,
+      "lines": 23,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 291,
+      "lines": 26,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 292,
+      "lines": 24,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 293,
+      "lines": 22,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 294,
+      "lines": 19,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 295,
+      "lines": 26,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 296,
+      "lines": 23,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 297,
+      "lines": 27,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 298,
+      "lines": 28,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 24
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 299,
+      "lines": 43,
+      "languages": {
+        "eng": 8,
+        "bilingual_or_detected": 35
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 300,
+      "lines": 23,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 301,
+      "lines": 32,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 26
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 302,
+      "lines": 30,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 24
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 303,
+      "lines": 30,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 304,
+      "lines": 28,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 305,
+      "lines": 24,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 306,
+      "lines": 27,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 307,
+      "lines": 28,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 24
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 308,
+      "lines": 27,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 309,
+      "lines": 27,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 310,
+      "lines": 31,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 311,
+      "lines": 29,
+      "languages": {
+        "eng": 8,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 312,
+      "lines": 21,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 313,
+      "lines": 28,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 314,
+      "lines": 21,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 315,
+      "lines": 27,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 316,
+      "lines": 33,
+      "languages": {
+        "eng": 12,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 6,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 317,
+      "lines": 19,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 13
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 318,
+      "lines": 24,
+      "languages": {
+        "eng": 8,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 319,
+      "lines": 28,
+      "languages": {
+        "eng": 8,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 320,
+      "lines": 29,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 321,
+      "lines": 31,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 27
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 322,
+      "lines": 26,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 323,
+      "lines": 25,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 324,
+      "lines": 23,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 325,
+      "lines": 28,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 326,
+      "lines": 21,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 327,
+      "lines": 28,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 328,
+      "lines": 21,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 329,
+      "lines": 27,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 330,
+      "lines": 28,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 331,
+      "lines": 20,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 332,
+      "lines": 19,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 333,
+      "lines": 27,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 334,
+      "lines": 29,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 335,
+      "lines": 27,
+      "languages": {
+        "eng": 10,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 336,
+      "lines": 25,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 337,
+      "lines": 24,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 338,
+      "lines": 27,
+      "languages": {
+        "eng": 11,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 339,
+      "lines": 22,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 340,
+      "lines": 27,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 341,
+      "lines": 28,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 24
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 342,
+      "lines": 24,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 15
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 343,
+      "lines": 31,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 344,
+      "lines": 26,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 345,
+      "lines": 23,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 346,
+      "lines": 30,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 24
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 347,
+      "lines": 31,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 348,
+      "lines": 16,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 349,
+      "lines": 27,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 350,
+      "lines": 9,
+      "languages": {
+        "eng": 1,
+        "bilingual_or_detected": 8
+      },
+      "low_detection_confidence_lines": 1,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 351,
+      "lines": 7,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 5
+      },
+      "low_detection_confidence_lines": 1,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 352,
+      "lines": 23,
+      "languages": {
+        "eng": 1,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 0,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 353,
+      "lines": 28,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 354,
+      "lines": 27,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 355,
+      "lines": 31,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 356,
+      "lines": 33,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 30
+      },
+      "low_detection_confidence_lines": 1,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 357,
+      "lines": 41,
+      "languages": {
+        "eng": 11,
+        "bilingual_or_detected": 30
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 358,
+      "lines": 35,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 26
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 359,
+      "lines": 26,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 0,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 360,
+      "lines": 31,
+      "languages": {
+        "eng": 8,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 361,
+      "lines": 43,
+      "languages": {
+        "eng": 13,
+        "bilingual_or_detected": 30
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 362,
+      "lines": 25,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 363,
+      "lines": 23,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 1,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 364,
+      "lines": 20,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 13
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 365,
+      "lines": 31,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 24
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 366,
+      "lines": 23,
+      "languages": {
+        "eng": 10,
+        "bilingual_or_detected": 13
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 367,
+      "lines": 33,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 26
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 368,
+      "lines": 19,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 369,
+      "lines": 22,
+      "languages": {
+        "eng": 9,
+        "bilingual_or_detected": 13
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 370,
+      "lines": 19,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 15
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 371,
+      "lines": 22,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 15
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 372,
+      "lines": 27,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 373,
+      "lines": 37,
+      "languages": {
+        "eng": 10,
+        "bilingual_or_detected": 27
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 374,
+      "lines": 32,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 28
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 375,
+      "lines": 19,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 376,
+      "lines": 16,
+      "languages": {
+        "eng": 1,
+        "bilingual_or_detected": 15
+      },
+      "low_detection_confidence_lines": 1,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 377,
+      "lines": 29,
+      "languages": {
+        "eng": 8,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 378,
+      "lines": 23,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 379,
+      "lines": 31,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 6,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 380,
+      "lines": 29,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 26
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 381,
+      "lines": 30,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 382,
+      "lines": 25,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 383,
+      "lines": 23,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 384,
+      "lines": 20,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 385,
+      "lines": 22,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 386,
+      "lines": 28,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 387,
+      "lines": 30,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 26
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 388,
+      "lines": 18,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 15
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 389,
+      "lines": 22,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 390,
+      "lines": 20,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 391,
+      "lines": 30,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 27
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 392,
+      "lines": 22,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 393,
+      "lines": 19,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 394,
+      "lines": 20,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 395,
+      "lines": 20,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 396,
+      "lines": 28,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 26
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 397,
+      "lines": 23,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 398,
+      "lines": 29,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 399,
+      "lines": 19,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 400,
+      "lines": 22,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 401,
+      "lines": 27,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 402,
+      "lines": 13,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 11
+      },
+      "low_detection_confidence_lines": 1,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 403,
+      "lines": 20,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 404,
+      "lines": 28,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 26
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 405,
+      "lines": 22,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 406,
+      "lines": 23,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 407,
+      "lines": 21,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 408,
+      "lines": 22,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 409,
+      "lines": 29,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 24
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 410,
+      "lines": 13,
+      "languages": {
+        "eng": 1,
+        "bilingual_or_detected": 12
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 411,
+      "lines": 19,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 412,
+      "lines": 17,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 14
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 413,
+      "lines": 24,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 414,
+      "lines": 25,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 415,
+      "lines": 24,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 416,
+      "lines": 23,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 417,
+      "lines": 20,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 418,
+      "lines": 23,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 419,
+      "lines": 22,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 420,
+      "lines": 22,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 421,
+      "lines": 19,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 422,
+      "lines": 25,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 423,
+      "lines": 19,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 424,
+      "lines": 30,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 26
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 425,
+      "lines": 19,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 426,
+      "lines": 22,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 427,
+      "lines": 21,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 428,
+      "lines": 19,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 429,
+      "lines": 19,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 15
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 430,
+      "lines": 36,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 31
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 431,
+      "lines": 28,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 24
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 432,
+      "lines": 28,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 433,
+      "lines": 28,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 434,
+      "lines": 27,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 435,
+      "lines": 20,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 436,
+      "lines": 23,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 437,
+      "lines": 29,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 24
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 438,
+      "lines": 21,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 439,
+      "lines": 29,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 440,
+      "lines": 21,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 441,
+      "lines": 28,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 6,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 442,
+      "lines": 21,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 443,
+      "lines": 22,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 444,
+      "lines": 25,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 445,
+      "lines": 30,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 446,
+      "lines": 22,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 447,
+      "lines": 20,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 16
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 448,
+      "lines": 25,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 449,
+      "lines": 21,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 450,
+      "lines": 35,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 30
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 451,
+      "lines": 21,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 452,
+      "lines": 22,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 453,
+      "lines": 30,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 26
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 454,
+      "lines": 25,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 455,
+      "lines": 29,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 456,
+      "lines": 28,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 457,
+      "lines": 22,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 458,
+      "lines": 21,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 459,
+      "lines": 21,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 15
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 460,
+      "lines": 23,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 461,
+      "lines": 19,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 17
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 462,
+      "lines": 21,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 463,
+      "lines": 24,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 464,
+      "lines": 29,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 465,
+      "lines": 28,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 466,
+      "lines": 28,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 24
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 467,
+      "lines": 30,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 468,
+      "lines": 21,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 19
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 469,
+      "lines": 34,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 30
+      },
+      "low_detection_confidence_lines": 7,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 470,
+      "lines": 22,
+      "languages": {
+        "eng": 2,
+        "bilingual_or_detected": 20
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 471,
+      "lines": 27,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 23
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 472,
+      "lines": 33,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 28
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 473,
+      "lines": 28,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 24
+      },
+      "low_detection_confidence_lines": 4,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 474,
+      "lines": 26,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 3,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 475,
+      "lines": 27,
+      "languages": {
+        "eng": 5,
+        "bilingual_or_detected": 22
+      },
+      "low_detection_confidence_lines": 6,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 476,
+      "lines": 19,
+      "languages": {
+        "eng": 4,
+        "bilingual_or_detected": 15
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 477,
+      "lines": 28,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    },
+    {
+      "page": 478,
+      "lines": 18,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 15
+      },
+      "low_detection_confidence_lines": 0,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
+    }
+  ],
+  "status": "experimental_test_only_editable_text_only",
+  "warning": "This is an OCR draft, not a verified transcription. Compare every question, option, answer and explanation with the original PDF before use."
+}
