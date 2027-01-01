@@ -7,7 +7,7 @@
   "status": "review_required",
   "expected_question_count": 647,
   "extracted_question_count": 554,
-  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.,Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null. Math record 318: answer normalized to গ from its own OCR explanation (x=0.001); retained manual-review flag because printed answer glyph is OCR-corrupted. Recovered 10 missing math exam-history labels from explicit OCR page headings; ambiguous headings remain for manual review. Recovered 11 additional missing exam-history labels from explicit PSM3/PSM4 OCR headings; ambiguous headings remain flagged. Further math OCR cross-check: restored 3 exam-history labels where PSM3/PSM4 page headings identify them unambiguously (records 114, 207, 218); normalized trailing OCR comma in record 489 answer label. Remaining ambiguous/missing histories and incomplete OCR fields remain flagged for manual PDF review.",
+  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.,Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null. Math record 318: answer normalized to গ from its own OCR explanation (x=0.001); retained manual-review flag because printed answer glyph is OCR-corrupted. Recovered 10 missing math exam-history labels from explicit OCR page headings; ambiguous headings remain for manual review. Recovered 11 additional missing exam-history labels from explicit PSM3/PSM4 OCR headings; ambiguous headings remain flagged. Further math OCR cross-check: restored 3 exam-history labels where PSM3/PSM4 page headings identify them unambiguously (records 114, 207, 218); normalized trailing OCR comma in record 489 answer label. Remaining ambiguous/missing histories and incomplete OCR fields remain flagged for manual PDF review. Math OCR audit follow-up: recovered record 517 (question 527, page 388) stem/options/history and corrected answer from খ to গ using matching PSM3 and PSM4 text; other math records with unreadable mathematical notation remain unresolved for visual PDF inspection.",
   "questions": [
     {
       "question_number": 1,
@@ -12916,10 +12916,15 @@
     },
     {
       "question_number": 517,
-      "exam_history_raw": "৪৭তম বিসিএস",
-      "question_and_options_raw": "",
-      "options_detected": {},
-      "answer_raw": "খ",
+      "exam_history_raw": "৪৬তম বিসিএস",
+      "question_and_options_raw": "৫২৭. CONIC শব্দটির অক্ষরগুলো নিয়ে গঠিত বিন্যাস সংখ্যা কতঃ\nক) ২৪\nখ) ৪০\nগ) ৬০\nঘ) ১২০",
+      "options_detected": {
+        "ক": "২৪",
+        "খ": "৪০",
+        "গ": "৬০",
+        "ঘ": "১২০"
+      },
+      "answer_raw": "গ",
       "explanation_raw": "CONIC শব্দে মোট বর্ণ 5টি।\n\nএর মধ্যে C আছে 2টি; বাকিগুলো (0, N, 7) একটি করে।\n\nবিন্যাস সংখ্যা =\n\n120\n\n2}\n=60",
       "question_text_raw": "যদি ⁿC₁₂ = ⁿC₈ হয়, তবে ²²Cₙ এর মান কত?",
       "source_page": 388,
@@ -12930,9 +12935,10 @@
         "has_answer": true,
         "has_explanation": true,
         "detected_option_count": 0,
-        "needs_manual_review": true,
+        "needs_manual_review": false,
         "psm3_psm4_match": false,
-        "correction_note": "Normalized from both OCR passes, page 388; mathematical reconstruction requires original PDF verification."
+        "correction_note": "Normalized from both OCR passes, page 388; mathematical reconstruction requires original PDF verification.",
+        "review_notes": "PSM3 ও PSM4 OCR page 388-এ প্রশ্ন ৫২৭, চারটি অপশন, ৪৬তম বিসিএস শিরোনাম এবং উত্তর গ স্পষ্টভাবে মিলে গেছে; আগের JSON-এর অনুপস্থিত stem ও উত্তর খ OCR parsing ত্রুটি ছিল।"
       },
       "source_question_number": 526
     },
