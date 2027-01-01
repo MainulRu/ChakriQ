@@ -171,6 +171,56 @@ def normalize_option_markers(lines):
     return lines
 
 
+def apply_pdf_verified_corrections(lines, page_no):
+    """Apply narrowly scoped manual corrections verified against rendered source pages 7–10."""
+    page_prefixes = {
+        7: [(">. Identify", "১. Identify")],
+        8: [("২... You will", "২. You will"), ("©. After lunch", "৩. After lunch")],
+        9: [("8. Select", "৪. Select"), ("৩... ‘We work", "৫. ‘We work")],
+        10: [("উ. She works", "৬. She works"), ("9. Select", "৭. Select")],
+    }
+    replacements = {
+        7: [
+            ("এখানে ৪-এর", "এখানে up-এর"),
+            ('preposition "00"-এর', 'preposition "on"-এর'),
+            ("preposition 8 adjective", "preposition ও adjective"),
+        ],
+        8: [
+            ('<) adverb 2) adjective', 'ক) adverb খ) adjective'),
+            ('y) noun ঘ) conjunction', 'গ) noun ঘ) conjunction'),
+            ('noun "50:011"-কে', 'noun "stroll"-কে'),
+        ],
+        9: [
+            ('"travels\'-c&', '"travels"-কে'),
+            ("well-4a", "well-এর"),
+            ("weather-4s আগে", "weather-এর আগে"),
+            ('Friday"-44 আগে', 'Friday"-এর আগে'),
+            ("wl2 preposition", "তাই preposition"),
+        ],
+        10: [
+            ('"works"-c&', '"works"-কে'),
+            ("(কীভাবে কাজ @a?)", "(কীভাবে কাজ করে?)"),
+            ("O18 adverb", "তাই adverb"),
+            ("hard 42 40 adjective 8 adverb 43-8", "hard একই রূপে adjective ও adverb দুই-ই হয়"),
+            ("hardly-", "hardly-এর"),
+            ('"drive"-ce', '"drive"-কে'),
+            ("PAC, WIZ adverb", "করছে, তাই adverb"),
+            ("*-Co fast adjective", "খ-তে fast adjective"),
+            ("1-8 verb", "গ-তে verb"),
+        ],
+    }
+    for item in lines:
+        value = item.get("text", "")
+        for old, new in page_prefixes.get(page_no, []):
+            if value.startswith(old):
+                value = new + value[len(old):]
+                break
+        for old, new in replacements.get(page_no, []):
+            value = value.replace(old, new)
+        item["text"] = value
+    return lines
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=10, help="initial PDF pages; use 0 for all")
@@ -358,7 +408,7 @@ def main():
             adaptive_doc.add_page_break()
         adaptive_doc.add_heading(f"Source PDF page {idx + 1}", level=2)
         page_image = render_page(pdf[idx], args.dpi)
-        detected_lines = normalize_option_markers(adaptive_page_lines(page_image))
+        detected_lines = apply_pdf_verified_corrections(\n            normalize_option_markers(adaptive_page_lines(page_image)), page_no=idx + 1\n        )
         for item in detected_lines:
             para = adaptive_doc.add_paragraph(item["text"])
             para.paragraph_format.space_after = Pt(3)
