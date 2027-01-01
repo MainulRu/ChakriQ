@@ -10,7 +10,7 @@ on:
       - ".github/workflows/english-qbank-pdf-to-docx.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: english-qbank-docx-conversion
@@ -37,7 +37,18 @@ jobs:
           python -m pip install pymupdf python-docx pillow pytesseract
       - name: Convert PDF to editable DOCX
         run: python scripts/convert_english_qbank_pdf_to_docx.py
-      - name: Upload DOCX and conversion report
+      - name: Save DOCX and report in repository output folder
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/chapterSubjects/docx-output/BCS_QBank_01_English.docx data/chapterSubjects/docx-output/BCS_QBank_01_English-conversion-report.json
+          if git diff --cached --quiet; then
+            echo "No output changes to commit."
+          else
+            git commit -m "Add converted English QBank DOCX output"
+            git push
+          fi
+      - name: Upload DOCX and conversion report (optional backup)
         uses: actions/upload-artifact@v4
         with:
           name: ChakriQ-English-PDF-to-DOCX
