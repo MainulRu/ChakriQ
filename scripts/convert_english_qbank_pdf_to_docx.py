@@ -364,8 +364,10 @@ def main():
             para.paragraph_format.space_after = Pt(3)
         adaptive_stats.append({
             "page": idx + 1, "lines": len(detected_lines),
-            "languages": {lang: sum(1 for x in detected_lines if x["language"] == lang)
-                          for lang in ("eng", "ben+eng")},
+            "languages": {
+                "eng": sum(1 for x in detected_lines if x["language"] == "eng"),
+                "bilingual_or_detected": sum(1 for x in detected_lines if x["language"] != "eng")
+            },
             "low_detection_confidence_lines": sum(
                 1 for x in detected_lines if x["selected_confidence"] is not None and x["selected_confidence"] < 60
             )
@@ -376,7 +378,7 @@ def main():
     adaptive_report.write_text(json.dumps({
         "source_pdf": PDF.as_posix(), "output_docx": adaptive_out.as_posix(),
         "pdf_total_pages": total, "pages_ocr_processed": count, "dpi": args.dpi,
-        "method": "Tesseract line-box detection; per-line OCR; ben+eng for Bengali-containing lines and eng for English-only lines",
+        "method": "Tesseract line-box detection; 3x enlarged line crops; compare eng and ben+eng OCR; prefer high-confidence Bengali detector text; normalize four option markers in reading order",
         "page_stats": adaptive_stats,
         "status": "experimental_test_only",
         "warning": "This is an OCR draft, not a verified transcription. Compare every question, option, answer and explanation with the original PDF before use."
