@@ -1,0 +1,83 @@
+{
+  "source_pdf": "data/chapterSubjects/pdf-input/BCS_QBank_01_English.pdf",
+  "output_docx": "data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-test-10-pages.docx",
+  "pdf_total_pages": 478,
+  "pages_ocr_processed": 10,
+  "dpi": 300,
+  "languages": "ben+eng",
+  "mean_word_confidence": 86.03,
+  "page_stats": [
+    {
+      "page": 1,
+      "ocr_lines": 10,
+      "ocr_words": 34,
+      "mean_confidence": 80.0,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 2,
+      "ocr_lines": 57,
+      "ocr_words": 119,
+      "mean_confidence": 85.66,
+      "low_confidence_words": 15
+    },
+    {
+      "page": 3,
+      "ocr_lines": 25,
+      "ocr_words": 129,
+      "mean_confidence": 76.9,
+      "low_confidence_words": 26
+    },
+    {
+      "page": 4,
+      "ocr_lines": 24,
+      "ocr_words": 132,
+      "mean_confidence": 80.73,
+      "low_confidence_words": 20
+    },
+    {
+      "page": 5,
+      "ocr_lines": 24,
+      "ocr_words": 164,
+      "mean_confidence": 89.09,
+      "low_confidence_words": 9
+    },
+    {
+      "page": 6,
+      "ocr_lines": 19,
+      "ocr_words": 83,
+      "mean_confidence": 85.8,
+      "low_confidence_words": 10
+    },
+    {
+      "page": 7,
+      "ocr_lines": 20,
+      "ocr_words": 110,
+      "mean_confidence": 88.14,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 8,
+      "ocr_lines": 23,
+      "ocr_words": 124,
+      "mean_confidence": 89.18,
+      "low_confidence_words": 7
+    },
+    {
+      "page": 9,
+      "ocr_lines": 24,
+      "ocr_words": 135,
+      "mean_confidence": 89.96,
+      "low_confidence_words": 8
+    },
+    {
+      "page": 10,
+      "ocr_lines": 23,
+      "ocr_words": 142,
+      "mean_confidence": 89.5,
+      "low_confidence_words": 7
+    }
+  ],
+  "status": "test_10_pages_only",
+  "warning": "OCR is not guaranteed accurate. Do not publish or correct MCQ data from this DOCX without checking the original PDF page by page. Low-confidence text requires manual review."
+}
