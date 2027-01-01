@@ -7,11 +7,7 @@
   "status": "review_required",
   "expected_question_count": 116,
   "extracted_question_count": 114,
-  "notes": [
-    "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.",
-    "OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.",
-    "Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id."
-  ],
+  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id. Geography OCR audit follow-up: restored record 2 exam history as 50th BCS because the page heading applies to consecutive questions 1 and 2 in both PSM3 and PSM4. Other missing histories have no unambiguous source heading and remain unresolved.",
   "questions": [
     {
       "question_number": 1,
@@ -40,7 +36,7 @@
     },
     {
       "question_number": 2,
-      "exam_history_raw": "",
+      "exam_history_raw": "৫০তম বিসিএস",
       "question_and_options_raw": "ব্যাখ্যা\n\nপৃথিবী মেরুতে কিছুটা চাপা, তাই মেরু অঞ্চল পৃথিবীর কেন্দ্রের সবচেয়ে\nকাছে। তা ছাড়া মেরুতে পৃথিবীর ঘুর্ণনের প্রভাবও নেই। এ দুই কারণে\nমেরুতে অভিকর্ষজ ত্বরণ (৪) সবচেয়ে বেশি, ফলে বস্তর ওজনও সবচেয়ে\nবেশি। পৃথিবীর কেন্দ্রে g শুন্য, তাই সেখানে ওজনও শুন্য।\n\ncous বিসিএস\n২. ভঙ্গিল পর্বত, SCAT পর্বত ও স্তূপ পর্বতের উদাহরণ যথাত্রমে-\nক) রকি, ভিসুভিয়াস, ব্ল্যাক ফরেস্ট\nখ) হিমালয়, আল্পস, রকি\nগ) হিমালয়, রকি, বিন্দা\nঘ) আল্পস, হেনরি, ফুজিয়ামা",
       "options_detected": {
         "ক": "রকি, ভিসুভিয়াস, ব্ল্যাক ফরেস্ট",
@@ -61,7 +57,8 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": false,
-        "source_page_from_ocr_footer": true
+        "source_page_from_ocr_footer": true,
+        "review_notes": "PSM3 ও PSM4 OCR page 5-এ ৫০তম বিসিএস শিরোনামটি প্রশ্ন ১-এর আগে আছে এবং একই পৃষ্ঠায় প্রশ্ন ২-এর আগে নতুন পরীক্ষার শিরোনাম নেই; তাই একই পরীক্ষার ইতিহাস ৫০তম বিসিএস পুনরুদ্ধার।"
       }
     },
     {
