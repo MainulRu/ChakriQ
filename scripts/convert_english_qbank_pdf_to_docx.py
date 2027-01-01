@@ -408,7 +408,9 @@ def main():
             adaptive_doc.add_page_break()
         adaptive_doc.add_heading(f"Source PDF page {idx + 1}", level=2)
         page_image = render_page(pdf[idx], args.dpi)
-        detected_lines = apply_pdf_verified_corrections(\n            normalize_option_markers(adaptive_page_lines(page_image)), page_no=idx + 1\n        )
+        detected_lines = apply_pdf_verified_corrections(
+            normalize_option_markers(adaptive_page_lines(page_image)), page_no=idx + 1
+        )
         for item in detected_lines:
             para = adaptive_doc.add_paragraph(item["text"])
             para.paragraph_format.space_after = Pt(3)
