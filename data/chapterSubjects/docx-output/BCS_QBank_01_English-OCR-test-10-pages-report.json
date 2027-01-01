@@ -5,6 +5,7 @@
   "pages_ocr_processed": 10,
   "dpi": 300,
   "languages": "ben+eng",
+  "main_ocr_psm": 3,
   "mean_word_confidence": 86.03,
   "page_stats": [
     {
@@ -78,6 +79,180 @@
       "low_confidence_words": 7
     }
   ],
-  "status": "test_10_pages_only",
-  "warning": "OCR is not guaranteed accurate. Do not publish or correct MCQ data from this DOCX without checking the original PDF page by page. Low-confidence text requires manual review."
+  "diagnostic_psm_modes": [
+    3,
+    4,
+    6,
+    11
+  ],
+  "diagnostic_pages": [
+    {
+      "page": 7,
+      "psm": 3,
+      "lines": 20,
+      "words": 110,
+      "mean_confidence": 88.14,
+      "low_confidence_words": 8,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-007-psm-3.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-007.png"
+    },
+    {
+      "page": 7,
+      "psm": 4,
+      "lines": 20,
+      "words": 110,
+      "mean_confidence": 88.14,
+      "low_confidence_words": 8,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-007-psm-4.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-007.png"
+    },
+    {
+      "page": 7,
+      "psm": 6,
+      "lines": 20,
+      "words": 112,
+      "mean_confidence": 85.37,
+      "low_confidence_words": 13,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-007-psm-6.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-007.png"
+    },
+    {
+      "page": 7,
+      "psm": 11,
+      "lines": 26,
+      "words": 107,
+      "mean_confidence": 86.66,
+      "low_confidence_words": 13,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-007-psm-11.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-007.png"
+    },
+    {
+      "page": 8,
+      "psm": 3,
+      "lines": 23,
+      "words": 124,
+      "mean_confidence": 89.18,
+      "low_confidence_words": 7,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-psm-3.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-008.png"
+    },
+    {
+      "page": 8,
+      "psm": 4,
+      "lines": 23,
+      "words": 124,
+      "mean_confidence": 89.18,
+      "low_confidence_words": 7,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-psm-4.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-008.png"
+    },
+    {
+      "page": 8,
+      "psm": 6,
+      "lines": 23,
+      "words": 124,
+      "mean_confidence": 88.77,
+      "low_confidence_words": 9,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-psm-6.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-008.png"
+    },
+    {
+      "page": 8,
+      "psm": 11,
+      "lines": 29,
+      "words": 122,
+      "mean_confidence": 89.81,
+      "low_confidence_words": 7,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-psm-11.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-008.png"
+    },
+    {
+      "page": 9,
+      "psm": 3,
+      "lines": 24,
+      "words": 135,
+      "mean_confidence": 89.96,
+      "low_confidence_words": 8,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-009-psm-3.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-009.png"
+    },
+    {
+      "page": 9,
+      "psm": 4,
+      "lines": 24,
+      "words": 135,
+      "mean_confidence": 89.96,
+      "low_confidence_words": 8,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-009-psm-4.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-009.png"
+    },
+    {
+      "page": 9,
+      "psm": 6,
+      "lines": 24,
+      "words": 135,
+      "mean_confidence": 89.7,
+      "low_confidence_words": 7,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-009-psm-6.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-009.png"
+    },
+    {
+      "page": 9,
+      "psm": 11,
+      "lines": 28,
+      "words": 133,
+      "mean_confidence": 90.35,
+      "low_confidence_words": 7,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-009-psm-11.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-009.png"
+    },
+    {
+      "page": 10,
+      "psm": 3,
+      "lines": 23,
+      "words": 142,
+      "mean_confidence": 89.5,
+      "low_confidence_words": 7,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-psm-3.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-010.png"
+    },
+    {
+      "page": 10,
+      "psm": 4,
+      "lines": 23,
+      "words": 142,
+      "mean_confidence": 89.5,
+      "low_confidence_words": 7,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-psm-4.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-010.png"
+    },
+    {
+      "page": 10,
+      "psm": 6,
+      "lines": 23,
+      "words": 143,
+      "mean_confidence": 90.31,
+      "low_confidence_words": 5,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-psm-6.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-010.png"
+    },
+    {
+      "page": 10,
+      "psm": 11,
+      "lines": 26,
+      "words": 138,
+      "mean_confidence": 90.08,
+      "low_confidence_words": 7,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-psm-11.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-010.png"
+    }
+  ],
+  "diagnostic_images": [
+    "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-007.png",
+    "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-008.png",
+    "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-009.png",
+    "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-010.png"
+  ],
+  "status": "test_and_psm_diagnostics",
+  "warning": "OCR is not guaranteed accurate. Do not publish or correct MCQ data from this DOCX without checking the original PDF page by page. Confidence scores do not prove character accuracy; manually compare the diagnostic text against the page images."
 }
