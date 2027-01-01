@@ -194,19 +194,23 @@ def apply_pdf_verified_corrections(lines, page_no):
             ('"travels\'-c&', '"travels"-কে'),
             ("well-4a", "well-এর"),
             ("weather-4s আগে", "weather-এর আগে"),
+            ("Pil) |", "করা) |"),
             ('Friday"-44 আগে', 'Friday"-এর আগে'),
             ("wl2 preposition", "তাই preposition"),
         ],
         10: [
+            ("[স্বাস্থ্য)", "(স্বাস্থ্য)"),
             ('"works"-c&', '"works"-কে'),
             ("(কীভাবে কাজ @a?)", "(কীভাবে কাজ করে?)"),
             ("O18 adverb", "তাই adverb"),
             ("hard 42 40 adjective 8 adverb 43-8", "hard একই রূপে adjective ও adverb দুই-ই হয়"),
+            ("হয় হয়:", "হয়:"),
             ("hardly-", "hardly-এর"),
+            ("1-8 verb", "গ-তে verb"),
+            ("রোজা! রাখা", "রোজা রাখা"),
             ('"drive"-ce', '"drive"-কে'),
             ("PAC, WIZ adverb", "করছে, তাই adverb"),
             ("*-Co fast adjective", "খ-তে fast adjective"),
-            ("1-8 verb", "গ-তে verb"),
         ],
     }
     for item in lines:
@@ -218,6 +222,14 @@ def apply_pdf_verified_corrections(lines, page_no):
         for old, new in replacements.get(page_no, []):
             value = value.replace(old, new)
         item["text"] = value
+    if page_no == 8:
+        for item in lines:
+            item["text"] = item["text"].replace("নয় ৪", "নয় 8")
+    if page_no == 10:
+        for i, item in enumerate(lines[:-1]):
+            if item.get("text", "").strip() == "hardly-এর" and lines[i + 1].get("text", "").startswith("র অর্থ আলাদা"):
+                item["text"] = "hardly-এর অর্থ আলাদা: \"প্রায় না\"।"
+                lines[i + 1]["text"] = ""
     return lines
 
 
