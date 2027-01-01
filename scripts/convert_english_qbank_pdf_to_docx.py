@@ -424,23 +424,40 @@ def main():
     for idx in range(count):
         if idx:
             adaptive_doc.add_page_break()
-        adaptive_doc.add_heading(f"Source PDF page {idx + 1}", level=2)
+        page_no = idx + 1
         page_image = render_page(pdf[idx], args.dpi)
+        if page_no <= 6:
+            # Preserve cover, contents and chart pages as original images;
+            # OCR misreads dense designed tables and page-number columns.
+            image_path = DIAG_DIR / f"english-pdf-page-{page_no:03d}-docx.png"
+            page_image.save(image_path, optimize=True)
+            para = adaptive_doc.add_paragraph()
+            para.alignment = 1
+            para.add_run().add_picture(str(image_path), width=Inches(6.8))
+            adaptive_stats.append({
+                "page": page_no, "mode": "source_page_image",
+                "lines": 0, "editable_text": False,
+                "reason": "Original PDF page preserved to avoid OCR corruption."
+            })
+            continue
+        adaptive_doc.add_heading(f"Source PDF page {page_no}", level=2)
         detected_lines = apply_pdf_verified_corrections(
-            normalize_option_markers(adaptive_page_lines(page_image)), page_no=idx + 1
+            normalize_option_markers(adaptive_page_lines(page_image)), page_no=page_no
         )
         for item in detected_lines:
-            para = adaptive_doc.add_paragraph(item["text"])
-            para.paragraph_format.space_after = Pt(3)
+            if item["text"].strip():
+                para = adaptive_doc.add_paragraph(item["text"])
+                para.paragraph_format.space_after = Pt(3)
         adaptive_stats.append({
-            "page": idx + 1, "lines": len(detected_lines),
+            "page": page_no, "lines": len(detected_lines),
             "languages": {
                 "eng": sum(1 for x in detected_lines if x["language"] == "eng"),
                 "bilingual_or_detected": sum(1 for x in detected_lines if x["language"] != "eng")
             },
             "low_detection_confidence_lines": sum(
-                1 for x in detected_lines if x["selected_confidence"] is not None and x["selected_confidence"] < 60
-            )
+                1 for x in detected_lines if x["selected_confidence"] < 60
+            ),
+            "mode": "adaptive_ocr_draft", "editable_text": True
         })
     adaptive_out = OUT_DIR / f"BCS_QBank_01_English-OCR-adaptive-test-{count}-pages.docx"
     adaptive_report = OUT_DIR / f"BCS_QBank_01_English-OCR-adaptive-test-{count}-pages-report.json"
@@ -448,9 +465,9 @@ def main():
     adaptive_report.write_text(json.dumps({
         "source_pdf": PDF.as_posix(), "output_docx": adaptive_out.as_posix(),
         "pdf_total_pages": total, "pages_ocr_processed": count, "dpi": args.dpi,
-        "method": "Tesseract line-box detection; 3x enlarged line crops; compare eng and ben+eng OCR; prefer high-confidence Bengali detector text; normalize four option markers in reading order",
+        "method": "Pages 1-6 preserved as original PDF images; pages 7 onward use adaptive Bengali/English line OCR with PDF-verified corrections and option-label normalization",
         "page_stats": adaptive_stats,
-        "status": "experimental_test_only",
+        "status": "experimental_test_only_mixed_image_and_ocr",
         "warning": "This is an OCR draft, not a verified transcription. Compare every question, option, answer and explanation with the original PDF before use."
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     report = {
