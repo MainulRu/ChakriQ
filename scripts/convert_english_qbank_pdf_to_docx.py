@@ -148,7 +148,7 @@ def normalize_option_markers(lines):
     """Normalize four consecutive option markers in reading order per answer block."""
     labels = ["ক", "খ", "গ", "ঘ"]
     option_index = 0
-    marker_re = re.compile(r"(?<!\\S)([^\\s]{1,3})\\)\\s*")
+    marker_re = re.compile(r"(?<!\S)([^\s]{1,3})\)\s*")
     for item in lines:
         value = item.get("text", "")
         if re.search(r"উত্তর\\s*[:：]", value):
