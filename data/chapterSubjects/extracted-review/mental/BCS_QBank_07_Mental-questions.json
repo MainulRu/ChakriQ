@@ -7,7 +7,7 @@
   "status": "review_required",
   "expected_question_count": 235,
   "extracted_question_count": 210,
-  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.,Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null. Mental ability OCR audit follow-up: corrected record 57 answer from OCR-corrupted marker F to option গ after both OCR transcriptions and explanation confirmed Achievement. Unclear histories and diagram-dependent records remain for visual PDF review. Mental ability OCR audit follow-up: normalized four-option mappings for records 1, 7, 9, 11, 13, 14, 17, 23, 27, 29, 31, 44, 47, 167, and 168 using explicit PSM3/PSM4 option order; image-based records remain subject to PDF visual review.",
+  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.,Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null. Mental ability OCR audit follow-up: corrected record 57 answer from OCR-corrupted marker F to option গ after both OCR transcriptions and explanation confirmed Achievement. Unclear histories and diagram-dependent records remain for visual PDF review. Mental ability OCR audit follow-up: normalized four-option mappings for records 1, 7, 9, 11, 13, 14, 17, 23, 27, 29, 31, 44, 47, 167, and 168 using explicit PSM3/PSM4 option order; image-based records remain subject to PDF visual review. Restored record 19 explanation from PSM3/PSM4 page 12 OCR; arithmetic notation was normalized only where the intended calculation is explicit, and manual review remains flagged.",
   "questions": [
     {
       "question_number": 1,
@@ -486,7 +486,7 @@
         "ঘ": "39"
       },
       "answer_raw": "ক",
-      "explanation_raw": "",
+      "explanation_raw": "অক্ষরের মান = বর্ণমালায় তার ক্রম। P = 16; TAP = 20 + 1 + 16 = 37। তাই CUP = 3 + 21 + 16 = 40।",
       "question_text_raw": "যদি P= 16 এবং TAP = 37 হয় তবে CUP = কতঃ",
       "source_page": 12,
       "source_pdf": "BCS_QBank_07_Mental.pdf",
@@ -494,11 +494,12 @@
       "id": "mecr_0019",
       "validation": {
         "has_answer": true,
-        "has_explanation": false,
+        "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "explanation_recovered_from_ocr": true
       }
     },
     {
