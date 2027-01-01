@@ -47,6 +47,47 @@ def ocr_page(image, psm: int):
     text_lines = [" ".join(words) for _, words in sorted(lines.items()) if words]
     return text_lines, confidences
 
+def adaptive_page_lines(image):
+    """Detect variable-position text lines, then OCR each line in its own crop."""
+    data = pytesseract.image_to_data(
+        image, lang="ben+eng", config="--oem 1 --psm 3",
+        output_type=Output.DICT
+    )
+    grouped = {}
+    for i, raw in enumerate(data["text"]):
+        token = raw.strip()
+        if not token:
+            continue
+        key = (data["block_num"][i], data["par_num"][i], data["line_num"][i])
+        grouped.setdefault(key, []).append({
+            "text": token, "left": int(data["left"][i]),
+            "top": int(data["top"][i]), "width": int(data["width"][i]),
+            "height": int(data["height"][i]),
+            "conf": float(data["conf"][i]) if str(data["conf"][i]).replace(".", "", 1).lstrip("-").isdigit() else -1
+        })
+    result = []
+    for key, tokens in sorted(grouped.items()):
+        x0 = max(0, min(t["left"] for t in tokens) - 18)
+        y0 = max(0, min(t["top"] for t in tokens) - 12)
+        x1 = min(image.width, max(t["left"] + t["width"] for t in tokens) + 18)
+        y1 = min(image.height, max(t["top"] + t["height"] for t in tokens) + 12)
+        if x1 <= x0 or y1 <= y0:
+            continue
+        crop = image.crop((x0, y0, x1, y1))
+        detected = " ".join(t["text"] for t in tokens)
+        # Use the bilingual model when Bengali is present; otherwise use English
+        # to avoid unnecessary script confusion in English-only question lines.
+        lang = "ben+eng" if any("\\u0980" <= ch <= "\\u09ff" for ch in detected) else "eng"
+        text = pytesseract.image_to_string(
+            crop, lang=lang, config="--oem 1 --psm 7"
+        ).strip()
+        result.append({
+            "text": text or detected, "language": lang,
+            "confidence": round(statistics.mean([t["conf"] for t in tokens if t["conf"] >= 0]), 2)
+                if any(t["conf"] >= 0 for t in tokens) else None
+        })
+    return result
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=10, help="initial PDF pages; use 0 for all")
@@ -214,6 +255,49 @@ def main():
     out = OUT_DIR / f"BCS_QBank_01_English{suffix}.docx"
     report_path = OUT_DIR / f"BCS_QBank_01_English{suffix}-report.json"
     doc.save(out)
+
+    # Experimental line-adaptive DOCX: separate editable paragraphs from
+    # detected line boxes and select OCR language per line. Kept separate from
+    # the earlier draft until manually validated against source PDF pages.
+    adaptive_doc = Document()
+    adaptive_section = adaptive_doc.sections[0]
+    adaptive_section.top_margin = Inches(0.55)
+    adaptive_section.bottom_margin = Inches(0.55)
+    adaptive_section.left_margin = Inches(0.65)
+    adaptive_section.right_margin = Inches(0.65)
+    adaptive_doc.styles["Normal"].font.name = "Noto Sans Bengali"
+    adaptive_doc.styles["Normal"].font.size = Pt(10)
+    adaptive_doc.add_heading("BCS Question Bank — English (adaptive OCR experiment)", level=0)
+    adaptive_doc.add_paragraph("Experimental OCR draft. Verify every line against the original PDF; not approved for publishing.")
+    adaptive_stats = []
+    for idx in range(count):
+        if idx:
+            adaptive_doc.add_page_break()
+        adaptive_doc.add_heading(f"Source PDF page {idx + 1}", level=2)
+        page_image = render_page(pdf[idx], args.dpi)
+        detected_lines = adaptive_page_lines(page_image)
+        for item in detected_lines:
+            para = adaptive_doc.add_paragraph(item["text"])
+            para.paragraph_format.space_after = Pt(3)
+        adaptive_stats.append({
+            "page": idx + 1, "lines": len(detected_lines),
+            "languages": {lang: sum(1 for x in detected_lines if x["language"] == lang)
+                          for lang in ("eng", "ben+eng")},
+            "low_detection_confidence_lines": sum(
+                1 for x in detected_lines if x["confidence"] is not None and x["confidence"] < 60
+            )
+        })
+    adaptive_out = OUT_DIR / f"BCS_QBank_01_English-OCR-adaptive-test-{count}-pages.docx"
+    adaptive_report = OUT_DIR / f"BCS_QBank_01_English-OCR-adaptive-test-{count}-pages-report.json"
+    adaptive_doc.save(adaptive_out)
+    adaptive_report.write_text(json.dumps({
+        "source_pdf": PDF.as_posix(), "output_docx": adaptive_out.as_posix(),
+        "pdf_total_pages": total, "pages_ocr_processed": count, "dpi": args.dpi,
+        "method": "Tesseract line-box detection; per-line OCR; ben+eng for Bengali-containing lines and eng for English-only lines",
+        "page_stats": adaptive_stats,
+        "status": "experimental_test_only",
+        "warning": "This is an OCR draft, not a verified transcription. Compare every question, option, answer and explanation with the original PDF before use."
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
     report = {
         "source_pdf": PDF.as_posix(),
         "output_docx": out.as_posix(),
