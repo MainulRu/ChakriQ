@@ -132,3 +132,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# Trigger conversion workflow after workflow registration.
