@@ -48,7 +48,7 @@ def ocr_page(image, psm: int):
     return text_lines, confidences
 
 def adaptive_page_lines(image):
-    """Detect variable-position text lines, then OCR each line in its own crop."""
+    """Detect variable-position lines; OCR enlarged crops in both language modes."""
     data = pytesseract.image_to_data(
         image, lang="ben+eng", config="--oem 1 --psm 3",
         output_type=Output.DICT
@@ -65,28 +65,58 @@ def adaptive_page_lines(image):
             "height": int(data["height"][i]),
             "conf": float(data["conf"][i]) if str(data["conf"][i]).replace(".", "", 1).lstrip("-").isdigit() else -1
         })
+
+    def recognize(crop, lang):
+        # Upscale thin text lines before recognition; line crops otherwise lose
+        # Bengali vowel marks and punctuation at their original height.
+        enlarged = crop.resize((crop.width * 3, crop.height * 3))
+        cfg = "--oem 1 --psm 7"
+        text = pytesseract.image_to_string(enlarged, lang=lang, config=cfg).strip()
+        details = pytesseract.image_to_data(
+            enlarged, lang=lang, config=cfg, output_type=Output.DICT
+        )
+        scores = []
+        for raw_conf, raw_text in zip(details["conf"], details["text"]):
+            try:
+                score = float(raw_conf)
+                if raw_text.strip() and score >= 0:
+                    scores.append(score)
+            except (TypeError, ValueError):
+                pass
+        return text, (statistics.mean(scores) if scores else 0.0)
+
     result = []
     for key, tokens in sorted(grouped.items()):
-        x0 = max(0, min(t["left"] for t in tokens) - 18)
-        y0 = max(0, min(t["top"] for t in tokens) - 12)
-        x1 = min(image.width, max(t["left"] + t["width"] for t in tokens) + 18)
-        y1 = min(image.height, max(t["top"] + t["height"] for t in tokens) + 12)
+        x0 = max(0, min(t["left"] for t in tokens) - 24)
+        y0 = max(0, min(t["top"] for t in tokens) - 18)
+        x1 = min(image.width, max(t["left"] + t["width"] for t in tokens) + 24)
+        y1 = min(image.height, max(t["top"] + t["height"] for t in tokens) + 18)
         if x1 <= x0 or y1 <= y0:
             continue
         crop = image.crop((x0, y0, x1, y1))
         detected = " ".join(t["text"] for t in tokens)
-        # Use the bilingual model when Bengali is present; otherwise use English
-        # to avoid unnecessary script confusion in English-only question lines.
-        lang = "ben+eng" if any("\\u0980" <= ch <= "\\u09ff" for ch in detected) else "eng"
-        text = pytesseract.image_to_string(
-            crop, lang=lang, config="--oem 1 --psm 7"
-        ).strip()
+        english_text, english_conf = recognize(crop, "eng")
+        mixed_text, mixed_conf = recognize(crop, "ben+eng")
+        bengali_letters = len(re.findall(r"[\\u0980-\\u09FF]", mixed_text))
+        # Prefer bilingual output when it actually recovers Bengali words; for
+        # English-only lines prefer English so Bengali glyph substitutions in
+        # option markers do not contaminate the sentence.
+        if bengali_letters >= 2:
+            chosen, chosen_lang, chosen_conf = mixed_text, "ben+eng", mixed_conf
+        elif english_conf >= 55 or english_conf >= mixed_conf - 5:
+            chosen, chosen_lang, chosen_conf = english_text, "eng", english_conf
+        else:
+            chosen, chosen_lang, chosen_conf = mixed_text, "ben+eng", mixed_conf
         result.append({
-            "text": text or detected, "language": lang,
-            "confidence": round(statistics.mean([t["conf"] for t in tokens if t["conf"] >= 0]), 2)
-                if any(t["conf"] >= 0 for t in tokens) else None
+            "text": chosen or detected, "language": chosen_lang,
+            "english_alternative": english_text, "bilingual_alternative": mixed_text,
+            "selected_confidence": round(chosen_conf, 2),
+            "english_confidence": round(english_conf, 2),
+            "bilingual_confidence": round(mixed_conf, 2),
+            "bbox": [x0, y0, x1, y1]
         })
     return result
+
 
 def main():
     parser = argparse.ArgumentParser()
