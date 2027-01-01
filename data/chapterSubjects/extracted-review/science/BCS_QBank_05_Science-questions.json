@@ -7,7 +7,7 @@
   "status": "review_required",
   "expected_question_count": 532,
   "extracted_question_count": 523,
-  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id. Further science OCR cross-check: restored 8 exam-history labels from explicit PSM3/PSM4 page headings (records 27,61,124,125,297,346,511,512); normalized trailing OCR commas in 4 answer labels. Ambiguous headers and unresolved OCR fields remain flagged for manual PDF review.",
+  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id. Further science OCR cross-check: restored 8 exam-history labels from explicit PSM3/PSM4 page headings (records 27,61,124,125,297,346,511,512); normalized trailing OCR commas in 4 answer labels. Ambiguous headers and unresolved OCR fields remain flagged for manual PDF review. Science OCR audit follow-up: restored four-option labels/text for records 7, 65, 374, 435, and 456 by aligning PSM3/PSM4 OCR option rows; retained manual-review flags where OCR glyphs or source alignment remain imperfect.",
   "questions": [
     {
       "question_number": 1,
@@ -166,7 +166,9 @@
       "question_and_options_raw": "9. Rubber is notable for its-\n\nক) lightness         খ) heaviness\n1) elasticity        x) viscosity",
       "options_detected": {
         "ক": "lightness",
-        "খ": "heaviness 1) elasticity x) viscosity"
+        "খ": "heaviness",
+        "গ": "elasticity",
+        "ঘ": "viscosity"
       },
       "answer_raw": "গ",
       "explanation_raw": "রাবারকে টানলে সহজেই লম্বা হয় এবং ছেড়ে দিলে আগের অবস্থায় ফিরে\nআসে | বল সরিয়ে নিলে আগের আকার ফিরে পাওয়ার এই ধর্মই\nস্থিতিস্থাপকতা (elasticity) | সাধারণ ব্যবহারে রাবার এ ধর্মের জন্যই\nপরিচিত।",
@@ -178,9 +180,10 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 2,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -1618,7 +1621,8 @@
       "options_detected": {
         "ক": "২৮০ m/s",
         "খ": "০",
-        "গ": "৩৩২ m/s বঘ) ১১২০ m/s"
+        "গ": "৩৩২ m/s",
+        "ঘ": "১১২০ m/s"
       },
       "answer_raw": "খ",
       "explanation_raw": "শব্দ যান্ত্রিক তরঙ্গ; এটি চলার জন্য কঠিন, তরল বা বায়বীয় কোনো জড়\nমাধ্যম দরকার। শূন্য মাধ্যমে শব্দ চলতে পারে না, তাই সেখানে শব্দের বেগ\n\nশুন্য।",
@@ -1630,9 +1634,10 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -9347,7 +9352,8 @@
       "options_detected": {
         "ক": "Extended Program on immunization",
         "খ": "Expanded program on immunization",
-        "গ": "Essential polio immunization x) Extended pediatric immunization"
+        "গ": "Essential polio immunization",
+        "ঘ": "Extended pediatric immunization"
       },
       "answer_raw": "খ",
       "explanation_raw": "মচা-এর পূর্ণরপ Expanded Program on Immunization\n(সম্প্রসারিত টিকাদান কর্মসূচি)। বিশ্ব স্বাস্থ্য সংস্থা ১৯৭৪ সালে এটি চালু\nকরে; বাংলাদেশে শুরু হয় ১৯৭৯ সালের ৭ এপ্রিল।",
@@ -9359,9 +9365,10 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -10872,7 +10879,8 @@
       "exam_history_raw": "১৮তম বিসিএস",
       "question_and_options_raw": "৪৩৭. সুর্য থেকে পৃথিবীতে আলো আসতে কতক্ষণ সময় লাগেঃ\nক) ৮.৩২ মিনিট         2) ৯.১২ মিনিট\nগ) ৭.৯৬ মিনিট       ঘ) ১০.৫৬ মিনিট",
       "options_detected": {
-        "ক": "৮.৩২ মিনিট 2) ৯.১২ মিনিট",
+        "ক": "৮.৩২ মিনিট",
+        "খ": "৯.১২ মিনিট",
         "গ": "৭.৯৬ মিনিট",
         "ঘ": "১০.৫৬ মিনিট"
       },
@@ -10886,9 +10894,10 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -11396,9 +11405,10 @@
       "exam_history_raw": "৩৫তম বিসিএস",
       "question_and_options_raw": "৪৫৮. কীসের আ্বোতে নদীখাত গভীর হয়ঃ\nবক) সমুদ্রক্োত\nখ) নদীক্োত\nগ) বানের আ্োত\nঘ) জোয়ার-ভাটার CaS",
       "options_detected": {
-        "খ": "নদীক্োত",
-        "গ": "বানের আ্োত",
-        "ঘ": "জোয়ার-ভাটার CaS"
+        "ক": "সমুদ্রস্রোত",
+        "খ": "নদীস্রোত",
+        "গ": "বানের স্রোত",
+        "ঘ": "জোয়ার-ভাটার স্রোত"
       },
       "answer_raw": "ঘ",
       "explanation_raw": "ঢোকে ও বেরিয়ে যায়। এ ক্রোত নদীখাতের পলি ও আবর্জনা সরিয়ে নেয়,\nফলে নদীখাত গভীর থাকে।",
@@ -11410,9 +11420,10 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
