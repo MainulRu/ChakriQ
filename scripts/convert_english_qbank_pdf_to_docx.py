@@ -315,7 +315,7 @@ def main():
             "languages": {lang: sum(1 for x in detected_lines if x["language"] == lang)
                           for lang in ("eng", "ben+eng")},
             "low_detection_confidence_lines": sum(
-                1 for x in detected_lines if x["confidence"] is not None and x["confidence"] < 60
+                1 for x in detected_lines if x["selected_confidence"] is not None and x["selected_confidence"] < 60
             )
         })
     adaptive_out = OUT_DIR / f"BCS_QBank_01_English-OCR-adaptive-test-{count}-pages.docx"
