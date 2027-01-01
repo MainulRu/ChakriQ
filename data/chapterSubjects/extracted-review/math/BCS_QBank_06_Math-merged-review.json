@@ -34,7 +34,17 @@
       "records_missing_explanation": 65,
       "status": "review_required"
     },
-    "original_pdf_verified_in_this_merge": false
+    "original_pdf_verified_in_this_merge": false,
+    "unmatched_ocr_records": 4,
+    "candidate_target_collisions": [
+      {
+        "base_id": "১৬৩",
+        "candidate_count": 2
+      }
+    ],
+    "answer_disagreements": 1,
+    "confirmed_matches": 0,
+    "note": "All five high-similarity pairs remain unconfirmed candidate links. They must not be treated as deduplication, exam-history updates, or verified matches until checked against the original PDF."
   },
   "questions": [
     {
@@ -8512,7 +8522,8 @@
       "base_answer": "(গ)",
       "base_explanation": "$72 = 2^3 \\times 3^2$। ভাজক সংখ্যা = $(3 + 1)(2 + 1) = 4 \\times 3 = 12$টি।",
       "ocr_explanation_raw": "৭২-_- ২৮২৮২৯৮৩৯৮৩ ল ২৩৯৮ ৩২\nভাজক সংখ্যা = (৩ + ১) x (২+ ১) 5৪ % ৩ ১২টি\nভাজকগুলো: ১, ২, ৩, ৪, ৬, ৮, ৯, ১২, Sb, ২৪, ৩৬, ৭২",
-      "answer_agrees": false
+      "answer_agrees": false,
+      "match_status": "unverified_candidate_only"
     },
     {
       "ocr_id": "macr_0038",
@@ -8542,7 +8553,8 @@
       "base_answer": "(খ)",
       "base_explanation": "অপর সংখ্যা = (গ.সা.গু × ল.সা.গু) ÷ একটি সংখ্যা = $(11 \\times 7700) / 275 = 308$।",
       "ocr_explanation_raw": "আমরা জানি,\n\nদুটি সংখ্যার গুণফল = ল.সা.গু. x গ.সা.গু.\nবা, 275 x অপর সংখ্যা = 7700 x 11\neur — 7700 x 11\nবা, অপর সংখ্যা        25\n\"* অপর সংখ্যা = 308\n\nশর্টকাট: দুটি সংখ্যার গুণফল = ল.সা.গু. x গ.সা.গু.; এই একটি সুত্রেই এ\nধরনের সব প্রশ্ন হয়",
-      "answer_agrees": true
+      "answer_agrees": true,
+      "match_status": "unverified_candidate_only"
     },
     {
       "ocr_id": "macr_0154",
@@ -8572,7 +8584,8 @@
       "base_answer": "(গ)",
       "base_explanation": "গড় = (প্রথম পদ + শেষ পদ) / ২ = (১ + ৪৯) / ২ = ৫০ / ২ = ২৫।",
       "ocr_explanation_raw": "ক্রমিক সংখ্যার গড় = প্রথম সংখ্যা + শেষ সংখ্যা\n২ ২৪52\n= o+ 8a\nহ\naS.\nহ\naXe\n\nশর্টকাট: ১ থেকে ? পর্যন্ত সংখ্যার গড় = 1 | এখানে ৪৯১ লে",
-      "answer_agrees": true
+      "answer_agrees": true,
+      "match_status": "unverified_candidate_only"
     },
     {
       "ocr_id": "macr_0157",
@@ -8602,7 +8615,8 @@
       "base_answer": "(খ)",
       "base_explanation": "সময় = $(১২ \\times ২০) / (২০ - ১২) = ২৪০ / ৮ = ৩০$ দিন।",
       "ocr_explanation_raw": "ক ও খ একত্রে ১দিনে করে নু অংশ\nক একা ১ দিনে করে বু অংশ\n\nখ একা ১ দিনে করে = 2 - =\n\n১২. ২০\n\n= (৩\n\n৬০\n2৮8\n\n৬০\nজা\n\n৩০\n.. খ একা কাজটি করবে ৩০ দিনে\n\nশর্টকাট: দুজনে a দিনে এবং একজন একা b দিনে করলে অন্যজন একা\n\nকরে 2%) দিনে। এখানে ১২৮২০. -৩০ দিন\nb-a         20 -5&",
-      "answer_agrees": true
+      "answer_agrees": true,
+      "match_status": "unverified_candidate_only"
     },
     {
       "ocr_id": "macr_0161",
@@ -8631,7 +8645,8 @@
       "base_answer": "(খ)",
       "base_explanation": "সময় = $(১২ \\times ২০) / (২০ - ১২) = ২৪০ / ৮ = ৩০$ দিন।",
       "ocr_explanation_raw": "",
-      "answer_agrees": true
+      "answer_agrees": true,
+      "match_status": "unverified_candidate_only"
     }
   ],
   "ocr_match_index": [
@@ -15287,7 +15302,9 @@
   "blockers": [
     "Original PDF pages have not been visually verified; OCR is not an authoritative source.",
     "The OCR extraction reports missing question text, incomplete options and explanations, and missing exam-history data.",
-    "At least one high-similarity candidate has an answer-label disagreement; candidate matching is not sufficient for automatic merging.",
+    "One high-similarity candidate has an answer-label disagreement.",
+    "Two OCR records point to the same canonical question ID ১৬৩; this collision requires manual PDF review and may represent separate exam occurrences or a bad match.",
+    "Four OCR records have no meaningful candidate match.",
     "This review object is not the runtime questions.json array and must not be published to the app."
   ]
 }
