@@ -2452,7 +2452,8 @@
       "question_and_options_raw": "১০১. কোন আসল 3 বছরে মুনাফা-আসলে 5500 টাকা হয়। মুনাফা\n\nআসলের 7 অংশ হলে মুনাফার হার কত?\n\nক) 10%                     খ) 12.5%\n\nst) 15%                     ঘ) 12%",
       "options_detected": {
         "ক": "10%",
-        "খ": "12.5% st) 15%",
+        "খ": "12.5%",
+        "গ": "15%",
         "ঘ": "12%"
       },
       "answer_raw": "খ",
@@ -2465,10 +2466,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true
-      }
+      },
+      "review_notes": "অপশনগুলো PSM3 ও PSM4 OCR মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 99,
@@ -2476,7 +2478,8 @@
       "question_and_options_raw": "১০২. 10% মুনাফায় 3000 টাকা এবং 8% মুনাফায় 2000 টাকা\n\nমুনাফা পাওয়া ACA?\nক) 9%              খ) 9.2%\n1) 8%                   ঘ) 8.2%",
       "options_detected": {
         "ক": "9%",
-        "খ": "9.2% 1) 8%",
+        "খ": "9.2%",
+        "গ": "8%",
         "ঘ": "8.2%"
       },
       "answer_raw": "খ",
@@ -2489,10 +2492,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": true
+      },
+      "review_notes": "অপশনগুলো PSM3 ও PSM4 OCR মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 100,
@@ -2854,9 +2858,10 @@
       "exam_history_raw": "২৭তম বিসিএস",
       "question_and_options_raw": "২থ্তম বিসিএস\n\n১১৭. ৪ টাকায় ৫টি করে কিনে ৫ টাকায় ৪টি করে বিক্রয় করলে\n\nশতকরা কত লাভ হবেঃ\n\nক) ৪৫%            2) ৪৮.৫০%\nগ) ৫২.৭৫০%         ঘ) &৬.২৫০৫\n\n= &৬.২৫ টাকা\n. লাভ &৬.২৫০%\n\nঅনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ",
       "options_detected": {
-        "ক": "৪৫% 2) ৪৮.৫০%",
+        "ক": "৪৫%",
+        "খ": "৪৮.৫০%",
         "গ": "৫২.৭৫০%",
-        "ঘ": "&৬.২৫০৫ = &৬.২৫ টাকা . লাভ &৬.২৫০% অনন্য একাডেমি * বিসিএস প্রশ্নব্যাংক - নভে. ২০২৬ সংস্করণ"
+        "ঘ": "৫৬.২৫%"
       },
       "answer_raw": "ঘ",
       "explanation_raw": "",
@@ -2868,11 +2873,12 @@
       "validation": {
         "has_answer": true,
         "has_explanation": false,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false,
+        "psm3_psm4_match": true,
         "review_notes": "PSM4 OCR page 89-এ ১১৭ নম্বর প্রশ্নের আগে ২৭তম বিসিএস স্পষ্টভাবে আছে; PSM3-এ একই প্রশ্নের অবস্থান মেলে।"
-      }
+      },
+      "review_notes": "অপশনগুলো PSM3 ও PSM4 OCR মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 115,
@@ -2979,7 +2985,8 @@
       "exam_history_raw": "১৮তম বিসিএস",
       "question_and_options_raw": "১২২. ৩৬০০ টাকা করে দুটি চেয়ার বিক্রয় কর! হয়েছে। একটি 20%\nলাভে এবং অন্যটি ২০% লোকসানে বিক্রয় করা হয়েছে | সব\nমিলিয়ে কত লোকসান হয়েছেঃ\nক) লাভ-লোকসান কিছু হয়নি\n2) ৯০০ টাকা\nগ) ৩০০ টাকা\nঘ) ৬০০ টাকা",
       "options_detected": {
-        "ক": "লাভ-লোকসান কিছু হয়নি 2) ৯০০ টাকা",
+        "ক": "লাভ-লোকসান কিছু হয়নি",
+        "খ": "৯০০ টাকা",
         "গ": "৩০০ টাকা",
         "ঘ": "৬০০ টাকা"
       },
@@ -2993,10 +3000,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
-      }
+        "psm3_psm4_match": true
+      },
+      "review_notes": "অপশনগুলো PSM3 ও PSM4 OCR মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 120,
@@ -3658,7 +3666,8 @@
       "exam_history_raw": "৩৫তম বিসিএস",
       "question_and_options_raw": "১৪৯. 100 জন শিক্ষার্থীর পরিসংখ্যানে গড় নম্বর 70 | এদের মধ্যে 60\nক) 55.5            2) 60.5\nগ) 65.5           ঘ) 62.5",
       "options_detected": {
-        "ক": "55.5 2) 60.5",
+        "ক": "55.5",
+        "খ": "60.5",
         "গ": "65.5",
         "ঘ": "62.5"
       },
@@ -3672,11 +3681,12 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
         "source_page_verified": true
-      }
+      },
+      "review_notes": "অপশনগুলো PSM3 ও PSM4 OCR মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 147,
