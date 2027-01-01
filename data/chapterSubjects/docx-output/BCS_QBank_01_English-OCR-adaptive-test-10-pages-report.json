@@ -10,8 +10,8 @@
       "page": 1,
       "lines": 10,
       "languages": {
-        "eng": 2,
-        "ben+eng": 8
+        "eng": 1,
+        "ben+eng": 5
       },
       "low_detection_confidence_lines": 2
     },
@@ -19,8 +19,8 @@
       "page": 2,
       "lines": 57,
       "languages": {
-        "eng": 13,
-        "ben+eng": 44
+        "eng": 7,
+        "ben+eng": 20
       },
       "low_detection_confidence_lines": 9
     },
@@ -28,8 +28,8 @@
       "page": 3,
       "lines": 25,
       "languages": {
-        "eng": 4,
-        "ben+eng": 21
+        "eng": 0,
+        "ben+eng": 9
       },
       "low_detection_confidence_lines": 0
     },
@@ -37,8 +37,8 @@
       "page": 4,
       "lines": 24,
       "languages": {
-        "eng": 6,
-        "ben+eng": 18
+        "eng": 3,
+        "ben+eng": 6
       },
       "low_detection_confidence_lines": 0
     },
@@ -46,8 +46,8 @@
       "page": 5,
       "lines": 24,
       "languages": {
-        "eng": 7,
-        "ben+eng": 17
+        "eng": 6,
+        "ben+eng": 14
       },
       "low_detection_confidence_lines": 5
     },
@@ -55,8 +55,8 @@
       "page": 6,
       "lines": 19,
       "languages": {
-        "eng": 2,
-        "ben+eng": 17
+        "eng": 1,
+        "ben+eng": 5
       },
       "low_detection_confidence_lines": 1
     },
@@ -65,25 +65,25 @@
       "lines": 20,
       "languages": {
         "eng": 4,
-        "ben+eng": 16
+        "ben+eng": 4
       },
-      "low_detection_confidence_lines": 3
+      "low_detection_confidence_lines": 2
     },
     {
       "page": 8,
       "lines": 23,
       "languages": {
-        "eng": 10,
-        "ben+eng": 13
+        "eng": 5,
+        "ben+eng": 4
       },
-      "low_detection_confidence_lines": 3
+      "low_detection_confidence_lines": 2
     },
     {
       "page": 9,
       "lines": 24,
       "languages": {
-        "eng": 8,
-        "ben+eng": 16
+        "eng": 6,
+        "ben+eng": 2
       },
       "low_detection_confidence_lines": 2
     },
@@ -91,8 +91,8 @@
       "page": 10,
       "lines": 23,
       "languages": {
-        "eng": 7,
-        "ben+eng": 16
+        "eng": 4,
+        "ben+eng": 3
       },
       "low_detection_confidence_lines": 3
     }
