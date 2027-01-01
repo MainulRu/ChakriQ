@@ -1,0 +1,2401 @@
+{
+  "source_pdf": "data/chapterSubjects/pdf-input/BCS_QBank_01_English.pdf",
+  "output_docx": "data/chapterSubjects/docx-output/BCS_QBank_01_English.docx",
+  "pdf_pages": 478,
+  "text_layer_pages": 478,
+  "ocr_pages": 0,
+  "estimated_words": 72523,
+  "page_methods": [
+    {
+      "page": 1,
+      "method": "pdf_text_layer",
+      "words": 57
+    },
+    {
+      "page": 2,
+      "method": "pdf_text_layer",
+      "words": 179
+    },
+    {
+      "page": 3,
+      "method": "pdf_text_layer",
+      "words": 178
+    },
+    {
+      "page": 4,
+      "method": "pdf_text_layer",
+      "words": 173
+    },
+    {
+      "page": 5,
+      "method": "pdf_text_layer",
+      "words": 184
+    },
+    {
+      "page": 6,
+      "method": "pdf_text_layer",
+      "words": 80
+    },
+    {
+      "page": 7,
+      "method": "pdf_text_layer",
+      "words": 136
+    },
+    {
+      "page": 8,
+      "method": "pdf_text_layer",
+      "words": 157
+    },
+    {
+      "page": 9,
+      "method": "pdf_text_layer",
+      "words": 175
+    },
+    {
+      "page": 10,
+      "method": "pdf_text_layer",
+      "words": 187
+    },
+    {
+      "page": 11,
+      "method": "pdf_text_layer",
+      "words": 144
+    },
+    {
+      "page": 12,
+      "method": "pdf_text_layer",
+      "words": 192
+    },
+    {
+      "page": 13,
+      "method": "pdf_text_layer",
+      "words": 143
+    },
+    {
+      "page": 14,
+      "method": "pdf_text_layer",
+      "words": 180
+    },
+    {
+      "page": 15,
+      "method": "pdf_text_layer",
+      "words": 145
+    },
+    {
+      "page": 16,
+      "method": "pdf_text_layer",
+      "words": 166
+    },
+    {
+      "page": 17,
+      "method": "pdf_text_layer",
+      "words": 181
+    },
+    {
+      "page": 18,
+      "method": "pdf_text_layer",
+      "words": 148
+    },
+    {
+      "page": 19,
+      "method": "pdf_text_layer",
+      "words": 135
+    },
+    {
+      "page": 20,
+      "method": "pdf_text_layer",
+      "words": 131
+    },
+    {
+      "page": 21,
+      "method": "pdf_text_layer",
+      "words": 135
+    },
+    {
+      "page": 22,
+      "method": "pdf_text_layer",
+      "words": 127
+    },
+    {
+      "page": 23,
+      "method": "pdf_text_layer",
+      "words": 152
+    },
+    {
+      "page": 24,
+      "method": "pdf_text_layer",
+      "words": 145
+    },
+    {
+      "page": 25,
+      "method": "pdf_text_layer",
+      "words": 164
+    },
+    {
+      "page": 26,
+      "method": "pdf_text_layer",
+      "words": 139
+    },
+    {
+      "page": 27,
+      "method": "pdf_text_layer",
+      "words": 177
+    },
+    {
+      "page": 28,
+      "method": "pdf_text_layer",
+      "words": 193
+    },
+    {
+      "page": 29,
+      "method": "pdf_text_layer",
+      "words": 165
+    },
+    {
+      "page": 30,
+      "method": "pdf_text_layer",
+      "words": 159
+    },
+    {
+      "page": 31,
+      "method": "pdf_text_layer",
+      "words": 147
+    },
+    {
+      "page": 32,
+      "method": "pdf_text_layer",
+      "words": 147
+    },
+    {
+      "page": 33,
+      "method": "pdf_text_layer",
+      "words": 145
+    },
+    {
+      "page": 34,
+      "method": "pdf_text_layer",
+      "words": 135
+    },
+    {
+      "page": 35,
+      "method": "pdf_text_layer",
+      "words": 151
+    },
+    {
+      "page": 36,
+      "method": "pdf_text_layer",
+      "words": 133
+    },
+    {
+      "page": 37,
+      "method": "pdf_text_layer",
+      "words": 191
+    },
+    {
+      "page": 38,
+      "method": "pdf_text_layer",
+      "words": 174
+    },
+    {
+      "page": 39,
+      "method": "pdf_text_layer",
+      "words": 164
+    },
+    {
+      "page": 40,
+      "method": "pdf_text_layer",
+      "words": 142
+    },
+    {
+      "page": 41,
+      "method": "pdf_text_layer",
+      "words": 150
+    },
+    {
+      "page": 42,
+      "method": "pdf_text_layer",
+      "words": 157
+    },
+    {
+      "page": 43,
+      "method": "pdf_text_layer",
+      "words": 190
+    },
+    {
+      "page": 44,
+      "method": "pdf_text_layer",
+      "words": 190
+    },
+    {
+      "page": 45,
+      "method": "pdf_text_layer",
+      "words": 140
+    },
+    {
+      "page": 46,
+      "method": "pdf_text_layer",
+      "words": 167
+    },
+    {
+      "page": 47,
+      "method": "pdf_text_layer",
+      "words": 153
+    },
+    {
+      "page": 48,
+      "method": "pdf_text_layer",
+      "words": 177
+    },
+    {
+      "page": 49,
+      "method": "pdf_text_layer",
+      "words": 156
+    },
+    {
+      "page": 50,
+      "method": "pdf_text_layer",
+      "words": 160
+    },
+    {
+      "page": 51,
+      "method": "pdf_text_layer",
+      "words": 170
+    },
+    {
+      "page": 52,
+      "method": "pdf_text_layer",
+      "words": 164
+    },
+    {
+      "page": 53,
+      "method": "pdf_text_layer",
+      "words": 176
+    },
+    {
+      "page": 54,
+      "method": "pdf_text_layer",
+      "words": 197
+    },
+    {
+      "page": 55,
+      "method": "pdf_text_layer",
+      "words": 172
+    },
+    {
+      "page": 56,
+      "method": "pdf_text_layer",
+      "words": 205
+    },
+    {
+      "page": 57,
+      "method": "pdf_text_layer",
+      "words": 151
+    },
+    {
+      "page": 58,
+      "method": "pdf_text_layer",
+      "words": 158
+    },
+    {
+      "page": 59,
+      "method": "pdf_text_layer",
+      "words": 180
+    },
+    {
+      "page": 60,
+      "method": "pdf_text_layer",
+      "words": 148
+    },
+    {
+      "page": 61,
+      "method": "pdf_text_layer",
+      "words": 139
+    },
+    {
+      "page": 62,
+      "method": "pdf_text_layer",
+      "words": 155
+    },
+    {
+      "page": 63,
+      "method": "pdf_text_layer",
+      "words": 173
+    },
+    {
+      "page": 64,
+      "method": "pdf_text_layer",
+      "words": 129
+    },
+    {
+      "page": 65,
+      "method": "pdf_text_layer",
+      "words": 181
+    },
+    {
+      "page": 66,
+      "method": "pdf_text_layer",
+      "words": 130
+    },
+    {
+      "page": 67,
+      "method": "pdf_text_layer",
+      "words": 138
+    },
+    {
+      "page": 68,
+      "method": "pdf_text_layer",
+      "words": 130
+    },
+    {
+      "page": 69,
+      "method": "pdf_text_layer",
+      "words": 186
+    },
+    {
+      "page": 70,
+      "method": "pdf_text_layer",
+      "words": 103
+    },
+    {
+      "page": 71,
+      "method": "pdf_text_layer",
+      "words": 176
+    },
+    {
+      "page": 72,
+      "method": "pdf_text_layer",
+      "words": 173
+    },
+    {
+      "page": 73,
+      "method": "pdf_text_layer",
+      "words": 162
+    },
+    {
+      "page": 74,
+      "method": "pdf_text_layer",
+      "words": 126
+    },
+    {
+      "page": 75,
+      "method": "pdf_text_layer",
+      "words": 130
+    },
+    {
+      "page": 76,
+      "method": "pdf_text_layer",
+      "words": 170
+    },
+    {
+      "page": 77,
+      "method": "pdf_text_layer",
+      "words": 191
+    },
+    {
+      "page": 78,
+      "method": "pdf_text_layer",
+      "words": 186
+    },
+    {
+      "page": 79,
+      "method": "pdf_text_layer",
+      "words": 169
+    },
+    {
+      "page": 80,
+      "method": "pdf_text_layer",
+      "words": 104
+    },
+    {
+      "page": 81,
+      "method": "pdf_text_layer",
+      "words": 158
+    },
+    {
+      "page": 82,
+      "method": "pdf_text_layer",
+      "words": 129
+    },
+    {
+      "page": 83,
+      "method": "pdf_text_layer",
+      "words": 130
+    },
+    {
+      "page": 84,
+      "method": "pdf_text_layer",
+      "words": 150
+    },
+    {
+      "page": 85,
+      "method": "pdf_text_layer",
+      "words": 164
+    },
+    {
+      "page": 86,
+      "method": "pdf_text_layer",
+      "words": 161
+    },
+    {
+      "page": 87,
+      "method": "pdf_text_layer",
+      "words": 123
+    },
+    {
+      "page": 88,
+      "method": "pdf_text_layer",
+      "words": 197
+    },
+    {
+      "page": 89,
+      "method": "pdf_text_layer",
+      "words": 187
+    },
+    {
+      "page": 90,
+      "method": "pdf_text_layer",
+      "words": 173
+    },
+    {
+      "page": 91,
+      "method": "pdf_text_layer",
+      "words": 165
+    },
+    {
+      "page": 92,
+      "method": "pdf_text_layer",
+      "words": 158
+    },
+    {
+      "page": 93,
+      "method": "pdf_text_layer",
+      "words": 142
+    },
+    {
+      "page": 94,
+      "method": "pdf_text_layer",
+      "words": 83
+    },
+    {
+      "page": 95,
+      "method": "pdf_text_layer",
+      "words": 89
+    },
+    {
+      "page": 96,
+      "method": "pdf_text_layer",
+      "words": 80
+    },
+    {
+      "page": 97,
+      "method": "pdf_text_layer",
+      "words": 178
+    },
+    {
+      "page": 98,
+      "method": "pdf_text_layer",
+      "words": 171
+    },
+    {
+      "page": 99,
+      "method": "pdf_text_layer",
+      "words": 181
+    },
+    {
+      "page": 100,
+      "method": "pdf_text_layer",
+      "words": 186
+    },
+    {
+      "page": 101,
+      "method": "pdf_text_layer",
+      "words": 141
+    },
+    {
+      "page": 102,
+      "method": "pdf_text_layer",
+      "words": 145
+    },
+    {
+      "page": 103,
+      "method": "pdf_text_layer",
+      "words": 201
+    },
+    {
+      "page": 104,
+      "method": "pdf_text_layer",
+      "words": 187
+    },
+    {
+      "page": 105,
+      "method": "pdf_text_layer",
+      "words": 150
+    },
+    {
+      "page": 106,
+      "method": "pdf_text_layer",
+      "words": 190
+    },
+    {
+      "page": 107,
+      "method": "pdf_text_layer",
+      "words": 157
+    },
+    {
+      "page": 108,
+      "method": "pdf_text_layer",
+      "words": 138
+    },
+    {
+      "page": 109,
+      "method": "pdf_text_layer",
+      "words": 157
+    },
+    {
+      "page": 110,
+      "method": "pdf_text_layer",
+      "words": 189
+    },
+    {
+      "page": 111,
+      "method": "pdf_text_layer",
+      "words": 138
+    },
+    {
+      "page": 112,
+      "method": "pdf_text_layer",
+      "words": 154
+    },
+    {
+      "page": 113,
+      "method": "pdf_text_layer",
+      "words": 115
+    },
+    {
+      "page": 114,
+      "method": "pdf_text_layer",
+      "words": 182
+    },
+    {
+      "page": 115,
+      "method": "pdf_text_layer",
+      "words": 178
+    },
+    {
+      "page": 116,
+      "method": "pdf_text_layer",
+      "words": 182
+    },
+    {
+      "page": 117,
+      "method": "pdf_text_layer",
+      "words": 147
+    },
+    {
+      "page": 118,
+      "method": "pdf_text_layer",
+      "words": 171
+    },
+    {
+      "page": 119,
+      "method": "pdf_text_layer",
+      "words": 182
+    },
+    {
+      "page": 120,
+      "method": "pdf_text_layer",
+      "words": 157
+    },
+    {
+      "page": 121,
+      "method": "pdf_text_layer",
+      "words": 94
+    },
+    {
+      "page": 122,
+      "method": "pdf_text_layer",
+      "words": 183
+    },
+    {
+      "page": 123,
+      "method": "pdf_text_layer",
+      "words": 171
+    },
+    {
+      "page": 124,
+      "method": "pdf_text_layer",
+      "words": 191
+    },
+    {
+      "page": 125,
+      "method": "pdf_text_layer",
+      "words": 187
+    },
+    {
+      "page": 126,
+      "method": "pdf_text_layer",
+      "words": 176
+    },
+    {
+      "page": 127,
+      "method": "pdf_text_layer",
+      "words": 167
+    },
+    {
+      "page": 128,
+      "method": "pdf_text_layer",
+      "words": 173
+    },
+    {
+      "page": 129,
+      "method": "pdf_text_layer",
+      "words": 229
+    },
+    {
+      "page": 130,
+      "method": "pdf_text_layer",
+      "words": 183
+    },
+    {
+      "page": 131,
+      "method": "pdf_text_layer",
+      "words": 121
+    },
+    {
+      "page": 132,
+      "method": "pdf_text_layer",
+      "words": 191
+    },
+    {
+      "page": 133,
+      "method": "pdf_text_layer",
+      "words": 194
+    },
+    {
+      "page": 134,
+      "method": "pdf_text_layer",
+      "words": 188
+    },
+    {
+      "page": 135,
+      "method": "pdf_text_layer",
+      "words": 188
+    },
+    {
+      "page": 136,
+      "method": "pdf_text_layer",
+      "words": 142
+    },
+    {
+      "page": 137,
+      "method": "pdf_text_layer",
+      "words": 211
+    },
+    {
+      "page": 138,
+      "method": "pdf_text_layer",
+      "words": 127
+    },
+    {
+      "page": 139,
+      "method": "pdf_text_layer",
+      "words": 144
+    },
+    {
+      "page": 140,
+      "method": "pdf_text_layer",
+      "words": 143
+    },
+    {
+      "page": 141,
+      "method": "pdf_text_layer",
+      "words": 117
+    },
+    {
+      "page": 142,
+      "method": "pdf_text_layer",
+      "words": 146
+    },
+    {
+      "page": 143,
+      "method": "pdf_text_layer",
+      "words": 110
+    },
+    {
+      "page": 144,
+      "method": "pdf_text_layer",
+      "words": 190
+    },
+    {
+      "page": 145,
+      "method": "pdf_text_layer",
+      "words": 164
+    },
+    {
+      "page": 146,
+      "method": "pdf_text_layer",
+      "words": 98
+    },
+    {
+      "page": 147,
+      "method": "pdf_text_layer",
+      "words": 159
+    },
+    {
+      "page": 148,
+      "method": "pdf_text_layer",
+      "words": 199
+    },
+    {
+      "page": 149,
+      "method": "pdf_text_layer",
+      "words": 163
+    },
+    {
+      "page": 150,
+      "method": "pdf_text_layer",
+      "words": 121
+    },
+    {
+      "page": 151,
+      "method": "pdf_text_layer",
+      "words": 137
+    },
+    {
+      "page": 152,
+      "method": "pdf_text_layer",
+      "words": 162
+    },
+    {
+      "page": 153,
+      "method": "pdf_text_layer",
+      "words": 168
+    },
+    {
+      "page": 154,
+      "method": "pdf_text_layer",
+      "words": 143
+    },
+    {
+      "page": 155,
+      "method": "pdf_text_layer",
+      "words": 194
+    },
+    {
+      "page": 156,
+      "method": "pdf_text_layer",
+      "words": 139
+    },
+    {
+      "page": 157,
+      "method": "pdf_text_layer",
+      "words": 139
+    },
+    {
+      "page": 158,
+      "method": "pdf_text_layer",
+      "words": 135
+    },
+    {
+      "page": 159,
+      "method": "pdf_text_layer",
+      "words": 145
+    },
+    {
+      "page": 160,
+      "method": "pdf_text_layer",
+      "words": 179
+    },
+    {
+      "page": 161,
+      "method": "pdf_text_layer",
+      "words": 143
+    },
+    {
+      "page": 162,
+      "method": "pdf_text_layer",
+      "words": 139
+    },
+    {
+      "page": 163,
+      "method": "pdf_text_layer",
+      "words": 107
+    },
+    {
+      "page": 164,
+      "method": "pdf_text_layer",
+      "words": 218
+    },
+    {
+      "page": 165,
+      "method": "pdf_text_layer",
+      "words": 147
+    },
+    {
+      "page": 166,
+      "method": "pdf_text_layer",
+      "words": 149
+    },
+    {
+      "page": 167,
+      "method": "pdf_text_layer",
+      "words": 139
+    },
+    {
+      "page": 168,
+      "method": "pdf_text_layer",
+      "words": 141
+    },
+    {
+      "page": 169,
+      "method": "pdf_text_layer",
+      "words": 154
+    },
+    {
+      "page": 170,
+      "method": "pdf_text_layer",
+      "words": 171
+    },
+    {
+      "page": 171,
+      "method": "pdf_text_layer",
+      "words": 163
+    },
+    {
+      "page": 172,
+      "method": "pdf_text_layer",
+      "words": 158
+    },
+    {
+      "page": 173,
+      "method": "pdf_text_layer",
+      "words": 204
+    },
+    {
+      "page": 174,
+      "method": "pdf_text_layer",
+      "words": 167
+    },
+    {
+      "page": 175,
+      "method": "pdf_text_layer",
+      "words": 171
+    },
+    {
+      "page": 176,
+      "method": "pdf_text_layer",
+      "words": 157
+    },
+    {
+      "page": 177,
+      "method": "pdf_text_layer",
+      "words": 190
+    },
+    {
+      "page": 178,
+      "method": "pdf_text_layer",
+      "words": 192
+    },
+    {
+      "page": 179,
+      "method": "pdf_text_layer",
+      "words": 168
+    },
+    {
+      "page": 180,
+      "method": "pdf_text_layer",
+      "words": 180
+    },
+    {
+      "page": 181,
+      "method": "pdf_text_layer",
+      "words": 160
+    },
+    {
+      "page": 182,
+      "method": "pdf_text_layer",
+      "words": 180
+    },
+    {
+      "page": 183,
+      "method": "pdf_text_layer",
+      "words": 185
+    },
+    {
+      "page": 184,
+      "method": "pdf_text_layer",
+      "words": 161
+    },
+    {
+      "page": 185,
+      "method": "pdf_text_layer",
+      "words": 158
+    },
+    {
+      "page": 186,
+      "method": "pdf_text_layer",
+      "words": 196
+    },
+    {
+      "page": 187,
+      "method": "pdf_text_layer",
+      "words": 178
+    },
+    {
+      "page": 188,
+      "method": "pdf_text_layer",
+      "words": 104
+    },
+    {
+      "page": 189,
+      "method": "pdf_text_layer",
+      "words": 68
+    },
+    {
+      "page": 190,
+      "method": "pdf_text_layer",
+      "words": 159
+    },
+    {
+      "page": 191,
+      "method": "pdf_text_layer",
+      "words": 163
+    },
+    {
+      "page": 192,
+      "method": "pdf_text_layer",
+      "words": 145
+    },
+    {
+      "page": 193,
+      "method": "pdf_text_layer",
+      "words": 166
+    },
+    {
+      "page": 194,
+      "method": "pdf_text_layer",
+      "words": 170
+    },
+    {
+      "page": 195,
+      "method": "pdf_text_layer",
+      "words": 159
+    },
+    {
+      "page": 196,
+      "method": "pdf_text_layer",
+      "words": 111
+    },
+    {
+      "page": 197,
+      "method": "pdf_text_layer",
+      "words": 158
+    },
+    {
+      "page": 198,
+      "method": "pdf_text_layer",
+      "words": 169
+    },
+    {
+      "page": 199,
+      "method": "pdf_text_layer",
+      "words": 152
+    },
+    {
+      "page": 200,
+      "method": "pdf_text_layer",
+      "words": 147
+    },
+    {
+      "page": 201,
+      "method": "pdf_text_layer",
+      "words": 165
+    },
+    {
+      "page": 202,
+      "method": "pdf_text_layer",
+      "words": 132
+    },
+    {
+      "page": 203,
+      "method": "pdf_text_layer",
+      "words": 138
+    },
+    {
+      "page": 204,
+      "method": "pdf_text_layer",
+      "words": 150
+    },
+    {
+      "page": 205,
+      "method": "pdf_text_layer",
+      "words": 118
+    },
+    {
+      "page": 206,
+      "method": "pdf_text_layer",
+      "words": 161
+    },
+    {
+      "page": 207,
+      "method": "pdf_text_layer",
+      "words": 166
+    },
+    {
+      "page": 208,
+      "method": "pdf_text_layer",
+      "words": 146
+    },
+    {
+      "page": 209,
+      "method": "pdf_text_layer",
+      "words": 158
+    },
+    {
+      "page": 210,
+      "method": "pdf_text_layer",
+      "words": 145
+    },
+    {
+      "page": 211,
+      "method": "pdf_text_layer",
+      "words": 159
+    },
+    {
+      "page": 212,
+      "method": "pdf_text_layer",
+      "words": 114
+    },
+    {
+      "page": 213,
+      "method": "pdf_text_layer",
+      "words": 167
+    },
+    {
+      "page": 214,
+      "method": "pdf_text_layer",
+      "words": 140
+    },
+    {
+      "page": 215,
+      "method": "pdf_text_layer",
+      "words": 128
+    },
+    {
+      "page": 216,
+      "method": "pdf_text_layer",
+      "words": 136
+    },
+    {
+      "page": 217,
+      "method": "pdf_text_layer",
+      "words": 145
+    },
+    {
+      "page": 218,
+      "method": "pdf_text_layer",
+      "words": 179
+    },
+    {
+      "page": 219,
+      "method": "pdf_text_layer",
+      "words": 121
+    },
+    {
+      "page": 220,
+      "method": "pdf_text_layer",
+      "words": 130
+    },
+    {
+      "page": 221,
+      "method": "pdf_text_layer",
+      "words": 173
+    },
+    {
+      "page": 222,
+      "method": "pdf_text_layer",
+      "words": 139
+    },
+    {
+      "page": 223,
+      "method": "pdf_text_layer",
+      "words": 122
+    },
+    {
+      "page": 224,
+      "method": "pdf_text_layer",
+      "words": 122
+    },
+    {
+      "page": 225,
+      "method": "pdf_text_layer",
+      "words": 129
+    },
+    {
+      "page": 226,
+      "method": "pdf_text_layer",
+      "words": 153
+    },
+    {
+      "page": 227,
+      "method": "pdf_text_layer",
+      "words": 116
+    },
+    {
+      "page": 228,
+      "method": "pdf_text_layer",
+      "words": 181
+    },
+    {
+      "page": 229,
+      "method": "pdf_text_layer",
+      "words": 123
+    },
+    {
+      "page": 230,
+      "method": "pdf_text_layer",
+      "words": 142
+    },
+    {
+      "page": 231,
+      "method": "pdf_text_layer",
+      "words": 170
+    },
+    {
+      "page": 232,
+      "method": "pdf_text_layer",
+      "words": 142
+    },
+    {
+      "page": 233,
+      "method": "pdf_text_layer",
+      "words": 149
+    },
+    {
+      "page": 234,
+      "method": "pdf_text_layer",
+      "words": 195
+    },
+    {
+      "page": 235,
+      "method": "pdf_text_layer",
+      "words": 147
+    },
+    {
+      "page": 236,
+      "method": "pdf_text_layer",
+      "words": 167
+    },
+    {
+      "page": 237,
+      "method": "pdf_text_layer",
+      "words": 192
+    },
+    {
+      "page": 238,
+      "method": "pdf_text_layer",
+      "words": 134
+    },
+    {
+      "page": 239,
+      "method": "pdf_text_layer",
+      "words": 140
+    },
+    {
+      "page": 240,
+      "method": "pdf_text_layer",
+      "words": 149
+    },
+    {
+      "page": 241,
+      "method": "pdf_text_layer",
+      "words": 172
+    },
+    {
+      "page": 242,
+      "method": "pdf_text_layer",
+      "words": 140
+    },
+    {
+      "page": 243,
+      "method": "pdf_text_layer",
+      "words": 147
+    },
+    {
+      "page": 244,
+      "method": "pdf_text_layer",
+      "words": 166
+    },
+    {
+      "page": 245,
+      "method": "pdf_text_layer",
+      "words": 156
+    },
+    {
+      "page": 246,
+      "method": "pdf_text_layer",
+      "words": 127
+    },
+    {
+      "page": 247,
+      "method": "pdf_text_layer",
+      "words": 132
+    },
+    {
+      "page": 248,
+      "method": "pdf_text_layer",
+      "words": 114
+    },
+    {
+      "page": 249,
+      "method": "pdf_text_layer",
+      "words": 169
+    },
+    {
+      "page": 250,
+      "method": "pdf_text_layer",
+      "words": 153
+    },
+    {
+      "page": 251,
+      "method": "pdf_text_layer",
+      "words": 152
+    },
+    {
+      "page": 252,
+      "method": "pdf_text_layer",
+      "words": 121
+    },
+    {
+      "page": 253,
+      "method": "pdf_text_layer",
+      "words": 114
+    },
+    {
+      "page": 254,
+      "method": "pdf_text_layer",
+      "words": 139
+    },
+    {
+      "page": 255,
+      "method": "pdf_text_layer",
+      "words": 118
+    },
+    {
+      "page": 256,
+      "method": "pdf_text_layer",
+      "words": 119
+    },
+    {
+      "page": 257,
+      "method": "pdf_text_layer",
+      "words": 117
+    },
+    {
+      "page": 258,
+      "method": "pdf_text_layer",
+      "words": 173
+    },
+    {
+      "page": 259,
+      "method": "pdf_text_layer",
+      "words": 144
+    },
+    {
+      "page": 260,
+      "method": "pdf_text_layer",
+      "words": 159
+    },
+    {
+      "page": 261,
+      "method": "pdf_text_layer",
+      "words": 151
+    },
+    {
+      "page": 262,
+      "method": "pdf_text_layer",
+      "words": 127
+    },
+    {
+      "page": 263,
+      "method": "pdf_text_layer",
+      "words": 138
+    },
+    {
+      "page": 264,
+      "method": "pdf_text_layer",
+      "words": 158
+    },
+    {
+      "page": 265,
+      "method": "pdf_text_layer",
+      "words": 114
+    },
+    {
+      "page": 266,
+      "method": "pdf_text_layer",
+      "words": 109
+    },
+    {
+      "page": 267,
+      "method": "pdf_text_layer",
+      "words": 132
+    },
+    {
+      "page": 268,
+      "method": "pdf_text_layer",
+      "words": 143
+    },
+    {
+      "page": 269,
+      "method": "pdf_text_layer",
+      "words": 144
+    },
+    {
+      "page": 270,
+      "method": "pdf_text_layer",
+      "words": 144
+    },
+    {
+      "page": 271,
+      "method": "pdf_text_layer",
+      "words": 157
+    },
+    {
+      "page": 272,
+      "method": "pdf_text_layer",
+      "words": 126
+    },
+    {
+      "page": 273,
+      "method": "pdf_text_layer",
+      "words": 106
+    },
+    {
+      "page": 274,
+      "method": "pdf_text_layer",
+      "words": 180
+    },
+    {
+      "page": 275,
+      "method": "pdf_text_layer",
+      "words": 131
+    },
+    {
+      "page": 276,
+      "method": "pdf_text_layer",
+      "words": 131
+    },
+    {
+      "page": 277,
+      "method": "pdf_text_layer",
+      "words": 140
+    },
+    {
+      "page": 278,
+      "method": "pdf_text_layer",
+      "words": 135
+    },
+    {
+      "page": 279,
+      "method": "pdf_text_layer",
+      "words": 142
+    },
+    {
+      "page": 280,
+      "method": "pdf_text_layer",
+      "words": 135
+    },
+    {
+      "page": 281,
+      "method": "pdf_text_layer",
+      "words": 147
+    },
+    {
+      "page": 282,
+      "method": "pdf_text_layer",
+      "words": 178
+    },
+    {
+      "page": 283,
+      "method": "pdf_text_layer",
+      "words": 120
+    },
+    {
+      "page": 284,
+      "method": "pdf_text_layer",
+      "words": 140
+    },
+    {
+      "page": 285,
+      "method": "pdf_text_layer",
+      "words": 146
+    },
+    {
+      "page": 286,
+      "method": "pdf_text_layer",
+      "words": 153
+    },
+    {
+      "page": 287,
+      "method": "pdf_text_layer",
+      "words": 129
+    },
+    {
+      "page": 288,
+      "method": "pdf_text_layer",
+      "words": 127
+    },
+    {
+      "page": 289,
+      "method": "pdf_text_layer",
+      "words": 125
+    },
+    {
+      "page": 290,
+      "method": "pdf_text_layer",
+      "words": 139
+    },
+    {
+      "page": 291,
+      "method": "pdf_text_layer",
+      "words": 160
+    },
+    {
+      "page": 292,
+      "method": "pdf_text_layer",
+      "words": 126
+    },
+    {
+      "page": 293,
+      "method": "pdf_text_layer",
+      "words": 142
+    },
+    {
+      "page": 294,
+      "method": "pdf_text_layer",
+      "words": 127
+    },
+    {
+      "page": 295,
+      "method": "pdf_text_layer",
+      "words": 169
+    },
+    {
+      "page": 296,
+      "method": "pdf_text_layer",
+      "words": 144
+    },
+    {
+      "page": 297,
+      "method": "pdf_text_layer",
+      "words": 188
+    },
+    {
+      "page": 298,
+      "method": "pdf_text_layer",
+      "words": 177
+    },
+    {
+      "page": 299,
+      "method": "pdf_text_layer",
+      "words": 173
+    },
+    {
+      "page": 300,
+      "method": "pdf_text_layer",
+      "words": 149
+    },
+    {
+      "page": 301,
+      "method": "pdf_text_layer",
+      "words": 149
+    },
+    {
+      "page": 302,
+      "method": "pdf_text_layer",
+      "words": 181
+    },
+    {
+      "page": 303,
+      "method": "pdf_text_layer",
+      "words": 189
+    },
+    {
+      "page": 304,
+      "method": "pdf_text_layer",
+      "words": 204
+    },
+    {
+      "page": 305,
+      "method": "pdf_text_layer",
+      "words": 153
+    },
+    {
+      "page": 306,
+      "method": "pdf_text_layer",
+      "words": 162
+    },
+    {
+      "page": 307,
+      "method": "pdf_text_layer",
+      "words": 183
+    },
+    {
+      "page": 308,
+      "method": "pdf_text_layer",
+      "words": 178
+    },
+    {
+      "page": 309,
+      "method": "pdf_text_layer",
+      "words": 175
+    },
+    {
+      "page": 310,
+      "method": "pdf_text_layer",
+      "words": 171
+    },
+    {
+      "page": 311,
+      "method": "pdf_text_layer",
+      "words": 147
+    },
+    {
+      "page": 312,
+      "method": "pdf_text_layer",
+      "words": 124
+    },
+    {
+      "page": 313,
+      "method": "pdf_text_layer",
+      "words": 166
+    },
+    {
+      "page": 314,
+      "method": "pdf_text_layer",
+      "words": 130
+    },
+    {
+      "page": 315,
+      "method": "pdf_text_layer",
+      "words": 166
+    },
+    {
+      "page": 316,
+      "method": "pdf_text_layer",
+      "words": 173
+    },
+    {
+      "page": 317,
+      "method": "pdf_text_layer",
+      "words": 111
+    },
+    {
+      "page": 318,
+      "method": "pdf_text_layer",
+      "words": 151
+    },
+    {
+      "page": 319,
+      "method": "pdf_text_layer",
+      "words": 168
+    },
+    {
+      "page": 320,
+      "method": "pdf_text_layer",
+      "words": 136
+    },
+    {
+      "page": 321,
+      "method": "pdf_text_layer",
+      "words": 135
+    },
+    {
+      "page": 322,
+      "method": "pdf_text_layer",
+      "words": 186
+    },
+    {
+      "page": 323,
+      "method": "pdf_text_layer",
+      "words": 164
+    },
+    {
+      "page": 324,
+      "method": "pdf_text_layer",
+      "words": 141
+    },
+    {
+      "page": 325,
+      "method": "pdf_text_layer",
+      "words": 154
+    },
+    {
+      "page": 326,
+      "method": "pdf_text_layer",
+      "words": 161
+    },
+    {
+      "page": 327,
+      "method": "pdf_text_layer",
+      "words": 183
+    },
+    {
+      "page": 328,
+      "method": "pdf_text_layer",
+      "words": 134
+    },
+    {
+      "page": 329,
+      "method": "pdf_text_layer",
+      "words": 151
+    },
+    {
+      "page": 330,
+      "method": "pdf_text_layer",
+      "words": 163
+    },
+    {
+      "page": 331,
+      "method": "pdf_text_layer",
+      "words": 123
+    },
+    {
+      "page": 332,
+      "method": "pdf_text_layer",
+      "words": 146
+    },
+    {
+      "page": 333,
+      "method": "pdf_text_layer",
+      "words": 172
+    },
+    {
+      "page": 334,
+      "method": "pdf_text_layer",
+      "words": 116
+    },
+    {
+      "page": 335,
+      "method": "pdf_text_layer",
+      "words": 174
+    },
+    {
+      "page": 336,
+      "method": "pdf_text_layer",
+      "words": 169
+    },
+    {
+      "page": 337,
+      "method": "pdf_text_layer",
+      "words": 164
+    },
+    {
+      "page": 338,
+      "method": "pdf_text_layer",
+      "words": 116
+    },
+    {
+      "page": 339,
+      "method": "pdf_text_layer",
+      "words": 152
+    },
+    {
+      "page": 340,
+      "method": "pdf_text_layer",
+      "words": 126
+    },
+    {
+      "page": 341,
+      "method": "pdf_text_layer",
+      "words": 159
+    },
+    {
+      "page": 342,
+      "method": "pdf_text_layer",
+      "words": 147
+    },
+    {
+      "page": 343,
+      "method": "pdf_text_layer",
+      "words": 169
+    },
+    {
+      "page": 344,
+      "method": "pdf_text_layer",
+      "words": 158
+    },
+    {
+      "page": 345,
+      "method": "pdf_text_layer",
+      "words": 125
+    },
+    {
+      "page": 346,
+      "method": "pdf_text_layer",
+      "words": 160
+    },
+    {
+      "page": 347,
+      "method": "pdf_text_layer",
+      "words": 162
+    },
+    {
+      "page": 348,
+      "method": "pdf_text_layer",
+      "words": 109
+    },
+    {
+      "page": 349,
+      "method": "pdf_text_layer",
+      "words": 190
+    },
+    {
+      "page": 350,
+      "method": "pdf_text_layer",
+      "words": 60
+    },
+    {
+      "page": 351,
+      "method": "pdf_text_layer",
+      "words": 39
+    },
+    {
+      "page": 352,
+      "method": "pdf_text_layer",
+      "words": 143
+    },
+    {
+      "page": 353,
+      "method": "pdf_text_layer",
+      "words": 179
+    },
+    {
+      "page": 354,
+      "method": "pdf_text_layer",
+      "words": 165
+    },
+    {
+      "page": 355,
+      "method": "pdf_text_layer",
+      "words": 175
+    },
+    {
+      "page": 356,
+      "method": "pdf_text_layer",
+      "words": 223
+    },
+    {
+      "page": 357,
+      "method": "pdf_text_layer",
+      "words": 200
+    },
+    {
+      "page": 358,
+      "method": "pdf_text_layer",
+      "words": 214
+    },
+    {
+      "page": 359,
+      "method": "pdf_text_layer",
+      "words": 184
+    },
+    {
+      "page": 360,
+      "method": "pdf_text_layer",
+      "words": 153
+    },
+    {
+      "page": 361,
+      "method": "pdf_text_layer",
+      "words": 176
+    },
+    {
+      "page": 362,
+      "method": "pdf_text_layer",
+      "words": 156
+    },
+    {
+      "page": 363,
+      "method": "pdf_text_layer",
+      "words": 170
+    },
+    {
+      "page": 364,
+      "method": "pdf_text_layer",
+      "words": 122
+    },
+    {
+      "page": 365,
+      "method": "pdf_text_layer",
+      "words": 161
+    },
+    {
+      "page": 366,
+      "method": "pdf_text_layer",
+      "words": 139
+    },
+    {
+      "page": 367,
+      "method": "pdf_text_layer",
+      "words": 104
+    },
+    {
+      "page": 368,
+      "method": "pdf_text_layer",
+      "words": 114
+    },
+    {
+      "page": 369,
+      "method": "pdf_text_layer",
+      "words": 133
+    },
+    {
+      "page": 370,
+      "method": "pdf_text_layer",
+      "words": 141
+    },
+    {
+      "page": 371,
+      "method": "pdf_text_layer",
+      "words": 157
+    },
+    {
+      "page": 372,
+      "method": "pdf_text_layer",
+      "words": 160
+    },
+    {
+      "page": 373,
+      "method": "pdf_text_layer",
+      "words": 172
+    },
+    {
+      "page": 374,
+      "method": "pdf_text_layer",
+      "words": 146
+    },
+    {
+      "page": 375,
+      "method": "pdf_text_layer",
+      "words": 125
+    },
+    {
+      "page": 376,
+      "method": "pdf_text_layer",
+      "words": 127
+    },
+    {
+      "page": 377,
+      "method": "pdf_text_layer",
+      "words": 159
+    },
+    {
+      "page": 378,
+      "method": "pdf_text_layer",
+      "words": 160
+    },
+    {
+      "page": 379,
+      "method": "pdf_text_layer",
+      "words": 155
+    },
+    {
+      "page": 380,
+      "method": "pdf_text_layer",
+      "words": 122
+    },
+    {
+      "page": 381,
+      "method": "pdf_text_layer",
+      "words": 184
+    },
+    {
+      "page": 382,
+      "method": "pdf_text_layer",
+      "words": 147
+    },
+    {
+      "page": 383,
+      "method": "pdf_text_layer",
+      "words": 158
+    },
+    {
+      "page": 384,
+      "method": "pdf_text_layer",
+      "words": 130
+    },
+    {
+      "page": 385,
+      "method": "pdf_text_layer",
+      "words": 152
+    },
+    {
+      "page": 386,
+      "method": "pdf_text_layer",
+      "words": 158
+    },
+    {
+      "page": 387,
+      "method": "pdf_text_layer",
+      "words": 148
+    },
+    {
+      "page": 388,
+      "method": "pdf_text_layer",
+      "words": 107
+    },
+    {
+      "page": 389,
+      "method": "pdf_text_layer",
+      "words": 151
+    },
+    {
+      "page": 390,
+      "method": "pdf_text_layer",
+      "words": 143
+    },
+    {
+      "page": 391,
+      "method": "pdf_text_layer",
+      "words": 153
+    },
+    {
+      "page": 392,
+      "method": "pdf_text_layer",
+      "words": 120
+    },
+    {
+      "page": 393,
+      "method": "pdf_text_layer",
+      "words": 124
+    },
+    {
+      "page": 394,
+      "method": "pdf_text_layer",
+      "words": 160
+    },
+    {
+      "page": 395,
+      "method": "pdf_text_layer",
+      "words": 120
+    },
+    {
+      "page": 396,
+      "method": "pdf_text_layer",
+      "words": 188
+    },
+    {
+      "page": 397,
+      "method": "pdf_text_layer",
+      "words": 132
+    },
+    {
+      "page": 398,
+      "method": "pdf_text_layer",
+      "words": 161
+    },
+    {
+      "page": 399,
+      "method": "pdf_text_layer",
+      "words": 124
+    },
+    {
+      "page": 400,
+      "method": "pdf_text_layer",
+      "words": 149
+    },
+    {
+      "page": 401,
+      "method": "pdf_text_layer",
+      "words": 143
+    },
+    {
+      "page": 402,
+      "method": "pdf_text_layer",
+      "words": 106
+    },
+    {
+      "page": 403,
+      "method": "pdf_text_layer",
+      "words": 141
+    },
+    {
+      "page": 404,
+      "method": "pdf_text_layer",
+      "words": 191
+    },
+    {
+      "page": 405,
+      "method": "pdf_text_layer",
+      "words": 149
+    },
+    {
+      "page": 406,
+      "method": "pdf_text_layer",
+      "words": 134
+    },
+    {
+      "page": 407,
+      "method": "pdf_text_layer",
+      "words": 148
+    },
+    {
+      "page": 408,
+      "method": "pdf_text_layer",
+      "words": 135
+    },
+    {
+      "page": 409,
+      "method": "pdf_text_layer",
+      "words": 143
+    },
+    {
+      "page": 410,
+      "method": "pdf_text_layer",
+      "words": 85
+    },
+    {
+      "page": 411,
+      "method": "pdf_text_layer",
+      "words": 128
+    },
+    {
+      "page": 412,
+      "method": "pdf_text_layer",
+      "words": 108
+    },
+    {
+      "page": 413,
+      "method": "pdf_text_layer",
+      "words": 113
+    },
+    {
+      "page": 414,
+      "method": "pdf_text_layer",
+      "words": 154
+    },
+    {
+      "page": 415,
+      "method": "pdf_text_layer",
+      "words": 153
+    },
+    {
+      "page": 416,
+      "method": "pdf_text_layer",
+      "words": 126
+    },
+    {
+      "page": 417,
+      "method": "pdf_text_layer",
+      "words": 111
+    },
+    {
+      "page": 418,
+      "method": "pdf_text_layer",
+      "words": 160
+    },
+    {
+      "page": 419,
+      "method": "pdf_text_layer",
+      "words": 139
+    },
+    {
+      "page": 420,
+      "method": "pdf_text_layer",
+      "words": 140
+    },
+    {
+      "page": 421,
+      "method": "pdf_text_layer",
+      "words": 133
+    },
+    {
+      "page": 422,
+      "method": "pdf_text_layer",
+      "words": 155
+    },
+    {
+      "page": 423,
+      "method": "pdf_text_layer",
+      "words": 120
+    },
+    {
+      "page": 424,
+      "method": "pdf_text_layer",
+      "words": 146
+    },
+    {
+      "page": 425,
+      "method": "pdf_text_layer",
+      "words": 133
+    },
+    {
+      "page": 426,
+      "method": "pdf_text_layer",
+      "words": 125
+    },
+    {
+      "page": 427,
+      "method": "pdf_text_layer",
+      "words": 135
+    },
+    {
+      "page": 428,
+      "method": "pdf_text_layer",
+      "words": 119
+    },
+    {
+      "page": 429,
+      "method": "pdf_text_layer",
+      "words": 125
+    },
+    {
+      "page": 430,
+      "method": "pdf_text_layer",
+      "words": 175
+    },
+    {
+      "page": 431,
+      "method": "pdf_text_layer",
+      "words": 145
+    },
+    {
+      "page": 432,
+      "method": "pdf_text_layer",
+      "words": 173
+    },
+    {
+      "page": 433,
+      "method": "pdf_text_layer",
+      "words": 134
+    },
+    {
+      "page": 434,
+      "method": "pdf_text_layer",
+      "words": 122
+    },
+    {
+      "page": 435,
+      "method": "pdf_text_layer",
+      "words": 127
+    },
+    {
+      "page": 436,
+      "method": "pdf_text_layer",
+      "words": 148
+    },
+    {
+      "page": 437,
+      "method": "pdf_text_layer",
+      "words": 123
+    },
+    {
+      "page": 438,
+      "method": "pdf_text_layer",
+      "words": 142
+    },
+    {
+      "page": 439,
+      "method": "pdf_text_layer",
+      "words": 194
+    },
+    {
+      "page": 440,
+      "method": "pdf_text_layer",
+      "words": 120
+    },
+    {
+      "page": 441,
+      "method": "pdf_text_layer",
+      "words": 182
+    },
+    {
+      "page": 442,
+      "method": "pdf_text_layer",
+      "words": 141
+    },
+    {
+      "page": 443,
+      "method": "pdf_text_layer",
+      "words": 147
+    },
+    {
+      "page": 444,
+      "method": "pdf_text_layer",
+      "words": 149
+    },
+    {
+      "page": 445,
+      "method": "pdf_text_layer",
+      "words": 145
+    },
+    {
+      "page": 446,
+      "method": "pdf_text_layer",
+      "words": 132
+    },
+    {
+      "page": 447,
+      "method": "pdf_text_layer",
+      "words": 133
+    },
+    {
+      "page": 448,
+      "method": "pdf_text_layer",
+      "words": 155
+    },
+    {
+      "page": 449,
+      "method": "pdf_text_layer",
+      "words": 128
+    },
+    {
+      "page": 450,
+      "method": "pdf_text_layer",
+      "words": 184
+    },
+    {
+      "page": 451,
+      "method": "pdf_text_layer",
+      "words": 138
+    },
+    {
+      "page": 452,
+      "method": "pdf_text_layer",
+      "words": 139
+    },
+    {
+      "page": 453,
+      "method": "pdf_text_layer",
+      "words": 161
+    },
+    {
+      "page": 454,
+      "method": "pdf_text_layer",
+      "words": 149
+    },
+    {
+      "page": 455,
+      "method": "pdf_text_layer",
+      "words": 212
+    },
+    {
+      "page": 456,
+      "method": "pdf_text_layer",
+      "words": 206
+    },
+    {
+      "page": 457,
+      "method": "pdf_text_layer",
+      "words": 153
+    },
+    {
+      "page": 458,
+      "method": "pdf_text_layer",
+      "words": 145
+    },
+    {
+      "page": 459,
+      "method": "pdf_text_layer",
+      "words": 141
+    },
+    {
+      "page": 460,
+      "method": "pdf_text_layer",
+      "words": 145
+    },
+    {
+      "page": 461,
+      "method": "pdf_text_layer",
+      "words": 122
+    },
+    {
+      "page": 462,
+      "method": "pdf_text_layer",
+      "words": 135
+    },
+    {
+      "page": 463,
+      "method": "pdf_text_layer",
+      "words": 150
+    },
+    {
+      "page": 464,
+      "method": "pdf_text_layer",
+      "words": 216
+    },
+    {
+      "page": 465,
+      "method": "pdf_text_layer",
+      "words": 127
+    },
+    {
+      "page": 466,
+      "method": "pdf_text_layer",
+      "words": 201
+    },
+    {
+      "page": 467,
+      "method": "pdf_text_layer",
+      "words": 164
+    },
+    {
+      "page": 468,
+      "method": "pdf_text_layer",
+      "words": 186
+    },
+    {
+      "page": 469,
+      "method": "pdf_text_layer",
+      "words": 208
+    },
+    {
+      "page": 470,
+      "method": "pdf_text_layer",
+      "words": 140
+    },
+    {
+      "page": 471,
+      "method": "pdf_text_layer",
+      "words": 132
+    },
+    {
+      "page": 472,
+      "method": "pdf_text_layer",
+      "words": 136
+    },
+    {
+      "page": 473,
+      "method": "pdf_text_layer",
+      "words": 173
+    },
+    {
+      "page": 474,
+      "method": "pdf_text_layer",
+      "words": 162
+    },
+    {
+      "page": 475,
+      "method": "pdf_text_layer",
+      "words": 135
+    },
+    {
+      "page": 476,
+      "method": "pdf_text_layer",
+      "words": 140
+    },
+    {
+      "page": 477,
+      "method": "pdf_text_layer",
+      "words": 133
+    },
+    {
+      "page": 478,
+      "method": "pdf_text_layer",
+      "words": 99
+    }
+  ],
+  "note": "Automated conversion only. OCR/text extraction may alter layout or contain errors. Original PDF remains authoritative; verify questions, options, answers and explanations against it."
+}
