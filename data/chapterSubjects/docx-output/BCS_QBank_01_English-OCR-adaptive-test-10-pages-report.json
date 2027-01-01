@@ -10,8 +10,8 @@
       "page": 1,
       "lines": 10,
       "languages": {
-        "eng": 10,
-        "ben+eng": 0
+        "eng": 2,
+        "ben+eng": 8
       },
       "low_detection_confidence_lines": 2
     },
@@ -19,26 +19,26 @@
       "page": 2,
       "lines": 57,
       "languages": {
-        "eng": 57,
-        "ben+eng": 0
+        "eng": 13,
+        "ben+eng": 44
       },
-      "low_detection_confidence_lines": 11
+      "low_detection_confidence_lines": 9
     },
     {
       "page": 3,
       "lines": 25,
       "languages": {
-        "eng": 25,
-        "ben+eng": 0
+        "eng": 4,
+        "ben+eng": 21
       },
-      "low_detection_confidence_lines": 3
+      "low_detection_confidence_lines": 0
     },
     {
       "page": 4,
       "lines": 24,
       "languages": {
-        "eng": 24,
-        "ben+eng": 0
+        "eng": 6,
+        "ben+eng": 18
       },
       "low_detection_confidence_lines": 0
     },
@@ -46,55 +46,55 @@
       "page": 5,
       "lines": 24,
       "languages": {
-        "eng": 24,
-        "ben+eng": 0
+        "eng": 7,
+        "ben+eng": 17
       },
-      "low_detection_confidence_lines": 0
+      "low_detection_confidence_lines": 5
     },
     {
       "page": 6,
       "lines": 19,
       "languages": {
-        "eng": 19,
-        "ben+eng": 0
+        "eng": 2,
+        "ben+eng": 17
       },
-      "low_detection_confidence_lines": 0
+      "low_detection_confidence_lines": 1
     },
     {
       "page": 7,
       "lines": 20,
       "languages": {
-        "eng": 20,
-        "ben+eng": 0
+        "eng": 4,
+        "ben+eng": 16
       },
-      "low_detection_confidence_lines": 1
+      "low_detection_confidence_lines": 3
     },
     {
       "page": 8,
       "lines": 23,
       "languages": {
-        "eng": 23,
-        "ben+eng": 0
+        "eng": 10,
+        "ben+eng": 13
       },
-      "low_detection_confidence_lines": 0
+      "low_detection_confidence_lines": 3
     },
     {
       "page": 9,
       "lines": 24,
       "languages": {
-        "eng": 24,
-        "ben+eng": 0
+        "eng": 8,
+        "ben+eng": 16
       },
-      "low_detection_confidence_lines": 0
+      "low_detection_confidence_lines": 2
     },
     {
       "page": 10,
       "lines": 23,
       "languages": {
-        "eng": 23,
-        "ben+eng": 0
+        "eng": 7,
+        "ben+eng": 16
       },
-      "low_detection_confidence_lines": 1
+      "low_detection_confidence_lines": 3
     }
   ],
   "status": "experimental_test_only",
