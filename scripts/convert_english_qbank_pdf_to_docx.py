@@ -226,10 +226,16 @@ def apply_pdf_verified_corrections(lines, page_no):
         for item in lines:
             item["text"] = item["text"].replace("নয় ৪", "নয় 8")
     if page_no == 10:
-        for i, item in enumerate(lines[:-1]):
-            if item.get("text", "").strip() == "hardly-এর" and lines[i + 1].get("text", "").startswith("র অর্থ আলাদা"):
-                item["text"] = "hardly-এর অর্থ আলাদা: \"প্রায় না\"।"
+        for i, item in enumerate(lines):
+            value = item.get("text", "")
+            value = value.replace("@a?), তাই adverb", "করে?), তাই adverb")
+            value = value.replace("1-8", "গ-তে")
+            if value.startswith("হয়: a hard task"):
+                value = value[len("হয়: "):]
+            if value.endswith("hardly-এর") and i + 1 < len(lines) and lines[i + 1].get("text", "").startswith("র অর্থ আলাদা"):
+                value += ' অর্থ আলাদা: "প্রায় না"।'
                 lines[i + 1]["text"] = ""
+            item["text"] = value
     return lines
 
 
