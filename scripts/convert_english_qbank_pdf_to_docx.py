@@ -1,136 +1,106 @@
 #!/usr/bin/env python3
-"""Convert the ChakriQ English question-bank PDF to an editable DOCX.
+"""OCR the original ChakriQ English QBank PDF into an editable DOCX.
 
-Text-layer pages are extracted as editable paragraphs. Image-only pages use
-English Tesseract OCR. Source page boundaries are retained for easier checking.
-No question/answer content is inferred or corrected by this converter.
+The source PDF is authoritative. OCR output is a draft and is never used to
+infer or repair question/answer content.
 """
 from __future__ import annotations
-
+import argparse
 import json
-import re
-import sys
+import statistics
 from pathlib import Path
-
 import fitz
 import pytesseract
+from pytesseract import Output
 from docx import Document
-from docx.enum.text import WD_BREAK
 from docx.shared import Inches, Pt
 from PIL import Image
 
-
 PDF = Path("data/chapterSubjects/pdf-input/BCS_QBank_01_English.pdf")
-OUT = Path("data/chapterSubjects/docx-output/BCS_QBank_01_English.docx")
-REPORT = Path("data/chapterSubjects/docx-output/BCS_QBank_01_English-conversion-report.json")
+OUT_DIR = Path("data/chapterSubjects/docx-output")
 
-
-def clean_text(value: str) -> str:
-    value = value.replace("\x00", "")
-    return re.sub(r"[ \t]+", " ", value).strip()
-
-
-def add_span_paragraph(doc: Document, spans: list[dict]) -> int:
-    p = doc.add_paragraph()
-    p.paragraph_format.space_after = Pt(3)
-    p.paragraph_format.line_spacing = 1.05
-    for span in spans:
-        text = clean_text(span.get("text", ""))
-        if not text:
+def ocr_page(page, dpi: int):
+    pix = page.get_pixmap(matrix=fitz.Matrix(dpi / 72, dpi / 72), alpha=False)
+    image = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
+    data = pytesseract.image_to_data(
+        image, lang="ben+eng", config="--oem 1 --psm 3", output_type=Output.DICT
+    )
+    lines = {}
+    confidences = []
+    for i, raw in enumerate(data["text"]):
+        word = raw.strip()
+        if not word:
             continue
-        run = p.add_run(text)
-        size = span.get("size")
-        if isinstance(size, (int, float)) and 5 <= size <= 30:
-            run.font.size = Pt(min(max(size, 8), 18))
-        flags = int(span.get("flags", 0))
-        run.bold = bool(flags & 16)
-        run.italic = bool(flags & 2)
-        run.font.name = "Arial"
-    return 1 if p.text.strip() else 0
+        try:
+            conf = float(data["conf"][i])
+        except (TypeError, ValueError):
+            conf = -1
+        if conf >= 0:
+            confidences.append(conf)
+        key = (data["block_num"][i], data["par_num"][i], data["line_num"][i])
+        lines.setdefault(key, []).append(word)
+    text_lines = [" ".join(words) for _, words in sorted(lines.items()) if words]
+    return text_lines, confidences
 
-
-def main() -> None:
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--limit", type=int, default=10, help="number of initial PDF pages to OCR; use 0 for all")
+    parser.add_argument("--dpi", type=int, default=300)
+    args = parser.parse_args()
     if not PDF.is_file():
         raise SystemExit(f"Source PDF not found: {PDF}")
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
     pdf = fitz.open(PDF)
+    total = len(pdf)
+    count = min(args.limit, total) if args.limit > 0 else total
     doc = Document()
     section = doc.sections[0]
     section.top_margin = Inches(0.55)
     section.bottom_margin = Inches(0.55)
     section.left_margin = Inches(0.65)
     section.right_margin = Inches(0.65)
-
     normal = doc.styles["Normal"]
-    normal.font.name = "Arial"
+    normal.font.name = "Noto Sans Bengali"
     normal.font.size = Pt(10)
-
-    title = doc.add_heading("BCS Question Bank — English", level=0)
-    title.paragraph_format.space_after = Pt(4)
-    doc.add_paragraph("Converted from the original ChakriQ PDF. Verify all content against the PDF.")
-    doc.add_paragraph(f"Source: {PDF.as_posix()}")
-    doc.add_page_break()
-
-    text_pages = 0
-    ocr_pages = 0
-    total_words = 0
+    doc.add_heading("BCS Question Bank — English (OCR draft)", level=0)
+    doc.add_paragraph("OCR converted from original PDF. Check every question, option, answer and explanation against the source PDF.")
+    doc.add_paragraph(f"Source: {PDF.as_posix()} | OCR: Bengali + English | DPI: {args.dpi}")
     page_stats = []
-
-    for page_index, page in enumerate(pdf):
-        if page_index:
+    all_conf = []
+    for idx in range(count):
+        if idx:
             doc.add_page_break()
-        doc.add_heading(f"Source PDF page {page_index + 1}", level=2)
-
-        data = page.get_text("dict", sort=True)
-        blocks = [b for b in data.get("blocks", []) if b.get("type") == 0]
-        page_text = " ".join(
-            clean_text(span.get("text", ""))
-            for block in blocks
-            for line in block.get("lines", [])
-            for span in line.get("spans", [])
-        )
-        page_text = clean_text(page_text)
-
-        if len(page_text) >= 35:
-            text_pages += 1
-            page_words = 0
-            for block in blocks:
-                for line in block.get("lines", []):
-                    spans = line.get("spans", [])
-                    if add_span_paragraph(doc, spans):
-                        page_words += len(" ".join(s.get("text", "") for s in spans).split())
-            total_words += page_words
-            page_stats.append({"page": page_index + 1, "method": "pdf_text_layer", "words": page_words})
-        else:
-            ocr_pages += 1
-            pix = page.get_pixmap(matrix=fitz.Matrix(3, 3), alpha=False)
-            image = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
-            ocr_text = pytesseract.image_to_string(image, lang="eng", config="--psm 3")
-            lines = [clean_text(x) for x in ocr_text.splitlines() if clean_text(x)]
-            for line in lines:
-                p = doc.add_paragraph(line)
-                p.paragraph_format.space_after = Pt(3)
-            page_words = len(ocr_text.split())
-            total_words += page_words
-            page_stats.append({"page": page_index + 1, "method": "tesseract_english_ocr", "words": page_words})
-
-    doc.save(OUT)
+        doc.add_heading(f"Source PDF page {idx + 1}", level=2)
+        lines, conf = ocr_page(pdf[idx], args.dpi)
+        for line in lines:
+            p = doc.add_paragraph(line)
+            p.paragraph_format.space_after = Pt(3)
+        all_conf.extend(conf)
+        page_stats.append({
+            "page": idx + 1,
+            "ocr_lines": len(lines),
+            "ocr_words": sum(len(x.split()) for x in lines),
+            "mean_confidence": round(statistics.mean(conf), 2) if conf else None,
+            "low_confidence_words": sum(1 for x in conf if x < 60),
+        })
+    suffix = f"-OCR-test-{count}-pages" if args.limit > 0 else "-OCR"
+    out = OUT_DIR / f"BCS_QBank_01_English{suffix}.docx"
+    report_path = OUT_DIR / f"BCS_QBank_01_English{suffix}-report.json"
+    doc.save(out)
     report = {
         "source_pdf": PDF.as_posix(),
-        "output_docx": OUT.as_posix(),
-        "pdf_pages": len(pdf),
-        "text_layer_pages": text_pages,
-        "ocr_pages": ocr_pages,
-        "estimated_words": total_words,
-        "page_methods": page_stats,
-        "note": "Automated conversion only. OCR/text extraction may alter layout or contain errors. Original PDF remains authoritative; verify questions, options, answers and explanations against it."
+        "output_docx": out.as_posix(),
+        "pdf_total_pages": total,
+        "pages_ocr_processed": count,
+        "dpi": args.dpi,
+        "languages": "ben+eng",
+        "mean_word_confidence": round(statistics.mean(all_conf), 2) if all_conf else None,
+        "page_stats": page_stats,
+        "status": "test_10_pages_only" if args.limit > 0 else "full_ocr_draft",
+        "warning": "OCR is not guaranteed accurate. Do not publish or correct MCQ data from this DOCX without checking the original PDF page by page. Low-confidence text requires manual review."
     }
-    REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(json.dumps({k: report[k] for k in ("pdf_pages", "text_layer_pages", "ocr_pages", "estimated_words")}, ensure_ascii=False))
-
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps({k: report[k] for k in ("pdf_total_pages","pages_ocr_processed","dpi","languages","mean_word_confidence","output_docx")}, ensure_ascii=False))
 
 if __name__ == "__main__":
     main()
-
-# Trigger conversion workflow after workflow registration.
