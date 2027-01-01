@@ -1,4 +1,4 @@
-name: OCR English QBank PDF to DOCX (10-page test)
+name: OCR English QBank PDF to editable DOCX (478-page draft)
 
 on:
   push:
@@ -17,9 +17,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  ocr-test:
+  ocr-full-draft:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 360
     steps:
       - name: Checkout ChakriQ repository
         uses: actions/checkout@v4
@@ -37,28 +37,27 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install pymupdf python-docx pillow pytesseract
-      - name: OCR first 10 PDF pages and inspect source-page images 1–10
-        run: python scripts/convert_english_qbank_pdf_to_docx.py --limit 10 --dpi 300 --diagnose-pages 1,2,3,4,5,6,7,8,9,10
-      - name: Save OCR test DOCX and report in repository
+      - name: OCR all 478 PDF pages into editable text-only DOCX drafts
+        run: python scripts/convert_english_qbank_pdf_to_docx.py --limit 0 --dpi 300
+      - name: Save full OCR DOCX drafts and reports in repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-test-10-pages.docx data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-test-10-pages-report.json data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-adaptive-test-10-pages.docx data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-adaptive-test-10-pages-report.json
+          git add data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR.docx data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-report.json data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-adaptive-test-478-pages.docx data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-adaptive-test-478-pages-report.json
           if git diff --cached --quiet; then
             echo "No generated output changes."
             exit 0
           fi
-          git commit -m "Refresh editable-text English QBank OCR test outputs"
+          git commit -m "Generate editable text-only English QBank OCR drafts"
           git push origin HEAD:main
       - name: Upload OCR diagnostics and test files
         uses: actions/upload-artifact@v4
         with:
-          name: ChakriQ-English-OCR-PSM-diagnostics
+          name: ChakriQ-English-OCR-full-text-only-draft
           path: |
-            data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-test-10-pages.docx
-            data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-test-10-pages-report.json
-            data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-adaptive-test-10-pages.docx
-            data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-adaptive-test-10-pages-report.json
-            data/chapterSubjects/docx-output/ocr-diagnostics/
+            data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR.docx
+            data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-report.json
+            data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-adaptive-test-478-pages.docx
+            data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-adaptive-test-478-pages-report.json
           if-no-files-found: error
           retention-days: 14
