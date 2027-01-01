@@ -127,6 +127,39 @@
       "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-007.png"
     },
     {
+      "page": 7,
+      "mode": "question-english",
+      "languages": "eng",
+      "psm": 6,
+      "words": 39,
+      "mean_confidence": 84.13,
+      "low_confidence_words": 6,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-007-question-english.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-007-question-english.png"
+    },
+    {
+      "page": 7,
+      "mode": "explanation-bengali",
+      "languages": "ben+eng",
+      "psm": 6,
+      "words": 33,
+      "mean_confidence": 88.52,
+      "low_confidence_words": 3,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-007-explanation-bengali.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-007-explanation-bengali.png"
+    },
+    {
+      "page": 7,
+      "mode": "explanation-bengali-sparse",
+      "languages": "ben+eng",
+      "psm": 11,
+      "words": 34,
+      "mean_confidence": 84.41,
+      "low_confidence_words": 6,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-007-explanation-bengali-sparse.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-007-explanation-bengali-sparse.png"
+    },
+    {
       "page": 8,
       "psm": 3,
       "lines": 23,
@@ -165,6 +198,39 @@
       "low_confidence_words": 7,
       "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-psm-11.txt",
       "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-008.png"
+    },
+    {
+      "page": 8,
+      "mode": "question-english",
+      "languages": "eng",
+      "psm": 6,
+      "words": 31,
+      "mean_confidence": 64.29,
+      "low_confidence_words": 14,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-question-english.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-question-english.png"
+    },
+    {
+      "page": 8,
+      "mode": "explanation-bengali",
+      "languages": "ben+eng",
+      "psm": 6,
+      "words": 25,
+      "mean_confidence": 85.28,
+      "low_confidence_words": 3,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-explanation-bengali.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-explanation-bengali.png"
+    },
+    {
+      "page": 8,
+      "mode": "explanation-bengali-sparse",
+      "languages": "ben+eng",
+      "psm": 11,
+      "words": 24,
+      "mean_confidence": 89.12,
+      "low_confidence_words": 1,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-explanation-bengali-sparse.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-explanation-bengali-sparse.png"
     },
     {
       "page": 9,
@@ -207,6 +273,39 @@
       "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-009.png"
     },
     {
+      "page": 9,
+      "mode": "question-english",
+      "languages": "eng",
+      "psm": 6,
+      "words": 34,
+      "mean_confidence": 63.91,
+      "low_confidence_words": 15,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-009-question-english.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-009-question-english.png"
+    },
+    {
+      "page": 9,
+      "mode": "explanation-bengali",
+      "languages": "ben+eng",
+      "psm": 6,
+      "words": 25,
+      "mean_confidence": 90.56,
+      "low_confidence_words": 1,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-009-explanation-bengali.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-009-explanation-bengali.png"
+    },
+    {
+      "page": 9,
+      "mode": "explanation-bengali-sparse",
+      "languages": "ben+eng",
+      "psm": 11,
+      "words": 24,
+      "mean_confidence": 92.21,
+      "low_confidence_words": 0,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-009-explanation-bengali-sparse.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-009-explanation-bengali-sparse.png"
+    },
+    {
       "page": 10,
       "psm": 3,
       "lines": 23,
@@ -245,6 +344,39 @@
       "low_confidence_words": 7,
       "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-psm-11.txt",
       "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-010.png"
+    },
+    {
+      "page": 10,
+      "mode": "question-english",
+      "languages": "eng",
+      "psm": 6,
+      "words": 48,
+      "mean_confidence": 67.73,
+      "low_confidence_words": 19,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-question-english.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-question-english.png"
+    },
+    {
+      "page": 10,
+      "mode": "explanation-bengali",
+      "languages": "ben+eng",
+      "psm": 6,
+      "words": 30,
+      "mean_confidence": 87.67,
+      "low_confidence_words": 4,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-explanation-bengali.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-explanation-bengali.png"
+    },
+    {
+      "page": 10,
+      "mode": "explanation-bengali-sparse",
+      "languages": "ben+eng",
+      "psm": 11,
+      "words": 30,
+      "mean_confidence": 86.63,
+      "low_confidence_words": 3,
+      "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-explanation-bengali-sparse.txt",
+      "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-explanation-bengali-sparse.png"
     }
   ],
   "diagnostic_images": [
