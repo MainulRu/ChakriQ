@@ -7,14 +7,15 @@
   "status": "review_required",
   "expected_question_count": 235,
   "extracted_question_count": 210,
-  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.,Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null. Mental ability OCR audit follow-up: corrected record 57 answer from OCR-corrupted marker F to option গ after both OCR transcriptions and explanation confirmed Achievement. Unclear histories and diagram-dependent records remain for visual PDF review.",
+  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.,Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null. Mental ability OCR audit follow-up: corrected record 57 answer from OCR-corrupted marker F to option গ after both OCR transcriptions and explanation confirmed Achievement. Unclear histories and diagram-dependent records remain for visual PDF review. Mental ability OCR audit follow-up: normalized four-option mappings for records 1, 7, 9, 11, 13, 14, 17, 23, 27, 29, 31, 44, 47, 167, and 168 using explicit PSM3/PSM4 option order; image-based records remain subject to PDF visual review.",
   "questions": [
     {
       "question_number": 1,
       "exam_history_raw": "৪৭তম বিসিএস",
       "question_and_options_raw": ">. Seed: Sapling: : Egg: 2\nক) Omlette                2) Chicken\nগ) Yolk                    ঘ) Chick",
       "options_detected": {
-        "ক": "Omlette 2) Chicken",
+        "ক": "Omlette",
+        "খ": "Chicken",
         "গ": "Yolk",
         "ঘ": "Chick"
       },
@@ -28,9 +29,10 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -164,7 +166,8 @@
       "exam_history_raw": "৪৩তম বিসিএস",
       "question_and_options_raw": "৭. নিচের শব্দগুলোর মধ্যে ৩টি সমগোত্রীয়। কোন শব্দটি আলাদা?\n\nক) Conventional      2) Peculiar\nগ) Conservative      ঘ) Traditional",
       "options_detected": {
-        "ক": "Conventional 2) Peculiar",
+        "ক": "Conventional",
+        "খ": "Peculiar",
         "গ": "Conservative",
         "ঘ": "Traditional"
       },
@@ -178,10 +181,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -217,7 +221,8 @@
       "options_detected": {
         "ক": "weight",
         "খ": "jungle",
-        "গ": "sea q) Gravity"
+        "গ": "sea",
+        "ঘ": "Gravity"
       },
       "answer_raw": "ঘ",
       "explanation_raw": "বরফের ধর্ম শীতলতা/; পৃথিবীর ধর্ম অভিকর্ষ (Gravity) |",
@@ -229,9 +234,10 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -265,8 +271,10 @@
       "exam_history_raw": "৩৯তম বিশেষ বিসিএস",
       "question_and_options_raw": "১১. নিচের উপমাটি পুর্ণকারী শব্দ কোনটি? Finger : Hand :\nLeaf:\nকট) Flower                      খ) Twig\nগ) Tree                         \") Branch",
       "options_detected": {
+        "ক": "Flower",
         "খ": "Twig",
-        "গ": "Tree \") Branch"
+        "গ": "Tree",
+        "ঘ": "Branch"
       },
       "answer_raw": "খ",
       "explanation_raw": "আঙুল (Finger) হাতের (Hand) অংশ; পাতা (Leaf) ছোট ভালের\n(Twig) অংশ। পাতা সরাসরি ছোট ভালেই লেগে থাকে, তাই Branch বা\nTree-4 চেয়ে Twig বেশি সঠিক।",
@@ -278,10 +286,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 2,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -316,7 +325,8 @@
       "options_detected": {
         "ক": "Microphone",
         "খ": "Wireless",
-        "গ": "Electricity x) Wire"
+        "গ": "Electricity",
+        "ঘ": "Wire"
       },
       "answer_raw": "খ",
       "explanation_raw": "টেলিফোনের সংকেত যায় তারের (Cable) মাধ্যমে; রেডিওর সংকেত যায়\nতার ছাড়া (Wireless) |",
@@ -328,10 +338,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -339,6 +350,7 @@
       "exam_history_raw": "৩৭তম বিসিএস",
       "question_and_options_raw": "১৪. বিভা : কিরণ :: সুবলিত : 2\n=) সুবিদিত             খ) সুগঠিত\nগ) সুবিনীত           ঘ) বিধিত",
       "options_detected": {
+        "ক": "সুবিদিত",
         "খ": "সুগঠিত",
         "গ": "সুবিনীত",
         "ঘ": "বিধিত"
@@ -353,10 +365,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -417,7 +430,8 @@
       "options_detected": {
         "ক": "Heal",
         "খ": "Hurt",
-        "গ": "Fix \") Plaster"
+        "গ": "Fix",
+        "ঘ": "Plaster"
       },
       "answer_raw": "ক",
       "explanation_raw": "ভাঙা (Break) জিনিস ঠিক হয় মেরামতে (Repair); ক্ষত (Wound)\nঠিক হয় সেরে ওঠায় (Heal) | দুই জোড়াতেই ক্ষতি ও তার প্রতিকার,\nPaes | কোনো কোনো গাইভ বইয়ে উত্তর Plaster দেওয়া আছে, তবে\nPlaster একটি উপকরণ, প্রতিকারের ক্রিয়া নয়।",
@@ -429,10 +443,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -567,7 +582,8 @@
       "exam_history_raw": "",
       "question_and_options_raw": "ব্যাখ্যা\n\nচ বাংলা ব্যঞ্জনবর্ণের ৬ষ্ঠ বর্ণ (ক খ গ ঘ ও চ) এবং G ইংরেজি বর্ণমালার\n৭ম অক্ষর: ৬ * 1 = ৪২। একইভাবে J ১০ম অক্ষর এবং ট ১১তম\nব্যঞ্জনবর্ণ: ১০ x ১১ _ ১১০।\n\nsecon বিসিএস\n২৩. প্রশ্নবোধক চিহ্িত স্থানে কোনটি AACA? 1/A, 3/C, 5/E, ১ (চিত্র\nদেখুন)\n\n1,\nwo\nu\n\nক) +              2) 7/G\nগ) 11/K          ঘ) 10/P",
       "options_detected": {
-        "ক": "+ 2) 7/G",
+        "ক": "9/I",
+        "খ": "7/G",
         "গ": "11/K",
         "ঘ": "10/P"
       },
@@ -581,10 +597,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -669,6 +686,7 @@
       "exam_history_raw": "৪৩তম বিসিএস",
       "question_and_options_raw": "২৭. “৬, এ, ণ, .. ধারার পরবর্তী অক্ষর কী হবে?\n\na) 5                           খ) ম\nগ) ন                           ঘ) র",
       "options_detected": {
+        "ক": "ল",
         "খ": "ম",
         "গ": "ন",
         "ঘ": "র"
@@ -683,9 +701,10 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -719,7 +738,8 @@
       "exam_history_raw": "৪২তম বিশেষ বিসিএস",
       "question_and_options_raw": "২৯. নিচের প্রশ্নবোধক স্থানে কোনটি বসবে? 15/A, G/21, 28/N, 22\n\n15     G     28     :\nA     21     N      ,\n\nক) 54/N            2) T/19\n\nগ) L/52           ঘ) V/36",
       "options_detected": {
-        "ক": "54/N 2) T/19",
+        "ক": "54/N",
+        "খ": "T/19",
         "গ": "L/52",
         "ঘ": "V/36"
       },
@@ -733,9 +753,10 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false
+        "psm3_psm4_match": false,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -769,6 +790,7 @@
       "exam_history_raw": "৪০তম বিসিএস",
       "question_and_options_raw": "৩১. যদি ABC = ZYX হয়, তবে GIVV=?\n\nকট) TERE            খ) TEER\nগ) TREE           ঘ) FREE",
       "options_detected": {
+        "ক": "TERE",
         "খ": "TEER",
         "গ": "TREE",
         "ঘ": "FREE"
@@ -783,9 +805,10 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -1098,7 +1121,8 @@
       "question_and_options_raw": "অধ্যায় ২\n\nবানান ও ভাষা\n\n২টি টপিক : ২৬টি প্রশ্ন\nকোন টপিক থেকে কত প্রশ্ন\n\nবানান, বর্ণানুক্রম ও শব্দ পুনর্বিন্যাস     [77    ১৭\n\nশব্দার্থ, সমার্থক শব্দ ও বাক্য পুরণ     [77        ৯\n\nটপিক ২.১ * ১৭টি প্রশ্ন\n\nবানান, বর্ণানুক্রম ও শব্দ পুনর্বিন্যাস\n\n৩১তম-৪০তম            ৪১তম-৫০তম\nরা\n\n৯টি                    ৮টি\n\ncous বিসিএস\n\n৪৫. কোনটি সঠিক বানান?\n\nক) Gazete           খ) Gazzete\n1) Gaggete         ঘ) Gazette",
       "options_detected": {
         "ক": "Gazete",
-        "খ": "Gazzete 1) Gaggete",
+        "খ": "Gazzete",
+        "গ": "Gaggete",
         "ঘ": "Gazette"
       },
       "answer_raw": "ঘ",
@@ -1111,9 +1135,10 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -1172,7 +1197,9 @@
       "exam_history_raw": "৪৬তম বিসিএস",
       "question_and_options_raw": "৪৮. সঠিক বানান কোনটি, চিহ্নিত করুন।\n\nক) Consciencious     1) Conscienctious\n1) Consciencitious    ঘ) Conscientious",
       "options_detected": {
-        "ক": "Consciencious 1) Conscienctious 1) Consciencitious",
+        "ক": "Consciencious",
+        "খ": "Conscienctious",
+        "গ": "Consciencitious",
         "ঘ": "Conscientious"
       },
       "answer_raw": "ঘ",
@@ -1185,9 +1212,10 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 2,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -4210,7 +4238,8 @@
       "options_detected": {
         "ক": "YROWAW",
         "খ": "907",
-        "গ": "WEWOBA 5) YAOWEW"
+        "গ": "WEWOBA",
+        "ঘ": "YAOWEW"
       },
       "answer_raw": "খ",
       "explanation_raw": "আয়নায় ভান-বাম উল্টে যায়: শেষ অক্ষরটি প্রথমে আসে এবং প্রতিটি অক্ষর\nউল্টো দেখায়, কিন্তু উপর-নিচ ঠিক থাকে | MEMORY-4 প্রতিবিদ্বে তাই\nপ্রথমে উল্টো Y, শেষে উল্টো M |",
@@ -4222,9 +4251,10 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -4233,7 +4263,8 @@
       "question_and_options_raw": "১৭৫. ‘RELATION” এর আয়নায় প্রতিবিদ্ব কোনটি হবেঃ\nক) MOITAINA          খ) 011৬. নম\nশ) wEIVLION           ঘ) NOITALHA",
       "options_detected": {
         "ক": "MOITAINA",
-        "খ": "011৬. নম শ) wEIVLION",
+        "খ": "0116. নম",
+        "গ": "wEIVLION",
         "ঘ": "NOITALHA"
       },
       "answer_raw": "ক",
@@ -4246,10 +4277,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
