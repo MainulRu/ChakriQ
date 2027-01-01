@@ -1,4 +1,4 @@
-name: Convert English QBank PDF to DOCX
+name: OCR English QBank PDF to DOCX (10-page test)
 
 on:
   push:
@@ -17,16 +17,16 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  convert:
+  ocr-test:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - name: Checkout ChakriQ repository
         uses: actions/checkout@v4
-      - name: Install English OCR engine
+      - name: Install Bengali and English Tesseract language packs
         run: |
           sudo apt-get update
-          sudo apt-get install -y tesseract-ocr
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-ben tesseract-ocr-eng fonts-noto-core
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -35,23 +35,21 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install pymupdf python-docx pillow pytesseract
-      - name: Convert PDF to editable DOCX
-        run: python scripts/convert_english_qbank_pdf_to_docx.py
-      - name: Save DOCX and report in repository output folder
+      - name: OCR first 10 PDF pages
+        run: python scripts/convert_english_qbank_pdf_to_docx.py --limit 10 --dpi 300
+      - name: Save OCR test DOCX and report in repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/chapterSubjects/docx-output/BCS_QBank_01_English.docx data/chapterSubjects/docx-output/BCS_QBank_01_English-conversion-report.json
-          if git diff --cached --quiet; then
-            echo "No output changes to commit."
-          else
-            git commit -m "Add converted English QBank DOCX output"
-            git push
-          fi
-      - name: Upload DOCX and conversion report (optional backup)
+          git add data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-test-10-pages.docx data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-test-10-pages-report.json
+          git commit -m "Add 10-page Bengali-English OCR test for English QBank"
+          git push
+      - name: Upload OCR test files as backup
         uses: actions/upload-artifact@v4
         with:
-          name: ChakriQ-English-PDF-to-DOCX
-          path: data/chapterSubjects/docx-output/
+          name: ChakriQ-English-OCR-test-10-pages
+          path: |
+            data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-test-10-pages.docx
+            data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-test-10-pages-report.json
           if-no-files-found: error
           retention-days: 14
