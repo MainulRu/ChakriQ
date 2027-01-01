@@ -114,6 +114,66 @@ def main():
                 "text_file": text_path.as_posix(),
                 "image_file": image_path.as_posix(),
             })
+        # Adaptive line-level OCR diagnostics: use Tesseract's detected word boxes rather
+        # than fixed page-height crops, because the number and vertical position of
+        # questions/explanations vary from page to page.
+        line_data = pytesseract.image_to_data(
+            image, lang="ben+eng", config="--oem 1 --psm 3",
+            output_type=Output.DICT
+        )
+        grouped = {}
+        for wi, raw in enumerate(line_data["text"]):
+            token = raw.strip()
+            if not token:
+                continue
+            key = (line_data["block_num"][wi], line_data["par_num"][wi], line_data["line_num"][wi])
+            grouped.setdefault(key, []).append({
+                "text": token,
+                "left": int(line_data["left"][wi]),
+                "top": int(line_data["top"][wi]),
+                "width": int(line_data["width"][wi]),
+                "height": int(line_data["height"][wi]),
+                "confidence": float(line_data["conf"][wi]) if str(line_data["conf"][wi]).replace(".", "", 1).lstrip("-").isdigit() else -1
+            })
+        adaptive_lines = []
+        for li, (key, tokens) in enumerate(sorted(grouped.items()), start=1):
+            x0 = max(0, min(t["left"] for t in tokens) - 18)
+            y0 = max(0, min(t["top"] for t in tokens) - 12)
+            x1 = min(image.width, max(t["left"] + t["width"] for t in tokens) + 18)
+            y1 = min(image.height, max(t["top"] + t["height"] for t in tokens) + 12)
+            if x1 <= x0 or y1 <= y0:
+                continue
+            line_crop = image.crop((x0, y0, x1, y1))
+            # Save one crop per detected line; OCR in both language modes so the
+            # results can be compared without guessing which script the line contains.
+            crop_name = f"english-page-{page_no:03d}-adaptive-line-{li:03d}.png"
+            crop_path = DIAG_DIR / crop_name
+            line_crop.save(crop_path, optimize=True)
+            variants = {}
+            for lang in ("eng", "ben+eng"):
+                value = pytesseract.image_to_string(
+                    line_crop, lang=lang, config="--oem 1 --psm 7"
+                ).strip()
+                variants[lang] = value
+            raw_line = " ".join(t["text"] for t in tokens)
+            adaptive_lines.append({
+                "line": li, "bbox": [x0, y0, x1, y1],
+                "detected_text": raw_line,
+                "mean_detected_confidence": round(statistics.mean(
+                    [t["confidence"] for t in tokens if t["confidence"] >= 0]
+                ), 2) if any(t["confidence"] >= 0 for t in tokens) else None,
+                "ocr_eng": variants["eng"], "ocr_ben_eng": variants["ben+eng"],
+                "crop": crop_path.as_posix()
+            })
+        adaptive_path = DIAG_DIR / f"english-page-{page_no:03d}-adaptive-lines.json"
+        adaptive_path.write_text(json.dumps({
+            "page": page_no, "image_size": [image.width, image.height],
+            "line_count": len(adaptive_lines), "lines": adaptive_lines
+        }, ensure_ascii=False, indent=2), encoding="utf-8")
+        diagnostic_stats.append({
+            "page": page_no, "mode": "adaptive_line_level",
+            "lines": len(adaptive_lines), "json_file": adaptive_path.as_posix()
+        })
         # Separate English question text from Bengali explanation to reduce script interference.
         w, h = image.size
         zones = {
