@@ -7,7 +7,7 @@
   "status": "review_required",
   "expected_question_count": 225,
   "extracted_question_count": 197,
-  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.,Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null. Further computer OCR cross-check: corrected two answer-key glyphs where both OCR option lists and the explanation unambiguously identify option গ (records 83 and 121). Remaining missing histories and incomplete source records remain for manual PDF review. Computer OCR audit follow-up: normalized option labels and restored four-choice mappings for records 9, 13, 17, 19, 175, 176, 182, and 196 from PSM3/PSM4 option rows; retained manual-review flags for other incomplete or ambiguous records.",
+  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.,Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null. Further computer OCR cross-check: corrected two answer-key glyphs where both OCR option lists and the explanation unambiguously identify option গ (records 83 and 121). Remaining missing histories and incomplete source records remain for manual PDF review. Computer OCR audit follow-up: normalized option labels and restored four-choice mappings for records 9, 13, 17, 19, 175, 176, 182, and 196 from PSM3/PSM4 option rows; retained manual-review flags for other incomplete or ambiguous records. Restored explanations for records 158, 159, and 182 from matching PSM3/PSM4 OCR passages; manual-review flags remain because the source extraction contains OCR or record-alignment imperfections.",
   "questions": [
     {
       "question_number": 1,
@@ -4009,7 +4009,7 @@
         "ঘ": "ম্যালওয়্যার"
       },
       "answer_raw": "ঘ",
-      "explanation_raw": "",
+      "explanation_raw": "ট্রোজান হর্স এমন ম্যালওয়্যার, যা দরকারি বা নিরীহ সফটওয়্যারের ছদ্মবেশে কম্পিউটারে ঢোকে। ভাইরাস বা ওয়ার্মের মতো এটি নিজে নিজে ছড়ায় না।",
       "question_text_raw": "কম্পিউটার সায়েন্সে Trojan Horse একটি—",
       "source_page": 80,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
@@ -4021,7 +4021,8 @@
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "correction_note": "Dual OCR agrees on question, answer and exam; source numbering differs from JSON index. Visual PDF verification pending."
+        "correction_note": "Dual OCR agrees on question, answer and exam; source numbering differs from JSON index. Visual PDF verification pending.",
+        "explanation_recovered_from_ocr": true
       },
       "source_question_number": "১৬৩"
     },
@@ -4035,7 +4036,7 @@
         "গ": "Encryption 4) Firewall ব্যাখ্যা"
       },
       "answer_raw": "ঘ",
-      "explanation_raw": "",
+      "explanation_raw": "ফায়ারওয়াল নেটওয়ার্কে আসা ও যাওয়া ডেটা নির্দিষ্ট নিয়ম অনুযায়ী পরীক্ষা করে এবং অননুমোদিত প্রবেশ আটকায়।",
       "question_text_raw": "বাহিরের আক্রমণ থেকে প্রাইভেট নেটওয়ার্ক রক্ষার্থে নিচের কোনটি ব্যবহৃত হয়?",
       "source_page": 80,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
@@ -4043,11 +4044,12 @@
       "id": "cocr_0159",
       "validation": {
         "has_answer": true,
-        "has_explanation": false,
+        "has_explanation": true,
         "detected_option_count": 3,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "explanation_recovered_from_ocr": true
       }
     },
     {
@@ -4619,7 +4621,7 @@
         "ঘ": "উপরের কোনটিই নয়"
       },
       "answer_raw": "ক",
-      "explanation_raw": "",
+      "explanation_raw": "ফেস রিকগনিশনে কৃত্রিম বুদ্ধিমত্তা (মেশিন লার্নিং) মুখের বৈশিষ্ট্য বিশ্লেষণ করে মানুষ শনাক্ত করে।",
       "question_text_raw": "নিচের কোন প্রযুক্তি Face Recognition System এর",
       "source_page": 93,
       "source_pdf": "BCS_QBank_08_Computer.pdf",
@@ -4627,12 +4629,13 @@
       "id": "cocr_0182",
       "validation": {
         "has_answer": true,
-        "has_explanation": false,
+        "has_explanation": true,
         "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
         "source_page_verified": true,
-        "option_labels_recovered_from_ocr": true
+        "option_labels_recovered_from_ocr": true,
+        "explanation_recovered_from_ocr": true
       }
     },
     {
