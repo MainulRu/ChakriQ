@@ -7,7 +7,7 @@
   "status": "review_required",
   "expected_question_count": 225,
   "extracted_question_count": 197,
-  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.,Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null. Further computer OCR cross-check: corrected two answer-key glyphs where both OCR option lists and the explanation unambiguously identify option গ (records 83 and 121). Remaining missing histories and incomplete source records remain for manual PDF review.",
+  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.,Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null. Further computer OCR cross-check: corrected two answer-key glyphs where both OCR option lists and the explanation unambiguously identify option গ (records 83 and 121). Remaining missing histories and incomplete source records remain for manual PDF review. Computer OCR audit follow-up: normalized option labels and restored four-choice mappings for records 9, 13, 17, 19, 175, 176, 182, and 196 from PSM3/PSM4 option rows; retained manual-review flags for other incomplete or ambiguous records.",
   "questions": [
     {
       "question_number": 1,
@@ -214,7 +214,8 @@
       "exam_history_raw": "৫০তম বিসিএস",
       "question_and_options_raw": "৯. ‘Pixel’ দ্বারা কী বুঝায়ঃ\nক) Pixie land                     2) Person length\nগ) Pixure length               ঘ) Picture element",
       "options_detected": {
-        "ক": "Pixie land 2) Person length",
+        "ক": "Pixie land",
+        "খ": "Person length",
         "গ": "Pixure length",
         "ঘ": "Picture element"
       },
@@ -228,9 +229,10 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -314,7 +316,8 @@
       "exam_history_raw": "৪৭তম বিসিএস",
       "question_and_options_raw": "১৪. কোন CPU আর্কিটেকচার স্মার্টফোনে বেশি ব্যবহৃত হয়ঃ\nক) X86                                x) X64\nগ) Qualcomm                   ঘ) RISC",
       "options_detected": {
-        "ক": "X86 x) X64",
+        "ক": "X86",
+        "খ": "X64",
         "গ": "Qualcomm",
         "ঘ": "RISC"
       },
@@ -328,10 +331,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -417,7 +421,8 @@
       "options_detected": {
         "ক": "Graph Processing Unit",
         "খ": "Graphic Processing Unit",
-        "গ": "Graphics Processing Unit 4) Geographical Processing Unit"
+        "গ": "Graphics Processing Unit",
+        "ঘ": "Geographical Processing Unit"
       },
       "answer_raw": "গ",
       "explanation_raw": "GPU = Graphics Processing Unit; ছবি ও ভিডিও প্রক্রিয়াকরণের\nবিশেষ প্রসেসর।",
@@ -429,10 +434,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -465,7 +471,8 @@
       "exam_history_raw": "৪৪তম বিসিএস",
       "question_and_options_raw": "২০. SCSI এর পূর্ণরূপ কী?\nক) Small Computer System Interface\n21) Small Computer Software Interface\nগ) Small Computer Storage Interface\nঘ) Small Computer Standard Interface",
       "options_detected": {
-        "ক": "Small Computer System Interface 21) Small Computer Software Interface",
+        "ক": "Small Computer System Interface",
+        "খ": "Small Computer Software Interface",
         "গ": "Small Computer Storage Interface",
         "ঘ": "Small Computer Standard Interface"
       },
@@ -479,10 +486,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -4426,7 +4434,8 @@
       "question_and_options_raw": "১৮০. আামাজন এর ক্লাউড প্লাটফর্ম কোনটি?\nক) Azure                           খ) AWS\n1) Cloudera                      ঘ) উপরের WAST",
       "options_detected": {
         "ক": "Azure",
-        "খ": "AWS 1) Cloudera",
+        "খ": "AWS",
+        "গ": "Cloudera",
         "ঘ": "উপরের WAST"
       },
       "answer_raw": "খ",
@@ -4439,10 +4448,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -4450,7 +4460,9 @@
       "exam_history_raw": "৪৩তম বিসিএস",
       "question_and_options_raw": "১৮১. নিচের কোন প্রযুক্তি ‘Pay as You Go’ সার্ভিস মডেল অনুসরণ\nকরেঃ\nক) Internet of Things (107)\n2) Cloud Computing\n%) Client-Server Systems\nঘ) Big Data Analytics",
       "options_detected": {
-        "ক": "Internet of Things (107) 2) Cloud Computing %) Client-Server Systems",
+        "ক": "Internet of Things (IoT)",
+        "খ": "Cloud Computing",
+        "গ": "Client-Server Systems",
         "ঘ": "Big Data Analytics"
       },
       "answer_raw": "খ",
@@ -4463,9 +4475,10 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 2,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -4600,7 +4613,8 @@
       "exam_history_raw": "৪৩তম বিসিএস",
       "question_and_options_raw": "১৮৭. নিচের কোন প্রযুক্তি Face Recognition System এর\nক) Applied Artificial Intelligence (AI)\n2) Applied Internet of Things (IoT)\nগ) Virtual Reality\nঘ) উপরের কোনটিই নয়",
       "options_detected": {
-        "ক": "Applied Artificial Intelligence (AI) 2) Applied Internet of Things (IoT)",
+        "ক": "Applied Artificial Intelligence (AI)",
+        "খ": "Applied Internet of Things (IoT)",
         "গ": "Virtual Reality",
         "ঘ": "উপরের কোনটিই নয়"
       },
@@ -4614,10 +4628,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": false,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -4958,7 +4973,8 @@
       "question_and_options_raw": "২০১. নিচের কোন সাইটটি কেনা-বেচার জন্য নয়?\nক) ekhanei.com              খ) Olx.com\n\n) google.com                  ঘ) amazon.com",
       "options_detected": {
         "ক": "ekhanei.com",
-        "খ": "Olx.com ) google.com",
+        "খ": "Olx.com",
+        "গ": "google.com",
         "ঘ": "amazon.com"
       },
       "answer_raw": "গ",
@@ -4971,10 +4987,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": false,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
