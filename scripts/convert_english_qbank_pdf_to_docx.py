@@ -7,6 +7,7 @@ infer or repair question/answer content.
 from __future__ import annotations
 import argparse
 import json
+import re
 import statistics
 from pathlib import Path
 import fitz
