@@ -108,10 +108,35 @@ def adaptive_page_lines(image):
             chosen, chosen_lang, chosen_conf = english_text, "eng", english_conf
         else:
             chosen, chosen_lang, chosen_conf = mixed_text, "ben+eng", mixed_conf
+
+        detected_conf = statistics.mean(
+            [t["conf"] for t in tokens if t["conf"] >= 0]
+        ) if any(t["conf"] >= 0 for t in tokens) else 0.0
+        detected_has_bengali = bool(re.search(r"[\\u0980-\\u09FF]", detected))
+        # The initial bilingual line detector often preserves Bengali words
+        # and option labels better than the second OCR pass. Prefer it when
+        # its own confidence is high, while retaining OCR alternatives in report.
+        if detected_has_bengali and detected_conf >= 75:
+            chosen, chosen_lang, chosen_conf = detected, "ben+eng-detected", detected_conf
+
+        # Option labels are positional and should be one of ক/খ/গ/ঘ. Prefer
+        # a valid label from the detector, then from bilingual OCR, without
+        # rewriting the option text itself.
+        label_pattern = r"^\\s*([কখগঘ])\\s*[)।.]"
+        detector_label = re.match(label_pattern, detected)
+        chosen_label = re.match(label_pattern, chosen)
+        mixed_label = re.match(label_pattern, mixed_text)
+        label_match = detector_label or chosen_label or mixed_label
+        if label_match:
+            label = label_match.group(1) + ")"
+            chosen = re.sub(r"^\\s*[^)।.]{1,5}[)।.]\\s*", label + " ", chosen, count=1)
+
         result.append({
             "text": chosen or detected, "language": chosen_lang,
+            "detected_text": detected,
             "english_alternative": english_text, "bilingual_alternative": mixed_text,
             "selected_confidence": round(chosen_conf, 2),
+            "detected_confidence": round(detected_conf, 2),
             "english_confidence": round(english_conf, 2),
             "bilingual_confidence": round(mixed_conf, 2),
             "bbox": [x0, y0, x1, y1]
