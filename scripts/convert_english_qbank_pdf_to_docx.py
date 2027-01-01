@@ -18,12 +18,17 @@ from PIL import Image
 
 PDF = Path("data/chapterSubjects/pdf-input/BCS_QBank_01_English.pdf")
 OUT_DIR = Path("data/chapterSubjects/docx-output")
+DIAG_DIR = OUT_DIR / "ocr-diagnostics"
+PSM_MODES = (3, 4, 6, 11)
 
-def ocr_page(page, dpi: int):
+def render_page(page, dpi: int):
     pix = page.get_pixmap(matrix=fitz.Matrix(dpi / 72, dpi / 72), alpha=False)
-    image = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
+    return Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
+
+def ocr_page(image, psm: int):
     data = pytesseract.image_to_data(
-        image, lang="ben+eng", config="--oem 1 --psm 3", output_type=Output.DICT
+        image, lang="ben+eng",
+        config=f"--oem 1 --psm {psm}", output_type=Output.DICT
     )
     lines = {}
     confidences = []
@@ -44,15 +49,21 @@ def ocr_page(page, dpi: int):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--limit", type=int, default=10, help="number of initial PDF pages to OCR; use 0 for all")
+    parser.add_argument("--limit", type=int, default=10, help="initial PDF pages; use 0 for all")
     parser.add_argument("--dpi", type=int, default=300)
+    parser.add_argument("--diagnose-pages", default="7,8,9,10",
+                        help="comma-separated 1-based pages for PSM comparison and PNG previews")
     args = parser.parse_args()
     if not PDF.is_file():
         raise SystemExit(f"Source PDF not found: {PDF}")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    DIAG_DIR.mkdir(parents=True, exist_ok=True)
     pdf = fitz.open(PDF)
     total = len(pdf)
     count = min(args.limit, total) if args.limit > 0 else total
+    diagnostic_pages = sorted({int(x.strip()) for x in args.diagnose_pages.split(",") if x.strip()})
+    if any(p < 1 or p > total for p in diagnostic_pages):
+        raise SystemExit("Diagnostic page number is outside the PDF.")
     doc = Document()
     section = doc.sections[0]
     section.top_margin = Inches(0.55)
@@ -67,11 +78,13 @@ def main():
     doc.add_paragraph(f"Source: {PDF.as_posix()} | OCR: Bengali + English | DPI: {args.dpi}")
     page_stats = []
     all_conf = []
+    diagnostic_stats = []
     for idx in range(count):
         if idx:
             doc.add_page_break()
         doc.add_heading(f"Source PDF page {idx + 1}", level=2)
-        lines, conf = ocr_page(pdf[idx], args.dpi)
+        image = render_page(pdf[idx], args.dpi)
+        lines, conf = ocr_page(image, 3)
         for line in lines:
             p = doc.add_paragraph(line)
             p.paragraph_format.space_after = Pt(3)
@@ -83,6 +96,24 @@ def main():
             "mean_confidence": round(statistics.mean(conf), 2) if conf else None,
             "low_confidence_words": sum(1 for x in conf if x < 60),
         })
+    # Diagnostic comparison on question pages, with page images retained for visual review.
+    for page_no in diagnostic_pages:
+        image = render_page(pdf[page_no - 1], args.dpi)
+        image_path = DIAG_DIR / f"english-pdf-page-{page_no:03d}.png"
+        image.save(image_path, optimize=True)
+        for psm in PSM_MODES:
+            lines, conf = ocr_page(image, psm)
+            text_path = DIAG_DIR / f"english-page-{page_no:03d}-psm-{psm}.txt"
+            text_path.write_text("\n".join(lines), encoding="utf-8")
+            diagnostic_stats.append({
+                "page": page_no, "psm": psm,
+                "lines": len(lines),
+                "words": sum(len(x.split()) for x in lines),
+                "mean_confidence": round(statistics.mean(conf), 2) if conf else None,
+                "low_confidence_words": sum(1 for x in conf if x < 60),
+                "text_file": text_path.as_posix(),
+                "image_file": image_path.as_posix(),
+            })
     suffix = f"-OCR-test-{count}-pages" if args.limit > 0 else "-OCR"
     out = OUT_DIR / f"BCS_QBank_01_English{suffix}.docx"
     report_path = OUT_DIR / f"BCS_QBank_01_English{suffix}-report.json"
@@ -94,13 +125,23 @@ def main():
         "pages_ocr_processed": count,
         "dpi": args.dpi,
         "languages": "ben+eng",
+        "main_ocr_psm": 3,
         "mean_word_confidence": round(statistics.mean(all_conf), 2) if all_conf else None,
         "page_stats": page_stats,
-        "status": "test_10_pages_only" if args.limit > 0 else "full_ocr_draft",
-        "warning": "OCR is not guaranteed accurate. Do not publish or correct MCQ data from this DOCX without checking the original PDF page by page. Low-confidence text requires manual review."
+        "diagnostic_psm_modes": list(PSM_MODES),
+        "diagnostic_pages": diagnostic_stats,
+        "diagnostic_images": [f"{DIAG_DIR.as_posix()}/english-pdf-page-{p:03d}.png" for p in diagnostic_pages],
+        "status": "test_and_psm_diagnostics" if args.limit > 0 else "full_ocr_draft",
+        "warning": "OCR is not guaranteed accurate. Do not publish or correct MCQ data from this DOCX without checking the original PDF page by page. Confidence scores do not prove character accuracy; manually compare the diagnostic text against the page images."
     }
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(json.dumps({k: report[k] for k in ("pdf_total_pages","pages_ocr_processed","dpi","languages","mean_word_confidence","output_docx")}, ensure_ascii=False))
+    print(json.dumps({
+        "pdf_total_pages": total, "pages_ocr_processed": count,
+        "dpi": args.dpi, "languages": "ben+eng",
+        "mean_word_confidence": report["mean_word_confidence"],
+        "diagnostic_pages": diagnostic_pages, "psm_modes": list(PSM_MODES),
+        "output_docx": out.as_posix()
+    }, ensure_ascii=False))
 
 if __name__ == "__main__":
     main()
