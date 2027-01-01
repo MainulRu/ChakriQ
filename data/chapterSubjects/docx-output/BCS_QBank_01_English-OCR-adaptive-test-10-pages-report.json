@@ -4,49 +4,79 @@
   "pdf_total_pages": 478,
   "pages_ocr_processed": 10,
   "dpi": 300,
-  "method": "Pages 1-6 preserved as original PDF images; pages 7 onward use adaptive Bengali/English line OCR with PDF-verified corrections and option-label normalization",
+  "method": "All pages are editable text using adaptive Bengali/English line OCR; no source-page images are embedded. PDF-verified corrections are applied only to inspected MCQ pages.",
   "page_stats": [
     {
       "page": 1,
-      "mode": "source_page_image",
-      "lines": 0,
-      "editable_text": false,
-      "reason": "Original PDF page preserved to avoid OCR corruption."
+      "lines": 10,
+      "languages": {
+        "eng": 1,
+        "bilingual_or_detected": 9
+      },
+      "low_detection_confidence_lines": 2,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
     },
     {
       "page": 2,
-      "mode": "source_page_image",
-      "lines": 0,
-      "editable_text": false,
-      "reason": "Original PDF page preserved to avoid OCR corruption."
+      "lines": 57,
+      "languages": {
+        "eng": 7,
+        "bilingual_or_detected": 50
+      },
+      "low_detection_confidence_lines": 9,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
     },
     {
       "page": 3,
-      "mode": "source_page_image",
-      "lines": 0,
-      "editable_text": false,
-      "reason": "Original PDF page preserved to avoid OCR corruption."
+      "lines": 25,
+      "languages": {
+        "eng": 0,
+        "bilingual_or_detected": 25
+      },
+      "low_detection_confidence_lines": 0,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
     },
     {
       "page": 4,
-      "mode": "source_page_image",
-      "lines": 0,
-      "editable_text": false,
-      "reason": "Original PDF page preserved to avoid OCR corruption."
+      "lines": 24,
+      "languages": {
+        "eng": 3,
+        "bilingual_or_detected": 21
+      },
+      "low_detection_confidence_lines": 0,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
     },
     {
       "page": 5,
-      "mode": "source_page_image",
-      "lines": 0,
-      "editable_text": false,
-      "reason": "Original PDF page preserved to avoid OCR corruption."
+      "lines": 24,
+      "languages": {
+        "eng": 6,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 5,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
     },
     {
       "page": 6,
-      "mode": "source_page_image",
-      "lines": 0,
-      "editable_text": false,
-      "reason": "Original PDF page preserved to avoid OCR corruption."
+      "lines": 19,
+      "languages": {
+        "eng": 1,
+        "bilingual_or_detected": 18
+      },
+      "low_detection_confidence_lines": 1,
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
     },
     {
       "page": 7,
@@ -56,8 +86,9 @@
         "bilingual_or_detected": 16
       },
       "low_detection_confidence_lines": 2,
-      "mode": "adaptive_ocr_draft",
-      "editable_text": true
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
     },
     {
       "page": 8,
@@ -67,8 +98,9 @@
         "bilingual_or_detected": 18
       },
       "low_detection_confidence_lines": 2,
-      "mode": "adaptive_ocr_draft",
-      "editable_text": true
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
     },
     {
       "page": 9,
@@ -78,8 +110,9 @@
         "bilingual_or_detected": 18
       },
       "low_detection_confidence_lines": 2,
-      "mode": "adaptive_ocr_draft",
-      "editable_text": true
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
     },
     {
       "page": 10,
@@ -89,10 +122,11 @@
         "bilingual_or_detected": 19
       },
       "low_detection_confidence_lines": 3,
-      "mode": "adaptive_ocr_draft",
-      "editable_text": true
+      "mode": "editable_text_ocr_draft",
+      "editable_text": true,
+      "contains_embedded_page_image": false
     }
   ],
-  "status": "experimental_test_only_mixed_image_and_ocr",
+  "status": "experimental_test_only_editable_text_only",
   "warning": "This is an OCR draft, not a verified transcription. Compare every question, option, answer and explanation with the original PDF before use."
 }
