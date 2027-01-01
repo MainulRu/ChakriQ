@@ -456,7 +456,8 @@
       "question_and_options_raw": "১৯, ‘Ishall help you provided you obey me.’ Here\nthe underlined word is a/an-\n\nক) adverb          খ) adjective\n1) conjunction      ঘ) verb",
       "options_detected": {
         "ক": "adverb",
-        "খ": "adjective 1) conjunction",
+        "খ": "adjective",
+        "গ": "conjunction",
         "ঘ": "verb"
       },
       "answer_raw": "গ",
@@ -469,10 +470,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true
-      }
+      },
+      "review_notes": "চারটি অপশনের ক্রম PSM3 ও PSM4 OCR-এ মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 19,
@@ -505,7 +507,8 @@
       "exam_history_raw": "৪০তম বিসিএস",
       "question_and_options_raw": "২১. ‘Please write to me at the above address. The\n\nword ‘above’ in this sentence is a/an-\n\nক) noun            2) adjective\nগ) pronoun        ঘ) adverb",
       "options_detected": {
-        "ক": "noun 2) adjective",
+        "ক": "noun",
+        "খ": "adjective",
         "গ": "pronoun",
         "ঘ": "adverb"
       },
@@ -519,10 +522,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true
-      }
+      },
+      "review_notes": "চারটি অপশনের ক্রম PSM3 ও PSM4 OCR-এ মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 21,
@@ -581,7 +585,8 @@
       "question_and_options_raw": "২৪. ‘There was a small reception following the\nwedding’. The word ‘following’ in the sentence\n\nabove is a/an-\n\nক) preposition       খ) adjective\n1) adverb         ঘ) noun",
       "options_detected": {
         "ক": "preposition",
-        "খ": "adjective 1) adverb",
+        "খ": "adjective",
+        "গ": "adverb",
         "ঘ": "noun"
       },
       "answer_raw": "ক",
@@ -594,11 +599,12 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
         "source_page_verified": true
-      }
+      },
+      "review_notes": "চারটি অপশনের ক্রম PSM3 ও PSM4 OCR-এ মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 24,
@@ -708,7 +714,9 @@
       "exam_history_raw": "৩৫তম বিসিএস",
       "question_and_options_raw": "২৯. ‘He was a rather disagreeable man.’ Here the\n\nunderlined word is a/an-\n\nক) Noun            2) Adjective\n1) Adverb         ঘ) Preposition",
       "options_detected": {
-        "ক": "Noun 2) Adjective 1) Adverb",
+        "ক": "Noun",
+        "খ": "Adjective",
+        "গ": "Adverb",
         "ঘ": "Preposition"
       },
       "answer_raw": "খ",
@@ -721,10 +729,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 2,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true
-      }
+      },
+      "review_notes": "চারটি অপশনের ক্রম PSM3 ও PSM4 OCR-এ মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 29,
@@ -784,7 +793,8 @@
       "options_detected": {
         "ক": "adjective",
         "খ": "verb",
-        "গ": "preposition x) adverb"
+        "গ": "preposition",
+        "ঘ": "adverb"
       },
       "answer_raw": "ঘ",
       "explanation_raw": "near এখানে verb \"is drawing\"-c বিশেষিত করছে এবং পরে\nকোনো noun নেই, তাই adverb | draw near = কাছে আসা।",
@@ -796,19 +806,22 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
         "source_page_verified": true
-      }
+      },
+      "review_notes": "চারটি অপশনের ক্রম PSM3 ও PSM4 OCR-এ মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 32,
       "exam_history_raw": "৫০তম বিসিএস",
       "question_and_options_raw": "৩৩. What gender is the word ‘monarch’?\n\n=) masculine        খ) feminine\nগ) neuter         2) common",
       "options_detected": {
+        "ক": "masculine",
         "খ": "feminine",
-        "গ": "neuter 2) common"
+        "গ": "neuter",
+        "ঘ": "common"
       },
       "answer_raw": "ঘ",
       "explanation_raw": "noun দিয়ে পুরুষ ও স্ত্রী দুই-ই বোঝায়, তা common gender:\nmonarch, sovereign, neighbour, sibling, orphan,\nparent, child, student, teacher, friend, baby |",
@@ -820,10 +833,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 2,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true
-      }
+      },
+      "review_notes": "চারটি অপশনের ক্রম PSM3 ও PSM4 OCR-এ মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 33,
@@ -832,7 +846,8 @@
       "options_detected": {
         "ক": "Masculine",
         "খ": "Feminine",
-        "গ": "Neuter 2) Common"
+        "গ": "Neuter",
+        "ঘ": "Common"
       },
       "answer_raw": "ঘ",
       "explanation_raw": "noun দিয়ে পুরুষ ও স্ত্রী দুই-ই বোঝায়, তা common gender:\nmonarch, sovereign, neighbour, sibling, orphan,\nparent, child, student, teacher, friend, baby |",
@@ -844,11 +859,12 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
         "source_page_verified": true
-      }
+      },
+      "review_notes": "চারটি অপশনের ক্রম PSM3 ও PSM4 OCR-এ মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 34,
@@ -857,7 +873,8 @@
       "options_detected": {
         "ক": "light",
         "খ": "shot",
-        "গ": "criterion ¥) cannon"
+        "গ": "criterion",
+        "ঘ": "cannon"
       },
       "answer_raw": "ঘ",
       "explanation_raw": "cannon (কামান)-এর plural cannon ও cannons দুটোই হয়; তাই\nএকই রূপ singular ও plural দুইভাবে ব্যবহৃত হয়। 011691101-এর\nplural criteria; light ও shot-44 plural -s যোগে |",
@@ -869,10 +886,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true
-      }
+      },
+      "review_notes": "চারটি অপশনের ক্রম PSM3 ও PSM4 OCR-এ মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 35,
@@ -956,7 +974,9 @@
       "exam_history_raw": "8৪তম বিসিএস",
       "question_and_options_raw": "৩৯. What kind of noun is ‘river’?\nক) Material                2) Collective\n1) Proper                 ঘ) Common",
       "options_detected": {
-        "ক": "Material 2) Collective 1) Proper",
+        "ক": "Material",
+        "খ": "Collective",
+        "গ": "Proper",
         "ঘ": "Common"
       },
       "answer_raw": "ঘ",
@@ -969,18 +989,21 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 2,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
         "source_page_verified": true
-      }
+      },
+      "review_notes": "চারটি অপশনের ক্রম PSM3 ও PSM4 OCR-এ মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 39,
       "exam_history_raw": "৪৩তম বিসিএস",
       "question_and_options_raw": "80. Which gender is the word ‘orphan’?\n\n=) neuter           খ) feminine\n1) common        ঘ) masculine",
       "options_detected": {
-        "খ": "feminine 1) common",
+        "ক": "neuter",
+        "খ": "feminine",
+        "গ": "common",
         "ঘ": "masculine"
       },
       "answer_raw": "গ",
@@ -993,17 +1016,19 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 2,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true
-      }
+      },
+      "review_notes": "চারটি অপশনের ক্রম PSM3 ও PSM4 OCR-এ মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 40,
       "exam_history_raw": "৪৩তম বিসিএস",
       "question_and_options_raw": "৪১. ‘A herd of cattle is passing’ The underlined\n\nword is a/an-\n\nক) adverb          2) adjective\nগ) collective noun    ঘ) abstract noun",
       "options_detected": {
-        "ক": "adverb 2) adjective",
+        "ক": "adverb",
+        "খ": "adjective",
         "গ": "collective noun",
         "ঘ": "abstract noun"
       },
@@ -1017,11 +1042,12 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
         "source_page_verified": true
-      }
+      },
+      "review_notes": "চারটি অপশনের ক্রম PSM3 ও PSM4 OCR-এ মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 41,
@@ -1053,7 +1079,8 @@
       "exam_history_raw": "৪২তম বিশেষ বিসিএস",
       "question_and_options_raw": "৪৩. Which word is correct?\nক) Furnitures        2) Informations\nগ) Sceneries        ঘ) Proceeds",
       "options_detected": {
-        "ক": "Furnitures 2) Informations",
+        "ক": "Furnitures",
+        "খ": "Informations",
         "গ": "Sceneries",
         "ঘ": "Proceeds"
       },
@@ -1067,11 +1094,12 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
         "source_page_verified": true
-      }
+      },
+      "review_notes": "চারটি অপশনের ক্রম PSM3 ও PSM4 OCR-এ মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 43,
@@ -1130,7 +1158,9 @@
       "question_and_options_raw": "৪৬. Which one of the following is common gender?\n\nক) king            খ) sovereign\n*\\) emperor        \") queen",
       "options_detected": {
         "ক": "king",
-        "খ": "sovereign *\\) emperor \") queen"
+        "খ": "sovereign",
+        "গ": "emperor",
+        "ঘ": "queen"
       },
       "answer_raw": "খ",
       "explanation_raw": "sovereign (সার্বভৌম শাসক) দিয়ে রাজা ও রানি দুই-ই বোঝায়, তাই\ncommon gender | king ও emperor masculine, queen\nfeminine |",
@@ -1142,11 +1172,12 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 2,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
         "source_page_verified": true
-      }
+      },
+      "review_notes": "চারটি অপশনের ক্রম PSM3 ও PSM4 OCR-এ মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 46,
@@ -1180,7 +1211,8 @@
       "question_and_options_raw": "৪৮. Identify the word which remains the same in its\nplural form :\n\nক) aircraft                     খ) intention\nগা) mouse                      ঘ) thesis",
       "options_detected": {
         "ক": "aircraft",
-        "খ": "intention গা) mouse",
+        "খ": "intention",
+        "গ": "mouse",
         "ঘ": "thesis"
       },
       "answer_raw": "ক",
@@ -1193,17 +1225,19 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true
-      }
+      },
+      "review_notes": "চারটি অপশনের ক্রম PSM3 ও PSM4 OCR-এ মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 48,
       "exam_history_raw": "৩৯তম বিশেষ বিসিএস",
       "question_and_options_raw": "85. What is the plural number of ‘ovum’?\nক) ovams                      2) ovumes\nগ) ovums                      ঘ) ova",
       "options_detected": {
-        "ক": "ovams 2) ovumes",
+        "ক": "ovams",
+        "খ": "ovumes",
         "গ": "ovums",
         "ঘ": "ova"
       },
@@ -1217,11 +1251,12 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
         "source_page_verified": true
-      }
+      },
+      "review_notes": "চারটি অপশনের ক্রম PSM3 ও PSM4 OCR-এ মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 49,
@@ -1281,7 +1316,8 @@
       "options_detected": {
         "ক": "Common noun",
         "খ": "Abstract noun",
-        "গ": "Material noun \") Proper noun"
+        "গ": "Material noun",
+        "ঘ": "Proper noun"
       },
       "answer_raw": "গ",
       "explanation_raw": "যে noun দিয়ে এমন পদার্থ বোঝায় ঘা গোন৷ যায় না, ওজন বা পরিমাপ\nকরা হয়, তা material noun: mutton (খাসির মাংস), beef, gold,\nwater, rice, milk |",
@@ -1293,11 +1329,12 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
         "source_page_verified": true
-      }
+      },
+      "review_notes": "চারটি অপশনের ক্রম PSM3 ও PSM4 OCR-এ মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 52,
@@ -1306,7 +1343,8 @@
       "options_detected": {
         "ক": "agenda",
         "খ": "formulae",
-        "গ": "oases ব) radius"
+        "গ": "oases",
+        "ঘ": "radius"
       },
       "answer_raw": "ঘ",
       "explanation_raw": "radius (ব্যাসার্ধ) singular; এর plural radii | formulae হলো!\nformula-¥ এবং oases হলো oasis-44 plural | প্রচলিত ব্যাকরণে\nagenda হলো ৪£9000107-এর plural; তবে আধুনিক ইংরেজিতে\n\nagenda শব্দটি singular হিসেবেই ব্যবহৃত হয় (plural: agendas) |\nপরীক্ষায় প্রচলিত উত্তর radius |",
@@ -1318,10 +1356,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true
-      }
+      },
+      "review_notes": "চারটি অপশনের ক্রম PSM3 ও PSM4 OCR-এ মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 53,
@@ -1329,7 +1368,8 @@
       "question_and_options_raw": "৫৪. What is the masculine gender of 'mare'?\n\nক) Mermaid         খ) Bear\n1) Stallion         ঘ) Dog",
       "options_detected": {
         "ক": "Mermaid",
-        "খ": "Bear 1) Stallion",
+        "খ": "Bear",
+        "গ": "Stallion",
         "ঘ": "Dog"
       },
       "answer_raw": "গ",
@@ -1342,11 +1382,12 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
         "source_page_verified": true
-      }
+      },
+      "review_notes": "চারটি অপশনের ক্রম PSM3 ও PSM4 OCR-এ মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 54,
@@ -1479,7 +1520,8 @@
       "question_and_options_raw": "ব্যাখ্যা\nশুভেচ্ছা বা সালাম অর্থে compliments সব সময় plural: Give my\ncompliments to him. singular compliment-44 অর্থ\n\n\"প্রশংসাসূচক কথা\"।\n\n১০ম বিসিএস\nv0. What kind of noun is ‘Cattle’?\nক) Proper                   খ) Common\n1) Collective               ঘ) Material",
       "options_detected": {
         "ক": "Proper",
-        "খ": "Common 1) Collective",
+        "খ": "Common",
+        "গ": "Collective",
         "ঘ": "Material"
       },
       "answer_raw": "গ",
@@ -1492,12 +1534,13 @@
       "validation": {
         "has_answer": false,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
         "source_page_verified": true,
         "review_notes": "PSM3/PSM4 OCR-এর অপশন ও ব্যাখ্যার সঙ্গে মিলিয়ে উত্তর গ সংশোধন/স্বাভাবিকীকরণ করা হয়েছে; আগের OCR answer marker 'F' নির্ভরযোগ্য ছিল না।"
-      }
+      },
+      "review_notes": "চারটি অপশনের ক্রম PSM3 ও PSM4 OCR-এ মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 60,
@@ -1505,7 +1548,8 @@
       "question_and_options_raw": "১০ম বিসিএস\n৬১. What kind of noun is ‘Girl’?\n\nক) Proper          খ) Common\n1) Collective        ঘ) Material",
       "options_detected": {
         "ক": "Proper",
-        "খ": "Common 1) Collective",
+        "খ": "Common",
+        "গ": "Collective",
         "ঘ": "Material"
       },
       "answer_raw": "খ",
@@ -1518,10 +1562,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true
-      }
+      },
+      "review_notes": "চারটি অপশনের ক্রম PSM3 ও PSM4 OCR-এ মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 61,
@@ -1529,7 +1574,8 @@
       "question_and_options_raw": "vs. She insisted on --- leaving the house.\nক) he                              খ) him\n\\) himself                      ঘ) his",
       "options_detected": {
         "ক": "he",
-        "খ": "him \\) himself",
+        "খ": "him",
+        "গ": "himself",
         "ঘ": "his"
       },
       "answer_raw": "ঘ",
@@ -1542,19 +1588,22 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
         "source_page_verified": true
-      }
+      },
+      "review_notes": "চারটি অপশনের ক্রম PSM3 ও PSM4 OCR-এ মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 62,
       "exam_history_raw": "৩৮তম বিসিএস",
       "question_and_options_raw": "উত. Which one of the following words is an\n\nexample of a distributive pronoun?\n\nক) such            2) either\nগ) that           q) any",
       "options_detected": {
-        "ক": "such 2) either",
-        "গ": "that q) any"
+        "ক": "such",
+        "খ": "either",
+        "গ": "that",
+        "ঘ": "any"
       },
       "answer_raw": "খ",
       "explanation_raw": "each, either, neither হলো distributive pronoun; এরা\nএকাধিক ব্যক্তি বা TST প্রত্যেককে আলাদা করে বোঝায় এবং singular\nverb নেয়।",
@@ -1566,16 +1615,18 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 2,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true
-      }
+      },
+      "review_notes": "চারটি অপশনের ক্রম PSM3 ও PSM4 OCR-এ মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 63,
       "exam_history_raw": "৩৩তম বিসিএস",
       "question_and_options_raw": "উ৪, Each of the sons followed ____ father’s trade.\nকট) their                           খ) her\nগ) whose                        ঘ) his",
       "options_detected": {
+        "ক": "their",
         "খ": "her",
         "গ": "whose",
         "ঘ": "his"
@@ -1590,13 +1641,14 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": false,
+        "psm3_psm4_match": true,
         "source_page_verified": true,
         "source_page_verified_from_ocr_footer": true,
         "correction_note": "Source page verified by matching the question text in both PSM3 and PSM4 OCR and confirming the printed footer (36). Question and answer content unchanged."
-      }
+      },
+      "review_notes": "চারটি অপশনের ক্রম PSM3 ও PSM4 OCR-এ মিলিয়ে পুনরুদ্ধার করা হয়েছে; মূল PDF দৃশ্যত যাচাই না হওয়া পর্যন্ত ম্যানুয়াল রিভিউ রাখা হয়েছে।"
     },
     {
       "question_number": 64,
