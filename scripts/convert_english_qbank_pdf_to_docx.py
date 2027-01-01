@@ -114,6 +114,42 @@ def main():
                 "text_file": text_path.as_posix(),
                 "image_file": image_path.as_posix(),
             })
+        # Separate English question text from Bengali explanation to reduce script interference.
+        w, h = image.size
+        zones = {
+            "question-english": (0, int(h * 0.24), w, int(h * 0.44), "eng", 6),
+            "explanation-bengali": (0, int(h * 0.45), w, int(h * 0.62), "ben+eng", 6),
+            "explanation-bengali-sparse": (0, int(h * 0.45), w, int(h * 0.62), "ben+eng", 11),
+        }
+        for zone_name, (x0, y0, x1, y1, langs, psm) in zones.items():
+            crop = image.crop((x0, y0, x1, y1))
+            crop_path = DIAG_DIR / f"english-page-{page_no:03d}-{zone_name}.png"
+            crop.save(crop_path, optimize=True)
+            data = pytesseract.image_to_data(
+                crop, lang=langs, config=f"--oem 1 --psm {psm}",
+                output_type=Output.DICT
+            )
+            words, confs = [], []
+            for k, raw in enumerate(data["text"]):
+                token = raw.strip()
+                if token:
+                    words.append(token)
+                    try:
+                        value = float(data["conf"][k])
+                        if value >= 0:
+                            confs.append(value)
+                    except (TypeError, ValueError):
+                        pass
+            text_path = DIAG_DIR / f"english-page-{page_no:03d}-{zone_name}.txt"
+            text_path.write_text(" ".join(words), encoding="utf-8")
+            diagnostic_stats.append({
+                "page": page_no, "mode": zone_name, "languages": langs,
+                "psm": psm, "words": len(words),
+                "mean_confidence": round(statistics.mean(confs), 2) if confs else None,
+                "low_confidence_words": sum(1 for value in confs if value < 60),
+                "text_file": text_path.as_posix(),
+                "image_file": crop_path.as_posix(),
+            })
     suffix = f"-OCR-test-{count}-pages" if args.limit > 0 else "-OCR"
     out = OUT_DIR / f"BCS_QBank_01_English{suffix}.docx"
     report_path = OUT_DIR / f"BCS_QBank_01_English{suffix}-report.json"
