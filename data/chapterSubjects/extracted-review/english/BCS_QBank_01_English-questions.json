@@ -7,7 +7,7 @@
   "status": "review_required",
   "expected_question_count": 891,
   "extracted_question_count": 968,
-  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.,Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null. English OCR audit follow-up: corrected six OCR-corrupted answer markers by cross-checking both PSM OCR option sets and explanations; normalized four multiple-answer labels where the explanation explicitly confirms both correct options. Unclear exam-history labels and incomplete OCR option sets remain unresolved rather than guessed.",
+  "notes": "PDF is the primary source. PSM3 and PSM4 OCR were cross-checked; any disagreement or incomplete extraction is flagged for manual PDF verification.,OCR errors are not silently corrected. Review flags must be cleared against the source PDF before publication.,Repeated questions retain separate exam appearances; exact duplicate question/options/answer groups share common_question_id.,Source page numbers were backfilled only when the opening question text matched a unique page in both PSM3 and PSM4 OCR; unresolved page references remain null. English OCR audit follow-up: corrected six OCR-corrupted answer markers by cross-checking both PSM OCR option sets and explanations; normalized four multiple-answer labels where the explanation explicitly confirms both correct options. Unclear exam-history labels and incomplete OCR option sets remain unresolved rather than guessed. English OCR audit follow-up: restored four-option labels for records 3, 5, 8, 11, 13, 15, 16, 17, 963, 964, 965, 967, and 968 from explicit PSM3/PSM4 option markers; manual-review flags remain where OCR text or numbering is imperfect.",
   "questions": [
     {
       "question_number": 1,
@@ -64,7 +64,8 @@
       "exam_history_raw": "৪৯তম বিশেষ (শিক্ষা) বিসিএস",
       "question_and_options_raw": "©. After lunch we went for a leisurely stroll Here\n‘leisurely’ is a /an-\n\nক) adverb          2) adjective\nগ) noun          ঘ) conjunction",
       "options_detected": {
-        "ক": "adverb 2) adjective",
+        "ক": "adverb",
+        "খ": "adjective",
         "গ": "noun",
         "ঘ": "conjunction"
       },
@@ -78,10 +79,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -115,7 +117,8 @@
       "question_and_options_raw": "¢. ‘We work every day except Friday’. In this\n\nsentence ‘except’ is a/an-\n\nক) adjective         খ) noun\n\\) preposition       ঘ) pronoun",
       "options_detected": {
         "ক": "adjective",
-        "খ": "noun \\) preposition",
+        "খ": "noun",
+        "গ": "preposition",
         "ঘ": "pronoun"
       },
       "answer_raw": "গ",
@@ -128,10 +131,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -191,7 +195,8 @@
       "question_and_options_raw": "bv. ‘It was a cowardly attack on a defenceless man.\nHere ‘cowardly’ is/an\n\nক) adverb          খ) adjective\n1) noun          ঘ) conjunction",
       "options_detected": {
         "ক": "adverb",
-        "খ": "adjective 1) noun",
+        "খ": "adjective",
+        "গ": "noun",
         "ঘ": "conjunction"
       },
       "answer_raw": "খ",
@@ -204,9 +209,10 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -266,7 +272,8 @@
       "question_and_options_raw": "১২. He died following the incident The underlined\n\nword is a/an-\n\nক) adjective         খ) adverb\n1) noun          ঘ) preposition",
       "options_detected": {
         "ক": "adjective",
-        "খ": "adverb 1) noun",
+        "খ": "adverb",
+        "গ": "noun",
         "ঘ": "preposition"
       },
       "answer_raw": "ঘ",
@@ -279,9 +286,10 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -315,7 +323,9 @@
       "exam_history_raw": "8৪তম বিসিএস",
       "question_and_options_raw": "১৪. The Word ‘vital’ is a/an-\n\nক) noun                          2) adverb\n\\) adjective                     ঘ) verb",
       "options_detected": {
-        "ক": "noun 2) adverb \\) adjective",
+        "ক": "noun",
+        "খ": "adverb",
+        "গ": "adjective",
         "ঘ": "verb"
       },
       "answer_raw": "গ",
@@ -328,9 +338,10 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 2,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -365,7 +376,8 @@
       "question_and_options_raw": "১৬.%০911 me if you have any problems regarding\nyour work’. Here ‘regarding’ is a/an-\n\nক) gerund          খ) apposition\n\\) preposition       ঘ) conjunction",
       "options_detected": {
         "ক": "gerund",
-        "খ": "apposition \\) preposition",
+        "খ": "apposition",
+        "গ": "preposition",
         "ঘ": "conjunction"
       },
       "answer_raw": "গ",
@@ -378,10 +390,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -390,7 +403,8 @@
       "question_and_options_raw": "54. ‘Come on, it’s time to go home.’ Here ‘home’ is a/\n\nan-\nক) noun            খ) verb\n\\) adjective        ঘ) adverb",
       "options_detected": {
         "ক": "noun",
-        "খ": "verb \\) adjective",
+        "খ": "verb",
+        "গ": "adjective",
         "ঘ": "adverb"
       },
       "answer_raw": "ঘ",
@@ -403,9 +417,10 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -414,7 +429,8 @@
       "question_and_options_raw": "১৮. ‘Who’s that?’ in this sentence ‘that’ is a/an-\n\nক) pronoun         খ) conjunction\n\\) adjective        ঘ) adverb",
       "options_detected": {
         "ক": "pronoun",
-        "খ": "conjunction \\) adjective",
+        "খ": "conjunction",
+        "গ": "adjective",
         "ঘ": "adverb"
       },
       "answer_raw": "ক",
@@ -427,10 +443,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -23994,7 +24011,8 @@
       "question_and_options_raw": "৯৮৩. Find the odd-man-out -\n\nক) George Eliot         খ) Joseph Conrad\n1) Thomas Hardy       ঘ) James Joyce",
       "options_detected": {
         "ক": "George Eliot",
-        "খ": "Joseph Conrad 1) Thomas Hardy",
+        "খ": "Joseph Conrad",
+        "গ": "Thomas Hardy",
         "ঘ": "James Joyce"
       },
       "answer_raw": "ক",
@@ -24007,9 +24025,10 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -24018,7 +24037,8 @@
       "question_and_options_raw": "৯৮৪. Who is known as the 'Lady with the Lamp’?\nক) Sarojini Naidu\nখ) Helen Keller\n%\\) Florence Nightingale\n\nঘ) Madame Teresa",
       "options_detected": {
         "ক": "Sarojini Naidu",
-        "খ": "Helen Keller %\\) Florence Nightingale",
+        "খ": "Helen Keller",
+        "গ": "Florence Nightingale",
         "ঘ": "Madame Teresa"
       },
       "answer_raw": "গ",
@@ -24031,10 +24051,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -24043,7 +24064,8 @@
       "question_and_options_raw": "abe. \"[have a____ that one day this nation will live\nout the true meaning of its creed that all men\nare created equal.\"\nক) desire                        খ) hope\n1) dream                        ঘ) wish",
       "options_detected": {
         "ক": "desire",
-        "খ": "hope 1) dream",
+        "খ": "hope",
+        "গ": "dream",
         "ঘ": "wish"
       },
       "answer_raw": "গ",
@@ -24056,9 +24078,10 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -24092,9 +24115,10 @@
       "exam_history_raw": "১৫তম বিসিএস",
       "question_and_options_raw": "৯৮৭. The ‘Poet Laureate’ is -\n\n=) the best poet of the country\nখ) a winner of the Nobel Prize in poetry\nগ) the Court Poet England\n\nঘ) aclassical poet",
       "options_detected": {
+        "ক": "the best poet of the country",
         "খ": "a winner of the Nobel Prize in poetry",
         "গ": "the Court Poet England",
-        "ঘ": "aclassical poet"
+        "ঘ": "a classical poet"
       },
       "answer_raw": "গ",
       "explanation_raw": "Poet Laureate = ইংল্যান্ডের রাজকীয় (সভা) কবি; রাজপরিবার ও\nজাতীয় অনুষ্ঠান উপলক্ষে কবিতা লেখা তীর দায়িত্ব। প্রথম সরকারি Poet\nLaureate জন ড্রাইডেন (১৬৬৮)।",
@@ -24106,9 +24130,10 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
-        "psm3_psm4_match": true
+        "psm3_psm4_match": true,
+        "option_labels_recovered_from_ocr": true
       }
     },
     {
@@ -24116,7 +24141,8 @@
       "exam_history_raw": "১১তম বিসিএস",
       "question_and_options_raw": "৯৮৮- Justice delayed is justice denied’ was stated\n\nby-\nক) Disraeli                        2) Emerson\nগ) Gladstone                    ঘ) Shakespeare",
       "options_detected": {
-        "ক": "Disraeli 2) Emerson",
+        "ক": "Disraeli",
+        "খ": "Emerson",
         "গ": "Gladstone",
         "ঘ": "Shakespeare"
       },
@@ -24130,10 +24156,11 @@
       "validation": {
         "has_answer": true,
         "has_explanation": true,
-        "detected_option_count": 3,
+        "detected_option_count": 4,
         "needs_manual_review": true,
         "psm3_psm4_match": true,
-        "source_page_verified": true
+        "source_page_verified": true,
+        "option_labels_recovered_from_ocr": true
       }
     }
   ],
