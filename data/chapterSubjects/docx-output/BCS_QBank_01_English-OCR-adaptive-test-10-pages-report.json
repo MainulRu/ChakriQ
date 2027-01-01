@@ -1,0 +1,102 @@
+{
+  "source_pdf": "data/chapterSubjects/pdf-input/BCS_QBank_01_English.pdf",
+  "output_docx": "data/chapterSubjects/docx-output/BCS_QBank_01_English-OCR-adaptive-test-10-pages.docx",
+  "pdf_total_pages": 478,
+  "pages_ocr_processed": 10,
+  "dpi": 300,
+  "method": "Tesseract line-box detection; per-line OCR; ben+eng for Bengali-containing lines and eng for English-only lines",
+  "page_stats": [
+    {
+      "page": 1,
+      "lines": 10,
+      "languages": {
+        "eng": 10,
+        "ben+eng": 0
+      },
+      "low_detection_confidence_lines": 2
+    },
+    {
+      "page": 2,
+      "lines": 57,
+      "languages": {
+        "eng": 57,
+        "ben+eng": 0
+      },
+      "low_detection_confidence_lines": 11
+    },
+    {
+      "page": 3,
+      "lines": 25,
+      "languages": {
+        "eng": 25,
+        "ben+eng": 0
+      },
+      "low_detection_confidence_lines": 3
+    },
+    {
+      "page": 4,
+      "lines": 24,
+      "languages": {
+        "eng": 24,
+        "ben+eng": 0
+      },
+      "low_detection_confidence_lines": 0
+    },
+    {
+      "page": 5,
+      "lines": 24,
+      "languages": {
+        "eng": 24,
+        "ben+eng": 0
+      },
+      "low_detection_confidence_lines": 0
+    },
+    {
+      "page": 6,
+      "lines": 19,
+      "languages": {
+        "eng": 19,
+        "ben+eng": 0
+      },
+      "low_detection_confidence_lines": 0
+    },
+    {
+      "page": 7,
+      "lines": 20,
+      "languages": {
+        "eng": 20,
+        "ben+eng": 0
+      },
+      "low_detection_confidence_lines": 1
+    },
+    {
+      "page": 8,
+      "lines": 23,
+      "languages": {
+        "eng": 23,
+        "ben+eng": 0
+      },
+      "low_detection_confidence_lines": 0
+    },
+    {
+      "page": 9,
+      "lines": 24,
+      "languages": {
+        "eng": 24,
+        "ben+eng": 0
+      },
+      "low_detection_confidence_lines": 0
+    },
+    {
+      "page": 10,
+      "lines": 23,
+      "languages": {
+        "eng": 23,
+        "ben+eng": 0
+      },
+      "low_detection_confidence_lines": 1
+    }
+  ],
+  "status": "experimental_test_only",
+  "warning": "This is an OCR draft, not a verified transcription. Compare every question, option, answer and explanation with the original PDF before use."
+}
