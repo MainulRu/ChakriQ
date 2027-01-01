@@ -35,8 +35,8 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install pymupdf python-docx pillow pytesseract
-      - name: OCR first 10 PDF pages and compare PSM modes
-        run: python scripts/convert_english_qbank_pdf_to_docx.py --limit 10 --dpi 300 --diagnose-pages 7,8,9,10
+      - name: OCR first 10 PDF pages and inspect source-page images 1–10
+        run: python scripts/convert_english_qbank_pdf_to_docx.py --limit 10 --dpi 300 --diagnose-pages 1,2,3,4,5,6,7,8,9,10
       - name: Save OCR test DOCX and report in repository
         run: |
           git config user.name "github-actions[bot]"
