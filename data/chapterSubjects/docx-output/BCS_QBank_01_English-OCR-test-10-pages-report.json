@@ -128,6 +128,12 @@
     },
     {
       "page": 7,
+      "mode": "adaptive_line_level",
+      "lines": 20,
+      "json_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-007-adaptive-lines.json"
+    },
+    {
+      "page": 7,
       "mode": "question-english",
       "languages": "eng",
       "psm": 6,
@@ -198,6 +204,12 @@
       "low_confidence_words": 7,
       "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-psm-11.txt",
       "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-008.png"
+    },
+    {
+      "page": 8,
+      "mode": "adaptive_line_level",
+      "lines": 23,
+      "json_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-008-adaptive-lines.json"
     },
     {
       "page": 8,
@@ -274,6 +286,12 @@
     },
     {
       "page": 9,
+      "mode": "adaptive_line_level",
+      "lines": 24,
+      "json_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-009-adaptive-lines.json"
+    },
+    {
+      "page": 9,
       "mode": "question-english",
       "languages": "eng",
       "psm": 6,
@@ -344,6 +362,12 @@
       "low_confidence_words": 7,
       "text_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-psm-11.txt",
       "image_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-pdf-page-010.png"
+    },
+    {
+      "page": 10,
+      "mode": "adaptive_line_level",
+      "lines": 23,
+      "json_file": "data/chapterSubjects/docx-output/ocr-diagnostics/english-page-010-adaptive-lines.json"
     },
     {
       "page": 10,
