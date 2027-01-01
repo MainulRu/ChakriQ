@@ -425,22 +425,8 @@ def main():
         if idx:
             adaptive_doc.add_page_break()
         page_no = idx + 1
-        page_image = render_page(pdf[idx], args.dpi)
-        if page_no <= 6:
-            # Preserve cover, contents and chart pages as original images;
-            # OCR misreads dense designed tables and page-number columns.
-            image_path = DIAG_DIR / f"english-pdf-page-{page_no:03d}-docx.png"
-            page_image.save(image_path, optimize=True)
-            para = adaptive_doc.add_paragraph()
-            para.alignment = 1
-            para.add_run().add_picture(str(image_path), width=Inches(6.8))
-            adaptive_stats.append({
-                "page": page_no, "mode": "source_page_image",
-                "lines": 0, "editable_text": False,
-                "reason": "Original PDF page preserved to avoid OCR corruption."
-            })
-            continue
         adaptive_doc.add_heading(f"Source PDF page {page_no}", level=2)
+        page_image = render_page(pdf[idx], args.dpi)
         detected_lines = apply_pdf_verified_corrections(
             normalize_option_markers(adaptive_page_lines(page_image)), page_no=page_no
         )
@@ -457,7 +443,9 @@ def main():
             "low_detection_confidence_lines": sum(
                 1 for x in detected_lines if x["selected_confidence"] < 60
             ),
-            "mode": "adaptive_ocr_draft", "editable_text": True
+            "mode": "editable_text_ocr_draft",
+            "editable_text": True,
+            "contains_embedded_page_image": False
         })
     adaptive_out = OUT_DIR / f"BCS_QBank_01_English-OCR-adaptive-test-{count}-pages.docx"
     adaptive_report = OUT_DIR / f"BCS_QBank_01_English-OCR-adaptive-test-{count}-pages-report.json"
@@ -465,9 +453,9 @@ def main():
     adaptive_report.write_text(json.dumps({
         "source_pdf": PDF.as_posix(), "output_docx": adaptive_out.as_posix(),
         "pdf_total_pages": total, "pages_ocr_processed": count, "dpi": args.dpi,
-        "method": "Pages 1-6 preserved as original PDF images; pages 7 onward use adaptive Bengali/English line OCR with PDF-verified corrections and option-label normalization",
+        "method": "All pages are editable text using adaptive Bengali/English line OCR; no source-page images are embedded. PDF-verified corrections are applied only to inspected MCQ pages.",
         "page_stats": adaptive_stats,
-        "status": "experimental_test_only_mixed_image_and_ocr",
+        "status": "experimental_test_only_editable_text_only",
         "warning": "This is an OCR draft, not a verified transcription. Compare every question, option, answer and explanation with the original PDF before use."
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     report = {
